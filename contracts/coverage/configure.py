@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Configure all six real Seastar library profiles and generated dependencies.
+
+Run in the pinned cpp-contracts base image after cooking c-ares 1.32.3 with
+configure.py. No library compilation or source-linked verification is claimed.
+"""
+
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+BUILD = ROOT / "build/coverage"
+PREFIX = ROOT / "build/coverage-cxx23/dev/_cooking/installed"
+MODES = {"dev": "Dev", "debug": "Debug", "release": "RelWithDebInfo"}
+
+
+def main():
+    BUILD.mkdir(parents=True, exist_ok=True)
+    report = {"schema_version": 1, "source_revision": subprocess.check_output(["git", "-c", "safe.directory=" + str(ROOT), "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+              "configurations": [], "scope": "Library target plus CMake header-check contexts; DPDK disabled explicitly"}
+    for standard in (23, 26):
+        for mode, cmake_mode in MODES.items():
+            identifier = f"c++{standard}-{mode}"
+            directory = BUILD / identifier
+            command = ["cmake", "-S", str(ROOT), "-B", str(directory), "-G", "Ninja", "-DCMAKE_CXX_COMPILER=clang++", "-DCMAKE_C_COMPILER=clang",
+                       f"-DCMAKE_CXX_STANDARD={standard}", f"-DCMAKE_BUILD_TYPE={cmake_mode}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                       "-DSeastar_APPS=OFF", "-DSeastar_DEMOS=OFF", "-DSeastar_DOCS=OFF", "-DSeastar_TESTING=OFF", "-DSeastar_DPDK=OFF",
+                       "-DCMAKE_PREFIX_PATH=" + str(PREFIX)]
+            entry = {"id": identifier, "status": "running", "configure_command": command}
+            report["configurations"].append(entry)
+            (BUILD / "configure-report.json").write_text(json.dumps(report, indent=2) + "\n")
+            with (BUILD / (identifier + ".log")).open("w") as output:
+                result = subprocess.run(command, stdout=output, stderr=subprocess.STDOUT, timeout=180)
+                entry["configure_exit_code"] = result.returncode
+                if result.returncode:
+                    entry["status"] = "unsupported"
+                    continue
+                generated = ["ninja", "-C", str(directory), "-j2", "gen/include/seastar/http/chunk_parsers.hh", "gen/include/seastar/http/request_parser.hh",
+                             "gen/include/seastar/http/response_parser.hh", "gen/src/proto/metrics2.pb.h"]
+                entry["generated_dependency_command"] = generated
+                result = subprocess.run(generated, stdout=output, stderr=subprocess.STDOUT, timeout=180)
+                entry["generated_dependency_exit_code"] = result.returncode
+                entry["status"] = "configured" if result.returncode == 0 else "unsupported"
+                database = directory / "compile_commands.json"
+                entry["compilation_database"] = str(database)
+                entry["compilation_database_sha256"] = hashlib.sha256(database.read_bytes()).hexdigest()
+                entry["translation_unit_contexts"] = len(json.loads(database.read_text()))
+            print(identifier, entry["status"], flush=True)
+            (BUILD / "configure-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    return int(any(e["status"] != "configured" for e in report["configurations"]))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
