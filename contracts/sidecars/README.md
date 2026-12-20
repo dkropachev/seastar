@@ -32,12 +32,28 @@ LIBCLANG_LIBRARY=/usr/local/lib64/libclang.so \
 `--environment /path/to/environment` can select the exact same pinned lock and
 profile files from a separate checkout. The script reads the baseline header
 through Git, inventories real Clang ASTs, reparses dependency bytes, lints all
-adjacent comments, checks the parent postcondition's typed arithmetic/ternary
+adjacent comments, checks every parent requires/ensures/throws/modifies clause
+and the typed mathematical arithmetic/ternary
 and compiles the declaration-only sidecar. Reports and compile commands are
-generated under `build/contracts-sidecars/`; none are committed. Each attempt
-removes previous success evidence first. A failed or interrupted run supplies
+generated under `build/contracts-sidecars/`; none are committed. Once arguments
+are parsed, each check removes previous success evidence before resolving or
+importing toolkit/environment inputs. A failed or interrupted check supplies
 no current successful acceptance report. Exit 1 reports contract/compiler
 failure and exit 2 reports an input/tool error.
+
+Run the startup-failure and exact parent-clause regressions with the toolkit on
+the Python import path:
+
+```sh
+PYTHONPATH=/path/to/cpp-contracts \
+  python3 -m unittest discover -s contracts/sidecars -p test_check.py -v
+```
+
+The negative cases preserve real annotations while changing each boundary
+clause independently, including reversed count-ternary branches. They also
+exercise missing toolkit/environment paths and missing modules in a temporary
+copy of the driver, checking exit 2, absence of a traceback and removal of all
+previous success reports. They do not replace the real six-profile AST check.
 
 Bindings conservatively fingerprint exact compile contexts and their dependency
 closures. A relocated checkout, different include/compiler inputs, changed
