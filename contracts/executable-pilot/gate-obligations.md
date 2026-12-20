@@ -55,6 +55,12 @@ errors return failure and never a proof. The syntax command only checks the
 harness against the original compilation context. Preserve generated reports
 under `build/`; changing any relevant input requires a new run.
 
+For bounded container runs, use Docker `--init` so termination reaches Python
+and its children, plus an outer `timeout --kill-after=5s 120`. An outer timeout
+alone can leave Python as container PID 1 alive after SIGTERM. Retain the exact
+container identity and confirm cleanup; a deadline or interrupted running
+manifest supplies no completed map or proof. Do not reuse that output directory.
+
 Full acceptance still needs all universal stateful/source relations, actual MIR,
 dev/O3 optimization and byte witnesses, ABI/link/runtime/loader composition,
 exact artifact and launch assumptions, source-connected process observation and
