@@ -45,3 +45,9 @@ unsupported boundaries and the machine/environment trusted base remain explicit.
 
 The existing gate clauses/models and original C++ sources remain unchanged.
 Reusable tooling is in `dkropachev/cpp-contracts`; upstream is read-only.
+
+The [stateful gate obligation map](gate-obligations.md) records the actual
+selected definition, optional/promise and virtual-object boundaries, complete
+existing clauses, machine-count boundary, and constructed source harness.
+`gate.py` prepares a fresh public source-scope assessment or syntax-checks that
+harness in the configured gate context. Both remain unproved preparation.
