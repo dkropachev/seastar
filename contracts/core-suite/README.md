@@ -92,3 +92,53 @@ wrong-body/model regressions and suite/CLI/CI integration remain required.
 Scheduling fairness, eventual cancellation delivery and eventual future
 completion need separate premises and checked progress obligations; this probe
 makes none of those claims.
+
+## Actual gate and semaphore contexts
+
+`stateful_probe.py` consumes the original configured header-probe manifest as
+well as the original compilation database. It checks exact probe/context/header
+identities, retains all semantic compiler flags and includes the original
+header. The configured dependency directories remain read-only. For example:
+
+```
+python3 contracts/core-suite/stateful_probe.py prepare --header gate \
+  --output /source/build/core-suite/gate-context-001
+python3 contracts/core-suite/stateful_probe.py inspect \
+  --context /source/build/core-suite/gate-context-001 \
+  --output /source/build/core-suite/gate-inspection-001 --refresh-bindings
+```
+
+Use `--header semaphore` with distinct directories for the second header.
+Outputs must be fresh source-build directories. `inspect` uses the shared
+inventory, sidecar parser/type checker and lifetime extractor. Binding refresh
+changes generated identity metadata only, checks full canonical owner/signature
+and stub equality, and preserves every contract clause. A disappeared canonical
+identity stops the refresh for explicit source/configuration review.
+
+The real configured context defines `SEASTAR_SSTRING`. Two pending gate
+constructors therefore use `seastar::basic_sstring` instead of the `std::string`
+types in the earlier standalone sidecar smoke context. The explicit migration
+record is `gate-configured-migrations.json`; their original source declaration
+locations and header bytes are unchanged. Only those pending generated targets,
+IDs and stubs were migrated. All issue 6 ready clauses, type invariants, named
+models, ghost ownership and pure markers retain their original text and
+associated declarations. Configured bindings now describe the selected actual
+C++23 Dev context; the earlier standalone smoke recipe has different compilation
+inputs and is not evidence for these configured bindings.
+
+Fresh actual inspections found 41 gate and 77 semaphore canonical functions,
+with annotation lint passing in both headers. The current shared lifetime
+extractor supports none of these complete functions. Gate methods first stop at
+the default member initializer on `gate.hh:76`; semaphore members stop at the
+missing template specialization rule. The generic adapter also still needs
+record subobject, virtual/object-layout, externally visible root-record,
+container, callback and ownership-predicate semantics. Lowering can stop before
+internal call closure construction, so an empty extracted dependency array in
+an unsupported function does not establish absence of callees. The original
+inventory references and full IR remain retained for inspection.
+
+These extraction reports are explicitly unproved and cannot fulfill the gate
+or semaphore proof requirements. No clause was weakened, source body replaced,
+class intrinsic introduced or unproved internal callee assumed. Actual positive
+source components, nonvacuous state outcomes, independent MIR correspondence,
+negative fixtures and all remaining core semantic areas are still mandatory.
