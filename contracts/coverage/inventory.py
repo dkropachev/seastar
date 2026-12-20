@@ -25,6 +25,7 @@ def main():
     run = BUILD / "runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     run.mkdir(parents=True, exist_ok=False)
     state = {"schema_version": 1, "status": "running", "run_directory": str(run),
+             "inventory_revision": os.environ.get("CPP_CONTRACTS_INVENTORY_REVISION"),
              "profiles": [{"id": identifier, "status": "unexamined"} for identifier in SELECTED]}
     def publish(path, value):
         temporary = path.with_suffix(path.suffix + ".tmp")
@@ -71,6 +72,9 @@ def main():
                            selected_profiles=[identifier], include_prefixes=("include", "src"),
                            exclude_prefixes=("include/seastar/testing", "src/testing"),
                            parse_excluded_translation_units=True)
+        report["configuration_provenance"] = {"inventory_revision": state["inventory_revision"],
+                                              "compilation_database_selection": provenance,
+                                              "header_probe_manifest_sha256": hashlib.sha256((directory / "header-probes.json").read_bytes()).hexdigest()}
         output = run / (identifier + "-inventory.json")
         publish(output, report)
         result = next(p for p in report["profiles"] if p["id"] == identifier)
