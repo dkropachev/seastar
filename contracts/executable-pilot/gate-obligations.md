@@ -60,6 +60,10 @@ and its children, plus an outer `timeout --kill-after=5s 120`. An outer timeout
 alone can leave Python as container PID 1 alive after SIGTERM. Retain the exact
 container identity and confirm cleanup; a deadline or interrupted running
 manifest supplies no completed map or proof. Do not reuse that output directory.
+Give each invocation a fresh CID file, unique container name and nonce label.
+Recovery must verify the nonce, name, image, exact command and owned source mount
+before killing that CID, then confirm disappearance within a bounded recovery
+period. Retain the invocation/deadline/cleanup audit separately from proof data.
 
 Full acceptance still needs all universal stateful/source relations, actual MIR,
 dev/O3 optimization and byte witnesses, ABI/link/runtime/loader composition,
