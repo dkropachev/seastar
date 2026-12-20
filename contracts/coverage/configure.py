@@ -26,6 +26,7 @@ def main():
             directory = BUILD / identifier
             command = ["cmake", "-S", str(ROOT), "-B", str(directory), "-G", "Ninja", "-DCMAKE_CXX_COMPILER=clang++", "-DCMAKE_C_COMPILER=clang",
                        f"-DCMAKE_CXX_STANDARD={standard}", f"-DCMAKE_BUILD_TYPE={cmake_mode}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                       "-DCMAKE_CXX_FLAGS=--target=x86_64-unknown-linux-gnu -march=x86-64-v3",
                        "-DSeastar_APPS=OFF", "-DSeastar_DEMOS=OFF", "-DSeastar_DOCS=OFF", "-DSeastar_TESTING=OFF", "-DSeastar_DPDK=OFF",
                        "-DCMAKE_PREFIX_PATH=" + str(PREFIX)]
             entry = {"id": identifier, "status": "running", "configure_command": command}

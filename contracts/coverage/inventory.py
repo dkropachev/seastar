@@ -40,6 +40,7 @@ def main():
         print(identifier, "inventory starting", len(selected), "contexts", flush=True)
         report = inventory(ROOT, database, profile_path, ENVIRONMENT / "toolchain.lock.json",
                            selected_profiles=[identifier], include_prefixes=("include", "src"),
+                           exclude_prefixes=("include/seastar/testing", "src/testing"),
                            parse_excluded_translation_units=True)
         output = directory / "inventory.json"
         output.write_text(json.dumps(report, indent=2) + "\n")
