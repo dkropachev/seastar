@@ -55,15 +55,46 @@ errors return failure and never a proof. The syntax command only checks the
 harness against the original compilation context. Preserve generated reports
 under `build/`; changing any relevant input requires a new run.
 
-For bounded container runs, use Docker `--init` so termination reaches Python
-and its children, plus an outer `timeout --kill-after=5s 120`. An outer timeout
-alone can leave Python as container PID 1 alive after SIGTERM. Retain the exact
-container identity and confirm cleanup; a deadline or interrupted running
-manifest supplies no completed map or proof. Do not reuse that output directory.
-Give each invocation a fresh CID file, unique container name and nonce label.
-Recovery must verify the nonce, name, image, exact command and owned source mount
-before killing that CID, then confirm disappearance within a bounded recovery
-period. Retain the invocation/deadline/cleanup audit separately from proof data.
+For bounded container runs, use Docker `--init`, a fresh CID file, unique name
+and nonce label, and audited recovery that verifies the exact nonce/name/image/
+command/owned mount before killing only that CID. Confirm absence within a
+bounded recovery period. Recognize Docker's missing-object/container diagnostic
+case-insensitively; daemon or permission errors remain cleanup failures.
+
+The complete source map makes two original source-input passes. Each contains
+four native-role transactions, each with three separately bounded native
+subprocesses: dependency discovery, closed dependency replay and associated-role
+query. A 120-second aggregate wrapper is insufficient for this call graph;
+retain each native120/JSON60 limit, all eight transactions and final joins/
+freshness, and account separately for identity probes and CAPI/Python work.
+A deadline or interrupted manifest supplies no completed map. Never reuse its
+output directory or promote partial results.
+
+Actual source map003 completed under tooling6474ce8/fork30ef9836, with unchanged
+original body/six clauses and metadata642 inheritance. Both source-input passes
+and all41 source/typed-contract/IR joins completed in1238.536 seconds. Its source
+producer and Run exited1, outcomeunproved, executable null, no checked theorem.
+The actual gate remains unsupported at its destructor/representation boundary;
+the selected actual optional conversion remains unsupported, with its actual
+`_M_is_engaged` source reference unselected. The other five profiles remain
+unexamined. No empty dependency list is treated as a closed gate proof.
+
+The source-only run used a reviewed4800-second aggregate ceiling,2CPU4GiB
+memory and total memory/swap, no network, --init, read-only inputs and an
+observation-only entry/exit hook. All24 mandatory native120 runs and56 identity
+probes returned0; no JSON capture was reached. Original scope002 timeout124 and
+its failed TERM recovery remain historical failures, without relabeling.
+
+The003 enclosing controller actually exited2: Docker had automatically removed
+the exact container, but its parser rejected lowercase `no such object`.
+Preserve that audit. A separate read-only receipt confirmed the exact registered
+CID/name/controller/client/container PIDs absent, without signals or changing
+any original exit. Future copies have the case-insensitive fix, covered by
+three parser/error and four mocked identity/cleanup tests; no capture retry ran.
+The completed unproved map is not a passing whole-tool invocation or theorem.
+Full frozen inputs, artifact hashes, phase timing and receipt identities are
+recorded in cpp-contracts `docs/executable/pilot/gate-source-scope-003.md`.
+Generated003 evidence remains in `build/executable-pilot/gate-attempt-003/`.
 
 Full acceptance still needs all universal stateful/source relations, actual MIR,
 dev/O3 optimization and byte witnesses, ABI/link/runtime/loader composition,
