@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Inventory configured library and self-contained-header targets only."""
 
+from datetime import datetime, timezone
 import hashlib
+import os
 import json
 from pathlib import Path
 import sys
@@ -20,9 +22,36 @@ def main():
     profiles["scope"] = "Actual Seastar CMake library and self-contained-header configurations; DPDK disabled; other optional configurations unexamined"
     profile_path = BUILD / "profiles.json"
     profile_path.write_text(json.dumps(profiles, indent=2) + "\n")
+    run = BUILD / "runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    run.mkdir(parents=True, exist_ok=False)
+    state = {"schema_version": 1, "status": "running", "run_directory": str(run),
+             "profiles": [{"id": identifier, "status": "unexamined"} for identifier in SELECTED]}
+    def publish(path, value):
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_text(json.dumps(value, indent=2) + "\n")
+        os.replace(temporary, path)
+    def checkpoint():
+        publish(run / "run-report.json", state)
+        publish(BUILD / "current-run.json", state)
+    checkpoint()
+    print("run directory", run, flush=True)
     for identifier in SELECTED:
+        progress = next(p for p in state["profiles"] if p["id"] == identifier)
+        progress["status"] = "running"
+        checkpoint()
         directory = BUILD / identifier
         original = directory / "compile_commands.json"
+        probes = json.loads((directory / "header-probes.json").read_text())
+        for probe in probes:
+            wrapper = Path(probe["translation_unit"])
+            header = ROOT / probe["header"]
+            if hashlib.sha256(wrapper.read_bytes()).hexdigest() != probe["probe_sha256"]:
+                raise ValueError("header probe bytes changed; reconfigure before inventory: " + str(wrapper))
+            if hashlib.sha256(header.read_bytes()).hexdigest() != probe["header_sha256"]:
+                raise ValueError("original header changed since probe generation: " + str(header))
+            expected = '#include "' + header.as_posix() + '"\n'
+            if wrapper.read_text() != expected:
+                raise ValueError("probe must include the original header, never copied source")
         selected, decisions = [], []
         for index, command in enumerate(json.loads(original.read_text())):
             target = next((part for part in Path(command["output"]).parts if part.endswith(".dir")), None)
@@ -42,13 +71,20 @@ def main():
                            selected_profiles=[identifier], include_prefixes=("include", "src"),
                            exclude_prefixes=("include/seastar/testing", "src/testing"),
                            parse_excluded_translation_units=True)
-        output = directory / "inventory.json"
-        output.write_text(json.dumps(report, indent=2) + "\n")
+        output = run / (identifier + "-inventory.json")
+        publish(output, report)
         result = next(p for p in report["profiles"] if p["id"] == identifier)
+        progress.update(status=result["status"], inventory_report=str(output),
+                        function_count=len(result["functions"]), reason=result.get("reason"),
+                        selected_compilation_database=str(database),
+                        selected_compilation_database_sha256=provenance["selected_sha256"])
+        checkpoint()
         print(identifier, result["status"], len(result["functions"]), result.get("reason"), flush=True)
         if result["status"] != "inventoried":
             print(json.dumps(result["translation_units"][-1].get("diagnostics", []), indent=2), flush=True)
-    return 0
+    state["status"] = "inventoried" if all(p["status"] == "inventoried" for p in state["profiles"]) else "incomplete"
+    checkpoint()
+    return int(state["status"] != "inventoried")
 
 
 if __name__ == "__main__":

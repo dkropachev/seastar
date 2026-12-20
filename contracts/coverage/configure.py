@@ -28,7 +28,8 @@ def main():
                        f"-DCMAKE_CXX_STANDARD={standard}", f"-DCMAKE_BUILD_TYPE={cmake_mode}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
                        "-DCMAKE_CXX_FLAGS=--target=x86_64-unknown-linux-gnu -march=x86-64-v3",
                        "-DSeastar_APPS=OFF", "-DSeastar_DEMOS=OFF", "-DSeastar_DOCS=OFF", "-DSeastar_TESTING=OFF", "-DSeastar_DPDK=OFF",
-                       "-DCMAKE_PREFIX_PATH=" + str(PREFIX)]
+                       "-DCMAKE_PREFIX_PATH=" + str(PREFIX),
+                       "-DCMAKE_PROJECT_INCLUDE=" + str(ROOT / "contracts/coverage/header-checks.cmake")]
             entry = {"id": identifier, "status": "running", "configure_command": command}
             report["configurations"].append(entry)
             (BUILD / "configure-report.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -47,7 +48,31 @@ def main():
                 database = directory / "compile_commands.json"
                 entry["compilation_database"] = str(database)
                 entry["compilation_database_sha256"] = hashlib.sha256(database.read_bytes()).hexdigest()
-                entry["translation_unit_contexts"] = len(json.loads(database.read_text()))
+                commands = json.loads(database.read_text())
+                entry["translation_unit_contexts"] = len(commands)
+                probes = []
+                for context in commands:
+                    if "checkheaders-seastar.dir" not in Path(context["output"]).parts:
+                        continue
+                    wrapper = Path(context["file"])
+                    relative = wrapper.relative_to(directory / "checkheaders").as_posix()
+                    if not relative.endswith(".hh.cc"):
+                        raise ValueError("unexpected baseline header-check source: " + relative)
+                    header = ROOT / relative.removesuffix(".cc")
+                    if not header.is_file() or not any(header.is_relative_to(ROOT / prefix) for prefix in ("include", "src")):
+                        raise ValueError("header probe does not name an actual library header")
+                    # The helper's normal sed-copy recipe loses original source
+                    # locations. Use include-only probes under the same genuine
+                    # target interface; never copy C++ bodies into the probes.
+                    content = '#include "' + header.as_posix() + '"\n'
+                    wrapper.parent.mkdir(parents=True, exist_ok=True)
+                    wrapper.write_text(content)
+                    probes.append({"translation_unit": str(wrapper), "header": header.relative_to(ROOT).as_posix(),
+                                   "header_sha256": hashlib.sha256(header.read_bytes()).hexdigest(),
+                                   "probe_sha256": hashlib.sha256(wrapper.read_bytes()).hexdigest(),
+                                   "compile_context": context})
+                entry["include_only_probe_count"] = len(probes)
+                (directory / "header-probes.json").write_text(json.dumps(probes, indent=2) + "\n")
             print(identifier, entry["status"], flush=True)
             (BUILD / "configure-report.json").write_text(json.dumps(report, indent=2) + "\n")
     return int(any(e["status"] != "configured" for e in report["configurations"]))

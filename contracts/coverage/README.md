@@ -25,8 +25,16 @@ python3 contracts/coverage/configure.py
 
 The second command configures six separate CMake build directories for
 C++23/C++26 and Dev/Debug/RelWithDebInfo on Linux x86-64-v3, with DPDK explicitly
-disabled. Generated HTTP parsers and protobuf dependencies are built with two
-jobs. Configuration commands, statuses and original database byte hashes are
+disabled. The deferred `header-checks.cmake` hook invokes Seastar's own header helper
+for Debug and Release, retaining its actual target properties. All six profiles
+now have 173 genuine header-check compile contexts. Generated HTTP parsers and
+protobuf dependencies are built with two jobs. After those builds, the recipe
+writes include-only probes at the helper-declared generated source paths. The
+helper normally copies header bodies; that would lose their original source
+locations. These probes include the original headers instead, with probe/header
+hashes and compile-context provenance in `header-probes.json`. Inventory verifies
+the exact probe bytes before parsing; subsequent wrapper regeneration is a
+failure requiring reconfiguration. Configuration commands, statuses and original database byte hashes are
 in `build/coverage/configure-report.json`; individual logs, CMake caches and
 original compilation databases remain beside their configurations.
 
@@ -47,12 +55,18 @@ The initial extracted report scope remains explicitly unexamined until source
 and header observation has been audited. Other optional feature configurations
 and non-Linux/non-x86-64 platforms remain unexamined.
 
+Each run publishes an atomic `build/coverage/current-run.json` pointer/status
+and separate immutable run outputs under `build/coverage/runs/`. A running or
+incomplete report is not successful inventory evidence. Original databases,
+selection decisions and earlier reports are retained. Use an externally bounded
+durable service for the full six-profile sweep; killing an interactive agent
+must not silently cancel it.
+
 Current checkpoint: all six configurations and their generated dependencies
-succeeded. A configured `src/core/alien.cc` extraction exposed a conflicting
-canonical generic-lambda signature in `seastar::internal::do_with_impl`; the
-inventory implementation owns that correction. Explicit excluded-wrapper TU
-parsing is also pending in the inventory API. No initial pending baseline has
-been created, because a partial or failed inventory cannot establish one.
+succeeded. The full sweep requires the pinned inventory fix for configured
+generic-lambda identities and explicit excluded-wrapper TU parsing. No initial
+pending baseline has been created, because a partial or failed inventory cannot
+establish one.
 
 Before bootstrap, integrate and retain the separately reviewed gate sidecar and
 its ready clauses. Its bindings need a reviewed update to actual configured
