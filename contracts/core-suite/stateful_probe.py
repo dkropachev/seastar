@@ -18,7 +18,8 @@ from cpp_contracts.inventory import inventory
 from cpp_contracts.lifetime import extract_lifetime
 
 ROOT = Path(__file__).resolve().parents[2]
-HEADERS = {"gate": "include/seastar/core/gate.hh", "semaphore": "include/seastar/core/semaphore.hh"}
+HEADERS = {"gate": "include/seastar/core/gate.hh", "semaphore": "include/seastar/core/semaphore.hh",
+           "defer": "include/seastar/util/defer.hh"}
 
 
 def sha(path):

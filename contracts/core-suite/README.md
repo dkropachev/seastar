@@ -142,3 +142,55 @@ or semaphore proof requirements. No clause was weakened, source body replaced,
 class intrinsic introduced or unproved internal callee assumed. Actual positive
 source components, nonvacuous state outcomes, independent MIR correspondence,
 negative fixtures and all remaining core semantic areas are still mandatory.
+
+## Original deferred-action cleanup component
+
+`fixtures/deferred.cc` calls the original included
+`seastar::deferred_action<core_suite::CountAction>` for normal destruction,
+cancellation, move and exceptional unwinding. The supplied callback only records
+an invocation. Its constructor/move/destructor bodies are also actual source;
+no implementation of the Seastar guard is copied. The adjacent sidecar has four
+ready postconditions (1, 0, 1, 1 callbacks respectively), with the callback's four
+methods still pending.
+
+`component_probe.py prepare` derives the caller translation unit from issue 7's
+real configured `defer.hh` header-check context. It retains the exact original
+include-only probe, arguments and header hash, replaces only the input with the
+tracked caller, removes the output artifact and relocates generated/cooked
+read-only paths. `inspect` uses the shared inventory, explicit
+`selected_definitions`, annotation and lifetime APIs. Its selection is made from
+actual source references, and each admitted definition records the specialized
+native USR and canonical template source ID. No pattern or type spelling supplies
+missing lifecycle calls. Run each step with a fresh output directory:
+
+```
+python3 contracts/core-suite/component_probe.py prepare \
+  --output /source/build/core-suite/defer-context-002
+python3 contracts/core-suite/component_probe.py inspect \
+  --context /source/build/core-suite/defer-context-002 \
+  --output /source/build/core-suite/defer-inspection-002 --refresh-bindings
+python3 contracts/core-suite/component_probe.py observe \
+  --context /source/build/core-suite/defer-context-002 \
+  --output /source/build/core-suite/defer-native-002
+```
+
+Current bounded runs use accepted image
+`sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d`,
+2 CPUs, 4 GiB and a 120-second outer source/native limit. The actual configured
+C++23 Dev driver compiles and runs with ASan and UBSan. Observations are
+`normal=1,cancel=0,move=1,exceptional=1`; these are finite safe native traces,
+not source-model or MIR proofs.
+
+The current published lifetime rules reject the selected original constructor,
+move and cancel bodies as templates. Root callers also stop because the actual
+user-defined destructor is outside annotation scope and automatic destruction
+is not an inventoried CallExpr reference. A shared authoritative lifecycle
+producer and generic lifetime rules are required. The recipe never infers the
+destructor from a class name, fabricates a destructor call or substitutes a
+handwritten cleanup body. No positive Seastar cleanup theorem has passed;
+proof/MIR checks were not invoked. All reports remain unproved.
+
+[`source-obligations.md`](source-obligations.md) records the actual original
+source bodies and state/dependency obligations for every required issue 12 area.
+It is an incomplete source plan; it supplies neither axioms nor an accepted
+suite manifest. Gate clauses and original Seastar headers remain unchanged.
