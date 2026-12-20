@@ -54,7 +54,9 @@ def syntax(args):
         raise ValueError("expected one original gate context")
     entry, = entries
     harness = ROOT / "contracts/executable-pilot/gate-harness.cc"
-    argv = [str(harness) if arg == entry["file"] else arg for arg in entry["arguments"]]
+    # The configured command requests an object. Syntax checking replaces that
+    # action; retaining -c makes Clang reject the unused flag under -Werror.
+    argv = [str(harness) if arg == entry["file"] else arg for arg in entry["arguments"] if arg != "-c"]
     argv += ["-fsyntax-only"]
     before = stateful_probe.sha(harness)
     with (output / "compiler.log").open("w") as log:
