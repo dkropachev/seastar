@@ -33,7 +33,7 @@ def main(args):
         raise ValueError('immutable accepted image configuration differs')
     write('image-inspect.json', image)
     container_output = Path('/source')/output.relative_to(ROOT)
-    bound = 600 if args.command in ('source-components', 'negative-component') else 120
+    bound = 600 if args.command in ('source-components', 'negative-component', 'highlevel-components') else 120
     command = ['docker', 'create', '--name', args.name, '--cpus=2', '--memory=4g',
         '--pids-limit=1024', '--network=none', '--user=1003:1003',
         '-e', 'PYTHONPATH=/workspace', '-e', 'PYTHONDONTWRITEBYTECODE=1',
@@ -124,7 +124,7 @@ def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('source-components', 'observe', 'refresh-bindings', 'cancellation-annotations', 'negative-component'))
+    parser.add_argument('command', choices=('source-components', 'observe', 'refresh-bindings', 'cancellation-annotations', 'negative-component', 'highlevel-components'))
     parser.add_argument('--tooling', type=Path, required=True)
     parser.add_argument('--positive', type=Path)
     parser.add_argument('--configured-build', type=Path, required=True)
