@@ -99,9 +99,9 @@ def inspect(args):
 def source_components(args):
     """Check original callers through public component APIs, never full verify.
 
-    The shared high-level verifier does not yet transport lifecycle-owner and
-    full receipt sinks. This explicit development recipe preserves that gap.
-    It cannot satisfy run_suite or produce a proved source/executable outcome.
+    This historical low-level recipe remains available for reproducing its
+    source-only results. highlevel-components uses the installed evidence API.
+    Neither source-only route can satisfy run_suite.
     """
     from cpp_contracts.ir import validate_lifecycle_capture_receipt, validate_builtin_capture_receipt
     from cpp_contracts.ir.schema import walk_nodes
@@ -239,6 +239,28 @@ def source_components(args):
                       'checked_original_callers': len(rows)}))
 
 
+def highlevel_components(args):
+    """Assess all original callers with installed producer-evidence transport."""
+    from cleanup_assessment import assess_original, summarize
+    from cpp_contracts.verification import ProofTools
+    context, source = inputs(args)
+    output = fresh(args.output)  # the shared driver creates its own fresh directory
+    tools = ProofTools(Path('/opt/rattle/rattle'), Path('/usr/local/bin/antt'),
+                       Path('/usr/local/bin/antt-core'), Path('/usr/local/bin/bazel'), timeout=120)
+    report = assess_original(source, output, tools, profile=context['profile'])
+    ir = json.loads((output/'input-ir.json').read_text())
+    contracts = json.loads((output/'input-contracts.json').read_text())
+    summary = summarize(report, ir, contracts, profile=context['profile'])
+    summary.update(source_revision=ir['source_revision'], source_dirty=ir['source_dirty'],
+                   context=context, shared_report='report.json')
+    inputs(args)
+    write(output/'cleanup-summary.json', summary)
+    print(json.dumps({'status': summary['status'], 'component_checks': summary['component_checks'],
+                      'body_census': summary['body_census']}))
+    if summary['component_checks'] != 'checked':
+        raise RuntimeError('original cleanup assessment incomplete; retained shared report and scope diagnostics')
+
+
 def observe(args):
     context, _ = inputs(args)
     output = fresh(args.output); output.mkdir(parents=True)
@@ -272,7 +294,7 @@ if __name__ == '__main__':
     p.add_argument('--configured-build', type=Path, default=Path('/configured'))
     p.add_argument('--configured-include', type=Path, default=Path('/configured-include'))
     p.add_argument('--output', type=Path, required=True)
-    for name in ('inspect', 'observe', 'source-components', 'negative-component'):
+    for name in ('inspect', 'observe', 'source-components', 'negative-component', 'highlevel-components'):
         p = commands.add_parser(name)
         p.add_argument('--context', type=Path, required=True)
         p.add_argument('--environment', type=Path, default=Path('/workspace/environment'))
@@ -283,4 +305,4 @@ if __name__ == '__main__':
             p.add_argument('--refresh-bindings', action='store_true')
             p.add_argument('--annotate', action='store_true')
     args = parser.parse_args()
-    {'prepare': prepare, 'inspect': inspect, 'observe': observe, 'source-components': source_components, 'negative-component': source_components}[args.command](args)
+    {'prepare': prepare, 'inspect': inspect, 'observe': observe, 'source-components': source_components, 'negative-component': source_components, 'highlevel-components': highlevel_components}[args.command](args)

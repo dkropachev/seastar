@@ -76,7 +76,7 @@ Internal constructor, callback and destructor bodies remain part of the closure.
 
 ## Source assessment
 
-The planned `component_probe.py` integration creates a fresh installed
+The `component_probe.py highlevel-components` command creates a fresh installed
 collector and strategy for each invocation:
 
 ```python
@@ -133,9 +133,9 @@ compiler adequacy or complete cleanup acceptance.
 
 Native result-return-unwind acceptance remains false. Source preservation,
 executable/process/ABI composition, meaningful source/body/model negatives and
-input invalidation remain required. Fresh high-level assessment of all four
-original callers is still planned; existing source-only receipts keep their
-original scope.
+input invalidation remain required. The high-level four-caller command has pure policy/dispatch tests but has not
+yet run source collection or proof checks; existing source-only receipts keep
+their original scope.
 
 [Source obligations](source-obligations.md) and
 [cancellation obligations](cancellation-obligations.md) retain all seven required
@@ -146,3 +146,8 @@ and destruction. Virtual/root-record, nested optional/promise, container/callbac
 frame and scheduler semantics need actual original closures. Complete profiles,
 trust, backlog, real negatives, input invalidation and CLI/CI integration remain
 required. Progress premises and checks stay separate from safety.
+
+[The twelve-body obligation inventory](cleanup-body-obligations.md) distinguishes
+the four selected caller statements, four pending CountAction method contracts
+and four supporting original guard bodies. It records the actual borrowed
+pointer, machine-arithmetic, alias, member and cleanup relations still needed.

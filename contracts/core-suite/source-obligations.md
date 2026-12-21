@@ -42,3 +42,46 @@ profile/trust/dependency/backlog reports. Progress stays separate: scheduler
 fairness, eventual delivery, producer completion and cancellation cooperation
 need explicit premises and checked obligations. No eventual completion follows
 from the planned safety statements or finite native runs.
+
+## Complete acceptance candidates by semantic area
+
+The following are source-faithful candidates, not accepted cases or new
+preconditions. Each must use the actual original closure, typed receiver and
+full machine/environmental domain. A diagnostic, getter or generic fixture
+cannot satisfy the corresponding area.
+
+| Area | Actual source candidates and nonvacuous cases | Required negative and dependency obligations |
+| --- | --- | --- |
+| Gate | Original `try_enter` when open and when stopped; `close` at zero and outstanding count; `leave` fulfilling the stopped promise on the last request; actual holder moves and destruction. Preserve the ready shard/count clauses exactly. | Wrong branch/count/promise ordering must fail. Nested optional/promise, root-record/virtual lifetime, holder cleanup and shard model semantics need complete original bodies. Machine wrap versus mathematical accounting remains an explicit obligation, not a confirmed bug or an implicit stronger entry condition. |
+| Semaphore | Actual `try_wait` with sufficient and insufficient units, zero-unit requests and nonempty FIFO; `signal` servicing multiple front waiters and retaining a blocked front; `consume` entering negative count; broken/failure/cancellation paths. | Incorrect counter conversions, overtaking, lost/double completion and missing timer/abort cleanup must fail. Real signed/unsigned machine arithmetic, concrete exception-factory specialization, abortable FIFO node lifetimes and promise completion remain required. A fixed loop cutoff cannot establish arbitrary FIFO behavior under the unchanged domain. |
+| Cancellation | Original request and subscription bodies for repeated requests, existing and removed subscriptions, moves, explicit/default exceptions, recursive requests and callbacks that unlink or destroy subscriptions. | Missing flag/unlink updates, callback-before-flag ordering and broken move/node transfer must fail. Complete intrusive-list/callback/optional/exception-pointer and native lifecycle closures are required. A destroyed subscription or source cannot be read in a postcondition. Callback termination and operation cooperation remain separate progress premises. |
+| Future completion | Original `get_future`, `set_value`, state `set`, `make_ready` and move/destruction in actual Seastar promise/future objects. Include live/destroyed future linkage, local/remote stored state, continuation task transfer and value/error/broken-promise alternatives. | Wrong tag/member lifetime, duplicate completion, stale promise link and lost continuation must fail. The actual union, placement construction, typed values, exceptions, allocation and task/scheduler closure cannot become state-machine axioms. An entry-domain assertion must be exposed, not silently assumed. |
+| Cleanup | All four original callers and all twelve bodies in `cleanup-body-obligations.md`; extend to actual owning captures, nested/partial construction and returned-object cleanup without replacing the guard. | Wrong cancellation/source flag, missing/double/reordered member destruction, wrong postcondition and source/model mutations must fail with the required source/MIR evidence. Current callback storage is borrowed; its empty allocation conjunction is not heap ownership acceptance. Native result-return-unwind adequacy remains false. |
+| Coroutine lifetimes | An original complete Seastar coroutine invocation using actual promise, get-return-object, initial/final suspension, awaiter, exception, resume and destroy paths. Exercise both ready and suspending awaits and destruction while suspended. | Missing parameter/promise/member cleanup, premature frame destruction and use after destroy must fail in checked models. The complete expanded CoroutineBodyStmt and actual frame/task/scheduler closure remain required; separately checked handle/Awaiter primitives do not establish the frame. |
+| Shard ownership | Original `foreign_ptr::destroy_on` for null, local and remote owners; actual `destroy` background failure handling, move/reset/destruction and `smp::submit_to` lambda lifetime. Retain full owner CPU and pointer domains. | Wrong destination CPU, sender-side resource destruction, missing remote reset or capture cleanup and failed delivery leaks must fail. The actual remote lambda explicitly clears `v` on the owner; its later sender-side destruction is a different event. TLS shard state, messages, futures, failure cleanup and scheduler closure need genuine semantics. Valid CPU/domain obligations must remain explicit. |
+
+### Canonical anchors already retained
+
+These bindings come from the existing adjacent sidecars. They are historical
+source anchors pending a fresh current-context join, not newly checked bodies.
+Semaphore IDs identify template-pattern declarations and do not select a
+concrete instantiated method.
+
+| Body | Retained canonical source identity |
+| --- | --- |
+| `gate::try_enter`, line 112 | `clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788` |
+| `gate::leave`, line 132 | `clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613` |
+| `gate::close`, line 157 | `clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c` |
+| `basic_semaphore::try_wait`, line 453 | `clang:b1ecd659aa0034862bba9cf55b92d55906870fbbbf7e0729fe69ef7b615d1800` |
+| `basic_semaphore::wake_waiters`, line 239 | `clang:0dfc276e5a429faa84e1076f8fbc22a18d798023cc2f19c0831c4f3f20875098` |
+| `basic_semaphore::signal`, line 420 | `clang:d62cb8d0f8ac52255eacfa424f4a197a635ca8553a60e724086110dcef0f57b5` |
+| `abort_source::subscription::on_abort`, line 90 | `clang:d9af9b536989c5b6a27b2aa7af1d45e2640a0affe8e09ed7f0fdcfb660e29421` |
+| `abort_source::do_request_abort`, line 127 | `clang:afdbb1d10c60d28ec7a7b35ef65cdf240331f4093e29d79114c297038baa8cbd` |
+
+The future, full-coroutine and shard candidates above do not yet have a fresh
+selected concrete canonical closure in this suite. Their source anchors remain
+locations to resolve through the shared producer, not invented canonical IDs.
+All source-backed candidate bodies and unresolved dependencies must remain in
+the eventual report. Every selected profile needs its own fresh evidence, while
+unexamined profiles remain visible. Source/contract/dependency/model/toolchain
+mutations must invalidate applicable evidence rather than reuse old reports.

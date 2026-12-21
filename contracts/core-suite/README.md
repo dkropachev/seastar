@@ -262,3 +262,20 @@ area or become internal body axioms.
 callers and the complete twelve-body input closure. It records the move-only
 conditional result and global incomplete status, alongside the remaining
 compiler-adequacy, source-preservation and full-suite obligations.
+
+The `component_probe.py highlevel-components` command invokes the installed
+source-contract assessor with all four original callers, explicit native owner
+selection and a fresh `LifetimeEvidence` collector. It retains the full shared
+report, source evidence and all twelve bodies. Its consumer summary remains
+unproved, retains pending annotations and unexamined profiles, and fails on
+missing/unsupported checks or scope changes. The existing low-level recipes and
+receipts remain available. The new command has pure policy/dispatch tests; its
+actual source collection and proof checks have not run.
+
+```
+PYTHONPATH=/workspace:contracts/core-suite python3 -B -m unittest test_cleanup_assessment
+```
+
+These tests use mocked dispatch and synthetic status records. They invoke no
+compiler, collector or proof tool. [The body inventory](cleanup-body-obligations.md)
+lists the exact twelve original identities and their remaining obligations.
