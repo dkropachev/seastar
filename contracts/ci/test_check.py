@@ -417,6 +417,10 @@ class RuntimeBoundaryTests(unittest.TestCase):
     def test_lost_create_response_recovers_only_exact_owned_nonce_and_retains_terminal(
         self,
     ):
+        CHECK.save(
+            self.output / "status.json",
+            {"state": "running", "proof_status": "unproved"},
+        )
         responses = [
             (self.cid + "\n").encode(),
             json.dumps([self.record()]).encode(),
@@ -426,6 +430,15 @@ class RuntimeBoundaryTests(unittest.TestCase):
         with patch.object(CHECK, "call", side_effect=responses) as command:
             CHECK.recover(self.output)
         self.assertFalse((self.output / "container.id").exists())
+        self.assertEqual(
+            json.loads((self.output / "status.json").read_text())["state"], "incomplete"
+        )
+        self.assertEqual(
+            json.loads((self.output / "status-before-recovery.json").read_text())[
+                "state"
+            ],
+            "running",
+        )
         self.assertEqual(
             command.call_args_list[2].args[0], ["docker", "rm", "--force", self.cid]
         )

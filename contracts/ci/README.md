@@ -24,7 +24,7 @@ The trusted PR base must already contain both:
 Neither file is fabricated or supplied by this preparation. The current accepted
 fork base `da72266558b02952529d5996e34ad81669b76a6c` contains neither. Missing
 records fail before image pull or configuration, with a tool/input error. The
-pending full272-context owner7 run is not read, copied or treated as accepted.
+pending full 272-context owner7 run is not read, copied or treated as accepted.
 The public recipe reference is fork commit
 `c8600236fe3e62fadd5b87c47b3183c3ff99f82f`; its configuration/header/selection
 files must be present and identified in the eventual trusted base.
@@ -102,17 +102,17 @@ selection/configuration/header receipts, not from a partial scan or the PR head.
 
 ## Runtime and output limits
 
-The proposed job has a finite330-minute outer bound,1200-second image pull and
-18000-second container envelope. Cooking is limited to1800seconds; each CMake and
-generated-dependency command to180seconds; fresh CLI checking to15000seconds.
-It uses2 CPUs/12 GiB/no additional swap and two CMake build jobs. Host and
-container resource preflights reuse the pinned tooling checks. The host's50 GiB
-storage guard is a lower bound, not a measured full272-context capacity claim.
-The image alone is about13.94GB before compressed/extraction overhead.
+The proposed job has a finite 330-minute outer bound, 1200-second image pull and
+18,000-second container envelope. Cooking is limited to 1,800 seconds; each CMake and
+generated-dependency command to 180 seconds; fresh CLI checking to 15,000 seconds.
+It uses 2 CPUs, 12 GiB and no additional swap and two CMake build jobs. Host and
+container resource preflights reuse the pinned tooling checks. The host's 50 GiB
+storage guard is a lower bound, not a measured full 272-context capacity claim.
+The image alone is about 13.94 GB before compressed/extraction overhead.
 
 **Full-profile memory and total runtime are not validated by these static tests.**
 The current single-JSON CLI/API and accepted-image environment may not fit the
-whole profile within12 GiB or this job deadline. Owner7 is developing durable
+whole profile within 12 GiB or this job deadline. Owner7 is developing durable
 full-profile consumption; it is not imported here. After the complete selected
 profile/audit is accepted, measure actual compatible consumer memory, retained
 report size and whole-profile cost. Review any required consumer/budget change
@@ -126,7 +126,7 @@ zero OOM kills is not a future capacity guarantee. Cleanup resolves only this
 run's random nonce plus exact container name and retains terminal identity and
 resource limits. Daemon errors or ambiguous/foreign resources do not count as
 successful absence. Outputs and ordinary CLI `check/run.json` are fresh; failures
-and interruptions retain non-success state. Artifacts are kept14days including
+and interruptions retain non-success state. Artifacts are kept 14 days including
 failures, with no successful-result cache and no baseline/proof reuse.
 
 ## Later actual fork validation matrix
