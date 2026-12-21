@@ -58,12 +58,18 @@ def main(args):
     if args.command == 'refresh-bindings':
         sidecar = ROOT/'contracts/core-suite/fixtures/deferred.cc.contracts.hpp'
         mounts.append((sidecar, '/source/contracts/core-suite/fixtures/deferred.cc.contracts.hpp', 'rw'))
+    if args.command == 'cancellation-annotations':
+        mounts.append((ROOT/'include/seastar/core', '/source/include/seastar/core', 'rw'))
+        mounts.append((args.configured_build.resolve().parent/'include', '/configured-include', 'ro'))
     for host, target, access in mounts:
         command += ['-v', str(host)+':'+target+':'+access]
     recipe = ['component_probe.py', 'inspect' if args.command == 'refresh-bindings' else args.command, '--context', '/source/'+str(args.context.relative_to(ROOT)),
               '--output', str(container_output/'result')]
     if args.command == 'refresh-bindings': recipe.append('--refresh-bindings')
-    code = 'import signal,sys,runpy; signal.alarm('+str(bound)+'); sys.path.insert(0,"/source/contracts/core-suite"); sys.argv='+repr(recipe)+'; runpy.run_path("/source/contracts/core-suite/component_probe.py",run_name="__main__")'
+    script = 'component_probe.py'
+    if args.command == 'cancellation-annotations':
+        script = 'cancellation_probe.py'; recipe = [script, '--output', str(container_output/'result')]
+    code = 'import signal,sys,runpy; signal.alarm('+str(bound)+'); sys.path.insert(0,"/source/contracts/core-suite"); sys.argv='+repr(recipe)+'; runpy.run_path("/source/contracts/core-suite/'+script+'",run_name="__main__")'
     command += ['-w', '/source', IMAGE, 'python3', '-c', code]
     receipt = {'kind': 'bounded-component-runtime', 'expected_image': IMAGE, 'create_command': command,
         'source_revision': run(['git', '-C', ROOT, 'rev-parse', 'HEAD']).stdout.strip(),
@@ -102,7 +108,7 @@ def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('source-components', 'observe', 'refresh-bindings'))
+    parser.add_argument('command', choices=('source-components', 'observe', 'refresh-bindings', 'cancellation-annotations'))
     parser.add_argument('--tooling', type=Path, required=True)
     parser.add_argument('--configured-build', type=Path, required=True)
     parser.add_argument('--context', type=Path, required=True)
