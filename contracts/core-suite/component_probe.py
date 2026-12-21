@@ -109,9 +109,12 @@ def source_components(args):
     from cpp_contracts.verification import ProofTools, verification_input_fingerprint
     from cpp_contracts.verification.strategy import select_backend
     context, source = inputs(args)
+    negative = args.command == 'negative-component'
     output = fresh(args.output); output.mkdir(parents=True)
     options = dict(selected_profiles=[context['profile']], include_prefixes=[ENTRY])
     original = inventory(*source, **options)
+    if original['source_dirty'] is not negative:
+        raise ValueError('source dirty state differs from the declared annotation variant')
     typed = lint(original)
     write(output/'inventory.json', original); write(output/'contracts.json', typed)
     if typed['status'] != 'passed':
@@ -147,7 +150,7 @@ def source_components(args):
                         if not matches:
                             raise ValueError('builtin operation lacks its full validated receipt')
                         validate_builtin_capture_receipt(matches[0], descriptor=node['descriptor'])
-        if ir['source_revision'] != original['source_revision'] or ir['source_dirty'] is not False:
+        if ir['source_revision'] != original['source_revision'] or ir['source_dirty'] is not negative:
             raise ValueError('component recipe requires one clean, exact source revision')
         return ir, (lifecycle, builtin)
 
@@ -166,6 +169,9 @@ def source_components(args):
                 expected[function['id']] = cases; roots.append((profile, function, name))
     if len(roots) != 4:
         raise ValueError('all four unchanged original callers are required')
+    all_root_ids = [function['id'] for _, function, _ in roots]
+    if negative:
+        roots = [item for item in roots if item[2] == 'cleanup_normal']
     strategy = LifetimeStrategy(expected_outcomes=expected, builtin_targets=BUILTIN_TARGETS,
                                 builtin_receipts=[])
     rows = []
@@ -178,13 +184,30 @@ def source_components(args):
         manifest = select_backend(manifest, backend=tools.backend, semantics=ir['semantics'],
             project=project, proof_scope='source-contracts', input_fingerprint=verification_input_fingerprint(
                 ir, profile['id'], function['id'], contract, typed))
+        if negative:
+            current_encoding = json.loads((project/'specification/inputs/encoding.json').read_text())
+            positive_encoding = json.loads((args.positive/'cleanup_normal/specification/inputs/encoding.json').read_text())
+            for key in ('program', 'inputs', 'origins', 'root_bindings', 'call_bindings', 'allocations'):
+                if current_encoding[key] != positive_encoding[key]:
+                    raise ValueError('wrong-annotation fixture changed original Code or machine/environmental domain: '+key)
         checked = tools.check(project, manifest=manifest, proof_scope='source-contracts')
         row = dict(name=name, target_id=function['id'], source=function['owner'],
             contract=contract, expected_outcomes=expected[function['id']],
             dependencies=function['dependencies'], source_contracts=list(manifest.source_contracts),
             checks=checked['checks'], outcome='unproved')
+        if negative:
+            refused = checked['checks']['source_contract']
+            if refused['status'] != 'unproved' or refused.get('exit_code') != 1:
+                raise ValueError('wrong annotation did not receive an actual source-theorem refusal')
+            counterproject = strategy.generate_counterexample(ir, profile['id'], function['id'], contract,
+                typed, project, [], tools.antt_root)
+            witness = tools.check_counterexample(counterproject)
+            if witness['status'] != 'checked':
+                raise ValueError('typed wrong-postcondition counterevidence was not checked')
+            row.update(annotation_variant='cleanup_normal ensures result == 2',
+                model_counterevidence=witness, original_code_and_domains_equal=True)
         rows.append(row); write(output/'partial-source-results.json', rows)
-        if any(check['status'] != 'checked' for key, check in checked['checks'].items()
+        if not negative and any(check['status'] != 'checked' for key, check in checked['checks'].items()
                if key != 'ir_to_rattle_mir'):
             raise ValueError('actual source component check failed: '+name)
         print('checked source components: '+name, flush=True)
@@ -198,7 +221,9 @@ def source_components(args):
         raise ValueError('proof tool inputs changed during checking')
     inputs(args)
     result = dict(kind='actual-source-component-development', status='unproved',
-        proof_scope='source-components-only', source_revision=ir['source_revision'], source_dirty=False,
+        proof_scope='source-components-only', source_revision=ir['source_revision'], source_dirty=negative,
+        annotation_variant='wrong cleanup_normal result 2' if negative else 'original reviewed annotations',
+        all_original_root_ids=all_root_ids, annotation_sha256=sha(ROOT/(ENTRY+'.contracts.hpp')),
         context=context, selected_definitions=list(selected), native_lifecycle_owners=list(LIFECYCLE_OWNERS),
         builtin_targets=list(BUILTIN_TARGETS), external_assumptions=list(strategy.external_assumptions),
         strategy=strategy.identity(), targets=rows, full_ir_equal=True, fresh_full_receipts_distinct=True,
@@ -207,7 +232,8 @@ def source_components(args):
         progress='unproved; no eventual completion, cancellation or scheduling claim',
         artifact_hashes={str(path.relative_to(output)): sha(path) for path in sorted(output.rglob('*'))
                          if path.is_file() and 'proof-cache' not in path.parts},
-        note='Source component roots checked by AnTT and both kernels; this is not a full verifier or suite result.')
+        note=('Source-theorem refusal and typed model counterevidence only; no violated source certification.' if negative else
+              'Source component roots checked by AnTT and both kernels; this is not a full verifier or suite result.'))
     write(output/'report.json', result)
     print(json.dumps({'status': result['status'], 'source_revision': result['source_revision'],
                       'checked_original_callers': len(rows)}))
@@ -246,13 +272,15 @@ if __name__ == '__main__':
     p.add_argument('--configured-build', type=Path, default=Path('/configured'))
     p.add_argument('--configured-include', type=Path, default=Path('/configured-include'))
     p.add_argument('--output', type=Path, required=True)
-    for name in ('inspect', 'observe', 'source-components'):
+    for name in ('inspect', 'observe', 'source-components', 'negative-component'):
         p = commands.add_parser(name)
         p.add_argument('--context', type=Path, required=True)
         p.add_argument('--environment', type=Path, default=Path('/workspace/environment'))
         p.add_argument('--output', type=Path, required=True)
+        if name == 'negative-component':
+            p.add_argument('--positive', type=Path, required=True)
         if name == 'inspect':
             p.add_argument('--refresh-bindings', action='store_true')
             p.add_argument('--annotate', action='store_true')
     args = parser.parse_args()
-    {'prepare': prepare, 'inspect': inspect, 'observe': observe, 'source-components': source_components}[args.command](args)
+    {'prepare': prepare, 'inspect': inspect, 'observe': observe, 'source-components': source_components, 'negative-component': source_components}[args.command](args)

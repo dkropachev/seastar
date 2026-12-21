@@ -33,7 +33,7 @@ def main(args):
         raise ValueError('immutable accepted image configuration differs')
     write('image-inspect.json', image)
     container_output = Path('/source')/output.relative_to(ROOT)
-    bound = 600 if args.command == 'source-components' else 120
+    bound = 600 if args.command in ('source-components', 'negative-component') else 120
     command = ['docker', 'create', '--name', args.name, '--cpus=2', '--memory=4g',
         '--pids-limit=1024', '--network=none', '--user=1003:1003',
         '-e', 'PYTHONPATH=/workspace', '-e', 'PYTHONDONTWRITEBYTECODE=1',
@@ -61,11 +61,27 @@ def main(args):
     if args.command == 'cancellation-annotations':
         mounts.append((ROOT/'include/seastar/core', '/source/include/seastar/core', 'rw'))
         mounts.append((args.configured_build.resolve().parent/'include', '/configured-include', 'ro'))
+    if args.command == 'negative-component':
+        sys.path.insert(0, str(args.tooling.resolve()))
+        from cpp_contracts.contracts.sidecars import blocks
+        sidecar = ROOT/'contracts/core-suite/fixtures/deferred.cc.contracts.hpp'
+        lines = sidecar.read_text().splitlines(keepends=True)
+        selected = [block for block in blocks(sidecar) if any(a['text']=='target core_suite::cleanup_normal()' for a in block['annotations'])]
+        if len(selected)!=1: raise ValueError('wrong-annotation target is not unique')
+        ensures = [a for a in selected[0]['annotations'] if a['text']=='ensures result == 1']
+        if len(ensures)!=1: raise ValueError('reviewed annotation differs from the declared single mutation')
+        lines[ensures[0]['line']-1] = '//@ ensures result == 2\n'
+        variant = output/'annotation-variant.hpp'; variant.write_text(''.join(lines))
+        mounts.append((variant, '/source/contracts/core-suite/fixtures/deferred.cc.contracts.hpp', 'ro'))
     for host, target, access in mounts:
         command += ['-v', str(host)+':'+target+':'+access]
     recipe = ['component_probe.py', 'inspect' if args.command == 'refresh-bindings' else args.command, '--context', '/source/'+str(args.context.relative_to(ROOT)),
               '--output', str(container_output/'result')]
     if args.command == 'refresh-bindings': recipe.append('--refresh-bindings')
+    if args.command == 'negative-component':
+        positive = args.positive.resolve()
+        if not positive.is_relative_to(ROOT/'build'): raise ValueError('positive Code comparison must belong to original source build')
+        recipe += ['--positive', '/source/'+str(positive.relative_to(ROOT))]
     script = 'component_probe.py'
     if args.command == 'cancellation-annotations':
         script = 'cancellation_probe.py'; recipe = [script, '--output', str(container_output/'result')]
@@ -108,8 +124,9 @@ def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('source-components', 'observe', 'refresh-bindings', 'cancellation-annotations'))
+    parser.add_argument('command', choices=('source-components', 'observe', 'refresh-bindings', 'cancellation-annotations', 'negative-component'))
     parser.add_argument('--tooling', type=Path, required=True)
+    parser.add_argument('--positive', type=Path)
     parser.add_argument('--configured-build', type=Path, required=True)
     parser.add_argument('--context', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
