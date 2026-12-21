@@ -28,10 +28,13 @@ never first-party axioms.
 The deferred-action caller's four ready statements are `normal == 1`,
 `cancel == 0`, `move == 1` and `exception == 1` callback invocations. They use the
 original included guard; the small supplied callback records invocation and is
-not a replacement implementation. Current shared extraction resolves constructor,
-move and cancel definitions but rejects the record/template/lifecycle boundary.
-Native ASan/UBSan observations are supplemental and are not a proof. No positive
-Seastar cleanup theorem has yet passed.
+not a replacement implementation. Published generic support now resolves the complete original four caller
+closures, including the actual native destructor and declared Clang move builtin.
+Fresh source components check four contracts/safety/cleanup/exact-outcome groups;
+their global/source outcomes remain unproved without independent MIR. Native
+ASan/UBSan observations stay supplemental, and native return-unwind acceptance
+remains false. The separate 22-entry cancellation sidecar remains wholly pending;
+see `cancellation-obligations.md`.
 
 All areas still require positive nonvacuous source outcomes, independent MIR,
 checked real negative evidence, body/contract/model/input invalidation and full

@@ -1,6 +1,6 @@
 # Core source proof suite development
 
-This branch adds one actual-source integration probe. It does not deliver the
+This branch adds actual-source integration probes and partial cleanup checks. It does not deliver the
 core suite required by cpp-contracts issue 12. Gate closure/accounting,
 semaphore accounting, cancellation, future completion, cleanup, coroutine
 lifetimes and shard ownership still require actual checked source proofs.
@@ -126,9 +126,9 @@ associated declarations. Configured bindings now describe the selected actual
 C++23 Dev context; the earlier standalone smoke recipe has different compilation
 inputs and is not evidence for these configured bindings.
 
-Fresh actual inspections found 41 gate and 77 semaphore canonical functions,
-with annotation lint passing in both headers. The current shared lifetime
-extractor supports none of these complete functions. Gate methods first stop at
+The original stateful checkpoint found 41 gate and 77 semaphore canonical
+functions, with annotation lint passing in both headers. That historical shared
+lifetime extractor supported none of those complete functions. Gate methods first stopped at
 the default member initializer on `gate.hh:76`; semaphore members stop at the
 missing template specialization rule. The generic adapter also still needs
 record subobject, virtual/object-layout, externally visible root-record,
@@ -181,16 +181,76 @@ C++23 Dev driver compiles and runs with ASan and UBSan. Observations are
 `normal=1,cancel=0,move=1,exceptional=1`; these are finite safe native traces,
 not source-model or MIR proofs.
 
-The current published lifetime rules reject the selected original constructor,
-move and cancel bodies as templates. Root callers also stop because the actual
-user-defined destructor is outside annotation scope and automatic destruction
-is not an inventoried CallExpr reference. A shared authoritative lifecycle
-producer and generic lifetime rules are required. The recipe never infers the
-destructor from a class name, fabricates a destructor call or substitutes a
-handwritten cleanup body. No positive Seastar cleanup theorem has passed;
-proof/MIR checks were not invoked. All reports remain unproved.
+That first cleanup checkpoint rejected the original constructor/move/cancel
+specializations and automatic destructor admission. Published generic producer
+and lifetime support now resolves the original instantiated user destructor,
+callback bodies and Clang's reference builtin without a copied body, class-name
+intrinsic or internal callee axiom. The original checkpoint remains historical;
+the fresh source-component milestone below supersedes its support boundary.
 
 [`source-obligations.md`](source-obligations.md) records the actual original
 source bodies and state/dependency obligations for every required issue 12 area.
 It is an incomplete source plan; it supplies neither axioms nor an accepted
 suite manifest. Gate clauses and original Seastar headers remain unchanged.
+
+
+## Attested source-component milestone
+
+The actual included Seastar cleanup callers now have checked source components.
+A fresh run on exact clean source revision `a090d791793d673c120dcd3752747ddc59c6476d`
+checked all four original caller contracts, safety, ownership-cleanup and exact
+outcomes with AnTT and both kernels. The original normal/cancel/move/exception
+outcomes are 1/0/1/1; exception-storage success and every nonzero failure choice
+remain in their original domain. Initial/final semantic IR is exactly equal,
+and both full native lifecycle and builtin receipts are retained and validated.
+The declared Clang move-builtin, scalar allocation and exception-unwind model
+boundaries remain explicit. This is SOURCE ONLY: globally unproved, independent
+MIR not run, native return-unwind acceptance false, and no full suite result.
+
+The runner pins immutable accepted image configuration 7702 and retains actual
+created/running/terminal CID, image, PID and resource inspections. These new
+receipts do not retroactively attest earlier owner10 tag-only runs or repair
+those runs' unknown source Git provenance. Historical results keep those limits.
+The shared high-level strategy evidence transport still needs its native
+lifecycle owner/full-receipt integration; this development component recipe
+cannot stand in for full `verification.verify` or `run_suite`.
+
+
+Run from the host with committed source/annotations and current published tooling:
+
+```
+python3 contracts/core-suite/run_bounded.py source-components \
+  --tooling /path/to/cpp-contracts-issue-12 \
+  --configured-build /path/to/cpp-contracts-issue-7-seastar/build \
+  --context build/core-suite/defer-context-002 \
+  --output build/core-suite/defer-source-attested-001 \
+  --name cpp-contracts-issue-12-defer-source-attested-001
+```
+
+The helper mounts the original source read-only, an isolated fresh output
+subdirectory, read-only tooling/configured dependencies and exact Git object
+stores. It enforces 2 CPUs/4 GiB, 120 seconds per checker and a finite 600-second
+source-component job bound. Created/running/terminal inspections, immutable image
+identity, commands and exact container cleanup stay beside the result. New run
+outputs and names must be fresh. It runs neither MIR nor a process theorem.
+
+`negative-component` takes `--positive <prior-result-directory>` for a strict
+original program/domain comparison. It mounts an isolated annotation file that
+changes only `cleanup_normal`'s postcondition from 1 to 2. The container reports
+`source_dirty=true` for that declared variant; the working tree stays unchanged.
+The fresh negative received actual AnTT refusal and a separately checked typed
+model counterexample from AnTT and both kernels. Original full Code, origins,
+inputs, bindings and allocations match the positive. Its global/source outcome
+is still unproved, with no `violated` certification or MIR claim.
+
+## Pending original cancellation annotations
+
+The original configured `abort_source.hh` now has an adjacent 22-entry sidecar,
+all pending. Four constructors have partial `_aborted` field postconditions and
+three queries carry pure typing markers. Shared typing and declaration syntax
+pass; no cancellation theorem or opaque predicate was introduced. The full
+callback/list/exception/lifetime/ownership effects remain obligations in
+[`cancellation-obligations.md`](cancellation-obligations.md). Reentrant callbacks
+and subscription self-destruction prohibit an unconditional post-callback field
+observation. Pending partial clauses cannot fulfill the required cancellation
+area or become internal body axioms.
