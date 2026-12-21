@@ -1,0 +1,539 @@
+"""Git/policy/transport tests only: no compiler, inventory or proof execution."""
+
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+HERE = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location("annotation_ci", HERE / "check.py")
+CHECK = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CHECK)
+TOOLKIT = Path(os.environ.get("CPP_CONTRACTS_TOOLKIT", "/toolkit"))
+
+
+def sha(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+class PolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.source = Path(self.temporary.name)
+
+    def git(self, *arguments):
+        return subprocess.check_output(
+            [
+                "git",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "user.name=CI unit fixture",
+                "-c",
+                "user.email=ci@example.invalid",
+                "-C",
+                str(self.source),
+                *arguments,
+            ],
+            text=True,
+            stderr=subprocess.STDOUT,
+        ).strip()
+
+    def write(self, name, value):
+        path = self.source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(value)
+
+    def fixture(self, *, missing_baseline=False):
+        # These deliberately synthetic records test Git trust and routing only.
+        # They are never inventoried, bootstrapped into Seastar, or proof inputs.
+        if not (TOOLKIT / "environment/profiles.json").is_file():
+            raise RuntimeError(
+                "set CPP_CONTRACTS_TOOLKIT to the pinned tooling checkout for these tests"
+            )
+        self.git("init", "-q")
+        self.write(".gitignore", "build/\n")
+        for name in [
+            *CHECK.RECIPES,
+            "CMakeLists.txt",
+            "configure.py",
+            "cooking_recipe.cmake",
+            "cmake/CheckHeaders.cmake",
+            "include/seastar/unit.hh",
+        ]:
+            self.write(name, "// unit-only original bytes\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Unit-only source provenance")
+        origin = self.git("rev-parse", "HEAD")
+        definitions = json.loads((TOOLKIT / "environment/profiles.json").read_text())
+        profiles = [
+            {
+                "id": f"{dialect}-{mode}",
+                "status": "inventoried"
+                if dialect == "c++23" and mode == "dev"
+                else "unexamined",
+            }
+            for dialect in definitions["dialects"]
+            for mode in definitions["modes"]
+        ]
+        baseline = {
+            "schema_version": 1,
+            "kind": "annotation-baseline",
+            "source_revision": origin,
+            "synchronization": {"revision": origin},
+            "profile_definitions": definitions,
+            "profiles": profiles,
+            "scope": {
+                "include_prefixes": ["include", "src"],
+                "exclude_prefixes": ["include/seastar/testing", "src/testing"],
+                "parse_excluded_translation_units": True,
+            },
+            "functions": [],
+        }
+        baseline["baseline_fingerprint"] = CHECK.digest(baseline)
+        if not missing_baseline:
+            self.write(CHECK.BASELINE, json.dumps(baseline))
+        config_files = [
+            "CMakeLists.txt",
+            "configure.py",
+            "cooking_recipe.cmake",
+            "cmake/CheckHeaders.cmake",
+        ]
+        audit = {
+            "schema_version": 1,
+            "kind": "annotation-ci-contexts",
+            "baseline_fingerprint": baseline["baseline_fingerprint"],
+            "source_revision": origin,
+            "toolkit_revision": CHECK.TOOLKIT,
+            "toolchain_lock_sha256": sha(
+                (TOOLKIT / "environment/toolchain.lock.json").read_bytes()
+            ),
+            "profile_definitions_fingerprint": CHECK.digest(definitions),
+            "recipe_files": {
+                n: sha((self.source / n).read_bytes()) for n in CHECK.RECIPES
+            },
+            "configuration_files": {
+                n: sha((self.source / n).read_bytes()) for n in config_files
+            },
+            "profiles": {
+                "c++23-dev": {
+                    "selected_contexts": [self.context()],
+                    "headers": {
+                        "include/seastar/unit.hh": sha(
+                            (self.source / "include/seastar/unit.hh").read_bytes()
+                        )
+                    },
+                }
+            },
+        }
+        self.write(CHECK.CONTEXTS, json.dumps(audit))
+        self.git("add", ".")
+        self.git("commit", "-qm", "Unit-only reviewed backlog and context record")
+        base = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "unit-proposal")
+        self.write(
+            CHECK.BASELINE, json.dumps({"kind": "attempted PR-head policy reset"})
+        )
+        self.write("CMakeLists.txt", "// changed configuration must be assessed\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Unit proposal cannot reset the trusted baseline")
+        head = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", base)
+        self.git("merge", "--no-ff", "-qm", "Unit PR merge", head)
+        event = {
+            "repository": {"full_name": "dkropachev/seastar"},
+            "pull_request": {
+                "base": {
+                    "sha": base,
+                    "ref": "experiments/cpp-contracts",
+                    "repo": {"full_name": "dkropachev/seastar"},
+                },
+                "head": {"sha": head},
+            },
+        }
+        return event, baseline, audit
+
+    @staticmethod
+    def context():
+        return {
+            "file": "/source/src/unit.cc",
+            "directory": "/source/build/coverage/c++23-dev",
+            "output": "CMakeFiles/seastar.dir/src/unit.cc.o",
+            "arguments": ["clang++", "-std=gnu++23", "-c", "/source/src/unit.cc"],
+        }
+
+    def test_event_requires_exact_own_repo_merge_and_commit_parents(self):
+        event, _, _ = self.fixture()
+        self.assertEqual(
+            CHECK.event_base(self.source, event),
+            (
+                event["pull_request"]["base"]["sha"],
+                event["pull_request"]["head"]["sha"],
+            ),
+        )
+        for field in ("repository", "base", "head"):
+            changed = copy.deepcopy(event)
+            if field == "repository":
+                changed[field]["full_name"] = "scylladb/seastar"
+            elif field == "base":
+                changed["pull_request"]["base"]["ref"] = "master"
+            else:
+                changed["pull_request"]["head"]["sha"] = changed["pull_request"][
+                    "base"
+                ]["sha"]
+            with self.subTest(field=field), self.assertRaises(CHECK.GateError):
+                CHECK.event_base(self.source, changed)
+
+    def test_base_blobs_ignore_head_baseline_reset_and_record_configuration_changes(
+        self,
+    ):
+        event, baseline, _ = self.fixture()
+        output = self.source / "build/unit"
+        output.mkdir(parents=True)
+        plan = CHECK.prepare(self.source, TOOLKIT, event, output)
+        self.assertEqual(
+            plan["baseline"]["revision"], event["pull_request"]["base"]["sha"]
+        )
+        self.assertEqual(plan["selected_profiles"], ["c++23-dev"])
+        self.assertEqual(len(plan["unexamined_profiles"]), 5)
+        self.assertEqual(
+            plan["context_audit"]["baseline_fingerprint"],
+            baseline["baseline_fingerprint"],
+        )
+        self.assertEqual(plan["changed_configuration_files"], ["CMakeLists.txt"])
+        self.assertEqual(plan["proof_status"], "unproved")
+
+    def test_missing_trusted_baseline_fails_before_configuration_and_retains_error(
+        self,
+    ):
+        event, _, _ = self.fixture(missing_baseline=True)
+        event_path = self.source / "event.json"
+        event_path.write_text(json.dumps(event))
+        output = self.source / "build/unit"
+        argv = [
+            "check.py",
+            "prepare",
+            "--source",
+            str(self.source),
+            "--toolkit",
+            str(TOOLKIT),
+            "--event",
+            str(event_path),
+            "--output",
+            str(output),
+        ]
+        with (
+            patch.object(sys, "argv", argv),
+            patch.object(
+                CHECK, "execute", side_effect=AssertionError("must never configure")
+            ),
+        ):
+            self.assertEqual(CHECK.main(), 2)
+        self.assertEqual(
+            json.loads((output / "status.json").read_text())["state"], "tool-error"
+        )
+        self.assertFalse((output / "plan.json").exists())
+
+    def test_existing_output_is_not_reused_or_overwritten(self):
+        event, _, _ = self.fixture()
+        output = self.source / "build/unit"
+        output.mkdir(parents=True)
+        status = {"state": "completed", "exit_code": 0, "historical": True}
+        CHECK.save(output / "status.json", status)
+        event_path = self.source / "event.json"
+        event_path.write_text(json.dumps(event))
+        argv = [
+            "check.py",
+            "prepare",
+            "--source",
+            str(self.source),
+            "--toolkit",
+            str(TOOLKIT),
+            "--event",
+            str(event_path),
+            "--output",
+            str(output),
+        ]
+        with patch.object(sys, "argv", argv):
+            self.assertEqual(CHECK.main(), 2)
+        self.assertEqual(json.loads((output / "status.json").read_text()), status)
+
+    def test_required_profiles_and_scope_cannot_be_narrowed(self):
+        _, baseline, _ = self.fixture()
+        for change in (
+            lambda b: b["profiles"].pop(),
+            lambda b: b["scope"].update(include_prefixes=["src"]),
+            lambda b: b["profiles"][0].update(status="unsupported"),
+        ):
+            changed = copy.deepcopy(baseline)
+            change(changed)
+            with self.assertRaises(CHECK.GateError):
+                CHECK.selected_profiles(changed)
+
+    def test_argument_and_header_changes_are_assessed_without_dropping_old_contexts(
+        self,
+    ):
+        old = self.context()
+        previous = {
+            "selected_contexts": [old],
+            "headers": {"include/seastar/unit.hh": "old"},
+        }
+        new = copy.deepcopy(old)
+        new["arguments"].insert(1, "-DCURRENT_CONFIGURATION=1")
+        result = CHECK.assess_contexts(
+            previous, [new], {"include/seastar/unit.hh": "changed"}
+        )
+        self.assertEqual(len(result["changed_arguments"]), 1)
+        self.assertEqual(result["changed_headers"], ["include/seastar/unit.hh"])
+        self.assertIn("current inventory", result["assessment"])
+        for contexts, headers in (
+            ([], previous["headers"]),
+            ([new], {}),
+            ([new, new], previous["headers"]),
+        ):
+            with self.assertRaises(CHECK.GateError):
+                CHECK.assess_contexts(previous, contexts, headers)
+
+    def test_selection_keeps_all_library_header_contexts_and_records_exclusions(self):
+        self.fixture()
+        directory = self.source / "build/coverage/c++23-dev"
+        directory.mkdir(parents=True)
+        wrapper = directory / "checkheaders/include/seastar/unit.hh.cc"
+        commands = [
+            {
+                "file": str(self.source / "src/unit.cc"),
+                "directory": str(directory),
+                "output": "CMakeFiles/seastar.dir/src/unit.cc.o",
+                "arguments": ["clang++", "-std=gnu++23", "-c", "src/unit.cc"],
+            },
+            {
+                "file": str(wrapper),
+                "directory": str(directory),
+                "output": "CMakeFiles/checkheaders-seastar.dir/checkheaders/unit.cc.o",
+                "arguments": ["clang++", "-std=gnu++23", "-c", str(wrapper)],
+            },
+            {
+                "file": str(self.source / "src/testing/unit.cc"),
+                "directory": str(directory),
+                "output": "CMakeFiles/seastar_testing.dir/unit.cc.o",
+                "arguments": ["clang++", "-c", "src/testing/unit.cc"],
+            },
+        ]
+        CHECK.save(directory / "compile_commands.json", commands)
+        original = (directory / "compile_commands.json").read_bytes()
+        previous = {
+            "selected_contexts": [
+                CHECK.normalize_context(c, self.source) for c in commands[:2]
+            ],
+            "headers": {
+                "include/seastar/unit.hh": sha(
+                    (self.source / "include/seastar/unit.hh").read_bytes()
+                )
+            },
+        }
+        selected = CHECK.select_database(self.source, directory, previous)
+        self.assertEqual(len(json.loads(selected.read_text())), 2)
+        self.assertEqual(
+            wrapper.read_text(),
+            '#include "' + str(self.source / "include/seastar/unit.hh") + '"\n',
+        )
+        self.assertEqual((directory / "compile_commands.json").read_bytes(), original)
+        selection = json.loads((directory / "selection.json").read_text())
+        self.assertEqual(
+            [d["selection"] for d in selection["decisions"]],
+            ["selected", "selected", "excluded-testing-support-target"],
+        )
+        commands[1]["file"] = str(directory / "checkheaders/include/../../escape.hh.cc")
+        CHECK.save(directory / "compile_commands.json", commands)
+        with self.assertRaisesRegex(CHECK.GateError, "original source location"):
+            CHECK.select_database(self.source, directory, previous)
+
+    def test_baseline_context_and_tool_identity_mismatch_are_rejected_before_execution(
+        self,
+    ):
+        event, _, audit = self.fixture()
+        original_blob = CHECK.blob
+        for field in (
+            "baseline_fingerprint",
+            "toolkit_revision",
+            "profile_definitions_fingerprint",
+        ):
+            changed = copy.deepcopy(audit)
+            changed[field] = "wrong"
+
+            def substituted(source, base, name):
+                return (
+                    json.dumps(changed).encode()
+                    if name == CHECK.CONTEXTS
+                    else original_blob(source, base, name)
+                )
+
+            output = self.source / "build" / field
+            output.mkdir(parents=True)
+            with (
+                self.subTest(field=field),
+                patch.object(CHECK, "blob", side_effect=substituted),
+                self.assertRaisesRegex(CHECK.GateError, "identities differ"),
+            ):
+                CHECK.prepare(self.source, TOOLKIT, event, output)
+            self.assertFalse((output / "plan.json").exists())
+
+
+class RuntimeBoundaryTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.output = Path(self.temporary.name)
+        self.nonce = "a" * 32
+        self.cid = "b" * 64
+        CHECK.save(
+            self.output / "plan.json",
+            {"nonce": self.nonce, "container_name": "seastar-annotation-" + self.nonce},
+        )
+
+    def record(self):
+        return {
+            "Id": self.cid,
+            "Name": "/seastar-annotation-" + self.nonce,
+            "Image": CHECK.CONFIG,
+            "Config": {"Labels": {CHECK.LABEL: self.nonce}},
+            "HostConfig": {
+                "Memory": 12 * 1024**3,
+                "MemorySwap": 12 * 1024**3,
+                "NanoCpus": 2000000000,
+            },
+            "State": {"Running": False, "ExitCode": 0, "OOMKilled": False},
+        }
+
+    def test_lost_create_response_recovers_only_exact_owned_nonce_and_retains_terminal(
+        self,
+    ):
+        responses = [
+            (self.cid + "\n").encode(),
+            json.dumps([self.record()]).encode(),
+            b"",
+            b"",
+        ]
+        with patch.object(CHECK, "call", side_effect=responses) as command:
+            CHECK.recover(self.output)
+        self.assertFalse((self.output / "container.id").exists())
+        self.assertEqual(
+            command.call_args_list[2].args[0], ["docker", "rm", "--force", self.cid]
+        )
+        self.assertEqual(
+            json.loads((self.output / "cleanup.json").read_text())[
+                "exact_nonce_absent"
+            ],
+            True,
+        )
+        self.assertEqual(
+            json.loads((self.output / "container-terminal.json").read_text())["image"],
+            CHECK.CONFIG,
+        )
+
+    def test_foreign_and_ambiguous_containers_are_not_removed(self):
+        wrong = self.record()
+        wrong["Config"]["Labels"][CHECK.LABEL] = "foreign"
+        for responses in [
+            [(self.cid + "\n").encode(), json.dumps([wrong]).encode()],
+            [(self.cid + "\n" + "c" * 64 + "\n").encode()],
+        ]:
+            with (
+                self.subTest(responses=responses),
+                patch.object(CHECK, "call", side_effect=responses) as command,
+                self.assertRaises(CHECK.GateError),
+            ):
+                CHECK.recover(self.output)
+            self.assertTrue(all(c.args[0][1] != "rm" for c in command.call_args_list))
+
+    def test_daemon_failure_is_not_successful_absence(self):
+        with (
+            patch.object(
+                CHECK,
+                "call",
+                side_effect=subprocess.CalledProcessError(1, ["docker", "ps"]),
+            ),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            CHECK.recover(self.output)
+        self.assertFalse((self.output / "cleanup.json").exists())
+
+    def test_partial_or_failed_monitor_cannot_validate_positive_check(self):
+        CHECK.save(self.output / "status.json", {"state": "completed", "exit_code": 0})
+        CHECK.save(
+            self.output / "memory-monitor.json",
+            {
+                "errors": [],
+                "last_running": {"observed": True},
+                "max_oom_kill_events": 0,
+            },
+        )
+        (self.output / "container.id").write_text(self.cid)
+        for code in (1, 0):
+            CHECK.save(self.output / "watch-exit.json", {"exit_code": code})
+            with patch.object(
+                CHECK, "call", return_value=json.dumps([self.record()]).encode()
+            ):
+                if code:
+                    with self.assertRaises(CHECK.GateError):
+                        CHECK.finish(self.output)
+                else:
+                    CHECK.finish(self.output)
+        self.assertEqual(
+            json.loads((self.output / "validation.json").read_text())["proof_status"],
+            "unproved",
+        )
+
+    def test_workflow_pins_owner_image_tooling_and_shell_syntax(self):
+        text = (
+            HERE.parents[1] / ".github/workflows/contract-annotations.yml"
+        ).read_text()
+        for expected in (
+            CHECK.TOOLKIT,
+            CHECK.IMAGE,
+            CHECK.CONFIG,
+            "contents: read",
+            "persist-credentials: false",
+            "fetch-depth: 0",
+            "github.repository == 'dkropachev/seastar'",
+            "18000s docker start",
+            "--memory 12g --memory-swap 12g",
+        ):
+            self.assertIn(expected, text)
+        for absent in (
+            "pull_request_target",
+            "workflow_dispatch",
+            "secrets.",
+            "docker.sock",
+            "docker system prune",
+        ):
+            self.assertNotIn(absent, text)
+        blocks = []
+        for line in text.splitlines():
+            if line.strip() == "run: |":
+                blocks.append([])
+            elif (
+                blocks
+                and isinstance(blocks[-1], list)
+                and line.startswith("          ")
+            ):
+                blocks[-1].append(line[10:])
+            elif line.strip():
+                if blocks and isinstance(blocks[-1], list):
+                    blocks[-1] = "\n".join(blocks[-1])
+        for block in blocks:
+            script = "\n".join(block) if isinstance(block, list) else block
+            subprocess.run(["bash", "-n"], input=script, text=True, check=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

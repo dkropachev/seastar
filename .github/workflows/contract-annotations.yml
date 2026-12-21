@@ -1,0 +1,89 @@
+name: Source annotation policy
+
+on:
+  pull_request:
+    branches: [experiments/cpp-contracts]
+
+permissions:
+  contents: read
+
+jobs:
+  annotation-policy:
+    if: github.repository == 'dkropachev/seastar' && github.event.pull_request.base.repo.full_name == 'dkropachev/seastar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      CONTRACT_IMAGE: ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e
+      GATE_OUTPUT: source/build/contract-ci/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dkropachev/cpp-contracts
+          ref: 48d7c04132ecccc4e086d5a7c5dc28e599c125cd
+          path: toolkit
+          persist-credentials: false
+      - name: Require the trusted base backlog and complete context audit
+        run: |
+          # Fail before configuration if the reviewed baseline/audit is absent.
+          python3 source/contracts/ci/check.py prepare \
+            --source source --toolkit toolkit --event "$GITHUB_EVENT_PATH" \
+            --output "$GATE_OUTPUT"
+      - name: Require accepted resources and immutable public image
+        run: |
+          python3 toolkit/scripts/proof_resources.py host --output "$GATE_OUTPUT/host-resources.json"
+          timeout --kill-after=30s 1200s docker pull "$CONTRACT_IMAGE"
+          test "$(docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = \
+            'sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d'
+      - name: Check actual library and header contexts against the PR base
+        run: |
+          nonce=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["nonce"])' "$GATE_OUTPUT/plan.json")
+          name=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["container_name"])' "$GATE_OUTPUT/plan.json")
+          cid=$(docker create --name "$name" --label "io.cpp-contracts.annotation-ci=$nonce" \
+            --user "$(id -u):$(id -g)" --cpus 2 --memory 12g --memory-swap 12g --pids-limit 1024 \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/source,dst=/source" \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/toolkit,dst=/toolkit,readonly" \
+            --workdir /source --env HOME=/tmp/annotation-home \
+            --env PYTHONDONTWRITEBYTECODE=1 --env PYTHONPATH=/toolkit \
+            --env LIBCLANG_LIBRARY=/usr/local/lib64/libclang.so --env CMAKE_BUILD_PARALLEL_LEVEL=2 \
+            "$CONTRACT_IMAGE" sh -c 'mkdir -p "$HOME"; exec python3 contracts/ci/check.py execute --source /source --toolkit /toolkit --output "$1"' \
+            annotation-ci "/source/build/contract-ci/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
+          printf '%s\n' "$cid" > "$GATE_OUTPUT/container.id"
+          python3 source/contracts/ci/check.py watch --source source --toolkit toolkit --output "$GATE_OUTPUT" &
+          watcher=$!
+          stop_watch() {
+            kill -TERM "$watcher" 2>/dev/null || true
+            watch_code=0
+            wait "$watcher" || watch_code=$?
+            printf '{"exit_code":%s}\n' "$watch_code" > "$GATE_OUTPUT/watch-exit.json"
+          }
+          trap stop_watch EXIT
+          timeout --kill-after=30s 18000s docker start --attach "$cid" \
+            > "$GATE_OUTPUT/container.log" 2>&1
+          stop_watch
+          trap - EXIT
+          python3 source/contracts/ci/check.py finish --source source --output "$GATE_OUTPUT"
+      - name: Recover only this owned annotation container
+        if: always()
+        run: |
+          if [[ -f "$GATE_OUTPUT/plan.json" ]]; then
+            timeout --kill-after=10s 120s python3 source/contracts/ci/check.py recover \
+              --source source --output "$GATE_OUTPUT"
+          fi
+      - name: Retain current annotation records, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: annotation-policy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.GATE_OUTPUT }}
+            source/build/coverage/*/selection.json
+            source/build/coverage/*/compile_commands.json
+            source/build/coverage/*/library-compile_commands.json
+            source/build/coverage/*/CMakeCache.txt
+          retention-days: 14
+          if-no-files-found: warn
