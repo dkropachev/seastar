@@ -257,9 +257,8 @@ area or become internal body axioms.
 
 ## Planned high-level cleanup integration
 
-[The frozen static caller plan](highlevel-cleanup-plan.md) uses public installed
+[The high-level integration plan](highlevel-cleanup-plan.md) uses installed
 `LifetimeEvidence` and `checked_targets` while retaining all four original
-callers and the complete twelve-body input closure. It records the separate
-owner-10 move-only conditional full result without promoting it to this suite,
-compiler adequacy or the other semantic areas. No runtime job is authorized by
-the plan; fresh resource review and the remaining acceptance work are explicit.
+callers and the complete twelve-body input closure. It records the move-only
+conditional result and global incomplete status, alongside the remaining
+compiler-adequacy, source-preservation and full-suite obligations.
