@@ -1,9 +1,9 @@
-# PR annotation policy preparation
+# PR annotation policy
 
-This is an unpublished issue-13 companion for `dkropachev/seastar`. It has not
-run inventory, configuration, a compiler, a proof tool or a GitHub workflow.
-It must remain within the original issue's two remaining review cycles. No
-additional helper-review budget is established.
+This workflow checks current source annotations against a reviewed backlog in
+the PR base. Activation requires a complete inventory and context audit for the
+declared examined profiles, compatible tooling, and measured runtime capacity.
+Those prerequisites are incomplete; full-profile CI has not been validated.
 
 The workflow targets PRs into `experiments/cpp-contracts` in this fork only.
 It does not run on `scylladb/seastar`, dispatch a workflow, bootstrap a backlog,
@@ -16,25 +16,24 @@ build inputs; the independently pinned tooling checkout is read-only.
 
 The trusted PR base must already contain both:
 
-- `contracts/coverage/initial-backlog.json`: owner7's reviewed schema-1
+- `contracts/coverage/initial-backlog.json`: a reviewed schema-1
   `annotation-baseline`, from a complete accepted selected-profile inventory.
 - `contracts/ci/contexts.json`: the reviewed context/header audit described below,
   bound to that exact baseline and compatible tooling implementation.
 
-Neither file is fabricated or supplied by this preparation. The current accepted
-fork base `da72266558b02952529d5996e34ad81669b76a6c` contains neither. Missing
+Fork revision `da72266558b02952529d5996e34ad81669b76a6c` contains neither file. Missing
 records fail before image pull or configuration, with a tool/input error. The
-pending full 272-context owner7 run is not read, copied or treated as accepted.
+complete 272-context inventory and its context audit remain prerequisites.
 The public recipe reference is fork commit
 `c8600236fe3e62fadd5b87c47b3183c3ff99f82f`; its configuration/header/selection
 files must be present and identified in the eventual trusted base.
 
 The executable tooling pin is currently the published development snapshot
 `dkropachev/cpp-contracts@48d7c04132ecccc4e086d5a7c5dc28e599c125cd`.
-Public owner7 snapshot `511160a21aaf656c0b5cf6e000c251452fce4c26` is a producer
-reference, not silently overlaid into that checkout. These are not interchangeable
+Coverage snapshot `511160a21aaf656c0b5cf6e000c251452fce4c26` is a reference
+implementation and is not overlaid into that checkout. These are not interchangeable
 implementations. Before activation, review a coherent accepted tooling pin and
-rebind the baseline/context audit and sidecars through the owners' normal process.
+rebind the baseline, context audit and sidecars to its exact input identities.
 A fingerprint identifies bytes; it does not authenticate who reviewed them or
 establish completeness. Normal repository review protects the baseline.
 
@@ -97,7 +96,7 @@ Each selected context records `file`, `directory`, `output` and the complete
 all flags and target boundaries. The `headers` object maps each original
 first-party header path to its reviewed source-byte SHA256. These hashes are
 checked against the trusted base, and current values enter the retained context
-assessment. The audit must be produced from owner7's accepted complete
+assessment. The audit must be produced from accepted complete
 selection/configuration/header receipts, not from a partial scan or the PR head.
 
 ## Runtime and output limits
@@ -105,17 +104,17 @@ selection/configuration/header receipts, not from a partial scan or the PR head.
 The proposed job has a finite 330-minute outer bound, 1200-second image pull and
 18,000-second container envelope. Cooking is limited to 1,800 seconds; each CMake and
 generated-dependency command to 180 seconds; fresh CLI checking to 15,000 seconds.
-It uses 2 CPUs, 12 GiB and no additional swap and two CMake build jobs. Host and
+It uses 2 CPUs, 12 GiB, no additional swap and two CMake build jobs. Host and
 container resource preflights reuse the pinned tooling checks. The host's 50 GiB
 storage guard is a lower bound, not a measured full 272-context capacity claim.
 The image alone is about 13.94 GB before compressed/extraction overhead.
 
 **Full-profile memory and total runtime are not validated by these static tests.**
 The current single-JSON CLI/API and accepted-image environment may not fit the
-whole profile within 12 GiB or this job deadline. Owner7 is developing durable
-full-profile consumption; it is not imported here. After the complete selected
+whole profile within 12 GiB or this job deadline. Durable full-profile consumption
+is not integrated into this recipe. After the complete selected
 profile/audit is accepted, measure actual compatible consumer memory, retained
-report size and whole-profile cost. Review any required consumer/budget change
+report size and whole-profile cost. Review any required consumer or resource-limit change
 before activation. More examined profiles may require a different bounded plan;
 never omit their contexts or replace a failed run with partial green output.
 
@@ -142,12 +141,12 @@ as successful absence. Outputs and ordinary CLI `check/run.json` are fresh; fail
 and interruptions retain non-success state. Artifacts are kept 14 days including
 failures, with no successful-result cache and no baseline/proof reuse.
 
-## Later actual fork validation matrix
+## Required fork validation matrix
 
-After root reviews this diff, owner7 supplies accepted records and tooling pins
-are coherent, use separate owned fork branches/PRs. Do not publish or dispatch
-these cases during preparation. Retain actual target IDs, event base/blob hashes,
-profile/context ledgers, diagnostics, CI conclusions and cleanup records.
+After the baseline and context audit are reviewed and tooling pins are coherent,
+validate these cases in separate fork branches and PRs. Retain actual target IDs,
+event base/blob hashes, profile/context ledgers, diagnostics, CI conclusions and
+cleanup records.
 
 | Actual case | Required observation |
 | --- | --- |
@@ -167,9 +166,12 @@ Choose negative targets from the eventual actual inventory and preserve existing
 reviewed gate clauses. Do not invent canonical IDs or use malformed model data as
 cache-invalidation evidence. Negative fixture branches must not be merged. A
 passing tooling fixture or source-only result cannot replace these actual fork
-checks or issue12's separate proof regressions.
+checks or the separate library proof regressions.
 
-## Static tests performed here
+## Static checks
+
+Validation is limited to 18 passing static tests. Full-profile inventory,
+annotation-policy CI and its positive/negative cases remain unvalidated.
 
 Use the existing `unittest` convention, with the pinned tooling available:
 
@@ -184,6 +186,6 @@ They validate base-vs-head policy selection, exact merge parents, missing policy
 no output reuse, context/header preservation, compatible argument changes,
 include-only original header selection, exclusions, identity mismatches, cleanup
 ownership/daemon failures, timed-out ambiguous creation, pre-start and terminal
-resource/user/mount drift, streaming file hashing, monitor refusal, pinned workflow fields and actual
-`bash -n` parsing. They perform no Clang inventory, CMake, compiler, Bazel,
+resource/user/mount drift, streaming file hashing, monitor refusal, pinned workflow
+fields and actual `bash -n` parsing. They perform no Clang inventory, CMake, compiler, Bazel,
 Rattle/kernel, image publication, container start or GitHub workflow run.
