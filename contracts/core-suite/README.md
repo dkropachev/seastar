@@ -254,3 +254,12 @@ callback/list/exception/lifetime/ownership effects remain obligations in
 and subscription self-destruction prohibit an unconditional post-callback field
 observation. Pending partial clauses cannot fulfill the required cancellation
 area or become internal body axioms.
+
+## Planned high-level cleanup integration
+
+[The frozen static caller plan](highlevel-cleanup-plan.md) uses public installed
+`LifetimeEvidence` and `checked_targets` while retaining all four original
+callers and the complete twelve-body input closure. It records the separate
+owner-10 move-only conditional full result without promoting it to this suite,
+compiler adequacy or the other semantic areas. No runtime job is authorized by
+the plan; fresh resource review and the remaining acceptance work are explicit.
