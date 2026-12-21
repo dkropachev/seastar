@@ -119,13 +119,26 @@ report size and whole-profile cost. Review any required consumer/budget change
 before activation. More examined profiles may require a different bounded plan;
 never omit their contexts or replace a failed run with partial green output.
 
+Container creation has a 90-second Docker call deadline inside a 150-second
+coordinator deadline. Before any start, the returned full CID is inspected and
+must match the prepared nonce/name, accepted image, host UID:GID, `/source`
+working directory, exactly 2 CPUs, 12 GiB memory and swap limit, and 1,024 PIDs.
+The only mounts are the exact original source checkout read-write and the exact
+tooling checkout read-only. Privileged mode, added capabilities and devices are
+rejected. These same properties must match at terminal validation; declarations
+in a launch command alone do not establish the actual resource limits.
+Full raw and parsed created, terminal and recovery inspections are retained.
+
 A watcher reuses the pinned five-second exact-container memory sampler, recording
 observed current/peak memory and OOM counters. Positive CI also requires its
 successful termination and a completed accepted container inspection. Observed
 zero OOM kills is not a future capacity guarantee. Cleanup resolves only this
 run's random nonce plus exact container name and retains terminal identity and
-resource limits. Daemon errors or ambiguous/foreign resources do not count as
-successful absence. Outputs and ordinary CLI `check/run.json` are fresh; failures
+resource limits. Its individual Docker calls are bounded to 20 seconds within
+the 120-second recovery step. A timed-out/failed create with no subsequently
+observed owned container remains unresolved, because an empty listing cannot
+rule out late creation. Daemon errors or ambiguous/foreign resources do not count
+as successful absence. Outputs and ordinary CLI `check/run.json` are fresh; failures
 and interruptions retain non-success state. Artifacts are kept 14 days including
 failures, with no successful-result cache and no baseline/proof reuse.
 
@@ -170,6 +183,7 @@ These tests use synthetic temporary Git histories and mocked Docker responses.
 They validate base-vs-head policy selection, exact merge parents, missing policy,
 no output reuse, context/header preservation, compatible argument changes,
 include-only original header selection, exclusions, identity mismatches, cleanup
-ownership/daemon failures, monitor refusal, pinned workflow fields and actual
+ownership/daemon failures, timed-out ambiguous creation, pre-start and terminal
+resource/user/mount drift, streaming file hashing, monitor refusal, pinned workflow fields and actual
 `bash -n` parsing. They perform no Clang inventory, CMake, compiler, Bazel,
 Rattle/kernel, image publication, container start or GitHub workflow run.

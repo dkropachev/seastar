@@ -41,14 +41,18 @@ def digest(value):
 
 
 def file_hash(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    result = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            result.update(block)
+    return result.hexdigest()
 
 
 def call(arguments, **options):
     return subprocess.run(
         list(map(str, arguments)),
         check=True,
-        timeout=30,
+        timeout=options.pop("timeout", 30),
         capture_output=True,
         **options,
     ).stdout
@@ -269,6 +273,11 @@ def prepare(source, toolkit, event, output):
         "config": CONFIG,
         "nonce": nonce,
         "container_name": "seastar-annotation-" + nonce,
+        "runtime": {
+            "user": f"{os.getuid()}:{os.getgid()}",
+            "source": str(source),
+            "toolkit": str(toolkit),
+        },
         "limits": [
             "baseline hashes identify bytes, not reviewed origin or semantic truth",
             "configuration changes require fresh context/argument assessment and annotation checks",
@@ -597,6 +606,125 @@ def execute(source, toolkit, output):
     return code
 
 
+def validate_container(record, plan, cid, *, created=False):
+    runtime = plan["runtime"]
+    expected_mounts = {
+        "/source": (runtime["source"], True),
+        "/toolkit": (runtime["toolkit"], False),
+    }
+    mounts = record["Mounts"]
+    actual_mounts = {
+        mount["Destination"]: (mount["Source"], mount["RW"])
+        for mount in mounts
+        if mount["Type"] == "bind"
+    }
+    host = record["HostConfig"]
+    if (
+        not re.fullmatch(r"[0-9a-f]{64}", cid)
+        or record["Id"] != cid
+        or record["Name"] != "/" + plan["container_name"]
+        or record["Image"] != CONFIG
+        or record["Config"]["Labels"].get(LABEL) != plan["nonce"]
+        or record["Config"]["User"] != runtime["user"]
+        or record["Config"]["WorkingDir"] != "/source"
+        or len(mounts) != 2
+        or len(actual_mounts) != 2
+        or actual_mounts != expected_mounts
+        or host["Memory"] != 12 * 1024**3
+        or host["MemorySwap"] != 12 * 1024**3
+        or host["NanoCpus"] != 2_000_000_000
+        or host["PidsLimit"] != 1024
+        or host["Privileged"]
+        or host["CapAdd"]
+        or host["Devices"]
+        or host.get("DeviceRequests")
+        or (
+            created
+            and (record["State"]["Status"] != "created" or record["State"]["Running"])
+        )
+    ):
+        raise GateError(
+            "container differs from the exact accepted runtime configuration"
+        )
+
+
+def create(source, toolkit, output):
+    plan = json.loads((output / "plan.json").read_text())
+    if plan["runtime"] != {
+        "user": f"{os.getuid()}:{os.getgid()}",
+        "source": str(source),
+        "toolkit": str(toolkit),
+    }:
+        raise GateError(
+            "container creation coordinator differs from the prepared runtime"
+        )
+    with (output / "creation-started").open("x"):
+        pass
+    arguments = [
+        "docker",
+        "create",
+        "--name",
+        plan["container_name"],
+        "--label",
+        LABEL + "=" + plan["nonce"],
+        "--user",
+        plan["runtime"]["user"],
+        "--cpus",
+        "2",
+        "--memory",
+        "12g",
+        "--memory-swap",
+        "12g",
+        "--pids-limit",
+        "1024",
+        "--mount",
+        f"type=bind,src={source},dst=/source",
+        "--mount",
+        f"type=bind,src={toolkit},dst=/toolkit,readonly",
+        "--workdir",
+        "/source",
+        "--env",
+        "HOME=/tmp/annotation-home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONPATH=/toolkit",
+        "--env",
+        "LIBCLANG_LIBRARY=/usr/local/lib64/libclang.so",
+        "--env",
+        "CMAKE_BUILD_PARALLEL_LEVEL=2",
+        IMAGE,
+        "sh",
+        "-c",
+        'mkdir -p "$HOME"; exec python3 contracts/ci/check.py execute --source /source --toolkit /toolkit --output "$1"',
+        "annotation-ci",
+        "/source/" + output.relative_to(source).as_posix(),
+    ]
+    save(
+        output / "creation-command.json",
+        {"arguments": arguments, "timeout_seconds": 90},
+    )
+    try:
+        response = call(arguments, timeout=90)
+        (output / "creation-response.txt").write_bytes(response)
+        cid = response.decode().strip()
+        if not re.fullmatch(r"[0-9a-f]{64}", cid):
+            raise GateError("Docker create did not return one full container ID")
+        (output / "container.id").write_text(cid + "\n")
+        inspection = call(["docker", "inspect", cid], timeout=20)
+        (output / "container-created-inspect.raw.json").write_bytes(inspection)
+        record = json.loads(inspection)[0]
+        save(output / "container-created-inspect.json", record)
+        validate_container(record, plan, cid, created=True)
+    except Exception as error:
+        save(
+            output / "creation-status.json",
+            {"status": "unresolved", "diagnostic": str(error)},
+        )
+        raise
+    save(output / "creation-status.json", {"status": "validated", "id": cid})
+
+
 def recover(output):
     plan = json.loads((output / "plan.json").read_text())
     nonce, name = plan["nonce"], plan["container_name"]
@@ -616,7 +744,8 @@ def recover(output):
                 "label=" + LABEL + "=" + nonce,
                 "--format",
                 "{{.ID}}",
-            ]
+            ],
+            timeout=20,
         )
         .decode()
         .split()
@@ -624,7 +753,10 @@ def recover(output):
     if len(ids) > 1:
         raise GateError("ambiguous annotation container ownership")
     for cid in ids:
-        record = json.loads(call(["docker", "inspect", cid]))[0]
+        inspection = call(["docker", "inspect", cid], timeout=20)
+        (output / "container-recovery-inspect.raw.json").write_bytes(inspection)
+        record = json.loads(inspection)[0]
+        save(output / "container-recovery-inspect.json", record)
         if (
             record["Id"] != cid
             or record["Name"] != "/" + name
@@ -643,7 +775,7 @@ def recover(output):
                 },
             },
         )
-        call(["docker", "rm", "--force", cid])
+        call(["docker", "rm", "--force", cid], timeout=20)
     if call(
         [
             "docker",
@@ -654,9 +786,19 @@ def recover(output):
             "label=" + LABEL + "=" + nonce,
             "--format",
             "{{.ID}}",
-        ]
+        ],
+        timeout=20,
     ).strip():
         raise GateError("owned annotation container remains after cleanup")
+    if (output / "creation-started").exists() and not ids:
+        creation = output / "creation-status.json"
+        if (
+            not creation.is_file()
+            or json.loads(creation.read_text())["status"] != "validated"
+        ):
+            raise GateError(
+                "ambiguous creation without an observed owned container; late creation is unresolved"
+            )
     status_path = output / "status.json"
     if status_path.is_file():
         previous = json.loads(status_path.read_text())
@@ -681,8 +823,12 @@ def finish(output):
     monitor = json.loads((output / "memory-monitor.json").read_text())
     watcher = json.loads((output / "watch-exit.json").read_text())
     cid = (output / "container.id").read_text().strip()
-    record = json.loads(call(["docker", "inspect", cid]))[0]
+    inspection = call(["docker", "inspect", cid], timeout=20)
+    (output / "container-terminal-inspect.raw.json").write_bytes(inspection)
+    record = json.loads(inspection)[0]
+    save(output / "container-terminal-inspect.json", record)
     plan = json.loads((output / "plan.json").read_text())
+    validate_container(record, plan, cid)
     if (
         state.get("state") != "completed"
         or state.get("exit_code") != 0
@@ -693,6 +839,7 @@ def finish(output):
         or record["Id"] != cid
         or record["Image"] != CONFIG
         or record["State"]["Running"]
+        or record["State"]["Status"] != "exited"
         or record["State"]["ExitCode"] != 0
         or record["State"]["OOMKilled"]
         or record["Name"] != "/" + plan["container_name"]
@@ -717,7 +864,7 @@ def finish(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "mode", choices=("prepare", "execute", "recover", "watch", "finish")
+        "mode", choices=("prepare", "create", "execute", "recover", "watch", "finish")
     )
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--toolkit", type=Path)
@@ -741,6 +888,9 @@ def main():
         if options.toolkit is None:
             raise GateError("the pinned tooling checkout is required")
         toolkit = options.toolkit.resolve()
+        if options.mode == "create":
+            create(source, toolkit, output)
+            return 0
         if options.mode == "watch":
             sys.path.insert(0, str(toolkit / "scripts"))
             from run_proof_ci import monitor
@@ -751,15 +901,7 @@ def main():
             cid = (output / "container.id").read_text().strip()
             plan = json.loads((output / "plan.json").read_text())
             record = json.loads(call(["docker", "inspect", cid]))[0]
-            if (
-                record["Id"] != cid
-                or record["Name"] != "/" + plan["container_name"]
-                or record["Image"] != CONFIG
-                or record["Config"]["Labels"].get(LABEL) != plan["nonce"]
-            ):
-                raise GateError(
-                    "memory watcher requires the exact owned accepted container"
-                )
+            validate_container(record, plan, cid)
             monitor(cid, output, stop)
             return 0
         if options.mode == "prepare":

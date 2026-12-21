@@ -395,9 +395,19 @@ class RuntimeBoundaryTests(unittest.TestCase):
         self.output = Path(self.temporary.name)
         self.nonce = "a" * 32
         self.cid = "b" * 64
+        self.toolkit = self.output / "toolkit"
+        self.plan = {
+            "nonce": self.nonce,
+            "container_name": "seastar-annotation-" + self.nonce,
+            "runtime": {
+                "user": f"{os.getuid()}:{os.getgid()}",
+                "source": str(self.output),
+                "toolkit": str(self.toolkit),
+            },
+        }
         CHECK.save(
             self.output / "plan.json",
-            {"nonce": self.nonce, "container_name": "seastar-annotation-" + self.nonce},
+            self.plan,
         )
 
     def record(self):
@@ -405,14 +415,212 @@ class RuntimeBoundaryTests(unittest.TestCase):
             "Id": self.cid,
             "Name": "/seastar-annotation-" + self.nonce,
             "Image": CHECK.CONFIG,
-            "Config": {"Labels": {CHECK.LABEL: self.nonce}},
+            "Config": {
+                "Labels": {CHECK.LABEL: self.nonce},
+                "User": self.plan["runtime"]["user"],
+                "WorkingDir": "/source",
+            },
             "HostConfig": {
                 "Memory": 12 * 1024**3,
                 "MemorySwap": 12 * 1024**3,
                 "NanoCpus": 2000000000,
+                "PidsLimit": 1024,
+                "Privileged": False,
+                "CapAdd": None,
+                "Devices": [],
             },
-            "State": {"Running": False, "ExitCode": 0, "OOMKilled": False},
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": str(self.output),
+                    "Destination": "/source",
+                    "RW": True,
+                },
+                {
+                    "Type": "bind",
+                    "Source": str(self.toolkit),
+                    "Destination": "/toolkit",
+                    "RW": False,
+                },
+            ],
+            "State": {
+                "Status": "exited",
+                "Running": False,
+                "ExitCode": 0,
+                "OOMKilled": False,
+            },
         }
+
+    def completed_inputs(self):
+        CHECK.save(self.output / "status.json", {"state": "completed", "exit_code": 0})
+        CHECK.save(
+            self.output / "memory-monitor.json",
+            {
+                "errors": [],
+                "last_running": {"observed": True},
+                "max_oom_kill_events": 0,
+            },
+        )
+        CHECK.save(self.output / "watch-exit.json", {"exit_code": 0})
+        (self.output / "container.id").write_text(self.cid)
+
+    def test_created_container_is_checked_and_raw_inspection_retained_before_start(
+        self,
+    ):
+        record = self.record()
+        record["State"]["Status"] = "created"
+        with patch.object(
+            CHECK,
+            "call",
+            side_effect=[(self.cid + "\n").encode(), json.dumps([record]).encode()],
+        ) as command:
+            CHECK.create(self.output, self.toolkit, self.output)
+        self.assertEqual(command.call_args_list[0].kwargs["timeout"], 90)
+        self.assertEqual(
+            command.call_args_list[1].args[0], ["docker", "inspect", self.cid]
+        )
+        self.assertEqual(command.call_args_list[1].kwargs["timeout"], 20)
+        self.assertTrue(all("start" not in c.args[0] for c in command.call_args_list))
+        self.assertEqual(
+            json.loads((self.output / "container-created-inspect.json").read_text()),
+            record,
+        )
+        self.assertEqual(
+            (self.output / "container-created-inspect.raw.json").read_bytes(),
+            json.dumps([record]).encode(),
+        )
+        self.assertEqual(
+            json.loads((self.output / "creation-status.json").read_text())["status"],
+            "validated",
+        )
+
+    def test_resource_user_mount_and_identity_drift_rejects_created_and_terminal_stages(
+        self,
+    ):
+        changes = [
+            lambda r: r["HostConfig"].update(Memory=8 * 1024**3),
+            lambda r: r["HostConfig"].update(MemorySwap=-1),
+            lambda r: r["HostConfig"].update(NanoCpus=1_000_000_000),
+            lambda r: r["HostConfig"].update(PidsLimit=0),
+            lambda r: r["HostConfig"].update(Privileged=True),
+            lambda r: r["HostConfig"].update(CapAdd=["SYS_ADMIN"]),
+            lambda r: r["HostConfig"].update(Devices=[{"PathOnHost": "/dev/sda"}]),
+            lambda r: r["HostConfig"].update(DeviceRequests=[{"Count": -1}]),
+            lambda r: r["Config"].update(User="99999:99999"),
+            lambda r: r["Config"].update(WorkingDir="/"),
+            lambda r: r["Mounts"][0].update(RW=False),
+            lambda r: r["Mounts"][1].update(RW=True),
+            lambda r: r["Mounts"][0].update(Source="/foreign"),
+            lambda r: r["Mounts"].append(
+                {
+                    "Type": "bind",
+                    "Source": "/var/run/docker.sock",
+                    "Destination": "/socket",
+                    "RW": True,
+                }
+            ),
+            lambda r: r.update(Image="sha256:" + "f" * 64),
+            lambda r: r["Config"]["Labels"].update({CHECK.LABEL: "foreign"}),
+        ]
+        self.completed_inputs()
+        for number, change in enumerate(changes):
+            record = self.record()
+            change(record)
+            record["State"]["Status"] = "created"
+            (self.output / "creation-started").unlink(missing_ok=True)
+            with (
+                self.subTest(change=number, stage="created"),
+                patch.object(
+                    CHECK,
+                    "call",
+                    side_effect=[self.cid.encode(), json.dumps([record]).encode()],
+                ),
+                self.assertRaises(CHECK.GateError),
+            ):
+                CHECK.create(self.output, self.toolkit, self.output)
+            self.assertEqual(
+                json.loads(
+                    (self.output / "container-created-inspect.json").read_text()
+                ),
+                record,
+            )
+            record["State"]["Status"] = "exited"
+            with (
+                self.subTest(change=number, stage="terminal"),
+                patch.object(CHECK, "call", return_value=json.dumps([record]).encode()),
+                self.assertRaises(CHECK.GateError),
+            ):
+                CHECK.finish(self.output)
+            self.assertEqual(
+                json.loads(
+                    (self.output / "container-terminal-inspect.json").read_text()
+                ),
+                record,
+            )
+        self.assertFalse((self.output / "validation.json").exists())
+
+    def test_timed_out_create_recovers_exact_nonce_but_unobserved_creation_stays_unresolved(
+        self,
+    ):
+        with (
+            patch.object(
+                CHECK,
+                "call",
+                side_effect=subprocess.TimeoutExpired(["docker", "create"], 90),
+            ),
+            self.assertRaises(subprocess.TimeoutExpired),
+        ):
+            CHECK.create(self.output, self.toolkit, self.output)
+        self.assertEqual(
+            json.loads((self.output / "creation-status.json").read_text())["status"],
+            "unresolved",
+        )
+        with (
+            patch.object(CHECK, "call", side_effect=[b"", b""]),
+            self.assertRaisesRegex(CHECK.GateError, "late creation is unresolved"),
+        ):
+            CHECK.recover(self.output)
+        self.assertFalse((self.output / "cleanup.json").exists())
+        with patch.object(
+            CHECK,
+            "call",
+            side_effect=[
+                self.cid.encode(),
+                json.dumps([self.record()]).encode(),
+                b"",
+                b"",
+            ],
+        ):
+            CHECK.recover(self.output)
+        self.assertEqual(
+            json.loads((self.output / "cleanup.json").read_text())["containers"],
+            [self.cid],
+        )
+
+    def test_create_daemon_error_and_recovery_daemon_error_do_not_attest_absence(self):
+        failure = subprocess.CalledProcessError(
+            1, ["docker", "create"], stderr=b"daemon unavailable"
+        )
+        with (
+            patch.object(CHECK, "call", side_effect=failure),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            CHECK.create(self.output, self.toolkit, self.output)
+        with (
+            patch.object(CHECK, "call", side_effect=failure),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            CHECK.recover(self.output)
+        self.assertFalse((self.output / "cleanup.json").exists())
+
+    def test_file_hash_streams_large_input_without_read_bytes(self):
+        data = b"hash-input" * 300_000
+        source = self.output / "large-input"
+        source.write_bytes(data)
+        with patch.object(
+            Path, "read_bytes", side_effect=AssertionError("whole input read")
+        ):
+            self.assertEqual(CHECK.file_hash(source), hashlib.sha256(data).hexdigest())
 
     def test_lost_create_response_recovers_only_exact_owned_nonce_and_retains_terminal(
         self,
@@ -519,7 +727,7 @@ class RuntimeBoundaryTests(unittest.TestCase):
             "fetch-depth: 0",
             "github.repository == 'dkropachev/seastar'",
             "18000s docker start",
-            "--memory 12g --memory-swap 12g",
+            "150s python3 source/contracts/ci/check.py create",
         ):
             self.assertIn(expected, text)
         for absent in (

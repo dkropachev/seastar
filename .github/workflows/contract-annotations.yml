@@ -37,22 +37,13 @@ jobs:
         run: |
           python3 toolkit/scripts/proof_resources.py host --output "$GATE_OUTPUT/host-resources.json"
           timeout --kill-after=30s 1200s docker pull "$CONTRACT_IMAGE"
-          test "$(docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = \
+          test "$(timeout --kill-after=5s 20s docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = \
             'sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d'
       - name: Check actual library and header contexts against the PR base
         run: |
-          nonce=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["nonce"])' "$GATE_OUTPUT/plan.json")
-          name=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["container_name"])' "$GATE_OUTPUT/plan.json")
-          cid=$(docker create --name "$name" --label "io.cpp-contracts.annotation-ci=$nonce" \
-            --user "$(id -u):$(id -g)" --cpus 2 --memory 12g --memory-swap 12g --pids-limit 1024 \
-            --mount "type=bind,src=$GITHUB_WORKSPACE/source,dst=/source" \
-            --mount "type=bind,src=$GITHUB_WORKSPACE/toolkit,dst=/toolkit,readonly" \
-            --workdir /source --env HOME=/tmp/annotation-home \
-            --env PYTHONDONTWRITEBYTECODE=1 --env PYTHONPATH=/toolkit \
-            --env LIBCLANG_LIBRARY=/usr/local/lib64/libclang.so --env CMAKE_BUILD_PARALLEL_LEVEL=2 \
-            "$CONTRACT_IMAGE" sh -c 'mkdir -p "$HOME"; exec python3 contracts/ci/check.py execute --source /source --toolkit /toolkit --output "$1"' \
-            annotation-ci "/source/build/contract-ci/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
-          printf '%s\n' "$cid" > "$GATE_OUTPUT/container.id"
+          timeout --kill-after=10s 150s python3 source/contracts/ci/check.py create \
+            --source source --toolkit toolkit --output "$GATE_OUTPUT"
+          cid=$(cat "$GATE_OUTPUT/container.id")
           python3 source/contracts/ci/check.py watch --source source --toolkit toolkit --output "$GATE_OUTPUT" &
           watcher=$!
           stop_watch() {
