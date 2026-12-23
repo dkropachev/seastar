@@ -10,6 +10,10 @@ CASES = [
     ("return", "open_gate", "ofNat 64 0x500000", "ofNat 64 0x500001"),
     ("overflow", "wrap", "18446744073709551615 1 0", "18446744073709551615 1 18446744073709551616"),
     ("closed-count", "closed_gate", "h r 1 n 0 n", "h r 1 n 0 0"),
+    ("prefix-count", "prefix", "→ History c h r n n", "→ History c h r n (suc n)"),
+    ("step-count", "rollover", "→ History c h r W 0", "→ History c h r maximum 0"),
+    ("rollover-word", "rollover", "→ History c h r W 0", "→ History c h r W 1"),
+    ("invariant", "admits_maximum", "→ P maximum", "→ P W"),
 ]
 
 
@@ -33,7 +37,11 @@ def main():
         require(original.count(old) == 1, f"stale mutation {name}")
         goal.write_text(original.replace(old, new))
         code, text = check(name)
-        require(code == 1 and f"TypeMismatch: in `{root}`" in text, f"unexpected outcome for {name}")
+        # Indexed constructor errors name the rejected root at the end.
+        mismatch = any(f"TypeMismatch: in `{root}`:" in line or
+                       ("TypeMismatch: " in line and line.endswith(f"(in `{root}`)"))
+                       for line in text.splitlines())
+        require(code == 1 and mismatch, f"unexpected outcome for {name}")
         print(f"Rejected {name} in {root}")
 
 

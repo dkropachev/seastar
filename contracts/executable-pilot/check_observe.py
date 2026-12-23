@@ -19,7 +19,7 @@ SIDECAR = Path("/source/include/seastar/core/gate.hh.contracts.hpp")
 FLAGS = ["-std=c++23", "-I/source/include", "-O3",
          "-DSEASTAR_SCHEDULING_GROUPS_COUNT=16", "-DSEASTAR_API_LEVEL=10"]
 SYMBOL = "_ZN16executable_pilot7observeERN7seastar4gateE"
-ROOTS = ("open_gate", "closed_gate", "wrap")
+ROOTS = ("open_gate", "closed_gate", "wrap", "prefix", "rollover", "preserved", "admits_maximum")
 OUT = Path("/out")
 RATTLE = Path(os.environ.get("RATTLE_ROOT", "/rattle"))
 TOOLS = Path(os.environ.get("TOOLS_ROOT", "/tools"))
@@ -43,7 +43,7 @@ PINS = {
     ANTT: "bf77df32ea4973bac416973b07b16747d2165f6d7b38dcd8ae92cf143e071a2e",
     CORE: "6db1113308bc074a14faa4c76b09117190e138f28c86223f8a1f6a72a5c7c891",
     SIDECAR: "9304d87540136bb1b570fc4024a0f46306c7118cc049d2455590d63197af9eed",
-    PROOF: "586eafa896fe0244d1af1e93634a0f6f6871db5f0b6c3afdb95eed6d6a4f6c5b",
+    PROOF: "ac3e6f7e7e352f488c686b52e941bbc671a7872bfdb9c38bce332b0f8a1a0477",
     LIB: "5983420daaa059ac0e43aa9608e891633618595265edd44de885ddf87c8b4bc2",
     MODEL / "x86/antt": "277c2a5e5627cc9cc7d2cdaad4afe164e06bdd2a084b435ffa693617c4c8eac4",
     MODEL / "x86-user/antt": "9d3574e729f688a48b79a6b4b4a11ba5621bfbb7e13253d70c7e6131a918dfec",

@@ -32,12 +32,12 @@ from std.Logic use ◌≢◌
 from X86.Config.ChipResult use ChipResult
 from native.List use take, drop
 from X86.Init use false, true
-from Prim.Native.Nat use zero, ℕ, ◌+◌, ◌%◌
+from Prim.Native.Nat use zero, suc, ℕ, ◌+◌, ◌%◌
 from std.Path use ◌≡◌
 from native.Bits use zero-bit_or
 from native.Nat use mul-one, div-one, add-zero, mod-mod, mod-add-mod, mod-eq_of_lt
 from Prim.Native.Nat use bit_or, ◌*◌, ◌/◌, ◌<◌
-from std.Path use ◌∙◌, ap, sym
+from std.Path use ◌∙◌, ap, sym, subst
 
 abbrev Interaction : Type 0
 Interaction = (q : Req) × Req-Ans q
@@ -233,3 +233,43 @@ pub wrap : (c : CpuModel) (h : UserConfig) (r : Regs)
    → Result (record c { vendor = Vendor.intel }) h r 0 18446744073709551615 1 0
      × (0 ≢ (18446744073709551615 + 1))
 wrap c h r = (open_gate c h r 18446744073709551615 omega, λ eq. absurd omega)
+
+-- A caller restores the entry setup and supplies the preceding count
+-- store on the next open call. This models the count projection only.
+-- Indices are the mathematical number of calls and the final machine word.
+pub data History (c : CpuModel) (h : UserConfig) (r : Regs) : ℕ → ℕ → Type 0 where
+  fresh : History c h r 0 0
+  enter : {i n next : ℕ} → History c h r i n → n < W
+        → Result (record c { vendor = Vendor.intel }) h r 0 n 1 next
+        → History c h r (suc i) next
+
+pub prefix : (c : CpuModel) (h : UserConfig) (r : Regs) (n : ℕ) → n < W
+    → History c h r n n
+prefix c h r zero bound = fresh
+prefix c h r (suc n) bound =
+    subst (History c h r (suc n)) (mod-eq_of_lt omega ∙ omega)
+      (enter (prefix c h r n omega) omega (open_gate c h r n omega))
+
+abbrev maximum : ℕ
+maximum = 18446744073709551615
+
+pub rollover : (c : CpuModel) (h : UserConfig) (r : Regs)
+    → History c h r W 0 × (0 ≢ W)
+rollover c h r = (enter (prefix c h r maximum omega) omega (wrap c h r).0, (wrap c h r).1)
+
+-- Any predicate containing zero and preserved by every successful open
+-- trace must admit the last representable count before rollover.
+pub preserved : (c : CpuModel) (h : UserConfig) (r : Regs) (P : ℕ → Type 0)
+    → P 0 → ((n next : ℕ) → P n → n < W
+            → Result (record c { vendor = Vendor.intel }) h r 0 n 1 next → P next)
+    → {i n : ℕ} → History c h r i n → P n
+preserved c h r P start keep fresh = start
+preserved c h r P start keep (enter past lt run) =
+    keep _ _ (preserved c h r P start keep past) lt run
+
+pub admits_maximum : (c : CpuModel) (h : UserConfig) (r : Regs) (P : ℕ → Type 0)
+    → P 0 → ((n next : ℕ) → P n → n < W
+            → Result (record c { vendor = Vendor.intel }) h r 0 n 1 next → P next)
+    → P maximum
+admits_maximum c h r P start keep =
+    preserved c h r P start keep (prefix c h r maximum omega)

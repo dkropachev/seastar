@@ -69,6 +69,19 @@ links nor executes the C++ harness.
   from the mathematical successor in the original sidecar. Whether such a
   live gate meets the ownership premise remains an open source obligation.
 
+* `prefix` constructs a history for any number of open calls below 2⁶⁴
+  starting at zero. Each call reads the count the previous call stored.
+  `rollover` appends the last call and shows that 2⁶⁴ calls leave zero.
+  The proof uses induction without iterating through 2⁶⁴ concrete states.
+* `preserved` carries a predicate on the count through a history.
+  `admits_maximum` shows that any such predicate true at zero and
+  preserved by every successful open trace must include SIZE_MAX.
+
+The caller supplies a fresh entry setup and an open engagement byte at
+each step. Only the count passes between traces. The history does not
+establish that one live C++ object can take every step on its owner
+shard.
+
 These are paths in the Intel x86 model for explicit load, translation, flag
 and stack replies. They assume the engagement byte at offset 48 is 0 or 1,
 the count is at offset 8, and the gate, output and stack are disjoint.
@@ -99,4 +112,6 @@ extension, tools, input capture and machine model remain trusted. A successful
 trace check leaves `trace.json` with outcome `unproved` and no executable.
 The second command requires elaboration to reject a reversed branch, changed
 result address, altered return address, nonwrapping successor and zeroing of
-the closed count. Its scratch cache supplies no proof evidence.
+the closed count. It also rejects changes to the prefix count, number
+of calls, final word and invariant conclusion. Its scratch cache supplies
+no proof evidence.

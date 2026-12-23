@@ -101,3 +101,14 @@ dev/O3 optimization and byte witnesses, ABI/link/runtime/loader composition,
 exact artifact and launch assumptions, source-connected process observation and
 semantic negative/mutation checks. Current public scalar composition components
 are a different source target and cannot certify this gate by renaming a report.
+
+## Count reachability in the Clang observation
+
+The [trace proof](Observe.antt) checks that a predicate on the count
+alone cannot exclude SIZE_MAX if it admits zero and every successful
+open trace preserves it. The caller must reestablish the entry conditions
+between calls and supply the last stored count. To transfer this result
+to the original contract, establish those conditions for a constructed
+live gate, including the owner shard, or identify a source restriction
+that prevents the corresponding call. The six original clauses are
+unchanged.
