@@ -51,3 +51,52 @@ selected definition, optional/promise and virtual-object boundaries, complete
 existing clauses, machine-count boundary, and constructed source harness.
 `gate.py` prepares a fresh public source-scope assessment or syntax-checks that
 harness in the configured gate context. Both remain unproved preparation.
+
+## Clang observation experiment
+
+[Observe.antt](Observe.antt) checks all 50 bytes of the Clang O3 function
+`executable_pilot::observe` in the existing harness, from its first move
+through the stack return. The object at Seastar revision `66f5039` has SHA-256
+`b923171f870a823903972bcb9ccb03dde7ee60f0776a741acc37e2fccfe14ee3`.
+This separate experiment compiles a relocatable object only. It neither
+links nor executes the C++ harness.
+
+* For each count below 2⁶⁴, `open_gate` returns true and writes the successor
+  modulo 2⁶⁴ to the count field. `closed_gate` returns false and preserves the
+  count without writing the gate. Both check the three Boolean and two count
+  stores to the output, RAX, the restored stack pointer and the return PC.
+* `wrap` checks that the open case at SIZE_MAX writes zero, which differs
+  from the mathematical successor in the original sidecar. Whether such a
+  live gate meets the ownership premise remains an open source obligation.
+
+These are paths in the Intel x86 model for explicit load, translation, flag
+and stack replies. They assume the engagement byte at offset 48 is 0 or 1,
+the count is at offset 8, and the gate, output and stack are disjoint.
+Instruction fetch, interference, construction, destruction, ownership,
+compiler correctness, the Rattle build and the process stay outside the
+claim. The source check follows five calls on one parameter into the two
+getters, entry method, optional conversion and engagement helper. It checks
+their identities without proving the semantics of their bodies.
+
+Use the pinned core-suite toolchain, libclang and Python settings above,
+with cpp-contracts `e6d441f` at `/workspace`. Mount the source and tools
+read-only. The checker expects AnTT binaries `antt` and
+`antt-core` under `/tools`, and the matching `antt/lib` and `x86-model`
+trees under `/rattle`. Set `TOOLS_ROOT` and `RATTLE_ROOT` to override these
+two directories. Use an empty writable `/out` under a fresh build directory
+for **each** command. Keep the bounded offline environment and the input
+mounts immutable for the duration of each run.
+
+```sh
+python3 /source/contracts/executable-pilot/check_observe.py
+python3 /source/contracts/executable-pilot/observe_negatives.py
+```
+
+The first command checks the compiler inputs, object, literal bytes, parsed
+call targets, models and proof before recording both kernel results. It
+requires an axiom-free census for each root. The native natural-number
+extension, tools, input capture and machine model remain trusted. A successful
+trace check leaves `trace.json` with outcome `unproved` and no executable.
+The second command requires elaboration to reject a reversed branch, changed
+result address, altered return address, nonwrapping successor and zeroing of
+the closed count. Its scratch cache supplies no proof evidence.

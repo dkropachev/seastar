@@ -1,0 +1,41 @@
+"""Reject altered trace goals in an isolated scratch project."""
+
+from check_observe import ANTT, OUT, PROOF, check_inputs, project, require
+from cpp_contracts.verification.check import invoke
+
+
+CASES = [
+    ("branch", "open_gate", "(117 # 8), (8 # 8)", "(116 # 8), (8 # 8)"),
+    ("result-address", "open_gate", "(136 # 8), (48 # 8)", "(136 # 8), (49 # 8)"),
+    ("return", "open_gate", "ofNat 64 0x500000", "ofNat 64 0x500001"),
+    ("overflow", "wrap", "18446744073709551615 1 0", "18446744073709551615 1 18446744073709551616"),
+    ("closed-count", "closed_gate", "h r 1 n 0 n", "h r 1 n 0 0"),
+]
+
+
+def main():
+    require(not any(OUT.iterdir()), "expected a separate empty output mount")
+    check_inputs()
+    project()
+    cache = OUT / "cache"
+    cache.mkdir()
+    original = PROOF.read_text()
+    goal = OUT / "src/Lib.antt"
+
+    def check(name):
+        log = OUT / (name + ".log")
+        run = invoke([ANTT, "check", "src"], OUT, log, timeout=120,
+                     environment={"ANTT_CACHE_DIR": str(cache)})
+        return run["exit_code"], log.read_text()
+
+    require(check("baseline")[0] == 0, "unmodified proof did not elaborate")
+    for name, root, old, new in CASES:
+        require(original.count(old) == 1, f"stale mutation {name}")
+        goal.write_text(original.replace(old, new))
+        code, text = check(name)
+        require(code == 1 and f"TypeMismatch: in `{root}`" in text, f"unexpected outcome for {name}")
+        print(f"Rejected {name} in {root}")
+
+
+if __name__ == "__main__":
+    main()
