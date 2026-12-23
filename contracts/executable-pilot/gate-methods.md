@@ -290,3 +290,19 @@ storage, promise, both handles and result payload. The tests independently
 change the owner, gate storage release, moved-from cleanup and failure
 guard. These checks do not model allocation, deallocation, virtual
 dispatch, hardware thread identity or a migration between shards.
+
+## Checking the source revision
+
+Run both component and MIR checks in a disposable clone. Each checks the
+commit before and after the run. The only permitted checkout change is
+the unstaged gate sidecar refresh. The checker reconstructs its expected
+bytes from the committed file and the configured inventory. Every target
+must appear exactly once with the same canonical identity and toolchain.
+The receipt records both file hashes. Rebuild the static library after
+any build input changes. The native fixture refuses a pending Ninja build.
+
+Run the checkout regression tests with the toolkit on `PYTHONPATH`.
+
+```sh
+python3 contracts/executable-pilot/test_gate_revision.py
+```

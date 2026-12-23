@@ -15,12 +15,13 @@ from cpp_contracts.lifetime import automatic, member
 from cpp_contracts.lifetime.algebra import cell, code, expr, lit, seq, serialize, write
 from cpp_contracts.lifetime.schema import implementation_identity
 from cpp_contracts.verification.check import invoke
-from check_observe import ANTT, CLANG, CORE, LIB, PINS, SIDECAR, require, sha
+from check_observe import ANTT, CLANG, CORE, HARNESS, LIB, PINS, SIDECAR, require, sha
 from configured_getters import observe
 from gate_paths import inline_conversion
 import gate_consume
 import gate_transfer
 import gate_install
+import gate_revision
 from check_accounting import contract as accounting_contract
 
 HERE = Path(__file__).resolve().parent
@@ -217,6 +218,9 @@ def read_source(directory, profile, unit):
 def native(output, unit):
     """Compile with the configured header flags and link the actual Dev library."""
     dev = SOURCE / "build/coverage/c++23-dev"
+    dry_run = subprocess.check_output(["ninja", "-n", "seastar"], cwd=dev, text=True,
+                                      env=dict(os.environ, LC_ALL="C"), timeout=60)
+    require(dry_run.strip() == "ninja: no work to do.", "configured Dev library needs rebuilding")
     library = dev / "libseastar.a"
     fixture = FIXTURE
     inputs = {str(p): sha(p) for p in (library, fixture, dev / "seastar.pc")}
@@ -244,7 +248,7 @@ def native(output, unit):
 
 
 def snapshot(directory, unit):
-    revision = subprocess.check_output(["git", "-C", SOURCE, "rev-parse", "HEAD"], text=True).strip()
+    checkout = gate_revision.checkout(SOURCE, json.loads((directory / "inventory.json").read_text()))
     sidecar = b"".join(line for line in SIDECAR.read_bytes().splitlines(keepends=True)
                        if not line.startswith(b"//@ bind "))
     require(hashlib.sha256(sidecar).hexdigest() ==
@@ -261,10 +265,9 @@ def snapshot(directory, unit):
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
-             Path(gate_install.__file__), DRAIN_PROOF]
-    return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
-                antt_library_sha256=PINS[LIB], source_dirty=bool(subprocess.check_output(
-                    ["git", "-C", SOURCE, "status", "--porcelain"])),
+             Path(gate_install.__file__), Path(gate_revision.__file__), DRAIN_PROOF, HARNESS]
+    return dict(**checkout, implementation=implementation_identity()["fingerprint"],
+                antt_library_sha256=PINS[LIB],
                 files={str(p): sha(p) for p in paths})
 
 
