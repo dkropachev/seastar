@@ -186,9 +186,15 @@ def check(output):
     return [first, second]
 
 
-def read_source(directory, profile, unit):
+def read_source(directory, profile, unit, *, inspect_entry=None):
     getters = {}
-    observed = observe(directory, inspect_paths=lambda cap, paths: getters.update(inline_conversion(cap, paths)))
+
+    def inspect(cap, paths):
+        getters.update(inline_conversion(cap, paths))
+        if inspect_entry is not None:
+            inspect_entry(cap)
+
+    observed = observe(directory, inspect_paths=inspect)
     probe = SOURCE / unit["file"]
     clang = IRClang()
 

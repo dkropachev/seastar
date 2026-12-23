@@ -306,3 +306,37 @@ Run the checkout regression tests with the toolkit on `PYTHONPATH`.
 ```sh
 python3 contracts/executable-pilot/test_gate_revision.py
 ```
+
+## Engagement and entry against generated MIR
+
+Use the same pinned proof image and environment as for the count getter.
+The three runs use separate fresh output directories. Each may need
+registry access on a cold build.
+
+```sh
+python3 contracts/executable-pilot/gate_entry_mir.py \
+    build/core-suite/dev-inspection build/gate-entry-mir
+python3 contracts/executable-pilot/gate_entry_mir.py \
+    build/core-suite/dev-inspection build/wrong-tag --mutation wrong-tag
+python3 contracts/executable-pilot/gate_entry_mir.py \
+    build/core-suite/dev-inspection build/lost-increment --mutation lost-increment
+```
+
+The source program comes from the configured gate methods. The observation
+harness independently selects the count and engagement paths, verifies
+the conversion chain, and checks the local Boolean, guarded prefix increment
+and return. The Rattle program uses the harness offsets. It exposes the
+post-call value at a caller-selected cell, including status, return, scratch,
+the two receiver fields and arbitrary frame cells. The source equations
+relate this projection to the complete input store for each valid tag.
+Rattle checks both the getter and the unsigned machine update. The
+`boundary` equation records an accepted entry with zero stored at the
+maximum count. The mathematical accounting clause remains unchanged.
+
+`entry.json` retains the positive component result with a separate
+unproved source verdict. The two negative runs change only the Rattle
+implementation. They require the original source checks to pass and
+the named return goal to fail without a verdict. A failed proof is
+not by itself a checked counterexample. This comparison covers generated
+MIR and logical stores. It leaves the C++ receiver premises, native
+binary and unexamined configurations open.
