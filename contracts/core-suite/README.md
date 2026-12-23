@@ -95,6 +95,36 @@ makes none of those claims.
 
 ## Actual gate and semaphore contexts
 
+### Original CMake Dev command
+
+Use a disposable checkout at `/source`, with the current cpp-contracts checkout
+at `/environment`. Generate the C++23 Dev configuration on this checkout using
+the [coverage recipe](https://github.com/dkropachev/seastar/tree/c8600236fe3e62fadd5b87c47b3183c3ff99f82f/contracts/coverage).
+The checkout must contain the original compilation database, configuration
+report, generated dependencies and include-only probe at their CMake paths.
+The example refreshes generated bindings in the disposable checkout.
+Keep the original adjacent contract and its clauses under version control.
+
+```sh
+python3 contracts/core-suite/stateful_probe.py prepare --header gate --original-dev \
+  --configured-build /source/build --configured-include /source/include \
+  --output /source/build/core-suite/cmake-dev
+python3 contracts/core-suite/stateful_probe.py inspect --context /source/build/core-suite/cmake-dev \
+  --environment /environment/environment --refresh-bindings \
+  --output /source/build/core-suite/dev-inspection
+python3 contracts/executable-pilot/configured_getters.py /source/build/core-suite/dev-inspection
+```
+
+The build directory is named `c++23-dev`. Its actual Clang command selects
+`gnu++23`, so the inspection uses the distinct `gnu++23-dev` profile in
+`configured-dev.json`. The original source, probe path, working directory and
+semantic flags are retained. The getter check parses the observation harness
+with those flags and compares actual field paths and source locations. It
+does not establish lifetime, shard ownership, MIR correspondence or a source
+verdict. Review `summary.json` for unsupported targets even when lint passes.
+
+### Relocated probes
+
 `stateful_probe.py` consumes the original configured header-probe manifest as
 well as the original compilation database. It checks exact probe/context/header
 identities, retains all semantic compiler flags and includes the original

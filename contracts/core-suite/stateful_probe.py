@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HEADERS = {"gate": "include/seastar/core/gate.hh", "semaphore": "include/seastar/core/semaphore.hh",
            "defer": "include/seastar/util/defer.hh",
            "abort_source": "include/seastar/core/abort_source.hh"}
+DEV_PROFILE = Path(__file__).with_name("configured-dev.json")
 
 
 def sha(path):
@@ -53,6 +54,30 @@ def prepare(args):
     if len(contexts) != 1 or contexts[0] != probe["compile_context"]:
         raise ValueError("configured database and header probe context differ")
     context = contexts[0]
+    if args.original_dev:
+        if (args.profile != "c++23-dev" or args.configured_build.resolve() != ROOT / "build"
+                or original != Path(context["file"]) or ROOT != Path("/source")):
+            raise ValueError("original Dev replay needs the configured checkout at /source")
+        report = configuration.parent / "configure-report.json"
+        data = json.loads(report.read_text())
+        entry, = [item for item in data["configurations"] if item["id"] == args.profile]
+        revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+        if (data["source_revision"] != revision or entry["status"] != "configured"
+                or entry["configure_exit_code"] or entry["generated_dependency_exit_code"]
+                or entry["compilation_database_sha256"] != sha(database)):
+            raise ValueError("configured Dev revision, build or compilation database changed")
+        output.mkdir(parents=True)
+        write(output / "compile_commands.json", [context])
+        write(output / "context.json", {
+            "header": header, "profile": "gnu++23-dev", "source_revision": revision,
+            "original_database": str(database), "original_database_sha256": sha(database),
+            "header_manifest": str(manifest), "header_manifest_sha256": sha(manifest),
+            "configure_report": str(report), "configure_report_sha256": sha(report),
+            "profile_sha256": sha(DEV_PROFILE), "original_probe": probe, "original_context": context,
+            "derived_database_sha256": sha(output / "compile_commands.json"),
+            "owned_probe_sha256": sha(original), "owned_header_sha256": sha(ROOT / header),
+            "derivation": "original CMake header command, working directory and include-only probe"})
+        return
     arguments = context.get("arguments") or shlex.split(context["command"])
     output.mkdir(parents=True)
     owned = output / (args.header + ".cc")
@@ -109,6 +134,24 @@ def refresh_existing(report):
     return refreshed
 
 
+def validate_dev(context, database):
+    for key in ("original_database", "header_manifest", "configure_report"):
+        if sha(Path(context[key])) != context[key + "_sha256"]:
+            raise ValueError("configured input changed: " + key)
+    revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    if revision != context["source_revision"] or sha(DEV_PROFILE) != context["profile_sha256"]:
+        raise ValueError("configured source revision or profile changed")
+    probes = json.loads(Path(context["header_manifest"]).read_text())
+    probe, = [row for row in probes if row["header"] == context["header"]]
+    commands = json.loads(Path(context["original_database"]).read_text())
+    command, = [row for row in commands if row["file"] == probe["translation_unit"]]
+    if (probe != context["original_probe"] or command != probe["compile_context"]
+            or json.loads(database.read_text()) != [command]
+            or sha(Path(command["file"])) != probe["probe_sha256"]
+            or sha(ROOT / probe["header"]) != probe["header_sha256"]):
+        raise ValueError("configured command, probe or header changed")
+
+
 def inspect(args):
     context = json.loads((args.context / "context.json").read_text())
     if sha(args.context / "compile_commands.json") != context["derived_database_sha256"]:
@@ -120,10 +163,20 @@ def inspect(args):
     if not output.is_relative_to(ROOT / "build") or output.exists():
         raise ValueError("inspection output must be a fresh original-source build directory")
     output.mkdir(parents=True)
-    inputs = (ROOT, args.context / "compile_commands.json", args.environment / "profiles.json", args.environment / "toolchain.lock.json")
+    database = args.context / "compile_commands.json"
+    profiles = args.environment / "profiles.json"
+    if context["profile"] == "gnu++23-dev":
+        validate_dev(context, database)
+        profiles = DEV_PROFILE
+    inputs = (ROOT, database, profiles, args.environment / "toolchain.lock.json")
     options = {"selected_profiles": [context["profile"]], "include_prefixes": [header], "parse_excluded_translation_units": True}
     original = inventory(*inputs, **options)
     write(output / "inventory.json", original)
+    if profiles == DEV_PROFILE:
+        profile, = original["profiles"]
+        if (profile["status"] != "inventoried" or not profile["functions"]
+                or not original["profile_definitions"]["preserve_compilation_flags"]):
+            raise ValueError("configured inventory incomplete: " + str(profile["reason"]))
     refreshed = []
     if args.refresh_bindings:
         scaffold(original)  # absent only; never overwrite issue 6's ready clauses
@@ -132,6 +185,8 @@ def inspect(args):
     write(output / "contracts.json", contracts)
     ir = extract_lifetime(*inputs, **options)
     write(output / "input-ir.json", ir)
+    if profiles == DEV_PROFILE:
+        validate_dev(context, database)
     targets = []
     for profile in ir["profiles"]:
         for function in profile["functions"]:
@@ -154,6 +209,8 @@ if __name__ == "__main__":
     command = commands.add_parser("prepare")
     command.add_argument("--header", choices=HEADERS, required=True)
     command.add_argument("--profile", default="c++23-dev")
+    command.add_argument("--original-dev", action="store_true",
+                         help="retain the original CMake GNU C++23 Dev command and probe")
     command.add_argument("--configured-build", type=Path, default=Path("/configured"))
     command.add_argument("--configured-include", type=Path, default=Path("/configured-include"))
     command.add_argument("--output", type=Path, required=True)
