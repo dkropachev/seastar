@@ -60,7 +60,15 @@ def contract(source):
         location = dict(source[key]["location"])
         location["file"] = location["file"].removeprefix("/source/")
         require(binding["owner"] == location and binding["ownership"] == "definition", "stale owner")
-        expected = ["status ready", *CLAUSES] if key == "try_enter" else ["status pending", "pure"]
+        if key == "try_enter":
+            expected = ["status ready", *CLAUSES]
+        else:
+            expected = ["status ready", "pure"]
+            if key == "is_closed":
+                expected.append("antt stopped_engaged(self) -> bool")
+            field = "self._count" if key == "get_count" else "stopped_engaged(self)"
+            expected.extend(["requires on_owner_shard(self)", "ensures result == " + field,
+                             "throws false", "modifies nothing"])
         require(annotations == expected, "changed contract clauses")
         bindings[key] = binding
     return dict(bindings=bindings, clauses=CLAUSES, type_annotations=owner)

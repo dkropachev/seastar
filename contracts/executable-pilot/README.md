@@ -1,5 +1,8 @@
 # Executable pilot development
 
+[Five configured gate methods](gate-methods.md) have conditional component
+equations, negative tests and native lifecycle coverage.
+
 This experiment remains **unproved**. The current scheduling integration probe
 is a prerequisite, not the representative stateful gate pilot required by issue
 18. No executable has a checked source-to-process assurance chain yet.

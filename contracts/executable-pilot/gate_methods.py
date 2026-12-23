@@ -1,0 +1,215 @@
+"""Configured gate component checks. Always retain an unproved source verdict."""
+
+import argparse
+import hashlib
+import os
+import shlex
+import json
+from pathlib import Path
+import subprocess
+
+from cpp_contracts.inventory import SourceContext
+from cpp_contracts.inventory.extract import digest
+from cpp_contracts.ir.clang import IRClang
+from cpp_contracts.lifetime import member
+from cpp_contracts.lifetime.algebra import cell, code, expr, lit, seq, serialize, write
+from cpp_contracts.lifetime.schema import implementation_identity
+from cpp_contracts.verification.check import invoke
+from check_observe import ANTT, CLANG, CORE, LIB, PINS, SIDECAR, require, sha
+from configured_getters import observe
+
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE.parents[1]
+PROOF = HERE / "GateMethods.antt"
+ALGEBRA = Path(member.__file__).with_name("Lifetime.antt")
+OWNER = "c:@N@seastar@S@gate"
+METHODS = {name: OWNER + "@F@" + name + suffix for name, suffix in (
+    ("get_count", "#1"), ("is_closed", "#1"), ("try_enter", "#"), ("leave", "#"), ("close", "#"))}
+PROJECTION = "608418f1f2ca0ec14953fb6b4c44924b6280cb5f1f00626e38a22993de74a7cb"
+ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
+         "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all")
+
+
+def premises(tag):
+    # Cells 64 and 65 are logical fulfillment and future-transfer event counts.
+    # They lie outside the 56-byte object, whose logical cells start at 8.
+    read = member.Summary("optional conversion reads the reviewed engagement tag", cell(tag), "expression")
+    return {
+        "6b8aa32079d8b1e1690f1f772fd8a5eca83ca87ff16a584ab0618bd9834bbfaf": read,
+        "4dcf742000c941106f5980c3aeb6545a2ebf766b2bd303bc0b5b895dae1676d5": read,
+        "e061067912bc971207d0b705417135faa1cb633b0b927281a5abf523193a551d": member.Summary(
+            "SEASTAR_ASSERT requires the gate to be open",
+            code("assertion", expr("negate", cell(tag))), "statement"),
+        "e0e5b10f27ed3905d139b8f53a1cf0670d2927cb54c5cd980e88b8fb08b9b504": member.Summary(
+            "promise construction, make_optional, assignment and temporary cleanup install a fresh promise",
+            seq(write(tag, lit(1)), write(64, lit(0)), write(65, lit(0))), "statement"),
+        "bb453bc8a8117cc382ea57c7c004b0321df17b53cbba72fec160f03e40c47b77": member.Summary(
+            "operator-> and set_value fulfill a live pending promise with no reentrant mutation",
+            seq(code("require", cell(tag)), code("require", expr("negate", cell(64))),
+                write(64, lit(1))), "statement"),
+        "bf9b5c3d31b3ef795a7b069ac36d1576ebb6c0c59fc9ecac32c9a1400aec3f70": member.Summary(
+            "get_future transfers one handle linked to this promise and preserves its readiness",
+            seq(code("require", cell(tag)), code("require", expr("negate", cell(65))),
+                write(65, lit(1)), code("finish", 1, cell(65), lit(0))), "return"),
+    }
+
+
+def programs(group):
+    return {name: member.lower_member(group, usr, reviewed_digest=PROJECTION, summaries=premises(56))
+            for name, usr in METHODS.items()}
+
+
+def generate(output, lowered):
+    src = output / "src"
+    src.mkdir()
+    config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
+              "native-extensions": ["nat"]}
+    (output / "antt-project.json").write_text(json.dumps(config))
+    terms = "\n".join(f"abbrev cpp_{name} : Code\ncpp_{name} = {serialize(lowered[name]['program'])}"
+                      for name in METHODS)
+    imports = """from Prim.Native.Nat use zero, suc, ◌<◌
+from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym
+from native.Nat use mod-eq_of_lt, add-mod_right
+"""
+    (src / "Lib.antt").write_text(imports + ALGEBRA.read_text() + "\n" + terms + "\n" + PROOF.read_text())
+
+
+def check(output):
+    cache = output / "cache"
+    cache.mkdir()
+    first = invoke([ANTT, "check", "src"], output, output / "antt.log", timeout=120,
+                   environment={"ANTT_CACHE_DIR": str(cache)})
+    require(first["status"] == "checked", "component elaboration failed, see antt.log")
+    show = [arg for root in ROOTS for arg in ("--show", "methods." + root)]
+    log = output / "kernel.log"
+    second = invoke([CORE, "--kernel", "both", "--allow-native-ext", "nat", *show, cache],
+                    output, log, timeout=120)
+    lines = log.read_text().splitlines()
+    require(second["status"] == "checked" and lines[-1] == "passed" and
+            [s for s in lines if s.startswith("kernel:")] == ["kernel: new", "kernel: proved"],
+            "both kernels must pass")
+    for root in ROOTS:
+        index, = [i for i, line in enumerate(lines) if line.startswith(f'"methods.{root}" : ')]
+        require(lines[index + 1].startswith("-- it rests on ") and lines[index + 1].endswith("axioms: none"),
+                "missing axiom census for " + root)
+    return [first, second]
+
+
+def read_source(directory, profile, unit):
+    observed = observe(directory)
+    probe = SOURCE / unit["file"]
+    clang = IRClang()
+
+    def usr(cursor):
+        return clang.string(clang.getCursorUSR(cursor))
+
+    with clang.parse(probe, unit["arguments"]) as tu:
+        require(not tu.diagnostics(), "configured header failed to parse cleanly")
+        gate, = [node for ns in clang.children(clang.getTranslationUnitCursor(tu.handle))
+                 if clang.kind(ns) == "Namespace" and usr(ns) == "c:@N@seastar"
+                 for node in clang.children(ns) if usr(node) == OWNER and clang.isCursorDefinition(node)]
+        group = member.capture_members(clang, tu, SourceContext("/source", ("include", "contracts")),
+                                       gate, METHODS.values())
+    layout = group["layout"]
+    require(layout["identity"]["id"] == observed["paths"]["receiver"] and
+            layout["fields"][OWNER + "@FI@_count"]["offset"] == observed["paths"]["count_offset"] == 8
+            and observed["paths"]["engaged_offset"] == 48 and layout["size_bytes"] == 56,
+            "different configured receiver layout")
+    for key, method in group["methods"].items():
+        entry, = [f for f in profile["functions"] if f["id"] == method["id"]]
+        require(entry["usr"] == key and entry["ownership"] == "definition"
+                and entry["canonical_signature"] == method["source"]["canonical_signature"]
+                and entry["owner"]["file"] == "include/seastar/core/gate.hh", "member differs from inventory")
+    return group, observed
+
+
+def native(output, unit):
+    """Compile with the configured header flags and link the actual Dev library."""
+    dev = SOURCE / "build/coverage/c++23-dev"
+    library = dev / "libseastar.a"
+    fixture = HERE.parent / "core-suite/fixtures/gate-lifecycle.cc"
+    inputs = {str(p): sha(p) for p in (library, fixture, dev / "seastar.pc")}
+    environment = dict(os.environ, PKG_CONFIG_PATH=str(dev),
+                       LD_LIBRARY_PATH="/source/build/coverage-cxx23/dev/_cooking/installed/lib")
+    libs = shlex.split(subprocess.check_output(["pkg-config", "--libs", "--static", "seastar"],
+                                              text=True, env=environment))
+    require(libs[0] == str(library), "unexpected Seastar library")
+    executable = output / "gate-lifecycle"
+    require(unit["arguments"][-2:] == ["-x", "c++"], "unexpected configured frontend")
+    compiler = ["/usr/local/bin/clang++", *unit["arguments"][:-2], str(fixture), "-o", str(executable), *libs]
+    subprocess.run(compiler, cwd=dev, env=environment, check=True, timeout=180)
+    argv = [str(executable), "-c1", "-m128M", "--overprovisioned", "--reactor-backend", "epoll",
+            "--no-handle-interrupt"]
+    with (output / "native.log").open("w") as log:
+        subprocess.run(argv, cwd=output, env=environment, check=True, stdout=log,
+                       stderr=subprocess.STDOUT, timeout=60)
+    actual = [s for s in (output / "native.log").read_text().splitlines() if s.startswith("gate ")]
+    expected = [f"gate {n} {released} {derived} {first} ok"
+                for n in range(17) for released in range(n + 1)
+                for derived in range(2) for first in range(2)]
+    require(actual == expected and all(sha(p) == h for p, h in inputs.items()), "native regression mismatch")
+    return dict(scenarios=len(actual), inputs=inputs, compiler=compiler, argv=argv,
+                executable_sha256=sha(executable), log_sha256=sha(output / "native.log"))
+
+
+def snapshot(directory, unit):
+    revision = subprocess.check_output(["git", "-C", SOURCE, "rev-parse", "HEAD"], text=True).strip()
+    sidecar = b"".join(line for line in SIDECAR.read_bytes().splitlines(keepends=True)
+                       if not line.startswith(b"//@ bind "))
+    require(hashlib.sha256(sidecar).hexdigest() ==
+            "8dac14f7f527160d920d7e71c8beb17255287723f3c87cdd5a1761b4340fe2d7", "different gate clauses")
+    for tool in (CLANG, Path("/usr/local/lib64/libclang.so"), ANTT, CORE):
+        require(sha(tool) == PINS[tool], "different checker")
+    from check_observe import digest as library_digest
+    require(library_digest({str(p.relative_to(LIB)): sha(p) for p in LIB.rglob("*")
+                            if p.is_file() and (p.suffix == ".antt" or p.name == "antt-project.json")})
+            == PINS[LIB], "different AnTT library")
+    for item in unit["dependencies"]:
+        require(sha(SOURCE / item["path"]) == item["sha256"], "changed source dependency " + item["path"])
+    paths = [PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
+             directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
+             HERE / "check_observe.py"]
+    return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
+                antt_library_sha256=PINS[LIB], source_dirty=bool(subprocess.check_output(
+                    ["git", "-C", SOURCE, "status", "--porcelain"])),
+                files={str(p): sha(p) for p in paths})
+
+
+def main(directory, output):
+    from cpp_contracts.contracts import lint
+    require(output.is_relative_to(SOURCE / "build"), "expected a fresh source build directory")
+    output.mkdir(parents=True)
+    inventory = json.loads((directory / "inventory.json").read_text())
+    profile, = inventory["profiles"]
+    unit, = profile["translation_units"]
+    before = snapshot(directory, unit)
+    require(before["revision"] == inventory["source_revision"], "stale source revision")
+    group, observation = read_source(directory, profile, unit)
+    contracts = lint(inventory)
+    require(contracts == json.loads((directory / "contracts.json").read_text())
+            and contracts["status"] == "passed", "stale configured binding or annotation")
+    ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
+    lowered = programs(group)
+    require(set(ready) == {entry["id"] for entry in lowered.values()}, "unexpected gate contract selection")
+    (output / "projection.json").write_text(json.dumps(group, indent=2))
+    generate(output, lowered)
+    module = output / "src/Lib.antt"
+    generated = sha(module)
+    checks = check(output)
+    trace = native(output, unit)
+    require(snapshot(directory, unit) == before and sha(module) == generated, "inputs changed during checks")
+    report = dict(profile=profile["id"], inputs=before, annotation_locations=ready,
+                  projection_sha256=digest(group), programs=lowered, observed=observation,
+                  module_sha256=generated, checked_component_roots=ROOTS, checks=checks, native=trace,
+                  outcome="unproved", source_acceptance=False, mir="unexamined",
+                  scope="Conditional component equations and finite native checks. No general caller or progress proof.")
+    (output / "methods.json").write_text(json.dumps(report, indent=2))
+    print(f"{len(lowered)} methods, {len(ROOTS)} component roots, {trace['scenarios']} native scenarios")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inspection", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    main(args.inspection.resolve(), args.output.resolve())

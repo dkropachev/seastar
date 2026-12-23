@@ -1,0 +1,66 @@
+"""Reject changed source projections and wrong programs at the intended theorem."""
+
+import argparse
+from copy import deepcopy
+import json
+from pathlib import Path
+
+from cpp_contracts.ir.schema import IRError
+from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, programs, require, sha
+
+
+# Each mutation changes one generated instruction, leaving all claims intact.
+CASES = (
+    ("get_count", "read_count", "(cell (literal 16))", "(cell (literal 56))"),
+    ("is_closed", "read_closed", "(cell (literal 56))", "(cell (literal 16))"),
+    ("try_enter", "enter_open", "(branch (cell (literal 4))", "(branch (literal 0)"),
+    ("leave", "leave_last", "(write (literal 64) (literal 1))", "(write (literal 64) (literal 0))"),
+    ("close", "close_empty", "(write (literal 65) (literal 1))", "(write (literal 65) (literal 0))"),
+)
+
+
+def main(positive, output):
+    require(output.is_relative_to(SOURCE / "build"), "expected a fresh source build directory")
+    output.mkdir(parents=True)
+    group = json.loads((positive / "projection.json").read_text())
+    baseline = json.loads((positive / "methods.json").read_text())
+    generate(output, programs(group))
+    source = output / "src/Lib.antt"
+    require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
+            "missing positive program match")
+    original = source.read_text()
+
+    def elaborate(name):
+        directory = output / name
+        directory.mkdir()
+        return invoke([ANTT, "check", "src"], output, directory / "antt.log", timeout=120,
+                      environment={"ANTT_CACHE_DIR": str(directory / "cache")})
+
+    require(elaborate("baseline")["status"] == "checked", "baseline failed")
+    for name, target, old, new in CASES:
+        changed = deepcopy(group)
+        changed["methods"][METHODS[name]]["body"]["children"].pop()
+        try:
+            programs(changed)
+        except IRError as exc:
+            require("unreviewed member projection" in str(exc), "wrong projection failure")
+        else:
+            raise ValueError("accepted changed projection for " + name)
+        line, = [line for line in original.splitlines() if line.startswith(f"cpp_{name} = ")]
+        require(line.count(old) == 1, "stale instruction mutation for " + name)
+        source.write_text(original.replace(line, line.replace(old, new)))
+        run = elaborate(name)
+        log = (output / name / "antt.log").read_text()
+        require(run["exit_code"] == 1 and f"TypeMismatch: in `{target}`:" in log,
+                "wrong theorem outcome for " + name)
+        (output / name / "Lib.antt").write_text(source.read_text())
+        print("Rejected altered projection and program for", name, "at", target)
+    source.write_text(original)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("positive", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    main(args.positive.resolve(), args.output.resolve())

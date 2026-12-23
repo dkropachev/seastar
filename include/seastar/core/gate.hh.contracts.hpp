@@ -87,7 +87,17 @@ void contract_0ad840b53421365b8522(type_0d947bc1096bd65c& self);
 
 //@ target seastar::gate::close() noexcept
 //@ bind {"canonical_signature": "seastar::future<> () noexcept", "id": "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c", "owner": {"column": 14, "file": "include/seastar/core/gate.hh", "line": 157, "offset": 5405}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt drain_handle(self, result) -> bool
+//@ antt ready(result) -> bool
+//@ requires on_owner_shard(self)
+//@ requires !self.is_closed()
+//@ ensures self.is_closed()
+//@ ensures self._count == old(self._count)
+//@ ensures drain_handle(self, result)
+//@ ensures ready(result) == (self._count == 0)
+//@ throws false
+//@ modifies self._stopped
 type_985ccee9f848aaa0 contract_0c2bf804e4dfa655e2d0(type_0d947bc1096bd65c& self) noexcept;
 
 //@ target seastar::gate::~gate() noexcept
@@ -152,8 +162,12 @@ type_929260ad9b9ea9fe contract_3d1564379bec0de0cc57(type_59ef7ee355629d5f g, typ
 
 //@ target seastar::gate::get_count() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:4118c42a62f6b7b6770e93bb1aa9005103604b0ac9bda0dec176b12738d39dce", "owner": {"column": 12, "file": "include/seastar/core/gate.hh", "line": 167, "offset": 5765}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
 //@ pure
+//@ requires on_owner_shard(self)
+//@ ensures result == self._count
+//@ throws false
+//@ modifies nothing
 type_1ccd4ff48d738a8a contract_4118c42a62f6b7b6770e(const type_0d947bc1096bd65c& self) noexcept;
 
 //@ target seastar::gate::assert_not_held_when_moved() const noexcept
@@ -215,7 +229,16 @@ type_387c7058f6e8c669 contract_9b7663e74671b0f6a96c(const type_4dcca4fecf6e966a&
 
 //@ target seastar::gate::leave() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613", "owner": {"column": 10, "file": "include/seastar/core/gate.hh", "line": 132, "offset": 4380}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt drain_signalled(self) -> bool
+//@ requires on_owner_shard(self)
+//@ requires self._count > 0
+//@ ensures self._count + 1 == old(self._count)
+//@ ensures self.is_closed() == old(self.is_closed())
+//@ ensures drain_signalled(self) == (self.is_closed() && self._count == 0)
+//@ throws false
+//@ modifies self._count
+//@ modifies self._stopped
 void contract_ab22cffd462290eefdb2(type_0d947bc1096bd65c& self) noexcept;
 
 //@ target seastar::gate::holder::holder(const seastar::gate::holder &) noexcept
@@ -230,8 +253,13 @@ void contract_ba8177fd5c129ecdf07e(const type_0d947bc1096bd65c& self) noexcept;
 
 //@ target seastar::gate::is_closed() const noexcept
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:d3bc74e12cf5b8288fdbd11929f7cd94fc671a5b5a15c111c76b1bcc671952d2", "owner": {"column": 10, "file": "include/seastar/core/gate.hh", "line": 172, "offset": 5877}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
 //@ pure
+//@ antt stopped_engaged(self) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures result == stopped_engaged(self)
+//@ throws false
+//@ modifies nothing
 bool contract_d3bc74e12cf5b8288fdb(const type_0d947bc1096bd65c& self) noexcept;
 
 //@ target seastar::with_gate(seastar::gate &, type-parameter-0-0 &&)

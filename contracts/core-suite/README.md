@@ -123,6 +123,9 @@ with those flags and compares actual field paths and source locations. It
 does not establish lifetime, shard ownership, MIR correspondence or a source
 verdict. Review `summary.json` for unsupported targets even when lint passes.
 
+The [five-method check](../executable-pilot/gate-methods.md) consumes this
+inspection, the original gate header and the configured static library.
+
 ### Relocated probes
 
 `stateful_probe.py` consumes the original configured header-probe manifest as
