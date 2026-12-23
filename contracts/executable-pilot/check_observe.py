@@ -81,7 +81,7 @@ def visit(c, node):
         yield from visit(c, child)
 
 
-def inspect_source(harness=HARNESS, inspect_entry=None):
+def inspect_source(harness=HARNESS, inspect_entry=None, *, arguments=None):
     c = Clang()
     context = SourceContext("/source", ("include", "contracts"))
     names = ["is_closed", "get_count", "try_enter", "is_closed", "get_count"]
@@ -95,7 +95,9 @@ def inspect_source(harness=HARNESS, inspect_entry=None):
         return c.string(c.getCursorUSR(node))
 
     result = {}
-    with c.parse(harness, FLAGS + ["-resource-dir=/usr/local/lib64/clang/22"]) as tu:
+    if arguments is None:
+        arguments = FLAGS + ["-resource-dir=/usr/local/lib64/clang/22"]
+    with c.parse(harness, arguments) as tu:
         diagnostics = tu.diagnostics()
         require(not diagnostics, str(diagnostics))
         entry, = [y for x in c.children(c.getTranslationUnitCursor(tu.handle))
