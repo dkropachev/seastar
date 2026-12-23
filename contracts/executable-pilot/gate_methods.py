@@ -28,6 +28,8 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
 PROOF = HERE / "GateMethods.antt"
 TRANSFER_PROOF = HERE / "GateTransfer.antt"
+PENDING_VIEW = HERE / "GatePendingView.antt"
+PENDING_PROOF = HERE / "GatePending.antt"
 DRAIN_PROOF = HERE / "GateDrain.antt"
 ALGEBRA = Path(member.__file__).with_name("Lifetime.antt")
 OWNER = "c:@N@seastar@S@gate"
@@ -161,7 +163,8 @@ from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym, fun_ext
 from native.Bool use eqb-eq-true_iff
 from native.Nat use mod-eq_of_lt, add-mod_right
 """
-    proofs = [source.read_text() for source in (PROOF, gate_consume.PROOF, TRANSFER_PROOF, DRAIN_PROOF)]
+    proofs = [source.read_text() for source in (PROOF, gate_consume.PROOF, TRANSFER_PROOF,
+                                                  PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF)]
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
@@ -271,7 +274,8 @@ def snapshot(directory, unit):
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
-             Path(gate_install.__file__), Path(gate_revision.__file__), DRAIN_PROOF, HARNESS]
+             Path(gate_install.__file__), Path(gate_revision.__file__), PENDING_VIEW, PENDING_PROOF,
+             DRAIN_PROOF, HARNESS]
     return dict(**checkout, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB],
                 files={str(p): sha(p) for p in paths})

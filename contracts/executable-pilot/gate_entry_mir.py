@@ -1,4 +1,4 @@
-"""Check the configured engagement getter and entry programs against Rattle MIR."""
+"""Check engagement and entry, or close and release, against generated Rattle MIR."""
 
 import argparse
 import json
@@ -13,13 +13,14 @@ from check_observe import RATTLE, TARGETS
 from gate_methods import (ALGEBRA, ANTT, CORE, PROJECTION, SOURCE, accounting_contract,
                           digest, programs, read_source, require, sha, snapshot)
 from gate_paths import check_update
+import gate_drain_mir as drain
 
 SEMANTICS = "seastar.gate.dev-entry.v1"
 LOCK = Path("/environment/environment/toolchain.lock.json")
 NAMES = ("is_closed", "try_enter")
 
 
-def inputs(directory, tools):
+def inputs(directory, tools, *, release=False):
     inventory = json.loads((directory / "inventory.json").read_text())
     profile, = inventory["profiles"]
     unit, = profile["translation_units"]
@@ -32,6 +33,14 @@ def inputs(directory, tools):
     contracts = lint(inventory)
     require(contracts["status"] == "passed" and
             contracts == json.loads((directory / "contracts.json").read_text()), "stale sidecar")
+    identity = tools.identity(json.loads(LOCK.read_text()))
+    require(identity["binaries"]["rattle"]["sha256"] ==
+            "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0", "different Rattle compiler")
+    receipt.update(toolchain=digest(identity), lock=sha(LOCK), driver=sha(__file__),
+                   verification=implementation_identity()["fingerprint"], profile=profile["id"])
+    if release:
+        return dict(inputs=receipt, projection=group, observation=observed, width=widths[0],
+                    **drain.capture(unit, group, getters, contracts))
     selected = {}
     lowered = programs(group, getters)
     for name in NAMES:
@@ -44,11 +53,6 @@ def inputs(directory, tools):
                 "different engagement getter or call dependency")
         selected[name] = dict(method=method, contract=spec["contract_fingerprint"],
                               location=spec["annotation_source"])
-    identity = tools.identity(json.loads(LOCK.read_text()))
-    require(identity["binaries"]["rattle"]["sha256"] ==
-            "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0", "different Rattle compiler")
-    receipt.update(toolchain=digest(identity), lock=sha(LOCK), driver=sha(__file__),
-                   verification=implementation_identity()["fingerprint"], profile=profile["id"])
     return dict(inputs=receipt, projection=group, observation=observed, selected=selected,
                 clauses=accounting["clauses"], width=widths[0])
 
@@ -89,8 +93,7 @@ fn main() {{}}
 """
 
 
-def generate(data, directory, tools):
-    require(data["width"] == 64 and digest(data["projection"]) == PROJECTION, "changed gate projection")
+def entry_specification(data):
     paths = data["observation"]["paths"]
     closed, enter = (serialize(data["selected"][name]["method"]["program"]) for name in NAMES)
     spec = f"""pub mod Lifetime
@@ -150,6 +153,19 @@ pub boundary : (m : ℕ → ℕ) →
     (post 1 ≡ 1) × (post 16 ≡ 0) × (post 56 ≡ 0)
 boundary m = (refl, refl, refl)
 """
+    roots = ("source_contract", "closed_frame", "accepted", "rejected", "open_frame", "shut_frame", "boundary")
+    return rattle(paths), spec, obligations, roots
+
+
+def generate(data, directory, tools):
+    require(data["width"] == 64 and digest(data["projection"]) == PROJECTION, "changed gate projection")
+    if "transfer" in data:
+        kind, semantics = "drain", "seastar.gate.dev-drain.v1"
+        program, spec = drain.PROGRAM.read_text(), drain.specification(data["selected"])
+        obligations, roots = drain.obligations(), drain.ROOTS
+    else:
+        kind, semantics = "entry", SEMANTICS
+        program, spec, obligations, roots = entry_specification(data)
     lib = tools.antt_root / "lib"
 
     def config(name, **extra):
@@ -159,11 +175,11 @@ boundary m = (refl, refl, refl)
     algebra = ALGEBRA.read_text()
     files = {
         "BUILD.bazel": RATTLE_BUILD_FILE, "MODULE.bazel": rattle_module_file(tools.rattle_root),
-        "src/main.rt": rattle(paths),
+        "src/main.rt": program,
         "proofs/Lib.antt": "pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic\n",
         "specs/Lib.antt": spec.replace("cpp_contracts_checked.", "Rattle.checked.specs."),
         "specs/Lifetime.antt": algebra,
-        "specification/inputs/entry.json": json.dumps(data, sort_keys=True, indent=2),
+        f"specification/inputs/{kind}.json": json.dumps(data, sort_keys=True, indent=2),
         "specification/antt-project.json": config("cpp_contracts_checked"),
         "specification/src/Lib.antt": spec, "specification/src/Lifetime.antt": algebra,
         "antt/antt-project.json": config("obligations", cpp_contracts_checked="../specification"),
@@ -174,12 +190,12 @@ boundary m = (refl, refl, refl)
         path = directory / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
-    roots = ("source_contract", "closed_frame", "accepted", "rejected", "open_frame", "shut_frame", "boundary")
-    manifest = GeneratedProject(1, SEMANTICS, digest(data), tuple(files), tuple("obligations." + r for r in roots))
-    return validate_manifest(manifest, semantics=SEMANTICS, input_fingerprint=digest(data), project=directory)
+    manifest = GeneratedProject(1, semantics, digest(data), tuple(files), tuple("obligations." + r for r in roots))
+    return validate_manifest(manifest, semantics=semantics, input_fingerprint=digest(data), project=directory)
 
 
 MUTATIONS = {
+    **drain.MUTATIONS,
     "wrong-tag": ("read_closed", "if index == 1u64 { tag }", "if index == 1u64 { 0u64 }"),
     "lost-increment": ("verified", "count.wrapping_add(1u64)", "count.wrapping_add(0u64)"),
 }
@@ -199,11 +215,13 @@ def mutation_check(project, mutation, result):
     print("Rejected", mutation, "at the return obligation for", target)
 
 
-def main(directory, output, mutation=None):
+def main(directory, output, mutation=None, *, release=False):
+    if mutation:
+        require(release == (mutation in drain.MUTATIONS), "mutation does not match the selected proof")
     require(output.is_relative_to(SOURCE / "build"), "expected a fresh build directory")
     output.mkdir(parents=True)
     tools = ProofTools(RATTLE / "rattle", ANTT, CORE, Path("/usr/local/bin/bazel"))
-    data = inputs(directory, tools)
+    data = inputs(directory, tools, release=release)
     project = output / "project"
     manifest = generate(data, project, tools)
     if mutation:
@@ -213,23 +231,29 @@ def main(directory, output, mutation=None):
         require(original.count(old) == 1, "stale MIR mutation")
         source.write_text(original.replace(old, new))
     result = tools.check(project, manifest=manifest)
-    require(digest(inputs(directory, tools)) == manifest.input_fingerprint, "configured inputs changed")
+    require(digest(inputs(directory, tools, release=release)) == manifest.input_fingerprint, "configured inputs changed")
     report = dict(inputs=data["inputs"], selected=data["selected"], component=result,
                   fingerprint=manifest.input_fingerprint, source_acceptance=False, outcome="unproved",
                   scope="Logical cells and generated MIR. Requires a live initialized owner-shard receiver."
                         " The mathematical count clause is unchanged and fails in the model at SIZE_MAX.")
+    kind = "drain" if release else "entry"
+    if release:
+        report["scope"] = ("Logical close and release with a live, exclusive owner-shard receiver. "
+                           "Requires successful placement, one moved handle and no waiting task. "
+                           "Does not check the caller move or cleanup against MIR.")
     if mutation:
         (output / "negative.json").write_text(json.dumps(dict(report, mutation=mutation), indent=2))
         return mutation_check(project, mutation, result)
-    (output / "entry.json").write_text(json.dumps(report, indent=2))
-    require(result["outcome"] == "proved", "entry component failed, see project logs")
-    print("Checked engagement, entry and generated MIR. The general source verdict remains unproved.")
+    (output / f"{kind}.json").write_text(json.dumps(report, indent=2))
+    require(result["outcome"] == "proved", f"{kind} component failed, see project logs")
+    print(f"Checked {kind} and generated MIR. The general source verdict remains unproved.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inspection", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--drain", action="store_true", help="check close and both release paths")
     parser.add_argument("--mutation", choices=MUTATIONS)
     args = parser.parse_args()
-    main(args.inspection.resolve(), args.output.resolve(), args.mutation)
+    main(args.inspection.resolve(), args.output.resolve(), args.mutation, release=args.drain)

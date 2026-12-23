@@ -31,17 +31,8 @@ ScopeReleased m = Released m × (m 4 ≡ 4) × (m 5 ≡ 0) × (m 7 ≡ 0) ×
 abbrev FixtureOrders : (ℕ → ℕ) → Type 0
 FixtureOrders m = ScopeReleased (exec reset_first m) × ScopeReleased (exec get_first m)
 
-abbrev SameCaller : (ℕ → ℕ) → (ℕ → ℕ) → Type 0
-SameCaller f m = (m 4 ≡ f 4) × (m 5 ≡ f 5) × (m 6 ≡ f 6) × (m 7 ≡ f 7)
-
 abbrev Drained : (ℕ → ℕ) → (ℕ → ℕ) → Type 0
 Drained f m = SameCaller f m × (m 16 ≡ 0) × (m 56 ≡ 1) × (m 77 ≡ 1) × (m 89 ≡ 1) × LinkedResult m × FixtureOrders m
-
-abbrev Suspended : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → Type 0
-Suspended f m n = (m 0 ≡ 0) × (m 16 ≡ n) × (m 56 ≡ 1) ×
-    (m 66 ≡ 1) × (m 67 ≡ 1) × (m 68 ≡ 1) × (m 69 ≡ 0) ×
-    (m 70 ≡ 1) × (m 71 ≡ 1) × (m 72 ≡ 1) × (m 73 ≡ 0) ×
-    (m 74 ≡ 0) × (m 75 ≡ 0) × (m 76 ≡ 0) × (m 77 ≡ 1) × (m 89 ≡ 1) × SameCaller f m
 
 pub direct_empty : (f : ℕ → ℕ) → Drained f (start_drain f 0)
 direct_empty f =
@@ -75,15 +66,6 @@ direct_busy f n =
       (refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl,
        (refl, refl, refl, refl))
 
--- A known cell value can be exposed for computation without assuming
--- anything about unmentioned locations in the same store.
-pub expose : (m : ℕ → ℕ) (k v : ℕ) → m k ≡ v → m ≡ put m k v
-expose m k v p = fun_ext (λ i. step i (eqb i k) refl)
-  where
-    step : (i : ℕ) (b : Bool) → eqb i k ≡ b → m i ≡ cond b v (m i)
-    step i false q = refl
-    step i true q = ap m ((eqb-eq-true_iff i k).0 q) ∙ p
-
 abbrev release_tail : Code
 release_tail = sequence
     (branch (select (negate (nonzero (cell (literal 16)))) (cell (literal 56)) (literal 0)) notify skip)
@@ -106,52 +88,9 @@ direct_partial f m n lt p =
        (refl, refl, p.2, p.3, p.4, p.5, p.6, p.7, p.8, p.9, p.10, p.11, p.12, p.13, p.14, p.15,
         (p.16.0, p.16.1, p.16.2, p.16.3))
 
--- Restore only values known from the induction hypothesis. The path
--- identifies this presentation with the exact incoming store.
-abbrev pending_view : (ℕ → ℕ) → (ℕ → ℕ)
-pending_view m =
-    let gate = put (put (control m 0) 16 1) 56 1 in
-    let pair = put (put (put (put gate 66 1) 67 1) 68 1) 69 0 in
-    let tags = put (put (put (put pair 70 1) 71 1) 72 1) 73 0 in
-    put (put (put (put (put tags 74 0) 75 0) 76 0) 77 1) 89 1
-
-pub view_equal : (f m : ℕ → ℕ) → Suspended f m 1 → m ≡ pending_view m
-view_equal f m p =
-    let m1 = put m 0 0 in
-    let m2 = put m1 16 1 in
-    let m3 = put m2 56 1 in
-    let m4 = put m3 66 1 in
-    let m5 = put m4 67 1 in
-    let m6 = put m5 68 1 in
-    let m7 = put m6 69 0 in
-    let m8 = put m7 70 1 in
-    let m9 = put m8 71 1 in
-    let m10 = put m9 72 1 in
-    let m11 = put m10 73 0 in
-    let m12 = put m11 74 0 in
-    let m13 = put m12 75 0 in
-    let m14 = put m13 76 0 in
-    let m15 = put m14 77 1 in
-    expose m 0 0 p.0
-    ∙ expose m1 16 1 p.1
-    ∙ expose m2 56 1 p.2
-    ∙ expose m3 66 1 p.3
-    ∙ expose m4 67 1 p.4
-    ∙ expose m5 68 1 p.5
-    ∙ expose m6 69 0 p.6
-    ∙ expose m7 70 1 p.7
-    ∙ expose m8 71 1 p.8
-    ∙ expose m9 72 1 p.9
-    ∙ expose m10 73 0 p.10
-    ∙ expose m11 74 0 p.11
-    ∙ expose m12 75 0 p.12
-    ∙ expose m13 76 0 p.13
-    ∙ expose m14 77 1 p.14
-    ∙ expose m15 89 1 p.15
-
 pub direct_final : (f m : ℕ → ℕ) → Suspended f m 1 → Drained f (release_one m)
 direct_final f m p =
-    subst (λ g. Drained f (release_one g)) (sym (view_equal f m p))
+    subst (λ g. Drained f (release_one g)) (sym (view_equal f m 1 p))
       ((p.16.0, p.16.1, p.16.2, p.16.3), refl, refl, refl, refl,
        (refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl,
          (((refl, refl, refl, refl, refl), refl, refl, refl),

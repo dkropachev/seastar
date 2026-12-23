@@ -340,3 +340,33 @@ the named return goal to fail without a verdict. A failed proof is
 not by itself a checked counterexample. This comparison covers generated
 MIR and logical stores. It leaves the C++ receiver premises, native
 binary and unexamined configurations open.
+
+## Close and release against generated MIR
+
+In the same configured proof image, use a fresh directory for each run.
+
+```sh
+python3 contracts/executable-pilot/gate_entry_mir.py \
+    build/core-suite/dev-inspection build/gate-drain-mir --drain
+for case in miss-empty miss-final miss-release; do
+    python3 contracts/executable-pilot/gate_entry_mir.py \
+        build/core-suite/dev-inspection "build/$case" --drain --mutation "$case" || exit 1
+done
+```
+
+The source specification embeds the generated direct programs for both
+methods. The independent Rattle implementation in `GateDrain.rt` projects
+one post-call cell selected by the caller. It covers closure on an open
+gate, release on an open gate, and release on a closed gate with the
+pending handle already moved. The `live_frame` theorem uses the same
+`Suspended` predicate and `view_equal` proof as the release induction.
+It connects that entire store to the input of the last projection.
+The arithmetic in the generated code is unsigned. A valid release still
+requires a positive incoming count.
+
+`drain.json` records the component separately from the overall source
+verdict. The negative runs omit the signal on empty close, omit the last
+signal, or replace the open release count with zero. The proof checks
+logical cells, including the original returned handle before the caller
+moves it. Caller movement, actual placement storage, runtime progress,
+cleanup and the native C++ executable have no MIR verdict here.
