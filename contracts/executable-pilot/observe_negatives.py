@@ -21,10 +21,15 @@ def main():
     require(not any(OUT.iterdir()), "expected a separate empty output mount")
     check_inputs()
     project()
+    reject(PROOF.read_text(), CASES)
+
+
+def reject(original, cases):
     cache = OUT / "cache"
     cache.mkdir()
-    original = PROOF.read_text()
     goal = OUT / "src/Lib.antt"
+
+    goal.write_text(original)
 
     def check(name):
         log = OUT / (name + ".log")
@@ -33,7 +38,7 @@ def main():
         return run["exit_code"], log.read_text()
 
     require(check("baseline")[0] == 0, "unmodified proof did not elaborate")
-    for name, root, old, new in CASES:
+    for name, root, old, new in cases:
         require(original.count(old) == 1, f"stale mutation {name}")
         goal.write_text(original.replace(old, new))
         code, text = check(name)

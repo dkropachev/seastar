@@ -88,3 +88,67 @@ def check_paths(cap):
             == (8, 8, 48, 1), "trace accesses differ from source layout")
     return dict(count=count, engaged=engaged, records=RECORDS, bodies=BODIES, receiver=GATE,
                 count_offset=read["offset_bytes"], engaged_offset=closed["offset_bytes"])
+
+
+def check_update(cap):
+    """Demand exactly the local bool, guarded unsigned prefix ++ and return."""
+    method, body = cap.bodies[TARGETS["try_enter"]]
+    nodes = body["nodes"]
+    require(method["owner"]["canonical_signature"] == "bool () noexcept", "wrong gate entry type")
+    expected = [
+        ("CompoundStmt", 3), ("DeclStmt", 1), ("VarDecl", 1), ("UnaryOperator", 1),
+        ("UnexposedExpr", 1), ("CallExpr", 1), ("MemberRefExpr", 1),
+        ("UnexposedExpr", 1), ("MemberRefExpr", 0), ("IfStmt", 2),
+        ("UnexposedExpr", 1), ("DeclRefExpr", 0), ("CompoundStmt", 1),
+        ("UnaryOperator", 1), ("MemberRefExpr", 0), ("ReturnStmt", 1),
+        ("UnexposedExpr", 1), ("UnexposedExpr", 1), ("DeclRefExpr", 0),
+    ]
+    require([(n["kind"], n["native_child_count"]) for n in nodes] == expected, "changed body shape")
+    require(nodes[3]["operator_kind"] == 10 and nodes[13]["operator_kind"] == 3,
+            "expected CXUnaryOperator_LNot and CXUnaryOperator_PreInc")
+    local = nodes[2]["referenced"]
+    require(local["usr"] and local["canonical_signature"] == "bool"
+            and all(nodes[i]["referenced"] == local for i in (10, 11, 16, 17, 18)),
+            "branch and return must use the initialized bool")
+    require(nodes[13]["canonical_signature"] == nodes[14]["canonical_signature"] == "unsigned long",
+            "unexpected increment type")
+    return nodes[14]["referenced"]["size_bytes"] * 8
+
+
+def lifetime_sources(cap):
+    """Join the initialization and cleanup checks to the selected record buffers."""
+    by_type = {r["identity"]["cpp"]: r["declaration"] for r in cap.records.values()}
+    sites = {}
+
+    def select(record, expected):
+        decl = by_type[record]
+        source = decl["source_slice"]["buffer"]
+        lines = cap.buffers[source].decode().splitlines()
+        for number, text in expected.items():
+            require(decl["extent"]["begin"]["line"] <= number <= decl["extent"]["end"]["line"]
+                    and lines[number - 1].strip() == text, f"changed lifetime source at {source}:{number}")
+        sites[record] = dict(source=source, lines=expected)
+
+    select("seastar::gate", {
+        76: "size_t _count = 0;", 77: "std::optional<promise<>> _stopped;",
+        84: "void assert_not_held_when_destroyed() const noexcept {}",
+        89: "gate() noexcept {};", 104: "virtual ~gate() {",
+        105: 'SEASTAR_ASSERT(!_count && "gate destroyed with outstanding requests");',
+        106: "assert_not_held_when_destroyed();",
+    })
+    select("std::optional<seastar::promise<>>", {898: "constexpr optional() noexcept { }"})
+    select("std::_Optional_base<seastar::promise<>>", {511: "constexpr _Optional_base() = default;"})
+    select("std::_Optional_payload<seastar::promise<>>", {
+        477: "_Optional_payload() = default;",
+        484: "_GLIBCXX20_CONSTEXPR ~_Optional_payload() { this->_M_reset(); }",
+    })
+    select("std::_Optional_payload<seastar::promise<>, true, false, false>",
+           {444: "_Optional_payload() = default;"})
+    select("std::_Optional_payload_base<seastar::promise<>>", {
+        137: "_Optional_payload_base() = default;",
+        226: "constexpr _Storage() noexcept : _M_empty() { }",
+        254: "~_Storage() requires (!is_trivially_destructible_v<_Up>)", 255: "{ }",
+        309: "bool _M_engaged = false;", 360: "if (this->_M_engaged)", 361: "_M_destroy();",
+        363: "this->_M_engaged = false;",
+    })
+    return sites

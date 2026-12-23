@@ -81,7 +81,7 @@ def visit(c, node):
         yield from visit(c, child)
 
 
-def inspect_source():
+def inspect_source(harness=HARNESS, inspect_entry=None):
     c = Clang()
     context = SourceContext("/source", ("include", "contracts"))
     names = ["is_closed", "get_count", "try_enter", "is_closed", "get_count"]
@@ -95,7 +95,7 @@ def inspect_source():
         return c.string(c.getCursorUSR(node))
 
     result = {}
-    with c.parse(HARNESS, FLAGS + ["-resource-dir=/usr/local/lib64/clang/22"]) as tu:
+    with c.parse(harness, FLAGS + ["-resource-dir=/usr/local/lib64/clang/22"]) as tu:
         diagnostics = tu.diagnostics()
         require(not diagnostics, str(diagnostics))
         entry, = [y for x in c.children(c.getTranslationUnitCursor(tu.handle))
@@ -103,6 +103,8 @@ def inspect_source():
                   for y in c.children(x) if name(y) == "observe"]
         parameter, = [x for x in c.children(entry) if c.kind(x) == "ParmDecl"]
         require(usr(parameter), "missing gate parameter")
+        if inspect_entry is not None:
+            inspect_entry(c, tu, entry)
         pending = [entry]
         while pending:
             node = pending.pop()
@@ -166,13 +168,13 @@ def project():
     shutil.copyfile(PROOF, OUT / "src/Lib.antt")
 
 
-def verify():
+def verify(roots=ROOTS):
     cache = OUT / "cache"
     cache.mkdir()
     task = invoke([ANTT, "check", "src"], OUT, OUT / "antt.log", timeout=120,
                   environment={"ANTT_CACHE_DIR": str(cache)})
     require(task["status"] == "checked", "elaboration failed")
-    show = [arg for name in ROOTS for arg in ("--show", "gate." + name)]
+    show = [arg for name in roots for arg in ("--show", "gate." + name)]
     log = OUT / "kernel.log"
     kernel = invoke([CORE, "--kernel", "both", "--allow-native-ext", "nat", *show, cache],
                     OUT, log, timeout=120)
@@ -180,7 +182,7 @@ def verify():
     lines = log.read_text().splitlines()
     require([s for s in lines if s.startswith("kernel:")] == ["kernel: new", "kernel: proved"]
             and lines[-1] == "passed", "missing kernel verdict")
-    for name in ROOTS:
+    for name in roots:
         index, = [i for i, line in enumerate(lines) if line.startswith(f'"gate.{name}" : ')]
         require(lines[index + 1].startswith("-- it rests on ") and lines[index + 1].endswith("axioms: none"),
                 f"missing axiom census for {name}")
