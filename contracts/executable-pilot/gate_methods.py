@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
 PROOF = HERE / "GateMethods.antt"
 TRANSFER_PROOF = HERE / "GateTransfer.antt"
+DRAIN_PROOF = HERE / "GateDrain.antt"
 ALGEBRA = Path(member.__file__).with_name("Lifetime.antt")
 OWNER = "c:@N@seastar@S@gate"
 METHODS = {name: OWNER + "@F@" + name + suffix for name, suffix in (
@@ -37,24 +38,32 @@ SCOPE = "3e2a7e1e51e65f467da0395a77c75113b5eaf81a98c61ab3457682616839e0f0"
 ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
          "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
          "local_entry", "local_owner", "local_read", "local_return",
-         "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end", "boundary_cleanup") + gate_consume.ROOTS + gate_transfer.ROOTS
+         "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end",
+         "boundary_cleanup", "direct_empty", "direct_busy", "direct_partial", "direct_final", "direct_drain",
+         "direct_repeat", "direct_open", "constructed_drain") + gate_consume.ROOTS + gate_transfer.ROOTS
+
+
+ASSERT_OPEN = "e061067912bc971207d0b705417135faa1cb633b0b927281a5abf523193a551d"
+INSTALL = "e0e5b10f27ed3905d139b8f53a1cf0670d2927cb54c5cd980e88b8fb08b9b504"
+SIGNAL = "bb453bc8a8117cc382ea57c7c004b0321df17b53cbba72fec160f03e40c47b77"
+ATTACH = "bf9b5c3d31b3ef795a7b069ac36d1576ebb6c0c59fc9ecac32c9a1400aec3f70"
 
 
 def premises(tag):
     # Cells 64 and 65 are logical fulfillment and future-transfer event counts.
     # They lie outside the 56-byte object, whose logical cells start at 8.
     return {
-        "e061067912bc971207d0b705417135faa1cb633b0b927281a5abf523193a551d": member.Summary(
+        ASSERT_OPEN: member.Summary(
             "SEASTAR_ASSERT requires the gate to be open",
             code("assertion", expr("negate", cell(tag))), "statement"),
-        "e0e5b10f27ed3905d139b8f53a1cf0670d2927cb54c5cd980e88b8fb08b9b504": member.Summary(
+        INSTALL: member.Summary(
             "promise construction, make_optional, assignment and temporary cleanup install a fresh promise",
             seq(write(tag, lit(1)), write(64, lit(0)), write(65, lit(0))), "statement"),
-        "bb453bc8a8117cc382ea57c7c004b0321df17b53cbba72fec160f03e40c47b77": member.Summary(
+        SIGNAL: member.Summary(
             "operator-> and set_value fulfill a live pending promise with no reentrant mutation",
             seq(code("require", cell(tag)), code("require", expr("negate", cell(64))),
                 write(64, lit(1))), "statement"),
-        "bf9b5c3d31b3ef795a7b069ac36d1576ebb6c0c59fc9ecac32c9a1400aec3f70": member.Summary(
+        ATTACH: member.Summary(
             "get_future transfers one handle linked to this promise and preserves its readiness",
             seq(code("require", cell(tag)), code("require", expr("negate", cell(65))),
                 write(65, lit(1)), code("finish", 1, cell(65), lit(0))), "return"),
@@ -64,6 +73,24 @@ def premises(tag):
 def programs(group, getters):
     return {name: member.lower_member(group, usr, reviewed_digest=PROJECTION, summaries=premises(56), getters=getters)
             for name, usr in METHODS.items()}
+
+
+def direct_programs(group, getters, transfer):
+    """Run the selected promise operations at the actual member call sites."""
+    effects = {
+        ASSERT_OPEN: premises(56)[ASSERT_OPEN],
+        INSTALL: member.Summary(
+            "fresh optional placement on the selected empty destination path",
+            seq(transfer["birth"], write(56, cell(89))), "statement"),
+        SIGNAL: member.Summary(
+            "operator-> resolves the active promise and set_value has no continuation",
+            seq(code("require", cell(56)), transfer["signal"]), "statement"),
+        ATTACH: member.Summary(
+            "operator-> resolves the active promise and the return object is constructed in place",
+            seq(code("require", cell(56)), transfer["attach"], code("finish", 1, cell(67), lit(0))), "return"),
+    }
+    return {name: member.lower_member(group, METHODS[name], reviewed_digest=PROJECTION,
+                                      summaries=effects, getters=getters) for name in ("close", "leave")}
 
 
 def read_caller(unit, group):
@@ -101,7 +128,7 @@ def local_program(scope):
     return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
 
 
-def generate(output, lowered, local, consumer, transfer):
+def generate(output, lowered, local, consumer, transfer, direct):
     src = output / "src"
     src.mkdir()
     config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
@@ -117,11 +144,14 @@ def generate(output, lowered, local, consumer, transfer):
         terms += f"\nabbrev consume_{name} : Code\nconsume_{name} = {serialize(term)}"
     for name, term in transfer.items():
         terms += f"\nabbrev transfer_{name} : Code\ntransfer_{name} = {serialize(term)}"
+    for name, method in direct.items():
+        terms += f"\nabbrev direct_{name} : Code\ndirect_{name} = {serialize(method['program'])}"
     imports = """from Prim.Native.Nat use zero, suc, ◌<◌
-from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym
+from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym, fun_ext
+from native.Bool use eqb-eq-true_iff
 from native.Nat use mod-eq_of_lt, add-mod_right
 """
-    proofs = [source.read_text() for source in (PROOF, gate_consume.PROOF, TRANSFER_PROOF)]
+    proofs = [source.read_text() for source in (PROOF, gate_consume.PROOF, TRANSFER_PROOF, DRAIN_PROOF)]
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
@@ -222,7 +252,7 @@ def snapshot(directory, unit):
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
-             Path(gate_install.__file__)]
+             Path(gate_install.__file__), DRAIN_PROOF]
     return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB], source_dirty=bool(subprocess.check_output(
                     ["git", "-C", SOURCE, "status", "--porcelain"])),
@@ -261,7 +291,8 @@ def main(directory, output):
     consumer = gate_consume.capture(unit)
     (output / "consumer.json").write_text(json.dumps(consumer, indent=2))
     consumer_code = gate_consume.programs(consumer)
-    generate(output, lowered, local, consumer_code, transfer_code)
+    direct = direct_programs(group, getters, transfer_code)
+    generate(output, lowered, local, consumer_code, transfer_code, direct)
     module = output / "src/Lib.antt"
     generated = sha(module)
     checks = check(output)
@@ -273,6 +304,8 @@ def main(directory, output):
                   caller=local, caller_sha256=digest(scope),
                   accounting=dict(clauses=accounting["clauses"], component="mathematical count differs at SIZE_MAX",
                                   premises=local["assumptions"], source_acceptance=False),
+                  direct_drain=dict(programs=direct, source_acceptance=False,
+                                    scope="Task-free successful close, one caller move and matching releases"),
                   installation=dict(projection_sha256=digest(installation), source_acceptance=False,
                                     assumptions=["initially empty optional and valid temporary storage",
                                                  "synthesized and inherited constructors follow the captured chain",

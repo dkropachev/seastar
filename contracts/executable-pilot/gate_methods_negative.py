@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from cpp_contracts.ir.schema import IRError
-from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, local_program, programs, require, sha, serialize
+from gate_methods import ANTT, METHODS, SOURCE, direct_programs, generate, invoke, local_program, programs, require, sha, serialize
 from configured_getters import observe
 from gate_paths import inline_conversion
 import gate_consume
@@ -45,6 +45,12 @@ LOCAL_CASES = (
      "(write (literal 68) (literal 3))"),
     ("fulfill", "transfer_signal", "after_transfer", "(write (literal 70) (literal 3))",
      "(write (literal 70) (literal 1))"),
+    ("returned_handle", "direct_close", "direct_empty", "(finish 1 (cell (literal 67))",
+     "(finish 1 (literal 1)"),
+    ("last_signal", "direct_leave", "direct_final", "(write (literal 70) (literal 3))",
+     "(write (literal 70) (literal 1))"),
+    ("early_signal", "direct_close", "direct_busy", "(branch (negate (nonzero (cell (literal 16))))",
+     "(branch (literal 1)"),
     ("owner", "local_construct", "local_owner", "(input 0)", "(literal 0)"),
     ("initialization", "local_construct", "local_entry", "(write (literal 5) (literal 1))",
      "(write (literal 5) (literal 0))"),
@@ -69,8 +75,9 @@ def main(positive, output):
     consumer = json.loads((positive / "consumer.json").read_text())
     transfer = json.loads((positive / "transfer.json").read_text())
     installation = json.loads((positive / "install.json").read_text())
+    code = gate_transfer.programs(transfer, installation)
     generate(output, lowered, local_program(scope), gate_consume.programs(consumer),
-             gate_transfer.programs(transfer, installation))
+             code, direct_programs(group, getters, code))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")

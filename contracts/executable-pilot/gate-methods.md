@@ -243,3 +243,28 @@ destination and valid placement storage are premises. This check covers
 only a fresh promise without a task or attached future. It leaves temporary
 cleanup effects outside that path and general C++ lifetime correspondence
 unproved.
+
+## Carrying the same future through close and every release
+
+`direct_drain` checks a second translation of the two methods. At each
+selected call site the translation executes installation, fulfillment or
+attachment in the same store as the count and the engagement tag. It
+checks the identity returned by close before moving the future. This
+translation has no dependence on the two event cells used by the first
+proof. The negative runner changes the return identity, signals too early
+or leaves the moved destination pending on the last release.
+
+The induction carries the live links and pending tag through each partial
+release. At count one, `view_equal` uses function extensionality to show
+that exposing the known cells leaves the entire store unchanged. The
+last release runs the same generated leave program on this store. Its
+result is passed directly to consumption and both cleanup orders.
+`constructed_drain` starts one step earlier, with an automatic gate and
+any representable number of successful entries. It passes the resulting
+store to close after resetting the method return status.
+
+This result still assumes the reviewed translation of the individual
+C++ operations, valid storage, a single caller move, a synchronous
+sequence on one shard and no waiting task. It does not establish
+correspondence of implicit constructors or destructors, arbitrary
+concurrent clients, scheduler progress or native code generation.
