@@ -19,11 +19,13 @@ from check_observe import ANTT, CLANG, CORE, LIB, PINS, SIDECAR, require, sha
 from configured_getters import observe
 from gate_paths import inline_conversion
 import gate_consume
+import gate_transfer
 from check_accounting import contract as accounting_contract
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
 PROOF = HERE / "GateMethods.antt"
+TRANSFER_PROOF = HERE / "GateTransfer.antt"
 ALGEBRA = Path(member.__file__).with_name("Lifetime.antt")
 OWNER = "c:@N@seastar@S@gate"
 METHODS = {name: OWNER + "@F@" + name + suffix for name, suffix in (
@@ -34,7 +36,7 @@ SCOPE = "3e2a7e1e51e65f467da0395a77c75113b5eaf81a98c61ab3457682616839e0f0"
 ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
          "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
          "local_entry", "local_owner", "local_read", "local_return",
-         "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end", "boundary_cleanup") + gate_consume.ROOTS
+         "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end", "boundary_cleanup") + gate_consume.ROOTS + gate_transfer.ROOTS
 
 
 def premises(tag):
@@ -71,10 +73,13 @@ def read_caller(unit, group):
                    if clang.string(clang.getCursorUSR(node)) == "c:gate-lifecycle.cc@F@fresh_count#"]
         scope = automatic.capture_automatic_getter(
             clang, tu, SourceContext("/source", ("include", "contracts")), caller)
+        exercise, = [node for node in clang.children(clang.getTranslationUnitCursor(tu.handle))
+                     if clang.string(clang.getCursorSpelling(node)) == "exercise"]
+        transfer = gate_transfer.selected(clang, tu, SourceContext("/source", ("include", "contracts")), exercise)
     getter = METHODS["get_count"]
     require(scope["receiver"] == dict(layout=group["layout"], methods={getter: group["methods"][getter]}),
             "caller and configured header selected different definitions")
-    return scope
+    return scope, transfer
 
 
 def local_program(scope):
@@ -93,7 +98,7 @@ def local_program(scope):
     return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
 
 
-def generate(output, lowered, local, consumer):
+def generate(output, lowered, local, consumer, transfer):
     src = output / "src"
     src.mkdir()
     config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
@@ -107,11 +112,14 @@ def generate(output, lowered, local, consumer):
         terms += f"\nabbrev local_{name} : Code\nlocal_{name} = {serialize(local[name])}"
     for name, term in consumer.items():
         terms += f"\nabbrev consume_{name} : Code\nconsume_{name} = {serialize(term)}"
+    for name, term in transfer.items():
+        terms += f"\nabbrev transfer_{name} : Code\ntransfer_{name} = {serialize(term)}"
     imports = """from Prim.Native.Nat use zero, suc, ◌<◌
 from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym
 from native.Nat use mod-eq_of_lt, add-mod_right
 """
-    (src / "Lib.antt").write_text(imports + ALGEBRA.read_text() + "\n" + terms + "\n" + PROOF.read_text() + "\n" + gate_consume.PROOF.read_text())
+    proofs = [source.read_text() for source in (PROOF, gate_consume.PROOF, TRANSFER_PROOF)]
+    (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
 def check(output):
@@ -210,7 +218,7 @@ def snapshot(directory, unit):
     paths = [FIXTURE, PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
-             gate_consume.PROBE, gate_consume.PROOF]
+             gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF]
     return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB], source_dirty=bool(subprocess.check_output(
                     ["git", "-C", SOURCE, "status", "--porcelain"])),
@@ -239,13 +247,15 @@ def main(directory, output):
                 "conversion does not read the observed engagement field")
     require(set(ready) == {entry["id"] for entry in lowered.values()}, "unexpected gate contract selection")
     (output / "projection.json").write_text(json.dumps(group, indent=2))
-    scope = read_caller(unit, group)
+    scope, transfer = read_caller(unit, group)
+    (output / "transfer.json").write_text(json.dumps(transfer, indent=2))
+    transfer_code = gate_transfer.programs(transfer)
     local = local_program(scope)
     (output / "caller.json").write_text(json.dumps(scope, indent=2))
     consumer = gate_consume.capture(unit)
     (output / "consumer.json").write_text(json.dumps(consumer, indent=2))
     consumer_code = gate_consume.programs(consumer)
-    generate(output, lowered, local, consumer_code)
+    generate(output, lowered, local, consumer_code, transfer_code)
     module = output / "src/Lib.antt"
     generated = sha(module)
     checks = check(output)
@@ -256,6 +266,11 @@ def main(directory, output):
                   caller=local, caller_sha256=digest(scope),
                   accounting=dict(clauses=accounting["clauses"], component="mathematical count differs at SIZE_MAX",
                                   premises=local["assumptions"], source_acceptance=False),
+                  transfer=dict(projection_sha256=digest(transfer), programs=transfer_code,
+                                assumptions=["optional installation preserves fresh local promise state",
+                                             "nonthrowing monostate construction, move and valid storage",
+                                             "no continuation or intervening mutation, one successful transfer"],
+                                source_acceptance=False),
                   consumer=dict(projection_sha256=digest(consumer), programs=consumer_code,
                                 assumptions=["one attached successful void result and no waiting task",
                                              "transfer and fulfillment establish the represented links and tag",

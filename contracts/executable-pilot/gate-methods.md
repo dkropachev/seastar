@@ -190,3 +190,30 @@ translation treats the supported uses of exchange, move, access to the
 monostate and its destruction as reviewed operations. It assumes no
 interference. No result here covers a pending waiter, exceptional delivery,
 scheduling, the complete destructor chain or progress.
+
+## Promise transfer and the moved handle
+
+`transfer.json` retains the selected constructor, binding, move and
+fulfillment definitions from the Dev fixture. The additional checker
+follows each call to the selected specialization. It retains the guard in
+`make_ready` and requires no waiting task. The scheduling branch has no
+translation here. The state constants come from the actual enum declarations.
+
+The checked programs distinguish a promise-local state, the first returned
+future and the destination of the move. Cell 68 selects the active state.
+Cell 74 stores the local tag. Cells 75 through 77 retain the original
+handle link, tag and lifetime. That moved-from handle is still in scope,
+with its link and tag cleared. The check follows both orders of fulfillment
+and transfer. The pending case must remain unavailable after the move.
+The final release must fulfill the moved destination. A second signal
+fails the modeled state check.
+
+`transferred_drain` checks that the drain supplies a fulfillment event and
+a transfer event. It selects the corresponding operation order from the
+initial count, runs the selected programs and checks the links, tags and
+both cleanup orders. This replay is conditional on a fresh installed
+promise, the modeled events and no intervening effects. It leaves open
+the actual optional emplacement, movement of the temporary promise into
+the gate, representation and lifetime of the underlying storage, cleanup
+of the moved-from handle and the complete runtime call chain. No native
+memory, exception or progress guarantee follows.

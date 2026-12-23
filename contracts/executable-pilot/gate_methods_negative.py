@@ -10,6 +10,7 @@ from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, local_program,
 from configured_getters import observe
 from gate_paths import inline_conversion
 import gate_consume
+import gate_transfer
 
 
 # Each mutation changes one generated instruction, leaving all claims intact.
@@ -31,6 +32,14 @@ LOCAL_CASES = (
      "(write (literal 73) (literal 1))"),
     ("promise", "consume_promise", "promise_first", "(write (literal 71) (literal 0))",
      "(write (literal 71) (literal 1))"),
+    ("new_promise", "transfer_birth", "before_transfer", "(write (literal 74) (literal 1))",
+     "(write (literal 74) (literal 0))"),
+    ("attach", "transfer_attach", "before_transfer", "(write (literal 68) (literal 3))",
+     "(write (literal 68) (literal 2))"),
+    ("move", "transfer_move", "after_transfer", "(write (literal 68) (literal 1))",
+     "(write (literal 68) (literal 3))"),
+    ("fulfill", "transfer_signal", "after_transfer", "(write (literal 70) (literal 3))",
+     "(write (literal 70) (literal 1))"),
     ("owner", "local_construct", "local_owner", "(input 0)", "(literal 0)"),
     ("initialization", "local_construct", "local_entry", "(write (literal 5) (literal 1))",
      "(write (literal 5) (literal 0))"),
@@ -53,7 +62,8 @@ def main(positive, output):
     observe(Path(baseline["inspection"]), inspect_paths=lambda cap, paths: getters.update(inline_conversion(cap, paths)))
     lowered = programs(group, getters)
     consumer = json.loads((positive / "consumer.json").read_text())
-    generate(output, lowered, local_program(scope), gate_consume.programs(consumer))
+    transfer = json.loads((positive / "transfer.json").read_text())
+    generate(output, lowered, local_program(scope), gate_consume.programs(consumer), gate_transfer.programs(transfer))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")
@@ -115,6 +125,13 @@ def main(positive, output):
         require("different future consumption projection" in str(exc), "wrong consumer refusal")
     else:
         raise ValueError("accepted changed promise detachment")
+    transfer["nodes"]["update"]["children"].pop()
+    try:
+        gate_transfer.programs(transfer)
+    except ValueError as exc:
+        require("different promise transfer projection" in str(exc), "wrong transfer refusal")
+    else:
+        raise ValueError("accepted changed future move")
     source.write_text(original)
 
 
