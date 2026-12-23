@@ -49,10 +49,14 @@ tag at byte offset 48 is cell 56. Cells 64 and 65 track fulfillment and
 handle transfer. They are logical events outside the object, not ABI
 offsets of the promise or future. The other receiver cells, including the
 virtual dispatch state, are opaque. The model assumes an initialized live
-gate, exclusive access, the owner shard and no interfering callbacks. The
-reviewed optional conversion, assertion, promise installation, fulfillment
-and future transfer have explicit call summaries. Their C++ implementations
-still need independent correspondence. The abstract state has one handle
+gate, exclusive access, the owner shard and no interfering callbacks. For
+`is_closed`, `try_enter` and `leave`, the checker follows the actual
+optional conversion and inherited `_M_is_engaged` helper through their
+single returns. The individual field and base offsets in `inline_reads`
+sum to 48. A changed helper body is a negative regression. These reads
+require a live, initialized chain of subobjects. Assertion expansion,
+promise installation, fulfillment and future transfer still use explicit
+summaries. Their C++ implementations need independent correspondence. The abstract state has one handle
 per close and no detached or canceled waiter.
 
 The sidecar's mathematical accounting clause has no capacity precondition.
@@ -103,3 +107,29 @@ a promise. These three effects assume no escape, callbacks or shard change.
 The scope does not establish those implementations or cover a gate received
 from another caller. The general entry, MIR and executable verdicts remain
 open.
+
+## Checking the count getter against generated MIR
+
+Use the pinned cpp-contracts proof image with the configured checkout at
+`/source`, cpp-contracts at `/environment` and the checker versions from
+[the getter change](https://github.com/dkropachev/cpp-contracts/pull/90).
+Bazel needs registry access on a cold build. Keep the inspection directory
+and the generated output on the same checkout throughout.
+
+```sh
+cd /source
+export PYTHONPATH=/environment LIBCLANG_LIBRARY=/usr/local/lib64/libclang.so
+export RATTLE_ROOT=/opt/rattle TOOLS_ROOT=/usr/local/bin
+python3 contracts/executable-pilot/gate_getter_mir.py \
+    build/core-suite/dev-inspection build/gate-getter-mir
+```
+
+The source program comes from the configured header projection. A second
+Clang pass follows the fixture's direct call to its actual getter and
+selects the field for the Rattle program. The two source equations check
+the entire store and the representation of a selected frame cell. Rattle
+checks the generated function for all unsigned 64-bit values, frame values
+and selectors. The driver retains the component checks and the source
+verdict separately in `getter.json`. It rechecks the inputs after the
+build. The component does not include caller construction, general access
+rights, or the compiler and runtime of the native Seastar binary.

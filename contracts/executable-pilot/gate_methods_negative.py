@@ -6,13 +6,15 @@ import json
 from pathlib import Path
 
 from cpp_contracts.ir.schema import IRError
-from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, local_program, programs, require, sha
+from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, local_program, programs, require, sha, serialize
+from configured_getters import observe
+from gate_paths import inline_conversion
 
 
 # Each mutation changes one generated instruction, leaving all claims intact.
 CASES = (
     ("get_count", "read_count", "(cell (literal 16))", "(cell (literal 56))"),
-    ("is_closed", "read_closed", "(cell (literal 56))", "(cell (literal 16))"),
+    ("is_closed", "read_closed", None, "(cell (literal 16))"),
     ("try_enter", "enter_open", "(branch (cell (literal 4))", "(branch (literal 0)"),
     ("leave", "leave_last", "(write (literal 64) (literal 1))", "(write (literal 64) (literal 0))"),
     ("close", "close_empty", "(write (literal 65) (literal 1))", "(write (literal 65) (literal 0))"),
@@ -34,7 +36,10 @@ def main(positive, output):
     group = json.loads((positive / "projection.json").read_text())
     baseline = json.loads((positive / "methods.json").read_text())
     scope = json.loads((positive / "caller.json").read_text())
-    generate(output, programs(group), local_program(scope))
+    getters = {}
+    observe(Path(baseline["inspection"]), inspect_paths=lambda cap, paths: getters.update(inline_conversion(cap, paths)))
+    lowered = programs(group, getters)
+    generate(output, lowered, local_program(scope))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")
@@ -63,11 +68,13 @@ def main(positive, output):
         changed = deepcopy(group)
         changed["methods"][METHODS[name]]["body"]["children"].pop()
         try:
-            programs(changed)
+            programs(changed, getters)
         except IRError as exc:
             require("unreviewed member projection" in str(exc), "wrong projection failure")
         else:
             raise ValueError("accepted changed projection for " + name)
+        if name == "is_closed":
+            old = serialize(lowered[name]["program"][2])
         reject(name, "cpp_" + name, target, old, new)
     for name, prefix, target, old, new in LOCAL_CASES:
         reject(name, prefix, target, old, new)
@@ -79,6 +86,14 @@ def main(positive, output):
         require("unreviewed automatic scope" in str(exc), "wrong caller projection failure")
     else:
         raise ValueError("accepted changed destructor")
+    getter, = getters.values()
+    getter.selection["bodies"][-1][1]["nodes"][-1]["kind"] = "CallExpr"
+    try:
+        programs(group, getters)
+    except IRError as exc:
+        require("unreviewed borrowed call body" in str(exc), "wrong conversion body failure")
+    else:
+        raise ValueError("accepted changed optional helper")
     source.write_text(original)
 
 

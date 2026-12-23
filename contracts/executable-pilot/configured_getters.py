@@ -9,7 +9,7 @@ from check_observe import HARNESS, TARGETS, inspect_source, require, sha
 from gate_paths import capture, check_paths, lifetime_sources
 
 
-def observe(directory):
+def observe(directory, *, inspect_paths=None):
     inventory = json.loads((directory / "inventory.json").read_text())
     summary = json.loads((directory / "summary.json").read_text())
     context = summary["context"]
@@ -44,6 +44,8 @@ def observe(directory):
         observations = capture(c, tu, entry)
         result["paths"] = check_paths(observations)
         result["lifetime_source_locations"] = lifetime_sources(observations)
+        if inspect_paths is not None:
+            inspect_paths(observations, result["paths"])
 
     calls = inspect_source(inspect_entry=inspect, arguments=args)
     for name in ("get_count", "is_closed", "try_enter"):

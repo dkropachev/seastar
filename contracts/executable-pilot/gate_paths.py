@@ -152,3 +152,18 @@ def lifetime_sources(cap):
         363: "this->_M_engaged = false;",
     })
     return sites
+
+
+def inline_conversion(cap, paths):
+    """Resolve the optional conversion and inherited helper from the observed TU."""
+    from cpp_contracts.lifetime.member import InlineGetter
+
+    method, helper = (cap.bodies[TARGETS[name]] for name in ("operator bool", "_M_is_engaged"))
+    optional, = [key for key, record in cap.records.items()
+                 if record["identity"]["usr"] == method[0]["owner"]["parent_usr"]]
+    selector = dict(receiver=optional, path=paths["engaged"][1:], scalar="bool",
+                    reviewed_digest=RECORDS, bodies=[method, helper],
+                    reviewed_body_digests=[BODIES["operator bool"], BODIES["_M_is_engaged"]],
+                    call_occurrences=["capi-body/3/0.0.0"],
+                    field_occurrences=["capi-body/4/0.0.0.0.0.0", "capi-body/4/0.0.0.0"])
+    return {method[0]["owner"]["usr"]: InlineGetter(cap.records, cap.buffers, selector)}

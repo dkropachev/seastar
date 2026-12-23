@@ -17,6 +17,7 @@ from cpp_contracts.lifetime.schema import implementation_identity
 from cpp_contracts.verification.check import invoke
 from check_observe import ANTT, CLANG, CORE, LIB, PINS, SIDECAR, require, sha
 from configured_getters import observe
+from gate_paths import inline_conversion
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
@@ -36,10 +37,7 @@ ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open"
 def premises(tag):
     # Cells 64 and 65 are logical fulfillment and future-transfer event counts.
     # They lie outside the 56-byte object, whose logical cells start at 8.
-    read = member.Summary("optional conversion reads the reviewed engagement tag", cell(tag), "expression")
     return {
-        "6b8aa32079d8b1e1690f1f772fd8a5eca83ca87ff16a584ab0618bd9834bbfaf": read,
-        "4dcf742000c941106f5980c3aeb6545a2ebf766b2bd303bc0b5b895dae1676d5": read,
         "e061067912bc971207d0b705417135faa1cb633b0b927281a5abf523193a551d": member.Summary(
             "SEASTAR_ASSERT requires the gate to be open",
             code("assertion", expr("negate", cell(tag))), "statement"),
@@ -57,8 +55,8 @@ def premises(tag):
     }
 
 
-def programs(group):
-    return {name: member.lower_member(group, usr, reviewed_digest=PROJECTION, summaries=premises(56))
+def programs(group, getters):
+    return {name: member.lower_member(group, usr, reviewed_digest=PROJECTION, summaries=premises(56), getters=getters)
             for name, usr in METHODS.items()}
 
 
@@ -133,7 +131,8 @@ def check(output):
 
 
 def read_source(directory, profile, unit):
-    observed = observe(directory)
+    getters = {}
+    observed = observe(directory, inspect_paths=lambda cap, paths: getters.update(inline_conversion(cap, paths)))
     probe = SOURCE / unit["file"]
     clang = IRClang()
 
@@ -157,7 +156,7 @@ def read_source(directory, profile, unit):
         require(entry["usr"] == key and entry["ownership"] == "definition"
                 and entry["canonical_signature"] == method["source"]["canonical_signature"]
                 and entry["owner"]["file"] == "include/seastar/core/gate.hh", "member differs from inventory")
-    return group, observed
+    return group, observed, getters
 
 
 def native(output, unit):
@@ -221,12 +220,16 @@ def main(directory, output):
     unit, = profile["translation_units"]
     before = snapshot(directory, unit)
     require(before["revision"] == inventory["source_revision"], "stale source revision")
-    group, observation = read_source(directory, profile, unit)
+    group, observation, getters = read_source(directory, profile, unit)
     contracts = lint(inventory)
     require(contracts == json.loads((directory / "contracts.json").read_text())
             and contracts["status"] == "passed", "stale configured binding or annotation")
     ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
-    lowered = programs(group)
+    lowered = programs(group, getters)
+    for name in ("is_closed", "try_enter", "leave"):
+        read, = lowered[name]["inline_reads"]
+        require(8 + sum(read["offsets"]) == 56 and read["terminal"] == observation["paths"]["engaged"][-1][1],
+                "conversion does not read the observed engagement field")
     require(set(ready) == {entry["id"] for entry in lowered.values()}, "unexpected gate contract selection")
     (output / "projection.json").write_text(json.dumps(group, indent=2))
     scope = read_caller(unit, group)
@@ -238,7 +241,7 @@ def main(directory, output):
     checks = check(output)
     trace = native(output, unit)
     require(snapshot(directory, unit) == before and sha(module) == generated, "inputs changed during checks")
-    report = dict(profile=profile["id"], inputs=before, annotation_locations=ready,
+    report = dict(inspection=str(directory), profile=profile["id"], inputs=before, annotation_locations=ready,
                   projection_sha256=digest(group), programs=lowered, observed=observation,
                   caller=local, caller_sha256=digest(scope),
                   module_sha256=generated, checked_component_roots=ROOTS, checks=checks, native=trace,
