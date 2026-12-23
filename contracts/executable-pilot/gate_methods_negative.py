@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from cpp_contracts.ir.schema import IRError
-from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, programs, require, sha
+from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, local_program, programs, require, sha
 
 
 # Each mutation changes one generated instruction, leaving all claims intact.
@@ -19,12 +19,22 @@ CASES = (
 )
 
 
+LOCAL_CASES = (
+    ("owner", "local_construct", "local_owner", "(input 0)", "(literal 0)"),
+    ("initialization", "local_construct", "local_entry", "(write (literal 5) (literal 1))",
+     "(write (literal 5) (literal 0))"),
+    ("destruction", "local_program", "local_return", "(write (literal 7) (literal 0))",
+     "(write (literal 7) (literal 1))"),
+)
+
+
 def main(positive, output):
     require(output.is_relative_to(SOURCE / "build"), "expected a fresh source build directory")
     output.mkdir(parents=True)
     group = json.loads((positive / "projection.json").read_text())
     baseline = json.loads((positive / "methods.json").read_text())
-    generate(output, programs(group))
+    scope = json.loads((positive / "caller.json").read_text())
+    generate(output, programs(group), local_program(scope))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")
@@ -37,6 +47,18 @@ def main(positive, output):
                       environment={"ANTT_CACHE_DIR": str(directory / "cache")})
 
     require(elaborate("baseline")["status"] == "checked", "baseline failed")
+
+    def reject(name, prefix, target, old, new):
+        line, = [line for line in original.splitlines() if line.startswith(f"{prefix} = ")]
+        require(line.count(old) == 1, "stale instruction mutation for " + name)
+        source.write_text(original.replace(line, line.replace(old, new)))
+        run = elaborate(name)
+        log = (output / name / "antt.log").read_text()
+        require(run["exit_code"] == 1 and f"TypeMismatch: in `{target}`:" in log,
+                "wrong theorem outcome for " + name)
+        (output / name / "Lib.antt").write_text(source.read_text())
+        print("Rejected altered program for", name, "at", target)
+
     for name, target, old, new in CASES:
         changed = deepcopy(group)
         changed["methods"][METHODS[name]]["body"]["children"].pop()
@@ -46,15 +68,17 @@ def main(positive, output):
             require("unreviewed member projection" in str(exc), "wrong projection failure")
         else:
             raise ValueError("accepted changed projection for " + name)
-        line, = [line for line in original.splitlines() if line.startswith(f"cpp_{name} = ")]
-        require(line.count(old) == 1, "stale instruction mutation for " + name)
-        source.write_text(original.replace(line, line.replace(old, new)))
-        run = elaborate(name)
-        log = (output / name / "antt.log").read_text()
-        require(run["exit_code"] == 1 and f"TypeMismatch: in `{target}`:" in log,
-                "wrong theorem outcome for " + name)
-        (output / name / "Lib.antt").write_text(source.read_text())
-        print("Rejected altered projection and program for", name, "at", target)
+        reject(name, "cpp_" + name, target, old, new)
+    for name, prefix, target, old, new in LOCAL_CASES:
+        reject(name, prefix, target, old, new)
+    changed = deepcopy(scope)
+    changed["cleanup"]["children"].pop()
+    try:
+        local_program(changed)
+    except IRError as exc:
+        require("unreviewed automatic scope" in str(exc), "wrong caller projection failure")
+    else:
+        raise ValueError("accepted changed destructor")
     source.write_text(original)
 
 

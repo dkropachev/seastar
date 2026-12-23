@@ -74,3 +74,32 @@ cases supplement the equations. They do not prove the destructor or the
 runtime. The negative runner changes each captured body and each generated
 program independently. It requires a projection refusal and a type mismatch
 at the selected theorem for each method.
+
+## A direct call on an automatic gate
+
+The native fixture first runs `fresh_count()` on the reactor shard. This
+function default-constructs a complete local gate and returns its count.
+The checker parses the fixture under the same Dev arguments and requires
+the getter and layout to match the independently parsed header. It retains
+the selected constructor, initializer, local, sole use, destructor and
+typed cleanup body in `caller.json`. A changed caller or cleanup requires
+review. The checker uses the automatic receiver support from
+[cpp-contracts PR 89](https://github.com/dkropachev/cpp-contracts/pull/89).
+
+The four additional equations quantify over the executing shard and an
+arbitrary initial store. `local_entry` checks construction of the complete
+receiver with initialized count zero and a disengaged optional. The owner
+cell in this constructed store must equal the executing shard in
+`local_owner`. The synchronous model uses the same shard throughout the
+call. `local_read` checks the original getter program on that store.
+`local_return` checks the composed scope, including the saved return value,
+ended lifetime and released storage. The negative runner also changes the
+owner, initialization flag, storage release and captured destructor.
+
+This local proof assumes that optional construction makes empty storage
+active, that the destructor checks the count and runs the empty Dev helper,
+and that cleanup of the disengaged optional ends storage without destroying
+a promise. These three effects assume no escape, callbacks or shard change.
+The scope does not establish those implementations or cover a gate received
+from another caller. The general entry, MIR and executable verdicts remain
+open.

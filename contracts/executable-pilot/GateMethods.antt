@@ -168,3 +168,35 @@ drain_all f zero lt = (refl, refl, refl, refl, refl)
 drain_all f (suc n) lt =
     pending_drain n (exec cpp_close (state f (suc n) 0)) lt
        (subst (λ m. Pending m (suc n)) (sym (close_busy f n)) (refl, refl, refl, refl, refl))
+
+-- The direct automatic caller has no intervening expression or escape.
+-- Input zero names the current shard throughout this synchronous scope.
+abbrev entry_store : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+entry_store f s =
+    let start = put (put (put (put (control f 0) 7 1) 4 1) 5 0) 6 s in
+    put (put (put (put start 16 0) 5 1) 56 0) 4 2
+
+abbrev before_read : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+before_read f s = run local_construct (λ _. s) (control f 0)
+
+pub local_entry : (f : ℕ → ℕ) (s : ℕ) →
+    before_read f s ≡ entry_store f s
+local_entry f s = refl
+
+-- This relation uses the actual entry store produced by construction.
+pub local_owner : (f : ℕ → ℕ) (s : ℕ) → before_read f s 6 ≡ s
+local_owner f s = refl
+
+pub local_read : (f : ℕ → ℕ) (s : ℕ) →
+    run cpp_get_count (λ _. s) (before_read f s) ≡ ret (entry_store f s) 0
+local_read f s = refl
+
+abbrev after_scope : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+after_scope f s = run local_program (λ _. s) (control f 0)
+
+pub local_return : (f : ℕ → ℕ) (s : ℕ) →
+    after_scope f s ≡
+      let saved = ret (entry_store f s) 0 in
+      let ended = put (put (put (put (control saved 0) 4 3) 5 0) 4 4) 7 0 in
+      put (put (put (put ended 0 1) 1 0) 2 (saved 2)) 3 0
+local_return f s = refl

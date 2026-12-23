@@ -11,7 +11,7 @@ import subprocess
 from cpp_contracts.inventory import SourceContext
 from cpp_contracts.inventory.extract import digest
 from cpp_contracts.ir.clang import IRClang
-from cpp_contracts.lifetime import member
+from cpp_contracts.lifetime import automatic, member
 from cpp_contracts.lifetime.algebra import cell, code, expr, lit, seq, serialize, write
 from cpp_contracts.lifetime.schema import implementation_identity
 from cpp_contracts.verification.check import invoke
@@ -26,8 +26,11 @@ OWNER = "c:@N@seastar@S@gate"
 METHODS = {name: OWNER + "@F@" + name + suffix for name, suffix in (
     ("get_count", "#1"), ("is_closed", "#1"), ("try_enter", "#"), ("leave", "#"), ("close", "#"))}
 PROJECTION = "608418f1f2ca0ec14953fb6b4c44924b6280cb5f1f00626e38a22993de74a7cb"
+FIXTURE = HERE.parent / "core-suite/fixtures/gate-lifecycle.cc"
+SCOPE = "3e2a7e1e51e65f467da0395a77c75113b5eaf81a98c61ab3457682616839e0f0"
 ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
-         "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all")
+         "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
+         "local_entry", "local_owner", "local_read", "local_return")
 
 
 def premises(tag):
@@ -59,7 +62,37 @@ def programs(group):
             for name, usr in METHODS.items()}
 
 
-def generate(output, lowered):
+def read_caller(unit, group):
+    clang = IRClang()
+    with clang.parse(FIXTURE, unit["arguments"]) as tu:
+        require(not tu.diagnostics(), "configured caller failed to parse cleanly")
+        caller, = [node for node in clang.children(clang.getTranslationUnitCursor(tu.handle))
+                   if clang.string(clang.getCursorUSR(node)) == "c:gate-lifecycle.cc@F@fresh_count#"]
+        scope = automatic.capture_automatic_getter(
+            clang, tu, SourceContext("/source", ("include", "contracts")), caller)
+    getter = METHODS["get_count"]
+    require(scope["receiver"] == dict(layout=group["layout"], methods={getter: group["methods"][getter]}),
+            "caller and configured header selected different definitions")
+    return scope
+
+
+def local_program(scope):
+    vacant = expr("negate", cell(56))
+    effects = {
+        "96e14d25a633d2de05328d86311737d482f0e9911851de8d1c1b71bc0899d8d2": member.Summary(
+            "default optional activates empty storage and clears the engagement tag",
+            write(56, lit(0)), "construct-field"),
+        "436e7599bd4185a1488700f435a31a8fcff007056dfc45c31ccdde2e8fa71d5c": member.Summary(
+            "complete gate destruction checks zero count and calls the empty Dev helper",
+            code("assertion", expr("negate", cell(16))), "destructor-body"),
+        "bfb3d401c1013ed446a2f034a365cf8dad594c78b46e4fc2e9811d67e3de8132": member.Summary(
+            "disengaged optional cleanup ends empty storage without invoking promise destruction",
+            code("require", vacant), "destroy-field"),
+    }
+    return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
+
+
+def generate(output, lowered, local):
     src = output / "src"
     src.mkdir()
     config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
@@ -67,6 +100,10 @@ def generate(output, lowered):
     (output / "antt-project.json").write_text(json.dumps(config))
     terms = "\n".join(f"abbrev cpp_{name} : Code\ncpp_{name} = {serialize(lowered[name]['program'])}"
                       for name in METHODS)
+    require(local["target"] == lowered["get_count"]["id"] and
+            local["getter"] == lowered["get_count"]["program"], "local getter and member differ")
+    for name in ("construct", "program"):
+        terms += f"\nabbrev local_{name} : Code\nlocal_{name} = {serialize(local[name])}"
     imports = """from Prim.Native.Nat use zero, suc, ◌<◌
 from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym
 from native.Nat use mod-eq_of_lt, add-mod_right
@@ -127,7 +164,7 @@ def native(output, unit):
     """Compile with the configured header flags and link the actual Dev library."""
     dev = SOURCE / "build/coverage/c++23-dev"
     library = dev / "libseastar.a"
-    fixture = HERE.parent / "core-suite/fixtures/gate-lifecycle.cc"
+    fixture = FIXTURE
     inputs = {str(p): sha(p) for p in (library, fixture, dev / "seastar.pc")}
     environment = dict(os.environ, PKG_CONFIG_PATH=str(dev),
                        LD_LIBRARY_PATH="/source/build/coverage-cxx23/dev/_cooking/installed/lib")
@@ -166,7 +203,7 @@ def snapshot(directory, unit):
             == PINS[LIB], "different AnTT library")
     for item in unit["dependencies"]:
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed source dependency " + item["path"])
-    paths = [PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
+    paths = [FIXTURE, PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py"]
     return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
@@ -192,7 +229,10 @@ def main(directory, output):
     lowered = programs(group)
     require(set(ready) == {entry["id"] for entry in lowered.values()}, "unexpected gate contract selection")
     (output / "projection.json").write_text(json.dumps(group, indent=2))
-    generate(output, lowered)
+    scope = read_caller(unit, group)
+    local = local_program(scope)
+    (output / "caller.json").write_text(json.dumps(scope, indent=2))
+    generate(output, lowered, local)
     module = output / "src/Lib.antt"
     generated = sha(module)
     checks = check(output)
@@ -200,6 +240,7 @@ def main(directory, output):
     require(snapshot(directory, unit) == before and sha(module) == generated, "inputs changed during checks")
     report = dict(profile=profile["id"], inputs=before, annotation_locations=ready,
                   projection_sha256=digest(group), programs=lowered, observed=observation,
+                  caller=local, caller_sha256=digest(scope),
                   module_sha256=generated, checked_component_roots=ROOTS, checks=checks, native=trace,
                   outcome="unproved", source_acceptance=False, mir="unexamined",
                   scope="Conditional component equations and finite native checks. No general caller or progress proof.")

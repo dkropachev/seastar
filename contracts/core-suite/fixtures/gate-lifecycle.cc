@@ -7,6 +7,11 @@
 #include <memory>
 #include <utility>
 
+static size_t fresh_count() noexcept {
+    seastar::gate local;
+    return local.get_count();
+}
+
 static void check(bool ok) {
     if (!ok) {
         std::abort();
@@ -75,6 +80,7 @@ static void exercise(unsigned initial, unsigned released, bool derived, bool des
 int main(int argc, char** argv) {
     seastar::app_template app;
     return app.run(argc, argv, [] {
+        check(fresh_count() == 0);
         for (unsigned n = 0; n <= 16; ++n) {
             for (unsigned released = 0; released <= n; ++released) {
                 for (bool derived : {false, true}) {
