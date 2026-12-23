@@ -115,3 +115,12 @@ result address, altered return address, nonwrapping successor and zeroing of
 the closed count. It also rejects changes to the prefix count, number
 of calls, final word and invariant conclusion. Its scratch cache supplies
 no proof evidence.
+
+## Constructed gate accounting
+
+The [accounting check](gate-accounting.md) extends the trace experiment with
+the actual getter paths, a shard-local caller, a restricted source model and
+the bytes Clang emits for the optimized caller. It finds a counterexample
+to the mathematical count postcondition under the stated assumptions. Use
+the separate tooling revision and fresh output directories listed there.
+The original seven trace statements and the original sidecar are unchanged.

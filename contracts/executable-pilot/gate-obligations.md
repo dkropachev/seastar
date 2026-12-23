@@ -112,3 +112,10 @@ to the original contract, establish those conditions for a constructed
 live gate, including the owner shard, or identify a source restriction
 that prevents the corresponding call. The six original clauses are
 unchanged.
+
+## Constructed caller follow-up
+
+The [accounting evidence](gate-accounting.md) records the standalone
+counterexample and the limits of the source translation. The closed
+wrapper still needs the promise and future proof. The configured profile,
+general lifetime verification and executable assurance remain open.
