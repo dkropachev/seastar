@@ -115,6 +115,12 @@ def check_update(cap):
     return nodes[14]["referenced"]["size_bytes"] * 8
 
 
+def source_lines(lines):
+    # Use the serialized keys before hashing. JSON orders integer keys
+    # numerically on write, but reads them back as strings.
+    return {str(number): text for number, text in lines.items()}
+
+
 def lifetime_sources(cap):
     """Join the initialization and cleanup checks to the selected record buffers."""
     by_type = {r["identity"]["cpp"]: r["declaration"] for r in cap.records.values()}
@@ -127,7 +133,7 @@ def lifetime_sources(cap):
         for number, text in expected.items():
             require(decl["extent"]["begin"]["line"] <= number <= decl["extent"]["end"]["line"]
                     and lines[number - 1].strip() == text, f"changed lifetime source at {source}:{number}")
-        sites[record] = dict(source=source, lines=expected)
+        sites[record] = dict(source=source, lines=source_lines(expected))
 
     select("seastar::gate", {
         76: "size_t _count = 0;", 77: "std::optional<promise<>> _stopped;",

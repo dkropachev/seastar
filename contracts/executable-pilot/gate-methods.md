@@ -16,6 +16,36 @@ python3 contracts/executable-pilot/gate_methods_negative.py \
     build/gate-methods build/gate-negative
 ```
 
+### Running all five components together
+
+After building the Dev library and preparing the configured inspection,
+use the proof image and environment below for the whole command. Use a
+fresh output directory. The full run builds three independent Bazel
+projects sequentially. Allow registry access and space for three cold
+builds. The command rechecks the native fixture, altered programs, both
+proof kernels, generated programs and retained artifacts.
+
+```sh
+cd /source
+export PYTHONPATH=/environment LIBCLANG_LIBRARY=/usr/local/lib64/libclang.so
+export RATTLE_ROOT=/opt/rattle TOOLS_ROOT=/usr/local/bin
+export PYTHONDONTWRITEBYTECODE=1
+python3 contracts/executable-pilot/test_gate_revision.py
+python3 contracts/executable-pilot/test_gate_suite.py
+python3 contracts/executable-pilot/gate_suite.py \
+    build/core-suite/dev-inspection build/gate-suite
+```
+
+The summary in `build/gate-suite/suite.json` records the current stage,
+completed components, receipt hashes, method locations, pending target
+count and unexamined profiles. A successful exit indicates the requested
+component checks passed. The aggregate outcome stays `unproved`.
+Interrupted or failed directories cannot be resumed as successful runs.
+Use `--components-only` to omit all MIR builds. The separate negative MIR
+experiments below each need their own fresh directory.
+
+### Individual components
+
 Both output directories must be fresh. The positive command rechecks the
 configured probe, getter paths, inventory and sidecar. It uses the original
 Clang declarations under the effective Dev flags. The reviewed projection

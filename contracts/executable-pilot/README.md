@@ -1,7 +1,9 @@
 # Executable pilot development
 
 [Five configured gate methods](gate-methods.md) have conditional component
-equations, negative tests and native lifecycle coverage.
+equations, negative tests, native lifecycle coverage and checks against
+generated Rattle MIR. The [combined command](gate-methods.md#running-all-five-components-together)
+checks that all five use the same checkout, program inputs and toolchain.
 
 This experiment remains **unproved**. The current scheduling integration probe
 is a prerequisite, not the representative stateful gate pilot required by issue
