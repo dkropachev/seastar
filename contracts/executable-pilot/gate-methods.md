@@ -155,3 +155,38 @@ This is a conditional accounting result. The construction and destruction
 premises for the automatic gate still apply, and the induction models a
 synchronous sequence of calls. It does not prove general C++ admissibility,
 caller progress or a native loop execution. The contract remains unchanged.
+
+## Consuming a successful drain future
+
+The same check also captures the instantiated `future<>::get()` called by
+the native fixture. `gate-consume.cc` includes the fixture and names the
+matching state destructor in a compile-only function. That function is
+never linked or called. The capture checks the destructor owner against
+the specialization selected by `take()`. It retains 15 definitions,
+typed bodies and Clang enum values in `consumer.json`. A changed body,
+state tag or detachment path needs fresh review.
+
+The restricted translation in `gate_consume.py` covers a successful void
+result with one attached future, live storage, and no scheduled task. It
+uses logical cells 66 through 68 for the links from the future to the
+promise and from the promise to the future and its state. Cell 69 tracks
+the task, 70 the state tag, and 71 through 73 the promise, future and
+monostate lifetimes. The translation follows the availability check,
+conditional detachment, the two null assignments and exchange, the state
+transition from result to result-unavailable, and the selected cleanup
+branches. Pending, failed and repeated reads stop at the model's incomplete
+status. This says nothing about the C++ outcomes for these cases.
+
+`consume_drained` takes the store from the close and release induction.
+The representation assumes the fulfillment and transfer events establish
+the corresponding ready tag and links. Both destruction orders end with
+the three links cleared and the three lifetimes ended. The fork tests
+mutate the tag assignment, a link reset, both cleanup programs and the
+captured detachment body. Each must fail its own check.
+
+The representation still needs a proof from actual promise initialization,
+moves, placement construction, fulfillment and handle transfer. The
+translation treats the supported uses of exchange, move, access to the
+monostate and its destruction as reviewed operations. It assumes no
+interference. No result here covers a pending waiter, exceptional delivery,
+scheduling, the complete destructor chain or progress.

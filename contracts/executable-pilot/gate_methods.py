@@ -18,6 +18,7 @@ from cpp_contracts.verification.check import invoke
 from check_observe import ANTT, CLANG, CORE, LIB, PINS, SIDECAR, require, sha
 from configured_getters import observe
 from gate_paths import inline_conversion
+import gate_consume
 from check_accounting import contract as accounting_contract
 
 HERE = Path(__file__).resolve().parent
@@ -33,7 +34,7 @@ SCOPE = "3e2a7e1e51e65f467da0395a77c75113b5eaf81a98c61ab3457682616839e0f0"
 ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
          "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
          "local_entry", "local_owner", "local_read", "local_return",
-         "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end", "boundary_cleanup")
+         "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end", "boundary_cleanup") + gate_consume.ROOTS
 
 
 def premises(tag):
@@ -92,7 +93,7 @@ def local_program(scope):
     return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
 
 
-def generate(output, lowered, local):
+def generate(output, lowered, local, consumer):
     src = output / "src"
     src.mkdir()
     config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
@@ -104,11 +105,13 @@ def generate(output, lowered, local):
             local["getter"] == lowered["get_count"]["program"], "local getter and member differ")
     for name in ("construct", "destroy", "program"):
         terms += f"\nabbrev local_{name} : Code\nlocal_{name} = {serialize(local[name])}"
+    for name, term in consumer.items():
+        terms += f"\nabbrev consume_{name} : Code\nconsume_{name} = {serialize(term)}"
     imports = """from Prim.Native.Nat use zero, suc, ◌<◌
 from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym
 from native.Nat use mod-eq_of_lt, add-mod_right
 """
-    (src / "Lib.antt").write_text(imports + ALGEBRA.read_text() + "\n" + terms + "\n" + PROOF.read_text())
+    (src / "Lib.antt").write_text(imports + ALGEBRA.read_text() + "\n" + terms + "\n" + PROOF.read_text() + "\n" + gate_consume.PROOF.read_text())
 
 
 def check(output):
@@ -206,7 +209,8 @@ def snapshot(directory, unit):
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed source dependency " + item["path"])
     paths = [FIXTURE, PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
-             HERE / "check_observe.py", HERE / "check_accounting.py"]
+             HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
+             gate_consume.PROBE, gate_consume.PROOF]
     return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB], source_dirty=bool(subprocess.check_output(
                     ["git", "-C", SOURCE, "status", "--porcelain"])),
@@ -238,7 +242,10 @@ def main(directory, output):
     scope = read_caller(unit, group)
     local = local_program(scope)
     (output / "caller.json").write_text(json.dumps(scope, indent=2))
-    generate(output, lowered, local)
+    consumer = gate_consume.capture(unit)
+    (output / "consumer.json").write_text(json.dumps(consumer, indent=2))
+    consumer_code = gate_consume.programs(consumer)
+    generate(output, lowered, local, consumer_code)
     module = output / "src/Lib.antt"
     generated = sha(module)
     checks = check(output)
@@ -249,6 +256,11 @@ def main(directory, output):
                   caller=local, caller_sha256=digest(scope),
                   accounting=dict(clauses=accounting["clauses"], component="mathematical count differs at SIZE_MAX",
                                   premises=local["assumptions"], source_acceptance=False),
+                  consumer=dict(projection_sha256=digest(consumer), programs=consumer_code,
+                                assumptions=["one attached successful void result and no waiting task",
+                                             "transfer and fulfillment establish the represented links and tag",
+                                             "valid monostate and in-scope lifetimes, no interfering callback"],
+                                source_acceptance=False),
                   module_sha256=generated, checked_component_roots=ROOTS, checks=checks, native=trace,
                   outcome="unproved", source_acceptance=False, mir="unexamined",
                   scope="Conditional component equations and finite native checks. No general caller or progress proof.")

@@ -9,6 +9,7 @@ from cpp_contracts.ir.schema import IRError
 from gate_methods import ANTT, METHODS, SOURCE, generate, invoke, local_program, programs, require, sha, serialize
 from configured_getters import observe
 from gate_paths import inline_conversion
+import gate_consume
 
 
 # Each mutation changes one generated instruction, leaving all claims intact.
@@ -22,6 +23,14 @@ CASES = (
 
 
 LOCAL_CASES = (
+    ("consumption", "consume_get", "take_linked", "(write (literal 70) (literal 2))",
+     "(write (literal 70) (literal 3))"),
+    ("link", "consume_get", "take_linked", "(write (literal 68) (literal 0))",
+     "(write (literal 68) (literal 1))"),
+    ("payload", "consume_future", "future_first", "(write (literal 73) (literal 0))",
+     "(write (literal 73) (literal 1))"),
+    ("promise", "consume_promise", "promise_first", "(write (literal 71) (literal 0))",
+     "(write (literal 71) (literal 1))"),
     ("owner", "local_construct", "local_owner", "(input 0)", "(literal 0)"),
     ("initialization", "local_construct", "local_entry", "(write (literal 5) (literal 1))",
      "(write (literal 5) (literal 0))"),
@@ -43,7 +52,8 @@ def main(positive, output):
     getters = {}
     observe(Path(baseline["inspection"]), inspect_paths=lambda cap, paths: getters.update(inline_conversion(cap, paths)))
     lowered = programs(group, getters)
-    generate(output, lowered, local_program(scope))
+    consumer = json.loads((positive / "consumer.json").read_text())
+    generate(output, lowered, local_program(scope), gate_consume.programs(consumer))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")
@@ -98,6 +108,13 @@ def main(positive, output):
         require("unreviewed borrowed call body" in str(exc), "wrong conversion body failure")
     else:
         raise ValueError("accepted changed optional helper")
+    consumer["methods"]["detach_base"]["body"]["children"].pop()
+    try:
+        gate_consume.programs(consumer)
+    except ValueError as exc:
+        require("different future consumption projection" in str(exc), "wrong consumer refusal")
+    else:
+        raise ValueError("accepted changed promise detachment")
     source.write_text(original)
 
 
