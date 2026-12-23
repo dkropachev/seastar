@@ -217,3 +217,29 @@ the actual optional emplacement, movement of the temporary promise into
 the gate, representation and lifetime of the underlying storage, cleanup
 of the moved-from handle and the complete runtime call chain. No native
 memory, exception or progress guarantee follows.
+
+## Installing the promise in an empty optional
+
+The transfer program begins with a separate check for the local promise,
+the optional temporary and the destination. The checker follows
+`make_optional`, the selected assignment chain, the placement construction
+and the promise move constructor. It parses `src/core/future.cc` with the
+matching CMake Dev command to inspect the out-of-line base move. It retains
+the source and include hashes, command, selected bodies and implicit targets
+in `install.json`, and checks the out-of-line inputs again after the run.
+
+Each modeled base move copies the three pointer fields in source order and
+clears the source task and state. The selected path requires a null future and
+a pointer to the source's local state. The typed move then rebases the pointer
+before moving the state tag. Logical cells 78 through 82 describe the first
+temporary, 83 through 87 describe the second and 88 and 89 represent optional
+engagement during installation. `installed_promise` checks the destination
+and both detached source states after reverse cleanup. Mutations exercise
+incorrect rebasing, missed lifetime end and a changed out-of-line body.
+
+The compiler does not expose all the synthesized assignment operands or the
+inherited constructor steps through this capture. Their routing, the empty
+destination and valid placement storage are premises. This check covers
+only a fresh promise without a task or attached future. It leaves temporary
+cleanup effects outside that path and general C++ lifetime correspondence
+unproved.

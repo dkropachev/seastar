@@ -20,6 +20,7 @@ from configured_getters import observe
 from gate_paths import inline_conversion
 import gate_consume
 import gate_transfer
+import gate_install
 from check_accounting import contract as accounting_contract
 
 HERE = Path(__file__).resolve().parent
@@ -75,11 +76,13 @@ def read_caller(unit, group):
             clang, tu, SourceContext("/source", ("include", "contracts")), caller)
         exercise, = [node for node in clang.children(clang.getTranslationUnitCursor(tu.handle))
                      if clang.string(clang.getCursorSpelling(node)) == "exercise"]
-        transfer = gate_transfer.selected(clang, tu, SourceContext("/source", ("include", "contracts")), exercise)
+        context = SourceContext("/source", ("include", "contracts"))
+        transfer = gate_transfer.selected(clang, tu, context, exercise)
+        installation = gate_install.optional(clang, tu, context, exercise)
     getter = METHODS["get_count"]
     require(scope["receiver"] == dict(layout=group["layout"], methods={getter: group["methods"][getter]}),
             "caller and configured header selected different definitions")
-    return scope, transfer
+    return scope, transfer, installation
 
 
 def local_program(scope):
@@ -218,7 +221,8 @@ def snapshot(directory, unit):
     paths = [FIXTURE, PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
-             gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF]
+             gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
+             Path(gate_install.__file__)]
     return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB], source_dirty=bool(subprocess.check_output(
                     ["git", "-C", SOURCE, "status", "--porcelain"])),
@@ -247,9 +251,11 @@ def main(directory, output):
                 "conversion does not read the observed engagement field")
     require(set(ready) == {entry["id"] for entry in lowered.values()}, "unexpected gate contract selection")
     (output / "projection.json").write_text(json.dumps(group, indent=2))
-    scope, transfer = read_caller(unit, group)
+    scope, transfer, installation = read_caller(unit, group)
+    installation["implementation"] = gate_install.implementation()
+    (output / "install.json").write_text(json.dumps(installation, indent=2))
     (output / "transfer.json").write_text(json.dumps(transfer, indent=2))
-    transfer_code = gate_transfer.programs(transfer)
+    transfer_code = gate_transfer.programs(transfer, installation)
     local = local_program(scope)
     (output / "caller.json").write_text(json.dumps(scope, indent=2))
     consumer = gate_consume.capture(unit)
@@ -261,13 +267,19 @@ def main(directory, output):
     checks = check(output)
     trace = native(output, unit)
     require(snapshot(directory, unit) == before and sha(module) == generated, "inputs changed during checks")
+    require(gate_install.implementation() == installation["implementation"], "changed out-of-line move inputs")
     report = dict(inspection=str(directory), profile=profile["id"], inputs=before, annotation_locations=ready,
                   projection_sha256=digest(group), programs=lowered, observed=observation,
                   caller=local, caller_sha256=digest(scope),
                   accounting=dict(clauses=accounting["clauses"], component="mathematical count differs at SIZE_MAX",
                                   premises=local["assumptions"], source_acceptance=False),
+                  installation=dict(projection_sha256=digest(installation), source_acceptance=False,
+                                    assumptions=["initially empty optional and valid temporary storage",
+                                                 "synthesized and inherited constructors follow the captured chain",
+                                                 "implicit optional assignment selects empty destination placement",
+                                                 "destruction of detached invalid temporaries has no other effect"]),
                   transfer=dict(projection_sha256=digest(transfer), programs=transfer_code,
-                                assumptions=["optional installation preserves fresh local promise state",
+                                assumptions=["successful optional installation",
                                              "nonthrowing monostate construction, move and valid storage",
                                              "no continuation or intervening mutation, one successful transfer"],
                                 source_acceptance=False),

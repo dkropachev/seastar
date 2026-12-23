@@ -77,7 +77,7 @@ def selected(c, tu, context, exercise):
 PIN = "f0666f5ce31acf41b48cf92ef9881bf3a4f0c4ecf31bf835ccc0558684f62dbe"
 
 
-def programs(projection):
+def programs(projection, installation):
     """Interpret the pinned nonexceptional constructors and the no-task branch."""
     from cpp_contracts.lifetime.algebra import cell, code, equal, expr, lit, seq, write
 
@@ -114,8 +114,8 @@ def programs(projection):
     # 68 names the state location. 2 is local, 3 the first future and
     # 1 its moved destination. 74 is the promise-local tag. 75..77 hold
     # the original handle's link, tag and live flag.
-    birth = seq(write(67, lit(0)), write(68, lit(2)), write(69, lit(0)),
-                write(74, pending), write(71, lit(1)))
+    import gate_install
+    birth = gate_install.program(installation, pending, invalid)
     attach = seq(check(71, 1), check(67, 0), check(68, 2), check(69, 0),
                  write(75, lit(1)), bind(statements("bind"), 3), write(76, cell(74)),
                  write(74, invalid), write(77, lit(1)))
@@ -138,4 +138,4 @@ def programs(projection):
     return dict(birth=birth, attach=attach, move=move, signal=signal)
 
 
-ROOTS = ("before_transfer", "after_transfer", "once_only", "moved_pending", "replay_ready", "transferred_drain")
+ROOTS = ("before_transfer", "after_transfer", "once_only", "moved_pending", "installed_promise", "replay_ready", "transferred_drain")

@@ -11,6 +11,7 @@ from configured_getters import observe
 from gate_paths import inline_conversion
 import gate_consume
 import gate_transfer
+import gate_install
 
 
 # Each mutation changes one generated instruction, leaving all claims intact.
@@ -32,8 +33,12 @@ LOCAL_CASES = (
      "(write (literal 73) (literal 1))"),
     ("promise", "consume_promise", "promise_first", "(write (literal 71) (literal 0))",
      "(write (literal 71) (literal 1))"),
-    ("new_promise", "transfer_birth", "before_transfer", "(write (literal 74) (literal 1))",
-     "(write (literal 74) (literal 0))"),
+    ("new_promise", "transfer_birth", "before_transfer", "(write (literal 81) (literal 1))",
+     "(write (literal 81) (literal 0))"),
+    ("rebase", "transfer_birth", "installed_promise", "(write (literal 68) (literal 2))",
+     "(write (literal 68) (literal 5))"),
+    ("temporary", "transfer_birth", "installed_promise", "(write (literal 87) (literal 0))",
+     "(write (literal 87) (literal 1))"),
     ("attach", "transfer_attach", "before_transfer", "(write (literal 68) (literal 3))",
      "(write (literal 68) (literal 2))"),
     ("move", "transfer_move", "after_transfer", "(write (literal 68) (literal 1))",
@@ -63,7 +68,9 @@ def main(positive, output):
     lowered = programs(group, getters)
     consumer = json.loads((positive / "consumer.json").read_text())
     transfer = json.loads((positive / "transfer.json").read_text())
-    generate(output, lowered, local_program(scope), gate_consume.programs(consumer), gate_transfer.programs(transfer))
+    installation = json.loads((positive / "install.json").read_text())
+    generate(output, lowered, local_program(scope), gate_consume.programs(consumer),
+             gate_transfer.programs(transfer, installation))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")
@@ -127,11 +134,18 @@ def main(positive, output):
         raise ValueError("accepted changed promise detachment")
     transfer["nodes"]["update"]["children"].pop()
     try:
-        gate_transfer.programs(transfer)
+        gate_transfer.programs(transfer, installation)
     except ValueError as exc:
         require("different promise transfer projection" in str(exc), "wrong transfer refusal")
     else:
         raise ValueError("accepted changed future move")
+    installation["implementation"]["body"]["children"].pop()
+    try:
+        gate_install.program(installation, None, None)
+    except ValueError as exc:
+        require("different optional installation projection" in str(exc), "wrong move implementation refusal")
+    else:
+        raise ValueError("accepted changed out-of-line promise move")
     source.write_text(original)
 
 

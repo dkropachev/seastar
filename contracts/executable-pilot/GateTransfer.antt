@@ -63,3 +63,11 @@ pub moved_pending : (m : ℕ → ℕ) →
     (waiting 68 ≡ 1) × (waiting 75 ≡ 0) × (waiting 76 ≡ 0) ×
     (exec consume_get waiting 0 ≡ 7)
 moved_pending m = (refl, refl, refl, refl, refl, refl, refl)
+
+pub installed_promise : (m : ℕ → ℕ) →
+    let p = exec transfer_birth (control m 0) in
+    (p 0 ≡ 0) × (p 67 ≡ 0) × (p 68 ≡ 2) × (p 69 ≡ 0) × (p 71 ≡ 1) × (p 74 ≡ 1) ×
+    (p 79 ≡ 0) × (p 81 ≡ 0) × (p 82 ≡ 0) × (p 84 ≡ 0) × (p 86 ≡ 0) ×
+    (p 87 ≡ 0) × (p 88 ≡ 0) × (p 89 ≡ 1)
+installed_promise m =
+    (refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl)
