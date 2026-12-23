@@ -200,3 +200,117 @@ pub local_return : (f : ℕ → ℕ) (s : ℕ) →
       let ended = put (put (put (put (control saved 0) 4 3) 5 0) 4 4) 7 0 in
       put (put (put (put ended 0 1) 1 0) 2 (saved 2)) 3 0
 local_return f s = refl
+
+-- Between calls the automatic caller owns slot 4. The member's local
+-- bool is private, so restore the caller's phase when leaving the call.
+abbrev register : (ℕ → ℕ) → (ℕ → ℕ)
+register m = put (exec cpp_try_enter (control m 0)) 4 (m 4)
+
+abbrev OpenAt : (ℕ → ℕ) → ℕ → ℕ → Type 0
+OpenAt m s n = (m 16 ≡ n) × (m 56 ≡ 0) × (m 4 ≡ 2) ×
+    (m 5 ≡ 1) × (m 6 ≡ s) × (m 7 ≡ 1)
+
+abbrev Accepted : (ℕ → ℕ) → ℕ → ℕ → Type 0
+Accepted m s n = (m 0 ≡ 1) × (m 1 ≡ 1) × OpenAt m s n
+
+abbrev enter_cont : Code
+enter_cont = sequence
+    (branch (cell (literal 4))
+        (write (literal 16) (add W (cell (literal 16)) (literal 1))) skip)
+    (finish 1 (cell (literal 4)) (literal 0))
+
+abbrev opened_store : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+opened_store m t = put (control m 0) 4 (bit (not (truth t)))
+
+abbrev accepted_store : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+accepted_store m k = put (ret (put (opened_store m 0) 16 k) 1) 4 (m 4)
+
+pub register_open : (m : ℕ → ℕ) (s n : ℕ) → OpenAt m s n →
+    Accepted (register m) s ((n + 1) % W)
+register_open m s n p =
+    let step : register m ≡ accepted_store m ((n + 1) % W) =
+          ap (λ t. put (exec enter_cont (opened_store m t)) 4 (m 4)) p.1
+          ∙ ap (λ k. accepted_store m ((k + 1) % W)) p.0
+    in subst (λ g. Accepted g s ((n + 1) % W)) (sym step)
+        (refl, refl, (refl, p.1, p.2, p.3, p.4, p.5))
+
+abbrev repeated : ℕ → (ℕ → ℕ) → (ℕ → ℕ)
+repeated zero m = m
+repeated (suc n) m = register (repeated n m)
+
+pub open_prefix : (m : ℕ → ℕ) (s n : ℕ) → OpenAt m s 0 → n < W →
+    OpenAt (repeated n m) s n
+open_prefix m s zero p lt = p
+open_prefix m s (suc n) p lt =
+    let next = register_open (repeated n m) s n (open_prefix m s n p omega)
+    in subst (OpenAt (register (repeated n m)) s) (mod-eq_of_lt omega ∙ omega) next.2
+
+abbrev read_value : (ℕ → ℕ) → ℕ
+read_value m = exec cpp_get_count (control m 0) 1
+
+abbrev max_count : ℕ
+max_count = 18446744073709551615
+
+abbrev closed_value : (ℕ → ℕ) → ℕ
+closed_value m = exec cpp_is_closed (control m 0) 1
+
+abbrev expected_count : (ℕ → ℕ) → ℕ → ℕ
+expected_count m result = read_value m + bit (truth result)
+
+abbrev Boundary : (ℕ → ℕ) → ℕ → Type 0
+Boundary m s = OpenAt m s max_count × Accepted (register m) s 0 ×
+    (read_value m + 1 ≡ W) × (read_value (register m) ≡ 0) ×
+    (eqb (read_value (register m)) (expected_count m (register m 1)) ≡ false) ×
+    (closed_value m ≡ 0) × (closed_value (register m) ≡ 0)
+
+pub count_boundary : (m : ℕ → ℕ) (s : ℕ) → OpenAt m s max_count → Boundary m s
+count_boundary m s p =
+    let next = register_open m s max_count p in
+    let mathematical = ap (λ n. n + 1) p.0 in
+    let expected : expected_count m (register m 1) ≡ W =
+          ap (expected_count m) next.1 ∙ mathematical in
+    (p, next, mathematical, next.2.0,
+      ap (λ n. eqb n (expected_count m (register m 1))) next.2.0 ∙ ap (eqb 0) expected,
+      p.1, next.2.1)
+
+pub constructed_boundary : (f : ℕ → ℕ) (s : ℕ) →
+    Boundary (repeated max_count (before_read f s)) s
+constructed_boundary f s =
+    count_boundary (repeated max_count (before_read f s)) s
+      (open_prefix (before_read f s) s max_count (refl, refl, refl, refl, refl, refl) omega)
+
+-- Replay the selected complete-object destructor after the final call.
+-- The saved return lives in the caller. No field read follows destruction.
+abbrev clear_storage : Code
+clear_storage = sequence (write (literal 5) (literal 0))
+    (sequence (write (literal 4) (literal 4)) (write (literal 7) (literal 0)))
+
+abbrev clear_optional : Code
+clear_optional = sequence (require (negate (cell (literal 56)))) clear_storage
+
+abbrev cleanup_guard : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+cleanup_guard m n =
+    resume_call (cond (truth (bit (not (truth n)))) m (control m 5)) clear_optional
+
+abbrev empty_cleanup : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+empty_cleanup m t =
+    resume_call (cond (truth (bit (not (truth t)))) m (control m 4)) clear_storage
+
+abbrev exited : (ℕ → ℕ) → (ℕ → ℕ)
+exited m = exec local_destroy (control m 0)
+
+abbrev Ended : (ℕ → ℕ) → Type 0
+Ended m = (m 0 ≡ 0) × (m 4 ≡ 4) × (m 5 ≡ 0) × (m 7 ≡ 0)
+
+pub empty_end : (m : ℕ → ℕ) (s : ℕ) → OpenAt m s 0 → Ended (exited m)
+empty_end m s p =
+    let destroying = put (control m 0) 4 3 in
+    let clean : exited m ≡ exec clear_storage destroying =
+          ap (cleanup_guard destroying) p.0 ∙ ap (empty_cleanup destroying) p.1
+    in subst Ended (sym clean) (refl, refl, refl, refl)
+
+pub boundary_cleanup : (f : ℕ → ℕ) (s : ℕ) →
+    Ended (exited (register (repeated max_count (before_read f s))))
+boundary_cleanup f s =
+    empty_end (register (repeated max_count (before_read f s))) s
+      (constructed_boundary f s).1.2

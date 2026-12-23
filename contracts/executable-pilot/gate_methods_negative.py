@@ -25,6 +25,10 @@ LOCAL_CASES = (
     ("owner", "local_construct", "local_owner", "(input 0)", "(literal 0)"),
     ("initialization", "local_construct", "local_entry", "(write (literal 5) (literal 1))",
      "(write (literal 5) (literal 0))"),
+    ("phase", "local_destroy", "empty_end", "(write (literal 4) (literal 4))",
+     "(write (literal 4) (literal 3))"),
+    ("accounting", "expected_count m result", "count_boundary",
+     "read_value m + bit (truth result)", "(read_value m + bit (truth result)) % W"),
     ("destruction", "local_program", "local_return", "(write (literal 7) (literal 0))",
      "(write (literal 7) (literal 1))"),
 )

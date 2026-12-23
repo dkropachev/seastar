@@ -133,3 +133,25 @@ and selectors. The driver retains the component checks and the source
 verdict separately in `getter.json`. It rechecks the inputs after the
 build. The component does not include caller construction, general access
 rights, or the compiler and runtime of the native Seastar binary.
+
+## The mathematical count at the boundary
+
+The checker compares the six original entry clauses, the getter contracts
+and the type annotations with their reviewed source bindings. The additional
+induction uses the actual generated programs for construction, entry, both
+getters and cleanup. Between calls it restores the caller's phase in cell 4
+after the method's local Boolean goes out of scope. It passes the resulting
+store to the next entry.
+
+For every initial frame and shard in the model, the prefix of any length
+below the word modulus preserves the open tag, live phase, initialized field,
+shard and storage. At the maximum count, another entry returns true. The
+getter then returns zero while the original postcondition requires
+18446744073709551616. The zero count also permits the modeled empty cleanup.
+The negative tests replace the mathematical postcondition with a modular one
+and leave the destructor in the wrong phase. Both changes must be rejected.
+
+This is a conditional accounting result. The construction and destruction
+premises for the automatic gate still apply, and the induction models a
+synchronous sequence of calls. It does not prove general C++ admissibility,
+caller progress or a native loop execution. The contract remains unchanged.

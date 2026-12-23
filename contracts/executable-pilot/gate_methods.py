@@ -18,6 +18,7 @@ from cpp_contracts.verification.check import invoke
 from check_observe import ANTT, CLANG, CORE, LIB, PINS, SIDECAR, require, sha
 from configured_getters import observe
 from gate_paths import inline_conversion
+from check_accounting import contract as accounting_contract
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
@@ -31,7 +32,8 @@ FIXTURE = HERE.parent / "core-suite/fixtures/gate-lifecycle.cc"
 SCOPE = "3e2a7e1e51e65f467da0395a77c75113b5eaf81a98c61ab3457682616839e0f0"
 ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
          "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
-         "local_entry", "local_owner", "local_read", "local_return")
+         "local_entry", "local_owner", "local_read", "local_return",
+         "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end", "boundary_cleanup")
 
 
 def premises(tag):
@@ -100,7 +102,7 @@ def generate(output, lowered, local):
                       for name in METHODS)
     require(local["target"] == lowered["get_count"]["id"] and
             local["getter"] == lowered["get_count"]["program"], "local getter and member differ")
-    for name in ("construct", "program"):
+    for name in ("construct", "destroy", "program"):
         terms += f"\nabbrev local_{name} : Code\nlocal_{name} = {serialize(local[name])}"
     imports = """from Prim.Native.Nat use zero, suc, ◌<◌
 from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym
@@ -204,7 +206,7 @@ def snapshot(directory, unit):
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed source dependency " + item["path"])
     paths = [FIXTURE, PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
-             HERE / "check_observe.py"]
+             HERE / "check_observe.py", HERE / "check_accounting.py"]
     return dict(revision=revision, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB], source_dirty=bool(subprocess.check_output(
                     ["git", "-C", SOURCE, "status", "--porcelain"])),
@@ -225,6 +227,7 @@ def main(directory, output):
     require(contracts == json.loads((directory / "contracts.json").read_text())
             and contracts["status"] == "passed", "stale configured binding or annotation")
     ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
+    accounting = accounting_contract(observation["source_calls"])
     lowered = programs(group, getters)
     for name in ("is_closed", "try_enter", "leave"):
         read, = lowered[name]["inline_reads"]
@@ -244,6 +247,8 @@ def main(directory, output):
     report = dict(inspection=str(directory), profile=profile["id"], inputs=before, annotation_locations=ready,
                   projection_sha256=digest(group), programs=lowered, observed=observation,
                   caller=local, caller_sha256=digest(scope),
+                  accounting=dict(clauses=accounting["clauses"], component="mathematical count differs at SIZE_MAX",
+                                  premises=local["assumptions"], source_acceptance=False),
                   module_sha256=generated, checked_component_roots=ROOTS, checks=checks, native=trace,
                   outcome="unproved", source_acceptance=False, mir="unexamined",
                   scope="Conditional component equations and finite native checks. No general caller or progress proof.")
