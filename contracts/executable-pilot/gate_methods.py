@@ -40,13 +40,14 @@ ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open"
          "local_entry", "local_owner", "local_read", "local_return",
          "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end",
          "boundary_cleanup", "direct_empty", "direct_busy", "direct_partial", "direct_final", "direct_drain",
-         "direct_repeat", "direct_open", "constructed_drain") + gate_consume.ROOTS + gate_transfer.ROOTS
+         "direct_repeat", "direct_open", "constructed_drain", "drained_owner") + gate_consume.ROOTS + gate_transfer.ROOTS
 
 
 ASSERT_OPEN = "e061067912bc971207d0b705417135faa1cb633b0b927281a5abf523193a551d"
 INSTALL = "e0e5b10f27ed3905d139b8f53a1cf0670d2927cb54c5cd980e88b8fb08b9b504"
 SIGNAL = "bb453bc8a8117cc382ea57c7c004b0321df17b53cbba72fec160f03e40c47b77"
 ATTACH = "bf9b5c3d31b3ef795a7b069ac36d1576ebb6c0c59fc9ecac32c9a1400aec3f70"
+DESTROY_OPTIONAL = "bfb3d401c1013ed446a2f034a365cf8dad594c78b46e4fc2e9811d67e3de8132"
 
 
 def premises(tag):
@@ -112,7 +113,7 @@ def read_caller(unit, group):
     return scope, transfer, installation
 
 
-def local_program(scope):
+def local_program(scope, *, closed=None):
     vacant = expr("negate", cell(56))
     effects = {
         "96e14d25a633d2de05328d86311737d482f0e9911851de8d1c1b71bc0899d8d2": member.Summary(
@@ -121,14 +122,20 @@ def local_program(scope):
         "436e7599bd4185a1488700f435a31a8fcff007056dfc45c31ccdde2e8fa71d5c": member.Summary(
             "complete gate destruction checks zero count and calls the empty Dev helper",
             code("assertion", expr("negate", cell(16))), "destructor-body"),
-        "bfb3d401c1013ed446a2f034a365cf8dad594c78b46e4fc2e9811d67e3de8132": member.Summary(
+        DESTROY_OPTIONAL: member.Summary(
             "disengaged optional cleanup ends empty storage without invoking promise destruction",
             code("require", vacant), "destroy-field"),
     }
+    if closed is not None:
+        effects[DESTROY_OPTIONAL] = member.Summary(
+            "engaged optional destroys the promise-local state and then the promise base",
+            seq(code("require", cell(56)), code("require", cell(89)),
+                write(56, lit(0)), write(89, lit(0)), closed["local_state"], closed["promise"]),
+            "destroy-field")
     return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
 
 
-def generate(output, lowered, local, consumer, transfer, direct):
+def generate(output, lowered, local, consumer, transfer, direct, closed):
     src = output / "src"
     src.mkdir()
     config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
@@ -140,6 +147,8 @@ def generate(output, lowered, local, consumer, transfer, direct):
             local["getter"] == lowered["get_count"]["program"], "local getter and member differ")
     for name in ("construct", "destroy", "program"):
         terms += f"\nabbrev local_{name} : Code\nlocal_{name} = {serialize(local[name])}"
+    require(local["construct"] == closed["construct"], "different gate construction")
+    terms += f"\nabbrev closed_destroy : Code\nclosed_destroy = {serialize(closed['destroy'])}"
     for name, term in consumer.items():
         terms += f"\nabbrev consume_{name} : Code\nconsume_{name} = {serialize(term)}"
     for name, term in transfer.items():
@@ -292,7 +301,8 @@ def main(directory, output):
     (output / "consumer.json").write_text(json.dumps(consumer, indent=2))
     consumer_code = gate_consume.programs(consumer)
     direct = direct_programs(group, getters, transfer_code)
-    generate(output, lowered, local, consumer_code, transfer_code, direct)
+    closed = local_program(scope, closed=consumer_code)
+    generate(output, lowered, local, consumer_code, transfer_code, direct, closed)
     module = output / "src/Lib.antt"
     generated = sha(module)
     checks = check(output)
@@ -305,6 +315,7 @@ def main(directory, output):
                   accounting=dict(clauses=accounting["clauses"], component="mathematical count differs at SIZE_MAX",
                                   premises=local["assumptions"], source_acceptance=False),
                   direct_drain=dict(programs=direct, source_acceptance=False,
+                                    cleanup=closed["destroy"], assumptions=closed["assumptions"],
                                     scope="Task-free successful close, one caller move and matching releases"),
                   installation=dict(projection_sha256=digest(installation), source_acceptance=False,
                                     assumptions=["initially empty optional and valid temporary storage",

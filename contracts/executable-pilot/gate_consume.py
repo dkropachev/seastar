@@ -14,7 +14,7 @@ from check_observe import require, visit
 
 PROBE = Path(__file__).with_name("gate-consume.cc")
 PROOF = Path(__file__).with_name("GateConsume.antt")
-PIN = "ebe891dfc795dd10a37bb082569c7a5b50f6e54b104334b687b0c85c6caafddd"
+PIN = "0fe381f448f2df44eb4a06761ddd7dac213800092dc284ca45170ac3604e9bef"
 ROOTS = ("take_linked", "promise_first", "future_first", "consume_drained", "pending_excluded",
          "repeat_excluded", "failed_excluded")
 
@@ -79,6 +79,8 @@ def selected(c, tu, exercise, probe):
         clear = body(label + "_clear", called(destructor, "clear"))
         if label == "state":
             body("has_result", called(clear, "has_result"))
+            guard = body("check_failure", called(clear, "check_failure"))
+            body("failed", called(guard, "failed"))
     return dict(methods=methods, constants=constants)
 
 
@@ -91,19 +93,19 @@ def programs(projection):
     def constant(ref):
         return lit(projection["constants"][ref["usr"]])
 
-    def compare(node):
+    def compare(node, tag=70):
         lhs, rhs = node["children"]
         field, = lhs["children"]
         require(field["usr"].endswith("@FI@st"), "expected future state discriminant")
         if node["operator"] == "==":
-            return equal(cell(70), constant(rhs))
+            return equal(cell(tag), constant(rhs))
         require(node["operator"] == ">=", "unexpected state comparison")
-        return expr("negate", expr("less", cell(70), constant(rhs)))
+        return expr("negate", expr("less", cell(tag), constant(rhs)))
 
-    def either(label):
+    def either(label, tag=70):
         value, = nodes[label][0]["children"]
         require(value["operator"] == "||", "expected disjunction")
-        return expr("either", *(compare(item) for item in value["children"]))
+        return expr("either", *(compare(item, tag) for item in value["children"]))
 
     def branch(test, action):
         return code("branch", test, action, code("skip"))
@@ -120,6 +122,7 @@ def programs(projection):
     exchange = nodes["detach_base"][2]["children"][0]["children"][0]
     require("@F@exchange" in exchange["usr"], "missing exchange")
     target = exchange["children"][1]
+
     def live(slot):
         return code("pointer_guard", cell(slot))
 
@@ -141,4 +144,16 @@ def programs(projection):
                   branch(cell(67), detach), write(71, lit(0)))
     future = seq(live(72), restrict(either("has_result")), live(73), write(73, lit(0)),
                  branch(cell(66), detach), write(72, lit(0)))
-    return dict(get=get, promise=promise, future=future)
+    # Both the promise-local state and the caller's moved-from future
+    # have invalid tags. Their state destructors call check_failure.
+    expectation, = nodes["failed"][0]["children"][0]["children"]
+    require(expectation["usr"] == "c:@F@__builtin_expect", "unexpected failure check")
+    predicate, = expectation["children"][1]["children"]
+
+    def inactive(tag):
+        return seq(restrict(equal(cell(tag), lit(0))),
+                   restrict(expr("negate", either("has_result", tag))),
+                   restrict(expr("negate", compare(predicate, tag))))
+
+    detached = seq(live(77), inactive(76), restrict(expr("negate", cell(75))), write(77, lit(0)))
+    return dict(get=get, promise=promise, future=future, detached=detached, local_state=inactive(74))

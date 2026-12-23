@@ -51,6 +51,12 @@ LOCAL_CASES = (
      "(write (literal 70) (literal 1))"),
     ("early_signal", "direct_close", "direct_busy", "(branch (negate (nonzero (cell (literal 16))))",
      "(branch (literal 1)"),
+    ("moved_cleanup", "consume_detached", "direct_empty", "(write (literal 77) (literal 0))",
+     "(write (literal 77) (literal 1))"),
+    ("gate_cleanup", "closed_destroy", "direct_empty", "(write (literal 7) (literal 0))",
+     "(write (literal 7) (literal 1))"),
+    ("lost_owner", "direct_close", "direct_empty", "(write (literal 82) (literal 0))",
+     "(write (literal 6) (literal 0))"),
     ("owner", "local_construct", "local_owner", "(input 0)", "(literal 0)"),
     ("initialization", "local_construct", "local_entry", "(write (literal 5) (literal 1))",
      "(write (literal 5) (literal 0))"),
@@ -76,8 +82,9 @@ def main(positive, output):
     transfer = json.loads((positive / "transfer.json").read_text())
     installation = json.loads((positive / "install.json").read_text())
     code = gate_transfer.programs(transfer, installation)
-    generate(output, lowered, local_program(scope), gate_consume.programs(consumer),
-             code, direct_programs(group, getters, code))
+    cleanup = gate_consume.programs(consumer)
+    generate(output, lowered, local_program(scope), cleanup, code,
+             direct_programs(group, getters, code), local_program(scope, closed=cleanup))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")
@@ -132,6 +139,14 @@ def main(positive, output):
         require("unreviewed borrowed call body" in str(exc), "wrong conversion body failure")
     else:
         raise ValueError("accepted changed optional helper")
+    cleanup = deepcopy(consumer)
+    cleanup["methods"]["failed"]["body"]["children"].pop()
+    try:
+        gate_consume.programs(cleanup)
+    except ValueError as exc:
+        require("different future consumption projection" in str(exc), "wrong failure guard refusal")
+    else:
+        raise ValueError("accepted altered failure check")
     consumer["methods"]["detach_base"]["body"]["children"].pop()
     try:
         gate_consume.programs(consumer)

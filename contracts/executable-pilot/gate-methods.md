@@ -71,7 +71,7 @@ source verdict stays unproved until caller, callee and MIR obligations close.
 The native fixture checks all pairs of initial entries and pre-close
 releases from zero through sixteen. It checks both a complete gate and
 a derived object deleted through a base pointer with a virtual destructor, with
-future consumption before and after destruction. Each case verifies the
+future consumption before and after gate destruction. Each case verifies the
 owner shard, both getters, every return from entry, readiness after each
 release and successful consumption of the moved future. These 612 finite
 cases supplement the equations. They do not prove the destructor or the
@@ -162,7 +162,7 @@ The same check also captures the instantiated `future<>::get()` called by
 the native fixture. `gate-consume.cc` includes the fixture and names the
 matching state destructor in a compile-only function. That function is
 never linked or called. The capture checks the destructor owner against
-the specialization selected by `take()`. It retains 15 definitions,
+the specialization selected by `take()`. It retains 17 definitions,
 typed bodies and Clang enum values in `consumer.json`. A changed body,
 state tag or detachment path needs fresh review.
 
@@ -184,8 +184,8 @@ the three links cleared and the three lifetimes ended. The fork tests
 mutate the tag assignment, a link reset, both cleanup programs and the
 captured detachment body. Each must fail its own check.
 
-The representation still needs a proof from actual promise initialization,
-moves, placement construction, fulfillment and handle transfer. The
+This event-based representation assumes the link and tag values. The
+direct drain proof below carries these fields through the calls instead. The
 translation treats the supported uses of exchange, move, access to the
 monostate and its destruction as reviewed operations. It assumes no
 interference. No result here covers a pending waiter, exceptional delivery,
@@ -213,9 +213,9 @@ a transfer event. It selects the corresponding operation order from the
 initial count, runs the selected programs and checks the links, tags and
 both cleanup orders. This replay is conditional on a fresh installed
 promise, the modeled events and no intervening effects. It leaves open
-the actual optional emplacement, movement of the temporary promise into
-the gate, representation and lifetime of the underlying storage, cleanup
-of the moved-from handle and the complete runtime call chain. No native
+the actual optional emplacement, representation and lifetime of the
+underlying storage and the complete runtime call chain. The direct
+check below also models both moves and the moved-from handle cleanup. No native
 memory, exception or progress guarantee follows.
 
 ## Installing the promise in an empty optional
@@ -268,3 +268,25 @@ C++ operations, valid storage, a single caller move, a synchronous
 sequence on one shard and no waiting task. It does not establish
 correspondence of implicit constructors or destructors, arbitrary
 concurrent clients, scheduler progress or native code generation.
+
+### Owner and cleanup of a closed gate
+
+`SameCaller` records preservation of the phase, initialization bit, owner
+and storage throughout close and each release. `drained_owner` starts with
+the automatic receiver. It checks that the same owner is present while
+the gate is still live at count zero, then checks both orders used by
+the fixture. One resets the gate before consuming the successful result.
+The other consumes it before resetting the gate. Both destroy the moved
+destination before the moved-from source. The earlier `BothOrders` also
+checks an alternative order where the future dies before the promise.
+
+The cleanup translation checks the zero-count destructor guard, clears
+the engaged flag, and follows the invalid local state and the promise
+base. It checks the detached source's tag, link and lifetime. The
+selected state destructors inspect `has_result` and `check_failure`.
+A pending, still linked or failed moved-from handle is outside the
+supported path. The two cleanup results have ended the modeled gate
+storage, promise, both handles and result payload. The tests independently
+change the owner, gate storage release, moved-from cleanup and failure
+guard. These checks do not model allocation, deallocation, virtual
+dispatch, hardware thread identity or a migration between shards.
