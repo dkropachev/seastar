@@ -159,6 +159,34 @@ class SuiteTests(unittest.TestCase):
             with patch.dict(binding, revision="stale"), self.assertRaisesRegex(ValueError, "schedule evidence"):
                 verify()
 
+    def test_close_branches_require_the_same_receiver_and_all_four_effects(self):
+        import gate_close as close
+        method = dict(id="close", body=["body"], source="original")
+        release = dict(getters=["count", "flag"], companion="entry", projection="layout", callee="setter")
+        fulfillment = dict(sites=dict(close=dict(tree=dict(usr="setter"))))
+        programs = dict(before_install=["before"], after_install=["after"])
+        sites = dict(failure=close.methods.ASSERT_OPEN, install=close.methods.INSTALL,
+                     notify=close.methods.SIGNAL, result=close.methods.ATTACH)
+        effects = {k: dict(index=i, subtree_sha256=v, callee="setter") for i, (k, v) in enumerate(sites.items())}
+        binding = dict(release, source_acceptance=False, outcome="unproved", cutoff=7, target="close", source="original",
+                       body_sha256=suite.digest(method["body"]), effects=effects, programs_sha256=suite.digest(programs),
+                       frames={k: dict(access_bound=40) for k in programs})
+        source = dict(binding=binding, programs=programs)
+
+        def verify():
+            close.validate(source, method, release, fulfillment)
+
+        verify()
+        for k in effects:
+            with self.subTest(k=k), patch.dict(effects[k], subtree_sha256="other"), self.assertRaises(ValueError):
+                verify()
+        for key, value in (("projection", "other"), ("getters", []), ("cutoff", 1), ("programs_sha256", "wrong"),
+                           ("body_sha256", "stale"), ("source_acceptance", True)):
+            with self.subTest(key=key), patch.dict(binding, {key: value}), self.assertRaises(ValueError):
+                verify()
+        with patch.dict(effects["notify"], callee="different"), self.assertRaises(ValueError):
+            verify()
+
     def test_incomplete_run_retains_failure_and_cannot_be_reused(self):
         output = self.root / "build/run"
         with patch.object(suite, "SOURCE", self.root), patch.object(suite.methods, "main",

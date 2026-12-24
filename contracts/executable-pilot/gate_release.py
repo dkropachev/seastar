@@ -27,19 +27,18 @@ NEGATIVES = (
 )
 
 
-def capture(unit, model, counter_call, tag_call):
+def capture(unit, model, counter_call, tag_call, *, name="leave", lower=lower_release_prefix):
     c = IRClang()
     with c.parse(FIXTURE, unit["arguments"]) as tu:
-        require(not tu.diagnostics(), "configured release caller did not parse cleanly")
+        require(not tu.diagnostics(), "configured lifecycle caller did not parse cleanly")
         driver, = [n for n in c.children(c.getTranslationUnitCursor(tu.handle))
                    if c.string(c.getCursorSpelling(n)) == "exercise"]
         calls = [c.getCursorReferenced(n) for n in visit(c, driver)
-                 if c.kind(n) == "CallExpr" and c.string(c.getCursorSpelling(n)) == "leave"]
-        require(calls and all(c.string(c.getCursorUSR(n)) == METHODS["leave"] for n in calls),
-                "different release callee")
+                 if c.kind(n) == "CallExpr" and c.string(c.getCursorSpelling(n)) == name]
+        require(calls and all(c.string(c.getCursorUSR(n)) == METHODS[name] for n in calls),
+                "different lifecycle callee")
         context = SourceContext("/source", ("include", "contracts"))
-        return lower_release_prefix(c, tu, context, c.getCursorDefinition(calls[0]),
-                                    model, counter_call, tag_call)
+        return lower(c, tu, context, c.getCursorDefinition(calls[0]), model, counter_call, tag_call)
 
 
 def bind(model, contracts, baseline, counter_call, tag_call, unit, projection):

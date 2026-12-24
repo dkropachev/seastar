@@ -215,7 +215,7 @@ def programs(projection, optional, install, transfer, consumer, baseline, view):
     cleanup = methods.gate_consume.programs(consumer, pending_tag=pending)
     drops = {k: cleanup.pop(k) for k in ("drop_original", "drop_moved")}
     require(digest(cleanup) == digest(baseline["consumer"]["programs"]), "different future cleanup")
-    return dict(slot_signal=signal, slot_close=checked, **drops), slot
+    return dict(slot_signal=signal, slot_close=checked, close_place=seq(check(90, 1), emplace), **drops), slot
 
 
 ROOTS = ("slot_unstored", "slot_access", "slot_null", "slot_task", "slot_stale", "slot_empty", "slot_busy",

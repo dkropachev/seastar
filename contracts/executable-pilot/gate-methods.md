@@ -42,14 +42,16 @@ count and unexamined profiles. A successful exit indicates the requested
 component checks passed. The aggregate outcome stays `unproved`.
 Interrupted or failed directories cannot be resumed as successful runs.
 Use `--lifetime-context build/core-suite/cmake-dev` with the toolkit that
-supports borrowed release prefixes to include the three extracted methods
+supports borrowed release and close branches to include the three extracted methods
 in the same run. The runner repeats extraction against the original
 compilation database and checks the proof files, annotation bindings,
 negative cases and entry obligations before and after the MIR stages.
 The `lifetime` section records those three results separately. The
 `fulfillment` section follows the final release through the task-free
 promise call. The `schedule` section checks a selected continuation on
-the owner shard. The MIR verdicts apply only to the five gate components.
+the owner shard. The `close` section joins the two extracted reads to the
+promise and continuation checks. The MIR verdicts apply only to the five
+gate components.
 
 Use `--components-only` to omit all MIR builds. The separate negative MIR
 experiments below each need their own fresh directory.
@@ -280,6 +282,33 @@ do not interfere, virtual dispatch reaches the selected final type and the
 wrapper returns. It does not establish scheduler progress, arbitrary callback
 behavior, exception propagation or the behavior of the linked executable.
 This stage has no separate MIR verdict.
+
+### Checking both branches of close
+
+The [borrowed close rule](https://github.com/dkropachev/cpp-contracts/pull/100)
+checks the assertion before installation and the count test after it.
+The two fragments import different receiver states. Each stops at status
+7 with a selector for the next operation. The driver compares the full
+definition against the header projection and checks the assertion,
+assignment, notification and return statement digests. Both getters
+must refer to the same receiver as entry and release. The suite writes
+`close/close-source.json` and `close/close.json`.
+
+`GateClose.antt` composes those fragments with the reviewed placement
+program. It supplies the resulting count and engagement to the second
+read. A zero count selects the signal before handle construction.
+A positive count returns the pending handle. Repeated closure reaches
+the modeled assertion failure. Twelve claims compare the complete
+resulting stores on constructed gates and carry the result into
+consumption, pending destruction and conditional dispatch. Seven
+mutations test missing guards, wrong branch destinations, lost storage
+checks and a missing engagement write.
+
+The two imports assume valid receiver metadata. This check does not
+establish the placement and aliasing premises, the assertion handler's
+runtime behavior, arbitrary C++ caller lifetimes or scheduler progress.
+The ordinary lifetime extractor still reports three complete methods.
+The close composition has no separate MIR verdict.
 
 ### Individual components
 
