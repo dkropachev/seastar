@@ -131,14 +131,16 @@ def lifetime_results(directory, baseline, contracts, record):
     import gate_borrowed
     import gate_conversion
     import gate_increment
+    import gate_release
     getters = directory / "getters"
     selected = (
         ("get_count", getters / "borrowed", "borrowed.json", gate_borrowed.ROOTS,
          {"owner", "wrong_field", "initialized"}, "getter.rt"),
         ("is_closed", getters, "conversion.json", gate_conversion.ROOTS,
          {"value", "base", "storage"}, "conversion.rt"),
-        ("try_enter", directory, "increment.json", gate_increment.ROOTS,
-         {"lost_step", "dead_base", "wrong_count", "wrong_tag"}, "increment.rt"),
+        ("try_enter", directory, "increment.json", gate_increment.ROOTS + gate_release.ROOTS,
+         {"lost_step", "dead_base", "wrong_count", "wrong_tag"} |
+         {case[0] for case in gate_release.NEGATIVES}, "increment.rt"),
     )
     result = {}
     for name, path, filename, roots, negatives, emitted in selected:
@@ -148,6 +150,10 @@ def lifetime_results(directory, baseline, contracts, record):
         target = baseline["programs"][name]["id"]
         result[name] = bind_lifetime(path, report, roots=roots, negatives=negatives, emitted=emitted,
                                      contract=contracts[target], revision=baseline["inputs"]["revision"])
+        if name == "try_enter":
+            # One kernel run, two distinct scopes. A prefix does not close leave().
+            result[name].update(roots=len(gate_increment.ROOTS), negatives=len(negatives) - len(gate_release.NEGATIVES),
+                                release_prefix=gate_release.receipt(report, baseline, contracts))
     return result
 
 

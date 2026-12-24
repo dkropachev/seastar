@@ -11,6 +11,7 @@ from check_observe import TARGETS
 from gate_borrowed import read, reject
 from gate_methods import SOURCE, capacity_guard, require, sha
 import gate_conversion
+import gate_release
 import gate_methods as methods
 
 CLAIMS = Path(__file__).with_name("GateIncrement.antt")
@@ -65,12 +66,15 @@ def bind(ir, contracts, baseline, conversion, counter):
                     and original["expression_source"] == compiled["expression_source"]
                     and original["program"] == programs.setdefault(name, original["program"]),
                     "different getter on the update receiver")
+    prefix, release = gate_release.bind(
+        model, contracts, baseline, model.observe_getter(guard["right"]["left"]["value"]), model.observe_getter(guard["left"]))
+    programs["release_prefix"] = prefix
     obligations = contract_obligations(model.entry_analysis, contract, functions=model.functions,
                                        observations=model.observations)
     require(obligations["source_acceptance"] is False and
             {"nonvirtual-subobject-path", "user-owner/model-interpretation"} <=
             {o["kind"] for o in obligations["unresolved_obligations"]}, "missing caller obligations")
-    return dict(contract=contract, projection=view, programs=programs, obligations=obligations,
+    return dict(release=release, contract=contract, projection=view, programs=programs, obligations=obligations,
                 observations=emitted.observations), emitted.render()
 
 
@@ -81,7 +85,7 @@ def generate(output, positive, programs):
     for name, term in programs.items():
         text += f"\nabbrev {name} : Code\n{name} = {serialize(term)}\n"
     source = output / "src/Lib.antt"
-    source.write_text(text + CLAIMS.read_text())
+    source.write_text(text + CLAIMS.read_text() + "\n" + gate_release.CLAIMS.read_text())
     return source
 
 
@@ -90,7 +94,8 @@ def main(inspection, context, output):
     output.mkdir(parents=True)
     positive = output / "getters"
     ir_path = inspection / "input-ir.json"
-    files = (ir_path, Path(__file__), CLAIMS, inspection / "contracts.json", context / "compile_commands.json")
+    files = (ir_path, Path(__file__), CLAIMS, Path(gate_release.__file__), gate_release.CLAIMS,
+             inspection / "contracts.json", context / "compile_commands.json")
     initial = {str(p): sha(p) for p in files}
     gate_conversion.main(inspection, context, positive)
     receipts = (positive / "methods/methods.json", positive / "conversion.json", positive / "borrowed/borrowed.json")
@@ -101,9 +106,10 @@ def main(inspection, context, output):
     (output / "increment.rt").write_text(rattle)
     source = generate(output, positive, bound["programs"])
     module = sha(source)
-    checks = methods.check(output, ROOTS)
+    checks = methods.check(output, ROOTS + gate_release.ROOTS)
     negatives = {}
     for name, term, old, new, theorem in (
+        *gate_release.NEGATIVES,
         ("lost_step", "lifetime_try_enter", "(write (literal 12) (cell (literal 44)))",
          "(write (literal 12) (cell (literal 12)))", "increment_open"),
         ("dead_base", "lifetime_try_enter", "(input 13)", "(literal 1)", "increment_invalid"),
@@ -118,11 +124,11 @@ def main(inspection, context, output):
     require(methods.snapshot(inspection, unit) == baseline["inputs"] and sha(source) == module
             and all(sha(p) == h for p, h in {**initial, **seals}.items()), "increment inputs changed")
     report = dict(inputs=initial, receipts=seals, revision=baseline["inputs"]["revision"],
-                  **bound, roots=ROOTS, checks=checks, negatives=negatives,
+                  **bound, roots=ROOTS + gate_release.ROOTS, checks=checks, negatives=negatives,
                   module_sha256=module, rattle_sha256=sha(output / "increment.rt"), mir="unexamined",
                   outcome="unproved", source_acceptance=False)
     (output / "increment.json").write_text(json.dumps(report, indent=2) + "\n")
-    print("Checked the conditional increment and both getters. Caller obligations remain open.")
+    print("Checked both getters, entry and the release prefix. The promise call remains unresolved.")
 
 
 if __name__ == "__main__":

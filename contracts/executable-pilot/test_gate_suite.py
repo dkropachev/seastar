@@ -94,6 +94,25 @@ class SuiteTests(unittest.TestCase):
                     verify()
                 file(name)
 
+    def test_release_prefix_requires_the_unresolved_call_and_the_same_programs(self):
+        import gate_release
+        direct = dict(id="id", program=["direct"])
+        baseline = dict(direct_drain=dict(programs=dict(leave=direct)))
+        claim = dict(target="id", contract="original", source_acceptance=False, outcome="unproved",
+                     unresolved_call=gate_release.SIGNAL, cutoff=7, frame=dict(access_bound=40),
+                     direct_sha256=suite.digest(direct["program"]), prefix_sha256=suite.digest(["borrowed"]))
+        report = dict(release=claim, programs=dict(release_prefix=["borrowed"]),
+                      negatives={name: dict(theorem=t) for name, *_, t in gate_release.NEGATIVES})
+        self.assertEqual(gate_release.receipt(report, baseline, self.contracts)["cutoff"], 7)
+        for key, value in (("cutoff", 1), ("source_acceptance", True), ("unresolved_call", None),
+                           ("outcome", "proved"), ("target", "wrong"), ("contract", "stale"),
+                           ("frame", dict(access_bound=41)), ("direct_sha256", ""), ("prefix_sha256", "")):
+            with self.subTest(key=key), patch.dict(claim, {key: value}), self.assertRaises(ValueError):
+                gate_release.receipt(report, baseline, self.contracts)
+        report["negatives"]["assumed_signal"]["theorem"] = "release_open_last"
+        with self.assertRaisesRegex(ValueError, "different release evidence"):
+            gate_release.receipt(report, baseline, self.contracts)
+
     def test_incomplete_run_retains_failure_and_cannot_be_reused(self):
         output = self.root / "build/run"
         with patch.object(suite, "SOURCE", self.root), patch.object(suite.methods, "main",

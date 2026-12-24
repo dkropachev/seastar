@@ -178,6 +178,32 @@ and the caller obligations. The emitted `increment.rt` has no MIR verdict.
 General source assurance still requires a live caller and a proof of the
 relation between C++ storage and the imported objects.
 
+### Checking the release before promise fulfillment
+
+The same command also checks a prefix of `leave()`. The driver compares
+the entire configured direct program, including the selected call, to the
+decrement, condition and signal recorded in the Dev projection. It checks
+the field, conversion, offsets and both bound getter addresses. It then
+imports the same receiver layout as `try_enter` and reuses the getter
+guards to read the count and, only at zero, the optional engagement.
+The numeric metadata describes an ordinary live receiver. It still
+requires independent evidence of the actual caller's storage and lifetime.
+
+`GateRelease.antt` checks twelve claims. A partial release returns after
+the decrement even if the unexamined optional metadata is invalid. A
+final release on an open gate also returns. On a closed gate the prefix
+stops with status 7 before the unresolved optional dereference and
+`set_value()`. `release_caller` follows every matching release from a
+constructed gate with a positive count. It compares both future move
+orders and uses the separate task-free model for the signal and cleanup.
+The underflow case checks the need for a positive count in the model.
+
+Four altered programs bypass a base lifetime guard, lose the decrement,
+ignore the tag or claim success at the cutoff. The suite records the
+results under `lifetime.try_enter.release_prefix` separately from the
+eight entry claims. This prefix has no separate MIR result and does not
+count as a fourth extracted lifetime method.
+
 ### Individual components
 
 Both output directories must be fresh. The positive command rechecks the
