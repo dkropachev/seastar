@@ -128,4 +128,4 @@ def program(projection, pending, invalid):
     # The caller starts from the disengaged optional. The temporary engages
     # first and _M_construct engages the destination only after placement.
     assign = seq(check(89, 0), check(88, 1), move(temporary, installed, 5, 2), write(89, lit(1)))
-    return seq(write(89, lit(0)), make, assign, end(temporary), write(88, lit(0)), end(original))
+    return seq(make, assign, end(temporary), write(88, lit(0)), end(original))

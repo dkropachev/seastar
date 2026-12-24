@@ -63,7 +63,7 @@ PermittedPrefix (suc n) m =
 
 pub guarded_prefix : (f : ℕ → ℕ) (s n : ℕ) → n < W →
     let m = before_read f s in OpenAt (repeated n m) s n × PermittedPrefix n m
-guarded_prefix f s zero lt = ((refl, refl, refl, refl, refl, refl, refl), refl)
+guarded_prefix f s zero lt = ((refl, refl, refl, refl, refl, refl, refl, refl), refl)
 guarded_prefix f s (suc n) lt =
     let m = repeated n (before_read f s) in
     let past = guarded_prefix f s n omega in

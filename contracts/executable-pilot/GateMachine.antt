@@ -111,7 +111,7 @@ released_open m s n p lt =
           expose (control m 0) 16 (suc n) p.0 ∙ expose (put (control m 0) 16 (suc n)) 56 0 p.1 in
     let step = ap resume_release (ap (exec cpp_leave) prepared ∙ leave_open m n lt) in
     subst (λ g. OpenAt g s n × (g 0 ≡ 0)) (sym step)
-       ((refl, refl, p.2, p.3, p.4, p.5, p.6), refl)
+       ((refl, refl, p.2, p.3, p.4, p.5, p.6, p.7), refl)
 
 abbrev preclose : ℕ → (ℕ → ℕ) → (ℕ → ℕ)
 preclose zero m = m
@@ -135,7 +135,6 @@ constructed_rejection c h r f s n k lt =
     let entered = (guarded_prefix f s (n + k) lt).0 in
     let m = preclose k start in
     let p = remaining start s n k entered lt in
-    let prepared : control m 0 ≡ state m n 0 =
-          expose (control m 0) 16 n p.0 ∙ expose (put (control m 0) 16 n) 56 0 p.1 in
+    let prepared = prepare_close m s n p in
     (p, subst (λ g. ClosedTrace c h r m n (move_returned (exec direct_close g)))
        (sym prepared) (after_close c h r m n omega))

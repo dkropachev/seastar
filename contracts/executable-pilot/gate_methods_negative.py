@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from cpp_contracts.ir.schema import IRError
-from check_accounting import TARGETS, capacity_guard
+from check_accounting import TARGETS, capacity_guard, engagement_contract
 from gate_methods import ANTT, METHODS, SOURCE, direct_programs, generate, invoke, local_program, programs, require, sha, serialize
 from configured_getters import observe
 from gate_paths import inline_conversion
@@ -27,6 +27,11 @@ CASES = (
 
 
 LOCAL_CASES = (
+    ("stale_promise", "local_construct", "local_entry", "(write (literal 89) (literal 0))",
+     "(write (literal 89) (literal 1))"),
+    ("clear_occupied", "direct_close", "occupied_destination", "(assertion (equal (cell (literal 89)) (literal 0)))",
+     "(write (literal 89) (literal 0))"),
+    ("wrong_engagement", "stopped_engaged m", "getter_open", "m 89", "m 90"),
     ("closed_return", "cpp_enter", "wrapper_closed", "(require (literal 0))", "(require (literal 1))"),
     ("consumption", "consume_get", "take_linked", "(write (literal 70) (literal 2))",
      "(write (literal 70) (literal 3))"),
@@ -111,6 +116,25 @@ def main(positive, output):
                 require(reason in str(error), "wrong caller refusal")
             else:
                 raise ValueError("accepted different " + mismatch + " for " + key)
+    for key in ("receiver", "predicate", "trust", "footprint"):
+        changed = deepcopy(contracts)
+        clauses = engagement_contract(changed)["predicates"]
+        predicate = clauses["ensures"][0]["right"]
+        if key == "receiver":
+            predicate["arguments"][0]["name"] = "other"
+        elif key == "predicate":
+            predicate["name"] = "on_owner_shard"
+        elif key == "trust":
+            predicate["trust"] = "proved"
+        else:
+            clauses["modifies"][0]["op"] = "symbol"
+        try:
+            engagement_contract(changed)
+        except ValueError as error:
+            require("different engagement" in str(error), "wrong engagement refusal")
+            print("Rejected altered engagement", key)
+        else:
+            raise ValueError("accepted altered engagement " + key)
     for key in ("width", "comparison", "getter", "maximum"):
         changed = deepcopy(contracts)
         guard = capacity_guard(changed)

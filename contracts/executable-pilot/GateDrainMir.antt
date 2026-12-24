@@ -2,7 +2,7 @@ from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌%◌
 from std.Bool use Bool, true, false, cond, not
 from std.Path use ◌≡◌, refl, ap, fun_ext, ◌∙◌
 from native.Bool use eqb, eqb-eq-true_iff
-from cpp_contracts_checked use direct_close, direct_leave, initial, pending_view, close_at, leave_open_at, leave_waiting_at
+from cpp_contracts_checked use direct_close, direct_leave, initial, vacant, pending_view, close_at, leave_open_at, leave_waiting_at
 from cpp_contracts_checked use init_ops, signal_ops, attach_ops, finish_ops
 from cpp_contracts_checked.Lifetime use run, put, Code, truth, bit
 
@@ -17,7 +17,7 @@ resume m c = cond (eqb (m 0) 0) (execute c m) m
 
 abbrev close_branch : (ℕ → ℕ) → ℕ → Bool → (ℕ → ℕ)
 close_branch f n b =
-    let m = execute init_ops (initial f n) in
+    let m = execute init_ops (vacant f n) in
     resume (cond b (execute signal_ops m) m) attach_ops
 
 pub close_split : (m : ℕ → ℕ) (n i : ℕ) (b : Bool) →
@@ -26,8 +26,14 @@ close_split m n i true = refl
 close_split m n i false = refl
 
 pub source_contract : (m : ℕ → ℕ) (n i : ℕ) →
-    execute direct_close (initial m n) i ≡ close_at n (m i) i
+    execute direct_close (vacant m n) i ≡ close_at n (m i) i
 source_contract m n i = close_split m n i (empty n)
+
+-- The MIR relation is scoped to vacant destinations. Separately check
+-- that the source model refuses to overwrite a live promise.
+pub occupied : (m : ℕ → ℕ) (n : ℕ) →
+    execute direct_close (put (initial m n) 89 1) 0 ≡ 5
+occupied m n = refl
 
 abbrev dec : ℕ → ℕ
 dec n = (n + 18446744073709551616 - 1) % 18446744073709551616

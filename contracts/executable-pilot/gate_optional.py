@@ -121,7 +121,8 @@ def programs(projection, scope, paths, *, closed=None):
 
     # Cell 90 records the lifetime of the union storage. The engagement
     # path and the promise-local lifetime are tracked separately.
-    begin = seq(write(90, lit(1)), write(address, literal("initial")))
+    # The selected _M_empty initializer leaves no promise in the destination.
+    begin = seq(write(90, lit(1)), write(89, lit(0)), write(address, literal("initial")))
     if closed is None:
         reset_code = seq(code("require", expr("negate", cell(address))), assign(clear, "reset"))
     else:

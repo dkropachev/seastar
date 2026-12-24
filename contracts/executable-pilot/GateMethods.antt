@@ -174,7 +174,7 @@ drain_all f (suc n) lt =
 abbrev entry_store : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
 entry_store f s =
     let start = put (put (put (put (control f 0) 7 1) 4 1) 5 0) 6 s in
-    put (put (put (put (put start 16 0) 5 1) 90 1) 56 0) 4 2
+    put (put (put (put (put (put start 16 0) 5 1) 90 1) 89 0) 56 0) 4 2
 
 abbrev before_read : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
 before_read f s = run local_construct (λ _. s) (control f 0)
@@ -209,7 +209,7 @@ register m = put (exec cpp_try_enter (control m 0)) 4 (m 4)
 
 abbrev OpenAt : (ℕ → ℕ) → ℕ → ℕ → Type 0
 OpenAt m s n = (m 16 ≡ n) × (m 56 ≡ 0) × (m 4 ≡ 2) ×
-    (m 5 ≡ 1) × (m 6 ≡ s) × (m 7 ≡ 1) × (m 90 ≡ 1)
+    (m 5 ≡ 1) × (m 6 ≡ s) × (m 7 ≡ 1) × (m 90 ≡ 1) × (m 89 ≡ 0)
 
 abbrev Accepted : (ℕ → ℕ) → ℕ → ℕ → Type 0
 Accepted m s n = (m 0 ≡ 1) × (m 1 ≡ 1) × OpenAt m s n
@@ -233,7 +233,7 @@ register_open m s n p =
           ap (λ t. put (exec enter_cont (opened_store m t)) 4 (m 4)) p.1
           ∙ ap (λ k. accepted_store m ((k + 1) % W)) p.0
     in subst (λ g. Accepted g s ((n + 1) % W)) (sym step)
-        (refl, refl, (refl, p.1, p.2, p.3, p.4, p.5, p.6))
+        (refl, refl, (refl, p.1, p.2, p.3, p.4, p.5, p.6, p.7))
 
 abbrev repeated : ℕ → (ℕ → ℕ) → (ℕ → ℕ)
 repeated zero m = m
@@ -278,7 +278,7 @@ pub constructed_boundary : (f : ℕ → ℕ) (s : ℕ) →
     Boundary (repeated max_count (before_read f s)) s
 constructed_boundary f s =
     count_boundary (repeated max_count (before_read f s)) s
-      (open_prefix (before_read f s) s max_count (refl, refl, refl, refl, refl, refl, refl) omega)
+      (open_prefix (before_read f s) s max_count (refl, refl, refl, refl, refl, refl, refl, refl) omega)
 
 -- Replay the selected complete-object destructor after the final call.
 -- The saved return lives in the caller. No field read follows destruction.

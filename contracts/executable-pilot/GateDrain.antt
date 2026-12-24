@@ -4,8 +4,16 @@ abbrev move_returned : (ℕ → ℕ) → (ℕ → ℕ)
 move_returned m = cond (eqb (m 0) 1 && eqb (m 1) 3)
     (exec transfer_move (control m 0)) (control m 7)
 
+abbrev vacant : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+vacant f n = put (state f n 0) 89 0
+
+pub prepare_close : (m : ℕ → ℕ) (s n : ℕ) → OpenAt m s n → control m 0 ≡ vacant m n
+prepare_close m s n p =
+    expose (control m 0) 16 n p.0 ∙ expose (put (control m 0) 16 n) 56 0 p.1
+    ∙ expose (state m n 0) 89 0 p.7
+
 abbrev start_drain : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
-start_drain f n = move_returned (exec direct_close (state f n 0))
+start_drain f n = move_returned (exec direct_close (vacant f n))
 
 abbrev resume_release : (ℕ → ℕ) → (ℕ → ℕ)
 resume_release m = cond (eqb (m 0) 1) (control m 0) (control m 7)
@@ -59,7 +67,7 @@ at_close m b = move_returned (resume_call (cond b (exec notify m) m) return_hand
 
 pub direct_busy : (f : ℕ → ℕ) (n : ℕ) → Suspended f (start_drain f (suc n)) (suc n)
 direct_busy f n =
-    let init = exec transfer_birth (state f (suc n) 0) in
+    let init = exec transfer_birth (vacant f (suc n)) in
     let select = at_close (put init 56 (init 89)) in
     let step : start_drain f (suc n) ≡ select false = ap select (busy_test n) in
     subst (λ m. Suspended f m (suc n)) (sym step)
@@ -120,8 +128,7 @@ close_current m = move_returned (exec direct_close (control m 0))
 pub direct_open : (m : ℕ → ℕ) (s n : ℕ) → OpenAt m s n → n < W →
     Drained m (matching n (close_current m))
 direct_open m s n p lt =
-    let prepared : control m 0 ≡ state m n 0 =
-          expose (control m 0) 16 n p.0 ∙ expose (put (control m 0) 16 n) 56 0 p.1
+    let prepared = prepare_close m s n p
     in subst (λ g. Drained m (matching n (move_returned (exec direct_close g))))
        (sym prepared) (direct_drain m n lt)
 
@@ -129,13 +136,13 @@ pub constructed_drain : (f : ℕ → ℕ) (s n : ℕ) → n < W →
     let m = repeated n (before_read f s) in Drained m (matching n (close_current m))
 constructed_drain f s n lt =
     direct_open (repeated n (before_read f s)) s n
-      (open_prefix (before_read f s) s n (refl, refl, refl, refl, refl, refl, refl) lt) lt
+      (open_prefix (before_read f s) s n (refl, refl, refl, refl, refl, refl, refl, refl) lt) lt
 
 
 pub drained_owner : (f : ℕ → ℕ) (s n : ℕ) → n < W →
     let g = matching n (close_current (repeated n (before_read f s))) in
     (g 4 ≡ 2) × (g 5 ≡ 1) × (g 6 ≡ s) × (g 7 ≡ 1) × (g 90 ≡ 1) × FixtureOrders g
 drained_owner f s n lt =
-    let entered = open_prefix (before_read f s) s n (refl, refl, refl, refl, refl, refl, refl) lt in
+    let entered = open_prefix (before_read f s) s n (refl, refl, refl, refl, refl, refl, refl, refl) lt in
     let d = constructed_drain f s n lt in
     (d.0.0 ∙ entered.2, d.0.1 ∙ entered.3, d.0.2 ∙ entered.4, d.0.3 ∙ entered.5, d.0.4 ∙ entered.6, d.6)

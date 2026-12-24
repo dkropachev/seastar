@@ -75,6 +75,30 @@ def contract(source):
     return dict(bindings=bindings, clauses=CLAUSES, type_annotations=owner)
 
 
+def engagement_contract(contracts):
+    """Match the typed postcondition to the receiver and preserve model obligations."""
+    getter, = [item for item in contracts["contracts"] if item["target_id"] == TARGETS["is_closed"]]
+    predicates = getter["predicates"]
+    owner, = predicates["requires"]
+    post, = predicates["ensures"]
+    throws, = predicates["throws"]
+    footprint, = predicates["modifies"]
+    require(getter["pure"] is True and getter["status"] == "ready"
+            and post["op"] == "==" and post["left"]["op"] == "symbol"
+            and post["left"]["name"] == "result" and post["left"]["type"]["kind"] == "bool"
+            and throws["op"] == "literal" and throws["value"] is False
+            and footprint["op"] == "empty-footprint", "different engagement contract")
+    for predicate, name in ((owner, "on_owner_shard"), (post["right"], "stopped_engaged")):
+        receiver, = predicate["arguments"]
+        require(predicate["op"] == "antt-predicate" and predicate["name"] == name
+                and predicate["type"]["kind"] == "bool" and predicate["trust"] == "unproved"
+                and predicate["obligations"] == [dict(kind="model-correspondence", status="unproved")]
+                and receiver["op"] == "symbol" and receiver["name"] == "self"
+                and receiver["type"]["id"] == GATE and receiver["readonly"] is True,
+                "different engagement predicate")
+    return getter
+
+
 def capacity_guard(contracts):
     """Bind the policy to both actual getters and the configured unsigned width."""
     entry, = [item for item in contracts["contracts"] if item["target_id"] == TARGETS["try_enter"]]

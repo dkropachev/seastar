@@ -24,12 +24,13 @@ import gate_install
 import gate_optional
 import gate_callers
 import gate_revision
-from check_accounting import capacity_guard, contract as accounting_contract
+from check_accounting import capacity_guard, engagement_contract, contract as accounting_contract
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
 PROOF = HERE / "GateMethods.antt"
 CAPACITY = HERE / "GateCapacity.antt"
+ENGAGEMENT = HERE / "GateEngagement.antt"
 WRAPPERS = HERE / "GateWrappers.antt"
 TRANSFER_PROOF = HERE / "GateTransfer.antt"
 PENDING_VIEW = HERE / "GatePendingView.antt"
@@ -51,7 +52,9 @@ ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open"
          "allowed_closed", "capacity_limits", "guarded_prefix", "wrapper_open", "wrapper_closed",
          "direct_empty", "direct_busy", "direct_partial",
          "direct_final", "direct_drain",
-         "direct_repeat", "direct_open", "constructed_drain", "drained_owner") + gate_consume.ROOTS + gate_transfer.ROOTS
+         "direct_repeat", "direct_open", "constructed_drain", "drained_owner",
+         "prepare_close", "getter_open", "occupied_destination", "getter_pending", "getter_ready",
+         "getter_releases", "getter_close", "constructed_getters") + gate_consume.ROOTS + gate_transfer.ROOTS
 
 
 ASSERT_OPEN = "e061067912bc971207d0b705417135faa1cb633b0b927281a5abf523193a551d"
@@ -166,7 +169,7 @@ from native.Bool use eqb-eq-true_iff, ltb-eq-true_iff
 from native.Nat use mod-eq_of_lt, add-mod_right, mod-lt
 """
     proofs = [source.read_text() for source in (PROOF, CAPACITY, gate_consume.PROOF, TRANSFER_PROOF,
-                                                  PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF, WRAPPERS)]
+                                                  PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF, ENGAGEMENT, WRAPPERS)]
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
@@ -288,7 +291,7 @@ def snapshot(directory, unit):
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
              Path(gate_install.__file__), Path(gate_revision.__file__), gate_optional.PROBE, Path(gate_optional.__file__), PENDING_VIEW, PENDING_PROOF,
-             DRAIN_PROOF, HARNESS]
+             DRAIN_PROOF, ENGAGEMENT, HARNESS]
     return dict(**checkout, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB],
                 files={str(p): sha(p) for p in paths})
@@ -307,6 +310,7 @@ def main(directory, output):
     contracts = lint(inventory)
     require(contracts == json.loads((directory / "contracts.json").read_text())
             and contracts["status"] == "passed", "stale configured binding or annotation")
+    engagement = engagement_contract(contracts)
     guard = capacity_guard(contracts)
     gate_callers.validate(observation["entry_callers"], profile, contracts, guard)
     ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
@@ -348,6 +352,9 @@ def main(directory, output):
     report = dict(inspection=str(directory), profile=profile["id"], inputs=before, annotation_locations=ready,
                   projection_sha256=digest(group), programs=lowered, observed=observation,
                   caller=local, caller_sha256=digest(scope), optional_sha256=digest(optional),
+                  engagement=dict(target=engagement["target_id"], contract=engagement["contract_fingerprint"],
+                                  predicates=engagement["predicates"], source_acceptance=False,
+                                  scope="Constructed owner, optional storage and placed promise in the logical store"),
                   accounting=dict(clauses=accounting["clauses"], guard=guard,
                                   component="Open entry needs space. Closed entry rejects at every count.",
                                   premises=local["assumptions"], source_acceptance=False),
@@ -355,7 +362,7 @@ def main(directory, output):
                                     cleanup=closed["destroy"], assumptions=closed["assumptions"],
                                     scope="Task-free successful close, one caller move and matching releases"),
                   installation=dict(projection_sha256=digest(installation), source_acceptance=False,
-                                    assumptions=["initially empty optional and valid temporary storage",
+                                    assumptions=["valid temporary and destination storage",
                                                  "synthesized and inherited constructors follow the captured chain",
                                                  "implicit optional assignment selects empty destination placement",
                                                  "destruction of detached invalid temporaries has no other effect"]),

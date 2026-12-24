@@ -9,7 +9,7 @@ from gate_methods import (PENDING_VIEW, PENDING_PROOF, METHODS, direct_programs,
 HERE = Path(__file__).resolve().parent
 PROGRAM = HERE / "GateDrain.rt"
 FRAME = HERE / "GateDrainMir.antt"
-ROOTS = ("source_contract", "open_frame", "waiting_frame", "live_frame")
+ROOTS = ("source_contract", "open_frame", "waiting_frame", "live_frame", "occupied")
 MUTATIONS = {
     "miss-empty": ("verified", "if n == 0u64 { 3u64 }", "if n == 0u64 { 1u64 }"),
     "miss-final": ("leave_waiting", "if next == 0u64 { 3u64 }", "if next == 0u64 { 1u64 }"),
@@ -61,9 +61,12 @@ from cpp_contracts_checked.Lifetime use Code, finish, cell, literal, run, put, c
 abbrev pub initial : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
 initial f n = put (put (put f 0 0) 16 n) 56 0
 
+abbrev pub vacant : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
+vacant f n = put (initial f n) 89 0
+
 """ + PENDING_VIEW.read_text() + """
 abbrev pub close_at : ℕ → ℕ → ℕ → ℕ
-close_at n framed i = run direct_close (λ _. 0) (initial (λ _. framed) n) i
+close_at n framed i = run direct_close (λ _. 0) (vacant (λ _. framed) n) i
 
 abbrev pub leave_open_at : ℕ → ℕ → ℕ → ℕ
 leave_open_at n framed i = run direct_leave (λ _. 0) (initial (λ _. framed) n) i

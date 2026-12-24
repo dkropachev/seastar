@@ -412,11 +412,35 @@ and both detached source states after reverse cleanup. Mutations exercise
 incorrect rebasing, missed lifetime end and a changed out-of-line body.
 
 The compiler does not expose all the synthesized assignment operands or the
-inherited constructor steps through this capture. Their routing, the empty
-destination and valid placement storage are premises. This check covers
+inherited constructor steps through this capture. Their routing and valid
+placement storage remain premises. This check covers
 only a fresh promise without a task or attached future. It leaves temporary
 cleanup effects outside that path and general C++ lifetime correspondence
 unproved.
+
+## Checking engagement against the placed promise
+
+The default constructor selects the empty union member. Its model starts
+cell 89 at zero. The entry and open release proofs preserve that value.
+At close the installer checks the destination before placement. An
+occupied destination with a stale false tag fails the check. The negative
+runner replaces that check with an unconditional reset and requires the
+`occupied_destination` theorem to fail. The close MIR relation starts
+with an empty destination. The separate `occupied` source obligation
+checks refusal outside that domain.
+
+`constructed_getters` follows the generated `is_closed` read through the
+optional conversion and inherited helper. For any representable number
+of successful entries it checks the entire returned store against the
+modeled destination lifetime, including the owner and storage cells.
+It covers the open gate, every pending count after close, and readiness
+at zero. Both cleanup orders end the destination lifetime without a
+getter call on the ended object.
+
+The typed predicate check retains both model correspondence obligations
+as unproved. This interpretation of `stopped_engaged` depends on the
+selected placement and task-free transfer paths. It gives no general
+C++ lifetime or shard ownership verdict.
 
 ## Carrying the same future through close and every release
 

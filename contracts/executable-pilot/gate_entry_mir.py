@@ -174,7 +174,7 @@ boundary m = (refl, refl, refl)
 def generate(data, directory, tools):
     require(data["width"] == 64 and digest(data["projection"]) == PROJECTION, "changed gate projection")
     if "transfer" in data:
-        kind, semantics = "drain", "seastar.gate.dev-drain.v1"
+        kind, semantics = "drain", "seastar.gate.dev-drain.v2"
         program, spec = drain.PROGRAM.read_text(), drain.specification(data["selected"])
         obligations, roots = drain.obligations(), drain.ROOTS
     else:
