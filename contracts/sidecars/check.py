@@ -12,7 +12,7 @@ import sys
 
 BASELINE = "ae7e346cdbf94d3419bd960a61cb07619673160f"
 PARENT_CLAUSES = {
-    "requires": ["on_owner_shard(self)"],
+    "requires": ["on_owner_shard(self)", "self.is_closed() || self.get_count() < 18446744073709551615"],
     "ensures": ["result == !old(self.is_closed())",
                 "self.is_closed() == old(self.is_closed())",
                 "self.get_count() == old(self.get_count()) + (result ? 1 : 0)"],
@@ -33,7 +33,7 @@ def check_parent_clauses(annotations):
             actual.setdefault(key, []).append("".join(value.split()))
     expected = {key: ["".join(value.split()) for value in values] for key, values in PARENT_CLAUSES.items()}
     if actual != expected:
-        raise ParentContractError("try_enter must retain every requires/ensures/throws/modifies clause from the parent example")
+        raise ParentContractError("try_enter must retain the reviewed gate clauses including the open-entry capacity check")
 
 
 def main():

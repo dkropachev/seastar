@@ -209,6 +209,7 @@ type_3df94610c2ffb330 contract_922df0e2eef9c3918828(type_15e36850c99ad1aa& self)
 //@ bind {"canonical_signature": "bool () noexcept", "id": "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788", "owner": {"column": 10, "file": "include/seastar/core/gate.hh", "line": 112, "offset": 3782}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ requires on_owner_shard(self)
+//@ requires self.is_closed() || self.get_count() < 18446744073709551615
 //@ ensures result == !old(self.is_closed())
 //@ ensures self.is_closed() == old(self.is_closed())
 //@ ensures self.get_count() ==

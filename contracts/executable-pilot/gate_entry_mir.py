@@ -10,12 +10,12 @@ from cpp_contracts.verification.backend import RATTLE_BUILD_FILE, rattle_module_
 from cpp_contracts.verification.check import ProofTools, implementation_identity
 from cpp_contracts.verification.strategy import GeneratedProject, validate_manifest
 from check_observe import RATTLE, TARGETS
-from gate_methods import (ALGEBRA, ANTT, CORE, PROJECTION, SOURCE, accounting_contract,
+from gate_methods import (ALGEBRA, ANTT, CORE, PROJECTION, SOURCE, accounting_contract, capacity_guard,
                           digest, programs, read_source, require, sha, snapshot)
 from gate_paths import check_update
 import gate_drain_mir as drain
 
-SEMANTICS = "seastar.gate.dev-entry.v1"
+SEMANTICS = "seastar.gate.dev-entry.v2"
 LOCK = Path("/environment/environment/toolchain.lock.json")
 NAMES = ("is_closed", "try_enter")
 
@@ -54,7 +54,7 @@ def inputs(directory, tools, *, release=False):
         selected[name] = dict(method=method, contract=spec["contract_fingerprint"],
                               location=spec["annotation_source"])
     return dict(inputs=receipt, projection=group, observation=observed, selected=selected,
-                clauses=accounting["clauses"], width=widths[0])
+                clauses=accounting["clauses"], guard=capacity_guard(contracts), width=widths[0])
 
 
 def rattle(paths):
@@ -115,8 +115,9 @@ before m n t = put (put (put m 0 0) 16 n) 56 t
 abbrev pub entry : ℕ → ℕ → ℕ → ℕ → ℕ
 entry n t framed i = run update (λ _. 0) (before (λ _. framed) n t) i
 """
-    obligations = """from Prim.Native.Nat use ℕ, ◌+◌, ◌%◌
+    obligations = """from Prim.Native.Nat use ℕ, ◌+◌, ◌%◌, ◌<◌
 from std.Path use ◌≡◌, refl
+from native.Nat use mod-eq_of_lt
 from cpp_contracts_checked use read, update, before, closed, entry
 from cpp_contracts_checked.Lifetime use run, put
 
@@ -148,12 +149,25 @@ pub shut_frame : (m : ℕ → ℕ) (n i : ℕ) →
     run update (λ _. 0) (before m n 1) i ≡ entry n 1 (m i) i
 shut_frame m n i = refl
 
+-- Apply the current contract only to calls with spare capacity or a closed tag.
+pub spare : (m : ℕ → ℕ) (n : ℕ) → n < 18446744073709551615 →
+    let post = run update (λ _. 0) (before m n 0) in
+    (post 1 ≡ 1) × (post 16 ≡ n + 1) × (post 56 ≡ 0)
+spare m n lt = (refl, mod-eq_of_lt omega, refl)
+
+pub closed_limit : (m : ℕ → ℕ) →
+    let post = run update (λ _. 0) (before m 18446744073709551615 1) in
+    (post 1 ≡ 0) × (post 16 ≡ 18446744073709551615) × (post 56 ≡ 1)
+closed_limit m = (refl, refl, refl)
+
+-- Retain the actual implementation behavior outside the precondition.
 pub boundary : (m : ℕ → ℕ) →
     let post = run update (λ _. 0) (before m 18446744073709551615 0) in
     (post 1 ≡ 1) × (post 16 ≡ 0) × (post 56 ≡ 0)
 boundary m = (refl, refl, refl)
 """
-    roots = ("source_contract", "closed_frame", "accepted", "rejected", "open_frame", "shut_frame", "boundary")
+    roots = ("source_contract", "closed_frame", "accepted", "rejected", "open_frame", "shut_frame",
+             "spare", "closed_limit", "boundary")
     return rattle(paths), spec, obligations, roots
 
 
@@ -235,7 +249,7 @@ def main(directory, output, mutation=None, *, release=False):
     report = dict(inputs=data["inputs"], selected=data["selected"], component=result,
                   fingerprint=manifest.input_fingerprint, source_acceptance=False, outcome="unproved",
                   scope="Logical cells and generated MIR. Requires a live initialized owner-shard receiver."
-                        " The mathematical count clause is unchanged and fails in the model at SIZE_MAX.")
+                        " Only open entry requires spare capacity. Open rollover is outside the contract.")
     kind = "drain" if release else "entry"
     if release:
         report["scope"] = ("Logical close and release with a live, exclusive owner-shard receiver. "

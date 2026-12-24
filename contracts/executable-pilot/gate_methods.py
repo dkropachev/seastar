@@ -22,11 +22,12 @@ import gate_consume
 import gate_transfer
 import gate_install
 import gate_revision
-from check_accounting import contract as accounting_contract
+from check_accounting import capacity_guard, contract as accounting_contract
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
 PROOF = HERE / "GateMethods.antt"
+CAPACITY = HERE / "GateCapacity.antt"
 TRANSFER_PROOF = HERE / "GateTransfer.antt"
 PENDING_VIEW = HERE / "GatePendingView.antt"
 PENDING_PROOF = HERE / "GatePending.antt"
@@ -42,7 +43,9 @@ ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open"
          "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
          "local_entry", "local_owner", "local_read", "local_return",
          "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end",
-         "boundary_cleanup", "direct_empty", "direct_busy", "direct_partial", "direct_final", "direct_drain",
+         "boundary_cleanup", "open_capacity", "closed_accounting", "open_guard", "allowed_open",
+         "allowed_closed", "capacity_limits", "guarded_prefix", "direct_empty", "direct_busy", "direct_partial",
+         "direct_final", "direct_drain",
          "direct_repeat", "direct_open", "constructed_drain", "drained_owner") + gate_consume.ROOTS + gate_transfer.ROOTS
 
 
@@ -160,10 +163,10 @@ def generate(output, lowered, local, consumer, transfer, direct, closed):
         terms += f"\nabbrev direct_{name} : Code\ndirect_{name} = {serialize(method['program'])}"
     imports = """from Prim.Native.Nat use zero, suc, ◌<◌
 from std.Path use ◌≡◌, refl, ap, ◌∙◌, subst, sym, fun_ext
-from native.Bool use eqb-eq-true_iff
-from native.Nat use mod-eq_of_lt, add-mod_right
+from native.Bool use eqb-eq-true_iff, ltb-eq-true_iff
+from native.Nat use mod-eq_of_lt, add-mod_right, mod-lt
 """
-    proofs = [source.read_text() for source in (PROOF, gate_consume.PROOF, TRANSFER_PROOF,
+    proofs = [source.read_text() for source in (PROOF, CAPACITY, gate_consume.PROOF, TRANSFER_PROOF,
                                                   PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF)]
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
@@ -261,7 +264,7 @@ def snapshot(directory, unit):
     sidecar = b"".join(line for line in SIDECAR.read_bytes().splitlines(keepends=True)
                        if not line.startswith(b"//@ bind "))
     require(hashlib.sha256(sidecar).hexdigest() ==
-            "8dac14f7f527160d920d7e71c8beb17255287723f3c87cdd5a1761b4340fe2d7", "different gate clauses")
+            "eaad898fce95f249f068bdc0b97906536bd2d5c1e343e0f75ef639e776b0941a", "different gate clauses")
     for tool in (CLANG, Path("/usr/local/lib64/libclang.so"), ANTT, CORE):
         require(sha(tool) == PINS[tool], "different checker")
     from check_observe import digest as library_digest
@@ -270,7 +273,7 @@ def snapshot(directory, unit):
             == PINS[LIB], "different AnTT library")
     for item in unit["dependencies"]:
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed source dependency " + item["path"])
-    paths = [FIXTURE, PROOF, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
+    paths = [FIXTURE, PROOF, CAPACITY, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
@@ -294,6 +297,7 @@ def main(directory, output):
     contracts = lint(inventory)
     require(contracts == json.loads((directory / "contracts.json").read_text())
             and contracts["status"] == "passed", "stale configured binding or annotation")
+    guard = capacity_guard(contracts)
     ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
     accounting = accounting_contract(observation["source_calls"])
     lowered = programs(group, getters)
@@ -325,7 +329,8 @@ def main(directory, output):
     report = dict(inspection=str(directory), profile=profile["id"], inputs=before, annotation_locations=ready,
                   projection_sha256=digest(group), programs=lowered, observed=observation,
                   caller=local, caller_sha256=digest(scope),
-                  accounting=dict(clauses=accounting["clauses"], component="mathematical count differs at SIZE_MAX",
+                  accounting=dict(clauses=accounting["clauses"], guard=guard,
+                                  component="Open entry needs space. Closed entry rejects at every count.",
                                   premises=local["assumptions"], source_acceptance=False),
                   direct_drain=dict(programs=direct, source_acceptance=False,
                                     cleanup=closed["destroy"], assumptions=closed["assumptions"],

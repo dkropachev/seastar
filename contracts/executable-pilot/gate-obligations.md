@@ -3,8 +3,8 @@
 The representative target is the **original** `gate::try_enter()` definition in
 `include/seastar/core/gate.hh:112`, canonical target
 `clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788`.
-Its existing ready sidecar and named ownership/invariant declarations are
-preserved. This is a preparation and obligation map, not a checked transition,
+The ready sidecar retains the owner and invariant declarations and adds
+an open-entry capacity requirement. This is a preparation and obligation map, not a checked transition,
 runtime, process or executable theorem.
 
 | Actual source / contract | Relation still required |
@@ -15,7 +15,7 @@ runtime, process or executable theorem.
 | `requires on_owner_shard(self)` | A meaning and checked ownership/shard premise for the actual constructed object. The named AnTT marker is currently unproved. |
 | `ensures result == !old(self.is_closed())` | Actual getter and optional conversion relate pre-state engagement to the returned bool for every admissible input. |
 | `ensures self.is_closed() == old(self.is_closed())` | Engagement and full `_stopped` state/ownership are preserved, including closed objects. |
-| Mathematical `ensures self.get_count() == old(self.get_count()) + (result ? 1 : 0)` | Actual getter and count representation. For open `SIZE_MAX`, unsigned increment wraps while mathematical addition does not. Existing invariant `_count >= 0` alone supplies no upper bound. A checked admissibility theorem excluding this case or precise source counterevidence is needed; the existing clauses are not strengthened or silently changed to modular arithmetic. |
+| Mathematical `ensures self.get_count() == old(self.get_count()) + (result ? 1 : 0)` | Actual getter and count representation. For open `SIZE_MAX`, unsigned increment wraps while mathematical addition does not. The new precondition requires spare capacity only when open. The configured model checks the bound. General callers must establish it at entry. |
 | `throws false`, `modifies self._count` | Actual normal/noexcept outcomes, ownership, alive/initialized objects and full footprint, preserving every other observable member. |
 | `gate.hh:89`, `104–107`, actual constructor/destructor | Default member initialization, optional construction/destruction, virtual destructor, assertion/debug helper and every invoked internal body. No unknown internal body may become an axiom. |
 | `gate.hh:132–136`, `157–163`, `future` operations in harness | Actual `leave`, `close`, optional assignment/promise construction, `set_value`, `get_future`, `available`, `get`, destruction/cleanup and any reachable runtime operations. Future/scheduler/eventual-drain evidence remains separate. |
@@ -110,8 +110,9 @@ open trace preserves it. The caller must reestablish the entry conditions
 between calls and supply the last stored count. To transfer this result
 to the original contract, establish those conditions for a constructed
 live gate, including the owner shard, or identify a source restriction
-that prevents the corresponding call. The six original clauses are
-unchanged.
+that prevents the corresponding call. The [new precondition](gate-methods.md#interpretation-and-remaining-obligations)
+excludes only the next open call at the maximum. It allows reaching the
+maximum and closing there.
 
 ## Constructed caller follow-up
 

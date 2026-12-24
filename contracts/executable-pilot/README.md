@@ -126,6 +126,8 @@ no proof evidence.
 The [accounting check](gate-accounting.md) extends the trace experiment with
 the actual getter paths, a shard-local caller, a restricted source model and
 the bytes Clang emits for the optimized caller. It finds a counterexample
-to the mathematical count postcondition under the stated assumptions. Use
+to the earlier unguarded count postcondition under the stated assumptions. Use
 the separate tooling revision and fresh output directories listed there.
-The original seven trace statements and the original sidecar are unchanged.
+The [current sidecar](gate-methods.md#interpretation-and-remaining-obligations)
+requires spare capacity for open entry. The seven trace statements still
+describe the same C++ behavior.

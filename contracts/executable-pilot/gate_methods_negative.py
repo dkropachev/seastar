@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from cpp_contracts.ir.schema import IRError
+from check_accounting import TARGETS, capacity_guard
 from gate_methods import ANTT, METHODS, SOURCE, direct_programs, generate, invoke, local_program, programs, require, sha, serialize
 from configured_getters import observe
 from gate_paths import inline_conversion
@@ -64,6 +65,8 @@ LOCAL_CASES = (
      "(write (literal 4) (literal 3))"),
     ("accounting", "expected_count m result", "count_boundary",
      "read_value m + bit (truth result)", "(read_value m + bit (truth result)) % W"),
+    ("allow_wrap", "capacity m", "capacity_limits", "ltb (read_value m) max_count", "ltb (read_value m) W"),
+    ("reject_full_closed", "capacity m", "capacity_limits", "eqb (closed_value m) 1 || ", ""),
     ("destruction", "local_program", "local_return", "(write (literal 7) (literal 0))",
      "(write (literal 7) (literal 1))"),
 )
@@ -74,6 +77,25 @@ def main(positive, output):
     output.mkdir(parents=True)
     group = json.loads((positive / "projection.json").read_text())
     baseline = json.loads((positive / "methods.json").read_text())
+    contracts = json.loads((Path(baseline["inspection"]) / "contracts.json").read_text())
+    require(capacity_guard(contracts) == baseline["accounting"]["guard"], "different typed guard")
+    for key in ("width", "comparison", "getter", "maximum"):
+        changed = deepcopy(contracts)
+        guard = capacity_guard(changed)
+        if key == "width":
+            guard["right"]["left"]["value"]["type"]["bits"] = 32
+        elif key == "comparison":
+            guard["right"]["op"] = "<="
+        elif key == "getter":
+            guard["left"]["dependency"] = TARGETS["get_count"]
+        else:
+            guard["right"]["right"]["value"] += 1
+        try:
+            capacity_guard(changed)
+        except ValueError:
+            print("Rejected altered capacity", key)
+        else:
+            raise ValueError("accepted altered capacity " + key)
     scope = json.loads((positive / "caller.json").read_text())
     getters = {}
     observe(Path(baseline["inspection"]), inspect_paths=lambda cap, paths: getters.update(inline_conversion(cap, paths)))

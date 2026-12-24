@@ -38,6 +38,9 @@ def bind_methods(kind, report, data, baseline, contracts):
         require(data["observation"] == baseline["observed"] and data["inputs"] == inputs and
                 report["selected"] == data["selected"] and set(report["selected"]) == set(GROUPS[kind]),
                 "different configured observation")
+    if kind == "entry":
+        require(data["guard"] == baseline["accounting"]["guard"]
+                and data["clauses"] == baseline["accounting"]["clauses"], "different entry precondition")
     if kind == "drain":
         for key in ("installation", "transfer"):
             require(digest(data[key]) == baseline[key]["projection_sha256"], "different " + key)
@@ -118,6 +121,7 @@ def main(inspection, output, *, components_only=False):
                 "incomplete component selection")
         contracts = {item["target_id"]: item for item in read(inspection / "contracts.json")["contracts"]}
         report.update(revision=baseline["inputs"]["revision"], components=len(methods.ROOTS),
+                      capacity_precondition=baseline["accounting"]["clauses"][1],
                       native_scenarios=baseline["native"]["scenarios"],
                       pending=sum(c["status"] == "pending" for c in contracts.values()))
         stage("mutations", lambda: negative.main(positive, output / "negative"))

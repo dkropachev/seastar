@@ -28,6 +28,8 @@ class AcceptanceTests(unittest.TestCase):
         CHECK.check_parent_clauses(parent["annotations"])
         replacements = {
             "requires on_owner_shard(self)": "requires true",
+            "requires self.is_closed() || self.get_count() < 18446744073709551615":
+                "requires self.get_count() < 18446744073709551615",
             "ensures result == !old(self.is_closed())": "ensures true",
             "ensures self.is_closed() == old(self.is_closed())": "ensures true",
             "ensures self.get_count() == old(self.get_count()) + (result ? 1 : 0)":
@@ -42,9 +44,15 @@ class AcceptanceTests(unittest.TestCase):
                 annotation["text"] = replacement
                 with self.assertRaises(CHECK.ParentContractError):
                     CHECK.check_parent_clauses(changed)
-        missing = [a for a in parent["annotations"] if a["text"] != "throws false"]
-        with self.assertRaises(CHECK.ParentContractError):
-            CHECK.check_parent_clauses(missing)
+        for clause in ("throws false", "requires self.is_closed() || self.get_count() < 18446744073709551615"):
+            with self.subTest(missing=clause), self.assertRaises(CHECK.ParentContractError):
+                CHECK.check_parent_clauses([a for a in parent["annotations"] if a["text"] != clause])
+        for op in ("<=", "==", ">"):
+            changed = copy.deepcopy(parent["annotations"])
+            guard = next(a for a in changed if a["text"].startswith("requires self.is_closed()"))
+            guard["text"] = guard["text"].replace("<", op)
+            with self.subTest(operator=op), self.assertRaises(CHECK.ParentContractError):
+                CHECK.check_parent_clauses(changed)
 
     def test_setup_failures_clear_success_before_external_resolution(self):
         with tempfile.TemporaryDirectory() as directory:

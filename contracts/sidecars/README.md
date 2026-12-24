@@ -7,8 +7,9 @@ Its adjacent `gate.hh.contracts.hpp` contains declaration-only stubs and typed
 comments. No implementation was copied into a substitute verification program.
 
 The configured GNU C++23 Dev inventory contains 41 canonical functions.
-Five have ready annotations. The other 36 are pending. The original
-`try_enter` contract is unchanged. `get_count` and `is_closed` are marked
+Five have ready annotations. The other 36 are pending. The `try_enter` contract now requires
+spare capacity for an open gate. A closed gate still rejects entry even at
+SIZE_MAX. `get_count` and `is_closed` are marked
 pure, with explicit return and empty footprint clauses. `leave` requires
 an outstanding entry. `close` requires an open gate. Both declare the
 observable drain obligations, including readiness of the returned future.
@@ -18,11 +19,11 @@ establish these properties. See [the configured checks](../executable-pilot/gate
 
 The `on_owner_shard` predicate is a named, unproved AnTT obligation beside the
 defining gate type, together with a count invariant and ghost ownership resource.
-The original requires/ensures/throws/modifies example is preserved, including
+The additional precondition preserves the existing postconditions, including
 private `_count`, snapshots, the multiline count postcondition and its ternary.
 Arithmetic defaults to mathematical integers: machine values are embedded
-explicitly in the typed predicate AST. Original `_count` overflow and source
-correspondence remain obligations. This experiment does not prove `try_enter`,
+explicitly in the typed predicate AST. Every caller must establish the bound
+when open. The configured check verifies the 64-bit unsigned width. This experiment does not prove `try_enter`,
 shard ownership or any other property.
 
 The original standalone acceptance command predates the configured binding migration.

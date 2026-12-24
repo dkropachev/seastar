@@ -23,6 +23,7 @@ GOALS = ROOTS + ("open_call", "below_maximum", "closed_call", "loop_prefix",
                  "accounting_witness", "closed_observation")
 CLAUSES = [
     "requires on_owner_shard(self)",
+    "requires self.is_closed() || self.get_count() < 18446744073709551615",
     "ensures result == !old(self.is_closed())",
     "ensures self.is_closed() == old(self.is_closed())",
     "ensures self.get_count() == old(self.get_count()) + (result ? 1 : 0)",
@@ -72,6 +73,26 @@ def contract(source):
         require(annotations == expected, "changed contract clauses")
         bindings[key] = binding
     return dict(bindings=bindings, clauses=CLAUSES, type_annotations=owner)
+
+
+def capacity_guard(contracts):
+    """Bind the policy to both actual getters and the configured unsigned width."""
+    entry, = [item for item in contracts["contracts"] if item["target_id"] == TARGETS["try_enter"]]
+    owner, guard = entry["predicates"]["requires"]
+    require(owner.get("name") == "on_owner_shard" and guard["op"] == "||", "different entry guards")
+    closed, comparison = guard["left"], guard["right"]
+    require(comparison["op"] == "<" and comparison["left"]["op"] == "to-math",
+            "expected mathematical capacity comparison")
+    count, limit = comparison["left"]["value"], comparison["right"]
+    for getter, name in ((closed, "is_closed"), (count, "get_count")):
+        require(getter["op"] == "model-call" and getter["dependency"] == TARGETS[name]
+                and getter["self"]["name"] == "self" and not getter["arguments"], "different capacity getter")
+    word = count["type"]
+    require(closed["type"]["kind"] == "bool" and word["kind"] == "integer"
+            and word["bits"] == 64 and word["signed"] is False and limit["op"] == "literal"
+            and limit["type"]["kind"] == "mathematical-integer"
+            and limit["value"] == (1 << word["bits"]) - 1, "different capacity or word width")
+    return guard
 
 
 def dependencies(dep):
@@ -172,7 +193,7 @@ def compile_caller(observe):
 
 
 def lower(paths, caller, sidecar):
-    """Translate only the exact checked AST and six original clauses.
+    """Translate only the exact checked AST and seven reviewed clauses.
 
     Arithmetic in contract_count is deliberately independent of the
     unsigned operation. Caller and trace conclusions use literal offsets.
@@ -249,14 +270,14 @@ def main():
                   paths_sha256=sha(OUT / "paths.json"), path_checker_sha256=sha(HERE / "gate_paths.py"),
                   trace_checker_sha256=sha(HERE / "check_observe.py"), trace_object_sha256=trace_object,
                   contract=sidecar, paths=paths, caller=caller,
-                  goals=GOALS, checks=checks, counterexample=dict(before=2**64-1, result=True, after=0,
+                  goals=GOALS, checks=checks, excluded_open_call=dict(capacity_satisfied=False, before=2**64-1, result=True, after=0,
                   mathematical=2**64, closed_before=False, closed_after=False),
                   assumptions=["restricted Clang translation and C++ object rules", "ordinary fresh automatic storage",
                                "one synchronous shard invocation without external interference", "Intel trace replies"],
                   unsupported=["configured profile replay", "general C++ lifetime and compiler correspondence",
                                "close, future consumption, engaged destruction and scheduler progress", "executable assurance"])
     (OUT / "accounting.json").write_text(json.dumps(report, indent=2))
-    print("Accounting counterexample checked in the restricted model and Clang caller trace.")
+    print("Checked the boundary outside the open-entry precondition in the restricted model and Clang trace.")
 
 
 if __name__ == "__main__":

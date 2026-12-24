@@ -70,7 +70,7 @@ def returned(text, paths):
 
 def module(base, values):
     constants = "\n".join(f"abbrev dev_{key} : ℕ\ndev_{key} = {value}" for key, value in values.items())
-    return "from native.Nat use mod-lt\n" + base + "\n" + constants + "\n" + PROOF.read_text()
+    return base + "\n" + constants + "\n" + PROOF.read_text()
 
 
 def compare(output, base, values):
@@ -81,7 +81,7 @@ def compare(output, base, values):
     goal = project / "src/Lib.antt"
     goal.write_text(module(methods_text, values))
     expected = sha(goal)
-    checked = methods.check(project, roots=("configured_observation", "open_capacity", "closed_accounting"))
+    checked = methods.check(project, roots=("configured_observation", "open_capacity", "closed_accounting", "capacity_limits"))
     require(sha(goal) == expected, "comparison changed while checking")
 
     def reject(key, text, theorem):
@@ -141,7 +141,7 @@ def main(inspection, output):
             and sha(base / "src/Lib.antt") == baseline["module_sha256"], "changed caller evidence")
     report = dict(profile=profile["id"], inputs=before, extra=extra, frontend=pre, optimized=post,
                   lifetime=lifetime, observation=values, proof=proof, clauses=baseline["accounting"]["clauses"],
-                  outcome="unproved", source_acceptance=False, loop_executed=False,
+                  outcome="unproved", source_acceptance=False, loop_executed=False, capacity_satisfied=False,
                   scope="Agreement with the pinned compiler return stores under the gate model premises. "
                         "No general C++ semantics, optimizer preservation or native loop execution proof.")
     (output / "caller.json").write_text(json.dumps(report, indent=2))

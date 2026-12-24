@@ -89,9 +89,19 @@ promise installation, fulfillment and future transfer still use explicit
 summaries. Their C++ implementations need independent correspondence. The abstract state has one handle
 per close and no detached or canceled waiter.
 
-The sidecar's mathematical accounting clause has no capacity precondition.
-The open-entry component checks only the case with capacity. The earlier
-[standalone accounting experiment](gate-accounting.md) remains separate.
+The sidecar requires the owner shard and one additional condition.
+
+```cpp
+//@ requires self.is_closed() || self.get_count() < 18446744073709551615
+```
+
+The literal denotes SIZE_MAX in the configured 64-bit profile. The driver
+checks the unsigned getter width and the exact mathematical comparison in
+the typed contract. An open gate can reach SIZE_MAX. The next open entry
+is outside the contract until a release restores capacity. A closed gate
+can still reject a call at SIZE_MAX. The precondition adds no runtime
+check. Callers, including `gate::enter`, must establish it independently.
+The [standalone experiment](gate-accounting.md) explains the old discrepancy.
 The ordinary whole-record lifetime extractor still refuses the virtual
 destructor. No model premise serves as an internal callee proof, and the
 source verdict stays unproved until caller, callee and MIR obligations close.
@@ -166,7 +176,7 @@ rights, or the compiler and runtime of the native Seastar binary.
 
 ## The mathematical count at the boundary
 
-The checker compares the six original entry clauses, the getter contracts
+The checker compares the seven entry clauses, the getter contracts
 and the type annotations with their reviewed source bindings. The additional
 induction uses the actual generated programs for construction, entry, both
 getters and cleanup. Between calls it restores the caller's phase in cell 4
@@ -184,7 +194,8 @@ and leave the destructor in the wrong phase. Both changes must be rejected.
 This is a conditional accounting result. The construction and destruction
 premises for the automatic gate still apply, and the induction models a
 synchronous sequence of calls. It does not prove general C++ admissibility,
-caller progress or a native loop execution. The contract remains unchanged.
+caller progress or a native loop execution. The final open call fails the
+new capacity precondition. Its machine result remains a regression case.
 
 ## Consuming a successful drain future
 
@@ -361,7 +372,9 @@ the two receiver fields and arbitrary frame cells. The source equations
 relate this projection to the complete input store for each valid tag.
 Rattle checks both the getter and the unsigned machine update. The
 `boundary` equation records an accepted entry with zero stored at the
-maximum count. The mathematical accounting clause remains unchanged.
+maximum count outside the precondition. The `spare` theorem checks exact
+addition below the maximum. The `closed_limit` theorem checks rejection
+with the maximum count unchanged.
 
 `entry.json` retains the positive component result with a separate
 unproved source verdict. The two negative runs change only the Rattle
@@ -439,9 +452,12 @@ The same module characterizes when the original mathematical clause
 holds. For a live open receiver at count `n`, `open_capacity` proves both
 directions. The clause holds exactly when `n + 1 < 2^64`. For an already
 closed receiver, `closed_accounting` checks rejection and unchanged count
-without a capacity premise. A regression weakens the open bound to
-`n < 2^64` and requires the corresponding theorem to fail. This analysis
-leaves the contract and the choice of overflow policy unchanged.
+without a capacity premise. The shared `GateCapacity.antt` module uses
+both generated getters to evaluate the guard. The `guarded_prefix`
+induction proves that each entry in a representable prefix satisfies
+the guard and mathematical count equality. The `allowed_closed` proof
+also applies at SIZE_MAX. Mutations admit open rollover or incorrectly
+exclude a full closed gate. Both must fail at `capacity_limits`.
 
 ## The configured observer and a complete drain sequence
 

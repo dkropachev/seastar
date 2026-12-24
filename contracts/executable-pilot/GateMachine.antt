@@ -60,13 +60,13 @@ still_pending f m n p =
 -- a final rejection and readiness check when no release remains.
 abbrev Refused : CpuModel → UserConfig → Regs → (ℕ → ℕ) → ℕ → Type 0
 Refused c h r m n =
-    (read_value m ≡ n) × (closed_value m ≡ 1) × Matches c h r m × (register m 1 ≡ 0) × Accounted m
+    (read_value m ≡ n) × (closed_value m ≡ 1) × Matches c h r m × (capacity m ≡ true) × (register m 1 ≡ 0) × Accounted m
 
 pub refusal : (c : CpuModel) (h : UserConfig) (r : Regs) (m : ℕ → ℕ) (n : ℕ) →
     n < W → m 16 ≡ n → m 56 ≡ 1 → Refused c h r m n
 refusal c h r m n lt count tag =
     let check = closed_accounting m tag in
-    (count, tag, machine_closed c h r m tag (subst (λ x. x < W) (sym count) lt), check.1, check.3)
+    (count, tag, machine_closed c h r m tag (subst (λ x. x < W) (sym count) lt), (allowed_closed m tag).0, check.1, check.3)
 
 abbrev ClosedTrace : CpuModel → UserConfig → Regs → (ℕ → ℕ) → ℕ → (ℕ → ℕ) → Type 0
 ClosedTrace c h r f zero m = Refused c h r m 0 × Drained f (rejected_store m)
@@ -132,7 +132,7 @@ pub constructed_rejection : (c : CpuModel) (h : UserConfig) (r : Regs) (f : ℕ 
     OpenAt m s n × ClosedTrace c h r m n (close_current m)
 constructed_rejection c h r f s n k lt =
     let start = repeated (n + k) (before_read f s) in
-    let entered = open_prefix (before_read f s) s (n + k) (refl, refl, refl, refl, refl, refl) lt in
+    let entered = (guarded_prefix f s (n + k) lt).0 in
     let m = preclose k start in
     let p = remaining start s n k entered lt in
     let prepared : control m 0 ≡ state m n 0 =

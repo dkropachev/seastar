@@ -1,4 +1,10 @@
-# Gate accounting at SIZE_MAX
+# Historical gate accounting at SIZE_MAX
+
+This document records the six-clause contract at the revision below.
+The [current contract](gate-methods.md#interpretation-and-remaining-obligations)
+requires spare capacity for open entry. The final call in this witness
+falls outside that contract. The runtime code and its wraparound behavior
+are unchanged. Current standalone output calls this case `excluded_open_call`.
 
 **An open gate accepts one more entry at SIZE_MAX.** In the checked fragment, that call returns true and both snapshots say open. The count changes from 18,446,744,073,709,551,615 to zero. The unchanged sidecar requires 18,446,744,073,709,551,616. The failing clause is the mathematical count equality. No upper bound on successful entries appears in the selected source, invariant or requires clause.
 
