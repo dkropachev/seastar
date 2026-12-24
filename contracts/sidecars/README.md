@@ -7,7 +7,9 @@ Its adjacent `gate.hh.contracts.hpp` contains declaration-only stubs and typed
 comments. No implementation was copied into a substitute verification program.
 
 The configured GNU C++23 Dev inventory contains 41 canonical functions.
-Five have ready annotations. The other 36 are pending. The `try_enter` contract now requires
+Five have ready annotations. The other 36 are pending. The pending
+`enter`, `hold`, `try_hold` and `holder(gate&)` annotations propagate the
+capacity requirement. Their exception and ownership proofs remain open. The `try_enter` contract now requires
 spare capacity for an open gate. A closed gate still rejects entry even at
 SIZE_MAX. `get_count` and `is_closed` are marked
 pure, with explicit return and empty footprint clauses. `leave` requires

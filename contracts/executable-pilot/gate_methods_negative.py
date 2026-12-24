@@ -10,6 +10,7 @@ from check_accounting import TARGETS, capacity_guard
 from gate_methods import ANTT, METHODS, SOURCE, direct_programs, generate, invoke, local_program, programs, require, sha, serialize
 from configured_getters import observe
 from gate_paths import inline_conversion
+import gate_callers
 import gate_consume
 import gate_transfer
 import gate_install
@@ -26,6 +27,7 @@ CASES = (
 
 
 LOCAL_CASES = (
+    ("closed_return", "cpp_enter", "wrapper_closed", "(require (literal 0))", "(require (literal 1))"),
     ("consumption", "consume_get", "take_linked", "(write (literal 70) (literal 2))",
      "(write (literal 70) (literal 3))"),
     ("link", "consume_get", "take_linked", "(write (literal 68) (literal 0))",
@@ -89,6 +91,18 @@ def main(positive, output):
     baseline = json.loads((positive / "methods.json").read_text())
     contracts = json.loads((Path(baseline["inspection"]) / "contracts.json").read_text())
     require(capacity_guard(contracts) == baseline["accounting"]["guard"], "different typed guard")
+    wrappers = baseline["observed"]["entry_callers"]
+    gate_callers.validate(wrappers, contracts, capacity_guard(contracts))
+    for key in ("enter", "hold", "try_hold", "holder"):
+        changed = deepcopy(contracts)
+        caller, = [item for item in changed["contracts"] if item["target_id"] == wrappers[key]["id"]]
+        caller["predicates"]["requires"][-1]["right"]["op"] = "<="
+        try:
+            gate_callers.validate(wrappers, changed, capacity_guard(changed))
+        except ValueError as error:
+            require("caller does not pass" in str(error), "wrong caller refusal")
+        else:
+            raise ValueError("accepted weaker caller bound for " + key)
     for key in ("width", "comparison", "getter", "maximum"):
         changed = deepcopy(contracts)
         guard = capacity_guard(changed)
@@ -118,7 +132,8 @@ def main(positive, output):
     code = gate_transfer.programs(transfer, installation)
     cleanup = gate_consume.programs(consumer)
     generate(output, lowered, local_program(scope, optional, paths), cleanup, code,
-             direct_programs(group, getters, code), local_program(scope, optional, paths, closed=cleanup))
+             direct_programs(group, getters, code), local_program(scope, optional, paths, closed=cleanup),
+             baseline["observed"]["entry_callers"])
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")

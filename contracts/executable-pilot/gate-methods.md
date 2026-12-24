@@ -106,6 +106,34 @@ The ordinary whole-record lifetime extractor still refuses the virtual
 destructor. No model premise serves as an internal callee proof, and the
 source verdict stays unproved until caller, callee and MIR obligations close.
 
+## Capacity at the public entry wrappers
+
+The pending annotations for `enter`, `hold`, `try_hold` and the constructor
+`holder(gate& g)` carry the same capacity test. The three gate methods
+also declare the owner requirement. The constructor tests the argument
+`g`. Its ownership and aliasing obligations remain open. Each check
+resolves the same pure getter identities and unsigned type as `try_enter`.
+The driver rejects a weaker comparison on any of the four callers.
+
+The Dev checker inspects the holder's initialization of `_g` and the gate
+argument at both factory calls. It follows `enter` through its direct
+`try_enter` call. Cell 91 retains the Boolean result. On the open path
+`wrapper_open` proves that a permitted call increments the count once
+and preserves storage and owner. On the closed path `wrapper_closed`
+checks the unchanged count at entry to `throw_closed_exception`. The
+model stops with incomplete status 4 at that call. The choice of a virtual
+exception factory, exception allocation, optional forwarding and the
+holder's full lifetime still need proofs. Copying an existing holder
+increments the count separately, even after closure. It does not use
+`try_enter` and needs its own capacity argument.
+
+The separate `gate-entry.cc` fixture runs on a single reactor shard. It
+checks ordinary and named gates through counts three to zero. It checks
+the thrown exception type on `enter` and `hold`, the empty result from
+`try_hold`, movement and repeated release of a holder, and readiness and
+consumption of the drain future. These eight observations supplement the
+612 lifecycle scenarios.
+
 ## Regression checks
 
 The native fixture checks all pairs of initial entries and pre-close

@@ -5,8 +5,9 @@ core suite required by cpp-contracts issue 12. Gate closure/accounting,
 semaphore accounting, cancellation, future completion, cleanup, coroutine
 lifetimes and shard ownership still require actual checked source proofs.
 No scalar probe, native trace, digest or unsupported result fulfills those
-requirements. Issue 6's gate sidecar and ready clauses are preserved unchanged;
-issue 7's full-library configuration and backlog remain separately owned.
+requirements. The [configured gate checks](../executable-pilot/gate-methods.md) cover
+the five ready contracts and the capacity requirements on open entry.
+Issue 7's full-library configuration and backlog remain separately owned.
 
 The probe includes the original `include/seastar/core/scheduling.hh`, and the
 shared Clang inventory resolves `seastar::max_scheduling_groups()` at line 35.

@@ -124,6 +124,7 @@ def main(inspection, output, *, components_only=False):
         report.update(revision=baseline["inputs"]["revision"], components=len(methods.ROOTS),
                       capacity_precondition=baseline["accounting"]["clauses"][1],
                       native_scenarios=baseline["native"]["scenarios"],
+                      wrapper_observations=baseline["native"]["wrappers"]["scenarios"],
                       pending=sum(c["status"] == "pending" for c in contracts.values()))
         stage("mutations", lambda: negative.main(positive, output / "negative"))
         report["program_mutations"] = len(negative.CASES) + len(negative.LOCAL_CASES)
@@ -150,6 +151,10 @@ def main(inspection, output, *, components_only=False):
         require(methods.snapshot(inspection, unit) == baseline["inputs"] and
                 sha(__file__) == report["runner_sha256"], "source changed during suite")
         native = baseline["native"]
+        wrappers = native["wrappers"]
+        require(all(sha(path) == value for path, value in wrappers["inputs"].items())
+                and sha(positive / "wrappers/gate-entry") == wrappers["executable_sha256"]
+                and sha(positive / "wrappers/native.log") == wrappers["log_sha256"], "changed wrapper evidence")
         require(digest(read(positive / "optional.json")) == baseline["optional_sha256"]
                 and digest(read(positive / "caller.json")) == baseline["caller_sha256"],
                 "changed lifetime inputs")

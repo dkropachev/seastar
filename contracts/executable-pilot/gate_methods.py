@@ -22,6 +22,7 @@ import gate_consume
 import gate_transfer
 import gate_install
 import gate_optional
+import gate_callers
 import gate_revision
 from check_accounting import capacity_guard, contract as accounting_contract
 
@@ -29,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
 PROOF = HERE / "GateMethods.antt"
 CAPACITY = HERE / "GateCapacity.antt"
+WRAPPERS = HERE / "GateWrappers.antt"
 TRANSFER_PROOF = HERE / "GateTransfer.antt"
 PENDING_VIEW = HERE / "GatePendingView.antt"
 PENDING_PROOF = HERE / "GatePending.antt"
@@ -39,13 +41,15 @@ METHODS = {name: OWNER + "@F@" + name + suffix for name, suffix in (
     ("get_count", "#1"), ("is_closed", "#1"), ("try_enter", "#"), ("leave", "#"), ("close", "#"))}
 PROJECTION = "608418f1f2ca0ec14953fb6b4c44924b6280cb5f1f00626e38a22993de74a7cb"
 FIXTURE = HERE.parent / "core-suite/fixtures/gate-lifecycle.cc"
+ENTRY_FIXTURE = FIXTURE.with_name("gate-entry.cc")
 SCOPE = "d5b9cd01b512eb3b27aec21cd70cd7678b1c25e3486a00dde416804682da20c0"
 ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
          "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
          "local_entry", "local_owner", "local_read", "local_return",
          "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end",
          "boundary_cleanup", "busy_cleanup", "open_capacity", "closed_accounting", "open_guard", "allowed_open",
-         "allowed_closed", "capacity_limits", "guarded_prefix", "direct_empty", "direct_busy", "direct_partial",
+         "allowed_closed", "capacity_limits", "guarded_prefix", "wrapper_open", "wrapper_closed",
+         "direct_empty", "direct_busy", "direct_partial",
          "direct_final", "direct_drain",
          "direct_repeat", "direct_open", "constructed_drain", "drained_owner") + gate_consume.ROOTS + gate_transfer.ROOTS
 
@@ -131,7 +135,7 @@ def local_program(scope, optional, paths, *, closed=None):
     return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
 
 
-def generate(output, lowered, local, consumer, transfer, direct, closed):
+def generate(output, lowered, local, consumer, transfer, direct, closed, callers):
     src = output / "src"
     src.mkdir()
     config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
@@ -139,6 +143,7 @@ def generate(output, lowered, local, consumer, transfer, direct, closed):
     (output / "antt-project.json").write_text(json.dumps(config))
     terms = "\n".join(f"abbrev cpp_{name} : Code\ncpp_{name} = {serialize(lowered[name]['program'])}"
                       for name in METHODS)
+    terms += f"\nabbrev cpp_enter : Code\ncpp_enter = {serialize(gate_callers.program(callers, lowered))}"
     require(local["target"] == lowered["get_count"]["id"] and
             local["getter"] == lowered["get_count"]["program"], "local getter and member differ")
     for name in ("construct", "destroy", "program"):
@@ -161,7 +166,7 @@ from native.Bool use eqb-eq-true_iff, ltb-eq-true_iff
 from native.Nat use mod-eq_of_lt, add-mod_right, mod-lt
 """
     proofs = [source.read_text() for source in (PROOF, CAPACITY, gate_consume.PROOF, TRANSFER_PROOF,
-                                                  PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF)]
+                                                  PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF, WRAPPERS)]
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
@@ -206,8 +211,9 @@ def read_source(directory, profile, unit, *, inspect_entry=None):
         gate, = [node for ns in clang.children(clang.getTranslationUnitCursor(tu.handle))
                  if clang.kind(ns) == "Namespace" and usr(ns) == "c:@N@seastar"
                  for node in clang.children(ns) if usr(node) == OWNER and clang.isCursorDefinition(node)]
-        group = member.capture_members(clang, tu, SourceContext("/source", ("include", "contracts")),
-                                       gate, METHODS.values())
+        context = SourceContext("/source", ("include", "contracts"))
+        group = member.capture_members(clang, tu, context, gate, METHODS.values())
+        observed["entry_callers"] = gate_callers.capture(clang, tu, context, gate)
     layout = group["layout"]
     require(layout["identity"]["id"] == observed["paths"]["receiver"] and
             layout["fields"][OWNER + "@FI@_count"]["offset"] == observed["paths"]["count_offset"] == 8
@@ -221,21 +227,20 @@ def read_source(directory, profile, unit, *, inspect_entry=None):
     return group, observed, getters
 
 
-def native(output, unit):
+def run_fixture(output, unit, fixture, prefix, expected):
     """Compile with the configured header flags and link the actual Dev library."""
     dev = SOURCE / "build/coverage/c++23-dev"
     dry_run = subprocess.check_output(["ninja", "-n", "seastar"], cwd=dev, text=True,
                                       env=dict(os.environ, LC_ALL="C"), timeout=60)
     require(dry_run.strip() == "ninja: no work to do.", "configured Dev library needs rebuilding")
     library = dev / "libseastar.a"
-    fixture = FIXTURE
     inputs = {str(p): sha(p) for p in (library, fixture, dev / "seastar.pc")}
     environment = dict(os.environ, PKG_CONFIG_PATH=str(dev),
                        LD_LIBRARY_PATH="/source/build/coverage-cxx23/dev/_cooking/installed/lib")
     libs = shlex.split(subprocess.check_output(["pkg-config", "--libs", "--static", "seastar"],
                                               text=True, env=environment))
     require(libs[0] == str(library), "unexpected Seastar library")
-    executable = output / "gate-lifecycle"
+    executable = output / fixture.stem
     require(unit["arguments"][-2:] == ["-x", "c++"], "unexpected configured frontend")
     compiler = ["/usr/local/bin/clang++", *unit["arguments"][:-2], str(fixture), "-o", str(executable), *libs]
     subprocess.run(compiler, cwd=dev, env=environment, check=True, timeout=180)
@@ -244,13 +249,22 @@ def native(output, unit):
     with (output / "native.log").open("w") as log:
         subprocess.run(argv, cwd=output, env=environment, check=True, stdout=log,
                        stderr=subprocess.STDOUT, timeout=60)
-    actual = [s for s in (output / "native.log").read_text().splitlines() if s.startswith("gate ")]
-    expected = [f"gate {n} {released} {derived} {first} ok"
-                for n in range(17) for released in range(n + 1)
-                for derived in range(2) for first in range(2)]
+    actual = [s for s in (output / "native.log").read_text().splitlines() if s.startswith(prefix)]
     require(actual == expected and all(sha(p) == h for p, h in inputs.items()), "native regression mismatch")
     return dict(scenarios=len(actual), inputs=inputs, compiler=compiler, argv=argv,
                 executable_sha256=sha(executable), log_sha256=sha(output / "native.log"))
+
+
+def native(output, unit):
+    expected = [f"gate {n} {released} {derived} {first} ok"
+                for n in range(17) for released in range(n + 1)
+                for derived in range(2) for first in range(2)]
+    result = run_fixture(output, unit, FIXTURE, "gate ", expected)
+    entry = output / "wrappers"
+    entry.mkdir()
+    result["wrappers"] = run_fixture(entry, unit, ENTRY_FIXTURE, "wrapper ",
+                                    [f"wrapper {named} {n} ok" for named in range(2) for n in range(3, -1, -1)])
+    return result
 
 
 def snapshot(directory, unit):
@@ -258,7 +272,7 @@ def snapshot(directory, unit):
     sidecar = b"".join(line for line in SIDECAR.read_bytes().splitlines(keepends=True)
                        if not line.startswith(b"//@ bind "))
     require(hashlib.sha256(sidecar).hexdigest() ==
-            "eaad898fce95f249f068bdc0b97906536bd2d5c1e343e0f75ef639e776b0941a", "different gate clauses")
+            "fcbcfa17803590d7c8017a6c5e903c2d4bb30fc53c008a273b4298532b6ccf16", "different gate clauses")
     for tool in (CLANG, Path("/usr/local/lib64/libclang.so"), ANTT, CORE):
         require(sha(tool) == PINS[tool], "different checker")
     from check_observe import digest as library_digest
@@ -267,7 +281,8 @@ def snapshot(directory, unit):
             == PINS[LIB], "different AnTT library")
     for item in unit["dependencies"]:
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed source dependency " + item["path"])
-    paths = [FIXTURE, PROOF, CAPACITY, ALGEBRA, SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
+    paths = [FIXTURE, ENTRY_FIXTURE, WRAPPERS, Path(gate_callers.__file__), PROOF, CAPACITY, ALGEBRA,
+             SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
@@ -292,6 +307,7 @@ def main(directory, output):
     require(contracts == json.loads((directory / "contracts.json").read_text())
             and contracts["status"] == "passed", "stale configured binding or annotation")
     guard = capacity_guard(contracts)
+    gate_callers.validate(observation["entry_callers"], contracts, guard)
     ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
     accounting = accounting_contract(observation["source_calls"])
     lowered = programs(group, getters)
@@ -321,7 +337,7 @@ def main(directory, output):
     consumer_code = gate_consume.programs(consumer)
     direct = direct_programs(group, getters, transfer_code)
     closed = local_program(scope, optional, observation["paths"], closed=consumer_code)
-    generate(output, lowered, local, consumer_code, transfer_code, direct, closed)
+    generate(output, lowered, local, consumer_code, transfer_code, direct, closed, observation["entry_callers"])
     module = output / "src/Lib.antt"
     generated = sha(module)
     checks = check(output)
@@ -356,7 +372,8 @@ def main(directory, output):
                   outcome="unproved", source_acceptance=False, mir="unexamined",
                   scope="Conditional component equations and finite native checks. No general caller or progress proof.")
     (output / "methods.json").write_text(json.dumps(report, indent=2))
-    print(f"{len(lowered)} methods, {len(ROOTS)} component roots, {trace['scenarios']} native scenarios")
+    print(f"{len(lowered)} methods, {len(ROOTS)} component roots, {trace['scenarios']} native scenarios, "
+          f"{trace['wrappers']['scenarios']} wrapper observations")
 
 
 if __name__ == "__main__":
