@@ -174,7 +174,7 @@ boundary m = (refl, refl, refl)
 def generate(data, directory, tools):
     require(data["width"] == 64 and digest(data["projection"]) == PROJECTION, "changed gate projection")
     if "transfer" in data:
-        kind, semantics = "drain", "seastar.gate.dev-drain.v2"
+        kind, semantics = "drain", "seastar.gate.dev-drain.v3"
         program, spec = drain.PROGRAM.read_text(), drain.specification(data["selected"])
         obligations, roots = drain.obligations(), drain.ROOTS
     else:
@@ -253,7 +253,7 @@ def main(directory, output, mutation=None, *, release=False):
     kind = "drain" if release else "entry"
     if release:
         report["scope"] = ("Logical close and release with a live, exclusive owner-shard receiver. "
-                           "Requires successful placement, one moved handle and no waiting task. "
+                           "Requires successful placement, one original or moved handle and no waiting task. "
                            "Does not check the caller move or cleanup against MIR.")
     if mutation:
         (output / "negative.json").write_text(json.dumps(dict(report, mutation=mutation), indent=2))
@@ -267,7 +267,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inspection", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--drain", action="store_true", help="check close and both release paths")
+    parser.add_argument("--drain", action="store_true", help="check close and open and closed release paths")
     parser.add_argument("--mutation", choices=MUTATIONS)
     args = parser.parse_args()
     main(args.inspection.resolve(), args.output.resolve(), args.mutation, release=args.drain)

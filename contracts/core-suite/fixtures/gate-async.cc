@@ -5,6 +5,7 @@
 #include <seastar/core/shard_id.hh>
 #include <cstdio>
 #include <cstdlib>
+#include <optional>
 #include <utility>
 
 using namespace seastar;
@@ -94,7 +95,48 @@ static future<> exercise(gate& g, bool named, bool attempt, bool fail, bool call
     std::printf("async %d %d %d %d ok\n", named, attempt, fail, callback_first);
 }
 
+// Keep the original handle through a prefix of the matching releases.
+// The move may happen before, during or after the drain.
+static void move_at(unsigned count, unsigned before_move, bool destroy_first) {
+    std::optional<gate> g(std::in_place);
+    for (unsigned i = 0; i < count; ++i) {
+        check(g->try_enter());
+    }
+    auto original = g->close();
+    auto observe = [&] (const future<>& handle) {
+        check(g->is_closed() && g->get_count() == count);
+        check(handle.available() == (count == 0));
+    };
+    observe(original);
+    for (unsigned i = 0; i < before_move; ++i) {
+        g->leave();
+        --count;
+        observe(original);
+    }
+    auto moved = std::move(original);
+    observe(moved);
+    while (count) {
+        g->leave();
+        --count;
+        observe(moved);
+    }
+    if (destroy_first) {
+        g.reset();
+    }
+    check(moved.available() && !moved.failed());
+    moved.get();
+    g.reset();
+}
+
 static future<> run_cases() {
+    for (unsigned n = 0; n <= 16; ++n) {
+        for (unsigned before = 0; before <= n; ++before) {
+            for (bool first : {false, true}) {
+                move_at(n, before, first);
+                std::printf("async move %u %u %d ok\n", n, before, first);
+            }
+        }
+    }
     for (bool named : {false, true}) {
         for (bool attempt : {false, true}) {
             for (bool fail : {false, true}) {

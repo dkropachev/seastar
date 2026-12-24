@@ -3,16 +3,17 @@
 from pathlib import Path
 
 from cpp_contracts.lifetime.algebra import serialize
-from gate_methods import (PENDING_VIEW, PENDING_PROOF, METHODS, direct_programs, gate_install, gate_transfer, read_caller,
-                          require, sha)
+from gate_methods import (PENDING_VIEW, PENDING_PROOF, RETURNED_VIEW, RETURNED_STATE, METHODS, direct_programs,
+                          gate_install, gate_transfer, read_caller, require, sha)
 
 HERE = Path(__file__).resolve().parent
 PROGRAM = HERE / "GateDrain.rt"
 FRAME = HERE / "GateDrainMir.antt"
-ROOTS = ("source_contract", "open_frame", "waiting_frame", "live_frame", "occupied")
+ROOTS = ("source_contract", "open_frame", "waiting_frame", "live_frame", "returned_frame", "live_returned", "occupied")
 MUTATIONS = {
     "miss-empty": ("verified", "if n == 0u64 { 3u64 }", "if n == 0u64 { 1u64 }"),
     "miss-final": ("leave_waiting", "if next == 0u64 { 3u64 }", "if next == 0u64 { 1u64 }"),
+    "miss-original": ("leave_returned", "if next != 0u64 { 1u64 } else { 3u64 }", "1u64"),
     "miss-release": ("leave_open", "{ n.wrapping_sub(1u64) }", "{ 0u64 }"),
 }
 
@@ -64,7 +65,7 @@ initial f n = put (put (put f 0 0) 16 n) 56 0
 abbrev pub vacant : (ℕ → ℕ) → ℕ → (ℕ → ℕ)
 vacant f n = put (initial f n) 89 0
 
-""" + PENDING_VIEW.read_text() + """
+""" + PENDING_VIEW.read_text() + "\n" + RETURNED_VIEW.read_text() + """
 abbrev pub close_at : ℕ → ℕ → ℕ → ℕ
 close_at n framed i = run direct_close (λ _. 0) (vacant (λ _. framed) n) i
 
@@ -73,13 +74,21 @@ leave_open_at n framed i = run direct_leave (λ _. 0) (initial (λ _. framed) n)
 
 abbrev pub leave_waiting_at : ℕ → ℕ → ℕ → ℕ
 leave_waiting_at n framed i = run direct_leave (λ _. 0) (pending_view (λ _. framed) n) i
+
+abbrev pub leave_returned_at : ℕ → ℕ → ℕ → ℕ
+leave_returned_at n framed i = run direct_leave (λ _. 0) (returned_view (λ _. framed) n 1) i
 """
 
 
 def obligations():
     # Use the same suspended-store predicate and proof as the release induction.
-    return FRAME.read_text() + "\n" + PENDING_PROOF.read_text() + """
+    return FRAME.read_text() + "\n" + PENDING_PROOF.read_text() + "\n" + RETURNED_STATE.read_text() + """
 pub live_frame : (f m : ℕ → ℕ) (n i : ℕ) → Suspended f m n →
     execute direct_leave m i ≡ leave_waiting_at n (m i) i
 live_frame f m n i p = ap (λ g. execute direct_leave g i) (view_equal f m n p) ∙ waiting_frame m n i
+
+pub live_returned : (f m : ℕ → ℕ) (n i : ℕ) → Attached f m n 1 →
+    execute direct_leave (control m 0) i ≡ leave_returned_at n (m i) i
+live_returned f m n i p =
+    ap (λ g. execute direct_leave g i) (returned_equal f m n 1 p) ∙ returned_frame m n i
 """

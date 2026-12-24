@@ -61,4 +61,26 @@ pub fn leave_waiting(n: u64, framed: u64, index: u64) -> u64
 }
 
 #[total]
+pub fn leave_returned(n: u64, framed: u64, index: u64) -> u64
+    ensures { result ≡ specs.leave_returned_at n framed index }
+{
+    let next = n.wrapping_sub(1u64);
+    if index == 0u64 { 1u64 }
+    else if index == 1u64 { 0u64 }
+    else if index == 3u64 { 0u64 }
+    else if index == 16u64 { next }
+    else if index == 56u64 { 1u64 }
+    else if index == 67u64 { 3u64 }
+    else if index == 68u64 { 3u64 }
+    else if index == 69u64 { 0u64 }
+    else if index == 71u64 { 1u64 }
+    else if index == 74u64 { 0u64 }
+    else if index == 75u64 { 1u64 }
+    else if index == 76u64 { if next != 0u64 { 1u64 } else { 3u64 } }
+    else if index == 77u64 { 1u64 }
+    else if index == 89u64 { 1u64 }
+    else { framed }
+}
+
+#[total]
 fn main() {}

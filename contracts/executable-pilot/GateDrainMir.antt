@@ -3,8 +3,9 @@ from std.Bool use Bool, true, false, cond, not
 from std.Path use ◌≡◌, refl, ap, fun_ext, ◌∙◌
 from native.Bool use eqb, eqb-eq-true_iff
 from cpp_contracts_checked use direct_close, direct_leave, initial, vacant, pending_view, close_at, leave_open_at, leave_waiting_at
+from cpp_contracts_checked use returned_view, leave_returned_at
 from cpp_contracts_checked use init_ops, signal_ops, attach_ops, finish_ops
-from cpp_contracts_checked.Lifetime use run, put, Code, truth, bit
+from cpp_contracts_checked.Lifetime use run, put, control, Code, truth, bit
 
 abbrev execute : Code → (ℕ → ℕ) → (ℕ → ℕ)
 execute c m = run c (λ _. 0) m
@@ -60,3 +61,12 @@ waiting_split m n i false = refl
 pub waiting_frame : (m : ℕ → ℕ) (n i : ℕ) →
     execute direct_leave (pending_view m n) i ≡ leave_waiting_at n (m i) i
 waiting_frame m n i = waiting_split m n i (empty (dec n))
+
+pub returned_split : (m : ℕ → ℕ) (n i : ℕ) (b : Bool) →
+    leave_branch (returned_view m n 1) n b i ≡ leave_branch (returned_view (λ _. m i) n 1) n b i
+returned_split m n i true = refl
+returned_split m n i false = refl
+
+pub returned_frame : (m : ℕ → ℕ) (n i : ℕ) →
+    execute direct_leave (returned_view m n 1) i ≡ leave_returned_at n (m i) i
+returned_frame m n i = returned_split m n i (empty (dec n))

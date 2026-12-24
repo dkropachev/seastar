@@ -132,7 +132,9 @@ def examine(profile, output, revision):
     asynchronous = output / "async"
     asynchronous.mkdir()
     fixture = SOURCE / "contracts/core-suite/fixtures/gate-async.cc"
-    expected = ["async %d %d %d %d ok" % case for case in product(range(2), repeat=4)]
+    expected = [f"async move {n} {before} {first} ok" for n in range(17)
+                for before in range(n + 1) for first in range(2)]
+    expected.extend("async %d %d %d %d ok" % case for case in product(range(2), repeat=4))
     trace["async"] = run_fixture(asynchronous, unit, fixture, "async ", expected, build)
     probe.write(output / "native.json", trace)
     probe.validate_original(context, database, definition)
@@ -181,7 +183,7 @@ def main(output):
                     "canonical gate methods differ across profiles")
             result["profiles"][profile] = row
             print(profile, row["native_scenarios"], "lifecycle and", row["wrapper_observations"], "wrapper and",
-                  row["async_scenarios"], "asynchronous checks")
+                  row["async_scenarios"], "future checks")
         for name, row in result["profiles"].items():
             recheck(output / name, row)
         require(clean_revision() == revision, "changed checkout")

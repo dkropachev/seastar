@@ -30,6 +30,9 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
 PROOF = HERE / "GateMethods.antt"
 CAPACITY = HERE / "GateCapacity.antt"
+RETURNED_VIEW = HERE / "GateReturnedView.antt"
+RETURNED_STATE = HERE / "GateReturnedState.antt"
+RETURNED = HERE / "GateReturned.antt"
 ENGAGEMENT = HERE / "GateEngagement.antt"
 WRAPPERS = HERE / "GateWrappers.antt"
 TRANSFER_PROOF = HERE / "GateTransfer.antt"
@@ -54,6 +57,9 @@ ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open"
          "direct_final", "direct_drain",
          "direct_repeat", "direct_open", "constructed_drain", "drained_owner",
          "prepare_close", "getter_open", "occupied_destination", "getter_pending", "getter_ready",
+         "returned_equal", "returned_empty", "returned_busy", "returned_partial", "returned_final",
+         "returned_releases", "returned_ready", "returned_cleanup", "returned_caller",
+         "returned_move", "returned_prefix", "returned_split", "returned_stale", "returned_once",
          "getter_releases", "getter_close", "constructed_getters") + gate_consume.ROOTS + gate_transfer.ROOTS
 
 
@@ -169,7 +175,8 @@ from native.Bool use eqb-eq-true_iff, ltb-eq-true_iff
 from native.Nat use mod-eq_of_lt, add-mod_right, mod-lt
 """
     proofs = [source.read_text() for source in (PROOF, CAPACITY, gate_consume.PROOF, TRANSFER_PROOF,
-                                                  PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF, ENGAGEMENT, WRAPPERS)]
+                                                  PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF, RETURNED_VIEW,
+                                                  RETURNED_STATE, RETURNED, ENGAGEMENT, WRAPPERS)]
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
@@ -291,7 +298,7 @@ def snapshot(directory, unit):
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
              Path(gate_install.__file__), Path(gate_revision.__file__), gate_optional.PROBE, Path(gate_optional.__file__), PENDING_VIEW, PENDING_PROOF,
-             DRAIN_PROOF, ENGAGEMENT, HARNESS]
+             DRAIN_PROOF, RETURNED_VIEW, RETURNED_STATE, RETURNED, ENGAGEMENT, HARNESS]
     return dict(**checkout, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB],
                 files={str(p): sha(p) for p in paths})

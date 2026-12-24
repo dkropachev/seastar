@@ -130,11 +130,14 @@ def programs(projection, installation):
     require(task["usr"].endswith("@FI@_task"), "missing task guard")
     # The void placement construction succeeds. A non-null task and a
     # detached or already-satisfied state are outside this component.
+    original = seq(check(67, 3), check(75, 1), check(77, 1),
+                   code("assertion", equal(cell(76), pending)), write(76, result))
+    moved = seq(check(68, 1), check(67, 1), check(66, 1), check(72, 1),
+                code("assertion", equal(cell(70), pending)), write(70, result), write(73, lit(1)))
     signal = seq(check(71, 1), check(69, 0),
                  code("branch", equal(cell(68), lit(2)),
-                      seq(code("assertion", equal(cell(74), pending)), write(74, result)),
-                      seq(check(68, 1), check(72, 1), code("assertion", equal(cell(70), pending)),
-                          write(70, result), write(73, lit(1)))))
+                      seq(check(67, 0), code("assertion", equal(cell(74), pending)), write(74, result)),
+                      code("branch", equal(cell(68), lit(3)), original, moved)))
     return dict(birth=birth, attach=attach, move=move, signal=signal)
 
 

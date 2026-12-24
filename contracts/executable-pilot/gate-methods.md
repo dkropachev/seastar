@@ -76,9 +76,9 @@ The matrix uses the six original CMake header commands. Debug uses
 address, undefined-behavior and vptr sanitizers with implicit optimization.
 The release profile uses RelWithDebInfo. For each build the checker matches
 the same five canonical methods, checks the typed capacity guard and
-runs 612 lifecycle cases, eight wrapper observations and 16 asynchronous
-cases against that build's static library. The programs abort on a mismatch even with
-`NDEBUG` defined.
+runs 612 lifecycle cases, eight wrapper observations, 306 future move
+cases and 16 asynchronous cases against that build's static library.
+The programs abort on a mismatch even with `NDEBUG` defined.
 
 Lint reads an adjacent sidecar. The matrix temporarily installs the
 profile-specific bindings and restores the committed file after each
@@ -439,8 +439,8 @@ Cell 74 stores the local tag. Cells 75 through 77 retain the original
 handle link, tag and lifetime. That moved-from handle is still in scope,
 with its link and tag cleared. The check follows both orders of fulfillment
 and transfer. The pending case must remain unavailable after the move.
-The final release must fulfill the moved destination. A second signal
-fails the modeled state check.
+The final release must fulfill whichever handle is still linked. A second
+signal or a stale back pointer fails the modeled state check.
 
 `transferred_drain` checks that the drain supplies a fulfillment event and
 a transfer event. It selects the corresponding operation order from the
@@ -520,6 +520,20 @@ result is passed directly to consumption and both cleanup orders.
 `constructed_drain` starts one step earlier, with an automatic gate and
 any representable number of successful entries. It passes the resulting
 store to close after resetting the method return status.
+
+`returned_caller` keeps the original handle through the final release
+and then moves the ready future. `returned_split` covers moving after
+any prefix of releases with at least one release remaining. The
+`Attached` predicate records both links, the live handle, the count,
+the pending or ready tag and the caller state. Moving a pending handle
+establishes `Suspended`, so the same release proof covers the suffix.
+The negative runner also drops the original handle's signal and removes
+the check for a stale link.
+
+The native `gate-async.cc` fixture tries each move position for zero
+through sixteen entries, checking the count and readiness at every
+release and immediately after the move. It consumes the ready future
+both before and after gate destruction in separate runs.
 
 This result still assumes the reviewed translation of the individual
 C++ operations, valid storage, a single caller move, a synchronous
@@ -608,7 +622,7 @@ In the same configured proof image, use a fresh directory for each run.
 ```sh
 python3 contracts/executable-pilot/gate_entry_mir.py \
     build/core-suite/dev-inspection build/gate-drain-mir --drain
-for case in miss-empty miss-final miss-release; do
+for case in miss-empty miss-final miss-original miss-release; do
     python3 contracts/executable-pilot/gate_entry_mir.py \
         build/core-suite/dev-inspection "build/$case" --drain --mutation "$case" || exit 1
 done
@@ -617,16 +631,17 @@ done
 The source specification embeds the generated direct programs for both
 methods. The independent Rattle implementation in `GateDrain.rt` projects
 one post-call cell selected by the caller. It covers closure on an open
-gate, release on an open gate, and release on a closed gate with the
-pending handle already moved. The `live_frame` theorem uses the same
-`Suspended` predicate and `view_equal` proof as the release induction.
-It connects that entire store to the input of the last projection.
+gate and release on open and closed gates. For closed gates the caller
+can still hold the original future or have moved it. The `live_returned`
+and `live_frame` theorems use the same `Attached` and `Suspended`
+predicates as the release inductions. They connect the entire store
+to each projection.
 The arithmetic in the generated code is unsigned. A valid release still
 requires a positive incoming count.
 
 `drain.json` records the component separately from the overall source
 verdict. The negative runs omit the signal on empty close, omit the last
-signal, or replace the open release count with zero. The proof checks
+signal to either handle, or replace the open release count with zero. The proof checks
 logical cells, including the original returned handle before the caller
 moves it. Caller movement, actual placement storage, runtime progress,
 cleanup and the native C++ executable have no MIR verdict here.
