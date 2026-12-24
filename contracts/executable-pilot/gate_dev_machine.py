@@ -14,7 +14,7 @@ from check_observe import ANTT, CLANG, MODEL, PINS, SYMBOL, digest, project, req
 from gate_methods import SOURCE, invoke
 
 BRIDGE = Path(__file__).with_name("GateMachine.antt")
-OBJECT = "3c4e7ebbf9b72184e97c35b29326556646db16a00c130577c44075cc07be5abf"
+OBJECT = "8bc881ba694226f319a8bd2c07e6514a51a6c3f333592aabc9f5d8d51ba97428"
 READELF = Path("/usr/bin/readelf")
 OBJCOPY = Path("/usr/bin/objcopy")
 ROOTS = ("machine_open", "machine_closed", "machine_boundary", "still_pending",

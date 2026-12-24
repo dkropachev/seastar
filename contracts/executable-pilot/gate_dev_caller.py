@@ -16,8 +16,8 @@ import gate_methods as methods
 from gate_methods import ANTT, SOURCE, digest, invoke, require, sha
 
 PROOF = Path(__file__).with_name("GateCaller.antt")
-FRONTEND = "1c596031b0f77baed7de7c581a55c103902522b550a6e84ad380d0e418ec68f4"
-OPTIMIZED = "67494b5e2c95231c63931f129af33947458e1635b418e5899ecea26bdb9b4c1a"
+FRONTEND = "531a3e79313fee0a96310599c6a714ad47e34153b291b806772fca6101ba3d5e"
+OPTIMIZED = "44dff82d60a8c95a16bd4b7725911dacbcd1c5e3dea222436734f88a20566dfd"
 LOOP = "_ZN16executable_pilot20constructed_rolloverEv"
 
 
