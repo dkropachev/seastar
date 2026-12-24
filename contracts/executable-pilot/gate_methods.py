@@ -23,6 +23,7 @@ import gate_transfer
 import gate_install
 import gate_optional
 import gate_callers
+import gate_copies
 import gate_revision
 from check_accounting import capacity_guard, engagement_contract, contract as accounting_contract
 
@@ -34,6 +35,7 @@ RETURNED_VIEW = HERE / "GateReturnedView.antt"
 RETURNED_STATE = HERE / "GateReturnedState.antt"
 RETURNED = HERE / "GateReturned.antt"
 ENGAGEMENT = HERE / "GateEngagement.antt"
+COPIES = HERE / "GateCopies.antt"
 WRAPPERS = HERE / "GateWrappers.antt"
 TRANSFER_PROOF = HERE / "GateTransfer.antt"
 PENDING_VIEW = HERE / "GatePendingView.antt"
@@ -53,6 +55,8 @@ ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open"
          "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end",
          "boundary_cleanup", "busy_cleanup", "open_capacity", "closed_accounting", "open_guard", "allowed_open",
          "allowed_closed", "capacity_limits", "guarded_prefix", "wrapper_open", "wrapper_closed",
+         "copy_empty", "copy_same", "copy_live", "copy_different", "copy_capacity",
+         "copy_limit", "copy_pending", "copy_drain", "copy_linked",
          "direct_empty", "direct_busy", "direct_partial",
          "direct_final", "direct_drain",
          "direct_repeat", "direct_open", "constructed_drain", "drained_owner",
@@ -144,7 +148,7 @@ def local_program(scope, optional, paths, *, closed=None):
     return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
 
 
-def generate(output, lowered, local, consumer, transfer, direct, closed, callers):
+def generate(output, lowered, local, consumer, transfer, direct, closed, callers, copies):
     src = output / "src"
     src.mkdir()
     config = {"name": "methods", "mounts": {"std": str(LIB), "native": str(LIB / "native")},
@@ -153,6 +157,8 @@ def generate(output, lowered, local, consumer, transfer, direct, closed, callers
     terms = "\n".join(f"abbrev cpp_{name} : Code\ncpp_{name} = {serialize(lowered[name]['program'])}"
                       for name in METHODS)
     terms += f"\nabbrev cpp_enter : Code\ncpp_enter = {serialize(gate_callers.program(callers, lowered))}"
+    for name, term in gate_copies.programs(copies).items():
+        terms += f"\nabbrev {name} : Code\n{name} = {serialize(term)}"
     require(local["target"] == lowered["get_count"]["id"] and
             local["getter"] == lowered["get_count"]["program"], "local getter and member differ")
     for name in ("construct", "destroy", "program"):
@@ -176,7 +182,7 @@ from native.Nat use mod-eq_of_lt, add-mod_right, mod-lt
 """
     proofs = [source.read_text() for source in (PROOF, CAPACITY, gate_consume.PROOF, TRANSFER_PROOF,
                                                   PENDING_VIEW, PENDING_PROOF, DRAIN_PROOF, RETURNED_VIEW,
-                                                  RETURNED_STATE, RETURNED, ENGAGEMENT, WRAPPERS)]
+                                                  RETURNED_STATE, RETURNED, ENGAGEMENT, WRAPPERS, COPIES)]
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
@@ -223,6 +229,7 @@ def read_source(directory, profile, unit, *, inspect_entry=None):
                  for node in clang.children(ns) if usr(node) == OWNER and clang.isCursorDefinition(node)]
         context = SourceContext("/source", ("include", "contracts"))
         group = member.capture_members(clang, tu, context, gate, METHODS.values())
+        observed["holder_copies"] = gate_copies.capture(clang, tu, context, gate)
         observed["entry_callers"] = gate_callers.capture(clang, tu, context, gate)
     layout = group["layout"]
     require(layout["identity"]["id"] == observed["paths"]["receiver"] and
@@ -283,7 +290,7 @@ def snapshot(directory, unit):
     sidecar = b"".join(line for line in SIDECAR.read_bytes().splitlines(keepends=True)
                        if not line.startswith(b"//@ bind "))
     require(hashlib.sha256(sidecar).hexdigest() ==
-            "a56a0c4a5a0cb774f878f7be4b008cf35792b16df73cecaa61475426fd94dca0", "different gate clauses")
+            "390c59b5ae7d2f94fab21b5acaa21863c5776bd83f819236b8afdf8c75c045b8", "different gate clauses")
     for tool in (CLANG, Path("/usr/local/lib64/libclang.so"), ANTT, CORE):
         require(sha(tool) == PINS[tool], "different checker")
     from check_observe import digest as library_digest
@@ -292,7 +299,7 @@ def snapshot(directory, unit):
             == PINS[LIB], "different AnTT library")
     for item in unit["dependencies"]:
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed source dependency " + item["path"])
-    paths = [FIXTURE, ENTRY_FIXTURE, WRAPPERS, Path(gate_callers.__file__), PROOF, CAPACITY, ALGEBRA,
+    paths = [FIXTURE, ENTRY_FIXTURE, COPIES, Path(gate_copies.__file__), WRAPPERS, Path(gate_callers.__file__), PROOF, CAPACITY, ALGEBRA,
              SIDECAR, Path(__file__), directory / "inventory.json", directory / "contracts.json",
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
@@ -320,6 +327,9 @@ def main(directory, output):
     engagement = engagement_contract(contracts)
     guard = capacity_guard(contracts)
     gate_callers.validate(observation["entry_callers"], profile, contracts, guard)
+    copies = observation["holder_copies"]
+    require({k: v["id"] for k, v in copies.items()} == gate_copies.validate(profile, contracts, guard),
+            "holder copies differ from configured inventory")
     ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
     accounting = accounting_contract(observation["source_calls"])
     lowered = programs(group, getters)
@@ -349,7 +359,7 @@ def main(directory, output):
     consumer_code = gate_consume.programs(consumer)
     direct = direct_programs(group, getters, transfer_code)
     closed = local_program(scope, optional, observation["paths"], closed=consumer_code)
-    generate(output, lowered, local, consumer_code, transfer_code, direct, closed, observation["entry_callers"])
+    generate(output, lowered, local, consumer_code, transfer_code, direct, closed, observation["entry_callers"], copies)
     module = output / "src/Lib.antt"
     generated = sha(module)
     checks = check(output)

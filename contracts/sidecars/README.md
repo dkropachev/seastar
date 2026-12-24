@@ -11,7 +11,9 @@ Five have ready annotations. The other 36 are pending. The pending
 `enter`, `hold`, `try_hold` and `holder(gate&)` annotations propagate the
 capacity requirement. Their exception and ownership proofs remain open. The `try_enter` contract now requires
 spare capacity for an open gate. A closed gate still rejects entry even at
-SIZE_MAX. `get_count` and `is_closed` are marked
+SIZE_MAX. Copying a nonempty holder requires room on its gate even after
+closure. Same-gate copy assignment does not increase the count. Both
+copy contracts are pending. `get_count` and `is_closed` are marked
 pure, with explicit return and empty footprint clauses. `leave` requires
 an outstanding entry. `close` requires an open gate. Both declare the
 observable drain obligations, including readiness of the returned future.

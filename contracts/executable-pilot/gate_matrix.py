@@ -13,6 +13,7 @@ from cpp_contracts.contracts import lint
 from cpp_contracts.contracts.sidecars import entries_by_id
 from cpp_contracts.inventory import inventory
 import gate_callers
+import gate_copies
 import gate_revision
 from gate_methods import SOURCE, METHODS, SIDECAR, capacity_guard, native, require, run_fixture, sha
 from gate_suite import PROFILES
@@ -95,6 +96,8 @@ def check_contracts(report, profile, output):
     pending = sum(item["status"] == "pending" for item in contracts["contracts"])
     require(len(ready) + pending == len(functions), "unknown gate annotation status")
     callers = gate_callers.validate_guards(report["profiles"][0], contracts, capacity_guard(contracts))
+    copies = gate_copies.validate(report["profiles"][0], contracts, capacity_guard(contracts))
+    callers.update({"holder::" + key: value for key, value in copies.items()})
     return {name: targets[usr] for name, usr in METHODS.items()}, pending, callers
 
 

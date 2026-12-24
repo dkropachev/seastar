@@ -11,6 +11,7 @@ from gate_methods import ANTT, METHODS, SOURCE, direct_programs, generate, invok
 from configured_getters import observe
 from gate_paths import inline_conversion
 import gate_callers
+import gate_copies
 import gate_consume
 import gate_transfer
 import gate_install
@@ -27,6 +28,9 @@ CASES = (
 
 
 LOCAL_CASES = (
+    ("copy_step", "copy_count", "copy_live", "(add 18446744073709551616 (cell (literal 16)) (literal 1))",
+     "(cell (literal 16))"),
+    ("copy_alias", "assign_count", "copy_different", "(cell (literal 93))", "(cell (literal 92))"),
     ("stale_promise", "local_construct", "local_entry", "(write (literal 89) (literal 0))",
      "(write (literal 89) (literal 1))"),
     ("clear_occupied", "direct_close", "occupied_destination", "(assertion (equal (cell (literal 89)) (literal 0)))",
@@ -103,6 +107,36 @@ def main(positive, output):
     wrappers = baseline["observed"]["entry_callers"]
     profile, = json.loads((Path(baseline["inspection"]) / "inventory.json").read_text())["profiles"]
     callers = gate_callers.validate(wrappers, profile, contracts, capacity_guard(contracts))
+    copies = gate_copies.validate(profile, contracts, capacity_guard(contracts))
+    for key, identity in copies.items():
+        for mismatch in ("owner", "receiver", "bound", "empty", "alias"):
+            if mismatch == "alias" and key != "operator=":
+                continue
+            changed = deepcopy(contracts)
+            caller, = [item for item in changed["contracts"] if item["target_id"] == identity]
+            *owners, guard = caller["predicates"]["requires"]
+            if mismatch == "owner":
+                owners[-1]["arguments"][0]["name"] = "other"
+                reason = "different holder premise"
+            elif mismatch == "receiver":
+                guard["right"]["left"]["value"]["self"]["value"]["base"]["name"] = "self"
+                reason = "different holder gate"
+            elif mismatch == "empty":
+                empty = guard["left"] if key == "holder" else guard["left"]["right"]
+                empty["name"] = "is_closed"
+                reason = "different holder premise"
+            elif mismatch == "alias":
+                guard["left"]["left"]["op"] = "!="
+                reason = "different same-gate guard"
+            else:
+                guard["right"]["op"] = "<="
+                reason = "different holder bound"
+            try:
+                gate_copies.validate(profile, changed, capacity_guard(changed))
+            except ValueError as error:
+                require(reason in str(error), "wrong holder refusal")
+            else:
+                raise ValueError("accepted different " + mismatch + " for " + key)
     for key, identity in callers.items():
         for mismatch in ("owner", "capacity"):
             changed = deepcopy(contracts)
@@ -169,7 +203,7 @@ def main(positive, output):
     cleanup = gate_consume.programs(consumer)
     generate(output, lowered, local_program(scope, optional, paths), cleanup, code,
              direct_programs(group, getters, code), local_program(scope, optional, paths, closed=cleanup),
-             baseline["observed"]["entry_callers"])
+             baseline["observed"]["entry_callers"], baseline["observed"]["holder_copies"])
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")

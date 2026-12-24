@@ -268,9 +268,35 @@ and preserves storage and owner. On the closed path `wrapper_closed`
 checks the unchanged count at entry to `throw_closed_exception`. The
 model stops with incomplete status 4 at that call. The choice of a virtual
 exception factory, exception allocation, optional forwarding and the
-holder's full lifetime still need proofs. Copying an existing holder
-increments the count separately, even after closure. It does not use
-`try_enter` and needs its own capacity argument.
+holder's full lifetime still need proofs. Copying an existing holder bypasses
+`try_enter` and has a separate capacity requirement.
+
+### Copies of an existing holder
+
+Both copy annotations require the owner shard of each nonempty holder.
+`empty_holder(x)` means that `x._g` is null. Otherwise the copy
+constructor requires `x._g->get_count() < 18446744073709551615`, even on
+a closed gate. Copy assignment first exempts equal gate pointers, including
+self-assignment. The capacity check concerns the incoming gate. A release
+on a different outgoing gate cannot supply space on the incoming one.
+The annotations stay pending. The two named predicates and the validity
+of each dereferenced pointer remain caller obligations.
+
+The Dev projection checks the original constructor and assignment bodies,
+including the selected unsigned postfix increments. Cells 92 and 93 are
+the logical identities of the source and previous destination gates.
+`copy_live` and `copy_different` check the effect on the incoming count.
+`copy_same` and `copy_empty` cover the no-increment cases. `copy_capacity`
+checks both directions of the arithmetic bound. `copy_limit` demonstrates
+why closed entry's exemption cannot be used when copying a live holder.
+`copy_drain` checks that adding one reference to a pending gate with the
+original future attached allows one more matching release before readiness.
+
+This projection assumes stable holder identities, valid live storage and
+no interference. It excludes effects on a distinct outgoing gate, debug
+bookkeeping, the lifetime of the holder itself and arbitrary callbacks.
+The matrix checks the typed guards in all six builds. Negative cases
+change the owner, receiver, empty predicate, comparison or alias guard.
 
 The separate `gate-entry.cc` fixture runs on a single reactor shard. It
 checks ordinary and named gates through counts three to zero. It checks
