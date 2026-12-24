@@ -61,8 +61,19 @@ def capture(c, tu, context, gate):
     return result
 
 
-def validate(projection, contracts, guard):
-    require(digest(projection) == PIN, "different gate entry wrappers")
+def validate_guards(profile, contracts, guard):
+    """Resolve the canonical callers and check their declared receiver obligations."""
+    by_usr = {f["usr"]: f for f in profile["functions"]}
+    gate = "c:@N@seastar@S@gate"
+    callers = {name: by_usr[gate + "@F@" + name + "#"] for name in ("enter", "hold", "try_hold")}
+    callers["holder"] = by_usr[gate + "@S@holder@F@holder#&$" + gate.removeprefix("c:") + "#"]
+    for name in ("with_gate", "try_with_gate"):
+        caller, = [f for f in profile["functions"] if f["qualified_name"] == "seastar::" + name]
+        references = {ref["id"] for ref in caller["references"]}
+        require(callers["hold"]["id"] in references, "gate template no longer references hold")
+        if name == "try_with_gate":
+            require(by_usr[gate + "@F@is_closed#1"]["id"] in references, "missing template closure check")
+        callers[name] = caller
     by_id = {item["target_id"]: item for item in contracts["contracts"]}
 
     def policy(node, receiver):
@@ -76,19 +87,27 @@ def validate(projection, contracts, guard):
                 bound["right"]["op"], bound["right"]["value"])
 
     expected = policy(guard, "self")
-    for key in ("enter", "hold", "try_hold", "holder"):
-        contract = by_id[projection[key]["id"]]
-        preconditions = contract["predicates"]["requires"]
-        if key == "holder":
-            condition, = preconditions
-        else:
-            owner, condition = preconditions
-            require(owner["op"] == "antt-predicate" and owner["name"] == "on_owner_shard"
-                    and owner["arguments"][0]["name"] == "self", "missing caller owner obligation")
-        require(policy(condition, "g" if key == "holder" else "self") == expected,
-                "caller does not pass the required capacity")
+    for key, caller in callers.items():
+        contract = by_id[caller["id"]]
+        owner, condition = contract["predicates"]["requires"]
+        receiver = "self" if key in ("enter", "hold", "try_hold") else "g"
+        argument, = owner["arguments"]
+        require(owner["op"] == "antt-predicate" and owner["name"] == "on_owner_shard"
+                and argument["name"] == receiver and argument["type"]["id"] == guard["left"]["self"]["type"]["id"],
+                "missing caller owner obligation")
+        require(policy(condition, receiver) == expected, "caller does not pass the required capacity")
+    return {key: entry["id"] for key, entry in callers.items()}
+
+
+def validate(projection, profile, contracts, guard):
+    require(digest(projection) == PIN, "different gate entry wrappers")
+    callers = validate_guards(profile, contracts, guard)
+    require(all(projection[key]["id"] == callers[key] for key in ("enter", "hold", "try_hold", "holder")),
+            "different entry wrapper in configured inventory")
+    by_id = {item["target_id"] for item in contracts["contracts"]}
     require(projection["exception"]["id"] in by_id and projection["exception"]["virtual_target"] in by_id,
             "unresolved exception declarations")
+    return callers
 
 
 def program(projection, lowered):

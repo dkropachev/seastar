@@ -92,17 +92,25 @@ def main(positive, output):
     contracts = json.loads((Path(baseline["inspection"]) / "contracts.json").read_text())
     require(capacity_guard(contracts) == baseline["accounting"]["guard"], "different typed guard")
     wrappers = baseline["observed"]["entry_callers"]
-    gate_callers.validate(wrappers, contracts, capacity_guard(contracts))
-    for key in ("enter", "hold", "try_hold", "holder"):
-        changed = deepcopy(contracts)
-        caller, = [item for item in changed["contracts"] if item["target_id"] == wrappers[key]["id"]]
-        caller["predicates"]["requires"][-1]["right"]["op"] = "<="
-        try:
-            gate_callers.validate(wrappers, changed, capacity_guard(changed))
-        except ValueError as error:
-            require("caller does not pass" in str(error), "wrong caller refusal")
-        else:
-            raise ValueError("accepted weaker caller bound for " + key)
+    profile, = json.loads((Path(baseline["inspection"]) / "inventory.json").read_text())["profiles"]
+    callers = gate_callers.validate(wrappers, profile, contracts, capacity_guard(contracts))
+    for key, identity in callers.items():
+        for mismatch in ("owner", "capacity"):
+            changed = deepcopy(contracts)
+            caller, = [item for item in changed["contracts"] if item["target_id"] == identity]
+            owner, guard = caller["predicates"]["requires"]
+            if mismatch == "owner":
+                owner["arguments"][0]["name"] = "other"
+                reason = "missing caller owner obligation"
+            else:
+                guard["right"]["op"] = "<="
+                reason = "caller does not pass"
+            try:
+                gate_callers.validate(wrappers, profile, changed, capacity_guard(changed))
+            except ValueError as error:
+                require(reason in str(error), "wrong caller refusal")
+            else:
+                raise ValueError("accepted different " + mismatch + " for " + key)
     for key in ("width", "comparison", "getter", "maximum"):
         changed = deepcopy(contracts)
         guard = capacity_guard(changed)

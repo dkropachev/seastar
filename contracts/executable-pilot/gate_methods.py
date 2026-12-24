@@ -273,7 +273,7 @@ def snapshot(directory, unit):
     sidecar = b"".join(line for line in SIDECAR.read_bytes().splitlines(keepends=True)
                        if not line.startswith(b"//@ bind "))
     require(hashlib.sha256(sidecar).hexdigest() ==
-            "fcbcfa17803590d7c8017a6c5e903c2d4bb30fc53c008a273b4298532b6ccf16", "different gate clauses")
+            "a56a0c4a5a0cb774f878f7be4b008cf35792b16df73cecaa61475426fd94dca0", "different gate clauses")
     for tool in (CLANG, Path("/usr/local/lib64/libclang.so"), ANTT, CORE):
         require(sha(tool) == PINS[tool], "different checker")
     from check_observe import digest as library_digest
@@ -308,7 +308,7 @@ def main(directory, output):
     require(contracts == json.loads((directory / "contracts.json").read_text())
             and contracts["status"] == "passed", "stale configured binding or annotation")
     guard = capacity_guard(contracts)
-    gate_callers.validate(observation["entry_callers"], contracts, guard)
+    gate_callers.validate(observation["entry_callers"], profile, contracts, guard)
     ready = {c["target_id"]: c["annotation_source"] for c in contracts["contracts"] if c["status"] == "ready"}
     accounting = accounting_contract(observation["source_calls"])
     lowered = programs(group, getters)

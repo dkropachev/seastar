@@ -68,8 +68,8 @@ The matrix uses the six original CMake header commands. Debug uses
 address, undefined-behavior and vptr sanitizers with implicit optimization.
 The release profile uses RelWithDebInfo. For each build the checker matches
 the same five canonical methods, checks the typed capacity guard and
-runs the 612 lifecycle cases and eight wrapper observations against that
-build's static library. The programs abort on a mismatch even with
+runs 612 lifecycle cases, eight wrapper observations and 16 asynchronous
+cases against that build's static library. The programs abort on a mismatch even with
 `NDEBUG` defined.
 
 Lint reads an adjacent sidecar. The matrix temporarily installs the
@@ -182,12 +182,23 @@ source verdict stays unproved until caller, callee and MIR obligations close.
 
 ## Capacity at the public entry wrappers
 
-The pending annotations for `enter`, `hold`, `try_hold` and the constructor
-`holder(gate& g)` carry the same capacity test. The three gate methods
-also declare the owner requirement. The constructor tests the argument
-`g`. Its ownership and aliasing obligations remain open. Each check
-resolves the same pure getter identities and unsigned type as `try_enter`.
-The driver rejects a weaker comparison on any of the four callers.
+The pending annotations for `enter`, `hold`, `try_hold`, `holder(gate& g)`,
+`with_gate` and `try_with_gate` require both the owner shard and the same
+capacity test as `try_enter`. The last three take the gate as argument
+`g`. The configured matrix resolves the capacity getters and checks the
+template references to `hold`. The Dev negative tests change the owner
+or weaken the comparison for each caller. Each change must fail. The
+owner predicates still require a proof.
+
+The `gate-async.cc` matrix fixture attaches a real continuation to
+`close()`. It combines ordinary and named gates, both function wrappers,
+successful and exceptional completion and both final release orders.
+Each case checks that the callback enters once, that the closed wrappers
+leave it uncalled, and that the drain continuation runs once on the
+owner shard. It also checks copying after closure, assignment across
+gates, assignment within a gate and release of a moved holder. All
+counts in the fixture have spare capacity. These finite executions
+do not establish scheduling progress or the general holder-copy bound.
 
 The Dev checker inspects the holder's initialization of `_g` and the gate
 argument at both factory calls. It follows `enter` through its direct

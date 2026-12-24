@@ -164,6 +164,9 @@ type_6e45386daeb0b86d contract_3c0f6bfb04f17b4337fe(type_0d947bc1096bd65c& self)
 //@ target seastar::try_with_gate(seastar::gate &, type-parameter-0-0 &&) noexcept
 //@ bind {"canonical_signature": "auto (seastar::gate &, type-parameter-0-0 &&) noexcept", "id": "clang:3d1564379bec0de0cc5786ac9fdcc39444a50d8524442d8b15d2363dac229ba3", "owner": {"column": 1, "file": "include/seastar/core/gate.hh", "line": 392, "offset": 13454}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/gate.hh", "line": 389, "offset": 13427}, "end": {"column": 24, "file": "include/seastar/core/gate.hh", "line": 389, "offset": 13440}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status pending
+//@ antt on_owner_shard(g) -> bool
+//@ requires on_owner_shard(g)
+//@ requires g.is_closed() || g.get_count() < 18446744073709551615
 type_929260ad9b9ea9fe contract_3d1564379bec0de0cc57(type_59ef7ee355629d5f g, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::gate::get_count() const noexcept
@@ -189,6 +192,8 @@ void contract_5101683b1a1dc0212eb4(type_15e36850c99ad1aa& self) noexcept;
 //@ target seastar::gate::holder::holder(seastar::gate &)
 //@ bind {"canonical_signature": "void (seastar::gate &)", "id": "clang:6655f7f1c26bf9cbac82af8cc2e15b892c88d9de3d2e73c2e099629b8d79f7e9", "owner": {"column": 18, "file": "include/seastar/core/gate.hh", "line": 223, "offset": 7667}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status pending
+//@ antt on_owner_shard(g) -> bool
+//@ requires on_owner_shard(g)
 //@ requires g.is_closed() || g.get_count() < 18446744073709551615
 void contract_6655f7f1c26bf9cbac82(type_15e36850c99ad1aa& self, type_59ef7ee355629d5f g);
 
@@ -273,6 +278,9 @@ bool contract_d3bc74e12cf5b8288fdb(const type_0d947bc1096bd65c& self) noexcept;
 //@ target seastar::with_gate(seastar::gate &, type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "auto (seastar::gate &, type-parameter-0-0 &&)", "id": "clang:d4579bb223c58cabb079963d464acecd156a454ba9f5d88d1c13e721f44126de", "owner": {"column": 1, "file": "include/seastar/core/gate.hh", "line": 374, "offset": 12898}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "58d4a4316343381b163f11b6f06e462b7207012bf6f6bdbdaf95ec43f6a93298", "input_fingerprint": "90d0bf8913d861250ca8777f63fb019334af1509b259f2dc584c8209185b2f8e", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/gate.hh", "line": 371, "offset": 12871}, "end": {"column": 24, "file": "include/seastar/core/gate.hh", "line": 371, "offset": 12884}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status pending
+//@ antt on_owner_shard(g) -> bool
+//@ requires on_owner_shard(g)
+//@ requires g.is_closed() || g.get_count() < 18446744073709551615
 type_929260ad9b9ea9fe contract_d4579bb223c58cabb079(type_59ef7ee355629d5f g, type_4201cba68c0c3f34 func);
 
 //@ target seastar::gate::check() const

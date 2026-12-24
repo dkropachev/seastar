@@ -1,6 +1,7 @@
 """Check gate bindings and native behavior under six original CMake configurations."""
 
 import argparse
+from itertools import product
 import json
 from pathlib import Path
 import shutil
@@ -11,8 +12,9 @@ import tempfile
 from cpp_contracts.contracts import lint
 from cpp_contracts.contracts.sidecars import entries_by_id
 from cpp_contracts.inventory import inventory
+import gate_callers
 import gate_revision
-from gate_methods import SOURCE, METHODS, SIDECAR, capacity_guard, native, require, sha
+from gate_methods import SOURCE, METHODS, SIDECAR, capacity_guard, native, require, run_fixture, sha
 from gate_suite import PROFILES
 
 sys.path.insert(0, str(SOURCE / "contracts/core-suite"))
@@ -92,8 +94,8 @@ def check_contracts(report, profile, output):
             ready == {targets[usr] for usr in METHODS.values()}, "different gate method selection")
     pending = sum(item["status"] == "pending" for item in contracts["contracts"])
     require(len(ready) + pending == len(functions), "unknown gate annotation status")
-    capacity_guard(contracts)
-    return {name: targets[usr] for name, usr in METHODS.items()}, pending
+    callers = gate_callers.validate_guards(report["profiles"][0], contracts, capacity_guard(contracts))
+    return {name: targets[usr] for name, usr in METHODS.items()}, pending, callers
 
 
 def examine(profile, output, revision):
@@ -125,14 +127,20 @@ def examine(profile, output, revision):
     require(("-DSEASTAR_DEBUG" in unit["arguments"]) == (mode == "debug") and
             ("-DNDEBUG" in unit["arguments"]) == (mode == "release"),
             "different configured debugging or assertion mode")
-    methods, pending = check_contracts(report, profile, output)
+    methods, pending, callers = check_contracts(report, profile, output)
     trace = native(output, unit, build=build)
+    asynchronous = output / "async"
+    asynchronous.mkdir()
+    fixture = SOURCE / "contracts/core-suite/fixtures/gate-async.cc"
+    expected = ["async %d %d %d %d ok" % case for case in product(range(2), repeat=4)]
+    trace["async"] = run_fixture(asynchronous, unit, fixture, "async ", expected, build)
     probe.write(output / "native.json", trace)
     probe.validate_original(context, database, definition)
     for item in unit["dependencies"]:
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed compiler input " + item["path"])
     require(clean_revision() == revision, "checkout changed during matrix")
-    return dict(methods=methods, pending=pending, native_scenarios=trace["scenarios"],
+    return dict(methods=methods, pending=pending, callers=callers, native_scenarios=trace["scenarios"],
+                async_scenarios=trace["async"]["scenarios"],
                 wrapper_observations=trace["wrappers"]["scenarios"],
                 inputs={str(p.relative_to(output)): sha(p) for p in output.rglob("*") if p.is_file()})
 
@@ -143,7 +151,7 @@ def recheck(output, row):
     context = json.loads((output / "context/context.json").read_text())
     probe.validate_original(context, output / "context/compile_commands.json", output / "profile.json")
     native_result = json.loads((output / "native.json").read_text())
-    for run in (native_result, native_result["wrappers"]):
+    for run in (native_result, native_result["wrappers"], native_result["async"]):
         require(all(sha(p) == h for p, h in run["inputs"].items()), "changed native inputs")
     profile, = json.loads((output / "inventory.json").read_text())["profiles"]
     unit, = profile["translation_units"]
@@ -168,10 +176,12 @@ def main(output):
             result["stage"] = profile
             save()
             row = examine(profile, output / profile, revision)
-            require(all(row["methods"] == p["methods"] for p in result["profiles"].values()),
+            require(all(row["methods"] == p["methods"] and row["callers"] == p["callers"]
+                        for p in result["profiles"].values()),
                     "canonical gate methods differ across profiles")
             result["profiles"][profile] = row
-            print(profile, row["native_scenarios"], "lifecycle and", row["wrapper_observations"], "wrapper checks")
+            print(profile, row["native_scenarios"], "lifecycle and", row["wrapper_observations"], "wrapper and",
+                  row["async_scenarios"], "asynchronous checks")
         for name, row in result["profiles"].items():
             recheck(output / name, row)
         require(clean_revision() == revision, "changed checkout")
