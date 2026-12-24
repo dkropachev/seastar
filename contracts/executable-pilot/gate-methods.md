@@ -98,8 +98,7 @@ python3 contracts/executable-pilot/gate_borrowed.py \
 The command re-extracts the header with the original CMake command and
 requires the saved lifetime IR to match. It compares the canonical method,
 field, layout and Clang observation with the call inside `fresh_count`.
-Of the five gate methods, only `get_count` currently passes the general
-lifetime extractor. The generic lifetime model uses a block of four cells
+The generic lifetime model uses a block of four cells
 for the receiver and another for the selected field. The field value at
 cell 12 corresponds to the gate component's value at cell 16.
 
@@ -117,6 +116,34 @@ The proof leaves general caller aliasing, provenance, lifetime phase and
 the meaning of the owner predicate open. The additional `getter.rt` file
 records the generic Rattle translation. Its MIR remains unexamined.
 The separate direct getter MIR proof uses the gate component.
+
+### Connecting the generic Boolean conversion to the drain sequence
+
+With [cpp-contracts #97](https://github.com/dkropachev/cpp-contracts/pull/97),
+repeat the original Dev inspection using the same toolkit for extraction
+and checking. Both `get_count` and `is_closed` should have extracted
+closures. Use a fresh output directory.
+
+```sh
+python3 contracts/executable-pilot/gate_conversion.py \
+    build/core-suite/dev-inspection build/core-suite/cmake-dev build/gate-conversion
+```
+
+The command repeats the component and count getter checks. It matches
+the three Boolean definitions, six subobject steps, terminal field and
+offsets to the configured observation. It imports a distinct logical
+block for each record on this path, including zero-offset bases.
+`conversion_frame` checks the whole imported store after the read.
+`conversion_caller` relates that read to the modeled promise lifetime
+before close, after close and after every matching release. It carries
+the two cleanup results at zero. The checks include 45 invalid metadata
+cases and three altered programs.
+
+This comparison instantiates the numeric path with complete, initialized,
+live objects. The underlying C++ path, placement and owner assumptions
+remain open. `conversion.json` records the two translations and their
+scope. The separate lifetime translation in `conversion.rt` has no MIR
+verdict. The Dev entry MIR project covers the gate component.
 
 ### Individual components
 
