@@ -227,23 +227,24 @@ def read_source(directory, profile, unit, *, inspect_entry=None):
     return group, observed, getters
 
 
-def run_fixture(output, unit, fixture, prefix, expected):
-    """Compile with the configured header flags and link the actual Dev library."""
-    dev = SOURCE / "build/coverage/c++23-dev"
-    dry_run = subprocess.check_output(["ninja", "-n", "seastar"], cwd=dev, text=True,
+def run_fixture(output, unit, fixture, prefix, expected, build):
+    """Compile with the configured header flags and link the matching static library."""
+    dry_run = subprocess.check_output(["ninja", "-n", "seastar"], cwd=build, text=True,
                                       env=dict(os.environ, LC_ALL="C"), timeout=60)
-    require(dry_run.strip() == "ninja: no work to do.", "configured Dev library needs rebuilding")
-    library = dev / "libseastar.a"
-    inputs = {str(p): sha(p) for p in (library, fixture, dev / "seastar.pc")}
-    environment = dict(os.environ, PKG_CONFIG_PATH=str(dev),
+    require(dry_run.strip() == "ninja: no work to do.", "configured library needs rebuilding")
+    library = build / "libseastar.a"
+    inputs = {str(p): sha(p) for p in (library, fixture, build / "seastar.pc")}
+    environment = dict(os.environ, PKG_CONFIG_PATH=str(build),
                        LD_LIBRARY_PATH="/source/build/coverage-cxx23/dev/_cooking/installed/lib")
+    if "-fsanitize=undefined" in unit["arguments"]:
+        environment.update(UBSAN_OPTIONS="halt_on_error=1", ASAN_OPTIONS="halt_on_error=1")
     libs = shlex.split(subprocess.check_output(["pkg-config", "--libs", "--static", "seastar"],
                                               text=True, env=environment))
     require(libs[0] == str(library), "unexpected Seastar library")
     executable = output / fixture.stem
     require(unit["arguments"][-2:] == ["-x", "c++"], "unexpected configured frontend")
     compiler = ["/usr/local/bin/clang++", *unit["arguments"][:-2], str(fixture), "-o", str(executable), *libs]
-    subprocess.run(compiler, cwd=dev, env=environment, check=True, timeout=180)
+    subprocess.run(compiler, cwd=build, env=environment, check=True, timeout=180)
     argv = [str(executable), "-c1", "-m128M", "--overprovisioned", "--reactor-backend", "epoll",
             "--no-handle-interrupt"]
     with (output / "native.log").open("w") as log:
@@ -255,15 +256,15 @@ def run_fixture(output, unit, fixture, prefix, expected):
                 executable_sha256=sha(executable), log_sha256=sha(output / "native.log"))
 
 
-def native(output, unit):
+def native(output, unit, *, build=SOURCE / "build/coverage/c++23-dev"):
     expected = [f"gate {n} {released} {derived} {first} ok"
                 for n in range(17) for released in range(n + 1)
                 for derived in range(2) for first in range(2)]
-    result = run_fixture(output, unit, FIXTURE, "gate ", expected)
+    result = run_fixture(output, unit, FIXTURE, "gate ", expected, build)
     entry = output / "wrappers"
     entry.mkdir()
     result["wrappers"] = run_fixture(entry, unit, ENTRY_FIXTURE, "wrapper ",
-                                    [f"wrapper {named} {n} ok" for named in range(2) for n in range(3, -1, -1)])
+                                    [f"wrapper {named} {n} ok" for named in range(2) for n in range(3, -1, -1)], build)
     return result
 
 

@@ -11,7 +11,7 @@ SIDECAR = Path("include/seastar/core/gate.hh.contracts.hpp")
 PREFIX = b"//@ bind "
 
 
-def configured_bytes(committed, inventory):
+def configured_bytes(committed, inventory, *, profile="gnu++23-dev"):
     """Regenerate only the profile data on every committed binding, exactly once."""
     entries = entries_by_id(inventory)
     result = []
@@ -24,7 +24,7 @@ def configured_bytes(committed, inventory):
             fixed = dict(binding(item["entry"]), toolchain=inventory["toolchain"]["lock_fingerprint"])
             if not isinstance(previous.pop("profiles", None), dict):
                 raise ValueError("missing committed binding profiles")
-            if previous != fixed or set(item["profiles"]) != {"gnu++23-dev"}:
+            if previous != fixed or set(item["profiles"]) != {profile}:
                 raise ValueError("gate binding differs outside the configured profile")
             payload = dict(fixed, profiles=item["profiles"])
             line = PREFIX + json.dumps(payload, sort_keys=True).encode() + b"\n"

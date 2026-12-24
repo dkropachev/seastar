@@ -32,7 +32,7 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
-def prepare(args):
+def prepare(args, *, configured_profile=None):
     output = args.output.resolve()
     if not output.is_relative_to(ROOT / "build") or output.exists():
         raise ValueError("context output must be a fresh original-source build directory")
@@ -55,9 +55,13 @@ def prepare(args):
         raise ValueError("configured database and header probe context differ")
     context = contexts[0]
     if args.original_dev:
-        if (args.profile != "c++23-dev" or args.configured_build.resolve() != ROOT / "build"
+        if args.profile != "c++23-dev" or configured_profile is not None:
+            raise ValueError("original Dev requires the GNU C++23 Dev profile")
+        configured_profile = DEV_PROFILE
+    if configured_profile is not None:
+        if (args.configured_build.resolve() != ROOT / "build"
                 or original != Path(context["file"]) or ROOT != Path("/source")):
-            raise ValueError("original Dev replay needs the configured checkout at /source")
+            raise ValueError("original replay needs the configured checkout at /source")
         report = configuration.parent / "configure-report.json"
         data = json.loads(report.read_text())
         entry, = [item for item in data["configurations"] if item["id"] == args.profile]
@@ -65,15 +69,15 @@ def prepare(args):
         if (data["source_revision"] != revision or entry["status"] != "configured"
                 or entry["configure_exit_code"] or entry["generated_dependency_exit_code"]
                 or entry["compilation_database_sha256"] != sha(database)):
-            raise ValueError("configured Dev revision, build or compilation database changed")
+            raise ValueError("configured revision, build or compilation database changed")
         output.mkdir(parents=True)
         write(output / "compile_commands.json", [context])
         write(output / "context.json", {
-            "header": header, "profile": "gnu++23-dev", "source_revision": revision,
+            "header": header, "profile": "gnu" + args.profile[1:], "source_revision": revision,
             "original_database": str(database), "original_database_sha256": sha(database),
             "header_manifest": str(manifest), "header_manifest_sha256": sha(manifest),
             "configure_report": str(report), "configure_report_sha256": sha(report),
-            "profile_sha256": sha(DEV_PROFILE), "original_probe": probe, "original_context": context,
+            "profile_sha256": sha(configured_profile), "original_probe": probe, "original_context": context,
             "derived_database_sha256": sha(output / "compile_commands.json"),
             "owned_probe_sha256": sha(original), "owned_header_sha256": sha(ROOT / header),
             "derivation": "original CMake header command, working directory and include-only probe"})
@@ -134,12 +138,12 @@ def refresh_existing(report):
     return refreshed
 
 
-def validate_dev(context, database):
+def validate_original(context, database, profile=DEV_PROFILE):
     for key in ("original_database", "header_manifest", "configure_report"):
         if sha(Path(context[key])) != context[key + "_sha256"]:
             raise ValueError("configured input changed: " + key)
     revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
-    if revision != context["source_revision"] or sha(DEV_PROFILE) != context["profile_sha256"]:
+    if revision != context["source_revision"] or sha(profile) != context["profile_sha256"]:
         raise ValueError("configured source revision or profile changed")
     probes = json.loads(Path(context["header_manifest"]).read_text())
     probe, = [row for row in probes if row["header"] == context["header"]]
@@ -166,7 +170,7 @@ def inspect(args):
     database = args.context / "compile_commands.json"
     profiles = args.environment / "profiles.json"
     if context["profile"] == "gnu++23-dev":
-        validate_dev(context, database)
+        validate_original(context, database)
         profiles = DEV_PROFILE
     inputs = (ROOT, database, profiles, args.environment / "toolchain.lock.json")
     options = {"selected_profiles": [context["profile"]], "include_prefixes": [header], "parse_excluded_translation_units": True}
@@ -186,7 +190,7 @@ def inspect(args):
     ir = extract_lifetime(*inputs, **options)
     write(output / "input-ir.json", ir)
     if profiles == DEV_PROFILE:
-        validate_dev(context, database)
+        validate_original(context, database)
     targets = []
     for profile in ir["profiles"]:
         for function in profile["functions"]:

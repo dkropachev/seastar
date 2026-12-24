@@ -44,6 +44,45 @@ Interrupted or failed directories cannot be resumed as successful runs.
 Use `--components-only` to omit all MIR builds. The separate negative MIR
 experiments below each need their own fresh directory.
 
+### Native and annotation checks for all six builds
+
+Use a separate clean disposable checkout at `/source` with the same pinned
+base image, environment and cooked c-ares dependency. Use the toolkit with
+[configured Debug and RelWithDebInfo support](https://github.com/dkropachev/cpp-contracts/pull/95).
+Keep the checkout and build inputs exclusive to this run. Skip the Dev
+binding refresh in this checkout. Run the following in the container.
+
+```sh
+set -eu
+python3 contracts/coverage/configure.py
+for standard in 23 26; do
+    for mode in dev debug release; do
+        ninja -C "build/coverage/c++$standard-$mode" -j2 seastar
+    done
+done
+python3 contracts/executable-pilot/test_gate_matrix.py
+python3 -u contracts/executable-pilot/gate_matrix.py build/gate-matrix
+```
+
+The matrix uses the six original CMake header commands. Debug uses
+address, undefined-behavior and vptr sanitizers with implicit optimization.
+The release profile uses RelWithDebInfo. For each build the checker matches
+the same five canonical methods, checks the typed capacity guard and
+runs the 612 lifecycle cases and eight wrapper observations against that
+build's static library. The programs abort on a mismatch even with
+`NDEBUG` defined.
+
+Lint reads an adjacent sidecar. The matrix temporarily installs the
+profile-specific bindings and restores the committed file after each
+lint. Four pending holder-tracking helpers have different definitions in
+Debug. Only their reviewed source locations may change. A forced stop
+can leave generated bindings behind. Discard an interrupted checkout.
+
+Inspect `build/gate-matrix/matrix.json` and the per-profile receipts.
+The checks compare the selected identities, commands, dependencies and
+artifacts. They leave all proof obligations open outside the Dev proof
+run. These finite executions give no source or executable proof.
+
 ### Individual components
 
 Both output directories must be fresh. The positive command rechecks the
