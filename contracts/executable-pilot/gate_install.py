@@ -82,7 +82,7 @@ def optional(c, tu, context, exercise):
                 destination=cap.usr(destination))
 
 
-PIN = "d5914abba9f200ffc0112a930384487aabcdddd83933ed4fcfe4bd6bae05ea30"
+PIN = "75c4a082c6d9b8c1b7a753941d83e5709d777496ddc66b03f104f18f3df59b9a"
 
 
 def program(projection, pending, invalid):
@@ -117,17 +117,17 @@ def program(projection, pending, invalid):
                         "expected corresponding source pointer")
                 steps.append(write(dst[index], cell(src[index])))
         # The non-null future branch would repair another link. Here only the
-        # local state can be active. Rebase that pointer before moving its tag.
+        # local state can be active. Rebind the pointer after assigning the state.
         steps.extend((check(dst[0], 0), check(dst[2], 0), check(dst[1], old),
-                      write(dst[1], lit(new)), write(dst[3], cell(src[3])),
-                      write(src[3], invalid), write(dst[4], lit(1))))
+                      write(dst[3], pending), write(dst[3], cell(src[3])),
+                      write(src[3], invalid), write(dst[1], lit(new)), write(dst[4], lit(1))))
         return seq(*steps)
 
     def end(slots):
         return seq(*(check(address, 0) for address in slots[:4]), write(slots[4], lit(0)))
 
-    make = seq(write(78, lit(0)), write(79, lit(4)), write(80, lit(0)),
-               write(81, pending), write(82, lit(1)), move(original, temporary, 4, 5),
+    make = seq(write(78, lit(0)), write(79, lit(0)), write(80, lit(0)),
+               write(81, pending), write(79, lit(4)), write(82, lit(1)), move(original, temporary, 4, 5),
                write(88, lit(1)))
     # The caller starts from the disengaged optional. The temporary engages
     # first and _M_construct engages the destination only after placement.

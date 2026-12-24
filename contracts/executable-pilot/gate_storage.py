@@ -13,8 +13,8 @@ import gate_methods as methods
 import gate_owner
 
 CLAIMS = Path(__file__).with_name("GateStorage.antt")
-MODULES = dict(caller="85cdc2a2c466c10529cc21aad67af03644f96f98e3e23ba14609c1cc04ed65d3",
-               future="1f2e4bdb98bb74639e98a2f47f19cbe5cc055233c2b667d7dc03918bdaf88dc2")
+MODULES = dict(caller="051eab89bcb3d23f097d9ba711f3566a8da8101d573911b751835d34e17a44e9",
+               future="756045623f970ca1ee7b3fefef4e7d27186bb6c65af3d6957ee0cd0543f38fe0")
 ENTRY = "_Z16gate_owner_tracev"
 CLOSE = "_ZN7seastar4gate5closeEv"
 ASSIGN = "_ZNSt22_Optional_payload_baseIN7seastar7promiseIvEEE14_M_move_assignEOS3_"
@@ -24,7 +24,7 @@ SLOT = "_ZZN7seastar8internal17this_shard_id_ptrEvE15g_this_shard_id"
 SIZES = {"class.std::__exception_ptr::exception_ptr": 8, "class.seastar::gate": 56,
          "class.seastar::future": 16, "class.std::optional": 40, "class.seastar::promise": 32}
 # Exclusive end indices in the reviewed event stream.
-CUTS = dict(open=7, install=59, close=80, signal=88, move=97, take=103, handles=107, exit=118)
+CUTS = dict(open=7, install=60, close=81, signal=89, move=98, take=104, handles=108, exit=119)
 
 
 def replay(modules):
@@ -190,7 +190,7 @@ def derive(output, lifetime):
         dependencies[name] = dict(depfile=sha(dep), sources=digest({p: sha(p) for p in files}))
         modules[name] = ir.read_text()
     trace = replay(modules)
-    require(digest(trace) == "af7f6d0052e123b12d67f401d7092fc7cf255f58f6d3c647e46031419eb08402",
+    require(digest(trace) == "ca36c89ce44d15626c47507ca069e44338241b9ef5501906cefe0fd318f50dab",
             "different optimized storage trace")
     binding = dict(revision=baseline["inputs"]["revision"], methods=receipt["binding"]["methods"],
                    targets=receipt["binding"]["targets"], compiler=compiler, dependencies=dependencies,

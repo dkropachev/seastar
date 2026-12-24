@@ -132,7 +132,7 @@ def capture(unit):
                 dependencies=files, database=sha(DATABASE), reactor=sha(row["file"]))
 
 
-PIN = "7ea70ebb0fb0603f610621b337c15ac1e85087d24543107e5d3397e0d4ff0ce2"
+PIN = "a46be917feb3b1789faf254b0d93278328695a0be1e5e9395eedf3bcecc3b737"
 
 
 def validate(projection, transfer, consumer, sites):

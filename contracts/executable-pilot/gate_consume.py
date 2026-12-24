@@ -14,7 +14,7 @@ from check_observe import require, visit
 
 PROBE = Path(__file__).with_name("gate-consume.cc")
 PROOF = Path(__file__).with_name("GateConsume.antt")
-PIN = "0fe381f448f2df44eb4a06761ddd7dac213800092dc284ca45170ac3604e9bef"
+PIN = "301e258c3a05fd9b20bb1266cfe630a0ffe1689cc9d9375d1d280b5b577a2068"
 ROOTS = ("take_linked", "promise_first", "future_first", "consume_drained", "pending_excluded",
          "repeat_excluded", "failed_excluded")
 

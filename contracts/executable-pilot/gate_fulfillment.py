@@ -65,24 +65,21 @@ def capture(unit):
         forwarding = definition(set_void, "set_value")
         implementation = definition(forwarding, "set_value")
         setter = definition(implementation, "set")
-        ready = definition(setter, "future_state")
-        base = definition(ready, "future_state_base")
-        tag = definition(base, "any")
-        init = definition(ready, "uninitialized_set")
-        move = definition(ready, "monostate")
+        init = definition(setter, "uninitialized_set")
+        move = definition(setter, "monostate")
         require(c.CXXMethod_isDefaulted(move) and not c.CXXMethod_isDeleted(move),
                 "different monostate construction")
         nodes = {k: describe(n) for k, n in (
             ("arrow", arrow), ("address_template", template), ("wrapper", wrapper), ("payload", payload),
-            ("base", base), ("tag", tag), ("init", init), ("move", move))}
+            ("init", init), ("move", move))}
         return dict(sites=sites, nodes=nodes, address=cap.usr(addressof),
                     selected={k: cap.usr(n) for k, n in (
                         ("set_void", set_void), ("set_value", forwarding), ("impl", implementation),
                         ("get_state", definition(implementation, "get_state")), ("assign", setter),
-                        ("set_result", ready), ("ready", definition(implementation, "make_ready")))})
+                        ("payload_init", init), ("ready", definition(implementation, "make_ready")))})
 
 
-PIN = "83bcff40ce6dac7b1e9395b05b44e463c1a6843be70372f9d5c50646f82295f3"
+PIN = "cb60ad872e8805f8ea0a650f37cf0b17f28aaea2b18c0f52bc67fec790b92f1d"
 
 
 def child(node, *indices):
@@ -152,21 +149,19 @@ def state_tags(projection, transfer):
             and ready["usr"] == nodes["ready"]["usr"]
             and child(nodes["ready"]["children"][0], 0, 0)["usr"].endswith("@FI@_task"),
             "different state lookup or make_ready guard")
-    assertion, placement = nodes["assign"]["children"][-1]["children"]
+    assertion, attempt = nodes["assign"]["children"][-1]["children"]
     comparison = child(assertion, 0, 0, 0)
-    result = nodes["set_result"]["children"]
+    success, failure = attempt["children"]
+    init, assignment = success["children"]
     chain = projection["nodes"]
-    base = child(chain["base"]["tree"], -2)
-    assignment, = child(chain["tag"]["tree"], -1)["children"]
-    require(comparison["operator"] == "==" and placement["kind"] == "CXXNewExpr"
-            and child(placement, 0, 0)["kind"] == "CXXThisExpr"
-            and child(placement, -1)["usr"] == nodes["set_result"]["usr"]
-            and result[-2]["usr"] == chain["base"]["usr"] and base["usr"] == chain["tag"]["usr"]
-            and assignment["operator"] == "=" and child(assignment, 0)["usr"] == child(comparison, 0, 0)["usr"]
-            and child(result[-1], 0, 0, 0)["usr"] == chain["init"]["usr"]
+    require(comparison["operator"] == "==" and attempt["kind"] == "CXXTryStmt"
+            and failure["kind"] == "CXXCatchStmt" and init["usr"] == chain["init"]["usr"]
+            and child(init, 0, 0, 0)["kind"] == "CXXThisExpr"
+            and child(init, 1)["usr"] == chain["move"]["usr"]
+            and assignment["operator"] == "=" and child(assignment, 0) == child(comparison, 0, 0)
             and not child(chain["init"]["tree"], -1)["children"]
-            and not child(chain["move"]["tree"], -1)["children"], "different ready state placement")
-    return tuple(transfer["constants"][n["usr"]] for n in (child(comparison, 1), child(result[-2], 0)))
+            and not child(chain["move"]["tree"], -1)["children"], "different in-place result initialization")
+    return tuple(transfer["constants"][n["usr"]] for n in (child(comparison, 1), child(assignment, 1)))
 
 
 def access():

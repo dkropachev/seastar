@@ -112,7 +112,7 @@ NEGATIVES = (
 
 
 PIN = "3fccbb9f257fa1b6dbb59644fb96d587fcde1fdbb039356bb11838dadb0f4ca2"
-MODULE = "95534bab56ff98fca84420dc0aa801e639ff08aaffc13162956079329c2ff4c1"
+MODULE = "7280007e3719060590d32fd8e695c02fadd0fc7f816c3d3c4d3aaa868f071ad1"
 
 
 def check_ir(ir, trace, reader):

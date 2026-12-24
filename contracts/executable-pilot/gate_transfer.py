@@ -43,10 +43,9 @@ def selected(c, tu, context, exercise):
         nodes[name(field)] = dict(source=cap._source(field), children=[_tree(cap, x) for x in c.children(field)])
     transfer = called(close, "get_future", "get_future")
     create = called(transfer, "create", "future")
-    called(create, "bind", "future_base")
+    called(create, "bind", "bind_promise")
     move = called(exercise, "move", "future")
-    move_base = called(move, "move_base", "future_base")
-    update = called(move_base, "update", "move_it")
+    update = called(move, "update", "move_it")
     called(update, "detach", "detach_promise")
     state = called(create, "state", "future_state")
     require(cap.usr(state) == cap.usr(called(move, "moved_state", "future_state")), "different state move")
@@ -64,9 +63,9 @@ def selected(c, tu, context, exercise):
     called(impl, "get_state", "get_state")
     called(impl, "ready", "make_ready")
     assign = called(impl, "assign", "set")
-    ready = called(assign, "set_result", "future_state")
+    called(assign, "payload_init", "uninitialized_set")
     constants = {}
-    for n in (assign, ready, init, move_tag):
+    for n in (assign, init, move_tag):
         for item in visit(c, n):
             ref = c.getCursorReferenced(item)
             if c.kind(ref) == "EnumConstantDecl":
@@ -74,7 +73,7 @@ def selected(c, tu, context, exercise):
     return dict(nodes=nodes, constants=constants)
 
 
-PIN = "f0666f5ce31acf41b48cf92ef9881bf3a4f0c4ecf31bf835ccc0558684f62dbe"
+PIN = "2f30637e8bdfd2aa976daf0a1a1737544df632a4a022d4fed11797ff86660035"
 
 
 def programs(projection, installation):
@@ -109,26 +108,33 @@ def programs(projection, installation):
         require(value["children"][0]["kind"] == "CXXNullPtrLiteralExpr", "changed initial link")
     pending = constant(statements("initial_tag")[0]["children"][1])
     invalid = constant(statements("move_tag")[1]["children"][1])
-    result = constant(nodes["set_result"]["children"][-2]["children"][0])
+    success, failure = statements("assign")[1]["children"]
+    init, tag = success["children"]
+    require(init["usr"] == nodes["payload_init"]["usr"] and tag["operator"] == "="
+            and failure["kind"] == "CXXCatchStmt", "different in-place fulfillment")
+    result = constant(tag["children"][1])
 
     # 68 names the state location. 2 is local, 3 the first future and
     # 1 its moved destination. 74 is the promise-local tag. 75..77 hold
     # the original handle's link, tag and live flag.
     import gate_install
     birth = gate_install.program(installation, pending, invalid)
+    link, *links = statements("bind")
+    require(link["operator"] == "=" and link["children"][0]["usr"].endswith("@FI@_promise"),
+            "different promise link")
     attach = seq(check(71, 1), check(67, 0), check(68, 2), check(69, 0),
-                 write(75, lit(1)), bind(statements("bind"), 3), write(76, cell(74)),
-                 write(74, invalid), write(77, lit(1)))
+                 write(76, cell(74)), write(74, invalid), write(75, lit(1)),
+                 bind(links, 3), write(77, lit(1)))
     _, guard = statements("update")
     detach, *assignments = guard["children"][-1]["children"]
     require(detach["usr"] == nodes["detach"]["usr"], "different move detachment")
     move = seq(check(77, 1), check(75, 1), check(67, 3), check(68, 3),
+               write(70, cell(76)), write(76, invalid), write(73, equal(cell(70), result)),
                write(66, cell(75)), write(68, lit(0)), write(67, lit(0)), write(75, lit(0)),
-               bind(assignments, 1), write(70, cell(76)), write(76, invalid),
-               write(73, equal(cell(70), result)), write(72, lit(1)))
+               bind(assignments, 1), write(72, lit(1)))
     task = nodes["ready"]["children"][0]["children"][0]["children"][0]
     require(task["usr"].endswith("@FI@_task"), "missing task guard")
-    # The void placement construction succeeds. A non-null task and a
+    # The void payload initialization succeeds. A non-null task and a
     # detached or already-satisfied state are outside this component.
     original = seq(check(67, 3), check(75, 1), check(77, 1),
                    code("assertion", equal(cell(76), pending)), write(76, result))
