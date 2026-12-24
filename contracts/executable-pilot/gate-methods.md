@@ -145,6 +145,31 @@ remain open. `conversion.json` records the two translations and their
 scope. The separate lifetime translation in `conversion.rt` has no MIR
 verdict. The Dev entry MIR project covers the gate component.
 
+### Checking the extracted conditional increment
+
+Use the toolkit with the borrowed conditional increment rule and repeat
+the original inspection. Check that `get_count`, `is_closed` and
+`try_enter` have extracted closures. In the same configured checkout run
+
+```sh
+python3 contracts/executable-pilot/gate_increment.py \
+    build/core-suite/dev-inspection build/core-suite/cmake-dev build/gate-increment
+```
+
+The checker reruns both getter checks. It uses the typed capacity guard
+to select the count and closure getters in the update's lifetime store.
+The imported count is at cell 12 and the engagement field at cell 36.
+Both translations must use those addresses before and after the call.
+
+Eight roots check both branches, the two complete stores after cleanup,
+the exact capacity condition, closed rejection, the word boundary and
+invalid inputs. Four negative tests remove the increment, bypass a base
+lifetime check or redirect one of the two observations. The full open
+case executes only in the model. `increment.json` records these results
+and the caller obligations. The emitted `increment.rt` has no MIR verdict.
+General source assurance still requires a live caller and a proof of the
+relation between C++ storage and the imported objects.
+
 ### Individual components
 
 Both output directories must be fresh. The positive command rechecks the
