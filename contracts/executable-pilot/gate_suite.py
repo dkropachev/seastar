@@ -88,7 +88,70 @@ def checked_files(component, project):
     return retained
 
 
-def main(inspection, output, *, components_only=False):
+def bind_lifetime(directory, report, *, roots, negatives, emitted, contract, revision):
+    """Keep a checked logical read separate from any source or MIR verdict."""
+    target = contract["target_id"]
+    entry = report["obligations"]
+    fingerprint = report["contract"]
+    if isinstance(fingerprint, dict):
+        require(fingerprint == contract, "different lifetime contract")
+        fingerprint = fingerprint["contract_fingerprint"]
+    require(report["outcome"] == "unproved" and report["source_acceptance"] is False
+            and report["mir"] == "unexamined" and entry["source_acceptance"] is False
+            and entry["language_entry_status"] == "unresolved" and entry["unresolved_obligations"],
+            "promoted lifetime verdict")
+    require(entry["function_id"] == target == report["projection"]["target"]
+            and contract["status"] == "ready" and fingerprint == contract["contract_fingerprint"]
+            and report["roots"] == list(roots) and set(report["negatives"]) == negatives,
+            "different lifetime method or incomplete checks")
+    require(sha(directory / "src/Lib.antt") == report["module_sha256"]
+            and sha(directory / emitted) == report["rattle_sha256"], "changed lifetime translation")
+    require(len(report["checks"]) == 2, "missing lifetime checks")
+    for name, check in zip(("antt.log", "kernel.log"), report["checks"], strict=True):
+        log = directory / name
+        require(check["status"] == "checked" and check["exit_code"] == 0 and check["log"] == str(log)
+                and sha(log) == check["log_sha256"], "changed lifetime check")
+    for name, check in report["negatives"].items():
+        require(check["theorem"] in roots and sha(directory / name / "antt.log") == check["log_sha256"]
+                and sha(directory / name / "src/Lib.antt") == check["module_sha256"], "changed negative check")
+    if "revision" in report:
+        current = report["revision"]
+        inputs = {**report["inputs"], **report["receipts"]}
+    else:
+        current = report["inputs"]["checkout"]["revision"]
+        inputs = report["inputs"]["files"]
+    require(current == revision and all(sha(path) == value for path, value in inputs.items()),
+            "different lifetime inputs")
+    return dict(target=target, contract=fingerprint, roots=len(roots), negatives=len(negatives),
+                unresolved=sorted({item["kind"] for item in entry["unresolved_obligations"]}),
+                source_acceptance=False, mir="unexamined")
+
+
+def lifetime_results(directory, baseline, contracts, record):
+    import gate_borrowed
+    import gate_conversion
+    import gate_increment
+    getters = directory / "getters"
+    selected = (
+        ("get_count", getters / "borrowed", "borrowed.json", gate_borrowed.ROOTS,
+         {"owner", "wrong_field", "initialized"}, "getter.rt"),
+        ("is_closed", getters, "conversion.json", gate_conversion.ROOTS,
+         {"value", "base", "storage"}, "conversion.rt"),
+        ("try_enter", directory, "increment.json", gate_increment.ROOTS,
+         {"lost_step", "dead_base", "wrong_count", "wrong_tag"}, "increment.rt"),
+    )
+    result = {}
+    for name, path, filename, roots, negatives, emitted in selected:
+        report = record(path / filename)
+        if name == "get_count":
+            require(report["inputs"]["checkout"] == baseline["inputs"], "different lifetime checkout")
+        target = baseline["programs"][name]["id"]
+        result[name] = bind_lifetime(path, report, roots=roots, negatives=negatives, emitted=emitted,
+                                     contract=contracts[target], revision=baseline["inputs"]["revision"])
+    return result
+
+
+def main(inspection, output, *, components_only=False, lifetime_context=None):
     require(output.is_relative_to(SOURCE / "build"), "expected a fresh source build directory")
     output.mkdir(parents=True)
     report = dict(status="running", outcome="unproved", source_acceptance=False, mir="unexamined",
@@ -114,8 +177,14 @@ def main(inspection, output, *, components_only=False):
         save()
 
     try:
-        positive = output / "methods"
-        stage("methods", lambda: methods.main(inspection, positive))
+        if lifetime_context is None:
+            positive = output / "methods"
+            stage("methods", lambda: methods.main(inspection, positive))
+        else:
+            import gate_increment
+            lifetime = output / "lifetime"
+            positive = lifetime / "getters/methods"
+            stage("lifetime", lambda: gate_increment.main(inspection, lifetime_context, lifetime))
         baseline = record(positive / "methods.json")
         require(baseline["outcome"] == "unproved" and baseline["source_acceptance"] is False
                 and baseline["profile"] == PROFILES[0] and baseline["checked_component_roots"] == list(methods.ROOTS),
@@ -126,6 +195,8 @@ def main(inspection, output, *, components_only=False):
                       native_scenarios=baseline["native"]["scenarios"],
                       wrapper_observations=baseline["native"]["wrappers"]["scenarios"],
                       pending=sum(c["status"] == "pending" for c in contracts.values()))
+        if lifetime_context is not None:
+            report["lifetime"] = lifetime_results(lifetime, baseline, contracts, record)
         stage("mutations", lambda: negative.main(positive, output / "negative"))
         report["program_mutations"] = len(negative.CASES) + len(negative.LOCAL_CASES)
         if not components_only:
@@ -146,6 +217,9 @@ def main(inspection, output, *, components_only=False):
             require(len(toolchains) == 1 and set(report["methods"]) == set(methods.METHODS),
                     "different proof environments or missing method")
             report["mir"] = "components_checked"
+        if lifetime_context is not None:
+            require(lifetime_results(lifetime, baseline, contracts, read) == report["lifetime"],
+                    "lifetime results changed during suite")
         profile, = read(inspection / "inventory.json")["profiles"]
         unit, = profile["translation_units"]
         require(methods.snapshot(inspection, unit) == baseline["inputs"] and
@@ -177,5 +251,7 @@ if __name__ == "__main__":
     parser.add_argument("inspection", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--components-only", action="store_true", help="omit the three MIR projects")
+    parser.add_argument("--lifetime-context", type=Path, help="also extract and check both getters and entry")
     args = parser.parse_args()
-    main(args.inspection.resolve(), args.output.resolve(), components_only=args.components_only)
+    main(args.inspection.resolve(), args.output.resolve(), components_only=args.components_only,
+         lifetime_context=args.lifetime_context.resolve() if args.lifetime_context else None)

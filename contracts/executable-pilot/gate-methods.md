@@ -41,6 +41,14 @@ completed components, receipt hashes, method locations, pending target
 count and unexamined profiles. A successful exit indicates the requested
 component checks passed. The aggregate outcome stays `unproved`.
 Interrupted or failed directories cannot be resumed as successful runs.
+Use `--lifetime-context build/core-suite/cmake-dev` with the borrowed
+conditional increment toolkit to include the three extracted methods
+in the same run. The runner repeats extraction against the original
+compilation database and checks the proof files, annotation bindings,
+negative cases and entry obligations before and after the MIR stages.
+The `lifetime` section records those three results separately. The MIR
+verdicts apply only to the five gate components.
+
 Use `--components-only` to omit all MIR builds. The separate negative MIR
 experiments below each need their own fresh directory.
 

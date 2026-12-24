@@ -28,7 +28,7 @@ class SuiteTests(unittest.TestCase):
                              observed=self.observation, optional_sha256="slot", annotation_locations={"id": {"line": 17}},
                              programs={"get_count": dict(id="id", program=["finish", 1, ["cell", ["literal", 16]],
                                                                           ["literal", 0]])})
-        self.contracts = {"id": dict(status="ready", contract_fingerprint="original", annotation_source={"line": 17})}
+        self.contracts = {"id": dict(target_id="id", status="ready", contract_fingerprint="original", annotation_source={"line": 17})}
         self.data = dict(projection=projection, read=dict(id="id", address=16))
         inputs = dict(self.inputs, profile="gnu++23-dev", projection=suite.digest(projection),
                       observation=suite.digest(self.observation), optional="slot", getter=suite.digest(self.data["read"]),
@@ -57,6 +57,42 @@ class SuiteTests(unittest.TestCase):
             self.join()
         with self.assertRaisesRegex(ValueError, "incomplete"):
             suite.checked_files(dict(outcome="proved", checks={}), self.root)
+
+    def test_lifetime_join_pins_logs_and_retains_open_obligations(self):
+        def file(name):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+            return suite.sha(path)
+
+        entry = dict(function_id="id", source_acceptance=False, language_entry_status="unresolved",
+                     unresolved_obligations=[dict(kind="owner")])
+        checks = [dict(status="checked", exit_code=0, log=str(self.root / name), log_sha256=file(name))
+                  for name in ("antt.log", "kernel.log")]
+        report = dict(outcome="unproved", source_acceptance=False, mir="unexamined", revision="fork",
+                      inputs={}, receipts={}, projection=dict(target="id"), obligations=entry,
+                      contract="original", roots=["read"], checks=checks,
+                      module_sha256=file("src/Lib.antt"), rattle_sha256=file("read.rt"),
+                      negatives={"bad": dict(theorem="read", log_sha256=file("bad/antt.log"),
+                                             module_sha256=file("bad/src/Lib.antt"))})
+
+        def verify():
+            return suite.bind_lifetime(self.root, report, roots=("read",), negatives={"bad"},
+                                       emitted="read.rt", contract=self.contracts["id"], revision="fork")
+
+        self.assertEqual(verify()["unresolved"], ["owner"])
+        for key, value in (("revision", "stale"), ("mir", "proved"), ("contract", "different"),
+                           ("source_acceptance", True), ("roots", []), ("negatives", {})):
+            with self.subTest(key=key), patch.dict(report, {key: value}), self.assertRaises(ValueError):
+                verify()
+        with patch.dict(entry, unresolved_obligations=[]), self.assertRaisesRegex(ValueError, "promoted"):
+            verify()
+        for name in ("kernel.log", "read.rt", "bad/src/Lib.antt", "bad/antt.log"):
+            with self.subTest(name=name):
+                (self.root / name).write_text("stale")
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    verify()
+                file(name)
 
     def test_incomplete_run_retains_failure_and_cannot_be_reused(self):
         output = self.root / "build/run"
