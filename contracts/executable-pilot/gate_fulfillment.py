@@ -169,6 +169,11 @@ def state_tags(projection, transfer):
     return tuple(transfer["constants"][n["usr"]] for n in (child(comparison, 1), child(result[-2], 0)))
 
 
+def access():
+    # Observation of engagement alone does not make the payload live.
+    return seq(*(code("assertion", equal(cell(i), lit(1))) for i in (56, 90, 89, 71)))
+
+
 def programs(projection, optional, install, transfer, consumer, baseline, view):
     """Model the selected owner-shard state locations, refusing continuation storage."""
     slot = receiver(projection, optional, install, view["conversion"]["path"])
@@ -176,10 +181,6 @@ def programs(projection, optional, install, transfer, consumer, baseline, view):
 
     def check(index, expected):
         return code("assertion", equal(cell(index), lit(expected)))
-
-    def access():
-        # Observation of engagement alone does not make the payload live.
-        return seq(check(56, 1), check(90, 1), check(89, 1), check(71, 1))
 
     def place(tag):
         # For void, the selected monostate move and initializer have empty
@@ -282,9 +283,21 @@ def evidence(output, lifetime):
     return binding
 
 
-def main(inspection, lifetime, output):
+def check_module(output, parent, text, roots, mutations):
     from gate_borrowed import reject
 
+    (output / "src").mkdir()
+    (output / "antt-project.json").write_bytes((parent / "antt-project.json").read_bytes())
+    source = output / "src/Lib.antt"
+    source.write_text(text)
+    checks = methods.check(output, roots)
+    negatives = {name: reject(output, source, name, old, new, theorem, term)
+                 for name, term, old, new, theorem in mutations}
+    return dict(module_sha256=methods.sha(source), roots=roots, checks=checks, negatives=negatives,
+                source_acceptance=False, outcome="unproved", mir="unexamined")
+
+
+def main(inspection, lifetime, output):
     output.mkdir(parents=True)
     profile, = read(inspection / "inventory.json")["profiles"]
     unit, = profile["translation_units"]
@@ -293,17 +306,10 @@ def main(inspection, lifetime, output):
     projection = capture(unit)
     (output / "fulfillment-source.json").write_text(json.dumps(projection, indent=2) + "\n")
     text, binding = derive(projection, lifetime)
-    (output / "src").mkdir()
-    (output / "antt-project.json").write_bytes((lifetime / "antt-project.json").read_bytes())
-    source = output / "src/Lib.antt"
-    source.write_text(text)
-    checks = methods.check(output, ROOTS)
-    negatives = {name: reject(output, source, name, old, new, theorem, term)
-                 for name, term, old, new, theorem in NEGATIVES}
+    checked = check_module(output, lifetime, text, ROOTS, NEGATIVES)
     require(methods.snapshot(inspection, unit) == initial and evidence(output, lifetime) == binding,
             "fulfillment inputs changed")
-    report = dict(binding=binding, module_sha256=methods.sha(source), roots=ROOTS, checks=checks,
-                  negatives=negatives, source_acceptance=False, outcome="unproved", mir="unexamined",
+    report = dict(binding=binding, **checked,
                   task_path="unproved", scope="Live exclusive owner-shard gate and valid same-type placement. "
                   "No scheduled task or interfering operation. A null state performs no write.")
     (output / "fulfillment.json").write_text(json.dumps(report, indent=2) + "\n")

@@ -141,13 +141,19 @@ def examine(profile, output, revision):
                     for before in range(n + 1) for first in range(2))
     expected.extend("async %d %d %d %d ok" % case for case in product(range(2), repeat=4))
     trace["async"] = run_fixture(asynchronous, unit, fixture, "async ", expected, build)
+    scheduled = output / "scheduled"
+    scheduled.mkdir()
+    expected = [f"handoff {n} {k} {moved} {fail} ok" for n in range(1, 17)
+                for k in range(n) for moved, fail in product(range(2), repeat=2)]
+    trace["scheduled"] = run_fixture(scheduled, unit, fixture.with_name("gate-schedule.cc"),
+                                     "handoff ", expected, build)
     probe.write(output / "native.json", trace)
     probe.validate_original(context, database, definition)
     for item in unit["dependencies"]:
         require(sha(SOURCE / item["path"]) == item["sha256"], "changed compiler input " + item["path"])
     require(clean_revision() == revision, "checkout changed during matrix")
     return dict(methods=methods, pending=pending, callers=callers, native_scenarios=trace["scenarios"],
-                async_scenarios=trace["async"]["scenarios"],
+                async_scenarios=trace["async"]["scenarios"], scheduled=trace["scheduled"]["scenarios"],
                 wrapper_observations=trace["wrappers"]["scenarios"],
                 inputs={str(p.relative_to(output)): sha(p) for p in output.rglob("*") if p.is_file()})
 
@@ -158,7 +164,7 @@ def recheck(output, row):
     context = json.loads((output / "context/context.json").read_text())
     probe.validate_original(context, output / "context/compile_commands.json", output / "profile.json")
     native_result = json.loads((output / "native.json").read_text())
-    for run in (native_result, native_result["wrappers"], native_result["async"]):
+    for run in (native_result, native_result["wrappers"], native_result["async"], native_result["scheduled"]):
         require(all(sha(p) == h for p, h in run["inputs"].items()), "changed native inputs")
     profile, = json.loads((output / "inventory.json").read_text())["profiles"]
     unit, = profile["translation_units"]
@@ -188,7 +194,7 @@ def main(output):
                     "canonical gate methods differ across profiles")
             result["profiles"][profile] = row
             print(profile, row["native_scenarios"], "lifecycle and", row["wrapper_observations"], "wrapper and",
-                  row["async_scenarios"], "future checks")
+                  row["async_scenarios"], "future and", row["scheduled"], "scheduling checks")
         for name, row in result["profiles"].items():
             recheck(output / name, row)
         require(clean_revision() == revision, "changed checkout")

@@ -125,7 +125,7 @@ class SuiteTests(unittest.TestCase):
                       outcome="unproved", mir="unexamined", source_acceptance=False, task_path="unproved")
 
         def verify():
-            return suite.bind_fulfillment(self.root, self.root, baseline, lambda _: report)
+            return suite.bind_stage(self.root, self.root, baseline, lambda _: report, signal, "fulfillment", "task_path")
 
         with (patch.object(signal, "evidence", return_value=binding),
               patch.object(suite, "sha", return_value="checked"), patch.object(suite, "check_logs") as logs):
@@ -136,6 +136,27 @@ class SuiteTests(unittest.TestCase):
                 with self.subTest(key=key), patch.dict(report, {key: value}), self.assertRaises(ValueError):
                     verify()
             with patch.dict(binding["methods"], leave="other"), self.assertRaisesRegex(ValueError, "evidence"):
+                verify()
+
+    def test_scheduling_cannot_claim_progress_or_reuse_another_revision(self):
+        import gate_schedule as schedule
+        baseline = dict(inputs=self.inputs, programs={"close": dict(id="a"), "leave": dict(id="b")})
+        binding = dict(revision="fork", methods=dict(close="a", leave="b"))
+        report = dict(binding=binding, module_sha256="checked", roots=list(schedule.ROOTS),
+                      negatives={n: dict(theorem=t) for n, *_, t in schedule.NEGATIVES},
+                      outcome="unproved", mir="unexamined", source_acceptance=False, progress="unproved")
+
+        def verify():
+            return suite.bind_stage(self.root, self.root, baseline, lambda _: report, schedule, "schedule", "progress")
+
+        with (patch.object(schedule, "evidence", return_value=binding), patch.object(suite, "sha", return_value="checked"),
+              patch.object(suite, "check_logs")):
+            self.assertEqual(verify()["progress"], "unproved")
+            for key, value in (("progress", "proved"), ("source_acceptance", True), ("roots", []),
+                               ("negatives", {}), ("module_sha256", "wrong")):
+                with self.subTest(key=key), patch.dict(report, {key: value}), self.assertRaises(ValueError):
+                    verify()
+            with patch.dict(binding, revision="stale"), self.assertRaisesRegex(ValueError, "schedule evidence"):
                 verify()
 
     def test_incomplete_run_retains_failure_and_cannot_be_reused(self):

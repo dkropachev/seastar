@@ -99,21 +99,20 @@ def check_logs(directory, report, roots):
                 and sha(directory / name / "src/Lib.antt") == check["module_sha256"], "changed negative check")
 
 
-def bind_fulfillment(directory, lifetime, baseline, record):
-    import gate_fulfillment as signal
-    report = record(directory / "fulfillment.json")
-    require(report["outcome"] == report["task_path"] == "unproved" and report["source_acceptance"] is False
-            and report["mir"] == "unexamined", "promoted fulfillment verdict")
-    binding = signal.evidence(directory, lifetime)
+def bind_stage(directory, lifetime, baseline, record, module, label, obligation):
+    report = record(directory / (label + ".json"))
+    require(report["outcome"] == report[obligation] == "unproved" and report["source_acceptance"] is False
+            and report["mir"] == "unexamined", f"promoted {label} verdict")
+    binding = module.evidence(directory, lifetime)
     require(binding == report["binding"] and binding["revision"] == baseline["inputs"]["revision"]
             and binding["methods"] == {n: baseline["programs"][n]["id"] for n in ("close", "leave")}
-            and sha(directory / "src/Lib.antt") == report["module_sha256"], "different fulfillment evidence")
-    require(report["roots"] == list(signal.ROOTS) and
+            and sha(directory / "src/Lib.antt") == report["module_sha256"], f"different {label} evidence")
+    require(report["roots"] == list(module.ROOTS) and
             {name: item["theorem"] for name, item in report["negatives"].items()}
-            == {name: theorem for name, *_, theorem in signal.NEGATIVES}, "missing fulfillment checks")
-    check_logs(directory, report, signal.ROOTS)
-    return dict(binding=binding, roots=len(signal.ROOTS), negatives=len(signal.NEGATIVES),
-                task_path="unproved", source_acceptance=False, mir="unexamined", outcome="unproved")
+            == {name: theorem for name, *_, theorem in module.NEGATIVES}, f"missing {label} checks")
+    check_logs(directory, report, module.ROOTS)
+    return dict(binding=binding, roots=len(module.ROOTS), negatives=len(module.NEGATIVES),
+                source_acceptance=False, mir="unexamined", outcome="unproved", **{obligation: "unproved"})
 
 
 def bind_lifetime(directory, report, *, roots, negatives, emitted, contract, revision):
@@ -224,10 +223,12 @@ def main(inspection, output, *, components_only=False, lifetime_context=None):
                       pending=sum(c["status"] == "pending" for c in contracts.values()))
         if lifetime_context is not None:
             import gate_fulfillment
+            import gate_schedule
             report["lifetime"] = lifetime_results(lifetime, baseline, contracts, record)
-            fulfillment = output / "fulfillment"
-            stage("fulfillment", lambda: gate_fulfillment.main(inspection, lifetime, fulfillment))
-            report["fulfillment"] = bind_fulfillment(fulfillment, lifetime, baseline, record)
+            extensions = (("fulfillment", gate_fulfillment, "task_path"), ("schedule", gate_schedule, "progress"))
+            for name, module, obligation in extensions:
+                stage(name, lambda m=module, d=output / name: m.main(inspection, lifetime, d))
+                report[name] = bind_stage(output / name, lifetime, baseline, record, module, name, obligation)
         stage("mutations", lambda: negative.main(positive, output / "negative"))
         report["program_mutations"] = len(negative.CASES) + len(negative.LOCAL_CASES)
         if not components_only:
@@ -251,8 +252,9 @@ def main(inspection, output, *, components_only=False, lifetime_context=None):
         if lifetime_context is not None:
             require(lifetime_results(lifetime, baseline, contracts, read) == report["lifetime"],
                     "lifetime results changed during suite")
-            require(bind_fulfillment(fulfillment, lifetime, baseline, read) == report["fulfillment"],
-                    "fulfillment results changed during suite")
+            for name, module, obligation in extensions:
+                require(bind_stage(output / name, lifetime, baseline, read, module, name, obligation) == report[name],
+                        f"{name} results changed during suite")
         profile, = read(inspection / "inventory.json")["profiles"]
         unit, = profile["translation_units"]
         require(methods.snapshot(inspection, unit) == baseline["inputs"] and
@@ -284,7 +286,7 @@ if __name__ == "__main__":
     parser.add_argument("inspection", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--components-only", action="store_true", help="omit the three MIR projects")
-    parser.add_argument("--lifetime-context", type=Path, help="check both getters, entry, the release prefix and task-free fulfillment")
+    parser.add_argument("--lifetime-context", type=Path, help="check both getters, entry, the release prefix, fulfillment and scheduling")
     args = parser.parse_args()
     main(args.inspection.resolve(), args.output.resolve(), components_only=args.components_only,
          lifetime_context=args.lifetime_context.resolve() if args.lifetime_context else None)

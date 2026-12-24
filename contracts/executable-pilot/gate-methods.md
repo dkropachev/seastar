@@ -48,7 +48,8 @@ compilation database and checks the proof files, annotation bindings,
 negative cases and entry obligations before and after the MIR stages.
 The `lifetime` section records those three results separately. The
 `fulfillment` section follows the final release through the task-free
-promise call. The MIR verdicts apply only to the five gate components.
+promise call. The `schedule` section checks a selected continuation on
+the owner shard. The MIR verdicts apply only to the five gate components.
 
 Use `--components-only` to omit all MIR builds. The separate negative MIR
 experiments below each need their own fresh directory.
@@ -78,7 +79,8 @@ address, undefined-behavior and vptr sanitizers with implicit optimization.
 The release profile uses RelWithDebInfo. For each build the checker matches
 the same five canonical methods, checks the typed capacity guard and
 runs 612 lifecycle cases, eight wrapper observations, 306 future move
-cases, 272 pending handle drops and 16 asynchronous cases against that build's static library.
+cases, 272 pending handle drops, 16 asynchronous cases and 544 scheduled
+callbacks against that build's static library.
 The programs abort on a mismatch even with `NDEBUG` defined.
 
 Lint reads an adjacent sidecar. The matrix temporarily installs the
@@ -236,6 +238,48 @@ writes and detachment. These claims assume valid same-type placement,
 a live gate on its owning shard and exclusive access. Task scheduling,
 general C++ caller lifetimes and translation to machine code remain
 unproved. This stage has no separate MIR verdict.
+
+### Following a pending future into the reactor
+
+The `schedule` stage reuses the task cutoff from the preceding check.
+The driver parses [the scheduling fixture](../core-suite/fixtures/gate-schedule.cc)
+with the Dev header flags and parses `src/core/reactor.cc` with its own
+original CMake command. It records both sets of dependencies and the
+selected definitions in `schedule/schedule-source.json`. The receipt in
+`schedule/schedule.json` binds those sources to the fulfillment proof,
+the generated program and both kernel checks.
+
+The fixture calls `then()` on the original or moved handle. After the
+remaining releases, it destroys the gate before yielding. A callback
+checks that it runs once on the original shard after destruction. The
+fixture also checks propagation of a callback exception. The six native
+builds cover every attachment point with one to sixteen initial entries
+and at least one outstanding entry.
+
+For the pending path, `future_base::schedule` detaches the handle, redirects
+the promise state to the continuation and installs its task. The last
+release writes the result and calls `make_ready<urgent::no>`. The checker
+follows the exchange of the task pointer with null, the normal scheduling
+call, queue insertion and the selected iteration of `run_tasks()`. It
+checks that the Dev shuffle and shard assertion bodies are empty.
+
+`GateSchedule.antt` checks nine claims. `task_caller` allows any prefix of
+matching releases before attachment and either handle. Every intermediate
+release preserves a pending state with no queued task. The final release
+queues one ready continuation. If the reactor selects it, the model checks
+removal, one wrapper invocation, disposal and rejection of another dispatch.
+Gate destruction may precede or follow dispatch. Thirteen altered programs
+exercise these checks. Cells 91 through 97 represent the task lifetime,
+state tag, tracked queue membership, current task, invocation count,
+temporary pointer and owner premise.
+
+The model assumes successful allocation of a fresh pending continuation,
+valid placement, an exclusive owner shard and a correct scheduling group.
+It tracks one task and assumes the queue operations work, unrelated tasks
+do not interfere, virtual dispatch reaches the selected final type and the
+wrapper returns. It does not establish scheduler progress, arbitrary callback
+behavior, exception propagation or the behavior of the linked executable.
+This stage has no separate MIR verdict.
 
 ### Individual components
 

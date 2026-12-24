@@ -84,7 +84,7 @@ def selected(c, tu, exercise, probe):
     return dict(methods=methods, constants=constants)
 
 
-def programs(projection, *, pending_tag=None):
+def programs(projection, *, pending_tag=None, scheduling=False):
     """Translate task-free consumption and, when selected, pending cleanup."""
     require(digest(projection) == PIN, "different future consumption projection")
     methods = projection["methods"]
@@ -162,6 +162,12 @@ def programs(projection, *, pending_tag=None):
 
     detached = seq(live(77), inactive(76), restrict(expr("negate", cell(75))), write(77, lit(0)))
     result = dict(get=get, promise=promise, future=future, detached=detached, local_state=inactive(74))
+    if scheduling:
+        # then() invalidates the state after redirecting its promise. The
+        # moved destination goes out of scope before the remaining releases.
+        return dict(original=detach_links(77, 75), moved=detach,
+                    moved_cleanup=seq(live(72), inactive(70), restrict(expr("negate", cell(66))),
+                                      write(72, lit(0))))
     if pending_tag is not None:
         guard, block = nodes["future_clear"][0]["children"]
         require(guard["children"][0]["children"][0]["usr"] == target["usr"]
