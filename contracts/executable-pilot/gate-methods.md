@@ -42,7 +42,7 @@ count and unexamined profiles. A successful exit indicates the requested
 component checks passed. The aggregate outcome stays `unproved`.
 Interrupted or failed directories cannot be resumed as successful runs.
 Use `--lifetime-context build/core-suite/cmake-dev` with the toolkit that
-supports borrowed release and close branches to include the three extracted methods
+supports borrowed release, close branches and local stack replay to include the three extracted methods
 in the same run. The runner repeats extraction against the original
 compilation database and checks the proof files, annotation bindings,
 negative cases and entry obligations before and after the MIR stages.
@@ -50,7 +50,9 @@ The `lifetime` section records those three results separately. The
 `fulfillment` section follows the final release through the task-free
 promise call. The `schedule` section checks a selected continuation on
 the owner shard. The `close` section joins the two extracted reads to the
-promise and continuation checks. The MIR verdicts apply only to the five
+promise and continuation checks. The `owner` and `storage` sections follow
+the local caller through the frontend and optimized LLVM modules.
+The MIR verdicts apply only to the five
 gate components.
 
 Use `--components-only` to omit all MIR builds. The separate negative MIR
@@ -336,6 +338,39 @@ control returns normally. The owner check is a logical precondition.
 Seastar performs no new runtime check. The compiler comparison covers
 one caller before optimization. General exclusivity, scheduler progress
 and executable correspondence remain open.
+
+### Local storage in optimized code
+
+The [stack replay](https://github.com/dkropachev/cpp-contracts/pull/102)
+runs on two pinned GNU C++23 Dev LLVM modules. The first comes from
+`gate-owner.cc` with the original header flags. The second uses the
+`future.cc` command from the promise move capture. The reached path
+contains six call frames including two invocations of the out-of-line
+move constructor. Both temporary objects die before `close()` returns.
+The promise initially points to the original future, then the destination
+future. Consumption clears the links before either handle dies.
+
+`storage/stack.json` contains the reached blocks, arguments, allocations
+and 118 events. The suite reconstructs these events and the proof module
+from the compiler output at the final join. The Python replay rejects
+unresolved calls, external writes, dead or out-of-bounds accesses,
+uninitialized loads and live pointers into ended allocations. The shard
+slot supplies the only external read. The vtable address remains opaque.
+
+`GateStorage.antt` checks ten claims over eight consecutive parts of the
+trace. It compares read values, count, engagement, state tags, owner ID
+and handle links with the expected states and the synchronous model.
+Each local allocation occupies a separate range of logical addresses.
+The generated checks require live destinations and prohibit remaining
+links from other live objects at each lifetime end. Nine program
+mutations change the count, state rebasing, engagement, attachment,
+notification, movement, detachment or final lifetime markers.
+
+These checks assume the reviewed record layout, the selected definitions
+at link time, a stable thread and the restricted LLVM interpretation.
+The kernels check the translated events. They do not validate compiler
+optimizations or prove that arbitrary C++ callers have exclusive access.
+The aggregate verdict remains `unproved`.
 
 ### Individual components
 

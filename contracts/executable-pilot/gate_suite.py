@@ -226,9 +226,11 @@ def main(inspection, output, *, components_only=False, lifetime_context=None):
             import gate_schedule
             import gate_close
             import gate_owner
+            import gate_storage
             report["lifetime"] = lifetime_results(lifetime, baseline, contracts, record)
             extensions = (("fulfillment", gate_fulfillment, "task_path"), ("schedule", gate_schedule, "progress"),
-                          ("close", gate_close, "placement"), ("owner", gate_owner, "exclusivity"))
+                          ("close", gate_close, "placement"), ("owner", gate_owner, "exclusivity"),
+                          ("storage", gate_storage, "correspondence"))
             for name, module, obligation in extensions:
                 stage(name, lambda m=module, d=output / name: m.main(inspection, lifetime, d))
                 report[name] = bind_stage(output / name, lifetime, baseline, record, module, name, obligation)
@@ -289,7 +291,7 @@ if __name__ == "__main__":
     parser.add_argument("inspection", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--components-only", action="store_true", help="omit the three MIR projects")
-    parser.add_argument("--lifetime-context", type=Path, help="check both getters, entry, close branches, release, fulfillment, scheduling and owner scope")
+    parser.add_argument("--lifetime-context", type=Path, help="check both getters, entry, close branches, release, fulfillment, scheduling, ownership and optimized storage")
     args = parser.parse_args()
     main(args.inspection.resolve(), args.output.resolve(), components_only=args.components_only,
          lifetime_context=args.lifetime_context.resolve() if args.lifetime_context else None)
