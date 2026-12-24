@@ -83,6 +83,41 @@ The checks compare the selected identities, commands, dependencies and
 artifacts. They leave all proof obligations open outside the Dev proof
 run. These finite executions give no source or executable proof.
 
+### Connecting the generic lifetime getter to the gate component
+
+Use the original GNU C++23 Dev checkout with the configured inspection,
+[cpp-contracts #91](https://github.com/dkropachev/cpp-contracts/pull/91)
+and [#96](https://github.com/dkropachev/cpp-contracts/pull/96).
+Run in the base image with the same AnTT tools and library.
+
+```sh
+python3 contracts/executable-pilot/gate_borrowed.py \
+    build/core-suite/dev-inspection build/core-suite/cmake-dev build/gate-borrowed
+```
+
+The command re-extracts the header with the original CMake command and
+requires the saved lifetime IR to match. It compares the canonical method,
+field, layout and Clang observation with the call inside `fresh_count`.
+Of the five gate methods, only `get_count` currently passes the general
+lifetime extractor. The generic lifetime model uses a block of four cells
+for the receiver and another for the selected field. The field value at
+cell 12 corresponds to the gate component's value at cell 16.
+
+Five AnTT roots check the full imported store after cleanup, agreement
+of both reads, five invalid metadata cases, the initialized automatic
+caller on its shard and refusal after destruction. The negative tests
+change the shard, the imported value and the field initialization bit.
+Each must fail at its designated theorem. The last test of the ended
+lifetime evaluates the model only. No C++ method runs on an expired object.
+
+`borrowed.json` retains the proof scope, source locations, unresolved
+entry obligations and kernel checks. The automatic caller assumes valid
+storage, the selected optional lifetime paths and synchronous execution.
+The proof leaves general caller aliasing, provenance, lifetime phase and
+the meaning of the owner predicate open. The additional `getter.rt` file
+records the generic Rattle translation. Its MIR remains unexamined.
+The separate direct getter MIR proof uses the gate component.
+
 ### Individual components
 
 Both output directories must be fresh. The positive command rechecks the
