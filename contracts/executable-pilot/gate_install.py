@@ -75,10 +75,14 @@ def optional(c, tu, context, exercise):
     create = select(construct, "create", "_Construct")
     ctor = select(create, "promise", "promise")
     select(ctor, "move", "move_it")
-    return dict(nodes=nodes, implicit=[cap.usr(n) for n in (outer, base, payload)])
+    engaged, = [x for x in visit(c, construct) if c.kind(x) == "CXXBoolLiteralExpr"]
+    destination, = [x for x in c.children(create) if c.kind(x) == "ParmDecl" and cap.signature(x).endswith(" *")]
+    return dict(nodes=nodes, implicit=[cap.usr(n) for n in (outer, base, payload)],
+                engagement=dict(value=c.integer(engaged), source=cap._source(engaged)),
+                destination=cap.usr(destination))
 
 
-PIN = "79d847d431511f3bbd595e278f0aef94b7474289b19b03ae450b1cb013526390"
+PIN = "d5914abba9f200ffc0112a930384487aabcdddd83933ed4fcfe4bd6bae05ea30"
 
 
 def program(projection, pending, invalid):

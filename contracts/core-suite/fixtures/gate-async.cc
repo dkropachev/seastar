@@ -1,4 +1,4 @@
-// Exercise real continuations on a single shard. Every future is consumed.
+// Exercise real continuations and pending handle destruction on a single shard.
 #include <seastar/core/app-template.hh>
 #include <seastar/core/coroutine.hh>
 #include <seastar/core/gate.hh>
@@ -128,7 +128,43 @@ static void move_at(unsigned count, unsigned before_move, bool destroy_first) {
     g.reset();
 }
 
+// Dropping a pending future detaches the promise. The final leave must
+// still drain the gate without writing to either destroyed handle.
+static void drop_at(unsigned count, unsigned before_drop, bool move_first) {
+    gate g;
+    for (unsigned i = 0; i < count; ++i) {
+        check(g.try_enter());
+    }
+    {
+        auto original = g.close();
+        for (unsigned i = 0; i < before_drop; ++i) {
+            check(!original.available());
+            g.leave();
+            --count;
+        }
+        check(count && !original.available());
+        if (move_first) {
+            auto moved = std::move(original);
+            check(!moved.available());
+        }
+    }
+    while (count) {
+        check(g.is_closed() && g.get_count() == count);
+        g.leave();
+        --count;
+    }
+    check(g.is_closed() && !g.try_enter() && g.get_count() == 0);
+}
+
 static future<> run_cases() {
+    for (unsigned n = 1; n <= 16; ++n) {
+        for (unsigned before = 0; before < n; ++before) {
+            for (bool moved : {false, true}) {
+                drop_at(n, before, moved);
+                std::printf("async drop %u %u %d ok\n", n, before, moved);
+            }
+        }
+    }
     for (unsigned n = 0; n <= 16; ++n) {
         for (unsigned before = 0; before <= n; ++before) {
             for (bool first : {false, true}) {

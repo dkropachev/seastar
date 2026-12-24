@@ -113,6 +113,28 @@ class SuiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different release evidence"):
             gate_release.receipt(report, baseline, self.contracts)
 
+    def test_fulfillment_retains_task_boundary_and_binds_both_callers(self):
+        import gate_fulfillment as signal
+        baseline = dict(inputs=self.inputs, programs={"close": dict(id="a"), "leave": dict(id="b")})
+        binding = dict(revision="fork", methods=dict(close="a", leave="b"))
+        report = dict(binding=binding, module_sha256="checked", roots=list(signal.ROOTS),
+                      negatives={n: dict(theorem=t) for n, *_, t in signal.NEGATIVES},
+                      outcome="unproved", mir="unexamined", source_acceptance=False, task_path="unproved")
+
+        def verify():
+            return suite.bind_fulfillment(self.root, self.root, baseline, lambda _: report)
+
+        with (patch.object(signal, "evidence", return_value=binding),
+              patch.object(suite, "sha", return_value="checked"), patch.object(suite, "check_logs") as logs):
+            self.assertEqual(verify()["task_path"], "unproved")
+            logs.assert_called_once_with(self.root, report, signal.ROOTS)
+            for key, value in (("binding", {}), ("mir", "proved"), ("outcome", "proved"), ("roots", []),
+                               ("source_acceptance", True), ("task_path", "checked"), ("negatives", {})):
+                with self.subTest(key=key), patch.dict(report, {key: value}), self.assertRaises(ValueError):
+                    verify()
+            with patch.dict(binding["methods"], leave="other"), self.assertRaisesRegex(ValueError, "evidence"):
+                verify()
+
     def test_incomplete_run_retains_failure_and_cannot_be_reused(self):
         output = self.root / "build/run"
         with patch.object(suite, "SOURCE", self.root), patch.object(suite.methods, "main",

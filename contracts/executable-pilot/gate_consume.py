@@ -84,8 +84,8 @@ def selected(c, tu, exercise, probe):
     return dict(methods=methods, constants=constants)
 
 
-def programs(projection):
-    """Translate the reviewed ready, successful, task-free path only."""
+def programs(projection, *, pending_tag=None):
+    """Translate task-free consumption and, when selected, pending cleanup."""
     require(digest(projection) == PIN, "different future consumption projection")
     methods = projection["methods"]
     nodes = {key: item["body"]["children"] for key, item in methods.items()}
@@ -126,8 +126,13 @@ def programs(projection):
     def live(slot):
         return code("pointer_guard", cell(slot))
 
-    detach = seq(live(71), live(72), live(66), live(67), live(68),
-                 *assignments, write(slots[target["usr"].split("@FI@")[-1]], lit(0)))
+    require(target["usr"].endswith("@FI@_promise") and exchange["children"][2]["children"][0]["kind"]
+            == "CXXNullPtrLiteralExpr", "different promise detachment")
+
+    def detach_links(handle, link):
+        return seq(live(71), live(handle), live(link), live(67), live(68), *assignments, write(link, lit(0)))
+
+    detach = detach_links(72, 66)
     available = either("tag_available")
     exceptional = compare(nodes["take"][1]["children"][0])
     consumed = constant(nodes["take"][2]["children"][1])
@@ -156,4 +161,23 @@ def programs(projection):
                    restrict(expr("negate", compare(predicate, tag))))
 
     detached = seq(live(77), inactive(76), restrict(expr("negate", cell(75))), write(77, lit(0)))
-    return dict(get=get, promise=promise, future=future, detached=detached, local_state=inactive(74))
+    result = dict(get=get, promise=promise, future=future, detached=detached, local_state=inactive(74))
+    if pending_tag is not None:
+        guard, block = nodes["future_clear"][0]["children"]
+        require(guard["children"][0]["children"][0]["usr"] == target["usr"]
+                and block["children"][0]["usr"] == methods["detach_base"]["usr"],
+                "different future destruction guard")
+
+        def pending(handle, link, tag, identity):
+            # No payload has been constructed. The state destructor checks
+            # for failure before future_base::clear detaches both pointers.
+            return seq(live(handle), restrict(equal(cell(tag), lit(pending_tag))),
+                       restrict(expr("negate", either("has_result", tag))),
+                       restrict(expr("negate", compare(predicate, tag))),
+                       code("assertion", equal(cell(67), lit(identity))),
+                       code("assertion", equal(cell(68), lit(identity))),
+                       code("assertion", equal(cell(link), lit(1))),
+                       detach_links(handle, link), write(handle, lit(0)))
+
+        result.update(drop_original=pending(77, 75, 76, 3), drop_moved=pending(72, 66, 70, 1))
+    return result

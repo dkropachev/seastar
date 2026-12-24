@@ -46,8 +46,9 @@ conditional increment toolkit to include the three extracted methods
 in the same run. The runner repeats extraction against the original
 compilation database and checks the proof files, annotation bindings,
 negative cases and entry obligations before and after the MIR stages.
-The `lifetime` section records those three results separately. The MIR
-verdicts apply only to the five gate components.
+The `lifetime` section records those three results separately. The
+`fulfillment` section follows the final release through the task-free
+promise call. The MIR verdicts apply only to the five gate components.
 
 Use `--components-only` to omit all MIR builds. The separate negative MIR
 experiments below each need their own fresh directory.
@@ -77,7 +78,7 @@ address, undefined-behavior and vptr sanitizers with implicit optimization.
 The release profile uses RelWithDebInfo. For each build the checker matches
 the same five canonical methods, checks the typed capacity guard and
 runs 612 lifecycle cases, eight wrapper observations, 306 future move
-cases and 16 asynchronous cases against that build's static library.
+cases, 272 pending handle drops and 16 asynchronous cases against that build's static library.
 The programs abort on a mismatch even with `NDEBUG` defined.
 
 Lint reads an adjacent sidecar. The matrix temporarily installs the
@@ -203,6 +204,35 @@ ignore the tag or claim success at the cutoff. The suite records the
 results under `lifetime.try_enter.release_prefix` separately from the
 eight entry claims. This prefix has no separate MIR result and does not
 count as a fourth extracted lifetime method.
+
+### Following the final release through the promise
+
+With `--lifetime-context`, the suite also writes
+`fulfillment/fulfillment-source.json` and `fulfillment/fulfillment.json`.
+The first records the configured calls from both `close()` and `leave()`.
+The second binds those calls to the release prefix, the generated program
+and both proof checks. The suite regenerates the program and checks the
+receipts again after the MIR builds.
+
+The Dev projection follows `operator->` through `__addressof` and both
+`_M_get` calls to the same union member used for placement construction.
+The promise occupies 32 bytes at offset 16 in this layout. Installation
+uses the literal assigned to `_M_engaged` after placement. Access checks
+engagement, storage lifetime, the active alternative and the promise base
+separately. The void setter replaces a pending state with a ready state
+in the promise, the original future or the moved future. A null `_state`
+leaves the store unchanged. When a task may own the destination, the
+model stops with status 7 before dereferencing it.
+
+`GateFulfillment.antt` checks 25 claims. `slot_caller` resumes the final
+release and checks both move and cleanup orders. `drop_caller` destroys
+an original or moved pending handle after any prefix leaving at least one
+entry. It checks that both links detach and the remaining releases drain
+the gate before destruction. Eleven mutations test the guards, result
+writes and detachment. These claims assume valid same-type placement,
+a live gate on its owning shard and exclusive access. Task scheduling,
+general C++ caller lifetimes and translation to machine code remain
+unproved. This stage has no separate MIR verdict.
 
 ### Individual components
 

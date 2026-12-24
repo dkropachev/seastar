@@ -135,8 +135,10 @@ def examine(profile, output, revision):
     asynchronous = output / "async"
     asynchronous.mkdir()
     fixture = SOURCE / "contracts/core-suite/fixtures/gate-async.cc"
-    expected = [f"async move {n} {before} {first} ok" for n in range(17)
-                for before in range(n + 1) for first in range(2)]
+    expected = [f"async drop {n} {before} {moved} ok" for n in range(1, 17)
+                for before in range(n) for moved in range(2)]
+    expected.extend(f"async move {n} {before} {first} ok" for n in range(17)
+                    for before in range(n + 1) for first in range(2))
     expected.extend("async %d %d %d %d ok" % case for case in product(range(2), repeat=4))
     trace["async"] = run_fixture(asynchronous, unit, fixture, "async ", expected, build)
     probe.write(output / "native.json", trace)
