@@ -400,3 +400,37 @@ signal, or replace the open release count with zero. The proof checks
 logical cells, including the original returned handle before the caller
 moves it. Caller movement, actual placement storage, runtime progress,
 cleanup and the native C++ executable have no MIR verdict here.
+
+## Configured compiler observation at maximum count
+
+Use the same Dev inspection and library. This separate command builds
+the component module again and retains a comparison with the original
+C++ caller in `gate-rollover.cc`.
+
+```sh
+python3 contracts/executable-pilot/gate_dev_caller.py \
+    build/core-suite/dev-inspection build/gate-dev-caller
+```
+
+Never execute the rollover loop. The checker emits pre-pass and optimized
+LLVM IR with the configured compiler, including the Dev definitions,
+GNU C++23, x86-64-v3 and `-O2`. It verifies the source calls, constructor
+and destructor paths, thread-local owner checks, field offsets, width
+and original clauses. Each compilation must reproduce the reviewed
+module and both must use the same dependency contents. The compiler
+observation is specific to this exact toolchain and build.
+
+The optimized return stores encode a successful entry, a false closed
+flag before and after it, an unsigned count of 18446744073709551615
+before entry and zero afterward. The signed spelling `-1` in the
+64-bit store denotes that maximum unsigned value. The checker reads all
+five stores and sends them to `configured_observation`, which compares
+them with the constructed prefix, both getters, entry result, owner and
+cleanup. Changing each observed value must independently fail the
+comparison. The source postcondition still uses mathematical addition.
+
+This is conditional counterevidence. Reading constant stores from a pinned
+compiler output is not a proof of Clang's optimization, the general C++
+object model, or execution of the loop. The Dev object is never linked
+or executed by this comparison. The separate finite native fixture runs
+as part of the component check.

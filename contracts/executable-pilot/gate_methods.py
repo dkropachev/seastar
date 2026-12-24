@@ -168,13 +168,13 @@ from native.Nat use mod-eq_of_lt, add-mod_right
     (src / "Lib.antt").write_text(imports + "\n".join([ALGEBRA.read_text(), terms, *proofs]))
 
 
-def check(output):
+def check(output, roots=ROOTS):
     cache = output / "cache"
     cache.mkdir()
     first = invoke([ANTT, "check", "src"], output, output / "antt.log", timeout=120,
                    environment={"ANTT_CACHE_DIR": str(cache)})
     require(first["status"] == "checked", "component elaboration failed, see antt.log")
-    show = [arg for root in ROOTS for arg in ("--show", "methods." + root)]
+    show = [arg for root in roots for arg in ("--show", "methods." + root)]
     log = output / "kernel.log"
     second = invoke([CORE, "--kernel", "both", "--allow-native-ext", "nat", *show, cache],
                     output, log, timeout=120)
@@ -182,7 +182,7 @@ def check(output):
     require(second["status"] == "checked" and lines[-1] == "passed" and
             [s for s in lines if s.startswith("kernel:")] == ["kernel: new", "kernel: proved"],
             "both kernels must pass")
-    for root in ROOTS:
+    for root in roots:
         index, = [i for i, line in enumerate(lines) if line.startswith(f'"methods.{root}" : ')]
         require(lines[index + 1].startswith("-- it rests on ") and lines[index + 1].endswith("axioms: none"),
                 "missing axiom census for " + root)
