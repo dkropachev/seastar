@@ -1,5 +1,5 @@
 abbrev SameCaller : (ℕ → ℕ) → (ℕ → ℕ) → Type 0
-SameCaller f m = (m 4 ≡ f 4) × (m 5 ≡ f 5) × (m 6 ≡ f 6) × (m 7 ≡ f 7)
+SameCaller f m = (m 4 ≡ f 4) × (m 5 ≡ f 5) × (m 6 ≡ f 6) × (m 7 ≡ f 7) × (m 90 ≡ f 90)
 
 abbrev Suspended : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → Type 0
 Suspended f m n = (m 0 ≡ 0) × (m 16 ≡ n) × (m 56 ≡ 1) ×

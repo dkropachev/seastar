@@ -61,6 +61,16 @@ LOCAL_CASES = (
     ("owner", "local_construct", "local_owner", "(input 0)", "(literal 0)"),
     ("initialization", "local_construct", "local_entry", "(write (literal 5) (literal 1))",
      "(write (literal 5) (literal 0))"),
+    ("unguarded", "local_destroy", "busy_cleanup", "(require (negate (cell (literal 16))))",
+     "(require (literal 1))"),
+    ("unchecked_closed", "closed_destroy", "busy_cleanup", "(require (negate (cell (literal 16))))",
+     "(require (literal 1))"),
+    ("missing_storage", "local_construct", "local_entry", "(write (literal 90) (literal 1))",
+     "(write (literal 90) (literal 0))"),
+    ("open_lifetime", "local_destroy", "empty_end", "(write (literal 90) (literal 0))",
+     "(write (literal 90) (literal 1))"),
+    ("closed_lifetime", "closed_destroy", "direct_empty", "(write (literal 90) (literal 0))",
+     "(write (literal 90) (literal 1))"),
     ("phase", "local_destroy", "empty_end", "(write (literal 4) (literal 4))",
      "(write (literal 4) (literal 3))"),
     ("accounting", "expected_count m result", "count_boundary",
@@ -100,13 +110,15 @@ def main(positive, output):
     getters = {}
     observe(Path(baseline["inspection"]), inspect_paths=lambda cap, paths: getters.update(inline_conversion(cap, paths)))
     lowered = programs(group, getters)
+    optional = json.loads((positive / "optional.json").read_text())
+    paths = baseline["observed"]["paths"]
     consumer = json.loads((positive / "consumer.json").read_text())
     transfer = json.loads((positive / "transfer.json").read_text())
     installation = json.loads((positive / "install.json").read_text())
     code = gate_transfer.programs(transfer, installation)
     cleanup = gate_consume.programs(consumer)
-    generate(output, lowered, local_program(scope), cleanup, code,
-             direct_programs(group, getters, code), local_program(scope, closed=cleanup))
+    generate(output, lowered, local_program(scope, optional, paths), cleanup, code,
+             direct_programs(group, getters, code), local_program(scope, optional, paths, closed=cleanup))
     source = output / "src/Lib.antt"
     require(sha(source) == baseline["module_sha256"] == sha(positive / "src/Lib.antt"),
             "missing positive program match")
@@ -145,10 +157,19 @@ def main(positive, output):
         reject(name, "cpp_" + name, target, old, new)
     for name, prefix, target, old, new in LOCAL_CASES:
         reject(name, prefix, target, old, new)
+    for name in ("initial", "reset", "destroy"):
+        corrupted = deepcopy(optional)
+        corrupted["literals"][name]["value"] = 1
+        try:
+            local_program(scope, corrupted, paths, closed=cleanup if name == "destroy" else None)
+        except ValueError as error:
+            require("different optional lifetime definitions" in str(error), "wrong optional refusal")
+        else:
+            raise ValueError("accepted different optional lifetime " + name)
     changed = deepcopy(scope)
     changed["cleanup"]["children"].pop()
     try:
-        local_program(changed)
+        local_program(changed, optional, paths)
     except IRError as exc:
         require("unreviewed automatic scope" in str(exc), "wrong caller projection failure")
     else:

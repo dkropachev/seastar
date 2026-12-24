@@ -32,6 +32,7 @@ def bind_methods(kind, report, data, baseline, contracts):
     if kind == "getter":
         require(inputs["projection"] == baseline["projection_sha256"]
                 and inputs["observation"] == digest(baseline["observed"])
+                and inputs["optional"] == baseline["optional_sha256"]
                 and inputs["getter"] == digest(data["read"]) and data["read"]["id"] == report["target"],
                 "different direct getter observation")
     else:
@@ -149,6 +150,9 @@ def main(inspection, output, *, components_only=False):
         require(methods.snapshot(inspection, unit) == baseline["inputs"] and
                 sha(__file__) == report["runner_sha256"], "source changed during suite")
         native = baseline["native"]
+        require(digest(read(positive / "optional.json")) == baseline["optional_sha256"]
+                and digest(read(positive / "caller.json")) == baseline["caller_sha256"],
+                "changed lifetime inputs")
         require(sha(positive / "src/Lib.antt") == baseline["module_sha256"]
                 and all(sha(path) == value for path, value in native["inputs"].items())
                 and sha(positive / "gate-lifecycle") == native["executable_sha256"]

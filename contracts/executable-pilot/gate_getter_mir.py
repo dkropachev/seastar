@@ -9,12 +9,12 @@ from cpp_contracts.lifetime import getter_mir
 from cpp_contracts.verification.check import ProofTools, implementation_identity
 from check_observe import ANTT, CORE, RATTLE, TARGETS, visit
 from gate_methods import (FIXTURE, IRClang, METHODS, PROJECTION, SOURCE, SourceContext,
-                          automatic, digest, local_program, read_source, require, sha, snapshot)
+                          automatic, digest, gate_optional, local_program, read_source, require, sha, snapshot)
 
 LOCK = Path("/environment/environment/toolchain.lock.json")
 
 
-def from_caller(unit):
+def from_caller(unit, optional, paths):
     """Translate the definition reached by the fixture's sole explicit member call."""
     clang = IRClang()
     context = SourceContext("/source", ("include", "contracts"))
@@ -22,8 +22,8 @@ def from_caller(unit):
         require(not tu.diagnostics(), "configured caller failed to parse cleanly")
         caller, = [node for node in clang.children(clang.getTranslationUnitCursor(tu.handle))
                    if clang.string(clang.getCursorUSR(node)) == "c:gate-lifecycle.cc@F@fresh_count#"]
-        scope = automatic.capture_automatic_getter(clang, tu, context, caller)
-        local_program(scope)
+        scope = automatic.capture_automatic_getter(clang, tu, context, caller, guarded_cleanup=True)
+        local_program(scope, optional, paths)
         call, = [node for node in visit(clang, caller) if clang.kind(node) == "CallExpr"
                  and clang.string(clang.getCursorUSR(clang.getCursorReferenced(node))) == METHODS["get_count"]]
         return getter_mir.capture_read(clang, tu, context,
@@ -41,7 +41,8 @@ def inputs(directory, tools):
     require(contracts["status"] == "passed" and
             contracts == json.loads((directory / "contracts.json").read_text()), "stale sidecar")
     contract, = [c for c in contracts["contracts"] if c["target_id"] == TARGETS["get_count"]]
-    read = from_caller(unit)
+    optional = gate_optional.capture(unit)
+    read = from_caller(unit, optional, observed["paths"])
     require(contract["status"] == "ready" and read["id"] == contract["target_id"]
             and read["address"] == 8 + observed["paths"]["count_offset"], "different getter")
     identity = tools.identity(json.loads(LOCK.read_text()))
@@ -50,7 +51,7 @@ def inputs(directory, tools):
             "different Rattle compiler")
     receipt.update(toolchain=digest(identity), lock=sha(LOCK), driver=sha(__file__),
                    verification=implementation_identity()["fingerprint"], profile=profile["id"],
-                   projection=digest(group), observation=digest(observed), getter=digest(read),
+                   optional=digest(optional), projection=digest(group), observation=digest(observed), getter=digest(read),
                    contract=contract["contract_fingerprint"], location=contract["annotation_source"])
     return receipt, group, read
 

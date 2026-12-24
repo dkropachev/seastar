@@ -140,13 +140,33 @@ call. `local_read` checks the original getter program on that store.
 ended lifetime and released storage. The negative runner also changes the
 owner, initialization flag, storage release and captured destructor.
 
-This local proof assumes that optional construction makes empty storage
-active, that the destructor checks the count and runs the empty Dev helper,
-and that cleanup of the disengaged optional ends storage without destroying
-a promise. These three effects assume no escape, callbacks or shard change.
-The scope does not establish those implementations or cover a gate received
-from another caller. The general entry, MIR and executable verdicts remain
-open.
+The [guarded cleanup rule](https://github.com/dkropachev/cpp-contracts/pull/91)
+checks the destructor of this complete automatic object. It follows
+the count guard and requires the selected nonvirtual helper to be
+empty. The `busy_cleanup` theorem checks both destructor paths on a
+nonzero count. They stop with incomplete status before any optional
+cleanup. The checker assigns no effect to the assertion failure handler.
+
+### Default construction and reset of the optional
+
+The compile-only `gate-optional.cc` selects the libstdc++ specializations
+used in this Dev profile. The checker connects the default constructors,
+the initialized empty union member and the engagement flag to the same
+base and field identities as the getter. It follows the selected payload
+destructor into `_M_reset`. The empty branch assigns false. The engaged
+branch clears the flag before destroying the stored promise. The
+constant-evaluation-only branch does not apply to these runtime calls.
+The selected union destructor has an empty body.
+
+The two field summaries use those definitions and retain the reviewed
+interpretation of implicit subobject ordering, valid placement storage
+and the absence of callbacks, escapes and shard changes. Logical cell 90
+tracks whether the union storage is live. Construction starts its
+lifetime, entries and releases preserve it, and both reset orders end
+it. The checker records the selected definitions in `optional.json` and
+checks the getter against that same projection. This rule covers a
+complete automatic gate. Dynamic deletion through a base pointer and
+general C++ lifetime correspondence remain open.
 
 ## Checking the count getter against generated MIR
 

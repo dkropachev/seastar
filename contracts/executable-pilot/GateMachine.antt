@@ -54,7 +54,7 @@ still_pending f m n p =
           ap (λ t. resume_release (put (exec enter_cont (opened_store m t)) 4 (m 4))) p.2 in
     subst (λ g. Suspended f g n) (sym done)
       (refl, p.1, p.2, p.3, p.4, p.5, p.6, p.7, p.8, p.9, p.10, p.11, p.12, p.13, p.14, p.15,
-       (p.16.0, p.16.1, p.16.2, p.16.3))
+       (p.16.0, p.16.1, p.16.2, p.16.3, p.16.4))
 
 -- Follow the fixture loop. A rejection precedes every release, including
 -- a final rejection and readiness check when no release remains.
@@ -111,7 +111,7 @@ released_open m s n p lt =
           expose (control m 0) 16 (suc n) p.0 ∙ expose (put (control m 0) 16 (suc n)) 56 0 p.1 in
     let step = ap resume_release (ap (exec cpp_leave) prepared ∙ leave_open m n lt) in
     subst (λ g. OpenAt g s n × (g 0 ≡ 0)) (sym step)
-       ((refl, refl, p.2, p.3, p.4, p.5), refl)
+       ((refl, refl, p.2, p.3, p.4, p.5, p.6), refl)
 
 abbrev preclose : ℕ → (ℕ → ℕ) → (ℕ → ℕ)
 preclose zero m = m

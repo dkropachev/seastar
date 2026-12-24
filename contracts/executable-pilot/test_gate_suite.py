@@ -25,13 +25,13 @@ class SuiteTests(unittest.TestCase):
         self.observation = dict(offset=8)
         projection = {"methods": ["get_count"]}
         self.baseline = dict(inputs=self.inputs, profile="gnu++23-dev", projection_sha256=suite.digest(projection),
-                             observed=self.observation, annotation_locations={"id": {"line": 17}},
+                             observed=self.observation, optional_sha256="slot", annotation_locations={"id": {"line": 17}},
                              programs={"get_count": dict(id="id", program=["finish", 1, ["cell", ["literal", 16]],
                                                                           ["literal", 0]])})
         self.contracts = {"id": dict(status="ready", contract_fingerprint="original", annotation_source={"line": 17})}
         self.data = dict(projection=projection, read=dict(id="id", address=16))
         inputs = dict(self.inputs, profile="gnu++23-dev", projection=suite.digest(projection),
-                      observation=suite.digest(self.observation), getter=suite.digest(self.data["read"]),
+                      observation=suite.digest(self.observation), optional="slot", getter=suite.digest(self.data["read"]),
                       contract="original", location={"line": 17})
         self.report = dict(source_acceptance=False, outcome="unproved", fingerprint=suite.digest(self.data),
                            inputs=inputs, target="id")
@@ -41,7 +41,7 @@ class SuiteTests(unittest.TestCase):
 
     def test_refuse_different_checkout_or_method(self):
         self.assertEqual(self.join()["get_count"]["id"], "id")
-        for key in ("revision", "implementation", "projection", "observation", "location", "contract", "getter"):
+        for key in ("revision", "implementation", "projection", "observation", "optional", "location", "contract", "getter"):
             with self.subTest(key=key), patch.dict(self.report["inputs"], {key: "changed"}):
                 with self.assertRaises(ValueError):
                     self.join()

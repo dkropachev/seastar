@@ -21,6 +21,7 @@ from gate_paths import inline_conversion
 import gate_consume
 import gate_transfer
 import gate_install
+import gate_optional
 import gate_revision
 from check_accounting import capacity_guard, contract as accounting_contract
 
@@ -38,12 +39,12 @@ METHODS = {name: OWNER + "@F@" + name + suffix for name, suffix in (
     ("get_count", "#1"), ("is_closed", "#1"), ("try_enter", "#"), ("leave", "#"), ("close", "#"))}
 PROJECTION = "608418f1f2ca0ec14953fb6b4c44924b6280cb5f1f00626e38a22993de74a7cb"
 FIXTURE = HERE.parent / "core-suite/fixtures/gate-lifecycle.cc"
-SCOPE = "3e2a7e1e51e65f467da0395a77c75113b5eaf81a98c61ab3457682616839e0f0"
+SCOPE = "d5b9cd01b512eb3b27aec21cd70cd7678b1c25e3486a00dde416804682da20c0"
 ROOTS = ("read_count", "read_closed", "enter_open", "enter_closed", "leave_open",
          "leave_waiting", "leave_last", "close_empty", "close_busy", "close_once", "drain_all",
          "local_entry", "local_owner", "local_read", "local_return",
          "register_open", "open_prefix", "count_boundary", "constructed_boundary", "empty_end",
-         "boundary_cleanup", "open_capacity", "closed_accounting", "open_guard", "allowed_open",
+         "boundary_cleanup", "busy_cleanup", "open_capacity", "closed_accounting", "open_guard", "allowed_open",
          "allowed_closed", "capacity_limits", "guarded_prefix", "direct_empty", "direct_busy", "direct_partial",
          "direct_final", "direct_drain",
          "direct_repeat", "direct_open", "constructed_drain", "drained_owner") + gate_consume.ROOTS + gate_transfer.ROOTS
@@ -107,7 +108,7 @@ def read_caller(unit, group):
         caller, = [node for node in clang.children(clang.getTranslationUnitCursor(tu.handle))
                    if clang.string(clang.getCursorUSR(node)) == "c:gate-lifecycle.cc@F@fresh_count#"]
         scope = automatic.capture_automatic_getter(
-            clang, tu, SourceContext("/source", ("include", "contracts")), caller)
+            clang, tu, SourceContext("/source", ("include", "contracts")), caller, guarded_cleanup=True)
         exercise, = [node for node in clang.children(clang.getTranslationUnitCursor(tu.handle))
                      if clang.string(clang.getCursorSpelling(node)) == "exercise"]
         context = SourceContext("/source", ("include", "contracts"))
@@ -119,25 +120,14 @@ def read_caller(unit, group):
     return scope, transfer, installation
 
 
-def local_program(scope, *, closed=None):
-    vacant = expr("negate", cell(56))
+def local_program(scope, optional, paths, *, closed=None):
+    begin, end = gate_optional.programs(optional, scope, paths, closed=closed)
     effects = {
         "96e14d25a633d2de05328d86311737d482f0e9911851de8d1c1b71bc0899d8d2": member.Summary(
-            "default optional activates empty storage and clears the engagement tag",
-            write(56, lit(0)), "construct-field"),
-        "436e7599bd4185a1488700f435a31a8fcff007056dfc45c31ccdde2e8fa71d5c": member.Summary(
-            "complete gate destruction checks zero count and calls the empty Dev helper",
-            code("assertion", expr("negate", cell(16))), "destructor-body"),
+            "configured optional constructor chain with valid placement storage", begin, "construct-field"),
         DESTROY_OPTIONAL: member.Summary(
-            "disengaged optional cleanup ends empty storage without invoking promise destruction",
-            code("require", vacant), "destroy-field"),
+            "configured runtime reset with valid storage and implicit destructor routing", end, "destroy-field"),
     }
-    if closed is not None:
-        effects[DESTROY_OPTIONAL] = member.Summary(
-            "engaged optional destroys the promise-local state and then the promise base",
-            seq(code("require", cell(56)), code("require", cell(89)),
-                write(56, lit(0)), write(89, lit(0)), closed["local_state"], closed["promise"]),
-            "destroy-field")
     return automatic.lower_automatic_getter(scope, reviewed_digest=SCOPE, summaries=effects)
 
 
@@ -154,6 +144,10 @@ def generate(output, lowered, local, consumer, transfer, direct, closed):
     for name in ("construct", "destroy", "program"):
         terms += f"\nabbrev local_{name} : Code\nlocal_{name} = {serialize(local[name])}"
     require(local["construct"] == closed["construct"], "different gate construction")
+    closed_tail = closed["destroy"][2][2]
+    require(closed["destroy"] == seq(write(4, lit(3)), code("require", expr("negate", cell(16))), closed_tail),
+            "expected the derived count guard before closed cleanup")
+    terms += f"\nabbrev closed_tail : Code\nclosed_tail = {serialize(closed_tail)}"
     terms += f"\nabbrev closed_destroy : Code\nclosed_destroy = {serialize(closed['destroy'])}"
     for name, term in consumer.items():
         terms += f"\nabbrev consume_{name} : Code\nconsume_{name} = {serialize(term)}"
@@ -277,7 +271,7 @@ def snapshot(directory, unit):
              directory / "summary.json", ANTT, CORE, HERE / "configured_getters.py", HERE / "gate_paths.py",
              HERE / "check_observe.py", HERE / "check_accounting.py", Path(gate_consume.__file__),
              gate_consume.PROBE, gate_consume.PROOF, Path(gate_transfer.__file__), TRANSFER_PROOF,
-             Path(gate_install.__file__), Path(gate_revision.__file__), PENDING_VIEW, PENDING_PROOF,
+             Path(gate_install.__file__), Path(gate_revision.__file__), gate_optional.PROBE, Path(gate_optional.__file__), PENDING_VIEW, PENDING_PROOF,
              DRAIN_PROOF, HARNESS]
     return dict(**checkout, implementation=implementation_identity()["fingerprint"],
                 antt_library_sha256=PINS[LIB],
@@ -312,13 +306,21 @@ def main(directory, output):
     (output / "install.json").write_text(json.dumps(installation, indent=2))
     (output / "transfer.json").write_text(json.dumps(transfer, indent=2))
     transfer_code = gate_transfer.programs(transfer, installation)
-    local = local_program(scope)
+    identities = {item["target_id"] for item in contracts["contracts"]}
+    selected = scope["guarded_cleanup"]
+    require({selected["destructor_id"], selected["definition"]["id"]} <= identities,
+            "fixture destructor and helper must resolve in the configured inventory")
+    optional = gate_optional.capture(unit)
+    (output / "optional.json").write_text(json.dumps(optional, indent=2))
+    local = local_program(scope, optional, observation["paths"])
+    require([a["role"] for a in local["assumptions"]] == ["construct-field", "destroy-field"],
+            "unexpected automatic caller assumption")
     (output / "caller.json").write_text(json.dumps(scope, indent=2))
     consumer = gate_consume.capture(unit)
     (output / "consumer.json").write_text(json.dumps(consumer, indent=2))
     consumer_code = gate_consume.programs(consumer)
     direct = direct_programs(group, getters, transfer_code)
-    closed = local_program(scope, closed=consumer_code)
+    closed = local_program(scope, optional, observation["paths"], closed=consumer_code)
     generate(output, lowered, local, consumer_code, transfer_code, direct, closed)
     module = output / "src/Lib.antt"
     generated = sha(module)
@@ -328,7 +330,7 @@ def main(directory, output):
     require(gate_install.implementation() == installation["implementation"], "changed out-of-line move inputs")
     report = dict(inspection=str(directory), profile=profile["id"], inputs=before, annotation_locations=ready,
                   projection_sha256=digest(group), programs=lowered, observed=observation,
-                  caller=local, caller_sha256=digest(scope),
+                  caller=local, caller_sha256=digest(scope), optional_sha256=digest(optional),
                   accounting=dict(clauses=accounting["clauses"], guard=guard,
                                   component="Open entry needs space. Closed entry rejects at every count.",
                                   premises=local["assumptions"], source_acceptance=False),
