@@ -177,14 +177,14 @@ def programs(projection, optional, install, transfer, consumer, baseline, view):
     def check(index, expected):
         return code("assertion", equal(cell(index), lit(expected)))
 
-    def place(tag):
+    def fulfill(tag):
         # For void, the selected monostate move and initializer have empty
-        # bodies. State replacement writes the constructor's discriminant.
+        # bodies. The setter then writes the result tag in place.
         return seq(check(tag, pending), write(tag, lit(result)))
 
-    local = seq(check(67, 0), place(74))
-    original = seq(check(67, 3), check(75, 1), check(77, 1), place(76))
-    moved = seq(check(68, 1), check(67, 1), check(66, 1), check(72, 1), place(70), write(73, lit(1)))
+    local = seq(check(67, 0), fulfill(74))
+    original = seq(check(67, 3), check(75, 1), check(77, 1), fulfill(76))
+    moved = seq(check(68, 1), check(67, 1), check(66, 1), check(72, 1), fulfill(70), write(73, lit(1)))
     select = code("branch", equal(cell(68), lit(2)), local,
                   code("branch", equal(cell(68), lit(3)), original, moved))
     # A task may have redirected _state into a continuation. Stop before
@@ -305,7 +305,7 @@ def main(inspection, lifetime, output):
     require(methods.snapshot(inspection, unit) == initial and evidence(output, lifetime) == binding,
             "fulfillment inputs changed")
     report = dict(binding=binding, **checked,
-                  task_path="unproved", scope="Live exclusive owner-shard gate and valid same-type placement. "
+                  task_path="unproved", scope="Live exclusive owner-shard gate and valid optional storage. "
                   "No scheduled task or interfering operation. A null state performs no write.")
     (output / "fulfillment.json").write_text(json.dumps(report, indent=2) + "\n")
     print("Checked optional access, task-free signal and detached drain. Task execution remains unproved.")

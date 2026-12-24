@@ -42,7 +42,9 @@ count and unexamined profiles. A successful exit indicates the requested
 component checks passed. The aggregate outcome stays `unproved`.
 Interrupted or failed directories cannot be resumed as successful runs.
 Use `--lifetime-context build/core-suite/cmake-dev` with the toolkit that
-supports borrowed release, close branches and local stack replay to include the three extracted methods
+supports borrowed release, close branches, local stack replay and
+[constructor order](https://github.com/dkropachev/cpp-contracts/pull/104)
+to include the three extracted methods
 in the same run. The runner repeats extraction against the original
 compilation database and checks the proof files, annotation bindings,
 negative cases and entry obligations before and after the MIR stages.
@@ -52,8 +54,8 @@ promise call. The `schedule` section checks a selected continuation on
 the owner shard. The `close` section joins the two extracted reads to the
 promise and continuation checks. The `owner` and `storage` sections follow
 the local caller through the frontend and optimized LLVM modules.
-The MIR verdicts apply only to the five
-gate components.
+The `order` section checks the state member conversions and the pointer
+stores in this caller. The MIR verdicts apply only to the five gate components.
 
 Use `--components-only` to omit all MIR builds. The separate negative MIR
 experiments below each need their own fresh directory.
@@ -229,8 +231,8 @@ The Dev projection follows `operator->` through `__addressof` and both
 The promise occupies 32 bytes at offset 16 in this layout. Installation
 uses the literal assigned to `_M_engaged` after placement. Access checks
 engagement, storage lifetime, the active alternative and the promise base
-separately. The void setter replaces a pending state with a ready state
-in the promise, the original future or the moved future. A null `_state`
+separately. The void setter initializes the payload in place and then sets
+the result tag in the promise, original future or moved future. A null `_state`
 leaves the store unchanged. When a task may own the destination, the
 model stops with status 7 before dereferencing it.
 
@@ -239,7 +241,7 @@ release and checks both move and cleanup orders. `drop_caller` destroys
 an original or moved pending handle after any prefix leaving at least one
 entry. It checks that both links detach and the remaining releases drain
 the gate before destruction. Eleven mutations test the guards, result
-writes and detachment. These claims assume valid same-type placement,
+writes and detachment. These claims assume valid optional storage,
 a live gate on its owning shard and exclusive access. Task scheduling,
 general C++ caller lifetimes and translation to machine code remain
 unproved. This stage has no separate MIR verdict.
@@ -351,7 +353,7 @@ The promise initially points to the original future, then the destination
 future. Consumption clears the links before either handle dies.
 
 `storage/stack.json` contains the reached blocks, arguments, allocations
-and 118 events. The suite reconstructs these events and the proof module
+and 119 events. The suite reconstructs these events and the proof module
 from the compiler output at the final join. The Python replay rejects
 unresolved calls, external writes, dead or out-of-bounds accesses,
 uninitialized loads and live pointers into ended allocations. The shard
@@ -371,6 +373,29 @@ at link time, a stable thread and the restricted LLVM interpretation.
 The kernels check the translated events. They do not validate compiler
 optimizations or prove that arbitrary C++ callers have exclusive access.
 The aggregate verdict remains `unproved`.
+
+### State construction and binding order
+
+The fork changes `future.hh`. The promise constructor and the two future
+constructors used here bind the state pointer in the constructor body.
+A promise move assigns the live local state before saving its base address.
+Fulfillment constructs the payload in the existing state. If construction
+throws, the setter records the exception. The gate's runtime count and
+open-entry capacity contract stay unchanged.
+
+`gate_order.py` captures the instantiated Clang JSON AST for the Dev owner
+fixture. It checks the four definitions against the header digest and byte
+ranges selected by the transfer and installation checks. The constructor
+checks use Clang's semantic initialization order. The move check tracks
+whether the saved pointer still names the current base subobject.
+
+`GateOrder.antt` checks those four obligations and the tags at all seven
+stores of state pointers on the optimized path. These include two temporary
+links to the source of a promise move. Five negative checks remove a
+construction step, replace a saved base or drop a tag initialization.
+The AST checks and optimized replay each depend on the selected definitions
+and translation. They leave general lifetime and source correspondence
+unproved.
 
 ### Individual components
 
@@ -684,8 +709,8 @@ in `install.json`, and checks the out-of-line inputs again after the run.
 
 Each modeled base move copies the three pointer fields in source order and
 clears the source task and state. The selected path requires a null future and
-a pointer to the source's local state. The typed move then rebases the pointer
-before moving the state tag. Logical cells 78 through 82 describe the first
+a pointer to the source's local state. The typed move assigns the local state
+before rebinding the pointer to its base subobject. Logical cells 78 through 82 describe the first
 temporary, 83 through 87 describe the second and 88 and 89 represent optional
 engagement during installation. `installed_promise` checks the destination
 and both detached source states after reverse cleanup. Mutations exercise
