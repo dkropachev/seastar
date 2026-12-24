@@ -244,7 +244,7 @@ def read_source(directory, profile, unit, *, inspect_entry=None):
     return group, observed, getters
 
 
-def run_fixture(output, unit, fixture, prefix, expected, build):
+def run_fixture(output, unit, fixture, prefix, expected, build, *, shards=1):
     """Compile with the configured header flags and link the matching static library."""
     dry_run = subprocess.check_output(["ninja", "-n", "seastar"], cwd=build, text=True,
                                       env=dict(os.environ, LC_ALL="C"), timeout=60)
@@ -262,7 +262,7 @@ def run_fixture(output, unit, fixture, prefix, expected, build):
     require(unit["arguments"][-2:] == ["-x", "c++"], "unexpected configured frontend")
     compiler = ["/usr/local/bin/clang++", *unit["arguments"][:-2], str(fixture), "-o", str(executable), *libs]
     subprocess.run(compiler, cwd=build, env=environment, check=True, timeout=180)
-    argv = [str(executable), "-c1", "-m128M", "--overprovisioned", "--reactor-backend", "epoll",
+    argv = [str(executable), f"-c{shards}", f"-m{128 * shards}M", "--overprovisioned", "--reactor-backend", "epoll",
             "--no-handle-interrupt"]
     with (output / "native.log").open("w") as log:
         subprocess.run(argv, cwd=output, env=environment, check=True, stdout=log,

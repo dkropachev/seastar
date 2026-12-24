@@ -81,8 +81,9 @@ address, undefined-behavior and vptr sanitizers with implicit optimization.
 The release profile uses RelWithDebInfo. For each build the checker matches
 the same five canonical methods, checks the typed capacity guard and
 runs 612 lifecycle cases, eight wrapper observations, 306 future move
-cases, 272 pending handle drops, 16 asynchronous cases and 544 scheduled
-callbacks against that build's static library.
+cases, 272 pending handle drops, 16 asynchronous cases, 544 scheduled
+callbacks and 32 owner checks against that build's static library. The
+owner fixture creates a separate local gate on each of two shards.
 The programs abort on a mismatch even with `NDEBUG` defined.
 
 Lint reads an adjacent sidecar. The matrix temporarily installs the
@@ -309,6 +310,32 @@ establish the placement and aliasing premises, the assertion handler's
 runtime behavior, arbitrary C++ caller lifetimes or scheduler progress.
 The ordinary lifetime extractor still reports three complete methods.
 The close composition has no separate MIR verdict.
+
+### A synchronous caller on the owner shard
+
+With `--lifetime-context`, the suite checks `gate-owner.cc` against the
+[automatic receiver capture](https://github.com/dkropachev/cpp-contracts/pull/101).
+Clang resolves all nine uses of the local gate to the five reviewed methods.
+The checker compares the constructor and destructor with the original
+automatic getter, then checks the ownership resource and each method's
+`on_owner_shard(self)` precondition. In the configured static build, both
+the reader and the assignment in `smp::allocate_reactor` refer to the same
+thread-local variable. The suite saves both captures, frontend LLVM,
+compiler dependencies and the check receipt under `owner/`.
+
+The pinned frontend module uses one gate allocation throughout. The
+normal path moves the ready future, consumes it and destroys the two
+handles before the gate. Nine claims in `GateOwner.antt` check the owner
+condition, the observations and cleanup in that order. The borrowed
+getter rejects the ended lifetime. Ten mutations change the shard read,
+remove parts of the guard or skip operations in the caller.
+
+This model assumes the thread has run reactor initialization, the shard
+slot stays stable, callees do not leak aliases, placement succeeds and
+control returns normally. The owner check is a logical precondition.
+Seastar performs no new runtime check. The compiler comparison covers
+one caller before optimization. General exclusivity, scheduler progress
+and executable correspondence remain open.
 
 ### Individual components
 
