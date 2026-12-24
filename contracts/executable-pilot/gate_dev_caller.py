@@ -1,6 +1,6 @@
 """Compare the Dev compiler's returned observation with the gate boundary theorem.
 
-This only emits LLVM IR. The rollover fixture is never linked or executed.
+The rollover fixture is compiled only. It is never linked or executed.
 """
 
 import argparse
@@ -28,12 +28,17 @@ def compile_ir(output, unit, name, flags, expected):
                "-o", str(ir), str(CALLER)]
     subprocess.run(command, check=True, timeout=120)
     require(sha(ir) == expected, "different configured " + name + " module")
+    dependencies = checked_dependencies(dep, ir)
+    return dict(command=command, ir=str(ir), ir_sha256=expected, dependencies=dependencies,
+                depfile=str(dep), depfile_sha256=sha(dep))
+
+
+def checked_dependencies(dep, artifact):
     target, *paths = dep.read_text().replace(chr(92) + "\n", " ").split()
-    require(target == str(ir) + ":" and paths[0] == str(CALLER) and str(HARNESS) in paths
+    require(target == str(artifact) + ":" and paths[0] == str(CALLER) and str(HARNESS) in paths
             and "/source/include/seastar/core/gate.hh" in paths and "/source/include/seastar/core/shard_id.hh" in paths
             and all(Path(p).is_absolute() for p in paths), "incomplete configured dependencies")
-    return dict(command=command, ir=str(ir), ir_sha256=expected, dependencies={p: sha(p) for p in paths},
-                depfile=str(dep), depfile_sha256=sha(dep))
+    return {p: sha(p) for p in paths}
 
 
 def returned(text, paths):

@@ -442,3 +442,45 @@ closed receiver, `closed_accounting` checks rejection and unchanged count
 without a capacity premise. A regression weakens the open bound to
 `n < 2^64` and requires the corresponding theorem to fail. This analysis
 leaves the contract and the choice of overflow policy unchanged.
+
+## The configured observer and a complete drain sequence
+
+Use the same C++23 Dev environment and a fresh output directory. This
+command includes the configured compiler observation above.
+
+```sh
+python3 contracts/executable-pilot/gate_dev_machine.py \
+    build/core-suite/dev-inspection build/gate-dev-machine
+```
+
+The checker also compiles the caller to a relocatable object. It never
+links the object or executes the rollover loop. It compares the compiler
+inputs with both IR passes and checks the location, size and contents of
+the observer against the instruction trace in `Observe.antt`. The earlier
+standalone caller has different code. Only the observer's 50 bytes are
+shared. The two kernels check the instruction trace and the generated
+gate operations in one project.
+
+For each representable count and either engagement tag, `Matches` ties
+the modeled loads, result and four snapshots to the getters and the entry
+program on the same logical store. The instruction trace also fixes the
+write to the count on the open path. `machine_boundary` uses the automatic
+receiver from the configured compiler comparison.
+
+For any `n + k` representable entries, `constructed_rejection` releases
+`k` entries before close. It then moves the returned handle and checks the
+rejection of another entry at every count from `n` down to zero. Each
+positive step passes the store after rejection to the release operation.
+The handle stays linked and pending until the last release. At zero the
+last rejection preserves the ready state and both cleanup orders. This
+covers immediate closure when `n` is zero. The proof assumes the caller
+supplies each release.
+
+The summary in `machine.json` records eleven checked roots and the
+negative checks. They exercise the observer byte comparison, the return
+cell and a future link. The machine trace uses the Intel model with fixed
+address mappings, a disjoint return buffer and stack, specified memory
+responses and a fresh invocation for each observation. The instruction
+proof covers only the observer. Construction, release, close, move and
+cleanup use the conditional source models. No linking, scheduler,
+compiler preservation or process guarantee follows.

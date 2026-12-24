@@ -154,20 +154,20 @@ def build():
     return code
 
 
-def project():
+def project(directory=OUT, *, library="gate", trace="Lib.antt"):
     # Keep the model's relative mounts and cache writes out of its source tree.
     mounts = {"std": str(LIB), "native": str(LIB / "native")}
     for subdir, name in (("x86", "X86"), ("x86-user", "X86User")):
         source = MODEL / subdir / "antt"
-        target = OUT / name
+        target = directory / name
         shutil.copytree(source / name, target / name)
         config = json.loads((source / "antt-project.json").read_text())
         (target / "antt-project.json").write_text(json.dumps({**config, "mounts": mounts}))
         mounts[name] = str(target)
-    (OUT / "antt-project.json").write_text(json.dumps({
-        "name": "gate", "mounts": mounts, "native-extensions": ["nat"]}))
-    (OUT / "src").mkdir()
-    shutil.copyfile(PROOF, OUT / "src/Lib.antt")
+    (directory / "antt-project.json").write_text(json.dumps({
+        "name": library, "mounts": mounts, "native-extensions": ["nat"]}))
+    (directory / "src").mkdir()
+    shutil.copyfile(PROOF, directory / "src" / trace)
 
 
 def verify(roots=ROOTS):
