@@ -17,3 +17,26 @@ pub configured_observation : (f : ℕ → ℕ) (s : ℕ) →
     Observed (repeated max_count (before_read f s)) s
 configured_observation f s =
     agree (repeated max_count (before_read f s)) s (constructed_boundary f s) (boundary_cleanup f s)
+
+-- Characterize the original mathematical clause without changing it.
+abbrev Accounted : (ℕ → ℕ) → Type 0
+Accounted m = read_value (register m) ≡ expected_count m (register m 1)
+
+pub open_capacity : (m : ℕ → ℕ) (s n : ℕ) → OpenAt m s n →
+    ((n + 1 < W) → Accounted m) × (Accounted m → n + 1 < W)
+open_capacity m s n p =
+    let next = register_open m s n p in
+    let expected : expected_count m (register m 1) ≡ n + 1 =
+          ap (expected_count m) next.1 ∙ ap (λ k. k + 1) p.0 in
+    ((λ space. next.2.0 ∙ mod-eq_of_lt space ∙ sym expected),
+     (λ exact. subst (λ k. k < W) (sym next.2.0 ∙ exact ∙ expected) (mod-lt (n + 1) omega)))
+
+pub closed_accounting : (m : ℕ → ℕ) → m 56 ≡ 1 →
+    (register m 0 ≡ 1) × (register m 1 ≡ 0) × (closed_value (register m) ≡ 1) × Accounted m
+closed_accounting m p =
+    let unchanged : register m ≡ put (ret (opened_store m 1) 0) 4 (m 4) =
+          ap (λ t. put (exec enter_cont (opened_store m t)) 4 (m 4)) p in
+    let rejected = ap (λ g. g 1) unchanged in
+    let zero_step : read_value m ≡ read_value m + 0 = omega in
+    (ap (λ g. g 0) unchanged, rejected, ap closed_value unchanged ∙ p,
+     ap read_value unchanged ∙ zero_step ∙ sym (ap (expected_count m) rejected))

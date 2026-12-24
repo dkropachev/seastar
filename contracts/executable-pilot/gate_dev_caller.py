@@ -65,7 +65,7 @@ def returned(text, paths):
 
 def module(base, values):
     constants = "\n".join(f"abbrev dev_{key} : ℕ\ndev_{key} = {value}" for key, value in values.items())
-    return base + "\n" + constants + "\n" + PROOF.read_text()
+    return "from native.Nat use mod-lt\n" + base + "\n" + constants + "\n" + PROOF.read_text()
 
 
 def compare(output, base, values):
@@ -76,20 +76,27 @@ def compare(output, base, values):
     goal = project / "src/Lib.antt"
     goal.write_text(module(methods_text, values))
     expected = sha(goal)
-    checked = methods.check(project, roots=("configured_observation",))
+    checked = methods.check(project, roots=("configured_observation", "open_capacity", "closed_accounting"))
     require(sha(goal) == expected, "comparison changed while checking")
-    # Change every observed value individually without changing the theorem.
-    for key, value in values.items():
+
+    def reject(key, text, theorem):
         case = output / ("wrong-" + key)
         (case / "src").mkdir(parents=True)
         (case / "antt-project.json").write_bytes((base / "antt-project.json").read_bytes())
-        changed = {**values, key: value ^ 1}
-        (case / "src/Lib.antt").write_text(module(methods_text, changed))
+        (case / "src/Lib.antt").write_text(text)
         result = invoke([ANTT, "check", "src"], case, case / "antt.log", timeout=120,
                         environment={"ANTT_CACHE_DIR": str(case / "cache")})
-        require(result["exit_code"] == 1 and "TypeMismatch: in `agree`:" in
+        require(result["exit_code"] == 1 and f"TypeMismatch: in `{theorem}`:" in
                 (case / "antt.log").read_text(), "wrong observation refusal for " + key)
-    return dict(module_sha256=expected, checks=checked, rejected=list(values))
+
+    # Change every observed value independently, then weaken the open bound.
+    for key, value in values.items():
+        reject(key, module(methods_text, {**values, key: value ^ 1}), "agree")
+    bound = "((n + 1 < W) → Accounted m)"
+    text = goal.read_text()
+    require(text.count(bound) == 1, "stale capacity mutation")
+    reject("capacity", text.replace(bound, "((n < W) → Accounted m)"), "open_capacity")
+    return dict(module_sha256=expected, checks=checked, rejected=[*values, "capacity"])
 
 
 def main(inspection, output):

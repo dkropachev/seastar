@@ -434,3 +434,11 @@ compiler output is not a proof of Clang's optimization, the general C++
 object model, or execution of the loop. The Dev object is never linked
 or executed by this comparison. The separate finite native fixture runs
 as part of the component check.
+
+The same module characterizes when the original mathematical clause
+holds. For a live open receiver at count `n`, `open_capacity` proves both
+directions. The clause holds exactly when `n + 1 < 2^64`. For an already
+closed receiver, `closed_accounting` checks rejection and unchanged count
+without a capacity premise. A regression weakens the open bound to
+`n < 2^64` and requires the corresponding theorem to fail. This analysis
+leaves the contract and the choice of overflow policy unchanged.
