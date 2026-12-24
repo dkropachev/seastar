@@ -6,9 +6,12 @@ read are shared. No promise, lifetime or owner evidence is fabricated here.
 
 from pathlib import Path
 
+from cpp_contracts.inventory import SourceContext
+from cpp_contracts.ir.clang import IRClang
 from cpp_contracts.lifetime.algebra import cell, code, expr, lit, offset, seq, write
-from cpp_contracts.lifetime.entry import static_store_bound
-from gate_methods import SIGNAL, digest, require
+from cpp_contracts.lifetime.projected_release import lower_release_prefix
+from check_observe import visit
+from gate_methods import FIXTURE, METHODS, SIGNAL, digest, require
 
 CLAIMS = Path(__file__).with_name("GateRelease.antt")
 ROOTS = ("release_open_last", "release_partial", "release_signal", "release_invalid",
@@ -24,7 +27,22 @@ NEGATIVES = (
 )
 
 
-def bind(model, contracts, baseline, counter, tag):
+def capture(unit, model, counter_call, tag_call):
+    c = IRClang()
+    with c.parse(FIXTURE, unit["arguments"]) as tu:
+        require(not tu.diagnostics(), "configured release caller did not parse cleanly")
+        driver, = [n for n in c.children(c.getTranslationUnitCursor(tu.handle))
+                   if c.string(c.getCursorSpelling(n)) == "exercise"]
+        calls = [c.getCursorReferenced(n) for n in visit(c, driver)
+                 if c.kind(n) == "CallExpr" and c.string(c.getCursorSpelling(n)) == "leave"]
+        require(calls and all(c.string(c.getCursorUSR(n)) == METHODS["leave"] for n in calls),
+                "different release callee")
+        context = SourceContext("/source", ("include", "contracts"))
+        return lower_release_prefix(c, tu, context, c.getCursorDefinition(calls[0]),
+                                    model, counter_call, tag_call)
+
+
+def bind(model, contracts, baseline, counter_call, tag_call, unit, projection):
     direct = baseline["direct_drain"]["programs"]["leave"]
     entry = baseline["programs"]["try_enter"]
     call, = direct["inline_reads"]
@@ -69,19 +87,15 @@ def bind(model, contracts, baseline, counter, tag):
     expected = seq(decrement(count), code("branch", condition, notification, code("skip")), done)
     require(count == 16 and word == 2**64 and view["field"].endswith("@FI@_count")
             and digest(expected) == digest(direct["program"]), "different generated decrement or signal")
-    require(counter["receiver"] == tag["receiver"] == 8 and counter["value"] == cell(12)
-            and tag["value"] == cell(36), "different borrowed field addresses")
-
-    # Use the original read guards, and evaluate the right operand only
-    # after the decrement reaches zero. Status 7 stops before operator->.
-    stop = code("finish", 7, lit(0), lit(0))
-    inspect_tag = seq(tag["guard"], code("branch", tag["value"], stop, code("skip")))
-    prefix = seq(model.entry_program, counter["guard"], decrement(12), counter["guard"],
-                 code("branch", empty(counter["value"]), inspect_tag, code("skip")), done)
-    frame = static_store_bound(prefix, 40)
-    return prefix, dict(prefix_sha256=digest(prefix), target=target["target_id"], contract=target["contract_fingerprint"],
-                        direct_sha256=digest(expected), unresolved_call=SIGNAL, frame=frame,
-                        cutoff=7, source_acceptance=False, outcome="unproved")
+    # Independently lower the release from the configured lifecycle caller.
+    # Match its definition against the include-only projection before joining.
+    prefix, binding = capture(unit, model, counter_call, tag_call)
+    method = projection["methods"][METHODS["leave"]]
+    require(digest(projection) == baseline["projection_sha256"] and method["id"] == direct["id"] == binding["target"]
+            and binding["unresolved_call"] == SIGNAL
+            and binding["source"] == method["source"] and binding["body_sha256"] == digest(method["body"]),
+            "different configured release definition")
+    return prefix, dict(**binding, contract=target["contract_fingerprint"], direct_sha256=digest(expected))
 
 
 def receipt(report, baseline, contracts):
@@ -93,6 +107,9 @@ def receipt(report, baseline, contracts):
             "promoted or missing release cutoff")
     require(contract["status"] == "ready" and claim["target"] == direct["id"] == contract["target_id"]
             and claim["contract"] == contract["contract_fingerprint"]
+            and claim["companion"] == baseline["programs"]["try_enter"]["id"]
+            and claim["getters"] == [baseline["programs"][name]["id"] for name in ("get_count", "is_closed")]
+            and claim["projection"] == report["projection"]["fingerprint"]
             and claim["direct_sha256"] == digest(direct["program"])
             and claim["prefix_sha256"] == digest(report["programs"]["release_prefix"])
             and claim["frame"]["access_bound"] == 40

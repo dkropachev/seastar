@@ -41,8 +41,8 @@ completed components, receipt hashes, method locations, pending target
 count and unexamined profiles. A successful exit indicates the requested
 component checks passed. The aggregate outcome stays `unproved`.
 Interrupted or failed directories cannot be resumed as successful runs.
-Use `--lifetime-context build/core-suite/cmake-dev` with the borrowed
-conditional increment toolkit to include the three extracted methods
+Use `--lifetime-context build/core-suite/cmake-dev` with the toolkit that
+supports borrowed release prefixes to include the three extracted methods
 in the same run. The runner repeats extraction against the original
 compilation database and checks the proof files, annotation bindings,
 negative cases and entry obligations before and after the MIR stages.
@@ -156,7 +156,7 @@ verdict. The Dev entry MIR project covers the gate component.
 
 ### Checking the extracted conditional increment
 
-Use the toolkit with the borrowed conditional increment rule and repeat
+Use the toolkit with the borrowed release prefix rule and repeat
 the original inspection. Check that `get_count`, `is_closed` and
 `try_enter` have extracted closures. In the same configured checkout run
 
@@ -181,12 +181,15 @@ relation between C++ storage and the imported objects.
 
 ### Checking the release before promise fulfillment
 
-The same command also checks a prefix of `leave()`. The driver compares
-the entire configured direct program, including the selected call, to the
-decrement, condition and signal recorded in the Dev projection. It checks
-the field, conversion, offsets and both bound getter addresses. It then
-imports the same receiver layout as `try_enter` and reuses the getter
-guards to read the count and, only at zero, the optional engagement.
+The same command also checks a prefix of `leave()`. The toolkit reads
+the actual decrement and short-circuit branch from the lifecycle caller's
+translation unit. It checks the companion increment and both getter
+bindings. The driver matches the selected definition and typed body
+against the separate include-only projection. It also checks the entire
+direct program, including the selected call, field, conversion and offsets.
+The borrowed program imports the same receiver layout as `try_enter`
+and reuses the getter guards to read the count and, only at zero, the
+optional engagement.
 The numeric metadata describes an ordinary live receiver. It still
 requires independent evidence of the actual caller's storage and lifetime.
 

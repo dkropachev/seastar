@@ -20,7 +20,7 @@ ROOTS = ("increment_open", "increment_closed", "increment_capacity", "increment_
 BODY = "e42218a54500dcc49d5e0e6d65667c946ea03562ed8ccfa789255894ceaba2a1"
 
 
-def bind(ir, contracts, baseline, conversion, counter):
+def bind(ir, contracts, baseline, conversion, counter, unit, projection):
     profile, = ir["profiles"]
     target = TARGETS["try_enter"]
     fn, = [f for f in profile["functions"] if f["id"] == target]
@@ -67,7 +67,7 @@ def bind(ir, contracts, baseline, conversion, counter):
                     and original["program"] == programs.setdefault(name, original["program"]),
                     "different getter on the update receiver")
     prefix, release = gate_release.bind(
-        model, contracts, baseline, model.observe_getter(guard["right"]["left"]["value"]), model.observe_getter(guard["left"]))
+        model, contracts, baseline, guard["right"]["left"]["value"], guard["left"], unit, projection)
     programs["release_prefix"] = prefix
     obligations = contract_obligations(model.entry_analysis, contract, functions=model.functions,
                                        observations=model.observations)
@@ -102,7 +102,13 @@ def main(inspection, context, output):
     seals = {str(p): sha(p) for p in receipts}
     baseline, conversion, counter = map(read, receipts)
     require(sha(positive / "src/Lib.antt") == conversion["module_sha256"], "changed conversion claims")
-    bound, rattle = bind(read(ir_path), read(inspection / "contracts.json"), baseline, conversion, counter)
+    configured, = read(inspection / "inventory.json")["profiles"]
+    unit, = configured["translation_units"]
+    capture = positive / "methods/projection.json"
+    seals[str(capture)] = sha(capture)
+    projection = read(capture)
+    bound, rattle = bind(read(ir_path), read(inspection / "contracts.json"), baseline, conversion, counter,
+                         unit, projection)
     (output / "increment.rt").write_text(rattle)
     source = generate(output, positive, bound["programs"])
     module = sha(source)
@@ -119,8 +125,6 @@ def main(inspection, context, output):
          "increment_open"),
     ):
         negatives[name] = reject(output, source, name, old, new, theorem, term)
-    configured, = read(inspection / "inventory.json")["profiles"]
-    unit, = configured["translation_units"]
     require(methods.snapshot(inspection, unit) == baseline["inputs"] and sha(source) == module
             and all(sha(p) == h for p, h in {**initial, **seals}.items()), "increment inputs changed")
     report = dict(inputs=initial, receipts=seals, revision=baseline["inputs"]["revision"],

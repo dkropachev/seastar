@@ -97,15 +97,18 @@ class SuiteTests(unittest.TestCase):
     def test_release_prefix_requires_the_unresolved_call_and_the_same_programs(self):
         import gate_release
         direct = dict(id="id", program=["direct"])
-        baseline = dict(direct_drain=dict(programs=dict(leave=direct)))
+        baseline = dict(direct_drain=dict(programs=dict(leave=direct)),
+                        programs={n: dict(id=n) for n in ("try_enter", "get_count", "is_closed")})
         claim = dict(target="id", contract="original", source_acceptance=False, outcome="unproved",
+                     companion="try_enter", getters=["get_count", "is_closed"], projection="view",
                      unresolved_call=gate_release.SIGNAL, cutoff=7, frame=dict(access_bound=40),
                      direct_sha256=suite.digest(direct["program"]), prefix_sha256=suite.digest(["borrowed"]))
-        report = dict(release=claim, programs=dict(release_prefix=["borrowed"]),
+        report = dict(release=claim, projection=dict(fingerprint="view"), programs=dict(release_prefix=["borrowed"]),
                       negatives={name: dict(theorem=t) for name, *_, t in gate_release.NEGATIVES})
         self.assertEqual(gate_release.receipt(report, baseline, self.contracts)["cutoff"], 7)
         for key, value in (("cutoff", 1), ("source_acceptance", True), ("unresolved_call", None),
                            ("outcome", "proved"), ("target", "wrong"), ("contract", "stale"),
+                           ("companion", "wrong"), ("getters", ["is_closed", "get_count"]), ("projection", "other"),
                            ("frame", dict(access_bound=41)), ("direct_sha256", ""), ("prefix_sha256", "")):
             with self.subTest(key=key), patch.dict(claim, {key: value}), self.assertRaises(ValueError):
                 gate_release.receipt(report, baseline, self.contracts)

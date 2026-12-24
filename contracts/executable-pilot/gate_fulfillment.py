@@ -250,6 +250,8 @@ def derive(projection, lifetime):
     require(baseline["inputs"]["revision"] == increment["revision"]
             and methods.sha(lifetime / "src/Lib.antt") == increment["module_sha256"]
             and increment["release"]["unresolved_call"] == methods.SIGNAL
+            and increment["release"]["call_source"] == projection["sites"]["leave"]["call"]
+            and increment["release"]["callee"] == projection["sites"]["leave"]["tree"]["usr"]
             and increment["release"]["direct_sha256"] == digest(baseline["direct_drain"]["programs"]["leave"]["program"])
             and increment["release"]["prefix_sha256"] == digest(increment["programs"]["release_prefix"]),
             "different fulfillment inputs")
