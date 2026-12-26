@@ -119,12 +119,17 @@ def event_base(source, event):
 def selected_profiles(baseline):
     profiles = baseline["profiles"]
     declared = baseline["profile_definitions"]
+    actual_ids = [p["id"] for p in profiles]
     expected = [
         f"{dialect}-{mode}"
         for dialect in declared["dialects"]
         for mode in declared["modes"]
     ]
-    if [p["id"] for p in profiles] != expected or len(set(expected)) != len(expected):
+    if (
+        len(actual_ids) != len(expected)
+        or len(set(actual_ids)) != len(actual_ids)
+        or set(actual_ids) != set(expected)
+    ):
         raise GateError("baseline must retain every declared profile exactly once")
     if any(p["status"] not in {"inventoried", "unexamined"} for p in profiles):
         raise GateError(

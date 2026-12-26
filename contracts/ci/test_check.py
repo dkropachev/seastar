@@ -278,6 +278,9 @@ class PolicyTests(unittest.TestCase):
             change(changed)
             with self.assertRaises(CHECK.GateError):
                 CHECK.selected_profiles(changed)
+        # Canonical JSON sorting reorders object keys inside profile_definitions.modes.
+        canonical = json.loads(json.dumps(baseline, sort_keys=True))
+        self.assertEqual(CHECK.selected_profiles(canonical), ["c++23-dev"])
 
     def test_argument_and_header_changes_are_assessed_without_dropping_old_contexts(
         self,
