@@ -1,0 +1,102 @@
+// Adjacent source contract declarations. Implementations remain in the original source.
+#pragma once
+namespace cpp_contract_sidecars {
+// symbolic C++ type: seastar::httpd::url
+struct type_1d8cb99b54d416b4;
+// symbolic C++ type: routes &
+struct type_49332653a692f972;
+// symbolic C++ type: seastar::httpd::rule_registration
+struct type_56a87b45955f141e;
+// symbolic C++ type: rule_cookie
+struct type_7ee4b60af3c0efce;
+// symbolic C++ type: url &&
+struct type_81391b00ab9ab385;
+// symbolic C++ type: handler_base *
+struct type_85f085ca536e12c6;
+// symbolic C++ type: match_rule *
+struct type_92ca82e4b8cf4571;
+// symbolic C++ type: url &
+struct type_a2c94322c71b2f52;
+// symbolic C++ type: exception_handler_fun
+struct type_a9eae91e3486777f;
+// symbolic C++ type: const sstring &
+struct type_ab24cb8636b93760;
+// symbolic C++ type: seastar::httpd::routes
+struct type_c07274d089ce4d78;
+// symbolic C++ type: seastar::httpd::handler_registration
+struct type_cbedd567c9c62c6f;
+// symbolic C++ type: exception_handler_id
+struct type_d86fa0ef99310bef;
+// symbolic C++ type: operation_type
+struct type_f0ffd8161a325a2a;
+
+//@ type {"cpp": "seastar::httpd::path_description", "id": "d3d1e22a8590b72e5ab35c39179bd6d1098cb386f91a23368a90dd0fc895eb33", "location": {"column": 8, "file": "include/seastar/http/routes.hh", "line": 67, "offset": 1606}}
+struct record_d3d1e22a8590b72e5ab3;
+
+//@ type {"cpp": "seastar::httpd::rule_registration", "id": "e9269c254111f8f975875e5a7a51f9e8c82ba37cd4a7534a766223fafabf3774", "location": {"column": 7, "file": "include/seastar/http/routes.hh", "line": 279, "offset": 8963}}
+struct record_e9269c254111f8f97587;
+
+//@ type {"cpp": "seastar::httpd::handler_registration", "id": "446281b4c62fa8fa0b109f0b7398148123fca9e0a0debaec19f958bfd6e157fd", "location": {"column": 7, "file": "include/seastar/http/routes.hh", "line": 254, "offset": 8254}}
+struct record_446281b4c62fa8fa0b10;
+
+//@ type {"cpp": "seastar::httpd::routes", "id": "3c5ab4acaa13a39d4425a0b8d06fb7e55d3baca6f126282ae2a54ea259846376", "location": {"column": 7, "file": "include/seastar/http/routes.hh", "line": 76, "offset": 1931}}
+struct record_3c5ab4acaa13a39d4425;
+
+//@ type {"cpp": "seastar::httpd::url", "id": "c82ff9ae1ba9c5f111c702f4c537ee4357c96a9054cf499b303c2d49a95c7c4a", "location": {"column": 7, "file": "include/seastar/http/routes.hh", "line": 38, "offset": 1049}}
+struct record_c82ff9ae1ba9c5f111c7;
+
+//@ target seastar::httpd::routes::register_exeption_handler(std::function<std::unique_ptr<seastar::http::reply> (std::__exception_ptr::exception_ptr)>)
+//@ bind {"canonical_signature": "unsigned long (std::function<std::unique_ptr<seastar::http::reply> (std::__exception_ptr::exception_ptr)>)", "id": "clang:035fc9ef5555231b61d7bcf90420a8261121bfc7953a1a41440a035911d04a7b", "owner": {"column": 26, "file": "include/seastar/http/routes.hh", "line": 204, "offset": 6657}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_d86fa0ef99310bef contract_035fc9ef5555231b61d7(type_c07274d089ce4d78& self, type_a9eae91e3486777f fun);
+
+//@ target seastar::httpd::rule_registration::~rule_registration()
+//@ bind {"canonical_signature": "void ()", "id": "clang:26fcb7e046166d354bb6c01cd845befbe64ad9a39908bde60899842520f3b0b6", "owner": {"column": 5, "file": "include/seastar/http/routes.hh", "line": 296, "offset": 9450}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "84fab2612d44109696853204f4f121e92aa4f5c0aa83cf1f32f0e8fc27a18752", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_26fcb7e046166d354bb6(type_56a87b45955f141e& self);
+
+//@ target seastar::httpd::url::url(const seastar::basic_sstring<char, unsigned int, 15> &)
+//@ bind {"canonical_signature": "void (const seastar::basic_sstring<char, unsigned int, 15> &)", "id": "clang:47263d50496cbe4ca0633e5472e6359822c410a41b2454767f1d1534a0844434", "owner": {"column": 5, "file": "include/seastar/http/routes.hh", "line": 49, "offset": 1244}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_47263d50496cbe4ca063(type_1d8cb99b54d416b4& self, type_ab24cb8636b93760 path);
+
+//@ target seastar::httpd::url::remainder(const seastar::basic_sstring<char, unsigned int, 15> &)
+//@ bind {"canonical_signature": "seastar::httpd::url &(const seastar::basic_sstring<char, unsigned int, 15> &)", "id": "clang:497e8e9867ba51074b0bfffc7a91824e396e58b547c923e35c7b7854dec82f40", "owner": {"column": 10, "file": "include/seastar/http/routes.hh", "line": 58, "offset": 1463}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_a2c94322c71b2f52 contract_497e8e9867ba51074b0b(type_1d8cb99b54d416b4& self, type_ab24cb8636b93760 param);
+
+//@ target seastar::httpd::routes::~routes()
+//@ bind {"canonical_signature": "void ()", "id": "clang:69e7bbb65aeebe63a29d3c5a8d7c1c04e9b7e201759492d6bbd57a714c5897bc", "owner": {"column": 5, "file": "include/seastar/http/routes.hh", "line": 81, "offset": 2027}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "950a560d87f3d925e9e85c64a879ce919ae9ea6db15677339898671c2c134de2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_69e7bbb65aeebe63a29d(type_c07274d089ce4d78& self);
+
+//@ target seastar::httpd::routes::add_cookie(seastar::httpd::match_rule *, seastar::httpd::operation_type)
+//@ bind {"canonical_signature": "unsigned long (seastar::httpd::match_rule *, seastar::httpd::operation_type)", "id": "clang:6c2dfcf33e7edbe3db99e65a3afb877272739f54f23f4bc35d187f227b8cdff8", "owner": {"column": 17, "file": "include/seastar/http/routes.hh", "line": 234, "offset": 7626}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_7ee4b60af3c0efce contract_6c2dfcf33e7edbe3db99(type_c07274d089ce4d78& self, type_92ca82e4b8cf4571 rule, type_f0ffd8161a325a2a type);
+
+//@ target seastar::httpd::handler_registration::~handler_registration()
+//@ bind {"canonical_signature": "void ()", "id": "clang:8db9f78ff0101f93ece001ed9faeca82bfb93049808c887c5d1b495532568793", "owner": {"column": 5, "file": "include/seastar/http/routes.hh", "line": 272, "offset": 8786}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "84fab2612d44109696853204f4f121e92aa4f5c0aa83cf1f32f0e8fc27a18752", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_8db9f78ff0101f93ece0(type_cbedd567c9c62c6f& self);
+
+//@ target seastar::httpd::routes::get_exact_match(seastar::httpd::operation_type, const seastar::basic_sstring<char, unsigned int, 15> &) const
+//@ bind {"canonical_signature": "seastar::httpd::handler_base *(seastar::httpd::operation_type, const seastar::basic_sstring<char, unsigned int, 15> &) const", "id": "clang:985bd837b7cfeebaf814a0d02e0d30652c38cff8238f5af30dda68bcde3bf4b4", "owner": {"column": 19, "file": "include/seastar/http/routes.hh", "line": 156, "offset": 4888}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_85f085ca536e12c6 contract_985bd837b7cfeebaf814(const type_c07274d089ce4d78& self, type_f0ffd8161a325a2a type, type_ab24cb8636b93760 url);
+
+//@ target seastar::httpd::routes::remove_exception_handler(unsigned long)
+//@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:a3aeb7c887c466ddd62e997630534db65511c6a0f8e81f30936df4be1bc3b5ec", "owner": {"column": 10, "file": "include/seastar/http/routes.hh", "line": 210, "offset": 6828}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_a3aeb7c887c466ddd62e(type_c07274d089ce4d78& self, type_d86fa0ef99310bef id);
+
+//@ target seastar::httpd::url::url(seastar::httpd::url &&)
+//@ bind {"canonical_signature": "void (seastar::httpd::url &&)", "id": "clang:d130132a90840ca80a4d55e34afa1636da721cf63a8905b696fecbe4d21cfb88", "owner": {"column": 5, "file": "include/seastar/http/routes.hh", "line": 43, "offset": 1107}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_d130132a90840ca80a4d(type_1d8cb99b54d416b4& self, type_81391b00ab9ab385 arg0);
+
+//@ target seastar::httpd::routes::add(seastar::httpd::match_rule *, seastar::httpd::operation_type)
+//@ bind {"canonical_signature": "seastar::httpd::routes &(seastar::httpd::match_rule *, seastar::httpd::operation_type)", "id": "clang:eb14ec799666bb8ebfe233b092c0433001d0eeca8719d0708cc06a2cbbb04255", "owner": {"column": 13, "file": "include/seastar/http/routes.hh", "line": 113, "offset": 3293}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8a0e5d8d08fd9e394902148a5806ce8b7fdb103a3dc9394ce4ce020fa6119924", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "99897e880bc61ca5c3e97e0f3ccb18d77ec58bf659c72ad5139f59b6532f6e13"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_49332653a692f972 contract_eb14ec799666bb8ebfe2(type_c07274d089ce4d78& self, type_92ca82e4b8cf4571 rule, type_f0ffd8161a325a2a type);
+}
