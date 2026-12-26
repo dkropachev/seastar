@@ -1,0 +1,107 @@
+// Adjacent source contract declarations. Implementations remain in the original source.
+#pragma once
+namespace cpp_contract_sidecars {
+// symbolic C++ type: T2 &&
+struct type_0d733eeeb8049a59;
+// symbolic C++ type: std::index_sequence<Idx...>
+struct type_14964722af1c82ca;
+// symbolic C++ type: T1 &&
+struct type_1c7a82b69ca2dce3;
+// symbolic C++ type: seastar::with_lock(Lock &, Func &&)::(lambda at include/seastar/core/do_with.hh:146:29)::operator()()::(lambda at include/seastar/core/do_with.hh:147:46)
+struct type_1e30a29ab4b11697;
+// symbolic C++ type: auto &&...
+struct type_3067a2e5b5bbe643;
+// symbolic C++ type: Func &&
+struct type_4201cba68c0c3f34;
+// symbolic C++ type: task *
+struct type_554dd0f36047a30b;
+// symbolic C++ type: Future
+struct type_61636cdef5472283;
+// symbolic C++ type: seastar::internal::do_with_state<HeldState, Future>
+struct type_61f0ca4d26ab0b43;
+// symbolic C++ type: seastar::internal::do_with_impl(T1 &&, T2 &&, More &&...)::(lambda at include/seastar/core/do_with.hh:92:9)
+struct type_6985d40a5c4e6071;
+// symbolic C++ type: More &&...
+struct type_74489bc3d09426f3;
+// symbolic C++ type: T &&...
+struct type_76d6b00ed40ad170;
+// symbolic C++ type: auto
+struct type_929260ad9b9ea9fe;
+// symbolic C++ type: Lock &
+struct type_9d13e52d5d0afdf5;
+// symbolic C++ type: Tuple &&
+struct type_b1dc66b5853de58d;
+// symbolic C++ type: HeldState &
+struct type_c03db3638859fa6c;
+// symbolic C++ type: seastar::with_lock(Lock &, Func &&)::(lambda at include/seastar/core/do_with.hh:146:29)
+struct type_ea4aef10b915d1aa;
+
+//@ type {"cpp": "(lambda at include/seastar/core/do_with.hh:147:46)", "id": "8bd980e6439dc2ecce2f6583cea49ac72c389cc3cb513d9b966114b8007efdbb", "location": {"column": 46, "file": "include/seastar/core/do_with.hh", "line": 147, "offset": 4882}}
+struct record_8bd980e6439dc2ecce2f;
+
+//@ type {"cpp": "(lambda at include/seastar/core/do_with.hh:146:29)", "id": "91b088b3b2b75600b398fc2f807bd296b0e4f96591ce0a21d0d1ac35481f37e5", "location": {"column": 29, "file": "include/seastar/core/do_with.hh", "line": 146, "offset": 4783}}
+struct record_91b088b3b2b75600b398;
+
+//@ type {"cpp": "(lambda at include/seastar/core/do_with.hh:92:9)", "id": "f23a18613250db1c381c18d23f866c79d431fc82ed90037d0f75c4cbef9b1783", "location": {"column": 9, "file": "include/seastar/core/do_with.hh", "line": 92, "offset": 2776}}
+struct record_f23a18613250db1c381c;
+
+//@ target seastar::with_lock::(lambda at include/seastar/core/do_with.hh:146:29)::operator()()
+//@ bind {"canonical_signature": "auto ()", "id": "clang:176cfd25976f2cc20aa138d4168c41d1879f08ed3e2dd85be425ebb57e1759ad", "owner": {"column": 29, "file": "include/seastar/core/do_with.hh", "line": 146, "offset": 4783}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "with_lock(Lock &, Func &&)", "kind": "FunctionTemplate", "name": "with_lock", "usr": "c:@N@seastar@FT@>2#T#Twith_lock#&t0.0#&&t0.1# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_929260ad9b9ea9fe contract_176cfd25976f2cc20aa1(type_ea4aef10b915d1aa& self);
+
+//@ target seastar::internal::do_with_state::data()
+//@ bind {"canonical_signature": "type-parameter-0-0 &()", "id": "clang:1a6bda727b672bec13a439195545bacf453fb21394453989ef75f4001318b37d", "owner": {"column": 16, "file": "include/seastar/core/do_with.hh", "line": 50, "offset": 1494}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_with_state<HeldState, Future>", "kind": "ClassTemplate", "name": "do_with_state", "usr": "c:@N@seastar@N@internal@ST>2#T#T@do_with_state"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_c03db3638859fa6c contract_1a6bda727b672bec13a4(type_61f0ca4d26ab0b43& self);
+
+//@ target seastar::internal::do_with_impl::(lambda at include/seastar/core/do_with.hh:92:9)::operator()(type-parameter-1-0 &&...) const
+//@ bind {"canonical_signature": "auto (type-parameter-1-0 &&...) const", "id": "clang:2fee79d980db35c834d4c89d268564db2e8838fcc58c295983cd0fd6454ea5b6", "owner": {"column": 9, "file": "include/seastar/core/do_with.hh", "line": 92, "offset": 2776}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_with_impl(T1 &&, T2 &&, More &&...)", "kind": "FunctionTemplate", "name": "do_with_impl", "usr": "c:@N@seastar@N@internal@FT@>3#T#T#pTdo_with_impl#&&t0.0#&&t0.1#P&&t0.2# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_929260ad9b9ea9fe contract_2fee79d980db35c834d4(const type_6985d40a5c4e6071& self, type_3067a2e5b5bbe643 x);
+
+//@ target seastar::internal::do_with_state::waiting_task() noexcept
+//@ bind {"canonical_signature": "seastar::task *() noexcept", "id": "clang:36e667f4ac1e853b9bf5e20d18ee9bf7ee26a158532ff5c3fa083ee43b52943e", "owner": {"column": 11, "file": "include/seastar/core/do_with.hh", "line": 47, "offset": 1403}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_with_state<HeldState, Future>", "kind": "ClassTemplate", "name": "do_with_state", "usr": "c:@N@seastar@N@internal@ST>2#T#T@do_with_state"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_554dd0f36047a30b contract_36e667f4ac1e853b9bf5(type_61f0ca4d26ab0b43& self) noexcept;
+
+//@ target seastar::internal::do_with_impl(type-parameter-0-0 &&, type-parameter-0-1 &&, type-parameter-0-2 &&...)
+//@ bind {"canonical_signature": "auto (type-parameter-0-0 &&, type-parameter-0-1 &&, type-parameter-0-2 &&...)", "id": "clang:39c244a86d30258c879e48744e3732556e7caf67540fba573f1e85dfe370b388", "owner": {"column": 1, "file": "include/seastar/core/do_with.hh", "line": 80, "offset": 2140}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/do_with.hh", "line": 77, "offset": 2084}, "end": {"column": 22, "file": "include/seastar/core/do_with.hh", "line": 77, "offset": 2095}}, "kind": "TemplateTypeParameter", "name": "T1"}, {"extent": {"begin": {"column": 24, "file": "include/seastar/core/do_with.hh", "line": 77, "offset": 2097}, "end": {"column": 35, "file": "include/seastar/core/do_with.hh", "line": 77, "offset": 2108}}, "kind": "TemplateTypeParameter", "name": "T2"}, {"extent": {"begin": {"column": 37, "file": "include/seastar/core/do_with.hh", "line": 77, "offset": 2110}, "end": {"column": 53, "file": "include/seastar/core/do_with.hh", "line": 77, "offset": 2126}}, "kind": "TemplateTypeParameter", "name": "More"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_929260ad9b9ea9fe contract_39c244a86d30258c879e(type_1c7a82b69ca2dce3 rv1, type_0d733eeeb8049a59 rv2, type_74489bc3d09426f3 more);
+
+//@ target seastar::do_with(type-parameter-0-0 &&, type-parameter-0-1 &&, type-parameter-0-2 &&...) noexcept
+//@ bind {"canonical_signature": "auto (type-parameter-0-0 &&, type-parameter-0-1 &&, type-parameter-0-2 &&...) noexcept", "id": "clang:68fb1a2f431118a8d170118ea29c6539436c2dc05412c1612cb2d4d39799c1f4", "owner": {"column": 1, "file": "include/seastar/core/do_with.hh", "line": 131, "offset": 4099}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/do_with.hh", "line": 128, "offset": 4043}, "end": {"column": 22, "file": "include/seastar/core/do_with.hh", "line": 128, "offset": 4054}}, "kind": "TemplateTypeParameter", "name": "T1"}, {"extent": {"begin": {"column": 24, "file": "include/seastar/core/do_with.hh", "line": 128, "offset": 4056}, "end": {"column": 35, "file": "include/seastar/core/do_with.hh", "line": 128, "offset": 4067}}, "kind": "TemplateTypeParameter", "name": "T2"}, {"extent": {"begin": {"column": 37, "file": "include/seastar/core/do_with.hh", "line": 128, "offset": 4069}, "end": {"column": 53, "file": "include/seastar/core/do_with.hh", "line": 128, "offset": 4085}}, "kind": "TemplateTypeParameter", "name": "More"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_929260ad9b9ea9fe contract_68fb1a2f431118a8d170(type_1c7a82b69ca2dce3 rv1, type_0d733eeeb8049a59 rv2, type_74489bc3d09426f3 more) noexcept;
+
+//@ target seastar::internal::do_with_state::run_and_dispose() noexcept
+//@ bind {"canonical_signature": "void () noexcept", "id": "clang:8406b6e4a7e28a28b7e86c691c5ae9af1156b70baa41e0a6962c8974c57ecc68", "owner": {"column": 18, "file": "include/seastar/core/do_with.hh", "line": 43, "offset": 1273}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_with_state<HeldState, Future>", "kind": "ClassTemplate", "name": "do_with_state", "usr": "c:@N@seastar@N@internal@ST>2#T#T@do_with_state"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_8406b6e4a7e28a28b7e8(type_61f0ca4d26ab0b43& self) noexcept;
+
+//@ target seastar::internal::do_with_state::get_future()
+//@ bind {"canonical_signature": "type-parameter-0-1 ()", "id": "clang:8b961d80ae834d08408a6cc5946827aacbb7035e362dc80acdc5a739ac5b4643", "owner": {"column": 12, "file": "include/seastar/core/do_with.hh", "line": 53, "offset": 1542}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_with_state<HeldState, Future>", "kind": "ClassTemplate", "name": "do_with_state", "usr": "c:@N@seastar@N@internal@ST>2#T#T@do_with_state"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_61636cdef5472283 contract_8b961d80ae834d08408a(type_61f0ca4d26ab0b43& self);
+
+//@ target seastar::internal::cherry_pick_tuple(std::integer_sequence<unsigned long, value-parameter-0-1...>, type-parameter-0-0 &&)
+//@ bind {"canonical_signature": "auto (std::integer_sequence<unsigned long, value-parameter-0-1...>, type-parameter-0-0 &&)", "id": "clang:9e07e815c1e2ea8218aa6456d9d03d165ab484e61610e15ab68d30c5cfaeb57f", "owner": {"column": 1, "file": "include/seastar/core/do_with.hh", "line": 65, "offset": 1690}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/do_with.hh", "line": 62, "offset": 1647}, "end": {"column": 25, "file": "include/seastar/core/do_with.hh", "line": 62, "offset": 1661}}, "kind": "TemplateTypeParameter", "name": "Tuple"}, {"extent": {"begin": {"column": 27, "file": "include/seastar/core/do_with.hh", "line": 62, "offset": 1663}, "end": {"column": 40, "file": "include/seastar/core/do_with.hh", "line": 62, "offset": 1676}}, "kind": "NonTypeTemplateParameter", "name": "Idx"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_929260ad9b9ea9fe contract_9e07e815c1e2ea8218aa(type_14964722af1c82ca arg0, type_b1dc66b5853de58d tuple);
+
+//@ target seastar::with_lock::(lambda at include/seastar/core/do_with.hh:146:29)::operator()::(lambda at include/seastar/core/do_with.hh:147:46)::operator()() const
+//@ bind {"canonical_signature": "auto () const", "id": "clang:9fd2b43fdff93f45183313b096d45dfeb0a145bd1fb70a01443d5f8b71254351", "owner": {"column": 46, "file": "include/seastar/core/do_with.hh", "line": 147, "offset": 4882}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "with_lock(Lock &, Func &&)", "kind": "FunctionTemplate", "name": "with_lock", "usr": "c:@N@seastar@FT@>2#T#Twith_lock#&t0.0#&&t0.1# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_929260ad9b9ea9fe contract_9fd2b43fdff93f451833(const type_1e30a29ab4b11697& self);
+
+//@ target seastar::internal::do_with_state::do_with_state<HeldState, Future>(type-parameter-1-0 &&...)
+//@ bind {"canonical_signature": "void (type-parameter-1-0 &&...)", "id": "clang:bf1625f44f0e9591a65cad9323c18b8d973a9c7e96f09face5c80dc29bd2f374", "owner": {"column": 14, "file": "include/seastar/core/do_with.hh", "line": 42, "offset": 1192}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_with_state<HeldState, Future>", "kind": "ClassTemplate", "name": "do_with_state", "usr": "c:@N@seastar@N@internal@ST>2#T#T@do_with_state"}], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "include/seastar/core/do_with.hh", "line": 41, "offset": 1164}, "end": {"column": 27, "file": "include/seastar/core/do_with.hh", "line": 41, "offset": 1177}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_bf1625f44f0e9591a65c(type_61f0ca4d26ab0b43& self, type_76d6b00ed40ad170 args);
+
+//@ target seastar::with_lock(type-parameter-0-0 &, type-parameter-0-1 &&)
+//@ bind {"canonical_signature": "auto (type-parameter-0-0 &, type-parameter-0-1 &&)", "id": "clang:d8ea41bff2c5b29e7896aba04d96546b4ad075d2ae0dc5adf471f09556fa357d", "owner": {"column": 6, "file": "include/seastar/core/do_with.hh", "line": 145, "offset": 4718}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b56daf07a5c186d63a7f80fb04ead522a894a2552446553feb3c0b009dfcff1c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "85f248d286c07cbdb0ecf4c04b0792c7ea798099d790ff57ae2581ae8189a405"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/do_with.hh", "line": 143, "offset": 4676}, "end": {"column": 23, "file": "include/seastar/core/do_with.hh", "line": 143, "offset": 4689}}, "kind": "TemplateTypeParameter", "name": "Lock"}, {"extent": {"begin": {"column": 25, "file": "include/seastar/core/do_with.hh", "line": 143, "offset": 4691}, "end": {"column": 38, "file": "include/seastar/core/do_with.hh", "line": 143, "offset": 4704}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_929260ad9b9ea9fe contract_d8ea41bff2c5b29e7896(type_9d13e52d5d0afdf5 lock, type_4201cba68c0c3f34 func);
+}

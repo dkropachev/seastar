@@ -1,0 +1,66 @@
+// Adjacent source contract declarations. Implementations remain in the original source.
+#pragma once
+namespace cpp_contract_sidecars {
+// symbolic C++ type: socket_address
+struct type_040e9493f6a119df;
+// symbolic C++ type: shared_ptr<tls::certificate_credentials>
+struct type_304aad0170910911;
+// symbolic C++ type: seastar::http::basic_connection_factory
+struct type_498ed864a0580901;
+// symbolic C++ type: sstring
+struct type_4f168b953a30da5c;
+// symbolic C++ type: future<connected_socket>
+struct type_50e3faf4a69f6531;
+// symbolic C++ type: seastar::http::connection_factory
+struct type_5d82e519841aaa5d;
+// symbolic C++ type: seastar::http::tls_connection_factory
+struct type_5f3c6b55a407ee67;
+// symbolic C++ type: future<>
+struct type_985ccee9f848aaa0;
+// symbolic C++ type: abort_source *
+struct type_9f97d05fadee4575;
+
+//@ type {"cpp": "seastar::http::tls_connection_factory", "id": "ad4b33389c248d122e00a5a57ccbb79e62b4dd522a24ae5108a1536d64d08956", "location": {"column": 7, "file": "include/seastar/http/connection_factory.hh", "line": 67, "offset": 2090}}
+struct record_ad4b33389c248d122e00;
+
+//@ type {"cpp": "seastar::http::basic_connection_factory", "id": "bbfe11abb32e30d4cf0e78ce2993f9beddc44c600b1d30f2124e1ea0226895ef", "location": {"column": 7, "file": "include/seastar/http/connection_factory.hh", "line": 55, "offset": 1750}}
+struct record_bbfe11abb32e30d4cf0e;
+
+//@ type {"cpp": "seastar::http::connection_factory", "id": "90d3e816cf5608c60eb72736533ae0e1732fdcdeff371e1f18beedfabc472e57", "location": {"column": 7, "file": "include/seastar/http/connection_factory.hh", "line": 34, "offset": 1109}}
+struct record_90d3e816cf5608c60eb7;
+
+//@ target seastar::http::connection_factory::close()
+//@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:378b0c577e37971de47a797071f58a84b348a99369cfcbc48b2a60f24f2bafe8", "owner": {"column": 22, "file": "include/seastar/http/connection_factory.hh", "line": 49, "offset": 1648}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a1917ae6653b47803ec7584522134a1f6d24706c74ea7bd7c847d90067734761"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_985ccee9f848aaa0 contract_378b0c577e37971de47a(type_5d82e519841aaa5d& self);
+
+//@ target seastar::http::tls_connection_factory::make(seastar::abort_source *)
+//@ bind {"canonical_signature": "seastar::future<seastar::connected_socket> (seastar::abort_source *)", "id": "clang:5e393256821a38d75a3d3e857c239d1741196298bae30e3c12caf6c978e256d6", "owner": {"column": 38, "file": "include/seastar/http/connection_factory.hh", "line": 78, "offset": 2509}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a1917ae6653b47803ec7584522134a1f6d24706c74ea7bd7c847d90067734761"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_50e3faf4a69f6531 contract_5e393256821a38d75a3d(type_5f3c6b55a407ee67& self, type_9f97d05fadee4575 as);
+
+//@ target seastar::http::connection_factory::make(seastar::abort_source *)
+//@ bind {"canonical_signature": "seastar::future<seastar::connected_socket> (seastar::abort_source *)", "id": "clang:7257438eafcc9f8ff90e9217792306a836a0744424dd791e5ae7afc0d09ff8e1", "owner": {"column": 38, "file": "include/seastar/http/connection_factory.hh", "line": 42, "offset": 1395}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a1917ae6653b47803ec7584522134a1f6d24706c74ea7bd7c847d90067734761"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_50e3faf4a69f6531 contract_7257438eafcc9f8ff90e(type_5d82e519841aaa5d& self, type_9f97d05fadee4575 arg0);
+
+//@ target seastar::http::basic_connection_factory::basic_connection_factory(seastar::socket_address)
+//@ bind {"canonical_signature": "void (seastar::socket_address)", "id": "clang:7bf0afaac567e7878ee78df25a3cec694ec84c061a2b11ec8352101d9eb8f42c", "owner": {"column": 14, "file": "include/seastar/http/connection_factory.hh", "line": 58, "offset": 1852}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a1917ae6653b47803ec7584522134a1f6d24706c74ea7bd7c847d90067734761"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_7bf0afaac567e7878ee7(type_498ed864a0580901& self, type_040e9493f6a119df addr);
+
+//@ target seastar::http::connection_factory::~connection_factory() noexcept
+//@ bind {"canonical_signature": "void () noexcept", "id": "clang:b5340553974b5dd63397ce3b35b36b2818c866a5f88329f55b1eb1c73d1214cd", "owner": {"column": 13, "file": "include/seastar/http/connection_factory.hh", "line": 52, "offset": 1715}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a1917ae6653b47803ec7584522134a1f6d24706c74ea7bd7c847d90067734761"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_b5340553974b5dd63397(type_5d82e519841aaa5d& self) noexcept;
+
+//@ target seastar::http::basic_connection_factory::make(seastar::abort_source *)
+//@ bind {"canonical_signature": "seastar::future<seastar::connected_socket> (seastar::abort_source *)", "id": "clang:e07a2e5da31651b917e72792d452e0bdfe6acc31605f58eff8c9ebfc29252a0c", "owner": {"column": 38, "file": "include/seastar/http/connection_factory.hh", "line": 62, "offset": 1980}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a1917ae6653b47803ec7584522134a1f6d24706c74ea7bd7c847d90067734761"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_50e3faf4a69f6531 contract_e07a2e5da31651b917e7(type_498ed864a0580901& self, type_9f97d05fadee4575 as);
+
+//@ target seastar::http::tls_connection_factory::tls_connection_factory(seastar::socket_address, seastar::shared_ptr<seastar::tls::certificate_credentials>, seastar::basic_sstring<char, unsigned int, 15>)
+//@ bind {"canonical_signature": "void (seastar::socket_address, seastar::shared_ptr<seastar::tls::certificate_credentials>, seastar::basic_sstring<char, unsigned int, 15>)", "id": "clang:f757054cca190238395b6070befc77b7ff704c27fd03c630559896472956b328", "owner": {"column": 5, "file": "include/seastar/http/connection_factory.hh", "line": 72, "offset": 2253}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a1917ae6653b47803ec7584522134a1f6d24706c74ea7bd7c847d90067734761"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_f757054cca190238395b(type_5f3c6b55a407ee67& self, type_040e9493f6a119df addr, type_304aad0170910911 creds, type_4f168b953a30da5c host);
+}
