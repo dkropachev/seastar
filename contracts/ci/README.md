@@ -28,14 +28,19 @@ The public recipe reference is fork commit
 `c8600236fe3e62fadd5b87c47b3183c3ff99f82f`; its configuration/header/selection
 files must be present and identified in the eventual trusted base.
 
-The executable tooling pin is currently the published development snapshot
-`dkropachev/cpp-contracts@48d7c04132ecccc4e086d5a7c5dc28e599c125cd`.
-Coverage snapshot `511160a21aaf656c0b5cf6e000c251452fce4c26` is a reference
-implementation and is not overlaid into that checkout. These are not interchangeable
-implementations. Before activation, review a coherent accepted tooling pin and
-rebind the baseline, context audit and sidecars to its exact input identities.
-A fingerprint identifies bytes; it does not authenticate who reviewed them or
-establish completeness. Normal repository review protects the baseline.
+The executable tooling pin is currently
+`dkropachev/cpp-contracts@5fae426e6cd99eaaf0675e95bcbc85e2654e5d20`.
+This revision integrates the 3.5x faster single-pass annotation guard session
+(`cpp_contracts.annotation_session` using `annotation-source-currentness-v1`
+guarded native transactions without caching annotation decisions) and enforces
+explicit `declared_profiles`, `examined_profiles`, and `unexamined_profiles`
+coverage policy accounting (`cpp_contracts.coverage.policy`). Coverage snapshot
+`511160a21aaf656c0b5cf6e000c251452fce4c26` is a historical reference
+implementation and is not overlaid into that checkout. Before activation,
+rebind the baseline, context audit and sidecars to the exact pinned input
+identities. A fingerprint identifies bytes; it does not authenticate who
+reviewed them or establish completeness. Normal repository review protects the
+baseline.
 
 The public immutable image is
 `ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`.

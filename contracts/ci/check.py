@@ -16,7 +16,7 @@ import sys
 import uuid
 
 
-TOOLKIT = "48d7c04132ecccc4e086d5a7c5dc28e599c125cd"
+TOOLKIT = "5fae426e6cd99eaaf0675e95bcbc85e2654e5d20"
 IMAGE = "ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e"
 CONFIG = "sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d"
 BASELINE = "contracts/coverage/initial-backlog.json"

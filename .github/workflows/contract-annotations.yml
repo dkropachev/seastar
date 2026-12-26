@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: 48d7c04132ecccc4e086d5a7c5dc28e599c125cd
+          ref: 5fae426e6cd99eaaf0675e95bcbc85e2654e5d20
           path: toolkit
           persist-credentials: false
       - name: Require the trusted base backlog and complete context audit
