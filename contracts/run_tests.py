@@ -10,6 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("boundaries", "contracts/boundaries"),
     ("ci", "contracts/ci"),
     ("coverage", "contracts/coverage"),
     ("sidecars", "contracts/sidecars"),
