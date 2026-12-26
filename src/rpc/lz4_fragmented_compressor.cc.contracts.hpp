@@ -1,0 +1,123 @@
+// Adjacent source contract declarations. Implementations remain in the original source.
+#pragma once
+namespace cpp_contract_sidecars {
+// symbolic C++ type: seastar::rpc::lz4_fragmented_compressor::decompress(rcv_buf)::(lambda at src/rpc/lz4_fragmented_compressor.cc:233:21)
+struct type_06e2637bf1a9470c;
+// symbolic C++ type: seastar::rpc::lz4_fragmented_compressor::compress(size_t, snd_buf)::(lambda at src/rpc/lz4_fragmented_compressor.cc:121:24)
+struct type_0cb74e6cb7cd6552;
+// symbolic C++ type: std::unique_ptr<rpc::compressor>
+struct type_0f8f4d286e21e8c2;
+// symbolic C++ type: LZ4_streamDecode_t *
+struct type_16410c3ceccf1995;
+// symbolic C++ type: size_t
+struct type_1ccd4ff48d738a8a;
+// symbolic C++ type: seastar::rpc::lz4_fragmented_compressor::factory
+struct type_37120b52da6f33b0;
+// symbolic C++ type: const char *
+struct type_387c7058f6e8c669;
+// symbolic C++ type: sstring
+struct type_4f168b953a30da5c;
+// symbolic C++ type: rcv_buf
+struct type_610b44a3e8daf23a;
+// symbolic C++ type: seastar::rpc::lz4_fragmented_compressor::decompress(rcv_buf)::(lambda at src/rpc/lz4_fragmented_compressor.cc:260:24)
+struct type_6c6bc1c3fe0e0fa0;
+// symbolic C++ type: LZ4_stream_t *
+struct type_7d5d82e6980d0721;
+// symbolic C++ type: seastar::rpc::lz4_fragmented_compressor::compress(size_t, snd_buf)::(lambda at src/rpc/lz4_fragmented_compressor.cc:140:28)
+struct type_8c186a3cb10a352f;
+// symbolic C++ type: char *
+struct type_95b6dac1fe486b61;
+// symbolic C++ type: seastar::rpc::lz4_fragmented_compressor
+struct type_ab229ac722883c27;
+// symbolic C++ type: const sstring &
+struct type_ab24cb8636b93760;
+// symbolic C++ type: seastar::rpc::::decompression_stream_deleter
+struct type_b28951777fc6dfdc;
+// symbolic C++ type: seastar::rpc::lz4_fragmented_compressor::decompress(rcv_buf)::(lambda at src/rpc/lz4_fragmented_compressor.cc:304:21)
+struct type_b37fa4c9bd54d7cb;
+// symbolic C++ type: snd_buf
+struct type_b4ab0996991c62f9;
+// symbolic C++ type: seastar::rpc::::compression_stream_deleter
+struct type_e39f2da5f8d3922d;
+
+//@ type {"cpp": "(lambda at src/rpc/lz4_fragmented_compressor.cc:304:21)", "id": "424a909cf788edb44fbb174c374dd6e6fbb14c4b9c395723ea0db64e18bff037", "location": {"column": 21, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 304, "offset": 12355}}
+struct record_424a909cf788edb44fbb;
+
+//@ type {"cpp": "(lambda at src/rpc/lz4_fragmented_compressor.cc:260:24)", "id": "a00f01e329e593434885fec3b61cd626130c3249c26ffc2e4fe3c43c5c8a2b87", "location": {"column": 24, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 260, "offset": 10390}}
+struct record_a00f01e329e593434885;
+
+//@ type {"cpp": "(lambda at src/rpc/lz4_fragmented_compressor.cc:233:21)", "id": "276c433e026ab858a533379680d6feed77d75bf1002b2668e70eceea36f6d671", "location": {"column": 21, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 233, "offset": 9550}}
+struct record_276c433e026ab858a533;
+
+//@ type {"cpp": "(lambda at src/rpc/lz4_fragmented_compressor.cc:140:28)", "id": "2e136dfe258faa6a737fa590a785039c9c4837fdb37b017ea60863542ca2ff84", "location": {"column": 28, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 140, "offset": 5658}}
+struct record_2e136dfe258faa6a737f;
+
+//@ type {"cpp": "(lambda at src/rpc/lz4_fragmented_compressor.cc:121:24)", "id": "a55c6969d35c736741a073986001708259d694df6981a96cc34169d8054f740b", "location": {"column": 24, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 121, "offset": 4823}}
+struct record_a55c6969d35c736741a0;
+
+//@ type {"cpp": "seastar::rpc::(anonymous namespace)::decompression_stream_deleter", "id": "b107504cd5e57663f81144d52aa14c31390d95712f205e0077379baafcbca41f", "location": {"column": 8, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 74, "offset": 2712}}
+struct record_b107504cd5e57663f811;
+
+//@ type {"cpp": "seastar::rpc::(anonymous namespace)::compression_stream_deleter", "id": "eedcc3d7534f4028f600e5628f4c62b12940809342819ed78ba94b9d62f85c03", "location": {"column": 8, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 68, "offset": 2575}}
+struct record_eedcc3d7534f4028f600;
+
+//@ target seastar::rpc::lz4_fragmented_compressor::compress::(lambda at src/rpc/lz4_fragmented_compressor.cc:140:28)::operator()(unsigned long) const
+//@ bind {"canonical_signature": "const char *(unsigned long) const", "id": "clang:367041d4334562a76686fcb795e7d9337972f0255949a901643c82891a9c3d61", "owner": {"column": 28, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 140, "offset": 5658}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1252689f89e71e0fa89cceb512dc1b79fe729eb6b33243344cbcd690cd86a772", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6251d93bd3131d28a810e8dc2a339d38da0bcd589b82163a512f0276a4abd74d"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_387c7058f6e8c669 contract_367041d4334562a76686(const type_8c186a3cb10a352f& self, type_1ccd4ff48d738a8a size);
+
+//@ target seastar::rpc::(anonymous)::decompression_stream_deleter::operator()(LZ4_streamDecode_u *) const noexcept
+//@ bind {"canonical_signature": "void (LZ4_streamDecode_u *) const noexcept", "id": "clang:3f55040d5a18f6b38e8ad80963dd3540198f257ba8e32f47f65be3544ee62e2d", "owner": {"column": 10, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 75, "offset": 2752}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1252689f89e71e0fa89cceb512dc1b79fe729eb6b33243344cbcd690cd86a772", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6251d93bd3131d28a810e8dc2a339d38da0bcd589b82163a512f0276a4abd74d"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_3f55040d5a18f6b38e8a(const type_b28951777fc6dfdc& self, type_16410c3ceccf1995 stream) noexcept;
+
+//@ target seastar::rpc::lz4_fragmented_compressor::name() const
+//@ bind {"canonical_signature": "seastar::basic_sstring<char, unsigned int, 15> () const", "id": "clang:6a828d27ef5485c07820dd78779071c8c8265db2f0ad12de8a8dc7850be4d555", "owner": {"column": 36, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 36, "offset": 1256}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "967afe52b0a622afd9338180565029c20e5e424c17737303a48b28f8c607abb1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a9b340a4e3c86da2abcf783367fd7cbe903abab41820e00fda7bb6f3277d0469"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_4f168b953a30da5c contract_6a828d27ef5485c07820(const type_ab229ac722883c27& self);
+
+//@ target seastar::rpc::lz4_fragmented_compressor::compress(unsigned long, seastar::rpc::snd_buf)
+//@ bind {"canonical_signature": "seastar::rpc::snd_buf (unsigned long, seastar::rpc::snd_buf)", "id": "clang:7c61f5b9d3388a9239c5d982c0566e6dd475fd65aed09c218d58ff8e5916e1ce", "owner": {"column": 36, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 82, "offset": 2894}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "967afe52b0a622afd9338180565029c20e5e424c17737303a48b28f8c607abb1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a9b340a4e3c86da2abcf783367fd7cbe903abab41820e00fda7bb6f3277d0469"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_b4ab0996991c62f9 contract_7c61f5b9d3388a9239c5(type_ab229ac722883c27& self, type_1ccd4ff48d738a8a head_space, type_b4ab0996991c62f9 data);
+
+//@ target seastar::rpc::lz4_fragmented_compressor::compress::(lambda at src/rpc/lz4_fragmented_compressor.cc:121:24)::operator()(unsigned long) const
+//@ bind {"canonical_signature": "void (unsigned long) const", "id": "clang:8a8393fcb927fb496d6aa453845a65f094a34d18828b43a78bd8ed9d85a8e22a", "owner": {"column": 24, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 121, "offset": 4823}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1252689f89e71e0fa89cceb512dc1b79fe729eb6b33243344cbcd690cd86a772", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6251d93bd3131d28a810e8dc2a339d38da0bcd589b82163a512f0276a4abd74d"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_8a8393fcb927fb496d6a(const type_0cb74e6cb7cd6552& self, type_1ccd4ff48d738a8a n);
+
+//@ target seastar::rpc::lz4_fragmented_compressor::factory::supported() const
+//@ bind {"canonical_signature": "const seastar::basic_sstring<char, unsigned int, 15> &() const", "id": "clang:a2a73056be52ee7bf654e9ac84e6461c879818542481b30fc95f6eeac1c86956", "owner": {"column": 52, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 40, "offset": 1359}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "967afe52b0a622afd9338180565029c20e5e424c17737303a48b28f8c607abb1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a9b340a4e3c86da2abcf783367fd7cbe903abab41820e00fda7bb6f3277d0469"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_ab24cb8636b93760 contract_a2a73056be52ee7bf654(const type_37120b52da6f33b0& self);
+
+//@ target seastar::rpc::(anonymous)::compression_stream_deleter::operator()(LZ4_stream_u *) const noexcept
+//@ bind {"canonical_signature": "void (LZ4_stream_u *) const noexcept", "id": "clang:be84b7d3525fcf105051d4f8cd7be49096b99ec6142d955cc373c48f79acf584", "owner": {"column": 10, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 69, "offset": 2613}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1252689f89e71e0fa89cceb512dc1b79fe729eb6b33243344cbcd690cd86a772", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6251d93bd3131d28a810e8dc2a339d38da0bcd589b82163a512f0276a4abd74d"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+void contract_be84b7d3525fcf105051(const type_e39f2da5f8d3922d& self, type_7d5d82e6980d0721 stream) noexcept;
+
+//@ target seastar::rpc::lz4_fragmented_compressor::decompress::(lambda at src/rpc/lz4_fragmented_compressor.cc:233:21)::operator()(char *, unsigned long) const
+//@ bind {"canonical_signature": "const char *(char *, unsigned long) const", "id": "clang:d1c99a7c1fa957acd7e1d9726947de6629b76ac70f5197d01c6a279015284aeb", "owner": {"column": 21, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 233, "offset": 9550}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1252689f89e71e0fa89cceb512dc1b79fe729eb6b33243344cbcd690cd86a772", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6251d93bd3131d28a810e8dc2a339d38da0bcd589b82163a512f0276a4abd74d"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_387c7058f6e8c669 contract_d1c99a7c1fa957acd7e1(const type_06e2637bf1a9470c& self, type_95b6dac1fe486b61 dst, type_1ccd4ff48d738a8a n);
+
+//@ target seastar::rpc::lz4_fragmented_compressor::factory::negotiate(seastar::basic_sstring<char, unsigned int, 15>, bool) const
+//@ bind {"canonical_signature": "std::unique_ptr<seastar::rpc::compressor> (seastar::basic_sstring<char, unsigned int, 15>, bool) const", "id": "clang:d50fc2301284491ef445e28cce175ae43cb3ecb06df5ef632c18c4068988f460", "owner": {"column": 70, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 45, "offset": 1518}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "967afe52b0a622afd9338180565029c20e5e424c17737303a48b28f8c607abb1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a9b340a4e3c86da2abcf783367fd7cbe903abab41820e00fda7bb6f3277d0469"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_0f8f4d286e21e8c2 contract_d50fc2301284491ef445(const type_37120b52da6f33b0& self, type_4f168b953a30da5c feature, bool is_server);
+
+//@ target seastar::rpc::lz4_fragmented_compressor::decompress::(lambda at src/rpc/lz4_fragmented_compressor.cc:260:24)::operator()() const
+//@ bind {"canonical_signature": "unsigned int () const", "id": "clang:e8db9df9e0dbf8d02c586a7fcc5451a0f6e5cbbd40989b455b73215764c4a8a4", "owner": {"column": 24, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 260, "offset": 10390}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1252689f89e71e0fa89cceb512dc1b79fe729eb6b33243344cbcd690cd86a772", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6251d93bd3131d28a810e8dc2a339d38da0bcd589b82163a512f0276a4abd74d"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+unsigned int contract_e8db9df9e0dbf8d02c58(const type_6c6bc1c3fe0e0fa0& self);
+
+//@ target seastar::rpc::lz4_fragmented_compressor::decompress(seastar::rpc::rcv_buf)
+//@ bind {"canonical_signature": "seastar::rpc::rcv_buf (seastar::rpc::rcv_buf)", "id": "clang:f4497757f7b9bd02feab9a0ce3089f3a94dd7c74d43ae942943f65d916c7230d", "owner": {"column": 36, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 216, "offset": 8868}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "967afe52b0a622afd9338180565029c20e5e424c17737303a48b28f8c607abb1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a9b340a4e3c86da2abcf783367fd7cbe903abab41820e00fda7bb6f3277d0469"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_610b44a3e8daf23a contract_f4497757f7b9bd02feab(type_ab229ac722883c27& self, type_610b44a3e8daf23a data);
+
+//@ target seastar::rpc::lz4_fragmented_compressor::decompress::(lambda at src/rpc/lz4_fragmented_compressor.cc:304:21)::operator()(unsigned long) const
+//@ bind {"canonical_signature": "char *(unsigned long) const", "id": "clang:f785ac1689d7c5e8c6b20011737e043b729664099cce7028f8024e4650b9e86c", "owner": {"column": 21, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 304, "offset": 12355}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1252689f89e71e0fa89cceb512dc1b79fe729eb6b33243344cbcd690cd86a772", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6251d93bd3131d28a810e8dc2a339d38da0bcd589b82163a512f0276a4abd74d"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
+//@ status pending
+type_95b6dac1fe486b61 contract_f785ac1689d7c5e8c6b2(const type_b37fa4c9bd54d7cb& self, type_1ccd4ff48d738a8a size);
+}
