@@ -204,7 +204,7 @@ def _is_nonempty_str(value: Any) -> bool:
 def _is_normalized_relpath(value: Any) -> bool:
     if not _is_nonempty_str(value):
         return False
-    if "\\" in value or value.startswith("/") or value.endswith("/"):
+    if "\x00" in value or "\\" in value or value.startswith("/") or value.endswith("/"):
         return False
     path = Path(value)
     if path.is_absolute() or ".." in path.parts or path.as_posix() != value:
@@ -250,7 +250,7 @@ def _check_regular_file(repo_root: Path, relpath: str, label: str, entry_id: str
         return
     try:
         resolved = candidate.resolve(strict=True)
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         violations.append(
             PolicyViolation(
                 code="unresolvable_source_path",
@@ -1313,6 +1313,8 @@ def _normalize_target_source_path(
     """
     if not _is_nonempty_str(source_file):
         return None, f"target source file path must be a nonempty string: {source_file!r}"
+    if "\x00" in source_file:
+        return None, f"target source file path must not contain embedded NUL bytes: {source_file!r}"
 
     gen_set = generated_paths or set()
     root = Path(repo_root).resolve()
@@ -1321,7 +1323,7 @@ def _normalize_target_source_path(
     if raw.startswith("/"):
         try:
             resolved_abs = Path(raw).resolve(strict=False)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             return None, f"source path could not be resolved ({source_file!r}): {exc}"
         if resolved_abs.is_relative_to(root):
             rel = resolved_abs.relative_to(root).as_posix()
@@ -1340,7 +1342,7 @@ def _normalize_target_source_path(
             return None, f"source path escapes repository root: {source_file!r}"
         try:
             resolved_stripped = (root / norm_stripped).resolve(strict=False)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             return None, f"source path could not be resolved ({source_file!r}): {exc}"
         if not resolved_stripped.is_relative_to(root):
             return None, f"source path escapes repository root: {source_file!r}"
@@ -1348,13 +1350,16 @@ def _normalize_target_source_path(
         gen_match = _extract_generated_relpath(rel_stripped, gen_set)
         if gen_match is not None:
             return gen_match, None
-        if (root / rel_stripped).exists():
-            return rel_stripped, None
+        try:
+            if (root / rel_stripped).exists():
+                return rel_stripped, None
+        except (OSError, ValueError) as exc:
+            return None, f"source path could not be checked ({source_file!r}): {exc}"
         return None, f"absolute source path is outside repository root or unresolvable: {source_file!r}"
 
     try:
         resolved_rel = (root / raw).resolve(strict=False)
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         return None, f"source path could not be resolved ({source_file!r}): {exc}"
     if not resolved_rel.is_relative_to(root):
         return None, f"source path escapes repository root: {source_file!r}"
@@ -1382,29 +1387,80 @@ def _normalize_match_path(
 
 
 def _strip_template_args(symbol: str) -> str:
-    """Strip balanced (including nested) C++ template argument lists ``<...>``."""
+    """Strip balanced (including nested) C++ template argument lists ``<...>``.
+
+    While inside template arguments (``depth > 0``):
+      - Tracks nested grouping delimiters ``(...)``, ``[...]``, ``{...}`` and
+        ignores ``<`` and ``>`` inside them (e.g. ``(1 < 2)``, ``(1 > 2)``,
+        ``(1 >> 1)``).
+      - Skips ``->`` and ``operator<...>/operator->`` tokens so trailing return
+        types (e.g. ``decltype([](int x) -> int { ... })`` or
+        ``auto () -> int``) and operator NTTPs never corrupt template nesting.
+      - Ignores quoted string/char literals inside template arguments.
+    At ``depth == 0``, preserves C++ operator tokens (``operator<``,
+    ``operator<=``, ``operator<<``, ``operator>>``, ``operator<=>``,
+    ``operator->``, etc.) verbatim.
+    """
     out: list[str] = []
     depth = 0
+    group_stack: list[str] = []
     open_idx = -1
     i = 0
     n = len(symbol)
+    matching_close = {"(": ")", "[": "]", "{": "}"}
     while i < n:
-        if depth == 0:
-            op_match = _OPERATOR_ANGLE_RE.match(symbol, i)
-            if op_match is not None:
-                out.append(op_match.group(0))
-                i = op_match.end()
-                continue
-        ch = symbol[i]
-        if ch == "<":
+        op_match = _OPERATOR_ANGLE_RE.match(symbol, i)
+        if op_match is not None:
             if depth == 0:
+                out.append(op_match.group(0))
+            i = op_match.end()
+            continue
+
+        ch = symbol[i]
+        if depth == 0:
+            if ch == "<":
                 open_idx = i
+                depth = 1
+            else:
+                out.append(ch)
+            i += 1
+            continue
+
+        # Inside template arguments (depth > 0)
+        if ch in ("'", '"'):
+            quote = ch
+            i += 1
+            while i < n:
+                if symbol[i] == "\\" and i + 1 < n:
+                    i += 2
+                    continue
+                if symbol[i] == quote:
+                    i += 1
+                    break
+                i += 1
+            continue
+
+        if symbol[i : i + 2] == "->":
+            i += 2
+            continue
+
+        if ch in matching_close:
+            group_stack.append(matching_close[ch])
+            i += 1
+            continue
+
+        if group_stack:
+            if ch == group_stack[-1]:
+                group_stack.pop()
+            i += 1
+            continue
+
+        if ch == "<":
             depth += 1
-        elif ch == ">" and depth > 0:
+        elif ch == ">":
             depth -= 1
-        elif depth == 0:
-            out.append(ch)
         i += 1
+
     if depth > 0 and open_idx >= 0:
         out.append(symbol[open_idx:])
     return "".join(out)

@@ -125,6 +125,13 @@ class RegistryValidationTests(unittest.TestCase):
             POLICY.validate_registry(mutated, repo_root=REPO_ROOT)
         self.assertIn("missing_source_path", _violation_codes(ctx.exception))
 
+    def test_embedded_nul_in_registry_source_path_fails_closed(self):
+        mutated = copy.deepcopy(self.registry)
+        mutated["entries"][0]["sources"][0]["path"] = "src/net/tls_openssl.cc\x00"
+        with self.assertRaises(POLICY.BoundaryPolicyError) as ctx:
+            POLICY.validate_registry(mutated, repo_root=REPO_ROOT)
+        self.assertIn("invalid_source_path", _violation_codes(ctx.exception))
+
     def test_nonexistent_generator_source_path_fails_closed(self):
         mutated = copy.deepcopy(self.registry)
         for entry in mutated["entries"]:
@@ -133,6 +140,13 @@ class RegistryValidationTests(unittest.TestCase):
         with self.assertRaises(POLICY.BoundaryPolicyError) as ctx:
             POLICY.validate_registry(mutated, repo_root=REPO_ROOT)
         self.assertIn("missing_source_path", _violation_codes(ctx.exception))
+
+    def test_embedded_nul_in_registry_source_path_fails_closed(self):
+        mutated = copy.deepcopy(self.registry)
+        mutated["entries"][0]["sources"][0]["path"] = "src/net/tls_openssl.cc\x00"
+        with self.assertRaises(POLICY.BoundaryPolicyError) as ctx:
+            POLICY.validate_registry(mutated, repo_root=REPO_ROOT)
+        self.assertIn("invalid_source_path", _violation_codes(ctx.exception))
 
     def test_symlink_source_path_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -509,11 +523,13 @@ class ReportEnforcementTests(unittest.TestCase):
             res = POLICY.evaluate_report(self.registry, report, repo_root=REPO_ROOT)
             self.assertIn("forbidden_verdict", _violation_codes(res), f"bypassed for {label}: {file_path}")
 
-        # Escaping or unresolvable paths must fail closed with invalid_target_source_path
+        # Escaping, unresolvable, or NUL-containing paths must fail closed with invalid_target_source_path
         for bad_path in (
             "../../etc/passwd",
             "/etc/passwd",
             "../unrelated_sibling_repo/src/net/tls_openssl.cc",
+            "src/net/tls_openssl.cc\x00",
+            "/src/net/tls_openssl.cc\x00",
             "   ",
         ):
             report = copy.deepcopy(self.conditional_report)
@@ -536,6 +552,17 @@ class ReportEnforcementTests(unittest.TestCase):
             ("  ::seastar::with_gate<MyFn>  ", "proved"),
             ("seastar::future<void>::then", "proved"),
             ("seastar :: future<std::tuple<int, std::vector<char>>> :: then_wrapped<MyLambda>", "proved"),
+            ("seastar::future<std::integral_constant<bool, (1 < 2)>>::then", "proved"),
+            ("seastar::future<std::integral_constant<bool, (1 > 2)>>::then", "proved"),
+            ("seastar::future<foo<(1 >> 1)>>::then", "proved"),
+            ("seastar::future<decltype([](int x) -> int { return x; })>::then", "proved"),
+            ("seastar::future<auto () -> int>::then", "proved"),
+            ("seastar::future<&Foo::operator<>::then", "proved"),
+            ("seastar::net::tcp<int>::operator<", "proved"),
+            ("seastar::net::tcp<int>::operator<<", "proved"),
+            ("seastar::net::tcp<int>::operator<=", "proved"),
+            ("seastar::net::tcp<int>::operator>>", "proved"),
+            ("seastar::net::tcp<int>::operator<=>", "proved"),
             ("seastar::basic_semaphore<seastar::semaphore_default_exception_factory>::wait", "proved"),
             ("seastar::sharded<my_service>::invoke_on<Fn>", "proved"),
             ("EVP_DigestUpdate", "proved"),
@@ -572,11 +599,39 @@ class ReportEnforcementTests(unittest.TestCase):
                 ("seastar::gate::is_closed", "include/seastar/core/gate.hh"),
                 ("seastar::future<int>::get", "include/seastar/core/future.hh"),
                 ("seastar::sharded<my_service>::local", "include/seastar/core/sharded.hh"),
+                ("seastar::gate::operator<", "include/seastar/core/gate.hh"),
+                ("seastar::gate::operator<<", "include/seastar/core/gate.hh"),
+                ("seastar::gate::operator<=", "include/seastar/core/gate.hh"),
+                ("seastar::gate::operator>>", "include/seastar/core/gate.hh"),
+                ("seastar::gate::operator<=>", "include/seastar/core/gate.hh"),
             )
         ]
         res = POLICY.evaluate_report(self.registry, clean_report, repo_root=REPO_ROOT, fail_closed=True)
         self.assertEqual(res["status"], "passed")
-        self.assertEqual(res["checked_target_count"], 6)
+        self.assertEqual(res["checked_target_count"], 11)
+
+        # Direct unit checks on _strip_template_args for grouping/arrow/operator preservation
+        self.assertEqual(
+            POLICY._strip_template_args("seastar::future<std::integral_constant<bool, (1 < 2)>>::then"),
+            "seastar::future::then",
+        )
+        self.assertEqual(
+            POLICY._strip_template_args("seastar::future<std::integral_constant<bool, (1 > 2)>>::then"),
+            "seastar::future::then",
+        )
+        self.assertEqual(
+            POLICY._strip_template_args("seastar::future<foo<(1 >> 1)>>::then"),
+            "seastar::future::then",
+        )
+        self.assertEqual(
+            POLICY._strip_template_args("seastar::future<decltype([](int x) -> int { return x; })>::then"),
+            "seastar::future::then",
+        )
+        for op in ("operator<", "operator<<", "operator<=", "operator>>", "operator<=>"):
+            self.assertEqual(
+                POLICY._strip_template_args(f"seastar::net::tcp<int>::{op}"),
+                f"seastar::net::tcp::{op}",
+            )
 
     def test_dual_key_shadowing_fails_closed(self):
         # Conflicting target + name aliases: must catch conflict AND boundary match on 'name'
