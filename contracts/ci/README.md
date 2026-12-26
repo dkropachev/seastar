@@ -1,9 +1,12 @@
 # PR annotation policy
 
-This workflow checks current source annotations against a reviewed backlog in
-the PR base. Activation requires a complete inventory and context audit for the
-declared examined profiles, compatible tooling, and measured runtime capacity.
-Those prerequisites are incomplete; full-profile CI has not been validated.
+This workflow checks current source annotations against the reviewed backlog in
+the PR base (`contracts/coverage/initial-backlog.json` and
+`contracts/ci/contexts.json`). The `c++23-dev` whole-library baseline and
+context audit are now committed and verified against pinned tooling
+`dkropachev/cpp-contracts@5fae426e6cd99eaaf0675e95bcbc85e2654e5d20`; the
+remaining five declared profiles stay explicitly `unexamined`, and annotation
+policy passing remains strictly separate from proof (`proof_status: unproved`).
 
 The workflow targets PRs into `experiments/cpp-contracts` in this fork only.
 It does not run on `scylladb/seastar`, dispatch a workflow, bootstrap a backlog,
@@ -12,21 +15,32 @@ checkout credentials are not persisted. No host Docker socket or home directory
 is mounted inside the container. Original source is writable for generated
 build inputs; the independently pinned tooling checkout is read-only.
 
-## Prerequisites that remain unresolved
+## Trusted base policy and context audit
 
-The trusted PR base must already contain both:
+The trusted PR base contains both required schema-1 files:
 
-- `contracts/coverage/initial-backlog.json`: a reviewed schema-1
-  `annotation-baseline`, from a complete accepted selected-profile inventory.
-- `contracts/ci/contexts.json`: the reviewed context/header audit described below,
-  bound to that exact baseline and compatible tooling implementation.
+- `contracts/coverage/initial-backlog.json`: reviewed schema-1
+  `annotation-baseline` (fingerprint
+  `260b258e8c1886624fb10a4faf8ba04763e0a9a8c4b466871b0767af18a1184f`), generated
+  from the complete 272-context `c++23-dev` Clang 22.1.8 durable inventory at
+  clean revision `816588b210ec5461997bb7de02562852945ec2f0` descending from
+  synchronized baseline `ae7e346cdbf94d3419bd960a61cb07619673160f`. It accounts
+  for all 8,967 first-party functions across 316 adjacent `*.contracts.hpp`
+  sidecars (6 `ready` contracts preserved in `gate.hh` and `scheduling.hh`;
+  8,961 explicit `pending` backlog entries; 5 remaining profiles explicitly
+  `unexamined`).
+- `contracts/ci/contexts.json`: reviewed schema-1 `annotation-ci-contexts`
+  audit assembled via `contracts/ci/check.py:build_context_audit`, bound to that
+  exact baseline fingerprint, source revision, pinned tooling, toolchain lock,
+  all three coverage recipe files, all four configuration inputs (accepting
+  regular executable `100755` `configure.py` while rejecting symlinks), all 272
+  normalized selected contexts, and all 173 original first-party header hashes.
 
-Fork revision `da72266558b02952529d5996e34ad81669b76a6c` contains neither file. Missing
-records fail before image pull or configuration, with a tool/input error. The
-complete 272-context inventory and its context audit remain prerequisites.
-The public recipe reference is fork commit
-`c8600236fe3e62fadd5b87c47b3183c3ff99f82f`; its configuration/header/selection
-files must be present and identified in the eventual trusted base.
+Missing or drifted trusted-base records still fail closed before image pull or
+configuration with a tool/input error. When checking a single examined profile
+(`c++23-dev`), `contracts/ci/check.py execute` passes `--durable` to
+`cpp_contracts check` so the 272-context inventory streams through disk-backed
+SQLite rather than holding the whole profile in RAM.
 
 The executable tooling pin is currently
 `dkropachev/cpp-contracts@5fae426e6cd99eaaf0675e95bcbc85e2654e5d20`.
@@ -173,12 +187,17 @@ cache-invalidation evidence. Negative fixture branches must not be merged. A
 passing tooling fixture or source-only result cannot replace these actual fork
 checks or the separate library proof regressions.
 
-## Static checks
+## Bounded static and live-baseline checks
 
-Validation is limited to 18 passing static tests. Full-profile inventory,
-annotation-policy CI and its positive/negative cases remain unvalidated.
+Run the unified bounded contract test suite (68 tests across `ci`, `coverage`,
+`sidecars`, `core-suite`, and `executable-pilot`, also executed automatically
+on pushes and PRs by `.github/workflows/contracts-tests.yml`):
 
-Use the existing `unittest` convention, with the pinned tooling available:
+```sh
+python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts -v
+```
+
+Or run `contracts/ci` directly:
 
 ```sh
 CPP_CONTRACTS_TOOLKIT=/path/to/cpp-contracts \
@@ -186,11 +205,16 @@ PYTHONPATH=/path/to/cpp-contracts PYTHONDONTWRITEBYTECODE=1 \
 python3 -m unittest discover -s contracts/ci -p test_check.py -v
 ```
 
-These tests use synthetic temporary Git histories and mocked Docker responses.
-They validate base-vs-head policy selection, exact merge parents, missing policy,
-no output reuse, context/header preservation, compatible argument changes,
-include-only original header selection, exclusions, identity mismatches, cleanup
-ownership/daemon failures, timed-out ambiguous creation, pre-start and terminal
-resource/user/mount drift, streaming file hashing, monitor refusal, pinned workflow
-fields and actual `bash -n` parsing. They perform no Clang inventory, CMake, compiler, Bazel,
-Rattle/kernel, image publication, container start or GitHub workflow run.
+`contracts/ci/test_check.py` (20 tests) validates base-vs-head policy selection,
+exact merge parents, missing policy, executable `100755` configuration blobs vs
+symlink refusal, canonical JSON profile set comparison, `build_context_audit`
+round-trip, no output reuse, context/header preservation, compatible argument
+changes, include-only original header selection, exclusions, identity
+mismatches, cleanup ownership/daemon failures, timed-out ambiguous creation,
+pre-start and terminal resource/user/mount drift, streaming file hashing,
+monitor refusal, pinned workflow fields and `bash -n` parsing.
+`contracts/coverage/test_baseline_live.py` additionally validates the live
+tracked `initial-backlog.json`, `contexts.json`, and `prepare` round-trip
+against actual repository Git blobs. Full PR-triggered container execution of
+`contract-annotations.yml` on GitHub-hosted runners still requires verifying
+live runner capacity against the 18,000-second container bound.

@@ -1,7 +1,11 @@
 # Whole-library annotation coverage integration
 
-This experiment starts at synchronized Seastar `ae7e346cdbf94d3419bd960a61cb07619673160f`.
-It is incomplete. No whole-library annotation or proof result is claimed.
+This experiment descends from synchronized Seastar
+`ae7e346cdbf94d3419bd960a61cb07619673160f`. The `c++23-dev` whole-library
+inventory and initial pending backlog are complete and committed; the remaining
+five profiles (`c++23-debug`, `c++23-release`, `c++26-dev`, `c++26-debug`,
+`c++26-release`) remain explicitly `unexamined`, and no whole-library proof
+result is claimed (`proof_status: unproved`).
 
 Use the pinned image:
 
@@ -62,14 +66,20 @@ selection decisions and earlier reports are retained. Use an externally bounded
 durable service for the full six-profile sweep; killing an interactive agent
 must not silently cancel it.
 
-Current checkpoint: all six configurations and their generated dependencies
-succeeded. The full sweep requires the pinned inventory fix for configured
-generic-lambda identities and explicit excluded-wrapper TU parsing. No initial
-pending baseline has been created, because a partial or failed inventory cannot
-establish one.
+Current checkpoint: all six configurations (`c++23`/`c++26` ×
+`dev`/`debug`/`release`) and their generated dependencies configure cleanly
+(`287`/`279` contexts, `173` include-only header probes each). The complete
+272-context `c++23-dev` Clang 22.1.8 durable inventory (`8,967` canonical
+first-party functions across `316` adjacent `*.contracts.hpp` sidecars: `6`
+reviewed `ready` contracts in `gate.hh` and `scheduling.hh` plus `8,961`
+explicit `pending` backlog entries) passed `AnnotationSession.lint()`,
+`AnnotationSession.check()`, and `validate_session_receipt()` with zero
+diagnostics (`1,090` raw guarded captures, `2` operations). The resulting
+schema-1 baseline is committed at `contracts/coverage/initial-backlog.json`
+(fingerprint `260b258e8c1886624fb10a4faf8ba04763e0a9a8c4b466871b0767af18a1184f`)
+alongside `contracts/ci/contexts.json`.
 
-Before bootstrap, integrate and retain the separately reviewed gate sidecar and
-its ready clauses. Its bindings need a reviewed update to actual configured
-translation-unit inputs; regenerating that file would lose the existing work.
 Generated reports stay under `build`; Seastar sidecars and the reviewed backlog
 belong in this fork, while reusable policy tooling lives in `cpp-contracts`.
+Run `python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts -v` to
+validate the recipe tests and live baseline/context invariants.

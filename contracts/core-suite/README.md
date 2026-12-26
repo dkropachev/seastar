@@ -1,13 +1,23 @@
 # Core source proof suite development
 
-This branch adds actual-source integration probes and partial cleanup checks. It does not deliver the
-core suite required by cpp-contracts issue 12. Gate closure/accounting,
-semaphore accounting, cancellation, future completion, cleanup, coroutine
-lifetimes and shard ownership still require actual checked source proofs.
-No scalar probe, native trace, digest or unsupported result fulfills those
-requirements. The [configured gate checks](../executable-pilot/gate-methods.md) cover
-the five ready contracts and the capacity requirements on open entry.
-Issue 7's full-library configuration and backlog remain separately owned.
+This branch anchors all seven core Seastar semantic areas to their real
+Clang-inventoried adjacent sidecars (`gate.hh.contracts.hpp`,
+`semaphore.hh.contracts.hpp`, `abort_source.hh.contracts.hpp`,
+`future.hh.contracts.hpp`, `defer.hh.contracts.hpp` +
+`deferred.cc.contracts.hpp`, `coroutine.hh.contracts.hpp`, and
+`sharded.hh.contracts.hpp` + `smp.hh.contracts.hpp`) via `suite_alignment.py`,
+and adds actual-source integration probes and partial cleanup checks. It does
+not yet deliver full checked MIR proofs across all seven areas required by
+cpp-contracts issue 12: aggregate status stays explicitly `unproved` with
+`progress.discharged_by_safety=False`. Gate closure/accounting, semaphore
+accounting, cancellation, future completion, cleanup, coroutine lifetimes and
+shard ownership still require complete checked source-to-MIR proofs. No scalar
+probe, native trace, digest or unsupported result fulfills those requirements.
+The [configured gate checks](../executable-pilot/gate-methods.md) cover the
+five ready contracts and the capacity requirements on open entry. Issue 7's
+`c++23-dev` whole-library coverage baseline (`initial-backlog.json`, 8,967
+functions across 316 sidecars) is now committed alongside
+`contracts/ci/contexts.json`.
 
 The probe includes the original `include/seastar/core/scheduling.hh`, and the
 shared Clang inventory resolves `seastar::max_scheduling_groups()` at line 35.
