@@ -72,12 +72,13 @@ def git(source, *arguments):
     )
 
 
-def blob(source, base, name):
+def blob(source, base, name, *, allow_executable=False):
     path = Path(name)
     if path.is_absolute() or ".." in path.parts or path.as_posix() != name:
         raise GateError("policy paths must be normalized repository-relative paths")
     mode = git(source, "ls-tree", base, "--", name).decode().split(maxsplit=1)
-    if not mode or mode[0] != "100644":
+    allowed = {"100644", "100755"} if allow_executable else {"100644"}
+    if not mode or mode[0] not in allowed:
         raise GateError("trusted base lacks a regular policy/recipe file: " + name)
     return git(source, "cat-file", "blob", base + ":" + name)
 
@@ -219,7 +220,10 @@ def prepare(source, toolkit, event, output):
     if not required_config <= set(contexts["configuration_files"]):
         raise GateError("context audit omits required configuration inputs")
     for name, expected_hash in contexts["configuration_files"].items():
-        if hashlib.sha256(blob(source, base, name)).hexdigest() != expected_hash:
+        if (
+            hashlib.sha256(blob(source, base, name, allow_executable=True)).hexdigest()
+            != expected_hash
+        ):
             raise GateError(
                 "configuration audit does not identify the trusted base bytes: " + name
             )
@@ -339,6 +343,102 @@ def assess_contexts(previous, current, headers):
         ],
         "new_headers": sorted(headers.keys() - previous["headers"].keys()),
         "assessment": "all previous contexts retained; argument/header changes enter current inventory and annotation policy",
+    }
+
+
+def profile_from_capture(source, directory):
+    """Derive normalized contexts and header hashes from an initial configured profile."""
+    source = Path(source).resolve()
+    directory = Path(directory).resolve()
+    original = directory / "compile_commands.json"
+    commands = json.loads(original.read_text())
+    selected, headers = [], {}
+    for command in commands:
+        target = next(
+            (part for part in Path(command["output"]).parts if part.endswith(".dir")),
+            None,
+        )
+        if target not in TARGETS:
+            continue
+        selected.append(normalize_context(command, source))
+        if target == "checkheaders-seastar.dir":
+            wrapper = Path(command["file"])
+            relative = wrapper.relative_to(directory / "checkheaders").as_posix()
+            if not relative.endswith(".hh.cc"):
+                raise GateError("unexpected original header probe path")
+            header_name = relative.removesuffix(".cc")
+            header = source / header_name
+            if (
+                Path(header_name).as_posix() != header_name
+                or ".." in Path(header_name).parts
+                or not header.resolve().is_relative_to(source)
+                or not re.fullmatch(r"[A-Za-z0-9_./+-]+", header_name)
+                or not header_name.startswith(("include/", "src/"))
+                or not header.is_file()
+                or header.is_symlink()
+            ):
+                raise GateError(
+                    "header probe must name an actual original library header"
+                )
+            headers[header_name] = file_hash(header)
+    if not selected or not headers:
+        raise GateError("configured profile capture lacks selected contexts or headers")
+    if len({context_key(c) for c in selected}) != len(selected):
+        raise GateError("duplicate configured context identity in initial capture")
+    return {"selected_contexts": selected, "headers": dict(sorted(headers.items()))}
+
+
+def build_context_audit(
+    source,
+    toolkit,
+    baseline,
+    profile_directories,
+    *,
+    configuration_files=(
+        "CMakeLists.txt",
+        "configure.py",
+        "cooking_recipe.cmake",
+        "cmake/CheckHeaders.cmake",
+    ),
+):
+    """Assemble a schema-1 annotation-ci-contexts audit bound to an accepted baseline."""
+    source = Path(source).resolve()
+    toolkit = Path(toolkit).resolve()
+    selected = selected_profiles(baseline)
+    if set(profile_directories) != set(selected):
+        raise GateError(
+            "profile directories must exactly match baseline examined profiles"
+        )
+    lock = toolkit / "environment/toolchain.lock.json"
+    if not lock.is_file() or lock.is_symlink():
+        raise GateError("missing pinned toolchain lock file")
+    recipe_hashes = {}
+    for name in RECIPES:
+        path = source / name
+        if not path.is_file() or path.is_symlink():
+            raise GateError("missing or symlinked recipe file: " + name)
+        recipe_hashes[name] = file_hash(path)
+    config_hashes = {}
+    for name in configuration_files:
+        path = source / name
+        if not path.is_file() or path.is_symlink():
+            raise GateError("missing or symlinked configuration file: " + name)
+        config_hashes[name] = file_hash(path)
+    profiles = {
+        identifier: profile_from_capture(source, profile_directories[identifier])
+        for identifier in selected
+    }
+    return {
+        "schema_version": 1,
+        "kind": "annotation-ci-contexts",
+        "baseline_fingerprint": baseline["baseline_fingerprint"],
+        "source_revision": baseline["source_revision"],
+        "toolkit_revision": TOOLKIT,
+        "toolchain_lock_sha256": file_hash(lock),
+        "profile_definitions_fingerprint": digest(baseline["profile_definitions"]),
+        "recipe_files": recipe_hashes,
+        "configuration_files": config_hashes,
+        "profiles": profiles,
     }
 
 
@@ -569,13 +669,23 @@ def execute(source, toolkit, output):
         "--output-directory",
         output / "check",
     ]
-    for identifier, database in databases.items():
+    if len(databases) == 1:
+        identifier, database = next(iter(databases.items()))
         command += [
+            "--durable",
             "--profile",
             identifier,
-            "--configuration",
-            identifier + "=" + str(database),
+            "--compilation-database",
+            str(database),
         ]
+    else:
+        for identifier, database in databases.items():
+            command += [
+                "--profile",
+                identifier,
+                "--configuration",
+                identifier + "=" + str(database),
+            ]
     save(
         output / "check-command.json",
         {"arguments": list(map(str, command)), "proof_status": "unproved"},

@@ -370,11 +370,11 @@ class PolicyTests(unittest.TestCase):
             changed = copy.deepcopy(audit)
             changed[field] = "wrong"
 
-            def substituted(source, base, name):
+            def substituted(source, base, name, **kwargs):
                 return (
                     json.dumps(changed).encode()
                     if name == CHECK.CONTEXTS
-                    else original_blob(source, base, name)
+                    else original_blob(source, base, name, **kwargs)
                 )
 
             output = self.source / "build" / field
@@ -386,6 +386,96 @@ class PolicyTests(unittest.TestCase):
             ):
                 CHECK.prepare(self.source, TOOLKIT, event, output)
             self.assertFalse((output / "plan.json").exists())
+
+    def test_executable_configuration_blob_accepted_while_symlinks_and_exec_headers_rejected(
+        self,
+    ):
+        event, _, _ = self.fixture()
+        base_before = event["pull_request"]["base"]["sha"]
+        # Create a real executable configure.py (mode 100755) on base, matching Seastar.
+        self.git("checkout", "-q", "-B", "exec-base", base_before)
+        configure = self.source / "configure.py"
+        configure.chmod(0o755)
+        self.git("add", "configure.py")
+        self.git("commit", "-qm", "Mark configure.py executable (100755)")
+        exec_base = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "exec-head")
+        self.write("README.md", "proposal\n")
+        self.git("add", "README.md")
+        self.git("commit", "-qm", "Proposal on executable base")
+        exec_head = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", exec_base)
+        self.git("merge", "--no-ff", "-qm", "Merge proposal", exec_head)
+        exec_event = copy.deepcopy(event)
+        exec_event["pull_request"]["base"]["sha"] = exec_base
+        exec_event["pull_request"]["head"]["sha"] = exec_head
+        output = self.source / "build/exec-ok"
+        output.mkdir(parents=True)
+        plan = CHECK.prepare(self.source, TOOLKIT, exec_event, output)
+        self.assertEqual(plan["base_revision"], exec_base)
+        self.assertEqual(plan["changed_configuration_files"], [])
+        # Policy/header files still reject 100755, and symlinks are always rejected.
+        with self.assertRaises(CHECK.GateError):
+            CHECK.blob(self.source, exec_base, "configure.py", allow_executable=False)
+        self.git("checkout", "-q", "-B", "symlink-base", exec_base)
+        (self.source / "configure.py").unlink()
+        (self.source / "configure.py").symlink_to("CMakeLists.txt")
+        self.git("add", "configure.py")
+        self.git("commit", "-qm", "Replace configure.py with symlink")
+        symlink_base = self.git("rev-parse", "HEAD")
+        with self.assertRaises(CHECK.GateError):
+            CHECK.blob(self.source, symlink_base, "configure.py", allow_executable=True)
+
+    def test_build_context_audit_roundtrips_through_prepare(self):
+        event, baseline, _ = self.fixture()
+        base = event["pull_request"]["base"]["sha"]
+        self.git("checkout", "-q", "-B", "capture-base", base)
+        (self.source / "configure.py").chmod(0o755)
+        directory = self.source / "build/coverage/c++23-dev"
+        directory.mkdir(parents=True)
+        wrapper = directory / "checkheaders/include/seastar/unit.hh.cc"
+        wrapper.parent.mkdir(parents=True, exist_ok=True)
+        wrapper.write_text('#include "' + str(self.source / "include/seastar/unit.hh") + '"\n')
+        commands = [
+            {
+                "file": str(self.source / "src/unit.cc"),
+                "directory": str(directory),
+                "output": "CMakeFiles/seastar.dir/src/unit.cc.o",
+                "arguments": ["clang++", "-std=gnu++23", "-c", str(self.source / "src/unit.cc")],
+            },
+            {
+                "file": str(wrapper),
+                "directory": str(directory),
+                "output": "CMakeFiles/checkheaders-seastar.dir/checkheaders/unit.hh.cc.o",
+                "arguments": ["clang++", "-std=gnu++23", "-c", str(wrapper)],
+            },
+        ]
+        CHECK.save(directory / "compile_commands.json", commands)
+        audit = CHECK.build_context_audit(
+            self.source, TOOLKIT, baseline, {"c++23-dev": directory}
+        )
+        self.write(CHECK.CONTEXTS, json.dumps(audit, indent=2) + "\n")
+        self.git("add", "configure.py", CHECK.CONTEXTS)
+        self.git("commit", "-qm", "Record generated context audit")
+        new_base = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "capture-head")
+        self.write("README.md", "pr\n")
+        self.git("add", "README.md")
+        self.git("commit", "-qm", "PR change")
+        new_head = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", new_base)
+        self.git("merge", "--no-ff", "-qm", "Merge PR", new_head)
+        new_event = copy.deepcopy(event)
+        new_event["pull_request"]["base"]["sha"] = new_base
+        new_event["pull_request"]["head"]["sha"] = new_head
+        output = self.source / "build/roundtrip"
+        output.mkdir(parents=True)
+        plan = CHECK.prepare(self.source, TOOLKIT, new_event, output)
+        self.assertEqual(plan["context_audit"]["baseline_fingerprint"], baseline["baseline_fingerprint"])
+        self.assertEqual(
+            list(plan["context_audit"]["profiles"]["c++23-dev"]["headers"]),
+            ["include/seastar/unit.hh"],
+        )
 
 
 class RuntimeBoundaryTests(unittest.TestCase):
