@@ -792,9 +792,14 @@
     {
       "id": "ffi/gnutls",
       "category": "third-party-ffi-and-libraries",
-      "title": "GnuTLS external TLS/crypto library internals",
+      "title": "GnuTLS external TLS and crypto library internals",
       "boundary_kind": "external-trusted-component",
       "sources": [
+        {
+          "path": "src/core/crypto_gnutls.cc",
+          "generated": false,
+          "scope": "whole-file"
+        },
         {
           "path": "src/net/tls-impl.cc",
           "generated": false,
@@ -813,11 +818,12 @@
       ],
       "target_patterns": [
         "seastar::gnutls_error_category::*",
+        "seastar::internal::crypto::gnutls_*",
         "seastar::tls::x509_cert::*",
         "seastar::tls::session::*",
         "gnutls_*"
       ],
-      "rationale": "Seastar's GnuTLS backend delegates TLS handshake state, certificate verification, and cryptographic primitives to external libgnutls dynamic library internals.",
+      "rationale": "Seastar's GnuTLS TLS and crypto backends (tls_gnutls.cc and crypto_gnutls.cc) delegate handshake state, certificate verification, hashing/base64, and cryptographic primitives to external libgnutls dynamic library internals.",
       "strongest_achievable_guarantee": "First-party Seastar GnuTLS wrapper memory/state-machine safety is conditional on explicit GnuTLS FFI/ABI and push/pull callback contracts.",
       "issues": [
         "dkropachev/cpp-contracts#219",
@@ -1198,9 +1204,14 @@
     {
       "id": "ffi/openssl",
       "category": "third-party-ffi-and-libraries",
-      "title": "OpenSSL external TLS/crypto library internals",
+      "title": "OpenSSL external TLS and crypto library internals",
       "boundary_kind": "external-trusted-component",
       "sources": [
+        {
+          "path": "src/core/crypto_openssl.cc",
+          "generated": false,
+          "scope": "whole-file"
+        },
         {
           "path": "src/net/tls-impl.cc",
           "generated": false,
@@ -1218,14 +1229,16 @@
         }
       ],
       "target_patterns": [
+        "seastar::internal::crypto::openssl_*",
         "seastar::tls::openssl_session::*",
         "seastar::tls::openssl_*",
+        "EVP_*",
         "SSL_*",
         "OPENSSL_*",
         "X509_*",
         "BIO_*"
       ],
-      "rationale": "Seastar's OpenSSL TLS backend delegates record framing, handshake state, X.509 validation, and cryptographic operations to external libssl/libcrypto dynamic library internals.",
+      "rationale": "Seastar's OpenSSL TLS and crypto backends (tls_openssl.cc and crypto_openssl.cc) delegate record framing, handshake state, X.509 validation, and EVP cryptographic/digest operations to external libssl/libcrypto dynamic library internals.",
       "strongest_achievable_guarantee": "First-party Seastar OpenSSL wrapper safety is conditional on explicit OpenSSL FFI/ABI, BIO buffer-ownership, and error-queue contracts.",
       "issues": [
         "dkropachev/cpp-contracts#219",

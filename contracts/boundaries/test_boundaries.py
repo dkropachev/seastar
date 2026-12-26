@@ -98,6 +98,15 @@ class RegistryValidationTests(unittest.TestCase):
             self.assertEqual(proto_sources[gen_path]["generator_source"], "src/proto/metrics2.proto")
         self.assertTrue((REPO_ROOT / "src/proto/metrics2.proto").is_file())
 
+        # Verify OpenSSL and GnuTLS include both TLS and crypto FFI wrapper files
+        openssl_sources = {s["path"]: s for s in entries_by_id["ffi/openssl"]["sources"]}
+        self.assertIn("src/core/crypto_openssl.cc", openssl_sources)
+        self.assertEqual(openssl_sources["src/core/crypto_openssl.cc"]["scope"], "whole-file")
+
+        gnutls_sources = {s["path"]: s for s in entries_by_id["ffi/gnutls"]["sources"]}
+        self.assertIn("src/core/crypto_gnutls.cc", gnutls_sources)
+        self.assertEqual(gnutls_sources["src/core/crypto_gnutls.cc"]["scope"], "whole-file")
+
         # Ordinary clang executable stays strictly unsupported
         clang_entry = entries_by_id["compiler/ordinary-clang-seastar-executable"]
         self.assertEqual(clang_entry["allowed_verdicts"], ["unsupported"])
@@ -143,6 +152,32 @@ class RegistryValidationTests(unittest.TestCase):
                 }]
             mutated["entries"][0]["sources"] = [{
                 "path": "link.cc",
+                "generated": False,
+                "scope": "symbol-scoped",
+            }]
+            with self.assertRaises(POLICY.BoundaryPolicyError) as ctx:
+                POLICY.validate_registry(mutated, repo_root=tmp_root)
+            self.assertIn("symlink_source_path", _violation_codes(ctx.exception))
+
+    def test_intermediate_directory_symlink_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_root = Path(tmpdir)
+            real_dir = tmp_root / "real_dir"
+            real_dir.mkdir()
+            real_file = real_dir / "unit.cc"
+            real_file.write_text("// real\n", encoding="utf-8")
+            link_dir = tmp_root / "link_dir"
+            link_dir.symlink_to(real_dir, target_is_directory=True)
+
+            mutated = copy.deepcopy(self.registry)
+            for entry in mutated["entries"]:
+                entry["sources"] = [{
+                    "path": "real_dir/unit.cc",
+                    "generated": False,
+                    "scope": "symbol-scoped",
+                }]
+            mutated["entries"][0]["sources"] = [{
+                "path": "link_dir/unit.cc",
                 "generated": False,
                 "scope": "symbol-scoped",
             }]
@@ -322,14 +357,21 @@ class ReportEnforcementTests(unittest.TestCase):
         res = POLICY.evaluate_report(self.registry, report_cat, repo_root=REPO_ROOT)
         self.assertIn("weakened_assumption", _violation_codes(res))
 
-        # Explicit waiver/weakening flags
+        # Explicit waiver/weakening flags and inverse required-true booleans
         for mutation in (
             {"waived": True},
             {"optional": True},
             {"discharged": True},
             {"weakened": True},
+            {"required": False},
+            {"enforced": False},
+            {"active": False},
+            {"required": 0},
             {"strength": "best-effort"},
+            {"strength": " required "},
             {"scope": "advisory"},
+            {"scope": " advisory "},
+            {"scope": " Informational "},
             {"description": "   "},
         ):
             report_weak = copy.deepcopy(self.conditional_report)
@@ -441,6 +483,139 @@ class ReportEnforcementTests(unittest.TestCase):
         }]
         res = POLICY.evaluate_report(self.registry, report_then, repo_root=REPO_ROOT)
         self.assertIn("missing_required_assumption", _violation_codes(res))
+
+    def test_path_normalization_evasion_vectors_fail_closed(self):
+        # Absolute, leading-slash, parent-traversal-into-repo, and CMake build-tree gen/ paths
+        evasion_cases = [
+            ("abs_openssl", str(REPO_ROOT / "src/net/tls_openssl.cc")),
+            ("leading_slash_openssl", "/src/net/tls_openssl.cc"),
+            ("parent_traversal_into_repo", f"../{REPO_ROOT.name}/src/net/tls_openssl.cc"),
+            ("crypto_openssl_whole_file", "src/core/crypto_openssl.cc"),
+            ("crypto_gnutls_whole_file", "src/core/crypto_gnutls.cc"),
+            ("cmake_build_gen_ragel", "build/dev/gen/include/seastar/http/request_parser.hh"),
+            (
+                "abs_cmake_build_gen_proto",
+                str(REPO_ROOT / "build/coverage/c++23-dev/gen/src/proto/metrics2.pb.cc"),
+            ),
+            ("leading_slash_build_gen", "/build/dev/gen/include/seastar/http/chunk_parsers.hh"),
+        ]
+        for label, file_path in evasion_cases:
+            report = copy.deepcopy(self.conditional_report)
+            report["targets"] = [{
+                "target": f"unpatterned_symbol_{label}",
+                "file": file_path,
+                "verdict": "proved",
+            }]
+            res = POLICY.evaluate_report(self.registry, report, repo_root=REPO_ROOT)
+            self.assertIn("forbidden_verdict", _violation_codes(res), f"bypassed for {label}: {file_path}")
+
+        # Escaping or unresolvable paths must fail closed with invalid_target_source_path
+        for bad_path in (
+            "../../etc/passwd",
+            "/etc/passwd",
+            "../unrelated_sibling_repo/src/net/tls_openssl.cc",
+            "   ",
+        ):
+            report = copy.deepcopy(self.conditional_report)
+            report["targets"] = [{
+                "target": "pure_helper",
+                "file": bad_path,
+                "verdict": "proved",
+            }]
+            res = POLICY.evaluate_report(self.registry, report, repo_root=REPO_ROOT)
+            self.assertIn("invalid_target_source_path", _violation_codes(res), f"failed for {bad_path!r}")
+
+    def test_target_name_canonicalization_id_matching_and_templates(self):
+        # Canonical boundary IDs, case-folding, leading ::, whitespace, nested templates, crypto symbols
+        forbidden_targets = [
+            ("compiler/ordinary-clang-seastar-executable", "conditional"),
+            ("ffi/openssl", "proved"),
+            ("  FFI/OpenSSL  ", "proved"),
+            ("ORDINARY_CLANG_SEASTAR_EXECUTABLE", "conditional"),
+            ("  CONFIG:ARCH:ARM64  ", "conditional"),
+            ("  ::seastar::with_gate<MyFn>  ", "proved"),
+            ("seastar::future<void>::then", "proved"),
+            ("seastar :: future<std::tuple<int, std::vector<char>>> :: then_wrapped<MyLambda>", "proved"),
+            ("seastar::basic_semaphore<seastar::semaphore_default_exception_factory>::wait", "proved"),
+            ("seastar::sharded<my_service>::invoke_on<Fn>", "proved"),
+            ("EVP_DigestUpdate", "proved"),
+            ("seastar::internal::crypto::openssl_crypto_provider::sha1_hash", "proved"),
+            ("seastar::internal::crypto::gnutls_crypto_provider::sha1_hash", "proved"),
+        ]
+        for target_name, verdict in forbidden_targets:
+            report = copy.deepcopy(self.conditional_report)
+            report["targets"] = [{
+                "target": target_name,
+                "verdict": verdict,
+                "assumptions": [],
+            }]
+            res = POLICY.evaluate_report(self.registry, report, repo_root=REPO_ROOT)
+            self.assertIn(
+                "forbidden_verdict",
+                _violation_codes(res),
+                f"target {target_name!r} with verdict {verdict!r} was not blocked",
+            )
+
+        # Positive control: pure non-boundary helpers in shared headers must still pass
+        clean_report = copy.deepcopy(self.conditional_report)
+        clean_report["targets"] = [
+            {
+                "target": sym,
+                "file": hdr,
+                "verdict": "proved",
+                "progress": {"outcome": "unproved", "discharged_by_safety": False},
+            }
+            for sym, hdr in (
+                ("seastar::gate::get_count", "include/seastar/core/gate.hh"),
+                ("seastar::gate::try_enter", "include/seastar/core/gate.hh"),
+                ("seastar::gate::leave", "include/seastar/core/gate.hh"),
+                ("seastar::gate::is_closed", "include/seastar/core/gate.hh"),
+                ("seastar::future<int>::get", "include/seastar/core/future.hh"),
+                ("seastar::sharded<my_service>::local", "include/seastar/core/sharded.hh"),
+            )
+        ]
+        res = POLICY.evaluate_report(self.registry, clean_report, repo_root=REPO_ROOT, fail_closed=True)
+        self.assertEqual(res["status"], "passed")
+        self.assertEqual(res["checked_target_count"], 6)
+
+    def test_dual_key_shadowing_fails_closed(self):
+        # Conflicting target + name aliases: must catch conflict AND boundary match on 'name'
+        report_name_shadow = copy.deepcopy(self.conditional_report)
+        report_name_shadow["targets"] = [{
+            "target": "seastar::gate::get_count",
+            "name": "seastar::with_gate",
+            "verdict": "proved",
+        }]
+        res = POLICY.evaluate_report(self.registry, report_name_shadow, repo_root=REPO_ROOT)
+        codes = _violation_codes(res)
+        self.assertIn("conflicting_target_aliases", codes)
+        self.assertIn("forbidden_verdict", codes)
+
+        # Conflicting file + source_file aliases: must catch conflict AND boundary match on 'source_file'
+        report_file_shadow = copy.deepcopy(self.conditional_report)
+        report_file_shadow["targets"] = [{
+            "target": "unpatterned_helper",
+            "file": "include/seastar/core/gate.hh",
+            "source_file": "src/net/tls_openssl.cc",
+            "verdict": "proved",
+        }]
+        res = POLICY.evaluate_report(self.registry, report_file_shadow, repo_root=REPO_ROOT)
+        codes = _violation_codes(res)
+        self.assertIn("conflicting_source_file_aliases", codes)
+        self.assertIn("forbidden_verdict", codes)
+
+        # Positive control: agreeing aliases pass cleanly
+        report_agree = copy.deepcopy(self.conditional_report)
+        report_agree["targets"] = [{
+            "target": "seastar::gate::get_count",
+            "name": "  seastar::gate::get_count  ",
+            "file": "include/seastar/core/gate.hh",
+            "source_file": "./include/seastar/core/gate.hh",
+            "verdict": "proved",
+            "progress": {"outcome": "unproved", "discharged_by_safety": False},
+        }]
+        res = POLICY.evaluate_report(self.registry, report_agree, repo_root=REPO_ROOT, fail_closed=True)
+        self.assertEqual(res["status"], "passed")
 
     def test_cli_validate_template_and_check_roundtrip(self):
         stdout = io.StringIO()

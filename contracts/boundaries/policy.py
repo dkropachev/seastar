@@ -144,6 +144,12 @@ _WEAKENING_BOOL_FLAGS = (
     "ignored",
 )
 
+_REQUIRED_TRUE_BOOL_FLAGS = (
+    "required",
+    "enforced",
+    "active",
+)
+
 _DISALLOWED_STRENGTHS = frozenset({
     "weakened",
     "optional",
@@ -152,6 +158,16 @@ _DISALLOWED_STRENGTHS = frozenset({
     "waived",
     "informational",
 })
+
+_WEAKENED_SCOPES = frozenset({
+    "none",
+    "advisory",
+    "informational",
+    "ignored",
+})
+
+_OPERATOR_ANGLE_RE = re.compile(r"\boperator\s*(?:<=>|<<=|>>=|<<|>>|<=|>=|->|<|>)")
+_SCOPE_SEP_WS_RE = re.compile(r"\s*::\s*")
 
 
 class BoundaryPolicyError(ValueError):
@@ -207,16 +223,22 @@ def _check_regular_file(repo_root: Path, relpath: str, label: str, entry_id: str
             )
         )
         return
-    candidate = repo_root / relpath
-    if candidate.is_symlink():
-        violations.append(
-            PolicyViolation(
-                code="symlink_source_path",
-                boundary_id=entry_id,
-                message=f"{label} must not be a symlink: {relpath}",
+    current = repo_root
+    for part in Path(relpath).parts:
+        current = current / part
+        if current.is_symlink():
+            violations.append(
+                PolicyViolation(
+                    code="symlink_source_path",
+                    boundary_id=entry_id,
+                    message=(
+                        f"{label} must not traverse or point to a symlink: {relpath} "
+                        f"(symlink at {current.relative_to(repo_root).as_posix()})"
+                    ),
+                )
             )
-        )
-        return
+            return
+    candidate = repo_root / relpath
     if not candidate.is_file():
         violations.append(
             PolicyViolation(
@@ -1113,9 +1135,27 @@ def _validate_assumptions(
                     )
                 )
 
+        for flag in _REQUIRED_TRUE_BOOL_FLAGS:
+            if flag in reported and reported[flag] is not True:
+                violations.append(
+                    PolicyViolation(
+                        code="weakened_assumption",
+                        boundary_id=boundary_id,
+                        target=target,
+                        message=(
+                            f"assumption {req_id!r} cannot weaken required flag "
+                            f"{flag}={reported[flag]!r} (must be exact true if present)"
+                        ),
+                    )
+                )
+
         strength = reported.get("strength")
         if strength is not None:
-            if type(strength) is not str or strength.lower() in _DISALLOWED_STRENGTHS or strength != "required":
+            if (
+                type(strength) is not str
+                or strength.strip().lower() in _DISALLOWED_STRENGTHS
+                or strength != "required"
+            ):
                 violations.append(
                     PolicyViolation(
                         code="weakened_assumption",
@@ -1127,7 +1167,7 @@ def _validate_assumptions(
 
         scope = reported.get("scope")
         if scope is not None:
-            if not _is_nonempty_str(scope) or scope.lower() in {"none", "advisory", "informational", "ignored"}:
+            if not _is_nonempty_str(scope) or scope.strip().lower() in _WEAKENED_SCOPES:
                 violations.append(
                     PolicyViolation(
                         code="weakened_assumption",
@@ -1232,27 +1272,224 @@ def _check_verdict_against_entry(
         )
 
 
-def _normalize_match_path(source_file: str | None) -> str | None:
+def _registry_generated_paths(registry: dict[str, Any]) -> set[str]:
+    return {
+        src["path"]
+        for entry in registry.get("entries", ())
+        for src in entry.get("sources", ())
+        if isinstance(src, dict) and src.get("generated") is True and _is_nonempty_str(src.get("path"))
+    }
+
+
+def _extract_generated_relpath(rel_posix: str, generated_paths: set[str]) -> str | None:
+    if rel_posix in generated_paths:
+        return rel_posix
+    parts = Path(rel_posix).parts
+    for idx, part in enumerate(parts):
+        if part == "gen":
+            candidate = "/".join(parts[idx:])
+            if candidate in generated_paths:
+                return candidate
+    return None
+
+
+def _normalize_target_source_path(
+    source_file: Any,
+    *,
+    repo_root: Path | str = ROOT,
+    generated_paths: set[str] | None = None,
+) -> tuple[str | None, str | None]:
+    """Normalize a target source file path to a repo-relative POSIX path, fail-closed.
+
+    Handles:
+      - relative paths (including ``./``, ``//``, and ``..`` that stay within ``repo_root``)
+      - absolute paths inside ``repo_root``
+      - leading-slash repo-root-relative paths (e.g. ``/src/net/tls_openssl.cc``)
+      - CMake build-tree ``gen/`` prefixes for ``generated: true`` registry sources
+        (e.g. ``build/dev/gen/include/seastar/http/request_parser.hh``)
+
+    Returns ``(canonical_relpath, error_message)``; unresolvable or escaping paths
+    return ``(None, reason)``.
+    """
     if not _is_nonempty_str(source_file):
+        return None, f"target source file path must be a nonempty string: {source_file!r}"
+
+    gen_set = generated_paths or set()
+    root = Path(repo_root).resolve()
+    raw = source_file.strip().replace("\\", "/")
+
+    if raw.startswith("/"):
+        try:
+            resolved_abs = Path(raw).resolve(strict=False)
+        except OSError as exc:
+            return None, f"source path could not be resolved ({source_file!r}): {exc}"
+        if resolved_abs.is_relative_to(root):
+            rel = resolved_abs.relative_to(root).as_posix()
+            if rel in ("", "."):
+                return None, f"source path resolves to repository root directory: {source_file!r}"
+            gen_match = _extract_generated_relpath(rel, gen_set)
+            return (gen_match or rel), None
+
+        stripped = raw.lstrip("/")
+        norm_stripped = posixpath.normpath(stripped)
+        if (
+            not norm_stripped
+            or norm_stripped in (".", "..")
+            or norm_stripped.startswith("../")
+        ):
+            return None, f"source path escapes repository root: {source_file!r}"
+        try:
+            resolved_stripped = (root / norm_stripped).resolve(strict=False)
+        except OSError as exc:
+            return None, f"source path could not be resolved ({source_file!r}): {exc}"
+        if not resolved_stripped.is_relative_to(root):
+            return None, f"source path escapes repository root: {source_file!r}"
+        rel_stripped = resolved_stripped.relative_to(root).as_posix()
+        gen_match = _extract_generated_relpath(rel_stripped, gen_set)
+        if gen_match is not None:
+            return gen_match, None
+        if (root / rel_stripped).exists():
+            return rel_stripped, None
+        return None, f"absolute source path is outside repository root or unresolvable: {source_file!r}"
+
+    try:
+        resolved_rel = (root / raw).resolve(strict=False)
+    except OSError as exc:
+        return None, f"source path could not be resolved ({source_file!r}): {exc}"
+    if not resolved_rel.is_relative_to(root):
+        return None, f"source path escapes repository root: {source_file!r}"
+    rel = resolved_rel.relative_to(root).as_posix()
+    if rel in ("", "."):
+        return None, f"source path resolves to repository root directory: {source_file!r}"
+    gen_match = _extract_generated_relpath(rel, gen_set)
+    return (gen_match or rel), None
+
+
+def _normalize_match_path(
+    source_file: str | None,
+    *,
+    repo_root: Path | str = ROOT,
+    generated_paths: set[str] | None = None,
+) -> str | None:
+    if source_file is None:
         return None
-    normalized = posixpath.normpath(source_file.strip().replace("\\", "/"))
-    while normalized.startswith("./"):
-        normalized = normalized[2:]
-    return normalized
+    canonical, _ = _normalize_target_source_path(
+        source_file,
+        repo_root=repo_root,
+        generated_paths=generated_paths,
+    )
+    return canonical
+
+
+def _strip_template_args(symbol: str) -> str:
+    """Strip balanced (including nested) C++ template argument lists ``<...>``."""
+    out: list[str] = []
+    depth = 0
+    open_idx = -1
+    i = 0
+    n = len(symbol)
+    while i < n:
+        if depth == 0:
+            op_match = _OPERATOR_ANGLE_RE.match(symbol, i)
+            if op_match is not None:
+                out.append(op_match.group(0))
+                i = op_match.end()
+                continue
+        ch = symbol[i]
+        if ch == "<":
+            if depth == 0:
+                open_idx = i
+            depth += 1
+        elif ch == ">" and depth > 0:
+            depth -= 1
+        elif depth == 0:
+            out.append(ch)
+        i += 1
+    if depth > 0 and open_idx >= 0:
+        out.append(symbol[open_idx:])
+    return "".join(out)
+
+
+def _target_name_candidates(target_name: str) -> tuple[str, ...]:
+    """Produce canonical target-name variants for exact and template-stripped matching."""
+    raw = target_name.strip()
+    if not raw:
+        return ()
+    candidates: list[str] = []
+
+    def _add(value: str) -> None:
+        cleaned = value.strip()
+        if cleaned and cleaned not in candidates:
+            candidates.append(cleaned)
+
+    _add(raw)
+    spaced = _SCOPE_SEP_WS_RE.sub("::", raw)
+    no_leading = spaced
+    while no_leading.startswith("::"):
+        no_leading = no_leading[2:].strip()
+    _add(no_leading)
+
+    stripped_tpl = _SCOPE_SEP_WS_RE.sub("::", _strip_template_args(no_leading))
+    while stripped_tpl.startswith("::"):
+        stripped_tpl = stripped_tpl[2:].strip()
+    _add(stripped_tpl)
+
+    return tuple(candidates)
+
+
+def _entry_matches_target_name(entry: dict[str, Any], target_name: str) -> bool:
+    entry_id_lower = entry["id"].lower()
+    patterns = entry["target_patterns"]
+    for cand in _target_name_candidates(target_name):
+        cand_lower = cand.lower()
+        if cand_lower == entry_id_lower:
+            return True
+        for pat in patterns:
+            if fnmatchcase(cand, pat) or fnmatchcase(cand_lower, pat.lower()):
+                return True
+    return False
 
 
 def match_target_boundaries(
     registry: dict[str, Any],
     *,
     target_name: str | None = None,
+    target_names: list[str] | tuple[str, ...] | None = None,
     source_file: str | None = None,
+    source_files: list[str] | tuple[str, ...] | None = None,
     explicit_boundary_id: str | None = None,
+    repo_root: Path | str = ROOT,
 ) -> list[dict[str, Any]]:
-    """Return all registry entries matching a target by explicit ID, pattern, or whole-file source."""
+    """Return all registry entries matching a target by ID, canonical symbol/pattern, or whole-file source."""
     matched: list[dict[str, Any]] = []
     seen: set[str] = set()
     entries_by_id = {e["id"]: e for e in registry["entries"]}
-    norm_file = _normalize_match_path(source_file)
+    generated_paths = _registry_generated_paths(registry)
+
+    all_names: list[str] = []
+    if _is_nonempty_str(target_name):
+        all_names.append(target_name)
+    if target_names:
+        for name in target_names:
+            if _is_nonempty_str(name) and name not in all_names:
+                all_names.append(name)
+
+    all_files: list[str] = []
+    raw_file_inputs: list[str] = []
+    if _is_nonempty_str(source_file):
+        raw_file_inputs.append(source_file)
+    if source_files:
+        for item in source_files:
+            if _is_nonempty_str(item):
+                raw_file_inputs.append(item)
+    for raw_file in raw_file_inputs:
+        norm_file = _normalize_match_path(
+            raw_file,
+            repo_root=repo_root,
+            generated_paths=generated_paths,
+        )
+        if norm_file and norm_file not in all_files:
+            all_files.append(norm_file)
 
     if explicit_boundary_id is not None and explicit_boundary_id in entries_by_id:
         matched.append(entries_by_id[explicit_boundary_id])
@@ -1262,10 +1499,10 @@ def match_target_boundaries(
         if entry["id"] in seen:
             continue
         is_match = False
-        if target_name and any(fnmatchcase(target_name, pat) for pat in entry["target_patterns"]):
+        if any(_entry_matches_target_name(entry, name) for name in all_names):
             is_match = True
-        elif norm_file and any(
-            src["scope"] == "whole-file" and src["path"] == norm_file
+        elif all_files and any(
+            src["scope"] == "whole-file" and src["path"] in all_files
             for src in entry["sources"]
         ):
             is_match = True
@@ -1437,6 +1674,7 @@ def evaluate_report(
     # Validate optional per-target records against cataloged boundaries
     raw_targets = report.get("targets", [])
     checked_targets = 0
+    generated_paths = _registry_generated_paths(registry)
     if not isinstance(raw_targets, list):
         violations.append(
             PolicyViolation(
@@ -1455,26 +1693,100 @@ def evaluate_report(
                 )
                 continue
             checked_targets += 1
-            target_name = target_rec.get("target") or target_rec.get("name") or f"targets[{idx}]"
-            source_file = target_rec.get("file") or target_rec.get("source_file")
+
+            # Inspect both 'target' and 'name' aliases without shadowing
+            target_aliases: dict[str, str] = {}
+            for key in ("target", "name"):
+                if key in target_rec and target_rec[key] is not None:
+                    val = target_rec[key]
+                    if not _is_nonempty_str(val):
+                        violations.append(
+                            PolicyViolation(
+                                code="invalid_target_record",
+                                target=f"targets[{idx}]",
+                                message=f"report.targets[{idx}].{key} must be a nonempty string",
+                            )
+                        )
+                    else:
+                        target_aliases[key] = val.strip()
+
+            raw_names = list(dict.fromkeys(target_aliases.values()))
+            display_name = raw_names[0] if raw_names else f"targets[{idx}]"
+
+            if (
+                "target" in target_aliases
+                and "name" in target_aliases
+                and target_aliases["target"] != target_aliases["name"]
+            ):
+                violations.append(
+                    PolicyViolation(
+                        code="conflicting_target_aliases",
+                        target=display_name,
+                        message=(
+                            f"report.targets[{idx}] supplies conflicting target={target_aliases['target']!r} "
+                            f"and name={target_aliases['name']!r}"
+                        ),
+                    )
+                )
+
+            # Inspect both 'file' and 'source_file' aliases without shadowing
+            file_aliases: dict[str, str] = {}
+            for key in ("file", "source_file"):
+                if key in target_rec and target_rec[key] is not None:
+                    canonical, err = _normalize_target_source_path(
+                        target_rec[key],
+                        repo_root=repo_root,
+                        generated_paths=generated_paths,
+                    )
+                    if err is not None:
+                        violations.append(
+                            PolicyViolation(
+                                code="invalid_target_source_path",
+                                target=display_name,
+                                message=f"report.targets[{idx}].{key}: {err}",
+                            )
+                        )
+                    elif canonical is not None:
+                        file_aliases[key] = canonical
+
+            if (
+                "file" in file_aliases
+                and "source_file" in file_aliases
+                and file_aliases["file"] != file_aliases["source_file"]
+            ):
+                violations.append(
+                    PolicyViolation(
+                        code="conflicting_source_file_aliases",
+                        target=display_name,
+                        message=(
+                            f"report.targets[{idx}] supplies conflicting file={file_aliases['file']!r} "
+                            f"and source_file={file_aliases['source_file']!r}"
+                        ),
+                    )
+                )
+
+            normalized_files = list(dict.fromkeys(file_aliases.values()))
             explicit_bid = target_rec.get("boundary_id")
 
-            if explicit_bid is not None and explicit_bid not in entries_by_id:
+            if explicit_bid is not None and (
+                not _is_nonempty_str(explicit_bid) or explicit_bid not in entries_by_id
+            ):
                 violations.append(
                     PolicyViolation(
                         code="unknown_boundary_entry",
                         boundary_id=str(explicit_bid),
-                        target=str(target_name),
-                        message=f"target {target_name!r} references unknown boundary_id {explicit_bid!r}",
+                        target=display_name,
+                        message=f"target {display_name!r} references unknown boundary_id {explicit_bid!r}",
                     )
                 )
                 continue
 
             matched_entries = match_target_boundaries(
                 registry,
-                target_name=target_name if type(target_name) is str else None,
-                source_file=source_file if type(source_file) is str else None,
+                target_names=raw_names,
+                source_files=normalized_files,
                 explicit_boundary_id=explicit_bid if type(explicit_bid) is str else None,
+                repo_root=repo_root,
             )
 
             if matched_entries:
@@ -1482,7 +1794,7 @@ def evaluate_report(
                     _check_verdict_against_entry(
                         reg_entry,
                         target_rec,
-                        target_name=str(target_name),
+                        target_name=display_name,
                         violations=violations,
                     )
             else:
@@ -1491,25 +1803,25 @@ def evaluate_report(
                     violations.append(
                         PolicyViolation(
                             code="annotation_status_conflated_with_verdict",
-                            target=str(target_name),
-                            message=f"target {target_name!r} uses annotation readiness status {verdict!r} as a verdict",
+                            target=display_name,
+                            message=f"target {display_name!r} uses annotation readiness status {verdict!r} as a verdict",
                         )
                     )
                 elif type(verdict) is not str or verdict not in ALL_VERDICTS:
                     violations.append(
                         PolicyViolation(
                             code="invalid_verdict",
-                            target=str(target_name),
-                            message=f"target {target_name!r} has invalid verdict: {verdict!r}",
+                            target=display_name,
+                            message=f"target {display_name!r} has invalid verdict: {verdict!r}",
                         )
                     )
                 if "progress" in target_rec:
                     _validate_progress_block(
                         target_rec["progress"],
                         boundary_id=None,
-                        target=str(target_name),
+                        target=display_name,
                         requires_separate_premises=False,
-                        context_label=f"target {target_name!r}",
+                        context_label=f"target {display_name!r}",
                         violations=violations,
                     )
 
