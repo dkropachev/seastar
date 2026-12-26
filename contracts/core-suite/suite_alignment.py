@@ -56,6 +56,7 @@ class CoreAreaAnchor:
     headers: tuple[str, ...]
     sidecar: str | None = None
     sidecar_source: str | None = None
+    additional_sidecars: tuple[tuple[str, str], ...] = ()
     expected_ready_count: int = 0
     retained_anchors: tuple[RetainedAnchor, ...] = ()
 
@@ -155,6 +156,35 @@ SEASTAR_CORE_AREAS = (
         short_name="future_completion",
         canonical_area="future-completion",
         headers=("include/seastar/core/future.hh",),
+        sidecar="include/seastar/core/future.hh.contracts.hpp",
+        sidecar_source="include/seastar/core/future.hh",
+        expected_ready_count=0,
+        retained_anchors=(
+            RetainedAnchor(
+                "seastar::future_state::set",
+                "clang:ea3680c4de7fb2f151f2b903946a2e9f451cced1ba7fb52c04d5074d959b6fdd",
+                "include/seastar/core/future.hh",
+                698,
+            ),
+            RetainedAnchor(
+                "seastar::future::available",
+                "clang:50b7132e6cdc1fc0ff9ae7f018faa11513fceac8f86d9c95f1e8bd713c6f737d",
+                "include/seastar/core/future.hh",
+                1631,
+            ),
+            RetainedAnchor(
+                "seastar::future::failed",
+                "clang:f5dc7fafa9008b62351041d2191edf75059769ef991848a6fbad946ecae670fb",
+                "include/seastar/core/future.hh",
+                1639,
+            ),
+            RetainedAnchor(
+                "seastar::promise::get_future",
+                "clang:21dcfc0f9afcdf304f48efb5182f84274a7abde5a2c0bfdc373dfe2c90bf9712",
+                "include/seastar/core/future.hh",
+                2191,
+            ),
+        ),
     ),
     CoreAreaAnchor(
         short_name="cleanup",
@@ -162,8 +192,29 @@ SEASTAR_CORE_AREAS = (
         headers=("include/seastar/util/defer.hh", "contracts/core-suite/fixtures/deferred.cc"),
         sidecar="contracts/core-suite/fixtures/deferred.cc.contracts.hpp",
         sidecar_source="contracts/core-suite/fixtures/deferred.cc",
+        additional_sidecars=(
+            ("include/seastar/util/defer.hh.contracts.hpp", "include/seastar/util/defer.hh"),
+        ),
         expected_ready_count=4,
         retained_anchors=(
+            RetainedAnchor(
+                "seastar::deferred_action::~deferred_action",
+                "clang:9782a75e02be675da586095df02f736e70579ad7e837a06a7088171b7f7377b8",
+                "include/seastar/util/defer.hh",
+                60,
+            ),
+            RetainedAnchor(
+                "seastar::deferred_action::cancel",
+                "clang:652c68a68fd5f5877c0a6b5343a18165d1370901bd0bcb9dd2421a524774b951",
+                "include/seastar/util/defer.hh",
+                61,
+            ),
+            RetainedAnchor(
+                "seastar::defer",
+                "clang:7de2d6bef1d6b42e705f3c4db11d5d08697ecbe385a0200e3537bd6be48fff7c",
+                "include/seastar/util/defer.hh",
+                68,
+            ),
             RetainedAnchor(
                 "cleanup_normal",
                 "clang:b2383e509da2b448291dafa443c8dbf118bf56d0a13e97db837f454555a45bd3",
@@ -194,11 +245,66 @@ SEASTAR_CORE_AREAS = (
         short_name="coroutine_lifetimes",
         canonical_area="coroutine-lifetimes",
         headers=("include/seastar/core/coroutine.hh",),
+        sidecar="include/seastar/core/coroutine.hh.contracts.hpp",
+        sidecar_source="include/seastar/core/coroutine.hh",
+        expected_ready_count=0,
+        retained_anchors=(
+            RetainedAnchor(
+                "seastar::internal::coroutine_traits_base::promise_type::unhandled_exception",
+                "clang:2b42b8166d8172ef683e5c1bf403df632fa10a6902f74dc5637baea09e445118",
+                "include/seastar/core/coroutine.hh",
+                129,
+            ),
+            RetainedAnchor(
+                "seastar::internal::awaiter::await_suspend",
+                "clang:4db8eaa3e2de0b61344251f648b508df020b91e787ffb137dd259325ef2a4be2",
+                "include/seastar/core/coroutine.hh",
+                209,
+            ),
+            RetainedAnchor(
+                "seastar::internal::awaiter::await_ready",
+                "clang:0e177011b1b865116c195e5fc1e633c10e488ea0420a6b879c99809a819fe978",
+                "include/seastar/core/coroutine.hh",
+                232,
+            ),
+            RetainedAnchor(
+                "seastar::internal::awaiter::await_resume",
+                "clang:56cededccb7f0327ab1f92d7ad327ab47941b184743c10dc84b92cd97898101e",
+                "include/seastar/core/coroutine.hh",
+                246,
+            ),
+        ),
     ),
     CoreAreaAnchor(
         short_name="shard_ownership",
         canonical_area="shard-ownership",
         headers=("include/seastar/core/sharded.hh", "include/seastar/core/smp.hh"),
+        sidecar="include/seastar/core/sharded.hh.contracts.hpp",
+        sidecar_source="include/seastar/core/sharded.hh",
+        additional_sidecars=(
+            ("include/seastar/core/smp.hh.contracts.hpp", "include/seastar/core/smp.hh"),
+        ),
+        expected_ready_count=0,
+        retained_anchors=(
+            RetainedAnchor(
+                "seastar::sharded::stop",
+                "clang:c71e26bdb135c9293110c726c7c05d3a1d3cfa426515746542b3ee89476a04c1",
+                "include/seastar/core/sharded.hh",
+                721,
+            ),
+            RetainedAnchor(
+                "seastar::sharded::local",
+                "clang:cba193f8975cd97151bd0f0e3b58eeb5c01359cfa57e22cd08a054b37c918203",
+                "include/seastar/core/sharded.hh",
+                894,
+            ),
+            RetainedAnchor(
+                "seastar::smp::submit_to",
+                "clang:be369427d6de1cb214e7395626372073c7318d07dde4d5d59d649f4fcbd9c384",
+                "include/seastar/core/smp.hh",
+                450,
+            ),
+        ),
     ),
 )
 
@@ -282,36 +388,49 @@ def inspect_seastar_core_anchors(source_root=SOURCE_ROOT, *, areas=SEASTAR_CORE_
                 "size": header_path.stat().st_size,
             }
 
+        def _inspect_sidecar_pair(sc_rel, src_rel, *, min_ready=0):
+            sc_path = _require_regular_source_file(root, sc_rel)
+            src_path = _require_regular_source_file(root, src_rel)
+            try:
+                inspected = inspect_async_sidecar(sc_path, source_path=src_path)
+            except IRError as error:
+                raise AlignmentError(f"invalid adjacent sidecar {sc_rel}: {error}") from error
+            if inspected.get("proof_status") != "unproved":
+                raise AlignmentError(f"adjacent sidecar {sc_rel} cannot claim proved status")
+            ready_count = sum(1 for item in inspected["targets"] if item["status"] == "ready")
+            pending_count = sum(1 for item in inspected["targets"] if item["status"] != "ready")
+            if ready_count < min_ready:
+                raise AlignmentError(
+                    f"sidecar {sc_rel} lost ready contracts: observed {ready_count} < {min_ready}"
+                )
+            return (
+                {
+                    "file": sc_rel,
+                    "linked_source": src_rel,
+                    "sha256": inspected["sidecar_sha256"],
+                    "fingerprint": inspected["fingerprint"],
+                    "proof_status": inspected["proof_status"],
+                    "target_count": inspected["target_count"],
+                    "ready_count": ready_count,
+                    "pending_count": pending_count,
+                },
+                _extract_sidecar_bindings(sc_path),
+            )
+
         sidecar_record = None
+        additional_sidecar_records = []
         bound_by_id = {}
         if area.sidecar is not None:
             if area.sidecar_source is None:
                 raise AlignmentError("sidecar requires explicit linked source file: " + area.sidecar)
-            sidecar_path = _require_regular_source_file(root, area.sidecar)
-            source_path = _require_regular_source_file(root, area.sidecar_source)
-            try:
-                inspected = inspect_async_sidecar(sidecar_path, source_path=source_path)
-            except IRError as error:
-                raise AlignmentError(f"invalid adjacent sidecar {area.sidecar}: {error}") from error
-            if inspected.get("proof_status") != "unproved":
-                raise AlignmentError(f"adjacent sidecar {area.sidecar} cannot claim proved status")
-            ready_count = sum(1 for item in inspected["targets"] if item["status"] == "ready")
-            pending_count = sum(1 for item in inspected["targets"] if item["status"] != "ready")
-            if ready_count < area.expected_ready_count:
-                raise AlignmentError(
-                    f"sidecar {area.sidecar} lost ready contracts: observed {ready_count} < {area.expected_ready_count}"
-                )
-            bound_by_id = _extract_sidecar_bindings(sidecar_path)
-            sidecar_record = {
-                "file": area.sidecar,
-                "linked_source": area.sidecar_source,
-                "sha256": inspected["sidecar_sha256"],
-                "fingerprint": inspected["fingerprint"],
-                "proof_status": inspected["proof_status"],
-                "target_count": inspected["target_count"],
-                "ready_count": ready_count,
-                "pending_count": pending_count,
-            }
+            sidecar_record, primary_bindings = _inspect_sidecar_pair(
+                area.sidecar, area.sidecar_source, min_ready=area.expected_ready_count
+            )
+            bound_by_id.update(primary_bindings)
+        for extra_sc, extra_src in area.additional_sidecars:
+            extra_record, extra_bindings = _inspect_sidecar_pair(extra_sc, extra_src)
+            additional_sidecar_records.append(extra_record)
+            bound_by_id.update(extra_bindings)
 
         anchor_records = []
         for anchor in area.retained_anchors:
@@ -344,6 +463,7 @@ def inspect_seastar_core_anchors(source_root=SOURCE_ROOT, *, areas=SEASTAR_CORE_
             "is_async_area": canonical in CORE_ASYNC_AREAS,
             "headers": header_records,
             "sidecar": sidecar_record,
+            "additional_sidecars": additional_sidecar_records,
             "retained_anchors": anchor_records,
             "status": "unproved",
             "mir_status": "unproved",
@@ -373,8 +493,8 @@ def inspect_seastar_core_anchors(source_root=SOURCE_ROOT, *, areas=SEASTAR_CORE_
             "reason": "progress obligations require explicit scheduling/fairness premises and separate proofs",
         },
         "limits": [
-            "anchor and sidecar alignment verifies source/contract bindings only; it proves neither source nor MIR",
-            "future-completion, coroutine-lifetimes, and shard-ownership still require fresh canonical closures",
+            "anchor and sidecar alignment verifies source/contract bindings across all 7 areas; it proves neither source nor MIR",
+            "pending sidecars across future.hh, semaphore.hh, abort_source.hh, defer.hh, coroutine.hh, sharded.hh, and smp.hh still require source/MIR proofs",
             "progress stays strictly separate from safety (discharged_by_safety=False)",
         ],
     }

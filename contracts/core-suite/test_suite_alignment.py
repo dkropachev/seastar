@@ -177,7 +177,7 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
         self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["proof_status"], "unproved")
 
         self.assertIn("include/seastar/core/semaphore.hh", areas["semaphore-accounting"]["headers"])
-        self.assertEqual(areas["semaphore-accounting"]["sidecar"]["target_count"], 77)
+        self.assertEqual(areas["semaphore-accounting"]["sidecar"]["target_count"], 64)
         self.assertEqual(areas["semaphore-accounting"]["sidecar"]["proof_status"], "unproved")
 
         self.assertIn("include/seastar/core/abort_source.hh", areas["cancellation"]["headers"])
@@ -185,17 +185,27 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
         self.assertEqual(areas["cancellation"]["sidecar"]["proof_status"], "unproved")
 
         self.assertIn("include/seastar/core/future.hh", areas["future-completion"]["headers"])
-        self.assertIsNone(areas["future-completion"]["sidecar"])
+        self.assertEqual(areas["future-completion"]["sidecar"]["target_count"], 237)
+        self.assertEqual(areas["future-completion"]["sidecar"]["proof_status"], "unproved")
 
         self.assertIn("include/seastar/util/defer.hh", areas["cleanup"]["headers"])
         self.assertEqual(areas["cleanup"]["sidecar"]["ready_count"], 4)
         self.assertEqual(areas["cleanup"]["sidecar"]["proof_status"], "unproved")
+        self.assertEqual(len(areas["cleanup"]["additional_sidecars"]), 1)
+        self.assertEqual(areas["cleanup"]["additional_sidecars"][0]["target_count"], 7)
 
         self.assertIn("include/seastar/core/coroutine.hh", areas["coroutine-lifetimes"]["headers"])
+        self.assertEqual(areas["coroutine-lifetimes"]["sidecar"]["target_count"], 50)
+        self.assertEqual(areas["coroutine-lifetimes"]["sidecar"]["proof_status"], "unproved")
+
         self.assertIn("include/seastar/core/sharded.hh", areas["shard-ownership"]["headers"])
         self.assertIn("include/seastar/core/smp.hh", areas["shard-ownership"]["headers"])
+        self.assertEqual(areas["shard-ownership"]["sidecar"]["target_count"], 123)
+        self.assertEqual(len(areas["shard-ownership"]["additional_sidecars"]), 1)
+        self.assertEqual(areas["shard-ownership"]["additional_sidecars"][0]["target_count"], 50)
 
         for area_data in areas.values():
+            self.assertIsNotNone(area_data["sidecar"])
             self.assertEqual(area_data["status"], "unproved")
             self.assertEqual(area_data["mir_status"], "unproved")
 
