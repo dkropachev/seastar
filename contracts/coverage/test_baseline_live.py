@@ -12,7 +12,23 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TOOLKIT = Path(os.environ.get("CPP_CONTRACTS_TOOLKIT", "/toolkit"))
+def _discover_toolkit():
+    explicit = os.environ.get("CPP_CONTRACTS_TOOLKIT")
+    if explicit:
+        return Path(explicit)
+    for entry in os.environ.get("PYTHONPATH", "").split(os.pathsep):
+        if not entry:
+            continue
+        candidate = Path(entry)
+        if (
+            (candidate / "cpp_contracts/__init__.py").is_file()
+            and (candidate / "environment/toolchain.lock.json").is_file()
+        ):
+            return candidate
+    return Path("/toolkit")
+
+
+TOOLKIT = _discover_toolkit()
 
 CI_SPEC = importlib.util.spec_from_file_location("ci_check_live", ROOT / "contracts/ci/check.py")
 CI_CHECK = importlib.util.module_from_spec(CI_SPEC)
@@ -216,6 +232,7 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
             CI_CHECK.TOOLKIT,
             "contents: read",
             "persist-credentials: false",
+            "PYTHONDONTWRITEBYTECODE: \"1\"",
             "github.repository == 'dkropachev/seastar'",
             "python3 source/contracts/run_tests.py --toolkit toolkit",
         ):
