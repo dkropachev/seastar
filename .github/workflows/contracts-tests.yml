@@ -1,0 +1,38 @@
+name: Contracts unit and policy tests
+
+on:
+  push:
+    branches: [experiments/cpp-contracts]
+  pull_request:
+    branches: [master, experiments/cpp-contracts]
+
+permissions:
+  contents: read
+
+jobs:
+  contracts-tests:
+    if: github.repository == 'dkropachev/seastar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dkropachev/cpp-contracts
+          ref: 5fae426e6cd99eaaf0675e95bcbc85e2654e5d20
+          path: toolkit
+          persist-credentials: false
+      - name: Run all bounded Seastar contract test suites
+        run: |
+          python3 source/contracts/run_tests.py --toolkit toolkit -v
+      - name: Verify clean whitespace in contract changes
+        run: |
+          if git -C source rev-parse --verify origin/master >/dev/null 2>&1; then
+            git -C source diff --check origin/master..HEAD
+          else
+            git -C source diff --check HEAD~1..HEAD
+          fi
