@@ -4,7 +4,7 @@ This workflow checks current source annotations against the reviewed backlog in
 the PR base (`contracts/coverage/initial-backlog.json` and
 `contracts/ci/contexts.json`). The `c++23-dev` whole-library baseline and
 context audit are now committed and verified against pinned tooling
-`dkropachev/cpp-contracts@5fae426e6cd99eaaf0675e95bcbc85e2654e5d20`; the
+`dkropachev/cpp-contracts@03822ec6872618f244806b88184c9f46fc8e2842`; the
 remaining five declared profiles stay explicitly `unexamined`, and annotation
 policy passing remains strictly separate from proof (`proof_status: unproved`).
 
@@ -43,18 +43,26 @@ configuration with a tool/input error. When checking a single examined profile
 SQLite rather than holding the whole profile in RAM.
 
 The executable tooling pin is currently
-`dkropachev/cpp-contracts@5fae426e6cd99eaaf0675e95bcbc85e2654e5d20`.
-This revision integrates the 3.5x faster single-pass annotation guard session
-(`cpp_contracts.annotation_session` using `annotation-source-currentness-v1`
-guarded native transactions without caching annotation decisions) and enforces
-explicit `declared_profiles`, `examined_profiles`, and `unexamined_profiles`
-coverage policy accounting (`cpp_contracts.coverage.policy`). Coverage snapshot
+`dkropachev/cpp-contracts@03822ec6872618f244806b88184c9f46fc8e2842`.
+This revision integrates Clang dependency-only availability discovery (`#133`),
+pruned private proof-file retention with streaming SHA-256 hashes (`#134`),
+reduced artifact-compression CPU overhead (`#135`), the 3.5x faster single-pass
+annotation guard session (`cpp_contracts.annotation_session` using
+`annotation-source-currentness-v1` guarded native transactions without caching
+annotation decisions), and explicit `declared_profiles`, `examined_profiles`,
+and `unexamined_profiles` coverage policy accounting
+(`cpp_contracts.coverage.policy`). Coverage snapshot
 `511160a21aaf656c0b5cf6e000c251452fce4c26` is a historical reference
 implementation and is not overlaid into that checkout. Before activation,
 rebind the baseline, context audit and sidecars to the exact pinned input
-identities. A fingerprint identifies bytes; it does not authenticate who
-reviewed them or establish completeness. Normal repository review protects the
-baseline.
+identities. Note that a PR that updates the pinned `TOOLKIT` revision and
+`contracts/ci/contexts.json` intentionally fails closed in
+`contract-annotations.yml` `prepare` against the pre-bump trusted base until
+reviewed and merged into `experiments/cpp-contracts`, while
+`contracts-tests.yml` validates the updated pin and live baseline/context
+invariants on the PR itself. A fingerprint identifies bytes; it does not
+authenticate who reviewed them or establish completeness. Normal repository
+review protects the baseline.
 
 The public immutable image is
 `ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`.
@@ -189,12 +197,18 @@ checks or the separate library proof regressions.
 
 ## Bounded static and live-baseline checks
 
-Run the unified bounded contract test suite (68 tests across `ci`, `coverage`,
+Run the unified bounded contract test suite (79 tests across `ci`, `coverage`,
 `sidecars`, `core-suite`, and `executable-pilot`, also executed automatically
 on pushes and PRs by `.github/workflows/contracts-tests.yml`):
 
 ```sh
 python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts -v
+```
+
+Or using `PYTHONPATH`:
+
+```sh
+PYTHONPATH=/path/to/cpp-contracts python3 contracts/run_tests.py -v
 ```
 
 Or run `contracts/ci` directly:
@@ -205,14 +219,18 @@ PYTHONPATH=/path/to/cpp-contracts PYTHONDONTWRITEBYTECODE=1 \
 python3 -m unittest discover -s contracts/ci -p test_check.py -v
 ```
 
-`contracts/ci/test_check.py` (20 tests) validates base-vs-head policy selection,
+`contracts/ci/test_check.py` (31 tests) validates base-vs-head policy selection,
 exact merge parents, missing policy, executable `100755` configuration blobs vs
 symlink refusal, canonical JSON profile set comparison, `build_context_audit`
 round-trip, no output reuse, context/header preservation, compatible argument
 changes, include-only original header selection, exclusions, identity
 mismatches, cleanup ownership/daemon failures, timed-out ambiguous creation,
 pre-start and terminal resource/user/mount drift, streaming file hashing,
-monitor refusal, pinned workflow fields and `bash -n` parsing.
+monitor refusal, pinned workflow fields, `bash -n` parsing, and bounded
+end-to-end coverage of all 11 cases in the Required Fork Validation Matrix
+above (`ValidationMatrixTests`, exercising real Git base blobs, `check.py`,
+`cpp_contracts` sidecar lint, coverage policy, and CLI exit codes while mocking
+only libclang FFI).
 `contracts/coverage/test_baseline_live.py` additionally validates the live
 tracked `initial-backlog.json`, `contexts.json`, and `prepare` round-trip
 against actual repository Git blobs. Full PR-triggered container execution of

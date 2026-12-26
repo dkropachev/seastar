@@ -15,6 +15,7 @@ jobs:
     env:
       CONTRACT_IMAGE: ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e
       GATE_OUTPUT: source/build/contract-ci/${{ github.run_id }}-${{ github.run_attempt }}
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: 5fae426e6cd99eaaf0675e95bcbc85e2654e5d20
+          ref: 03822ec6872618f244806b88184c9f46fc8e2842
           path: toolkit
           persist-credentials: false
       - name: Require the trusted base backlog and complete context audit

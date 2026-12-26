@@ -42,12 +42,28 @@ def run_suite(name, relative_dir, toolkit, verbose=False):
     return result.returncode
 
 
+def default_toolkit():
+    explicit = os.environ.get("CPP_CONTRACTS_TOOLKIT")
+    if explicit:
+        return Path(explicit)
+    for entry in os.environ.get("PYTHONPATH", "").split(os.pathsep):
+        if not entry:
+            continue
+        candidate = Path(entry)
+        if (
+            (candidate / "cpp_contracts/__init__.py").is_file()
+            and (candidate / "environment/toolchain.lock.json").is_file()
+        ):
+            return candidate
+    return Path("/toolkit")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--toolkit",
         type=Path,
-        default=Path(os.environ.get("CPP_CONTRACTS_TOOLKIT", "/toolkit")),
+        default=default_toolkit(),
         help="Path to the pinned dkropachev/cpp-contracts checkout",
     )
     parser.add_argument("-v", "--verbose", action="store_true")
