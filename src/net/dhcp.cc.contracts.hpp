@@ -139,151 +139,334 @@ struct record_8bcc24e018caec6d5e3e;
 
 //@ target seastar::net::dhcp::impl::ip_info::parse_options(seastar::net::packet &, unsigned long)
 //@ bind {"canonical_signature": "void (seastar::net::packet &, unsigned long)", "id": "clang:127f6548d3d27734443bd2098bca2fdfec30fe5c2b50bb5328d381b6d0e58fc6", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 215, "offset": 6543}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_reactor_shard(self) -> bool
+//@ antt dhcp_parse_options_updated(self, p, off) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures dhcp_parse_options_updated(self, p, off)
+//@ throws true
+//@ modifies self
+//@ modifies p
 void contract_127f6548d3d27734443b(type_7b02511bded8f1be& self, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::dhcp::impl::option::option(seastar::net::dhcp::impl::opt_type, unsigned char)
 //@ bind {"canonical_signature": "void (seastar::net::dhcp::impl::opt_type, unsigned char)", "id": "clang:3923be18ce825c3ebdd9ff4a07a49f01d699751311ef1272fa75c538fa57d5cb", "owner": {"column": 9, "file": "src/net/dhcp.cc", "line": 128, "offset": 3709}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_option_ctor_established(self, t, l) -> bool
+//@ requires true
+//@ ensures dhcp_option_ctor_established(self, t, l)
+//@ throws true
+//@ modifies self
 void contract_3923be18ce825c3ebdd9(type_b1fdd8710fd7cae0& self, type_c7d987dfe5548180 t, type_0750fddd0372e139 l);
 
 //@ target seastar::net::dhcp::discover(const std::chrono::duration<long, std::ratio<1, 1000000000>> &)
 //@ bind {"canonical_signature": "seastar::future<std::optional<seastar::net::dhcp::lease>> (const std::chrono::duration<long, std::ratio<1, 1000000000>> &)", "id": "clang:397b3c046f4d316c5d566897a2c4d537c055ca7801a5b86bb37b9ec51d5123c4", "owner": {"column": 35, "file": "src/net/dhcp.cc", "line": 463, "offset": 14686}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d068b6c3c260b67e9638df884ba445bea4ed7b8d86d73020eb45a64158f68141", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "59de8732416e554ed89a1a80ecff8d6cf6e616a4b13a04899201154c3ed2221a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt peer_liveness_211(self) -> bool
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_discover_future_scheduled(self, timeout, result) -> bool
+//@ requires peer_liveness_211(self)
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_discover_future_scheduled(self, timeout, result)
+//@ throws true
+//@ modifies self
 type_8d79ee6876002313 contract_397b3c046f4d316c5d56(type_03ac0db68c142587& self, type_3c11e9aac9bab1d3 timeout);
 
 //@ target seastar::net::dhcp::impl::send_request(const seastar::net::dhcp::lease &)
 //@ bind {"canonical_signature": "seastar::future<> (const seastar::net::dhcp::lease &)", "id": "clang:3cc8462fef1a244278fa70721b19d30952bae67a951b726ac5881330e768cf92", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 413, "offset": 13127}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt peer_liveness_211(self) -> bool
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_send_request_future_scheduled(self, info, result) -> bool
+//@ requires peer_liveness_211(self)
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_send_request_future_scheduled(self, info, result)
+//@ throws true
+//@ modifies self
 type_985ccee9f848aaa0 contract_3cc8462fef1a244278fa(type_0424b1a9cfe4bafc& self, type_30ae5087035e78d3 info);
 
 //@ target seastar::net::dhcp::impl::run(const seastar::net::dhcp::lease &, const std::chrono::duration<long, std::ratio<1, 1000000000>> &)
 //@ bind {"canonical_signature": "seastar::future<std::optional<seastar::net::dhcp::lease>> (const seastar::net::dhcp::lease &, const std::chrono::duration<long, std::ratio<1, 1000000000>> &)", "id": "clang:3d591637efaba77ab0593ecfc2a4a424ff4e73b1628531b051875333e488ad7f", "owner": {"column": 34, "file": "src/net/dhcp.cc", "line": 352, "offset": 11237}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_run_future_scheduled(self, l, timeout, result) -> bool
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_run_future_scheduled(self, l, timeout, result)
+//@ throws true
+//@ modifies self
 type_ccbb85cb3d12fa7c contract_3d591637efaba77ab059(type_0424b1a9cfe4bafc& self, type_30ae5087035e78d3 l, type_3c11e9aac9bab1d3 timeout);
 
 //@ target seastar::net::dhcp::impl::run::(lambda at src/net/dhcp.cc:356:29)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:42a9bf42b16bdf921fea9ca1def97d4d23d5f7f1eb98df2e081c98444135edfa", "owner": {"column": 29, "file": "src/net/dhcp.cc", "line": 356, "offset": 11376}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_reactor_shard(self) -> bool
+//@ antt dhcp_run_closure_effect(self) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures dhcp_run_closure_effect(self)
+//@ throws true
+//@ modifies nothing
 void contract_42a9bf42b16bdf921fea(const type_3ef7370336e4a982& self);
 
 //@ target seastar::net::dhcp::renew(const seastar::net::dhcp::lease &, const std::chrono::duration<long, std::ratio<1, 1000000000>> &)
 //@ bind {"canonical_signature": "seastar::future<std::optional<seastar::net::dhcp::lease>> (const seastar::net::dhcp::lease &, const std::chrono::duration<long, std::ratio<1, 1000000000>> &)", "id": "clang:4561ff35d35deb6f1e74e77a3c11f6e88b69fa08c46d144e793308884671f39b", "owner": {"column": 35, "file": "src/net/dhcp.cc", "line": 467, "offset": 14820}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d068b6c3c260b67e9638df884ba445bea4ed7b8d86d73020eb45a64158f68141", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "59de8732416e554ed89a1a80ecff8d6cf6e616a4b13a04899201154c3ed2221a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_renew_future_scheduled(self, l, timeout, result) -> bool
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_renew_future_scheduled(self, l, timeout, result)
+//@ throws true
+//@ modifies self
 type_8d79ee6876002313 contract_4561ff35d35deb6f1e74(type_03ac0db68c142587& self, type_30ae5087035e78d3 l, type_3c11e9aac9bab1d3 timeout);
 
 //@ target seastar::net::dhcp::impl::process_packet(seastar::net::packet, seastar::net::dhcp::impl::dhcp_payload *, unsigned long)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::net::packet, seastar::net::dhcp::impl::dhcp_payload *, unsigned long)", "id": "clang:4ec73cc03dcc527e7faab2a10755b722bfec492d3dae999fae3e05b40ca6f2a0", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 281, "offset": 8716}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_process_packet_future_scheduled(self, p, dhp, result) -> bool
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_process_packet_future_scheduled(self, p, dhp, result)
+//@ throws true
+//@ modifies self
 type_985ccee9f848aaa0 contract_4ec73cc03dcc527e7faa(type_0424b1a9cfe4bafc& self, type_7426afc489d0eef9 p, type_61b19c3d7a7d1c6f dhp, type_1ccd4ff48d738a8a opt_off);
 
 //@ target seastar::net::dhcp::impl::handle(seastar::net::packet &, seastar::net::ip_hdr *, seastar::net::ethernet_address, bool &)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::net::packet &, seastar::net::ip_hdr *, seastar::net::ethernet_address, bool &)", "id": "clang:4f4f562e5c994960cec0042283808e2bee2902f838c3015750f1736ef717f46f", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 322, "offset": 10015}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_handle_future_scheduled(self, p, iph, result) -> bool
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_handle_future_scheduled(self, p, iph, result)
+//@ throws true
+//@ modifies self
+//@ modifies p
+//@ modifies handled
 type_985ccee9f848aaa0 contract_4f4f562e5c994960cec0(type_0424b1a9cfe4bafc& self, type_5ef4df33488df4df p, type_17f0015e3e529157 iph, type_34361a0304b4535c from, type_862449af40b15120 handled);
 
 //@ target seastar::net::dhcp::impl::requested_option::requested_option()
 //@ bind {"canonical_signature": "void ()", "id": "clang:629e6cd207501bd896f191b4a3c16a7d815b0f5aaa70fec3cf928a925fddcb96", "owner": {"column": 9, "file": "src/net/dhcp.cc", "line": 154, "offset": 4694}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_requested_option_ctor_established(self) -> bool
+//@ requires true
+//@ ensures dhcp_requested_option_ctor_established(self)
+//@ throws true
+//@ modifies self
 void contract_629e6cd207501bd896f1(type_ea1ed781f4e15195& self);
 
 //@ target seastar::net::dhcp::impl::type_option::type_option(seastar::net::dhcp::impl::msg_type)
 //@ bind {"canonical_signature": "void (seastar::net::dhcp::impl::msg_type)", "id": "clang:79b452077706f22aa366593e2cb9e78860e7093ce9ab53d35db1b9b1cff29daa", "owner": {"column": 9, "file": "src/net/dhcp.cc", "line": 133, "offset": 3874}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_type_option_ctor_established(self, t) -> bool
+//@ requires true
+//@ ensures dhcp_type_option_ctor_established(self, t)
+//@ throws true
+//@ modifies self
 void contract_79b452077706f22aa366(type_c00d3c30bf641ac6& self, type_47365469e2dc596a t);
 
 //@ target seastar::net::dhcp::impl::time_option::time_option(seastar::net::dhcp::impl::opt_type, unsigned int)
 //@ bind {"canonical_signature": "void (seastar::net::dhcp::impl::opt_type, unsigned int)", "id": "clang:8fdaf800d5898988f503c511e9d1a1da2aaef06ac93e91d9170af347ea1f9265", "owner": {"column": 9, "file": "src/net/dhcp.cc", "line": 148, "offset": 4492}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_time_option_ctor_established(self, t, v) -> bool
+//@ requires true
+//@ ensures dhcp_time_option_ctor_established(self, t, v)
+//@ throws true
+//@ modifies self
 void contract_8fdaf800d5898988f503(type_7be31f78db775ecb& self, type_c7d987dfe5548180 t, type_b30614e938007035 v);
 
 //@ target seastar::net::dhcp::impl::dhcp_payload::adjust_endianness(type-parameter-0-0)
 //@ bind {"canonical_signature": "auto (type-parameter-0-0)", "id": "clang:912a56ec2fb7cd1eef515dacf24268bb2e7730d839bb01f6143199ace4e35160", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 174, "offset": 5273}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 19, "file": "src/net/dhcp.cc", "line": 173, "offset": 5241}, "end": {"column": 36, "file": "src/net/dhcp.cc", "line": 173, "offset": 5258}}, "kind": "TemplateTypeParameter", "name": "Adjuster"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(a) -> bool
+//@ antt dhcp_adjust_endianness_updated(self, a, result) -> bool
+//@ requires callback_contract_217(a)
+//@ ensures dhcp_adjust_endianness_updated(self, a, result)
+//@ throws true
+//@ modifies self
 type_929260ad9b9ea9fe contract_912a56ec2fb7cd1eef51(type_637f3b576e819bea& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::dhcp::impl::dhcp_packet_base::adjust_endianness(type-parameter-0-0)
 //@ bind {"canonical_signature": "auto (type-parameter-0-0)", "id": "clang:9130c32bbbee0fdf124973bde51c49af23b1c2e5af6f38de7ef809d9e1ded52b", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 183, "offset": 5483}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 19, "file": "src/net/dhcp.cc", "line": 182, "offset": 5451}, "end": {"column": 36, "file": "src/net/dhcp.cc", "line": 182, "offset": 5468}}, "kind": "TemplateTypeParameter", "name": "Adjuster"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(a) -> bool
+//@ antt dhcp_adjust_endianness_updated(self, a, result) -> bool
+//@ requires callback_contract_217(a)
+//@ ensures dhcp_adjust_endianness_updated(self, a, result)
+//@ throws true
+//@ modifies self
 type_929260ad9b9ea9fe contract_9130c32bbbee0fdf1249(type_5ee25fdea56217ab& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::dhcp::impl::log()
 //@ bind {"canonical_signature": "std::basic_ostream<char> &()", "id": "clang:981748913d411b0ad7a048782b7394ad8c2073aacaf43a8d8a62d3fa0f9c51f7", "owner": {"column": 27, "file": "src/net/dhcp.cc", "line": 41, "offset": 1154}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_reactor_shard(self) -> bool
+//@ antt dhcp_log_updated(self, result) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures dhcp_log_updated(self, result)
+//@ throws true
+//@ modifies self
 type_56fdc7cd5fc908c2 contract_981748913d411b0ad7a0(type_0424b1a9cfe4bafc& self);
 
 //@ target seastar::net::dhcp::impl::ip_info::set(seastar::net::dhcp::impl::opt_type, const seastar::net::ipv4_address &)
 //@ bind {"canonical_signature": "void (seastar::net::dhcp::impl::opt_type, const seastar::net::ipv4_address &)", "id": "clang:99b1bd346a2c1ef18e773e7a2235e215784811e4e843dee47ece25068ebda0c9", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 191, "offset": 5670}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_set_updated(self, type, ip) -> bool
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_set_updated(self, type, ip)
+//@ throws true
+//@ modifies self
 void contract_99b1bd346a2c1ef18e77(type_7b02511bded8f1be& self, type_c7d987dfe5548180 type, type_4498f487f183bfb2 ip);
 
 //@ target seastar::net::dhcp::impl::ip_option::ip_option(seastar::net::dhcp::impl::opt_type, const seastar::net::ipv4_address &)
 //@ bind {"canonical_signature": "void (seastar::net::dhcp::impl::opt_type, const seastar::net::ipv4_address &)", "id": "clang:9fce7171c4b36bb5fea90720a61b1c660bf3df5f3397b4740c04a99b3ee2375f", "owner": {"column": 9, "file": "src/net/dhcp.cc", "line": 143, "offset": 4237}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_ip_option_ctor_established(self, t, ip) -> bool
+//@ requires true
+//@ ensures dhcp_ip_option_ctor_established(self, t, ip)
+//@ throws true
+//@ modifies self
 void contract_9fce7171c4b36bb5fea9(type_bf370f042af0d72b& self, type_c7d987dfe5548180 t, type_4498f487f183bfb2 ip);
 
 //@ target seastar::net::dhcp::impl::send_discover(const seastar::net::ipv4_address &)
 //@ bind {"canonical_signature": "seastar::future<> (const seastar::net::ipv4_address &)", "id": "clang:a4db0deba009f9a7cebc34648bfc04b1fca8473f9329829a59af98c0a6ca2355", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 392, "offset": 12483}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt peer_liveness_211(self) -> bool
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_send_discover_future_scheduled(self, ip, result) -> bool
+//@ requires peer_liveness_211(self)
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_send_discover_future_scheduled(self, ip, result)
+//@ throws true
+//@ modifies self
 type_985ccee9f848aaa0 contract_a4db0deba009f9a7cebc(type_0424b1a9cfe4bafc& self, type_4498f487f183bfb2 ip);
 
 //@ target seastar::net::dhcp::dhcp(seastar::net::ipv4 &)
 //@ bind {"canonical_signature": "void (seastar::net::ipv4 &)", "id": "clang:a9001b6178d3a4a7be1b60888d643e9a911c82286c4b78df418e8050cb73bd5e", "owner": {"column": 12, "file": "src/net/dhcp.cc", "line": 454, "offset": 14525}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d068b6c3c260b67e9638df884ba445bea4ed7b8d86d73020eb45a64158f68141", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "59de8732416e554ed89a1a80ecff8d6cf6e616a4b13a04899201154c3ed2221a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_dhcp_ctor_established(self, ip) -> bool
+//@ requires true
+//@ ensures dhcp_dhcp_ctor_established(self, ip)
+//@ throws true
+//@ modifies self
 void contract_a9001b6178d3a4a7be1b(type_03ac0db68c142587& self, type_0ed46903abab24f4 ip);
 
 //@ target seastar::net::dhcp::impl::send(type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-0-0 &&)", "id": "clang:ada0bd702412b953fae749a9d2573061da0aeee8b3900f40903813db2dbe39c4", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 377, "offset": 12000}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "src/net/dhcp.cc", "line": 376, "offset": 11975}, "end": {"column": 24, "file": "src/net/dhcp.cc", "line": 376, "offset": 11985}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt peer_liveness_211(self) -> bool
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_send_future_scheduled(self, pkt, result) -> bool
+//@ requires peer_liveness_211(self)
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_send_future_scheduled(self, pkt, result)
+//@ throws true
+//@ modifies self
+//@ modifies pkt
 type_985ccee9f848aaa0 contract_ada0bd702412b953fae7(type_0424b1a9cfe4bafc& self, type_dc1ed78c45d9add3 pkt);
 
 //@ target seastar::net::dhcp::~dhcp() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:aeca0a896c568f7529e1a28f2175dd294f2270259df9cd43328b5eff393278c1", "owner": {"column": 12, "file": "src/net/dhcp.cc", "line": 460, "offset": 14640}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ddb6b80a114afc3c0d41a9be69c484fcecd8d66196fa6bcb456bb30f210a4318", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "59de8732416e554ed89a1a80ecff8d6cf6e616a4b13a04899201154c3ed2221a"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_handle_valid_for_teardown(self) -> bool
+//@ antt dhcp_dhcp_dtor_reclaimed(self) -> bool
+//@ requires dhcp_handle_valid_for_teardown(self)
+//@ ensures dhcp_dhcp_dtor_reclaimed(self)
+//@ throws false
+//@ modifies self
 void contract_aeca0a896c568f7529e1(type_03ac0db68c142587& self) noexcept;
 
 //@ target seastar::net::dhcp::impl::mtu_option::mtu_option(unsigned short)
 //@ bind {"canonical_signature": "void (unsigned short)", "id": "clang:b8a50dd1ae2b6bbeb9f566f71efeee0bee3886c32afc5ee2b95cb029fc5883d2", "owner": {"column": 9, "file": "src/net/dhcp.cc", "line": 138, "offset": 4046}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_mtu_option_ctor_established(self, v) -> bool
+//@ requires true
+//@ ensures dhcp_mtu_option_ctor_established(self, v)
+//@ throws true
+//@ modifies self
 void contract_b8a50dd1ae2b6bbeb9f5(type_4c1a83e5abc258ff& self, type_44c2cb405a38bf24 v);
 
 //@ target seastar::net::dhcp::dhcp(seastar::net::dhcp &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::net::dhcp &&) noexcept", "id": "clang:bea5ea723259f47c6b6178ff9f047167dc2400435371f3548ecd1e86a5bfa52a", "owner": {"column": 12, "file": "src/net/dhcp.cc", "line": 458, "offset": 14592}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d068b6c3c260b67e9638df884ba445bea4ed7b8d86d73020eb45a64158f68141", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "59de8732416e554ed89a1a80ecff8d6cf6e616a4b13a04899201154c3ed2221a"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_dhcp_ctor_established(self, v) -> bool
+//@ requires true
+//@ ensures dhcp_dhcp_ctor_established(self, v)
+//@ throws false
+//@ modifies self
+//@ modifies v
 void contract_bea5ea723259f47c6b61(type_03ac0db68c142587& self, type_20e1cf34839fff3f v) noexcept;
 
 //@ target seastar::net::dhcp::impl::option_mark::option_mark(seastar::net::dhcp::impl::opt_type)
 //@ bind {"canonical_signature": "void (seastar::net::dhcp::impl::opt_type)", "id": "clang:cbcdbc12f353a938139730ebc38827d149642e4341f193f98598fda7002a7a92", "owner": {"column": 9, "file": "src/net/dhcp.cc", "line": 123, "offset": 3551}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_option_mark_ctor_established(self, t) -> bool
+//@ requires true
+//@ ensures dhcp_option_mark_ctor_established(self, t)
+//@ throws true
+//@ modifies self
 void contract_cbcdbc12f353a9381397(type_f6c59a409cfba38c& self, type_c7d987dfe5548180 t);
 
 //@ target seastar::net::dhcp::impl::ip_info::set(seastar::net::dhcp::impl::opt_type, std::chrono::duration<long>)
 //@ bind {"canonical_signature": "void (seastar::net::dhcp::impl::opt_type, std::chrono::duration<long>)", "id": "clang:cc81a673dae20cfeac2417e1630bdcf5ce40e17cab540208a35cf594de48ee63", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 205, "offset": 6195}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_reactor_shard(self) -> bool
+//@ antt dhcp_set_updated(self, type, s) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures dhcp_set_updated(self, type, s)
+//@ throws true
+//@ modifies self
 void contract_cc81a673dae20cfeac24(type_7b02511bded8f1be& self, type_c7d987dfe5548180 type, type_3e0c9256dc422d6e s);
 
 //@ target seastar::net::dhcp::impl::dhcp_header::adjust_endianness(type-parameter-0-0)
 //@ bind {"canonical_signature": "auto (type-parameter-0-0)", "id": "clang:d049ac38a16e29deff309c79dddf6eceef6748a23323705c99c55a343371cb27", "owner": {"column": 14, "file": "src/net/dhcp.cc", "line": 113, "offset": 3271}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 19, "file": "src/net/dhcp.cc", "line": 112, "offset": 3239}, "end": {"column": 36, "file": "src/net/dhcp.cc", "line": 112, "offset": 3256}}, "kind": "TemplateTypeParameter", "name": "Adjuster"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(a) -> bool
+//@ antt dhcp_adjust_endianness_updated(self, a, result) -> bool
+//@ requires callback_contract_217(a)
+//@ ensures dhcp_adjust_endianness_updated(self, a, result)
+//@ throws true
+//@ modifies self
 type_929260ad9b9ea9fe contract_d049ac38a16e29deff30(type_2acb553a9311d58c& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::dhcp::impl::impl(seastar::net::ipv4 &)
 //@ bind {"canonical_signature": "void (seastar::net::ipv4 &)", "id": "clang:e847aa7c974db1c08bf84240e6701d81233dec441a80123a9edb2e77ba2dda4c", "owner": {"column": 5, "file": "src/net/dhcp.cc", "line": 275, "offset": 8583}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt dhcp_impl_ctor_established(self, stack) -> bool
+//@ requires true
+//@ ensures dhcp_impl_ctor_established(self, stack)
+//@ throws true
+//@ modifies self
 void contract_e847aa7c974db1c08bf8(type_0424b1a9cfe4bafc& self, type_0ed46903abab24f4 stack);
 
 //@ target seastar::net::dhcp::impl::run::(lambda at src/net/dhcp.cc:368:35)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:eaf9e1d5d2a125b350f46c2add82d6cac4fcaaa1671d8d1893bf754af728f8af", "owner": {"column": 35, "file": "src/net/dhcp.cc", "line": 368, "offset": 11778}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_reactor_shard(self) -> bool
+//@ antt dhcp_run_closure_effect(self) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures dhcp_run_closure_effect(self)
+//@ throws true
+//@ modifies nothing
 void contract_eaf9e1d5d2a125b350f4(const type_87c9a324930e175e& self);
 
 //@ target seastar::net::dhcp::impl::handle::(lambda at src/net/dhcp.cc:346:33)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:ee443eb9884a23ec8fd342714c5a42e86a78308a7f920eac9ede94fd986b0292", "owner": {"column": 33, "file": "src/net/dhcp.cc", "line": 346, "offset": 11014}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "b713912f98fa2ae87e70e2798e61a18fd72d375627975317d0f9bb73503d4bf5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "69237473cbb4ed92415980b1e8517d17e252b4ba0ff573c7f3e726fafecf55af"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt network_queue_fairness_216(self) -> bool
+//@ antt dhcp_handle_closure_future_scheduled(self, result) -> bool
+//@ requires network_queue_fairness_216(self)
+//@ ensures dhcp_handle_closure_future_scheduled(self, result)
+//@ throws true
+//@ modifies self
 type_985ccee9f848aaa0 contract_ee443eb9884a23ec8fd3(type_a413872b42966f1b& self);
 
 //@ target seastar::net::dhcp::get_ipv4_filter()
 //@ bind {"canonical_signature": "seastar::net::ip_packet_filter *()", "id": "clang:ef27d43e77a0068cdc263cf96a68442b1e30486c65d05e30f0681763131176d4", "owner": {"column": 35, "file": "src/net/dhcp.cc", "line": 471, "offset": 14962}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d068b6c3c260b67e9638df884ba445bea4ed7b8d86d73020eb45a64158f68141", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "59de8732416e554ed89a1a80ecff8d6cf6e616a4b13a04899201154c3ed2221a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_reactor_shard(self) -> bool
+//@ antt dhcp_get_ipv4_filter_updated(self, result) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures dhcp_get_ipv4_filter_updated(self, result)
+//@ throws true
+//@ modifies self
 type_e7c0f61d057bfee2 contract_ef27d43e77a0068cdc26(type_03ac0db68c142587& self);
 }
