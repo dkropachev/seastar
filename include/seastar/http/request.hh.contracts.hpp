@@ -105,7 +105,7 @@ type_91e08f15401c4201 contract_14bd448a565e99d4970d(type_398c24cf37231354 req) n
 //@ requires true
 //@ ensures self.content_length == 0 && self._bytes_written == 0
 //@ ensures request_default_initialized(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_17de503daaac56d13052(type_6ffdf1c69fab1900& self);
 
@@ -125,7 +125,7 @@ type_398c24cf37231354 contract_28589a2754ec5bb25c59(type_6ffdf1c69fab1900& self,
 //@ antt request_moved(self, arg0) -> bool
 //@ requires true
 //@ ensures request_moved(self, arg0)
-//@ throws false
+//@ throws true
 //@ modifies self
 //@ modifies arg0
 void contract_34a5063542601bce0871(type_6ffdf1c69fab1900& self, type_008c3d0d14ed8abe arg0);
@@ -320,7 +320,7 @@ type_4f168b953a30da5c contract_ae6cfdf727ee4cfb75d8(const type_6ffdf1c69fab1900&
 //@ antt request_move_assigned(self, arg0) -> bool
 //@ requires true
 //@ ensures request_move_assigned(self, arg0)
-//@ throws false
+//@ throws true
 //@ modifies self
 //@ modifies arg0
 type_398c24cf37231354 contract_aebbe246aa056fdd0150(type_6ffdf1c69fab1900& self, type_008c3d0d14ed8abe arg0);

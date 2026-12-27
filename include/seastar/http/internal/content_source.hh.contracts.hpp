@@ -102,9 +102,9 @@ type_985ccee9f848aaa0 contract_0a930ec1f6a9fe57a61d(type_3525bca7f24b1758& self)
 //@ bind {"canonical_signature": "seastar::future<seastar::consumption_result<char>> (seastar::consumption_result<char>) const", "id": "clang:0f498d7900d74430ead70d27c9801d89f43f5882d5e63194b9cffb999e87f632", "owner": {"column": 67, "file": "include/seastar/http/internal/content_source.hh", "line": 180, "offset": 7343}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a5d148ac3b1104eb22b292c507662d44d3e493bf1b5f1ca949f1513ca64f75b8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c91b0aa6b4ec534110792a12a24e4c2e29f5938b44c0f16b502cf5169253be06"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt ragel_http_parser_219(self) -> bool
-//@ antt ragel_chunk_continuation_step(self, res, result) -> bool
+//@ antt ragel_chunk_size_and_ext_parsed(self, res, result) -> bool
 //@ requires ragel_http_parser_219(self)
-//@ ensures ragel_chunk_continuation_step(self, res, result)
+//@ ensures ragel_chunk_size_and_ext_parsed(self, res, result)
 //@ throws true
 //@ modifies nothing
 type_68d8140456349ed4 contract_0f498d7900d74430ead7(const type_238f2f6ab91b6b3f& self, type_56021ebae7994816 res);
@@ -194,9 +194,9 @@ type_c768435079fda568 contract_94fcfd3825080a56acf4(type_2dab588fe1f7eac7& self,
 //@ bind {"canonical_signature": "seastar::future<seastar::consumption_result<char>> (seastar::consumption_result<char>) const", "id": "clang:9dc0bec4a71f0d6703b478a6609e20d84d5a38fa0d79b8f0060184375d94538e", "owner": {"column": 62, "file": "include/seastar/http/internal/content_source.hh", "line": 253, "offset": 11507}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a5d148ac3b1104eb22b292c507662d44d3e493bf1b5f1ca949f1513ca64f75b8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c91b0aa6b4ec534110792a12a24e4c2e29f5938b44c0f16b502cf5169253be06"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt ragel_http_parser_219(self) -> bool
-//@ antt ragel_chunk_continuation_step(self, res, result) -> bool
+//@ antt ragel_chunk_trailer_parsed(self, res, result) -> bool
 //@ requires ragel_http_parser_219(self)
-//@ ensures ragel_chunk_continuation_step(self, res, result)
+//@ ensures ragel_chunk_trailer_parsed(self, res, result)
 //@ throws true
 //@ modifies nothing
 type_68d8140456349ed4 contract_9dc0bec4a71f0d6703b4(const type_3438d844679309ec& self, type_56021ebae7994816 res);

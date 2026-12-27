@@ -111,9 +111,9 @@ struct record_a9371a48c19999a4b99b;
 //@ target seastar::httpd::content_replace_data_sink::content_replace_data_sink(seastar::output_stream<char> &&, std::vector<std::tuple<seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>>>)
 //@ bind {"canonical_signature": "void (seastar::output_stream<char> &&, std::vector<std::tuple<seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>>>)", "id": "clang:109e855109d740e4b0cc0241e86097ce212459ccb38ee02bd4267f4d5c1083ed", "owner": {"column": 5, "file": "src/http/transformers.cc", "line": 212, "offset": 5939}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a6d9b725ea827a571ed83330bbd863594a54848d8d209afb0bf99922a39c7343", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "33aff62e89de1fa2489da5c9c7cf7124fda9c22dc8761bd48294474db3a7775e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt content_replace_sink_step(self, out, key_value) -> bool
+//@ antt content_replace_sink_wrapped(self, out, key_value) -> bool
 //@ requires true
-//@ ensures content_replace_sink_step(self, out, key_value)
+//@ ensures content_replace_sink_wrapped(self, out, key_value)
 //@ throws true
 //@ modifies self
 //@ modifies out
@@ -206,9 +206,9 @@ bool contract_3ad7fea3b7266839e16a(const type_5057ce460abf9847& self);
 //@ target seastar::httpd::content_replace_data_sink_impl::close()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:44de6a7b14594d9c494b1eacb51904ac9c8a27403d061b59dac0bcb09a85db0a", "owner": {"column": 22, "file": "src/http/transformers.cc", "line": 196, "offset": 5402}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a6d9b725ea827a571ed83330bbd863594a54848d8d209afb0bf99922a39c7343", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "33aff62e89de1fa2489da5c9c7cf7124fda9c22dc8761bd48294474db3a7775e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt content_replace_sink_step(self, result) -> bool
+//@ antt content_replace_remaining_prefix_flushed(self, result) -> bool
 //@ requires true
-//@ ensures content_replace_sink_step(self, result)
+//@ ensures content_replace_remaining_prefix_flushed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_44de6a7b14594d9c494b(type_0fa383051a68f5d6& self);
@@ -227,9 +227,9 @@ type_1ccd4ff48d738a8a contract_560d2692cdfd2072ecaf(const type_5057ce460abf9847&
 //@ target seastar::httpd::content_replace_data_sink_impl::do_put(seastar::temporary_buffer<char>)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::temporary_buffer<char>)", "id": "clang:5dcfe27d4511c64aa21ffa9963365c7504f095a13420c0b9360ac4382caaa55e", "owner": {"column": 14, "file": "src/http/transformers.cc", "line": 178, "offset": 4793}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a6d9b725ea827a571ed83330bbd863594a54848d8d209afb0bf99922a39c7343", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "33aff62e89de1fa2489da5c9c7cf7124fda9c22dc8761bd48294474db3a7775e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt content_replace_sink_step(self, buf, result) -> bool
+//@ antt content_replace_buffer_substituted_and_written(self, buf, result) -> bool
 //@ requires true
-//@ ensures content_replace_sink_step(self, buf, result)
+//@ ensures content_replace_buffer_substituted_and_written(self, buf, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_5dcfe27d4511c64aa21f(type_0fa383051a68f5d6& self, type_5d82556cecb7d450 buf);
@@ -298,9 +298,9 @@ void contract_87be39faecc6c8e9ea03(type_5057ce460abf9847& self, type_387c7058f6e
 //@ target seastar::httpd::content_replace_data_sink_impl::put(std::span<seastar::temporary_buffer<char>>)
 //@ bind {"canonical_signature": "seastar::future<> (std::span<seastar::temporary_buffer<char>>)", "id": "clang:91724b990281928cd628347f142919444d3dc0b84d7aadfa4e8dd139f0d6de7c", "owner": {"column": 14, "file": "src/http/transformers.cc", "line": 160, "offset": 4310}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a6d9b725ea827a571ed83330bbd863594a54848d8d209afb0bf99922a39c7343", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "33aff62e89de1fa2489da5c9c7cf7124fda9c22dc8761bd48294474db3a7775e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt content_replace_sink_step(self, bufs, result) -> bool
+//@ antt content_replace_span_buffers_written(self, bufs, result) -> bool
 //@ requires true
-//@ ensures content_replace_sink_step(self, bufs, result)
+//@ ensures content_replace_span_buffers_written(self, bufs, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_91724b990281928cd628(type_0fa383051a68f5d6& self, type_7733aff5b35b3512 bufs);
@@ -319,9 +319,9 @@ type_ab24cb8636b93760 contract_99a67251099671b4c24c(const type_bbdb772872e909bb&
 //@ target seastar::httpd::content_replace_data_sink_impl::flush()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:a1a44b8abf1d140fc0450917d7f074f4aac9b2c670c38ca19da6faff578bd910", "owner": {"column": 22, "file": "src/http/transformers.cc", "line": 192, "offset": 5326}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a6d9b725ea827a571ed83330bbd863594a54848d8d209afb0bf99922a39c7343", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "33aff62e89de1fa2489da5c9c7cf7124fda9c22dc8761bd48294474db3a7775e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt content_replace_sink_step(self, result) -> bool
+//@ antt content_replace_underlying_stream_flushed(self, result) -> bool
 //@ requires true
-//@ ensures content_replace_sink_step(self, result)
+//@ ensures content_replace_underlying_stream_flushed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_a1a44b8abf1d140fc045(type_0fa383051a68f5d6& self);
@@ -329,9 +329,9 @@ type_985ccee9f848aaa0 contract_a1a44b8abf1d140fc045(type_0fa383051a68f5d6& self)
 //@ target seastar::httpd::content_replace_data_sink_impl::content_replace_data_sink_impl(seastar::output_stream<char> &&, std::vector<std::tuple<seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>>> &&)
 //@ bind {"canonical_signature": "void (seastar::output_stream<char> &&, std::vector<std::tuple<seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>>> &&)", "id": "clang:a398b640175eb8f5d38a9049f0165d9ba59e96e9636fd45985831630b3be8e4c", "owner": {"column": 5, "file": "src/http/transformers.cc", "line": 153, "offset": 4027}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a6d9b725ea827a571ed83330bbd863594a54848d8d209afb0bf99922a39c7343", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "33aff62e89de1fa2489da5c9c7cf7124fda9c22dc8761bd48294474db3a7775e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt content_replace_sink_step(self, out, key_value) -> bool
+//@ antt content_replace_sink_impl_initialized(self, out, key_value) -> bool
 //@ requires true
-//@ ensures content_replace_sink_step(self, out, key_value)
+//@ ensures content_replace_sink_impl_initialized(self, out, key_value)
 //@ throws true
 //@ modifies self
 //@ modifies out

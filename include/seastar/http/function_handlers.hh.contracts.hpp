@@ -170,7 +170,7 @@ type_ce1357e374b8167c contract_584f3e87d4b0f7b2171b(const type_872839bd0a3088dd&
 //@ antt function_handler_copied(self, arg0) -> bool
 //@ requires callback_contract_217(arg0)
 //@ ensures function_handler_copied(self, arg0)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_8b555f55a21a30eea99f(type_27526461023687f7& self, type_4a018b3498186532 arg0);
 

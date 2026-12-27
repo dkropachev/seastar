@@ -204,9 +204,9 @@ void contract_5369eaf9c3e2135d8357(type_dfa6a246da3eb2da& self) noexcept;
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:69:30)::operator()(const std::system_error &) const
 //@ bind {"canonical_signature": "seastar::future<seastar::bool_class<seastar::stop_iteration_tag>> (const std::system_error &) const", "id": "clang:60e20c8f5ec9fe1f92f7026ab8392ac13cdfa9f5fd62029427c46827aec3e0eb", "owner": {"column": 30, "file": "src/websocket/server.cc", "line": 69, "offset": 2561}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "6f05319fc3aebee44c8e980c3861ba1d00ee53045a69e0e10688eba8cf9dcfc6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6cd317261067e177acc394a2f44b2bb3ba37a17c83adb6f194332363c294ee11"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ws_accept_continuation_step(self, result) -> bool
+//@ antt ws_accept_system_error_handled(self, result) -> bool
 //@ requires true
-//@ ensures ws_accept_continuation_step(self, result)
+//@ ensures ws_accept_system_error_handled(self, result)
 //@ throws true
 //@ modifies nothing
 type_a2a682365244dc6c contract_60e20c8f5ec9fe1f92f7(const type_942fc20d6f5de694& self, type_503d3ac50bcb6ad0 e);
@@ -246,9 +246,9 @@ type_75930306cb672319 contract_75aef485b83c65eecd29(type_ca6cf4cb38bce79f& self,
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:76:25)::operator()(std::__exception_ptr::exception_ptr) const
 //@ bind {"canonical_signature": "seastar::future<seastar::bool_class<seastar::stop_iteration_tag>> (std::__exception_ptr::exception_ptr) const", "id": "clang:7bd8da9069165bb8b400c92641126823d5ab1002829b94f63e1aaea87fec845f", "owner": {"column": 25, "file": "src/websocket/server.cc", "line": 76, "offset": 2915}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "6f05319fc3aebee44c8e980c3861ba1d00ee53045a69e0e10688eba8cf9dcfc6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6cd317261067e177acc394a2f44b2bb3ba37a17c83adb6f194332363c294ee11"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ws_accept_continuation_step(self, result) -> bool
+//@ antt ws_accept_exception_logged_and_stopped(self, result) -> bool
 //@ requires true
-//@ ensures ws_accept_continuation_step(self, result)
+//@ ensures ws_accept_exception_logged_and_stopped(self, result)
 //@ throws true
 //@ modifies nothing
 type_a2a682365244dc6c contract_7bd8da9069165bb8b400(const type_d9d2f5075338daa9& self, type_57beb24ed10e6c79 ex);
@@ -331,9 +331,9 @@ type_985ccee9f848aaa0 contract_ae94282f0df3f0794d71(type_dfa6a246da3eb2da& self)
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:61:35)::operator()::(lambda at src/websocket/server.cc:63:41)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:b23f6d798b2c28a241ed4995205066b2ac43297b8ada8c3cf3e872498286c96c", "owner": {"column": 41, "file": "src/websocket/server.cc", "line": 63, "offset": 2200}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "6f05319fc3aebee44c8e980c3861ba1d00ee53045a69e0e10688eba8cf9dcfc6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6cd317261067e177acc394a2f44b2bb3ba37a17c83adb6f194332363c294ee11"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ws_accept_continuation_step(self, result) -> bool
+//@ antt ws_server_connection_processed(self, result) -> bool
 //@ requires true
-//@ ensures ws_accept_continuation_step(self, result)
+//@ ensures ws_server_connection_processed(self, result)
 //@ throws true
 //@ modifies self
 type_06ac888f7d20997f contract_b23f6d798b2c28a241ed(type_b07d87bdc4a90e11& self);
@@ -361,9 +361,9 @@ void contract_be02e6e076d7120727eb(const type_468fd8cb55ff99eb& self, type_d6852
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:61:35)::operator()(seastar::accept_result) const
 //@ bind {"canonical_signature": "seastar::future<seastar::bool_class<seastar::stop_iteration_tag>> (seastar::accept_result) const", "id": "clang:d1ac579e4871736dda8a7ff89abc7119ee13b71e42cc87547c652dfed98cb3c0", "owner": {"column": 35, "file": "src/websocket/server.cc", "line": 61, "offset": 2043}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "6f05319fc3aebee44c8e980c3861ba1d00ee53045a69e0e10688eba8cf9dcfc6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6cd317261067e177acc394a2f44b2bb3ba37a17c83adb6f194332363c294ee11"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ws_accept_continuation_step(self, result) -> bool
+//@ antt ws_accepted_connection_spawned(self, result) -> bool
 //@ requires true
-//@ ensures ws_accept_continuation_step(self, result)
+//@ ensures ws_accepted_connection_spawned(self, result)
 //@ throws true
 //@ modifies nothing
 type_a2a682365244dc6c contract_d1ac579e4871736dda8a(const type_82ffdf04fa897886& self, type_cf005c2573ba07da ar);
@@ -412,9 +412,9 @@ void contract_e188a430a2b0fb8af8aa(type_ca6cf4cb38bce79f& self, type_ddaeb940570
 //@ target seastar::experimental::websocket::server::accept::(lambda at src/websocket/server.cc:53:37)::operator()::(lambda at src/websocket/server.cc:54:23)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<seastar::bool_class<seastar::stop_iteration_tag>> () const", "id": "clang:e2edead67cf978a8f83e210c3ccd2fff3f0652c14f9db3047dd599f7d4cffe5a", "owner": {"column": 23, "file": "src/websocket/server.cc", "line": 54, "offset": 1793}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "6f05319fc3aebee44c8e980c3861ba1d00ee53045a69e0e10688eba8cf9dcfc6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6cd317261067e177acc394a2f44b2bb3ba37a17c83adb6f194332363c294ee11"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ws_accept_continuation_step(self, result) -> bool
+//@ antt ws_accept_one_invoked(self, result) -> bool
 //@ requires true
-//@ ensures ws_accept_continuation_step(self, result)
+//@ ensures ws_accept_one_invoked(self, result)
 //@ throws true
 //@ modifies nothing
 type_75930306cb672319 contract_e2edead67cf978a8f83e(const type_591f022b238ee40f& self);
@@ -448,9 +448,9 @@ type_985ccee9f848aaa0 contract_efdf4dbd1ea94e714ea8(type_dfa6a246da3eb2da& self)
 //@ target seastar::experimental::websocket::server::accept::(lambda at src/websocket/server.cc:53:37)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:f52a3372649a44779ec934dd64364f3bfe41655759e62d2eff5df02e74dc5d0a", "owner": {"column": 37, "file": "src/websocket/server.cc", "line": 53, "offset": 1749}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "6f05319fc3aebee44c8e980c3861ba1d00ee53045a69e0e10688eba8cf9dcfc6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6cd317261067e177acc394a2f44b2bb3ba37a17c83adb6f194332363c294ee11"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ws_accept_continuation_step(self, result) -> bool
+//@ antt ws_accept_repeat_loop_gated(self, result) -> bool
 //@ requires true
-//@ ensures ws_accept_continuation_step(self, result)
+//@ ensures ws_accept_repeat_loop_gated(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_f52a3372649a44779ec9(const type_4fd69b00b36ec15a& self);

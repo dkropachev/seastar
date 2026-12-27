@@ -56,7 +56,7 @@ type_f32500e2e5a346fe contract_65cc9bbd1d73394e22be(type_e68c56ed3144cb96& self,
 //@ antt path_description_empty(self) -> bool
 //@ requires true
 //@ ensures path_description_empty(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_a7bed8fddcb4a0007d4f(type_e68c56ed3144cb96& self);
 

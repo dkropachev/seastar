@@ -569,6 +569,8 @@ class HttpJsonWsSidecarReadinessAndSoundnessTests(unittest.TestCase):
             "_value(",
             "_initialized_contract(",
             "_destroyed_resources_released(",
+            "_continuation_step(",
+            "_sink_step(",
         )
         for path in self._scope_sidecars():
             rel = path.relative_to(ROOT).as_posix()
@@ -588,7 +590,10 @@ class HttpJsonWsSidecarReadinessAndSoundnessTests(unittest.TestCase):
                 bind = json.loads(keys["bind"][0])
                 fname = target.split("(", 1)[0]
                 exc_spec = bind["qualifiers"].get("exception_specification", 0)
-                is_noexcept = block["declaration"].rstrip().endswith("noexcept;") or exc_spec in (1, 4, 5, 6, 9)
+                # Restrict unconditionally non-throwing specs to Clang EST_DynamicNone (1),
+                # EST_BasicNoexcept (4), EST_NoexceptTrue (7), explicit `noexcept;` stubs, and destructors.
+                # Do NOT treat EST_DependentNoexcept (5), EST_Unevaluated (6), or EST_Uninstantiated (9) as noexcept.
+                is_noexcept = block["declaration"].rstrip().endswith("noexcept;") or exc_spec in (1, 4, 7)
 
                 if "::~" in fname or is_noexcept:
                     self.assertNotIn(
@@ -635,9 +640,9 @@ class HttpJsonWsSidecarReadinessAndSoundnessTests(unittest.TestCase):
             "src/http/routes.cc.contracts.hpp": ("handlers_contract_217", "handler_contract_217"),
             "include/seastar/http/function_handlers.hh.contracts.hpp": ("callback_contract_217",),
             "include/seastar/json/json_elements.hh.contracts.hpp": ("callback_contract_217",),
-            "src/websocket/common.cc.contracts.hpp": ("crypto_provider_ffi_219", "peer_liveness_211"),
+            "src/websocket/common.cc.contracts.hpp": ("crypto_provider_ffi_219", "os_entropy_syscall_219", "peer_liveness_211"),
             "src/websocket/server.cc.contracts.hpp": ("ragel_http_parser_219", "crypto_provider_ffi_219", "callback_contract_217", "peer_liveness_211"),
-            "src/websocket/client.cc.contracts.hpp": ("ragel_http_parser_219", "crypto_provider_ffi_219", "callback_contract_217", "tls_provider_ffi_219", "peer_liveness_211"),
+            "src/websocket/client.cc.contracts.hpp": ("ragel_http_parser_219", "crypto_provider_ffi_219", "os_entropy_syscall_219", "callback_contract_217", "tls_provider_ffi_219", "peer_liveness_211"),
         }
         for rel, markers in expected_markers.items():
             txt = (ROOT / rel).read_text(encoding="utf-8")
@@ -646,8 +651,59 @@ class HttpJsonWsSidecarReadinessAndSoundnessTests(unittest.TestCase):
 
         self.assertTrue(TRUST_DOC.is_file())
         doc = TRUST_DOC.read_text(encoding="utf-8")
-        for token in ("#211", "#217", "#218", "#219", "ragel_http_parser_219", "crypto_provider_ffi_219", "discharged_by_safety == False", "815/815"):
+        for token in ("#211", "#217", "#218", "#219", "ragel_http_parser_219", "crypto_provider_ffi_219", "os_entropy_syscall_219", "discharged_by_safety == False", "815/815"):
             self.assertIn(token, doc)
+
+    def test_throwing_defaulted_copy_ctors_entropy_boundary_and_empty_swallowers(self):
+        expectations = [
+            (
+                "include/seastar/http/handlers.hh.contracts.hpp",
+                "seastar::httpd::handler_base::handler_base(const seastar::httpd::handler_base &)",
+                "true",
+                None,
+            ),
+            (
+                "include/seastar/http/function_handlers.hh.contracts.hpp",
+                "seastar::httpd::function_handler::function_handler(const seastar::httpd::function_handler &)",
+                "true",
+                "callback_contract_217",
+            ),
+            (
+                "src/websocket/common.cc.contracts.hpp",
+                "seastar::experimental::websocket::generate_masking_key()",
+                "true",
+                "os_entropy_syscall_219()",
+            ),
+            (
+                "src/http/httpd.cc.contracts.hpp",
+                "seastar::httpd::http_server::serve_until_aborted::(lambda at src/http/httpd.cc:616:38)::operator()::(lambda at src/http/httpd.cc:621:29)::operator()(std::__exception_ptr::exception_ptr) const",
+                "false",
+                None,
+            ),
+            (
+                "src/http/httpd.cc.contracts.hpp",
+                "seastar::httpd::http_server::do_accept_one::(lambda at src/http/httpd.cc:821:30)::operator()(const seastar::gate_closed_exception &) const",
+                "false",
+                None,
+            ),
+        ]
+        for rel, expected_target, expected_throws, expected_req_substr in expectations:
+            found = False
+            for block in parse_sidecar_blocks(ROOT / rel):
+                keys = {}
+                for ann in block["annotations"]:
+                    k, _, v = ann["text"].partition(" ")
+                    keys.setdefault(k, []).append(v)
+                if keys.get("target", [None])[0] == expected_target:
+                    found = True
+                    self.assertEqual(keys.get("throws"), [expected_throws], f"{rel} {expected_target}")
+                    if expected_req_substr is not None:
+                        self.assertTrue(
+                            any(expected_req_substr in r for r in keys.get("requires", [])),
+                            f"missing {expected_req_substr!r} in requires of {rel} {expected_target}",
+                        )
+                    break
+            self.assertTrue(found, f"missing expected target {expected_target} in {rel}")
 
 
 class BoundaryPolicy211_217_219EnforcementTests(unittest.TestCase):
@@ -678,24 +734,27 @@ class BoundaryPolicy211_217_219EnforcementTests(unittest.TestCase):
                 "progress": {"outcome": "unproved", "discharged_by_safety": False, "premises": ["peer_eventual_response_or_transport_failure"]},
             },
             {
-                "target": "seastar::http::routes::handle",
+                "target": "seastar::httpd::routes::handle",
                 "file": "src/http/routes.cc",
+                "boundary_id": "environment/arbitrary-user-callbacks-and-functors",
                 "annotation_status": "ready",
                 "verdict": "conditional",
                 "assumptions": cb_assumptions,
                 "progress": {"outcome": "unproved", "discharged_by_safety": False, "premises": ["caller_callback_termination_contract"]},
             },
             {
-                "target": "seastar::http::experimental::client::make_request",
+                "target": "seastar::http::client::make_request",
                 "file": "src/http/client.cc",
+                "boundary_id": "environment/silent-remote-peers",
                 "annotation_status": "ready",
                 "verdict": "conditional",
                 "assumptions": peer_assumptions,
                 "progress": {"outcome": "unproved", "discharged_by_safety": False, "premises": ["peer_eventual_response_or_transport_failure"]},
             },
             {
-                "target": "seastar::websocket::client::connect",
+                "target": "seastar::experimental::websocket::client::connect",
                 "file": "src/websocket/client.cc",
+                "boundary_id": "environment/silent-remote-peers",
                 "annotation_status": "ready",
                 "verdict": "conditional",
                 "assumptions": peer_assumptions,

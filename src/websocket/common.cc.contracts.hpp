@@ -162,10 +162,11 @@ type_985ccee9f848aaa0 contract_5227123b7115ac18e359(type_d7a79b8fed04c211& self)
 //@ target seastar::experimental::websocket::generate_masking_key()
 //@ bind {"canonical_signature": "unsigned int ()", "id": "clang:57884113fb6bb3643e63898bc1879583049d812f0b9bc9d739bda4f279bb1ced", "owner": {"column": 17, "file": "src/websocket/common.cc", "line": 49, "offset": 1593}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9bd24016af88e51a9010002544cd45f7fd1391cf8a4691dd5e6f3853403136a7", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "23394612b14bff0f600b8878d287fdd58aeefc0f71b3a8fcba561eb610939bb9"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt os_entropy_syscall_219() -> bool
 //@ antt tls_rng_mask_key_generated(result) -> bool
-//@ requires true
+//@ requires os_entropy_syscall_219()
 //@ ensures tls_rng_mask_key_generated(result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_b30614e938007035 contract_57884113fb6bb3643e63();
 

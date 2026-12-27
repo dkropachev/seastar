@@ -395,9 +395,9 @@ type_985ccee9f848aaa0 contract_04177b81d006a3ff6a9d(type_9d79e0694831d4af& self,
 //@ target seastar::http::client::drain_reply::(lambda at src/http/client.cc:603:56)::operator()(seastar::future<>)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::future<>)", "id": "clang:04ecd30af3de495a63644ad5081b8af4b152cc20d2b07cfafdaee1377274c2f5", "owner": {"column": 56, "file": "src/http/client.cc", "line": 603, "offset": 25271}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, skipped, result) -> bool
+//@ antt skipped_drain_failure_clears_persistence(self, skipped, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, skipped, result)
+//@ ensures skipped_drain_failure_clears_persistence(self, skipped, result)
 //@ throws true
 //@ modifies self
 type_06ac888f7d20997f contract_04ecd30af3de495a6364(type_adc49dd18ae1aafc& self, type_985ccee9f848aaa0 skipped);
@@ -406,9 +406,9 @@ type_06ac888f7d20997f contract_04ecd30af3de495a6364(type_adc49dd18ae1aafc& self,
 //@ bind {"canonical_signature": "seastar::future<> (const seastar::http::request &, seastar::noncopyable_function<seastar::future<> (const seastar::http::reply &, seastar::input_stream<char> &&)> &)", "id": "clang:0aadff881efb26649071995406eca616632b4569f60525e449401ab5d7e3422f", "owner": {"column": 55, "file": "src/http/client.cc", "line": 456, "offset": 17270}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(handle) -> bool
-//@ antt http_client_continuation_step(self, req, handle, result) -> bool
+//@ antt owned_request_forwarded_with_custom_retry(self, req, handle, result) -> bool
 //@ requires callback_contract_217(handle)
-//@ ensures http_client_continuation_step(self, req, handle, result)
+//@ ensures owned_request_forwarded_with_custom_retry(self, req, handle, result)
 //@ throws true
 //@ modifies self
 //@ modifies handle
@@ -449,9 +449,9 @@ type_3088ab25720b884d contract_1104d99f80175804697e(type_93a2f787867ee276 con, t
 //@ target seastar::http::client::close::(lambda at src/http/client.cc:620:30)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:21cb1e605ea1784690ea4f327f5247d0fb890a83f381ba242a1d2ef22f87ce13", "owner": {"column": 30, "file": "src/http/client.cc", "line": 620, "offset": 25834}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt next_pooled_connection_closed_recursively(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures next_pooled_connection_closed_recursively(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_21cb1e605ea1784690ea(const type_f5cc675a51b7da73& self);
@@ -470,9 +470,9 @@ type_294890593b132505 contract_25a41ec30770841aa9a6(type_9d79e0694831d4af& self,
 //@ target seastar::http::connection::do_make_request::(lambda at src/http/client.cc:235:40)::operator()::(lambda at src/http/client.cc:236:50)::operator()(std::unique_ptr<seastar::http::reply>) const
 //@ bind {"canonical_signature": "seastar::future<std::unique_ptr<seastar::http::reply>> (std::unique_ptr<seastar::http::reply>) const", "id": "clang:275865b9651e24e9ad4b232417c9724374b04307415681364bd9f42c627bbf82", "owner": {"column": 50, "file": "src/http/client.cc", "line": 236, "offset": 9146}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, cont, result) -> bool
+//@ antt early_reply_returned_or_request_body_sent(self, cont, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, cont, result)
+//@ ensures early_reply_returned_or_request_body_sent(self, cont, result)
 //@ throws true
 //@ modifies nothing
 type_ce1357e374b8167c contract_275865b9651e24e9ad4b(const type_46d3b1b77a3ae363& self, type_5500cd3d2ece4d9a cont);
@@ -491,9 +491,9 @@ void contract_2963d89847f0ae3cf57a(type_abf61af18c8aff2c& self, type_030b7df3a95
 //@ target seastar::http::connection::do_make_request::(lambda at src/http/client.cc:247:25)::operator()(std::__exception_ptr::exception_ptr) const
 //@ bind {"canonical_signature": "seastar::future<std::unique_ptr<seastar::http::reply>> (std::__exception_ptr::exception_ptr) const", "id": "clang:2a23276c93ff45111b0e2925b82bf786687d7409afe6ce757d6daf72086a49a6", "owner": {"column": 25, "file": "src/http/client.cc", "line": 247, "offset": 9505}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, ex, result) -> bool
+//@ antt failed_request_drops_connection_persistence(self, ex, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, ex, result)
+//@ ensures failed_request_drops_connection_persistence(self, ex, result)
 //@ throws true
 //@ modifies nothing
 type_bd1ce9afb70e79c6 contract_2a23276c93ff45111b0e(const type_ef2cd3d72bfd6235& self, type_57beb24ed10e6c79 ex);
@@ -501,9 +501,9 @@ type_bd1ce9afb70e79c6 contract_2a23276c93ff45111b0e(const type_ef2cd3d72bfd6235&
 //@ target seastar::http::connection::make_request::(lambda at src/http/client.cc:259:36)::operator()::(lambda at src/http/client.cc:260:42)::operator()(std::unique_ptr<seastar::http::reply>) const
 //@ bind {"canonical_signature": "auto (std::unique_ptr<seastar::http::reply>) const", "id": "clang:2b5fe58c2244aaf3c38d51c18ed9807bdc58de04c59b7e477b4f054662fd4b41", "owner": {"column": 42, "file": "src/http/client.cc", "line": 260, "offset": 9913}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "operator()(auto &)", "kind": "FunctionTemplate", "name": "operator()", "usr": "c:client.cc@9868@N@seastar@N@http@S@connection@F@make_request#$@N@seastar@N@http@S@request#@Sa@FT@>1#Toperator()#&t0.0# #1"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, rep, result) -> bool
+//@ antt reply_value_moved_from_unique_ptr(self, rep, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, rep, result)
+//@ ensures reply_value_moved_from_unique_ptr(self, rep, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_2b5fe58c2244aaf3c38d(const type_c2b8cff665054cc7& self, type_5500cd3d2ece4d9a rep);
@@ -511,9 +511,9 @@ type_929260ad9b9ea9fe contract_2b5fe58c2244aaf3c38d(const type_c2b8cff665054cc7&
 //@ target seastar::http::(anonymous)::failure_drops_connection_source::watch::(lambda at src/http/client.cc:275:35)::operator()(std::__exception_ptr::exception_ptr) const
 //@ bind {"canonical_signature": "seastar::future<seastar::temporary_buffer<char>> (std::__exception_ptr::exception_ptr) const", "id": "clang:2bfff2413bad15c21c847bdb66a72d149a46e9ff84fc73dde8fd224017d59135", "owner": {"column": 35, "file": "src/http/client.cc", "line": 275, "offset": 10416}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, ex, result) -> bool
+//@ antt body_read_error_drops_connection_persistence(self, ex, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, ex, result)
+//@ ensures body_read_error_drops_connection_persistence(self, ex, result)
 //@ throws true
 //@ modifies nothing
 type_5520c6cc2c2eeb4b contract_2bfff2413bad15c21c84(const type_1c225fd9a804ba52& self, type_57beb24ed10e6c79 ex);
@@ -521,9 +521,9 @@ type_5520c6cc2c2eeb4b contract_2bfff2413bad15c21c84(const type_1c225fd9a804ba52&
 //@ target seastar::http::connection::close::(lambda at src/http/client.cc:315:56)::operator()(type-parameter-0-0 &&) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &&) const", "id": "clang:2ddc96317c9b6235d825e4ce99a046e7f07f277814701d12be97a9ce3612c9da", "owner": {"column": 56, "file": "src/http/client.cc", "line": 315, "offset": 12023}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, arg0, result) -> bool
+//@ antt read_buf_close_error_swallowed(self, arg0, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, arg0, result)
+//@ ensures read_buf_close_error_swallowed(self, arg0, result)
 //@ throws false
 //@ modifies arg0
 type_929260ad9b9ea9fe contract_2ddc96317c9b6235d825(const type_ca94da24721df7c0& self, type_7ca62bf08eed9b77 arg0);
@@ -558,9 +558,9 @@ type_1c0154ed7dd2aa18 contract_3230956841dee05aa998(type_abf61af18c8aff2c& self)
 //@ target seastar::http::connection::wait_input_shutdown_in_default_group::(lambda at src/http/client.cc:70:45)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:338f48c45a8fbd4899d62c97f3bdc5f033e549e83ba3baa6d9865dc0cda1bc12", "owner": {"column": 45, "file": "src/http/client.cc", "line": 70, "offset": 2340}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt peer_shutdown_marks_connection_non_persistent(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures peer_shutdown_marks_connection_non_persistent(self)
 //@ throws false
 //@ modifies nothing
 void contract_338f48c45a8fbd4899d6(const type_cc2f7967167e86bf& self);
@@ -602,9 +602,9 @@ type_929260ad9b9ea9fe contract_3a4357e70f42c1bc5eab(type_9d79e0694831d4af& self,
 //@ target seastar::http::connection::send_request_head::(lambda at src/http/client.cc:133:54)::operator()::(lambda at src/http/client.cc:134:59)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:3c08d2f03134d243fb732813b72c403fb260388b1922d2f9ee58acfa3181933e", "owner": {"column": 59, "file": "src/http/client.cc", "line": 134, "offset": 4856}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt request_head_crlf_terminator_written(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures request_head_crlf_terminator_written(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_3c08d2f03134d243fb73(const type_be8f5a991f73e686& self);
@@ -622,9 +622,9 @@ type_985ccee9f848aaa0 contract_3e069d176706880fd303(type_abf61af18c8aff2c& self)
 //@ target seastar::http::connection::do_make_request::(lambda at src/http/client.cc:235:40)::operator()::(lambda at src/http/client.cc:236:50)::operator()::(lambda at src/http/client.cc:241:41)::operator()::(lambda at src/http/client.cc:242:48)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<std::unique_ptr<seastar::http::reply>> () const", "id": "clang:409d638236086958985766692711c703b300b1959c5fd7c10ce952a1da53157b", "owner": {"column": 48, "file": "src/http/client.cc", "line": 242, "offset": 9383}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt server_reply_received_after_flush(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures server_reply_received_after_flush(self, result)
 //@ throws true
 //@ modifies nothing
 type_1c0154ed7dd2aa18 contract_409d6382360869589857(const type_516c563101499a68& self);
@@ -633,9 +633,9 @@ type_1c0154ed7dd2aa18 contract_409d6382360869589857(const type_516c563101499a68&
 //@ bind {"canonical_signature": "seastar::future<> (const seastar::http::request &, seastar::noncopyable_function<seastar::future<> (const seastar::http::reply &, seastar::input_stream<char> &&)> &)", "id": "clang:41957e9fc26eca9cb403e784135f4e38c9850bdd9e659e038c62f39e297d266a", "owner": {"column": 55, "file": "src/http/client.cc", "line": 450, "offset": 16908}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(handle) -> bool
-//@ antt http_client_continuation_step(self, req, handle, result) -> bool
+//@ antt owned_request_forwarded_with_default_retry(self, req, handle, result) -> bool
 //@ requires callback_contract_217(handle)
-//@ ensures http_client_continuation_step(self, req, handle, result)
+//@ ensures owned_request_forwarded_with_default_retry(self, req, handle, result)
 //@ throws true
 //@ modifies self
 //@ modifies handle
@@ -644,9 +644,9 @@ type_985ccee9f848aaa0 contract_41957e9fc26eca9cb403(type_60e8e869662657e5& self,
 //@ target seastar::http::connection::send_request_head::(lambda at src/http/client.cc:133:54)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:46882a4756680c1eed90347d4be3b1c28d056a5c0cc75a782828c734cbd671d0", "owner": {"column": 54, "file": "src/http/client.cc", "line": 133, "offset": 4783}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt request_headers_written_after_request_line(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures request_headers_written_after_request_line(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_46882a4756680c1eed90(const type_fe81655ea9a27e38& self);
@@ -654,9 +654,9 @@ type_359703216daf0222 contract_46882a4756680c1eed90(const type_fe81655ea9a27e38&
 //@ target seastar::http::client::do_make_request::(lambda at src/http/client.cc:559:42)::operator()::(lambda at src/http/client.cc:563:40)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:488fbf44f29eb89002203f1b8573f4664ed223d64365a3dd2bcb287fe5d2e3e6", "owner": {"column": 40, "file": "src/http/client.cc", "line": 563, "offset": 22828}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt expected_status_verified_and_reply_handler_called(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures expected_status_verified_and_reply_handler_called(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_488fbf44f29eb8900220(const type_8329c10c313860ba& self);
@@ -674,9 +674,9 @@ type_5cece959679d7c03 contract_4b8356611a32a295834e(type_05a1a0578bfdc210 retry)
 //@ target seastar::http::client::make_request::(lambda at src/http/client.cc:504:29)::operator()(std::__exception_ptr::exception_ptr) const
 //@ bind {"canonical_signature": "seastar::future<> (std::__exception_ptr::exception_ptr) const", "id": "clang:4c581d09891871e125825dd4211e0b1923ddccb8e70c799c5313b5c00902c7bc", "owner": {"column": 29, "file": "src/http/client.cc", "line": 504, "offset": 19718}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, ex, result) -> bool
+//@ antt request_failure_routed_to_abort_or_retry(self, ex, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, ex, result)
+//@ ensures request_failure_routed_to_abort_or_retry(self, ex, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_4c581d09891871e12582(const type_18434b59d07cd6ad& self, type_57beb24ed10e6c79 ex);
@@ -713,9 +713,9 @@ void contract_554c0d61a26f9f12f26e(type_e756a80564244978& self, type_152a50f35dd
 //@ target seastar::http::client::maybe_retry_request::(lambda at src/http/client.cc:473:56)::operator()(bool)
 //@ bind {"canonical_signature": "seastar::future<> (bool)", "id": "clang:55a79abb22e389ca1717ffc5b849ba7fb8eb0b7c278f7b9c4e668e4bd37db880", "owner": {"column": 56, "file": "src/http/client.cc", "line": 473, "offset": 18207}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, retry, result) -> bool
+//@ antt retry_decision_applied_or_error_propagated(self, retry, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, retry, result)
+//@ ensures retry_decision_applied_or_error_propagated(self, retry, result)
 //@ throws true
 //@ modifies self
 type_06ac888f7d20997f contract_55a79abb22e389ca1717(type_772a80cc405558bf& self, bool retry);
@@ -736,9 +736,9 @@ type_929260ad9b9ea9fe contract_5853d4cdd2bb717c5d47(type_9d79e0694831d4af& self,
 //@ target seastar::http::client::put_connection::(lambda at src/http/client.cc:398:33)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:5a21358b221ec40284b96caa8859107cb9bbc32919a5986b6a7d3a542b024d92", "owner": {"column": 33, "file": "src/http/client.cc", "line": 398, "offset": 15289}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt closing_connection_shared_ptr_released(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures closing_connection_shared_ptr_released(self)
 //@ throws false
 //@ modifies nothing
 void contract_5a21358b221ec40284b9(const type_8eb80b90fbd7db20& self);
@@ -746,9 +746,9 @@ void contract_5a21358b221ec40284b9(const type_8eb80b90fbd7db20& self);
 //@ target seastar::http::connection::close::(lambda at src/http/client.cc:315:107)::operator()(type-parameter-0-0 &&) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &&) const", "id": "clang:5e300113da341c7ecc069026f26888c94c68d6ca4bf89010f7e4aac91ea871e1", "owner": {"column": 107, "file": "src/http/client.cc", "line": 315, "offset": 12074}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, arg0, result) -> bool
+//@ antt write_buf_close_error_swallowed(self, arg0, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, arg0, result)
+//@ ensures write_buf_close_error_swallowed(self, arg0, result)
 //@ throws false
 //@ modifies arg0
 type_929260ad9b9ea9fe contract_5e300113da341c7ecc06(const type_2ac2dea34f859e8b& self, type_7ca62bf08eed9b77 arg0);
@@ -756,9 +756,9 @@ type_929260ad9b9ea9fe contract_5e300113da341c7ecc06(const type_2ac2dea34f859e8b&
 //@ target seastar::http::client::maybe_retry_request::(lambda at src/http/client.cc:473:56)::operator()::(lambda at src/http/client.cc:478:36)::operator()(seastar::http::connection &) const
 //@ bind {"canonical_signature": "seastar::future<> (seastar::http::connection &) const", "id": "clang:5e737a776d0b0a027d1c913f4379a7c2e25557db7c70f087308f1e94b5ea5456", "owner": {"column": 36, "file": "src/http/client.cc", "line": 478, "offset": 18482}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, con, result) -> bool
+//@ antt retried_request_executed_on_fresh_connection(self, con, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, con, result)
+//@ ensures retried_request_executed_on_fresh_connection(self, con, result)
 //@ throws true
 //@ modifies con
 type_985ccee9f848aaa0 contract_5e737a776d0b0a027d1c(const type_9f5344b62b937200& self, type_93a2f787867ee276 con);
@@ -796,9 +796,9 @@ type_985ccee9f848aaa0 contract_623493053978f7a95557(type_b0da4494b1056e5e& self)
 //@ target seastar::http::client::do_make_request::(lambda at src/http/client.cc:559:42)::operator()(std::unique_ptr<seastar::http::reply>)
 //@ bind {"canonical_signature": "seastar::future<> (std::unique_ptr<seastar::http::reply>)", "id": "clang:644994dc9f00e41a01f64ce3e38ef0b08ba8303373f17c36a5b3e4525775e44f", "owner": {"column": 42, "file": "src/http/client.cc", "line": 559, "offset": 22505}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, reply, result) -> bool
+//@ antt reply_status_checked_and_handler_invoked(self, reply, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, reply, result)
+//@ ensures reply_status_checked_and_handler_invoked(self, reply, result)
 //@ throws true
 //@ modifies self
 type_7c017025d1ee4d4c contract_644994dc9f00e41a01f6(type_efc6d990304aff2c& self, type_7ee82d3232b75b5d reply);
@@ -835,9 +835,9 @@ bool contract_682261d235ed1fe4bf04(const type_6e58cb357737ce3b& self, char c);
 //@ target seastar::http::client::get_connection::(lambda at src/http/client.cc:367:38)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<seastar::shared_ptr<seastar::http::connection>> () const", "id": "clang:7435e88e78aefe3e4d08cf39caa9b54fce78e749585779fa53e6cdc12dda2b58", "owner": {"column": 38, "file": "src/http/client.cc", "line": 367, "offset": 14047}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt connection_pool_wait_retried_or_aborted(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures connection_pool_wait_retried_or_aborted(self, result)
 //@ throws true
 //@ modifies nothing
 type_4fb7d9381e5db90f contract_7435e88e78aefe3e4d08(const type_b6b74a284eb65bff& self);
@@ -865,9 +865,9 @@ void contract_76a5914de778a98652fe(type_028466a2c65bc199& self, type_1afb8f346a1
 //@ target seastar::http::connection::wait_input_shutdown_in_default_group::(lambda at src/http/client.cc:67:26)::operator()() const noexcept
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:778b3ec24df557a64ed29d6f574830e1b65ef4f1df7d98387b5f0bf623a1ad44", "owner": {"column": 26, "file": "src/http/client.cc", "line": 67, "offset": 2081}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt caller_scheduling_group_restored(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures caller_scheduling_group_restored(self)
 //@ throws false
 //@ modifies nothing
 void contract_778b3ec24df557a64ed2(const type_c3bfd2c10b4807bc& self) noexcept;
@@ -876,9 +876,9 @@ void contract_778b3ec24df557a64ed2(const type_c3bfd2c10b4807bc& self) noexcept;
 //@ bind {"canonical_signature": "auto () const", "id": "clang:78edd7c16a93cfdcec8095f299928511d9b9068860a1886a05aa461e50d19b1b", "owner": {"column": 47, "file": "src/http/client.cc", "line": 206, "offset": 7551}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "operator()(auto &)", "kind": "FunctionTemplate", "name": "operator()", "usr": "c:client.cc@7478@N@seastar@N@http@S@connection@F@recv_reply#@Sa@FT@>1#Toperator()#&t0.0# #1"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt ragel_http_parser_219(self) -> bool
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt parsed_response_framing_and_persistence_checked(self, result) -> bool
 //@ requires ragel_http_parser_219(self)
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures parsed_response_framing_and_persistence_checked(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_78edd7c16a93cfdcec80(const type_571ff5b474348160& self);
@@ -898,9 +898,9 @@ type_3088ab25720b884d contract_7a645dadc7a6a3b12f00(type_abf61af18c8aff2c& self,
 //@ target seastar::http::client::with_new_connection::(lambda at src/http/client.cc:442:37)::operator()::(lambda at src/http/client.cc:443:33)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:80267c8b3e3e551892bc0d6f9a941be5a341296dad97df46667facccf920b4ab", "owner": {"column": 33, "file": "src/http/client.cc", "line": 443, "offset": 16603}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "TypeRef", "referenced": "c:@N@seastar@N@http@S@connection", "spelling": "class seastar::http::connection", "type": "seastar::http::connection"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "with_new_connection(Fn &&, abort_source *)", "kind": "FunctionTemplate", "name": "with_new_connection", "usr": "c:@N@seastar@N@http@S@client@FT@>1#Twith_new_connection#&&t0.0#*$@N@seastar@S@abort_source# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt fresh_connection_returned_to_pool_or_closed(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures fresh_connection_returned_to_pool_or_closed(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_80267c8b3e3e551892bc(type_690239587e8f5b55& self);
@@ -908,9 +908,9 @@ type_929260ad9b9ea9fe contract_80267c8b3e3e551892bc(type_690239587e8f5b55& self)
 //@ target seastar::http::connection::close::(lambda at src/http/client.cc:315:144)::operator()::(lambda at src/http/client.cc:317:40)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:8112dd5c65bba978b946a08da5cba1f4d1cf33d5741a938f2ea79f6f17bb7886", "owner": {"column": 40, "file": "src/http/client.cc", "line": 317, "offset": 12198}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt destroyed_connection_trace_logged(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures destroyed_connection_trace_logged(self)
 //@ throws true
 //@ modifies nothing
 void contract_8112dd5c65bba978b946(const type_fa1bab6eb834ef21& self);
@@ -950,9 +950,9 @@ bool contract_9bad8b8e5f030870f294(const type_22d1c319798bbcd9& self, char c);
 //@ target seastar::http::client::make_request::(lambda at src/http/client.cc:502:28)::operator()(seastar::http::connection &) const
 //@ bind {"canonical_signature": "seastar::future<> (seastar::http::connection &) const", "id": "clang:9be2e8e15360d14d5596846afc650a54b5f0884bcee882c62510e56db9ebf8d3", "owner": {"column": 28, "file": "src/http/client.cc", "line": 502, "offset": 19570}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, con, result) -> bool
+//@ antt request_dispatched_on_borrowed_connection(self, con, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, con, result)
+//@ ensures request_dispatched_on_borrowed_connection(self, con, result)
 //@ throws true
 //@ modifies con
 type_985ccee9f848aaa0 contract_9be2e8e15360d14d5596(const type_533e7b025e92d91a& self, type_93a2f787867ee276 con);
@@ -961,9 +961,9 @@ type_985ccee9f848aaa0 contract_9be2e8e15360d14d5596(const type_533e7b025e92d91a&
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &) const", "id": "clang:a964278ca4e1c32eb84537a072146cce9fcbe0bfe6070d85affb7bcdd002e2c4", "owner": {"column": 39, "file": "src/http/client.cc", "line": 204, "offset": 7458}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt ragel_http_parser_219(self) -> bool
-//@ antt http_client_continuation_step(self, parser, result) -> bool
+//@ antt response_parser_initialized_and_consumed(self, parser, result) -> bool
 //@ requires ragel_http_parser_219(self)
-//@ ensures http_client_continuation_step(self, parser, result)
+//@ ensures response_parser_initialized_and_consumed(self, parser, result)
 //@ throws true
 //@ modifies parser
 type_929260ad9b9ea9fe contract_a964278ca4e1c32eb845(const type_05cc7120dc156ea8& self, type_a4c6b434b99d02a7 parser);
@@ -981,9 +981,9 @@ type_582783576891d328 contract_a9cadd447c320219fc17(type_944a8c1d9b091ec2 v);
 //@ target seastar::http::client::do_make_request::(lambda at src/http/client.cc:558:35)::operator()() const noexcept
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:aca4252b04c141c25a4c190a70459598791442092354f29b5b06761c9f691b7c", "owner": {"column": 35, "file": "src/http/client.cc", "line": 558, "offset": 22408}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt in_flight_connection_shutdown_on_abort(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures in_flight_connection_shutdown_on_abort(self)
 //@ throws false
 //@ modifies nothing
 void contract_aca4252b04c141c25a4c(const type_e96b0aa731c0667f& self) noexcept;
@@ -991,9 +991,9 @@ void contract_aca4252b04c141c25a4c(const type_e96b0aa731c0667f& self) noexcept;
 //@ target seastar::http::client::get_connection::(lambda at src/http/client.cc:365:39)::operator()() const noexcept
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:acbb7e060cdc3b5c3abda0e1de40fa201cc9a653428ba044295d0394503bd2f6", "owner": {"column": 39, "file": "src/http/client.cc", "line": 365, "offset": 13919}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt queued_connection_waiters_woken_on_abort(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures queued_connection_waiters_woken_on_abort(self)
 //@ throws false
 //@ modifies nothing
 void contract_acbb7e060cdc3b5c3abd(const type_6c118aa55071af9d& self) noexcept;
@@ -1023,9 +1023,9 @@ type_c768435079fda568 contract_b315b5a400c6f1b9f965(type_b0da4494b1056e5e& self,
 //@ target seastar::http::connection::make_request::(lambda at src/http/client.cc:259:36)::operator()(type-parameter-0-0 &) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &) const", "id": "clang:b6e0fbf156ef697e71172a9a867eb7a3ba73105bb4ecffeb069b208e7738d0d1", "owner": {"column": 36, "file": "src/http/client.cc", "line": 259, "offset": 9851}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, req, result) -> bool
+//@ antt request_executed_and_reply_unboxed(self, req, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, req, result)
+//@ ensures request_executed_and_reply_unboxed(self, req, result)
 //@ throws true
 //@ modifies req
 type_929260ad9b9ea9fe contract_b6e0fbf156ef697e7117(const type_203d9fa8b326a6f9& self, type_a4c6b434b99d02a7 req);
@@ -1033,9 +1033,9 @@ type_929260ad9b9ea9fe contract_b6e0fbf156ef697e7117(const type_203d9fa8b326a6f9&
 //@ target seastar::http::client::do_make_request::(lambda at src/http/client.cc:559:42)::operator()::(lambda at src/http/client.cc:571:37)::operator()(seastar::future<>) const
 //@ bind {"canonical_signature": "seastar::future<> (seastar::future<>) const", "id": "clang:b9acabd7cf44f017b73edcd6c57f2fdadfb67f12294a744f57d4a063d040a752", "owner": {"column": 37, "file": "src/http/client.cc", "line": 571, "offset": 23325}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, f, result) -> bool
+//@ antt unread_reply_body_drained_after_handler(self, f, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, f, result)
+//@ ensures unread_reply_body_drained_after_handler(self, f, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_b9acabd7cf44f017b73e(const type_be5cc28f12403ff5& self, type_985ccee9f848aaa0 f);
@@ -1043,9 +1043,9 @@ type_985ccee9f848aaa0 contract_b9acabd7cf44f017b73e(const type_be5cc28f12403ff5&
 //@ target seastar::http::client::with_new_connection::(lambda at src/http/client.cc:442:37)::operator()(seastar::shared_ptr<seastar::http::connection>)
 //@ bind {"canonical_signature": "auto (seastar::shared_ptr<seastar::http::connection>)", "id": "clang:bae17f2820151d60a2812aa2d33f4ece6bb7200b720df6e16cf2365a9b6b1503", "owner": {"column": 37, "file": "src/http/client.cc", "line": 442, "offset": 16513}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "TypeRef", "referenced": "c:@N@seastar@N@http@S@connection", "spelling": "class seastar::http::connection", "type": "seastar::http::connection"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "with_new_connection(Fn &&, abort_source *)", "kind": "FunctionTemplate", "name": "with_new_connection", "usr": "c:@N@seastar@N@http@S@client@FT@>1#Twith_new_connection#&&t0.0#*$@N@seastar@S@abort_source# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, con, result) -> bool
+//@ antt fresh_connection_passed_to_caller_fn(self, con, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, con, result)
+//@ ensures fresh_connection_passed_to_caller_fn(self, con, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_bae17f2820151d60a281(type_90c4c20621184082& self, type_a370386858377316 con);
@@ -1053,9 +1053,9 @@ type_929260ad9b9ea9fe contract_bae17f2820151d60a281(type_90c4c20621184082& self,
 //@ target seastar::http::client::make_request::(lambda at src/http/client.cc:509:16)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:c04c84904cd435e2a327abecdba1e368253ef11f99ed830a58969a41ceddab39", "owner": {"column": 16, "file": "src/http/client.cc", "line": 509, "offset": 20047}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt request_method_latency_accumulated(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures request_method_latency_accumulated(self)
 //@ throws false
 //@ modifies nothing
 void contract_c04c84904cd435e2a327(const type_20bf5adc9236f4f5& self);
@@ -1089,9 +1089,9 @@ type_985ccee9f848aaa0 contract_cb7c65ece68b1729a22e(type_9d79e0694831d4af& self,
 //@ target seastar::http::client::shrink_connections::(lambda at src/http/client.cc:414:34)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:cbda80d9e222fd69b063bd054062e77033ffd9c6ae3f715a1dc2982e284c3171", "owner": {"column": 34, "file": "src/http/client.cc", "line": 414, "offset": 15694}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt shrink_rechecked_after_connection_release(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures shrink_rechecked_after_connection_release(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_cbda80d9e222fd69b063(const type_e3001ce8dae34a7f& self);
@@ -1111,9 +1111,9 @@ type_985ccee9f848aaa0 contract_ce624cb867885bd2f24d(type_abf61af18c8aff2c& self,
 //@ target seastar::http::connection::maybe_wait_for_continue::(lambda at src/http/client.cc:110:36)::operator()::(lambda at src/http/client.cc:111:34)::operator()(std::unique_ptr<seastar::http::reply>) const
 //@ bind {"canonical_signature": "seastar::future<std::unique_ptr<seastar::http::reply>> (std::unique_ptr<seastar::http::reply>) const", "id": "clang:cf46817246d81854e45a7321a094297536084e38139dd07b0e078a9083f84cd6", "owner": {"column": 34, "file": "src/http/client.cc", "line": 111, "offset": 3912}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, rep, result) -> bool
+//@ antt continue_100_accepted_or_early_reply_returned(self, rep, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, rep, result)
+//@ ensures continue_100_accepted_or_early_reply_returned(self, rep, result)
 //@ throws true
 //@ modifies nothing
 type_bd1ce9afb70e79c6 contract_cf46817246d81854e45a(const type_82bbb2fb5e153ebc& self, type_5500cd3d2ece4d9a rep);
@@ -1144,9 +1144,9 @@ void contract_d414b26336dc3715d2cd(type_9d79e0694831d4af& self, type_9899e6c82e3
 //@ target seastar::http::client::with_connection::(lambda at src/http/client.cc:432:36)::operator()::(lambda at src/http/client.cc:433:33)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:d4b73dbf77452e5a1b05e847b9141655b4710bd1238d21d5dcb77e2f573ef367", "owner": {"column": 33, "file": "src/http/client.cc", "line": 433, "offset": 16235}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable", "$B0", "connection", "$B0", "$B0"]}], "display_name": "with_connection(Fn &&, abort_source *)", "kind": "FunctionTemplate", "name": "with_connection", "usr": "c:@N@seastar@N@http@S@client@FT@>1#Twith_connection#&&t0.0#*$@N@seastar@S@abort_source# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt borrowed_pooled_connection_returned_to_pool(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures borrowed_pooled_connection_returned_to_pool(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_d4b73dbf77452e5a1b05(type_f538adba6556e927& self);
@@ -1154,9 +1154,9 @@ type_929260ad9b9ea9fe contract_d4b73dbf77452e5a1b05(type_f538adba6556e927& self)
 //@ target seastar::http::client::with_connection::(lambda at src/http/client.cc:432:36)::operator()(seastar::shared_ptr<seastar::http::connection>)
 //@ bind {"canonical_signature": "auto (seastar::shared_ptr<seastar::http::connection>)", "id": "clang:d514edd55721abbc1861aeb3c5c92fd25bd2c0bb3a91894281395e85252e7836", "owner": {"column": 36, "file": "src/http/client.cc", "line": 432, "offset": 16145}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable", "$B0", "connection", "$B0", "$B0"]}], "display_name": "with_connection(Fn &&, abort_source *)", "kind": "FunctionTemplate", "name": "with_connection", "usr": "c:@N@seastar@N@http@S@client@FT@>1#Twith_connection#&&t0.0#*$@N@seastar@S@abort_source# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, con, result) -> bool
+//@ antt pooled_connection_passed_to_caller_fn(self, con, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, con, result)
+//@ ensures pooled_connection_passed_to_caller_fn(self, con, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_d514edd55721abbc1861(type_79879d56d42e2be5& self, type_a370386858377316 con);
@@ -1164,9 +1164,9 @@ type_929260ad9b9ea9fe contract_d514edd55721abbc1861(type_79879d56d42e2be5& self,
 //@ target seastar::http::connection::do_make_request::(lambda at src/http/client.cc:235:40)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<std::unique_ptr<seastar::http::reply>> () const", "id": "clang:d65552e63adc31b8aa212eab38e4b2a079ca0818b46a9b7317b215b7da8bb4f3", "owner": {"column": 40, "file": "src/http/client.cc", "line": 235, "offset": 9082}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt expect_continue_checked_after_head_sent(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures expect_continue_checked_after_head_sent(self, result)
 //@ throws true
 //@ modifies nothing
 type_ce1357e374b8167c contract_d65552e63adc31b8aa21(const type_42d19c7dd29e8923& self);
@@ -1174,9 +1174,9 @@ type_ce1357e374b8167c contract_d65552e63adc31b8aa21(const type_42d19c7dd29e8923&
 //@ target seastar::http::connection::maybe_wait_for_continue::(lambda at src/http/client.cc:110:36)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<std::unique_ptr<seastar::http::reply>> () const", "id": "clang:d8b636dc64a2e9e28f8bfa4f97909e6ee29f138b692e13164779053ef141c318", "owner": {"column": 36, "file": "src/http/client.cc", "line": 110, "offset": 3870}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt expect_continue_response_awaited(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures expect_continue_response_awaited(self, result)
 //@ throws true
 //@ modifies nothing
 type_ce1357e374b8167c contract_d8b636dc64a2e9e28f8b(const type_8017667472c3e7c1& self);
@@ -1205,9 +1205,9 @@ bool contract_db5823a736602bb9d4dc(type_944a8c1d9b091ec2 v);
 //@ target seastar::http::connection::close::(lambda at src/http/client.cc:315:144)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:e10463f308afbe6184f29e3a4e7afd6eed38827fb510e1db0987dfc768264e83", "owner": {"column": 144, "file": "src/http/client.cc", "line": 315, "offset": 12111}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt input_shutdown_waiter_awaited_on_close(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures input_shutdown_waiter_awaited_on_close(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_e10463f308afbe6184f2(const type_9e33f8219f11cf9b& self);
@@ -1225,9 +1225,9 @@ void contract_e38d5fb61724a2c1bc2a(type_e756a80564244978& self) noexcept;
 //@ target seastar::http::client::shrink_connections::(lambda at src/http/client.cc:409:37)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:e45db21ae753f9a3c9328a2c6e4c574625ea49b4738e27a7fe663070f8e14aab", "owner": {"column": 37, "file": "src/http/client.cc", "line": 409, "offset": 15587}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt excess_connection_closed_and_shrink_continued(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures excess_connection_closed_and_shrink_continued(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_e45db21ae753f9a3c932(const type_f6fd0423bbe5904a& self);
@@ -1235,9 +1235,9 @@ type_985ccee9f848aaa0 contract_e45db21ae753f9a3c932(const type_f6fd0423bbe5904a&
 //@ target seastar::http::client::make_connection::(lambda at src/http/client.cc:382:44)::operator()(seastar::connected_socket)
 //@ bind {"canonical_signature": "seastar::future<seastar::shared_ptr<seastar::http::connection>> (seastar::connected_socket)", "id": "clang:e4a2d6dabfc73a11200a07a6cbc6dffa51742cf685c72b7542227f35c0e92321", "owner": {"column": 44, "file": "src/http/client.cc", "line": 382, "offset": 14569}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, cs, result) -> bool
+//@ antt connected_socket_wrapped_in_http_connection(self, cs, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, cs, result)
+//@ ensures connected_socket_wrapped_in_http_connection(self, cs, result)
 //@ throws true
 //@ modifies self
 type_9d69fef3545e2718 contract_e4a2d6dabfc73a11200a(type_290cd9c98dbaff27& self, type_74c219ca701bddd2 cs);
@@ -1266,9 +1266,9 @@ type_985ccee9f848aaa0 contract_e6310b6dee2e68502fc8(type_9d79e0694831d4af& self,
 //@ target seastar::http::client::do_make_request::(lambda at src/http/client.cc:574:16)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:e9b5a29ccb070e1a42b6dfad241e57e3279dd63816a6503dadcdb49c1e2b67f9", "owner": {"column": 16, "file": "src/http/client.cc", "line": 574, "offset": 23506}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self) -> bool
+//@ antt abort_subscription_released_after_request(self) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self)
+//@ ensures abort_subscription_released_after_request(self)
 //@ throws false
 //@ modifies nothing
 void contract_e9b5a29ccb070e1a42b6(const type_ebb0f9d56657878e& self);
@@ -1288,9 +1288,9 @@ type_985ccee9f848aaa0 contract_ea0a14c6f7bb69949555(type_aaac520695b64977 fd, ty
 //@ target seastar::http::connection::write_body::(lambda at src/http/client.cc:87:143)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:ebeafc4879729d834e46fa6cf42e4d29c5e8bc1585ba3d7166704d8a07837306", "owner": {"column": 143, "file": "src/http/client.cc", "line": 87, "offset": 2953}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt fixed_length_body_write_completeness_checked(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures fixed_length_body_write_completeness_checked(self, result)
 //@ throws true
 //@ modifies nothing
 type_06ac888f7d20997f contract_ebeafc4879729d834e46(const type_e20334d18b322f3d& self);
@@ -1315,9 +1315,9 @@ type_985ccee9f848aaa0 contract_ec539f1e37df5b2149b3(type_9d79e0694831d4af& self,
 //@ target seastar::http::connection::write_body::(lambda at src/http/client.cc:95:92)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:ef2c3fcda81dfdabf677a52bd3be35c2c17d3bd3489e0f63c01c8f2547485c5b", "owner": {"column": 92, "file": "src/http/client.cc", "line": 95, "offset": 3403}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt chunked_request_final_zero_chunk_written(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures chunked_request_final_zero_chunk_written(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_ef2c3fcda81dfdabf677(const type_506023c5f353895d& self);
@@ -1337,9 +1337,9 @@ type_5674ba793e6d4f5a contract_ef3c1e8d50a9b0fe85b9(type_abf61af18c8aff2c& self,
 //@ target seastar::http::client::maybe_retry_request::(lambda at src/http/client.cc:473:56)::operator()::(lambda at src/http/client.cc:481:57)::operator()(std::__exception_ptr::exception_ptr) const
 //@ bind {"canonical_signature": "seastar::future<> (std::__exception_ptr::exception_ptr) const", "id": "clang:f07a3669d65dd3cbac87c2c1792bff2f26331d42959931761fcabe644b9d514a", "owner": {"column": 57, "file": "src/http/client.cc", "line": 481, "offset": 18726}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, ex, result) -> bool
+//@ antt retry_failure_checked_for_abort_and_chained(self, ex, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, ex, result)
+//@ ensures retry_failure_checked_for_abort_and_chained(self, ex, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_f07a3669d65dd3cbac87(const type_c68fb15f2a4ad183& self, type_57beb24ed10e6c79 ex);
@@ -1358,9 +1358,9 @@ void contract_f0e536e1f810bd9b70ed(type_b0da4494b1056e5e& self, type_6e674130bd3
 //@ target seastar::http::connection::do_make_request::(lambda at src/http/client.cc:235:40)::operator()::(lambda at src/http/client.cc:236:50)::operator()::(lambda at src/http/client.cc:241:41)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<std::unique_ptr<seastar::http::reply>> () const", "id": "clang:f28ba56a0a34cf30ef2f6464fd0087bcaa4588a9ad81f5a42ba88edd68f07a30", "owner": {"column": 41, "file": "src/http/client.cc", "line": 241, "offset": 9327}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "dad0ae434415847ee4b31a02ea57fea304e6a63952a88feef0a13ce49123adec", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a8485b333f32656dea09280f809acda4200f4a713e351ba5c0846276da3f1d1a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_client_continuation_step(self, result) -> bool
+//@ antt request_body_flushed_to_socket(self, result) -> bool
 //@ requires true
-//@ ensures http_client_continuation_step(self, result)
+//@ ensures request_body_flushed_to_socket(self, result)
 //@ throws true
 //@ modifies nothing
 type_ce1357e374b8167c contract_f28ba56a0a34cf30ef2f(const type_b20aed54ce359e08& self);

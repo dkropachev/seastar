@@ -89,9 +89,9 @@ struct record_9656b6ecdc725a8ca300;
 //@ target seastar::http::internal::http_chunked_data_sink_impl::put::(lambda at src/http/common.cc:134:38)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:007431ee809aafcb0e86d08c6f52865db61550cb8bca79ff0c61eeec8a5ac8fe", "owner": {"column": 38, "file": "src/http/common.cc", "line": 134, "offset": 3840}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f175a08320503ebfccad46a2f31ea104035321c9bc09f91eea6a06991ae59627", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c147e1213b95fff09b8a1852e3092bc83f20b6ccaefc3359cfea01234e53151a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt chunk_sink_continuation_step(self, result) -> bool
+//@ antt chunk_span_payload_written(self, result) -> bool
 //@ requires true
-//@ ensures chunk_sink_continuation_step(self, result)
+//@ ensures chunk_span_payload_written(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_007431ee809aafcb0e86(type_cf2f355f59212d90& self);
@@ -129,9 +129,9 @@ type_985ccee9f848aaa0 contract_3c12432fc57c971ac0f2(type_8ee5d1f0596b78ac& self,
 //@ target seastar::http::internal::http_chunked_data_sink_impl::put::(lambda at src/http/common.cc:136:17)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:46485d44d794c22c13f17c4e1e8f80363e20fc8481edfa3deb358720177b6afb", "owner": {"column": 17, "file": "src/http/common.cc", "line": 136, "offset": 3981}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f175a08320503ebfccad46a2f31ea104035321c9bc09f91eea6a06991ae59627", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c147e1213b95fff09b8a1852e3092bc83f20b6ccaefc3359cfea01234e53151a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt chunk_sink_continuation_step(self, result) -> bool
+//@ antt chunk_span_crlf_written(self, result) -> bool
 //@ requires true
-//@ ensures chunk_sink_continuation_step(self, result)
+//@ ensures chunk_span_crlf_written(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_46485d44d794c22c13f1(const type_62878ac3f3686fdc& self);
@@ -139,9 +139,9 @@ type_985ccee9f848aaa0 contract_46485d44d794c22c13f1(const type_62878ac3f3686fdc&
 //@ target seastar::http::internal::http_chunked_data_sink_impl::do_put::(lambda at src/http/common.cc:157:38)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:47b2bf27e1e5c3bbfdbd884b2088b923c538dce5d70fa86ba3deea2f556952f1", "owner": {"column": 38, "file": "src/http/common.cc", "line": 157, "offset": 4645}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f175a08320503ebfccad46a2f31ea104035321c9bc09f91eea6a06991ae59627", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c147e1213b95fff09b8a1852e3092bc83f20b6ccaefc3359cfea01234e53151a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt chunk_sink_continuation_step(self, result) -> bool
+//@ antt chunk_buf_payload_written(self, result) -> bool
 //@ requires true
-//@ ensures chunk_sink_continuation_step(self, result)
+//@ ensures chunk_buf_payload_written(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_47b2bf27e1e5c3bbfdbd(type_4a753409d2b9785f& self);
@@ -210,9 +210,9 @@ void contract_a88bbf6228f20b6790c2(type_5d1781452b02d32b& self, type_9920d12308d
 //@ target seastar::http::internal::http_chunked_data_sink_impl::do_put::(lambda at src/http/common.cc:159:17)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:d3756c8a3b5bc5950c6339e5c35aa70de5dc14647b1e4fa2c92b6ec666c07725", "owner": {"column": 17, "file": "src/http/common.cc", "line": 159, "offset": 4757}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f175a08320503ebfccad46a2f31ea104035321c9bc09f91eea6a06991ae59627", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c147e1213b95fff09b8a1852e3092bc83f20b6ccaefc3359cfea01234e53151a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt chunk_sink_continuation_step(self, result) -> bool
+//@ antt chunk_buf_crlf_written(self, result) -> bool
 //@ requires true
-//@ ensures chunk_sink_continuation_step(self, result)
+//@ ensures chunk_buf_crlf_written(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_d3756c8a3b5bc5950c63(type_2d69c5666e6e37d5& self);

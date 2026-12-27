@@ -257,9 +257,10 @@ type_929260ad9b9ea9fe contract_dc704635a51127113369(const type_4b4ceda7c7ea3da0&
 //@ target seastar::experimental::websocket::generate_websocket_key()
 //@ bind {"canonical_signature": "seastar::basic_sstring<char, unsigned int, 15> ()", "id": "clang:e0bb424fb612670cf82e548e7556935c17905cf9973ab6b29eb80495a38bf47a", "owner": {"column": 16, "file": "src/websocket/client.cc", "line": 37, "offset": 1305}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "627fbe57de0f4c7bb9d7ac9ee9bc4ef32e1f67b2ed64db38bd604dc4d11554d2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "476a7b52393717fcdeacafa1887ba338322ba5944a4c668406b9f4f4debd71a0"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt os_entropy_syscall_219() -> bool
 //@ antt crypto_provider_ffi_219() -> bool
 //@ antt rfc6455_16byte_base64_key(result) -> bool
-//@ requires crypto_provider_ffi_219()
+//@ requires os_entropy_syscall_219() && crypto_provider_ffi_219()
 //@ ensures rfc6455_16byte_base64_key(result)
 //@ throws true
 //@ modifies nothing

@@ -62,9 +62,9 @@ struct record_0c361ca6f3cd354ec189;
 //@ target seastar::http::reply::write_reply::(lambda at src/http/reply.cc:128:44)::operator()::(lambda at src/http/reply.cc:135:46)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:022d3fe78405c007df4c4fc9bf57f13a0d6c7ae9acdcc7b877bef6935b6fcd93", "owner": {"column": 46, "file": "src/http/reply.cc", "line": 135, "offset": 6015}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4edcd9a67b470ebc7de58db90b087d2defadcb4c9945db2e09ed19efa5b05d92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7cc22fa9ae22c07d5191b3d8c4a06456d6adf963499789895666e979640c5dc3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reply_write_continuation_step(self, result) -> bool
+//@ antt reply_headers_terminator_written(self, result) -> bool
 //@ requires true
-//@ ensures reply_write_continuation_step(self, result)
+//@ ensures reply_headers_terminator_written(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_022d3fe78405c007df4c(const type_f4288751df3adce2& self);
@@ -72,9 +72,9 @@ type_985ccee9f848aaa0 contract_022d3fe78405c007df4c(const type_f4288751df3adce2&
 //@ target seastar::http::reply::write_reply_headers::(lambda at src/http/reply.cc:155:13)::operator()::(lambda at src/http/reply.cc:156:38)::operator()(type-parameter-0-0 &) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &) const", "id": "clang:099051a1e02b178391ceab3fed63d8a176ceb96cd1b56e52b23bca84d1243501", "owner": {"column": 38, "file": "src/http/reply.cc", "line": 156, "offset": 6763}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4edcd9a67b470ebc7de58db90b087d2defadcb4c9945db2e09ed19efa5b05d92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7cc22fa9ae22c07d5191b3d8c4a06456d6adf963499789895666e979640c5dc3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reply_write_continuation_step(self, c, result) -> bool
+//@ antt reply_cookie_line_written(self, c, result) -> bool
 //@ requires true
-//@ ensures reply_write_continuation_step(self, c, result)
+//@ ensures reply_cookie_line_written(self, c, result)
 //@ throws true
 //@ modifies c
 type_929260ad9b9ea9fe contract_099051a1e02b178391ce(const type_a4ef7f8179522498& self, type_a4c6b434b99d02a7 c);
@@ -112,9 +112,9 @@ type_62ef9f4c47e26107 contract_48be0748b2f799c84305(type_62ef9f4c47e26107 os, ty
 //@ target seastar::http::reply::write_reply::(lambda at src/http/reply.cc:128:44)::operator()::(lambda at src/http/reply.cc:137:17)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:62c3ac18f3ef391ca36eec33323155b5b8883e48fb44406347cc0af6a326f875", "owner": {"column": 17, "file": "src/http/reply.cc", "line": 137, "offset": 6081}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4edcd9a67b470ebc7de58db90b087d2defadcb4c9945db2e09ed19efa5b05d92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7cc22fa9ae22c07d5191b3d8c4a06456d6adf963499789895666e979640c5dc3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reply_write_continuation_step(self, result) -> bool
+//@ antt reply_body_skipped_or_written(self, result) -> bool
 //@ requires true
-//@ ensures reply_write_continuation_step(self, result)
+//@ ensures reply_body_skipped_or_written(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_62c3ac18f3ef391ca36e(const type_5477678ea7ba62a0& self);
@@ -144,9 +144,9 @@ type_873cb1a7bba28469 contract_9714328f6cf6622ef7fe(type_a9836f0bffe08bf4 status
 //@ target seastar::http::reply::write_reply_headers::(lambda at src/http/reply.cc:155:13)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:985dd3ded70b62643fb168f16256665fb2c53d287d09ba7daccba10847726867", "owner": {"column": 13, "file": "src/http/reply.cc", "line": 155, "offset": 6711}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4edcd9a67b470ebc7de58db90b087d2defadcb4c9945db2e09ed19efa5b05d92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7cc22fa9ae22c07d5191b3d8c4a06456d6adf963499789895666e979640c5dc3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reply_write_continuation_step(self, result) -> bool
+//@ antt reply_cookies_written(self, result) -> bool
 //@ requires true
-//@ ensures reply_write_continuation_step(self, result)
+//@ ensures reply_cookies_written(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_985dd3ded70b62643fb1(const type_a254cd3f7f153723& self);
@@ -179,9 +179,9 @@ type_985ccee9f848aaa0 contract_a44b814bafde786b87f4(type_b6c64d94729a14ed& self,
 //@ target seastar::http::reply::write_reply_headers::(lambda at src/http/reply.cc:153:34)::operator()(type-parameter-0-0 &) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &) const", "id": "clang:b20903556b641ba5c7eeb4b62bd4a737429be86a099fd72cf881017f3a70ea8c", "owner": {"column": 34, "file": "src/http/reply.cc", "line": 153, "offset": 6619}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4edcd9a67b470ebc7de58db90b087d2defadcb4c9945db2e09ed19efa5b05d92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7cc22fa9ae22c07d5191b3d8c4a06456d6adf963499789895666e979640c5dc3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reply_write_continuation_step(self, h, result) -> bool
+//@ antt reply_header_line_written(self, h, result) -> bool
 //@ requires true
-//@ ensures reply_write_continuation_step(self, h, result)
+//@ ensures reply_header_line_written(self, h, result)
 //@ throws true
 //@ modifies h
 type_929260ad9b9ea9fe contract_b20903556b641ba5c7ee(const type_dbb068425396e10d& self, type_a4c6b434b99d02a7 h);
@@ -189,9 +189,9 @@ type_929260ad9b9ea9fe contract_b20903556b641ba5c7ee(const type_dbb068425396e10d&
 //@ target seastar::http::reply::write_reply::(lambda at src/http/reply.cc:128:44)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:c960ea447205a6b57ebab3b059becc4722b3c13b48b7a3a80a41e16b2baa961f", "owner": {"column": 44, "file": "src/http/reply.cc", "line": 128, "offset": 5772}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4edcd9a67b470ebc7de58db90b087d2defadcb4c9945db2e09ed19efa5b05d92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7cc22fa9ae22c07d5191b3d8c4a06456d6adf963499789895666e979640c5dc3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reply_write_continuation_step(self, result) -> bool
+//@ antt reply_framing_headers_and_body_scheduled(self, result) -> bool
 //@ requires true
-//@ ensures reply_write_continuation_step(self, result)
+//@ ensures reply_framing_headers_and_body_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_c960ea447205a6b57eba(const type_edd6c3fdd05a0e4e& self);
@@ -199,9 +199,9 @@ type_359703216daf0222 contract_c960ea447205a6b57eba(const type_edd6c3fdd05a0e4e&
 //@ target seastar::http::reply::write_reply::(lambda at src/http/reply.cc:128:44)::operator()::(lambda at src/http/reply.cc:137:17)::operator()::(lambda at src/http/reply.cc:142:96)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:fc19623c7c49ad4f23da814e44b090d225802e13fc8b9110a019799448852cc1", "owner": {"column": 96, "file": "src/http/reply.cc", "line": 142, "offset": 6313}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4edcd9a67b470ebc7de58db90b087d2defadcb4c9945db2e09ed19efa5b05d92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7cc22fa9ae22c07d5191b3d8c4a06456d6adf963499789895666e979640c5dc3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reply_write_continuation_step(self, result) -> bool
+//@ antt reply_final_zero_chunk_written(self, result) -> bool
 //@ requires true
-//@ ensures reply_write_continuation_step(self, result)
+//@ ensures reply_final_zero_chunk_written(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_fc19623c7c49ad4f23da(const type_10dd6ed7d90ebd3d& self);

@@ -45,10 +45,10 @@ void contract_40b52ba1649fd24a5614(type_b7a57730a38a3dd1& self);
 //@ target seastar::httpd::handler_base::handler_base(const seastar::httpd::handler_base &)
 //@ bind {"canonical_signature": "void (const seastar::httpd::handler_base &)", "id": "clang:49f915dccb84810445171839dc30ace2553901eb66e2f77c141f1781bae30314", "owner": {"column": 5, "file": "include/seastar/http/handlers.hh", "line": 46, "offset": 1282}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a25c0f92945187b9978477bd86ca568fc5557a0431bec7378d97462d68f841dc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "753fc4b3389d92f5d739ca56604ad43ce689f6d88959063457f0f7fdebae97a9"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt handler_base_initialized(self) -> bool
+//@ antt handler_base_copied(self, arg0) -> bool
 //@ requires true
-//@ ensures handler_base_initialized(self)
-//@ throws false
+//@ ensures handler_base_copied(self, arg0)
+//@ throws true
 //@ modifies self
 void contract_49f915dccb8481044517(type_b7a57730a38a3dd1& self, type_72f512d09bcf3602 arg0);
 
