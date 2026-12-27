@@ -173,12 +173,28 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
         areas = result["areas"]
         self.assertEqual(set(areas), set(CORE_SEASTAR_AREAS))
         self.assertIn("include/seastar/core/gate.hh", areas["gate-closure-accounting"]["headers"])
-        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["ready_count"], 5)
+        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["target_count"], 41)
+        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["ready_count"], 41)
+        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["pending_count"], 0)
         self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["proof_status"], "unproved")
 
         self.assertIn("include/seastar/core/semaphore.hh", areas["semaphore-accounting"]["headers"])
+        self.assertIn("src/core/semaphore.cc", areas["semaphore-accounting"]["headers"])
+        self.assertIn("include/seastar/core/condition-variable.hh", areas["semaphore-accounting"]["headers"])
+        self.assertIn("src/core/condition-variable.cc", areas["semaphore-accounting"]["headers"])
         self.assertEqual(areas["semaphore-accounting"]["sidecar"]["target_count"], 64)
+        self.assertEqual(areas["semaphore-accounting"]["sidecar"]["ready_count"], 64)
+        self.assertEqual(areas["semaphore-accounting"]["sidecar"]["pending_count"], 0)
         self.assertEqual(areas["semaphore-accounting"]["sidecar"]["proof_status"], "unproved")
+        extra_sync = {item["file"]: item for item in areas["semaphore-accounting"]["additional_sidecars"]}
+        self.assertEqual(
+            {k: (v["target_count"], v["ready_count"], v["pending_count"], v["proof_status"]) for k, v in extra_sync.items()},
+            {
+                "src/core/semaphore.cc.contracts.hpp": (15, 15, 0, "unproved"),
+                "include/seastar/core/condition-variable.hh.contracts.hpp": (39, 39, 0, "unproved"),
+                "src/core/condition-variable.cc.contracts.hpp": (11, 11, 0, "unproved"),
+            },
+        )
 
         self.assertIn("include/seastar/core/abort_source.hh", areas["cancellation"]["headers"])
         self.assertEqual(areas["cancellation"]["sidecar"]["target_count"], 22)

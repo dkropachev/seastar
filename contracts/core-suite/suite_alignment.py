@@ -58,6 +58,7 @@ class CoreAreaAnchor:
     sidecar_source: str | None = None
     additional_sidecars: tuple[tuple[str, str], ...] = ()
     expected_ready_count: int = 0
+    expected_additional_ready_counts: tuple[int, ...] = ()
     retained_anchors: tuple[RetainedAnchor, ...] = ()
 
 
@@ -68,7 +69,7 @@ SEASTAR_CORE_AREAS = (
         headers=("include/seastar/core/gate.hh",),
         sidecar="include/seastar/core/gate.hh.contracts.hpp",
         sidecar_source="include/seastar/core/gate.hh",
-        expected_ready_count=5,
+        expected_ready_count=41,
         retained_anchors=(
             RetainedAnchor(
                 "seastar::gate::try_enter",
@@ -105,10 +106,21 @@ SEASTAR_CORE_AREAS = (
     CoreAreaAnchor(
         short_name="semaphore",
         canonical_area="semaphore-accounting",
-        headers=("include/seastar/core/semaphore.hh",),
+        headers=(
+            "include/seastar/core/semaphore.hh",
+            "src/core/semaphore.cc",
+            "include/seastar/core/condition-variable.hh",
+            "src/core/condition-variable.cc",
+        ),
         sidecar="include/seastar/core/semaphore.hh.contracts.hpp",
         sidecar_source="include/seastar/core/semaphore.hh",
-        expected_ready_count=0,
+        additional_sidecars=(
+            ("src/core/semaphore.cc.contracts.hpp", "src/core/semaphore.cc"),
+            ("include/seastar/core/condition-variable.hh.contracts.hpp", "include/seastar/core/condition-variable.hh"),
+            ("src/core/condition-variable.cc.contracts.hpp", "src/core/condition-variable.cc"),
+        ),
+        expected_ready_count=64,
+        expected_additional_ready_counts=(15, 39, 11),
         retained_anchors=(
             RetainedAnchor(
                 "seastar::basic_semaphore::wake_waiters",
@@ -127,6 +139,30 @@ SEASTAR_CORE_AREAS = (
                 "clang:b1ecd659aa0034862bba9cf55b92d55906870fbbbf7e0729fe69ef7b615d1800",
                 "include/seastar/core/semaphore.hh",
                 453,
+            ),
+            RetainedAnchor(
+                "seastar::condition_variable::wait",
+                "clang:cfaf5c1eb7082b42644412486254119035bff6cced69247758c0ac9abcf286f8",
+                "include/seastar/core/condition-variable.hh",
+                212,
+            ),
+            RetainedAnchor(
+                "seastar::condition_variable::signal",
+                "clang:522aa1d1f216495f09521749c83e9684e9708a46d1b45e3dd8a95cb7c3988440",
+                "src/core/condition-variable.cc",
+                70,
+            ),
+            RetainedAnchor(
+                "seastar::condition_variable::broadcast",
+                "clang:137c43297c16413b164267628d1570fa0e87436e54ea439a68aa066953b6cc48",
+                "src/core/condition-variable.cc",
+                77,
+            ),
+            RetainedAnchor(
+                "seastar::condition_variable::broken",
+                "clang:bd0c1f9cb91ae2cb9464f022906ff3c89f2906374aab55a7e5dd87a7dc58320d",
+                "src/core/condition-variable.cc",
+                97,
             ),
         ),
     ),
@@ -427,8 +463,15 @@ def inspect_seastar_core_anchors(source_root=SOURCE_ROOT, *, areas=SEASTAR_CORE_
                 area.sidecar, area.sidecar_source, min_ready=area.expected_ready_count
             )
             bound_by_id.update(primary_bindings)
-        for extra_sc, extra_src in area.additional_sidecars:
-            extra_record, extra_bindings = _inspect_sidecar_pair(extra_sc, extra_src)
+        for idx, (extra_sc, extra_src) in enumerate(area.additional_sidecars):
+            extra_min_ready = (
+                area.expected_additional_ready_counts[idx]
+                if idx < len(area.expected_additional_ready_counts)
+                else 0
+            )
+            extra_record, extra_bindings = _inspect_sidecar_pair(
+                extra_sc, extra_src, min_ready=extra_min_ready
+            )
             additional_sidecar_records.append(extra_record)
             bound_by_id.update(extra_bindings)
 
@@ -494,7 +537,8 @@ def inspect_seastar_core_anchors(source_root=SOURCE_ROOT, *, areas=SEASTAR_CORE_
         },
         "limits": [
             "anchor and sidecar alignment verifies source/contract bindings across all 7 areas; it proves neither source nor MIR",
-            "pending sidecars across future.hh, semaphore.hh, abort_source.hh, defer.hh, coroutine.hh, sharded.hh, and smp.hh still require source/MIR proofs",
+            "gate.hh, semaphore.hh, semaphore.cc, condition-variable.hh, and condition-variable.cc have 0 pending contracts (all ready), but annotation readiness is not proof and checked source/MIR proofs remain open",
+            "pending sidecars across future.hh, abort_source.hh, defer.hh, coroutine.hh, sharded.hh, and smp.hh still require ready contracts and source/MIR proofs",
             "progress stays strictly separate from safety (discharged_by_safety=False)",
         ],
     }

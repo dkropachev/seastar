@@ -231,12 +231,22 @@
           "scope": "symbol-scoped"
         },
         {
+          "path": "include/seastar/core/condition-variable.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
           "path": "include/seastar/core/future.hh",
           "generated": false,
           "scope": "symbol-scoped"
         },
         {
           "path": "include/seastar/core/gate.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
+          "path": "include/seastar/core/semaphore.hh",
           "generated": false,
           "scope": "symbol-scoped"
         },
@@ -284,6 +294,9 @@
       "target_patterns": [
         "seastar::future::then*",
         "seastar::with_gate*",
+        "seastar::try_with_gate*",
+        "seastar::with_semaphore*",
+        "seastar::condition_variable::predicate_awaiter::*",
         "seastar::abort_source::subscribe*",
         "seastar::sharded::invoke_on*",
         "seastar::http::routes::*",

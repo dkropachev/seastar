@@ -2,19 +2,26 @@
 
 This branch anchors all seven core Seastar semantic areas to their real
 Clang-inventoried adjacent sidecars (`gate.hh.contracts.hpp`,
-`semaphore.hh.contracts.hpp`, `abort_source.hh.contracts.hpp`,
-`future.hh.contracts.hpp`, `defer.hh.contracts.hpp` +
-`deferred.cc.contracts.hpp`, `coroutine.hh.contracts.hpp`, and
-`sharded.hh.contracts.hpp` + `smp.hh.contracts.hpp`) via `suite_alignment.py`,
-and adds actual-source integration probes and partial cleanup checks. It does
-not yet deliver full checked MIR proofs across all seven areas required by
-cpp-contracts issue 12: aggregate status stays explicitly `unproved` with
+`semaphore.hh.contracts.hpp` + `semaphore.cc.contracts.hpp`,
+`condition-variable.hh.contracts.hpp` + `condition-variable.cc.contracts.hpp`,
+`abort_source.hh.contracts.hpp`, `future.hh.contracts.hpp`,
+`defer.hh.contracts.hpp` + `deferred.cc.contracts.hpp`,
+`coroutine.hh.contracts.hpp`, and `sharded.hh.contracts.hpp` +
+`smp.hh.contracts.hpp`) via `suite_alignment.py`,
+and adds actual-source integration probes, sync primitive regression checks
+(`test_sync_primitives.py`), and partial cleanup checks. All 170 targets across
+`gate.hh` (41), `semaphore.hh` (64), `semaphore.cc` (15),
+`condition-variable.hh` (39), and `condition-variable.cc` (11) now carry
+`status ready` contracts (`0` pending), with explicit `#216` conditional
+progress boundaries and `#217` callback assumptions. Annotation readiness is
+never conflated with proof: aggregate status stays explicitly `unproved` with
 `progress.discharged_by_safety=False`. Gate closure/accounting, semaphore
-accounting, cancellation, future completion, cleanup, coroutine lifetimes and
-shard ownership still require complete checked source-to-MIR proofs. No scalar
-probe, native trace, digest or unsupported result fulfills those requirements.
+accounting, condition-variable waiter/exception lifecycles, cancellation,
+future completion, cleanup, coroutine lifetimes and shard ownership still
+require complete checked source-to-MIR proofs. No scalar probe, native trace,
+digest or unsupported result fulfills those requirements.
 The [configured gate checks](../executable-pilot/gate-methods.md) cover the
-five ready contracts and the capacity requirements on open entry. Issue 7's
+core gate methods and the capacity requirements on open entry. Issue 7's
 `c++23-dev` whole-library coverage baseline (`initial-backlog.json`, 8,967
 functions across 316 sidecars) is now committed alongside
 `contracts/ci/contexts.json`.
