@@ -214,9 +214,9 @@ struct record_561ed4654e24ce55bc14;
 //@ bind {"canonical_signature": "unsigned short ()", "id": "clang:0350dca26bfc894da236ef2eee71855a3e43bf186157935d73ce30e9e153b230", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 201, "offset": 5991}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_next_idx_observed(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_next_idx_observed(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_0350dca26bfc894da236(type_c5592f51cb845951& self);
@@ -225,20 +225,20 @@ type_44c2cb405a38bf24 contract_0350dca26bfc894da236(type_c5592f51cb845951& self)
 //@ bind {"canonical_signature": "unsigned long (char *) const", "id": "clang:079775e4825c20b6fc6c7ea7230685f8ffed49cc8bd503c857a328e118a64ed3", "owner": {"column": 16, "file": "src/net/virtio.cc", "line": 853, "offset": 28069}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_qp_vhost_closure_observed(self, x, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_qp_vhost_closure_observed(self, x, result)
-//@ throws false
-//@ modifies nothing
+//@ ensures virtio_queue_io_consistent(self, result)
+//@ throws true
+//@ modifies x
 type_acd88a2345108354 contract_079775e4825c20b6fc6c(const type_3ff4d1be624f0671& self, type_95b6dac1fe486b61 x);
 
 //@ target seastar::virtio::qp::rxq::set_notifier(std::unique_ptr<seastar::virtio::notifier>)
 //@ bind {"canonical_signature": "void (std::unique_ptr<seastar::virtio::notifier>)", "id": "clang:0adbfb4cfe604c6270c0517d1cfc5b85eec62a5508f2a020b77034ecf9b9a39b", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 523, "offset": 16693}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_set_notifier_updated(self, notifier) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_set_notifier_updated(self, notifier)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_0adbfb4cfe604c6270c0(type_06f3c89b82072fea& self, type_4721ebd9bb0c428e notifier);
@@ -247,9 +247,9 @@ void contract_0adbfb4cfe604c6270c0(type_06f3c89b82072fea& self, type_4721ebd9bb0
 //@ bind {"canonical_signature": "bool ()", "id": "clang:111456191a42e007802ce15cd1565540bcbe0dedc56f6685a47ff47b945d03cb", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 309, "offset": 9508}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_notifications_disabled_updated(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_notifications_disabled_updated(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 bool contract_111456191a42e007802c(type_db2dca7d62edf867& self);
@@ -258,9 +258,9 @@ bool contract_111456191a42e007802c(type_db2dca7d62edf867& self);
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:1673b5f51f36bb80b3ea212148f52207def9afc18d55e56abde592af5515f66e", "owner": {"column": 12, "file": "src/net/virtio.cc", "line": 334, "offset": 10530}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_available_updated(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_available_updated(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_1ccd4ff48d738a8a contract_1673b5f51f36bb80b3ea(type_db2dca7d62edf867& self);
@@ -269,9 +269,9 @@ type_1ccd4ff48d738a8a contract_1673b5f51f36bb80b3ea(type_db2dca7d62edf867& self)
 //@ bind {"canonical_signature": "unsigned long (const seastar::net::virtio_options &)", "id": "clang:17b2b6e40973352fad893cadb337c95e5362181584fad3faeabdb896e4bd51f6", "owner": {"column": 15, "file": "src/net/virtio.cc", "line": 791, "offset": 25524}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_config_ring_size_observed(opts, result) -> bool
+//@ antt virtio_queue_io_consistent(result) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_config_ring_size_observed(opts, result)
+//@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_17b2b6e40973352fad89(type_dc8368f60e8df9f5 opts);
@@ -280,9 +280,9 @@ type_1ccd4ff48d738a8a contract_17b2b6e40973352fad89(type_dc8368f60e8df9f5 opts);
 //@ bind {"canonical_signature": "void (std::unique_ptr<seastar::virtio::notifier>)", "id": "clang:187b055e4ecf818e09e0f0baa7298e761c9b4ea7564996b1ce82d183b432ec83", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 285, "offset": 8884}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_set_notifier_updated(self, notifier) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_set_notifier_updated(self, notifier)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_187b055e4ecf818e09e0(type_db2dca7d62edf867& self, type_4721ebd9bb0c428e notifier);
@@ -291,9 +291,9 @@ void contract_187b055e4ecf818e09e0(type_db2dca7d62edf867& self, type_4721ebd9bb0
 //@ bind {"canonical_signature": "void ()", "id": "clang:1924ba857b9363d0c0109ceab08a3144c0fa49b23d8b47279e569e9ecd879c6f", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 142, "offset": 4651}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_wake_wait_updated(self) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_wake_wait_updated(self)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_1924ba857b9363d0c010(type_0e7ae21b5579e127& self);
@@ -302,9 +302,9 @@ void contract_1924ba857b9363d0c010(type_0e7ae21b5579e127& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:19df4cfaa937636cf1db6aa1692a64b914e4294014e9e5fe63cc06de84a67fa0", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 313, "offset": 9653}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_kick_updated(self) -> bool
+//@ antt virtio_vring_descriptors_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_kick_updated(self)
+//@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_19df4cfaa937636cf1db(type_db2dca7d62edf867& self);
@@ -314,10 +314,10 @@ void contract_19df4cfaa937636cf1db(type_db2dca7d62edf867& self);
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt virtio_available_descriptors_observed(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures virtio_available_descriptors_observed(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_e764e252abfa72b0 contract_1b71fb8eb05bc8527c56(type_db2dca7d62edf867& self);
@@ -326,10 +326,10 @@ type_e764e252abfa72b0 contract_1b71fb8eb05bc8527c56(type_db2dca7d62edf867& self)
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:1c9c3672d1a574e107bb8659a8c6ca46c6b69a7486ed1a6204e3ed1696dc8d7f", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 122, "offset": 3864}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_features_observed(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_features_observed(self, result)
-//@ throws false
+//@ ensures virtio_queue_io_consistent(self, result)
+//@ throws true
 //@ modifies nothing
 type_433ad827b46c52dd contract_1c9c3672d1a574e107bb(type_71477868deb55ce1& self);
 
@@ -337,9 +337,9 @@ type_433ad827b46c52dd contract_1c9c3672d1a574e107bb(type_71477868deb55ce1& self)
 //@ bind {"canonical_signature": "auto () const", "id": "clang:1ff2151e8d7cfee50b1f9d594d843cfe7a9f8c93c41f0046dcb51cb2c13d1c4b", "owner": {"column": 39, "file": "src/net/virtio.cc", "line": 373, "offset": 11836}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_vring_bufferchain_completion_closure_observed(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_vring_bufferchain_completion_closure_observed(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_1ff2151e8d7cfee50b1f(const type_f8a707b5feb9d882& self);
@@ -348,9 +348,9 @@ type_929260ad9b9ea9fe contract_1ff2151e8d7cfee50b1f(const type_f8a707b5feb9d882&
 //@ bind {"canonical_signature": "unsigned int (seastar::circular_buffer<seastar::net::packet> &)", "id": "clang:2a66dc380aa2e5a54ac3567ae38b3076af893be329d1378c303121bf78b288f9", "owner": {"column": 5, "file": "src/net/virtio.cc", "line": 778, "offset": 25161}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_send_updated(self, p, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_send_updated(self, p, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies p
@@ -360,9 +360,9 @@ type_b30614e938007035 contract_2a66dc380aa2e5a54ac3(type_240f4fec13ba3ce6& self,
 //@ bind {"canonical_signature": "void (seastar::virtio::qp::txq::packet_as_buffer_chain &&, unsigned long)", "id": "clang:2bc609e04baa7aed4ee65daaf8f5dbaf91f92026b9c1eba486ff2e9fb2a82528", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 479, "offset": 15105}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_invoke_updated(self, bc, len) -> bool
+//@ antt virtio_queue_io_consistent(self, bc) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_invoke_updated(self, bc, len)
+//@ ensures virtio_queue_io_consistent(self, bc)
 //@ throws true
 //@ modifies self
 //@ modifies bc
@@ -372,9 +372,9 @@ void contract_2bc609e04baa7aed4ee6(type_299a61c214c60283& self, type_ff536df4e9d
 //@ bind {"canonical_signature": "void (seastar::writeable_eventfd &&)", "id": "clang:3294eb77a86aede3eed418fd3de805a541f8bdf7d0631b597c8b1c05cb6ee90f", "owner": {"column": 5, "file": "src/net/virtio.cc", "line": 156, "offset": 4883}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_notifier_vhost_ctor_established(self, kick) -> bool
+//@ antt virtio_notifier_state_consistent(self, kick) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_notifier_vhost_ctor_established(self, kick)
+//@ ensures virtio_notifier_state_consistent(self, kick)
 //@ throws true
 //@ modifies self
 //@ modifies kick
@@ -384,9 +384,9 @@ void contract_3294eb77a86aede3eed4(type_b16c295dff2ae319& self, type_473a63b3118
 //@ bind {"canonical_signature": "unsigned int ()", "id": "clang:32b352ac3b05fe74709852be88ea2efd6b211f82f3c053ed4da5af8a7ed4c3c5", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 200, "offset": 5947}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_get_len_observed(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_get_len_observed(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_b30614e938007035 contract_32b352ac3b05fe747098(type_c5592f51cb845951& self);
@@ -395,20 +395,21 @@ type_b30614e938007035 contract_32b352ac3b05fe747098(type_c5592f51cb845951& self)
 //@ bind {"canonical_signature": "void (seastar::virtio::device *, const seastar::net::native_stack_options &)", "id": "clang:3a64e7b5ecc4980f1b3116fdafd6576add90c8377ae58f7a971e7af74dfc7e42", "owner": {"column": 11, "file": "src/net/virtio.cc", "line": 799, "offset": 25701}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_qp_vhost_ctor_established(self, dev, opts) -> bool
+//@ antt virtio_queue_io_consistent(self, dev) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_qp_vhost_ctor_established(self, dev, opts)
+//@ ensures virtio_queue_io_consistent(self, dev)
 //@ throws true
 //@ modifies self
+//@ modifies dev
 void contract_3a64e7b5ecc4980f1b31(type_27de87cfad550e7d& self, type_ec11e1a91149439c dev, type_5a97e0d28bfa6b19 opts);
 
 //@ target seastar::virtio::vring::run()
 //@ bind {"canonical_signature": "void ()", "id": "clang:3b29ad26cbfd95d28fd9e70eb3fb5fb528be550515a3a7c5ebcaedf4ebbb44ef", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 296, "offset": 9152}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_run_updated(self) -> bool
+//@ antt virtio_vring_descriptors_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_run_updated(self)
+//@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_3b29ad26cbfd95d28fd9(type_db2dca7d62edf867& self);
@@ -417,20 +418,20 @@ void contract_3b29ad26cbfd95d28fd9(type_db2dca7d62edf867& self);
 //@ bind {"canonical_signature": "seastar::net::hw_features ()", "id": "clang:3bb20f0fd7fc498d56cd9c57352f56a9ed71f77c36cabad2440b8b848a441d25", "owner": {"column": 22, "file": "src/net/virtio.cc", "line": 118, "offset": 3790}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_hw_features_observed(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_hw_features_observed(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies self
 type_e1ba9b7d080403a6 contract_3bb20f0fd7fc498d56cd(type_71477868deb55ce1& self);
 
 //@ target seastar::virtio::qp::rxq::complete::bunch(unsigned long)
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:3c0caa2f54b7f5f3f178cb5d1d98339b26d37d384384672852054178b1f5b585", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 512, "offset": 16327}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_bunch_updated(self, c) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_bunch_updated(self, c)
+//@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_3c0caa2f54b7f5f3f178(type_0fc4fb5eadce46fd& self, type_433ad827b46c52dd c);
@@ -439,9 +440,9 @@ void contract_3c0caa2f54b7f5f3f178(type_0fc4fb5eadce46fd& self, type_433ad827b46
 //@ bind {"canonical_signature": "void ()", "id": "clang:3e6ed2640c5363e1c9125423b22ce35d167bae159ea0db79be26fdd44d39c842", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 529, "offset": 16909}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_run_updated(self) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_run_updated(self)
+//@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_3e6ed2640c5363e1c912(type_06f3c89b82072fea& self);
@@ -450,9 +451,9 @@ void contract_3e6ed2640c5363e1c912(type_06f3c89b82072fea& self);
 //@ bind {"canonical_signature": "seastar::transform_iterator<seastar::net::fragment *, seastar::virtio::buffer (*)(seastar::net::fragment)> ()", "id": "clang:3f332ff4ddef7240deaef0cf33e04c62a2da7e9a6bdb06c03a50c99aa7303ee6", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 470, "offset": 14788}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_begin_updated(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_begin_updated(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_07e93bd45f5852ef contract_3f332ff4ddef7240deae(type_1339762004ec4968& self);
@@ -461,20 +462,20 @@ type_07e93bd45f5852ef contract_3f332ff4ddef7240deae(type_1339762004ec4968& self)
 //@ bind {"canonical_signature": "unsigned long (void *)", "id": "clang:3fb909015db814a1e9fc84b4ed2e405c081f507055f2dec93f0ba8e3964c0eaf", "owner": {"column": 6, "file": "src/net/virtio.cc", "line": 60, "offset": 1700}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_virt_to_phys_observed(p, result) -> bool
+//@ antt virtio_queue_io_consistent(result) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_virt_to_phys_observed(p, result)
-//@ throws false
-//@ modifies nothing
+//@ ensures virtio_queue_io_consistent(result)
+//@ throws true
+//@ modifies p
 type_6327fbb39c6b1e9b contract_3fb909015db814a1e9fc(type_bbccd59c2eb9b737 p);
 
 //@ target seastar::virtio::qp::txq::packet_as_buffer_chain::end()
 //@ bind {"canonical_signature": "seastar::transform_iterator<seastar::net::fragment *, seastar::virtio::buffer (*)(seastar::net::fragment)> ()", "id": "clang:3fde82f88c622c85bf93ad7746d745907ac152040117544fe15bcb94a2add2f8", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 473, "offset": 14920}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_end_updated(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_end_updated(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_07e93bd45f5852ef contract_3fde82f88c622c85bf93(type_1339762004ec4968& self);
@@ -483,10 +484,10 @@ type_07e93bd45f5852ef contract_3fde82f88c622c85bf93(type_1339762004ec4968& self)
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:4761933a0362997c9eda1fae4be523c87bbfadde3c573209be9e905e678bf3b2", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 484, "offset": 15373}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_bunch_effect(self, c) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_bunch_effect(self, c)
-//@ throws false
+//@ ensures virtio_queue_io_consistent(self)
+//@ throws true
 //@ modifies nothing
 void contract_4761933a0362997c9eda(type_299a61c214c60283& self, type_433ad827b46c52dd c);
 
@@ -494,9 +495,9 @@ void contract_4761933a0362997c9eda(type_299a61c214c60283& self, type_433ad827b46
 //@ bind {"canonical_signature": "std::unique_ptr<char[], seastar::free_deleter> (unsigned long)", "id": "clang:478851dbf53244cbffba95e7358c1cca95ba3448851e44ffa4ba6fef9d682f3e", "owner": {"column": 46, "file": "src/net/virtio.cc", "line": 726, "offset": 23805}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_virtio_buffer_observed(size, result) -> bool
+//@ antt virtio_queue_io_consistent(result) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_virtio_buffer_observed(size, result)
+//@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_71ba3d138b5ed6d0 contract_478851dbf53244cbffba(type_1ccd4ff48d738a8a size);
@@ -505,9 +506,9 @@ type_71ba3d138b5ed6d0 contract_478851dbf53244cbffba(type_1ccd4ff48d738a8a size);
 //@ bind {"canonical_signature": "bool ()", "id": "clang:4b06d787611247ef56b51adc8e9905e8fd127173781190de9eb63cfba403e999", "owner": {"column": 38, "file": "src/net/virtio.cc", "line": 420, "offset": 13333}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 419, "offset": 13253}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 419, "offset": 13273}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 419, "offset": 13275}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 419, "offset": 13294}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_do_complete_updated(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_do_complete_updated(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 bool contract_4b06d787611247ef56b5(type_db2dca7d62edf867& self);
@@ -516,9 +517,9 @@ bool contract_4b06d787611247ef56b5(type_db2dca7d62edf867& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:5283a824845d542e1d4dba3e39e8af828370d504a4ffeb8e016a9743c4d4dcff", "owner": {"column": 38, "file": "src/net/virtio.cc", "line": 381, "offset": 11991}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 380, "offset": 11911}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 380, "offset": 11931}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 380, "offset": 11933}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 380, "offset": 11952}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_setup_updated(self) -> bool
+//@ antt virtio_vring_descriptors_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_setup_updated(self)
+//@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_5283a824845d542e1d4d(type_db2dca7d62edf867& self);
@@ -527,11 +528,9 @@ void contract_5283a824845d542e1d4d(type_db2dca7d62edf867& self);
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::net::qp> (const seastar::program_options::option_group &, unsigned short)", "id": "clang:568805b65a341c556e437fffef8671a90b35914a733f050713b4e14f5b49c694", "owner": {"column": 34, "file": "src/net/virtio.cc", "line": 879, "offset": 29332}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt network_queue_fairness_216(self) -> bool
-//@ antt virtio_init_local_queue_updated(self, opts, qid, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ requires network_queue_fairness_216(self)
-//@ ensures virtio_init_local_queue_updated(self, opts, qid, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_0b978227da77a0f6 contract_568805b65a341c556e43(type_71477868deb55ce1& self, type_689ef7b728e75496 opts, type_44c2cb405a38bf24 qid);
@@ -540,22 +539,24 @@ type_0b978227da77a0f6 contract_568805b65a341c556e43(type_71477868deb55ce1& self,
 //@ bind {"canonical_signature": "void (seastar::program_options::option_group *)", "id": "clang:56d14a6e8399580160e4b1351984b01396866fca6d7685c454ea4d628381f483", "owner": {"column": 22, "file": "src/net/virtio.cc", "line": 892, "offset": 29703}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "590e6e39265890e12a8a90adb2e03f48f92912a31fceb750a031715b4b27c284", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9aa73cb7b3ddbf60f5af39a18507b5ba3f0578d65a39da2e3c34a09d736c59ee"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_virtio_options_ctor_established(self, parent_group) -> bool
+//@ antt virtio_queue_io_consistent(self, parent_group) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_virtio_options_ctor_established(self, parent_group)
+//@ ensures virtio_queue_io_consistent(self, parent_group)
 //@ throws true
 //@ modifies self
+//@ modifies parent_group
 void contract_56d14a6e8399580160e4(type_1e37e6f5450e4b9a& self, type_6e6af13624f410bb parent_group);
 
 //@ target seastar::virtio::qp::txq::txq(seastar::virtio::qp &, seastar::virtio::ring_config)
 //@ bind {"canonical_signature": "void (seastar::virtio::qp &, seastar::virtio::ring_config)", "id": "clang:572e7818e4c5a4753b601a2ab623e83ee0f8eb8ce17a91c231b4d9417d985d38", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 567, "offset": 18129}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_txq_ctor_established(self, dev, config) -> bool
+//@ antt virtio_queue_io_consistent(self, dev) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_txq_ctor_established(self, dev, config)
+//@ ensures virtio_queue_io_consistent(self, dev)
 //@ throws true
 //@ modifies self
+//@ modifies dev
 void contract_572e7818e4c5a4753b60(type_bafb9cd6f74d9846& self, type_80d86492a76e3e9a dev, type_e50e7e0eeaf09dfd config);
 
 //@ target seastar::virtio::qp::rxq::prepare_buffers()
@@ -563,10 +564,10 @@ void contract_572e7818e4c5a4753b60(type_bafb9cd6f74d9846& self, type_80d86492a76
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt virtio_prepare_buffers_future_scheduled(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures virtio_prepare_buffers_future_scheduled(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_57a46b715c0a729a0bf5(type_06f3c89b82072fea& self);
@@ -575,9 +576,9 @@ type_985ccee9f848aaa0 contract_57a46b715c0a729a0bf5(type_06f3c89b82072fea& self)
 //@ bind {"canonical_signature": "void (std::array<seastar::virtio::qp::rxq::buffer_and_virt, 1> &&, unsigned long)", "id": "clang:5e6f91276f3ff4e7bd1af4e3c770ae42e6d8917a2a017a49f5e61084209cbce8", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 682, "offset": 22381}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_complete_buffer_updated(self, bc, len) -> bool
+//@ antt virtio_queue_io_consistent(self, bc) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_complete_buffer_updated(self, bc, len)
+//@ ensures virtio_queue_io_consistent(self, bc)
 //@ throws true
 //@ modifies self
 //@ modifies bc
@@ -587,10 +588,10 @@ void contract_5e6f91276f3ff4e7bd1a(type_06f3c89b82072fea& self, type_77f5e1d09da
 //@ bind {"canonical_signature": "unsigned long (unsigned long)", "id": "clang:5eb3ed076c741a336ae6e352542dae2dc397ca74a3bbc55500b89c97793516b9", "owner": {"column": 12, "file": "src/net/virtio.cc", "line": 742, "offset": 24347}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_vring_storage_size_updated(self, ring_size, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_vring_storage_size_updated(self, ring_size, result)
-//@ throws false
+//@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ throws true
 //@ modifies self
 type_1ccd4ff48d738a8a contract_5eb3ed076c741a336ae6(type_240f4fec13ba3ce6& self, type_1ccd4ff48d738a8a ring_size);
 
@@ -598,9 +599,9 @@ type_1ccd4ff48d738a8a contract_5eb3ed076c741a336ae6(type_240f4fec13ba3ce6& self,
 //@ bind {"canonical_signature": "const seastar::virtio::ring_config &()", "id": "clang:628ebd028b88e38ec0ff403e8bc11baf799ceb11e6a8f022a6dd5fa3347d9a92", "owner": {"column": 28, "file": "src/net/virtio.cc", "line": 526, "offset": 16834}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_getconfig_updated(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_getconfig_updated(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_1579da35b84a0b81 contract_628ebd028b88e38ec0ff(type_06f3c89b82072fea& self);
@@ -609,9 +610,9 @@ type_1579da35b84a0b81 contract_628ebd028b88e38ec0ff(type_06f3c89b82072fea& self)
 //@ bind {"canonical_signature": "void (seastar::virtio::ring_config, type-parameter-0-1)", "id": "clang:6fc14e8eb65c2538604a16f90fd99042e741107e494a804b5fb3b12e5af5634e", "owner": {"column": 33, "file": "src/net/virtio.cc", "line": 364, "offset": 11369}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 363, "offset": 11294}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 363, "offset": 11314}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 363, "offset": 11316}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 363, "offset": 11335}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_vring_bufferchain_completion_ctor_established(self, conf, complete) -> bool
+//@ antt virtio_vring_descriptors_consistent(self) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_vring_bufferchain_completion_ctor_established(self, conf, complete)
+//@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_6fc14e8eb65c2538604a(type_db2dca7d62edf867& self, type_e50e7e0eeaf09dfd conf, type_557fe004f344e1cc complete);
@@ -620,9 +621,9 @@ void contract_6fc14e8eb65c2538604a(type_db2dca7d62edf867& self, type_e50e7e0eeaf
 //@ bind {"canonical_signature": "void (seastar::virtio::ring_config)", "id": "clang:700296112031256443ddd7dfc2e843e3a51cf32b9a5436d91d90c76d4d2ff5d1", "owner": {"column": 39, "file": "src/net/virtio.cc", "line": 345, "offset": 10866}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 344, "offset": 10785}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 344, "offset": 10805}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 344, "offset": 10807}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 344, "offset": 10826}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_used_ctor_established(self, conf) -> bool
+//@ antt virtio_vring_descriptors_consistent(self) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_used_ctor_established(self, conf)
+//@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_700296112031256443dd(type_6d5a3e92b0a938d2& self, type_e50e7e0eeaf09dfd conf);
@@ -631,9 +632,9 @@ void contract_700296112031256443dd(type_6d5a3e92b0a938d2& self, type_e50e7e0eeaf
 //@ bind {"canonical_signature": "unsigned int (seastar::circular_buffer<seastar::net::packet> &)", "id": "clang:706c4be63856ab870d2ab173419c06bbec3b0233ccec8efdec1ed130592cdb13", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 572, "offset": 18233}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_state_updated(self, pb, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_state_updated(self, pb, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies pb
@@ -643,9 +644,9 @@ type_b30614e938007035 contract_706c4be63856ab870d2a(type_bafb9cd6f74d9846& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:7219b687bb41fa724991f067088ff291cce5e35d8ded181d53e0bb1955814e13", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 497, "offset": 15815}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_wake_notifier_wait_updated(self) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_wake_notifier_wait_updated(self)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_7219b687bb41fa724991(type_bafb9cd6f74d9846& self);
@@ -654,9 +655,9 @@ void contract_7219b687bb41fa724991(type_bafb9cd6f74d9846& self);
 //@ bind {"canonical_signature": "std::array<seastar::virtio::qp::rxq::buffer_and_virt, 1> () const", "id": "clang:72253188eb664167c54de627b027dab82ee34677f9cdd229faa36e9f3388c46c", "owner": {"column": 34, "file": "src/net/virtio.cc", "line": 649, "offset": 21353}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_prepare_buffers_closure_observed(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_prepare_buffers_closure_observed(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_ca9af13f80fb491e contract_72253188eb664167c54d(const type_28c30619c436d1b2& self);
@@ -665,9 +666,9 @@ type_ca9af13f80fb491e contract_72253188eb664167c54d(const type_28c30619c436d1b2&
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:751bb6fbba61a954ffa39ffbaa80bd3e436ead0f375fa8949ee5f3f78f13f246", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 537, "offset": 17194}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_update_rx_count_updated(self, c) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_update_rx_count_updated(self, c)
+//@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_751bb6fbba61a954ffa3(type_06f3c89b82072fea& self, type_433ad827b46c52dd c);
@@ -676,9 +677,9 @@ void contract_751bb6fbba61a954ffa3(type_06f3c89b82072fea& self, type_433ad827b46
 //@ bind {"canonical_signature": "void ()", "id": "clang:78aa70e26e631397aa9cd1a31436a04fe27e3c584b2ac14e01345e838195ed59", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 291, "offset": 9058}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_wake_notifier_wait_updated(self) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_wake_notifier_wait_updated(self)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_78aa70e26e631397aa9c(type_db2dca7d62edf867& self);
@@ -687,9 +688,9 @@ void contract_78aa70e26e631397aa9c(type_db2dca7d62edf867& self);
 //@ bind {"canonical_signature": "const seastar::virtio::ring_config &()", "id": "clang:7aa2b660ac8657a0e99e02b52af5ccca90f0dda96df896990e036aadb079d964", "owner": {"column": 24, "file": "src/net/virtio.cc", "line": 288, "offset": 9005}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_getconfig_observed(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_getconfig_observed(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_1579da35b84a0b81 contract_7aa2b660ac8657a0e99e(type_db2dca7d62edf867& self);
@@ -698,9 +699,9 @@ type_1579da35b84a0b81 contract_7aa2b660ac8657a0e99e(type_db2dca7d62edf867& self)
 //@ bind {"canonical_signature": "seastar::virtio::ring_config (unsigned long)", "id": "clang:7d5b6504e4c1b8b4c0ae9cd47032cb13eabfef6a77f7d6861a7cbc7c287daddb", "owner": {"column": 17, "file": "src/net/virtio.cc", "line": 754, "offset": 24722}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_txq_config_updated(self, tx_ring_size, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_txq_config_updated(self, tx_ring_size, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_e50e7e0eeaf09dfd contract_7d5b6504e4c1b8b4c0ae(type_240f4fec13ba3ce6& self, type_1ccd4ff48d738a8a tx_ring_size);
@@ -709,9 +710,9 @@ type_e50e7e0eeaf09dfd contract_7d5b6504e4c1b8b4c0ae(type_240f4fec13ba3ce6& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:84f608d912c07652b0bf2e46c3be82eb3af38bcb513ec8f6498c08a6bd6dc291", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 153, "offset": 4828}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_notify_updated(self) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_notify_updated(self)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_84f608d912c07652b0bf(type_b16c295dff2ae319& self);
@@ -720,9 +721,9 @@ void contract_84f608d912c07652b0bf(type_b16c295dff2ae319& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:8d795f2737694763ab48d9a18edabdf9029c88923a7aa943ec483e141207da2c", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 534, "offset": 17108}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_wake_notifier_wait_updated(self) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_wake_notifier_wait_updated(self)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_8d795f2737694763ab48(type_06f3c89b82072fea& self);
@@ -731,9 +732,9 @@ void contract_8d795f2737694763ab48(type_06f3c89b82072fea& self);
 //@ bind {"canonical_signature": "seastar::virtio::buffer (seastar::net::fragment)", "id": "clang:9083e6487d25a0b4ba9c4948974d750379ff4d321c0dce6de4d6041c5d1289b9", "owner": {"column": 23, "file": "src/net/virtio.cc", "line": 461, "offset": 14517}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_fragment_to_buffer_observed(f, result) -> bool
+//@ antt virtio_queue_io_consistent(result) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_fragment_to_buffer_observed(f, result)
+//@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_d0ca8c2ac0dab879 contract_9083e6487d25a0b4ba9c(type_7587669ca42e19e8 f);
@@ -744,11 +745,11 @@ type_d0ca8c2ac0dab879 contract_9083e6487d25a0b4ba9c(type_7587669ca42e19e8 f);
 //@ antt virtio_dma_ring_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt virtio_send_future_scheduled(self, p, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures virtio_send_future_scheduled(self, p, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_94cf34723598a9d6c081(type_240f4fec13ba3ce6& self, type_7426afc489d0eef9 p);
@@ -758,10 +759,10 @@ type_985ccee9f848aaa0 contract_94cf34723598a9d6c081(type_240f4fec13ba3ce6& self,
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt virtio_run_closure_future_scheduled(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures virtio_run_closure_future_scheduled(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_96aae09dc5bf7640bd97(const type_791f6347916e8c8f& self);
@@ -770,9 +771,9 @@ type_985ccee9f848aaa0 contract_96aae09dc5bf7640bd97(const type_791f6347916e8c8f&
 //@ bind {"canonical_signature": "void () const", "id": "clang:9c38a795b2cc6b9c9b814f6a166d1922a5ae00b25e22461ff5fe7ef872ac950b", "owner": {"column": 35, "file": "src/net/virtio.cc", "line": 643, "offset": 21126}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_prepare_buffers_closure_effect(self) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_prepare_buffers_closure_effect(self)
+//@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_9c38a795b2cc6b9c9b81(const type_e5e5c01b39d52763& self);
@@ -781,9 +782,9 @@ void contract_9c38a795b2cc6b9c9b81(const type_e5e5c01b39d52763& self);
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:a0db49031a6ccb5f0b3754e39a365999458852b6f88dc2196963a123235afc48", "owner": {"column": 13, "file": "src/net/virtio.cc", "line": 145, "offset": 4700}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_notifier_dtor_reclaimed(self) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_notifier_dtor_reclaimed(self)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws false
 //@ modifies self
 void contract_a0db49031a6ccb5f0b37(type_0e7ae21b5579e127& self) noexcept;
@@ -792,9 +793,9 @@ void contract_a0db49031a6ccb5f0b37(type_0e7ae21b5579e127& self) noexcept;
 //@ bind {"canonical_signature": "void (seastar::virtio::ring_config)", "id": "clang:bb96e6d7a66b1a03f2a927023e66d463065ba9db93222970cc6b19c50f4b0afd", "owner": {"column": 40, "file": "src/net/virtio.cc", "line": 340, "offset": 10687}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 339, "offset": 10605}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 339, "offset": 10625}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 339, "offset": 10627}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 339, "offset": 10646}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_avail_ctor_established(self, conf) -> bool
+//@ antt virtio_vring_descriptors_consistent(self) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_avail_ctor_established(self, conf)
+//@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_bb96e6d7a66b1a03f2a9(type_5adec14efdbd26aa& self, type_e50e7e0eeaf09dfd conf);
@@ -803,20 +804,21 @@ void contract_bb96e6d7a66b1a03f2a9(type_5adec14efdbd26aa& self, type_e50e7e0eeaf
 //@ bind {"canonical_signature": "void (seastar::virtio::device *, unsigned long, unsigned long)", "id": "clang:bf90179ec33d164ed98f119710e58b54cc3fb5d54053eda301c5c06b3c8538ae", "owner": {"column": 5, "file": "src/net/virtio.cc", "line": 734, "offset": 24033}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_qp_ctor_established(self, dev, rx_ring_size) -> bool
+//@ antt virtio_queue_io_consistent(self, dev) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_qp_ctor_established(self, dev, rx_ring_size)
+//@ ensures virtio_queue_io_consistent(self, dev)
 //@ throws true
 //@ modifies self
+//@ modifies dev
 void contract_bf90179ec33d164ed98f(type_240f4fec13ba3ce6& self, type_ec11e1a91149439c dev, type_1ccd4ff48d738a8a rx_ring_size, type_1ccd4ff48d738a8a tx_ring_size);
 
 //@ target seastar::create_virtio_net_device(const seastar::net::virtio_options &, const seastar::program_options::value<std::basic_string<char>> &)
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::net::device> (const seastar::net::virtio_options &, const seastar::program_options::value<std::basic_string<char>> &)", "id": "clang:c06bacb8afd5cedaa162f2fedf3cb07a51dbd30dd636e03edba1d46eef1b6e90", "owner": {"column": 30, "file": "src/net/virtio.cc", "line": 912, "offset": 30472}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "590e6e39265890e12a8a90adb2e03f48f92912a31fceb750a031715b4b27c284", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9aa73cb7b3ddbf60f5af39a18507b5ba3f0578d65a39da2e3c34a09d736c59ee"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_create_virtio_net_device_observed(opts, lro, result) -> bool
+//@ antt virtio_queue_io_consistent(result) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_create_virtio_net_device_observed(opts, lro, result)
+//@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_05c27772513e584f contract_c06bacb8afd5cedaa162(type_dc8368f60e8df9f5 opts, type_4f688b26bee769f8 lro);
@@ -825,9 +827,9 @@ type_05c27772513e584f contract_c06bacb8afd5cedaa162(type_dc8368f60e8df9f5 opts, 
 //@ bind {"canonical_signature": "void (type-parameter-1-0, type-parameter-1-0)", "id": "clang:c43a57ec5b12a68b8065283358dea28453754ae14c8e27d875e0dc0f905e6b0b", "owner": {"column": 38, "file": "src/net/virtio.cc", "line": 393, "offset": 12354}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 392, "offset": 12298}, "end": {"column": 28, "file": "src/net/virtio.cc", "line": 392, "offset": 12315}}, "kind": "TemplateTypeParameter", "name": "Iterator"}, {"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 391, "offset": 12245}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 391, "offset": 12265}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 391, "offset": 12267}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 391, "offset": 12286}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_state_updated(self, begin, end) -> bool
+//@ antt virtio_vring_descriptors_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_state_updated(self, begin, end)
+//@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_c43a57ec5b12a68b8065(type_db2dca7d62edf867& self, type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end);
@@ -836,9 +838,9 @@ void contract_c43a57ec5b12a68b8065(type_db2dca7d62edf867& self, type_b0b0485265e
 //@ bind {"canonical_signature": "void (std::array<seastar::virtio::qp::rxq::buffer_and_virt, 1> &&, unsigned long)", "id": "clang:c5f47460a0ca2e20d87f7cc09dbc587a9352c21ebcf99d64b82835a0169ded3f", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 509, "offset": 16196}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_invoke_updated(self, bc, len) -> bool
+//@ antt virtio_queue_io_consistent(self, bc) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_invoke_updated(self, bc, len)
+//@ ensures virtio_queue_io_consistent(self, bc)
 //@ throws true
 //@ modifies self
 //@ modifies bc
@@ -848,9 +850,9 @@ void contract_c5f47460a0ca2e20d87f(type_0fc4fb5eadce46fd& self, type_77f5e1d09da
 //@ bind {"canonical_signature": "seastar::net::ethernet_address ()", "id": "clang:c6cb521f9c073fcf6a41ecb91bf51a74b4d0c35601325fc63ae4dd94cef6c3a0", "owner": {"column": 22, "file": "src/net/virtio.cc", "line": 114, "offset": 3683}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_hw_address_updated(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_hw_address_updated(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_34361a0304b4535c contract_c6cb521f9c073fcf6a41(type_71477868deb55ce1& self);
@@ -859,9 +861,9 @@ type_34361a0304b4535c contract_c6cb521f9c073fcf6a41(type_71477868deb55ce1& self)
 //@ bind {"canonical_signature": "void ()", "id": "clang:cfb06a8668cbebf267b976b892eb5547cf7999673d6fa584f746586e3bffddc9", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 666, "offset": 21908}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_debug_mode_adjust_fragments_updated(self) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_debug_mode_adjust_fragments_updated(self)
+//@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_cfb06a8668cbebf267b9(type_06f3c89b82072fea& self);
@@ -870,9 +872,9 @@ void contract_cfb06a8668cbebf267b9(type_06f3c89b82072fea& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:d0e7bf80948eee70759401b7b8bd8d0964376ba028f5cf643eac399a18696caa", "owner": {"column": 5, "file": "src/net/virtio.cc", "line": 773, "offset": 25116}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_rx_start_updated(self) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_rx_start_updated(self)
+//@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_d0e7bf80948eee707594(type_240f4fec13ba3ce6& self);
@@ -881,9 +883,9 @@ void contract_d0e7bf80948eee707594(type_240f4fec13ba3ce6& self);
 //@ bind {"canonical_signature": "unsigned long (const seastar::net::virtio_options &, const seastar::program_options::value<std::basic_string<char>> &)", "id": "clang:d124d91361a38a376cade17ac9c32ab229d5abda3f9d98f3a68733131bd94769", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 70, "offset": 1897}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_setup_features_updated(self, opts, lro, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_setup_features_updated(self, opts, lro, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_433ad827b46c52dd contract_d124d91361a38a376cad(type_71477868deb55ce1& self, type_aec2d407b672dc07 opts, type_4f688b26bee769f8 lro);
@@ -892,9 +894,9 @@ type_433ad827b46c52dd contract_d124d91361a38a376cad(type_71477868deb55ce1& self,
 //@ bind {"canonical_signature": "void (std::unique_ptr<seastar::virtio::notifier>)", "id": "clang:d45cf77b3467a346cfb22c1952a00e88da0cb191f9d137b62ec9d3d16dbc1de3", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 491, "offset": 15599}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_set_notifier_updated(self, notifier) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_set_notifier_updated(self, notifier)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_d45cf77b3467a346cfb2(type_bafb9cd6f74d9846& self, type_4721ebd9bb0c428e notifier);
@@ -903,20 +905,21 @@ void contract_d45cf77b3467a346cfb2(type_bafb9cd6f74d9846& self, type_4721ebd9bb0
 //@ bind {"canonical_signature": "void (seastar::virtio::qp &, seastar::virtio::ring_config)", "id": "clang:d9fd6e74a40b923f33359aaf62d0f58c756154d81375e2809a60fac87ad587fa", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 636, "offset": 20915}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_rxq_ctor_established(self, dev, config) -> bool
+//@ antt virtio_queue_io_consistent(self, dev) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_rxq_ctor_established(self, dev, config)
+//@ ensures virtio_queue_io_consistent(self, dev)
 //@ throws true
 //@ modifies self
+//@ modifies dev
 void contract_d9fd6e74a40b923f3335(type_06f3c89b82072fea& self, type_80d86492a76e3e9a dev, type_e50e7e0eeaf09dfd config);
 
 //@ target seastar::virtio::notifier::notify()
 //@ bind {"canonical_signature": "void ()", "id": "clang:daa9a3bdba363bdc69612170a10c91823a9428dac996fb85df6ac9fdee30b401", "owner": {"column": 18, "file": "src/net/virtio.cc", "line": 137, "offset": 4363}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_notify_updated(self) -> bool
+//@ antt virtio_notifier_state_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_notify_updated(self)
+//@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_daa9a3bdba363bdc6961(type_0e7ae21b5579e127& self);
@@ -925,9 +928,9 @@ void contract_daa9a3bdba363bdc6961(type_0e7ae21b5579e127& self);
 //@ bind {"canonical_signature": "void (seastar::virtio::ring_config &)", "id": "clang:e48f1355d64983a1bcd0c2dea1e4b52fd28929dc4e65b34b3a02a0dbf969724d", "owner": {"column": 10, "file": "src/net/virtio.cc", "line": 747, "offset": 24484}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_common_config_updated(self, r) -> bool
+//@ antt virtio_queue_io_consistent(self, r) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_common_config_updated(self, r)
+//@ ensures virtio_queue_io_consistent(self, r)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -938,10 +941,10 @@ void contract_e48f1355d64983a1bcd0(type_240f4fec13ba3ce6& self, type_d3d347ed4eb
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt virtio_on_used_future_scheduled(self, nr, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures virtio_on_used_future_scheduled(self, nr, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_e5394ef84352037f35bc(type_db2dca7d62edf867& self, type_1ccd4ff48d738a8a nr);
@@ -950,9 +953,9 @@ type_985ccee9f848aaa0 contract_e5394ef84352037f35bc(type_db2dca7d62edf867& self,
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:e70ec41f458977a2ef73fd73fb2171acd2dddb8f48e909035f9fd8fb5a266bcb", "owner": {"column": 12, "file": "src/net/virtio.cc", "line": 332, "offset": 10434}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_mask_updated(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_mask_updated(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_1ccd4ff48d738a8a contract_e70ec41f458977a2ef73(type_db2dca7d62edf867& self);
@@ -961,9 +964,9 @@ type_1ccd4ff48d738a8a contract_e70ec41f458977a2ef73(type_db2dca7d62edf867& self)
 //@ bind {"canonical_signature": "seastar::virtio::ring_config (unsigned long)", "id": "clang:eb58a76b74ffbb2aa5fa6f83c091fb9c1d612a0645a743e7db9ed4e1d4387f78", "owner": {"column": 17, "file": "src/net/virtio.cc", "line": 763, "offset": 24923}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_rxq_config_updated(self, rx_ring_size, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_rxq_config_updated(self, rx_ring_size, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_e50e7e0eeaf09dfd contract_eb58a76b74ffbb2aa5fa(type_240f4fec13ba3ce6& self, type_1ccd4ff48d738a8a rx_ring_size);
@@ -972,9 +975,9 @@ type_e50e7e0eeaf09dfd contract_eb58a76b74ffbb2aa5fa(type_240f4fec13ba3ce6& self,
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:ec0401c97c14c89b764806b9e7bd44d9d5b0a0395c036199c2198a30610c4441", "owner": {"column": 14, "file": "src/net/virtio.cc", "line": 199, "offset": 5917}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_get_paddr_updated(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_get_paddr_updated(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_6327fbb39c6b1e9b contract_ec0401c97c14c89b7648(type_c5592f51cb845951& self);
@@ -983,9 +986,9 @@ type_6327fbb39c6b1e9b contract_ec0401c97c14c89b7648(type_c5592f51cb845951& self)
 //@ bind {"canonical_signature": "int ()", "id": "clang:edfb0fae627a765d199c53fec0d5ec4caf09567cb428759d3559139f5ed44656", "owner": {"column": 9, "file": "src/net/virtio.cc", "line": 302, "offset": 9304}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_size_observed(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_size_observed(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 int contract_edfb0fae627a765d199c(type_db2dca7d62edf867& self);
@@ -994,9 +997,9 @@ int contract_edfb0fae627a765d199c(type_db2dca7d62edf867& self);
 //@ bind {"canonical_signature": "unsigned int ()", "id": "clang:ef6bc570406bffb9985f002c1d8e8aabcde5ac49cfb913b23b66d7fd4d2dfb9d", "owner": {"column": 33, "file": "src/net/virtio.cc", "line": 352, "offset": 11052}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 349, "offset": 10961}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 349, "offset": 10981}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 349, "offset": 10983}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 349, "offset": 11002}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_allocate_desc_updated(self, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_allocate_desc_updated(self, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 unsigned int contract_ef6bc570406bffb9985f(type_db2dca7d62edf867& self);
@@ -1005,9 +1008,9 @@ unsigned int contract_ef6bc570406bffb9985f(type_db2dca7d62edf867& self);
 //@ bind {"canonical_signature": "unsigned long (unsigned long)", "id": "clang:f5c463c3a126eb1a0592c07b9c3ec08789df6e401f421dd05505af4532ac1092", "owner": {"column": 12, "file": "src/net/virtio.cc", "line": 333, "offset": 10475}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_masked_updated(self, idx, result) -> bool
+//@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_masked_updated(self, idx, result)
+//@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_1ccd4ff48d738a8a contract_f5c463c3a126eb1a0592(type_db2dca7d62edf867& self, type_1ccd4ff48d738a8a idx);
@@ -1016,9 +1019,9 @@ type_1ccd4ff48d738a8a contract_f5c463c3a126eb1a0592(type_db2dca7d62edf867& self,
 //@ bind {"canonical_signature": "const seastar::virtio::ring_config &()", "id": "clang:fb3ca457767f0398bbf650c7225e192d7d4a08ed9aaa5cef63cf369a60c83087", "owner": {"column": 28, "file": "src/net/virtio.cc", "line": 494, "offset": 15740}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
-//@ antt virtio_getconfig_updated(self, result) -> bool
+//@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
-//@ ensures virtio_getconfig_updated(self, result)
+//@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_1579da35b84a0b81 contract_fb3ca457767f0398bbf6(type_bafb9cd6f74d9846& self);
@@ -1027,9 +1030,9 @@ type_1579da35b84a0b81 contract_fb3ca457767f0398bbf6(type_bafb9cd6f74d9846& self)
 //@ bind {"canonical_signature": "void (const seastar::net::virtio_options &, const seastar::program_options::value<std::basic_string<char>> &)", "id": "clang:fbb92512c08a9db37a05be92c3a1c0f5e92743ab74f91d917a3775daf3d17585", "owner": {"column": 5, "file": "src/net/virtio.cc", "line": 111, "offset": 3523}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt virtio_dma_ring_219() -> bool
-//@ antt virtio_device_ctor_established(self, opts, lro) -> bool
+//@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219()
-//@ ensures virtio_device_ctor_established(self, opts, lro)
+//@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_fbb92512c08a9db37a05(type_71477868deb55ce1& self, type_dc8368f60e8df9f5 opts, type_4f688b26bee769f8 lro);

@@ -91,9 +91,9 @@ struct record_be8c2babf87817abec2e;
 //@ bind {"canonical_signature": "void ()", "id": "clang:053b8e583d822b8c634193bc683166360a48406d70ba70107656af851182ff07", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 361, "offset": 11618}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_frag_limit_mem_updated(self) -> bool
+//@ antt ipv4_fragment_reassembly_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_frag_limit_mem_updated(self)
+//@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_053b8e583d822b8c6341(type_d5266c54f9ea6258& self);
@@ -103,9 +103,9 @@ void contract_053b8e583d822b8c6341(type_d5266c54f9ea6258& self);
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_gw_address_observed(self, result) -> bool
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_gw_address_observed(self, result)
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_1bd78c5f1d9e41f94568(const type_d5266c54f9ea6258& self);
@@ -114,9 +114,9 @@ type_7779c3ff5f793192 contract_1bd78c5f1d9e41f94568(const type_d5266c54f9ea6258&
 //@ bind {"canonical_signature": "void (seastar::net::ipv4_frag_id, unsigned int)", "id": "clang:2e8fdd5e6d946135cdb0a3dabb0ff91eaa0657757f9ae5480d2d70d9aa50c823", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 409, "offset": 12891}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_frag_drop_updated(self, frag_id, dropped_size) -> bool
+//@ antt ipv4_fragment_reassembly_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_frag_drop_updated(self, frag_id, dropped_size)
+//@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_2e8fdd5e6d946135cdb0(type_d5266c54f9ea6258& self, type_21710048c40e1596 frag_id, type_b30614e938007035 dropped_size);
@@ -126,10 +126,10 @@ void contract_2e8fdd5e6d946135cdb0(type_d5266c54f9ea6258& self, type_21710048c40
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt ipv4_get_l2_dst_address_future_scheduled(self, to, result) -> bool
+//@ antt ipv4_packet_dispatch_live(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures ipv4_get_l2_dst_address_future_scheduled(self, to, result)
+//@ ensures ipv4_packet_dispatch_live(self, result)
 //@ throws true
 //@ modifies self
 type_2651374fbb2ef9c7 contract_373b5bf374c84d1af759(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 to);
@@ -137,10 +137,9 @@ type_2651374fbb2ef9c7 contract_373b5bf374c84d1af759(type_d5266c54f9ea6258& self,
 //@ target seastar::net::ipv4::ipv4::(lambda at src/net/ip.cc:72:44)::operator()() const
 //@ bind {"canonical_signature": "unsigned long () const", "id": "clang:424a14cce63df25f5573979064374ba087a627c9fd85523b969e3dd8a409aa55", "owner": {"column": 44, "file": "src/net/ip.cc", "line": 72, "offset": 2338}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b57743cb9ce043a8afdd7419c7c6f45dd26005dffe7ccc3983c50e95a85119a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9bfcaac6a9d64c69b82a28be9e669accbab742c01d016d149118bd46725e2370"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_ipv4_closure_observed(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_ipv4_closure_observed(self, result)
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
+//@ requires true
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_433ad827b46c52dd contract_424a14cce63df25f5573(const type_c4d0f53ed63f14f6& self);
@@ -148,10 +147,9 @@ type_433ad827b46c52dd contract_424a14cce63df25f5573(const type_c4d0f53ed63f14f6&
 //@ target seastar::net::ipv4::send::(lambda at src/net/ip.cc:249:21)::operator()(seastar::net::packet &, unsigned short, unsigned short)
 //@ bind {"canonical_signature": "void (seastar::net::packet &, unsigned short, unsigned short)", "id": "clang:4f628c6e6664a122e358c7ef9bc3208bb36481e111bad117b7ce764984d0fd87", "owner": {"column": 21, "file": "src/net/ip.cc", "line": 249, "offset": 8456}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b57743cb9ce043a8afdd7419c7c6f45dd26005dffe7ccc3983c50e95a85119a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9bfcaac6a9d64c69b82a28be9e669accbab742c01d016d149118bd46725e2370"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_send_closure_updated(self, pkt, remaining) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_send_closure_updated(self, pkt, remaining)
+//@ antt ipv4_routing_state_consistent(self, pkt) -> bool
+//@ requires true
+//@ ensures ipv4_routing_state_consistent(self, pkt)
 //@ throws true
 //@ modifies self
 //@ modifies pkt
@@ -162,10 +160,10 @@ void contract_4f628c6e6664a122e358(type_7e3699dcefbbef93& self, type_5ef4df33488
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt ipv4_handle_received_packet_future_scheduled(self, p, from, result) -> bool
+//@ antt ipv4_packet_dispatch_live(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures ipv4_handle_received_packet_future_scheduled(self, p, from, result)
+//@ ensures ipv4_packet_dispatch_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_56f7071a31e009921fdb(type_d5266c54f9ea6258& self, type_7426afc489d0eef9 p, type_34361a0304b4535c from);
@@ -174,21 +172,22 @@ type_985ccee9f848aaa0 contract_56f7071a31e009921fdb(type_d5266c54f9ea6258& self,
 //@ bind {"canonical_signature": "void (seastar::net::ip_packet_filter *)", "id": "clang:579d90871b31e42b72df5f7a88f97367250b98a3f4e95e1ed22b19d50ae1f72f", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 353, "offset": 11459}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_set_packet_filter_updated(self, f) -> bool
+//@ antt ipv4_routing_state_consistent(self, f) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_set_packet_filter_updated(self, f)
+//@ ensures ipv4_routing_state_consistent(self, f)
 //@ throws false
 //@ modifies self
+//@ modifies f
 void contract_579d90871b31e42b72df(type_d5266c54f9ea6258& self, type_6c9b4f83a72aceaa f);
 
 //@ target seastar::net::ipv4::ipv4::(lambda at src/net/ip.cc:64:9)::operator()(seastar::net::forward_hash &, seastar::net::packet &, unsigned long) const
 //@ bind {"canonical_signature": "bool (seastar::net::forward_hash &, seastar::net::packet &, unsigned long) const", "id": "clang:5eaa8ae037b95912423c7e97fb9335645222bf163e7db1f521d96d7e9bc177ed", "owner": {"column": 9, "file": "src/net/ip.cc", "line": 64, "offset": 2074}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b57743cb9ce043a8afdd7419c7c6f45dd26005dffe7ccc3983c50e95a85119a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9bfcaac6a9d64c69b82a28be9e669accbab742c01d016d149118bd46725e2370"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_ipv4_closure_updated(self, out_hash_data, p, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_ipv4_closure_updated(self, out_hash_data, p, result)
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
+//@ requires true
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
+//@ modifies out_hash_data
 //@ modifies p
 bool contract_5eaa8ae037b95912423c(const type_15ad1bf26dd984ce& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
@@ -196,9 +195,9 @@ bool contract_5eaa8ae037b95912423c(const type_15ad1bf26dd984ce& self, type_1909d
 //@ bind {"canonical_signature": "void ()", "id": "clang:67eb8fc8ed7acfe7a532b94c42637e22d8cb2510fded97a1657812cefdc9265c", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 383, "offset": 12196}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_frag_timeout_updated(self) -> bool
+//@ antt ipv4_fragment_reassembly_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_frag_timeout_updated(self)
+//@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_67eb8fc8ed7acfe7a532(type_d5266c54f9ea6258& self);
@@ -207,9 +206,9 @@ void contract_67eb8fc8ed7acfe7a532(type_d5266c54f9ea6258& self);
 //@ bind {"canonical_signature": "void (seastar::net::ipv4_address)", "id": "clang:680bd77aecf9d28eddfe8103f2859b405c304e75cbfa827ac9f0b5aa003a2ca4", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 328, "offset": 11008}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_set_host_address_updated(self, ip) -> bool
+//@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_set_host_address_updated(self, ip)
+//@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_680bd77aecf9d28eddfe(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);
@@ -218,9 +217,9 @@ void contract_680bd77aecf9d28eddfe(type_d5266c54f9ea6258& self, type_7779c3ff5f7
 //@ bind {"canonical_signature": "std::optional<seastar::net::l3_protocol::l3packet> ()", "id": "clang:7b00d42164d35b1a23db7b61151ff7f0f4c8c41af459ec0fb96834c0740ed511", "owner": {"column": 44, "file": "src/net/ip.cc", "line": 303, "offset": 10237}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_get_packet_updated(self, result) -> bool
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_get_packet_updated(self, result)
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_1d8bc930c6aa1c2a contract_7b00d42164d35b1a23db(type_d5266c54f9ea6258& self);
@@ -229,9 +228,9 @@ type_1d8bc930c6aa1c2a contract_7b00d42164d35b1a23db(type_d5266c54f9ea6258& self)
 //@ bind {"canonical_signature": "int (seastar::net::ip_hdr &, unsigned short, seastar::net::packet)", "id": "clang:89a2b4d0aed0b2d0c60c687c8c0442ad31525fd8c0f994b5cf1e22f1a979fe1a", "owner": {"column": 21, "file": "src/net/ip.cc", "line": 414, "offset": 13029}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_merge_updated(self, h, offset, result) -> bool
+//@ antt ipv4_fragment_reassembly_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_merge_updated(self, h, offset, result)
+//@ ensures ipv4_fragment_reassembly_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies h
@@ -241,9 +240,9 @@ type_0d918970938c8528 contract_89a2b4d0aed0b2d0c60c(type_96279283b467c7c4& self,
 //@ bind {"canonical_signature": "bool (seastar::net::forward_hash &, seastar::net::packet &, unsigned long)", "id": "clang:97ae1fcfba6d4fd4f68a0fd8c0d9a5065017937cd6e17349b7af2b7447c71a18", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 79, "offset": 2749}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_forward_updated(self, out_hash_data, p, result) -> bool
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_forward_updated(self, out_hash_data, p, result)
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies out_hash_data
@@ -254,9 +253,9 @@ bool contract_97ae1fcfba6d4fd4f68a(type_d5266c54f9ea6258& self, type_1909dd06fb1
 //@ bind {"canonical_signature": "seastar::future<> (seastar::net::packet, seastar::net::ethernet_address) const", "id": "clang:a141e166834f19b80fc2eeff136513b663119ab0172d2d78addcb3fbca1ff682", "owner": {"column": 9, "file": "src/net/ip.cc", "line": 61, "offset": 1954}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b57743cb9ce043a8afdd7419c7c6f45dd26005dffe7ccc3983c50e95a85119a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9bfcaac6a9d64c69b82a28be9e669accbab742c01d016d149118bd46725e2370"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt ipv4_ipv4_closure_future_scheduled(self, p, ea, result) -> bool
+//@ antt ipv4_packet_dispatch_live(self, result) -> bool
 //@ requires network_queue_fairness_216(self)
-//@ ensures ipv4_ipv4_closure_future_scheduled(self, p, ea, result)
+//@ ensures ipv4_packet_dispatch_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_a141e166834f19b80fc2(const type_1e9bba09834160c5& self, type_7426afc489d0eef9 p, type_34361a0304b4535c ea);
@@ -266,9 +265,9 @@ type_985ccee9f848aaa0 contract_a141e166834f19b80fc2(const type_1e9bba09834160c5&
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_host_address_observed(self, result) -> bool
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_host_address_observed(self, result)
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_a8280ee8a407d6787fd1(const type_d5266c54f9ea6258& self);
@@ -278,9 +277,9 @@ type_7779c3ff5f793192 contract_a8280ee8a407d6787fd1(const type_d5266c54f9ea6258&
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_packet_filter_observed(self, result) -> bool
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_packet_filter_observed(self, result)
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_6c9b4f83a72aceaa contract_a8caf968aa42ce6d5b09(const type_d5266c54f9ea6258& self);
@@ -288,10 +287,9 @@ type_6c9b4f83a72aceaa contract_a8caf968aa42ce6d5b09(const type_d5266c54f9ea6258&
 //@ target seastar::net::ipv4::ipv4::(lambda at src/net/ip.cc:52:42)::operator()() const
 //@ bind {"canonical_signature": "std::optional<seastar::net::l3_protocol::l3packet> () const", "id": "clang:b379b3d0bcba0ee84764d6312872606b3eb3eb891c0d9b0723fa3e19e62c5eef", "owner": {"column": 42, "file": "src/net/ip.cc", "line": 52, "offset": 1626}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b57743cb9ce043a8afdd7419c7c6f45dd26005dffe7ccc3983c50e95a85119a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9bfcaac6a9d64c69b82a28be9e669accbab742c01d016d149118bd46725e2370"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_ipv4_closure_observed(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_ipv4_closure_observed(self, result)
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
+//@ requires true
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_1d8bc930c6aa1c2a contract_b379b3d0bcba0ee84764(const type_894ce9e8f6dcbd63& self);
@@ -300,9 +298,9 @@ type_1d8bc930c6aa1c2a contract_b379b3d0bcba0ee84764(const type_894ce9e8f6dcbd63&
 //@ bind {"canonical_signature": "void (seastar::net::ipv4_address)", "id": "clang:b6f38ad5a2019bbf47d218a5a22f516d133538d0920a9e8e7d5ba2c10face016", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 345, "offset": 11318}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_set_netmask_address_updated(self, ip) -> bool
+//@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_set_netmask_address_updated(self, ip)
+//@ ensures ipv4_routing_state_consistent(self)
 //@ throws false
 //@ modifies self
 void contract_b6f38ad5a2019bbf47d2(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);
@@ -311,9 +309,9 @@ void contract_b6f38ad5a2019bbf47d2(type_d5266c54f9ea6258& self, type_7779c3ff5f7
 //@ bind {"canonical_signature": "bool ()", "id": "clang:c1dac254bb78aafc20e2a682ea1adbbb1b21775bea1a6c61f6a64a31fe1195a3", "owner": {"column": 18, "file": "src/net/ip.cc", "line": 433, "offset": 13544}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_is_complete_updated(self, result) -> bool
+//@ antt ipv4_fragment_reassembly_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_is_complete_updated(self, result)
+//@ ensures ipv4_fragment_reassembly_consistent(self, result)
 //@ throws true
 //@ modifies self
 bool contract_c1dac254bb78aafc20e2(type_96279283b467c7c4& self);
@@ -321,9 +319,9 @@ bool contract_c1dac254bb78aafc20e2(type_96279283b467c7c4& self);
 //@ target seastar::net::ipv4_address::ipv4_address(const std::basic_string<char> &)
 //@ bind {"canonical_signature": "void (const std::basic_string<char> &)", "id": "clang:c3cfa4821ea0bb44113e5dc8e3a46459d4366269fb9bd00e808ce3af8db0aa56", "owner": {"column": 15, "file": "src/net/ip.cc", "line": 35, "offset": 1062}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0da57450918f20f624b2d66fb2361de1a9da3d8a64287cca698456bfc7952bb3"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ipv4_ipv4_address_ctor_established(self, addr) -> bool
+//@ antt ipv4_address_wire_consistent(self) -> bool
 //@ requires true
-//@ ensures ipv4_ipv4_address_ctor_established(self, addr)
+//@ ensures ipv4_address_wire_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_c3cfa4821ea0bb44113e(type_46a68b531c0dc970& self, type_ddaeb94057014449 addr);
@@ -331,10 +329,9 @@ void contract_c3cfa4821ea0bb44113e(type_46a68b531c0dc970& self, type_ddaeb940570
 //@ target seastar::net::icmp::received::(lambda at src/net/ip.cc:480:51)::operator()(seastar::net::ethernet_address)
 //@ bind {"canonical_signature": "void (seastar::net::ethernet_address)", "id": "clang:c9d3013fceade3d35ccd7edb1854bb409837ba3a7794684ba9071caf9943298e", "owner": {"column": 51, "file": "src/net/ip.cc", "line": 480, "offset": 15345}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b57743cb9ce043a8afdd7419c7c6f45dd26005dffe7ccc3983c50e95a85119a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9bfcaac6a9d64c69b82a28be9e669accbab742c01d016d149118bd46725e2370"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_received_closure_updated(self, e_dst) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_received_closure_updated(self, e_dst)
+//@ antt icmp_protocol_state_consistent(self) -> bool
+//@ requires true
+//@ ensures icmp_protocol_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_c9d3013fceade3d35ccd(type_39db2dfae974bca2& self, type_34361a0304b4535c e_dst);
@@ -342,9 +339,9 @@ void contract_c9d3013fceade3d35ccd(type_39db2dfae974bca2& self, type_34361a0304b
 //@ target seastar::net::ipv4::needs_frag(seastar::net::packet &, seastar::net::ip_protocol_num, seastar::net::hw_features)
 //@ bind {"canonical_signature": "bool (seastar::net::packet &, seastar::net::ip_protocol_num, seastar::net::hw_features)", "id": "clang:db5a38fc60cdfdd2f50e2ff0402b2c8077c16a2e220a955a744dafb8a36038d4", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 102, "offset": 3427}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ipv4_needs_frag_updated(p, prot_num, result) -> bool
+//@ antt ipv4_fragment_reassembly_consistent(result) -> bool
 //@ requires true
-//@ ensures ipv4_needs_frag_updated(p, prot_num, result)
+//@ ensures ipv4_fragment_reassembly_consistent(result)
 //@ throws true
 //@ modifies p
 bool contract_db5a38fc60cdfdd2f50e(type_5ef4df33488df4df p, type_3d4effba092fa0c3 prot_num, type_e1ba9b7d080403a6 hw_features);
@@ -352,10 +349,9 @@ bool contract_db5a38fc60cdfdd2f50e(type_5ef4df33488df4df p, type_3d4effba092fa0c
 //@ target seastar::net::ipv4::ipv4::(lambda at src/net/ip.cc:76:30)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:e4534145aa64d362a3b35f370155441a2a018ebf97e915c3697bab7c951014d1", "owner": {"column": 30, "file": "src/net/ip.cc", "line": 76, "offset": 2706}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b57743cb9ce043a8afdd7419c7c6f45dd26005dffe7ccc3983c50e95a85119a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9bfcaac6a9d64c69b82a28be9e669accbab742c01d016d149118bd46725e2370"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_ipv4_closure_effect(self) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_ipv4_closure_effect(self)
+//@ antt ipv4_routing_state_consistent(self) -> bool
+//@ requires true
+//@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_e4534145aa64d362a3b3(const type_70afa012ef84ff18& self);
@@ -363,12 +359,12 @@ void contract_e4534145aa64d362a3b3(const type_70afa012ef84ff18& self);
 //@ target seastar::net::ipv4::ipv4(seastar::net::interface *)
 //@ bind {"canonical_signature": "void (seastar::net::interface *)", "id": "clang:e5ab2d3d8c15f17034d6f529d1b925cd2d1451683e63b5c861b613b52d4059f4", "owner": {"column": 7, "file": "src/net/ip.cc", "line": 45, "offset": 1431}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ipv4_valid_input_ptr(netif) -> bool
-//@ antt ipv4_ipv4_ctor_established(self, netif) -> bool
-//@ requires ipv4_valid_input_ptr(netif)
-//@ ensures ipv4_ipv4_ctor_established(self, netif)
+//@ antt ipv4_routing_state_consistent(self, netif) -> bool
+//@ requires true
+//@ ensures ipv4_routing_state_consistent(self, netif)
 //@ throws true
 //@ modifies self
+//@ modifies netif
 void contract_e5ab2d3d8c15f17034d6(type_d5266c54f9ea6258& self, type_d91d5f4676b0d8e5 netif);
 
 //@ target seastar::net::ipv4::in_my_netmask(seastar::net::ipv4_address) const
@@ -376,9 +372,9 @@ void contract_e5ab2d3d8c15f17034d6(type_d5266c54f9ea6258& self, type_d91d5f4676b
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_in_my_netmask_observed(self, a, result) -> bool
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_in_my_netmask_observed(self, a, result)
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_eaf600b281630759420a(const type_d5266c54f9ea6258& self, type_7779c3ff5f793192 a);
@@ -386,10 +382,10 @@ bool contract_eaf600b281630759420a(const type_d5266c54f9ea6258& self, type_7779c
 //@ target seastar::net::icmp::received(seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)
 //@ bind {"canonical_signature": "void (seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)", "id": "clang:ec5a8be236b26bc6bec6efcd2865be691387aa8fd874510db088afc478836812", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 466, "offset": 14809}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt network_queue_fairness_216(self) -> bool
-//@ antt ipv4_received_updated(self, p, from) -> bool
-//@ requires network_queue_fairness_216(self)
-//@ ensures ipv4_received_updated(self, p, from)
+//@ antt on_reactor_shard(self) -> bool
+//@ antt icmp_protocol_state_consistent(self) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures icmp_protocol_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_ec5a8be236b26bc6bec6(type_f18a35b7c04df68c& self, type_7426afc489d0eef9 p, type_fa9d4f3dd9d7025f from, type_fa9d4f3dd9d7025f to);
@@ -398,9 +394,9 @@ void contract_ec5a8be236b26bc6bec6(type_f18a35b7c04df68c& self, type_7426afc489d
 //@ bind {"canonical_signature": "seastar::net::packet (seastar::net::ethernet_address, seastar::net::ethernet_address)", "id": "clang:f00ff99089cef0d8410d9a6cb548ea1041278892d082d9b019321d01b2da3753", "owner": {"column": 20, "file": "src/net/ip.cc", "line": 441, "offset": 13848}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_get_assembled_packet_updated(self, from, to, result) -> bool
+//@ antt ipv4_fragment_reassembly_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_get_assembled_packet_updated(self, from, to, result)
+//@ ensures ipv4_fragment_reassembly_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_7426afc489d0eef9 contract_f00ff99089cef0d8410d(type_96279283b467c7c4& self, type_34361a0304b4535c from, type_34361a0304b4535c to);
@@ -410,9 +406,9 @@ type_7426afc489d0eef9 contract_f00ff99089cef0d8410d(type_96279283b467c7c4& self,
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_netmask_address_observed(self, result) -> bool
+//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_netmask_address_observed(self, result)
+//@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_f528799f19125cde087b(const type_d5266c54f9ea6258& self);
@@ -421,9 +417,9 @@ type_7779c3ff5f793192 contract_f528799f19125cde087b(const type_d5266c54f9ea6258&
 //@ bind {"canonical_signature": "void (seastar::net::ipv4_address, seastar::net::ip_protocol_num, seastar::net::packet, seastar::net::ethernet_address)", "id": "clang:f6ffad7db60ed5386a231be0c84ff1f95a748e662c9eff928b2cea2309aae8dc", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 246, "offset": 8281}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_send_updated(self, to, proto_num) -> bool
+//@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_send_updated(self, to, proto_num)
+//@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_f6ffad7db60ed5386a23(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 to, type_3d4effba092fa0c3 proto_num, type_7426afc489d0eef9 p, type_34361a0304b4535c e_dst);
@@ -432,9 +428,9 @@ void contract_f6ffad7db60ed5386a23(type_d5266c54f9ea6258& self, type_7779c3ff5f7
 //@ bind {"canonical_signature": "void (seastar::net::ipv4_address)", "id": "clang:fcd4d9da388a1f1ad74eed35c74e5c75c55c1fd36faaf1332600a9045454995b", "owner": {"column": 12, "file": "src/net/ip.cc", "line": 337, "offset": 11181}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f6abdaa8063062c4ab3627a7f42176835a8281d2df7d8d5da57ba754b1a2677"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_set_gw_address_updated(self, ip) -> bool
+//@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_set_gw_address_updated(self, ip)
+//@ ensures ipv4_routing_state_consistent(self)
 //@ throws false
 //@ modifies self
 void contract_fcd4d9da388a1f1ad74e(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);

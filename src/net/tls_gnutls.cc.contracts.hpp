@@ -531,9 +531,9 @@ struct record_d12ee790f8c9aa69921e;
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:0042fab3d8536bab00d0fb9e1e96a99522b40bd9351a4157e38ec05dabdc4255", "owner": {"column": 15, "file": "src/net/tls_gnutls.cc", "line": 100, "offset": 2678}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_error_category_ctor_established(self) -> bool
+//@ antt tls_error_category_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_error_category_ctor_established(self)
+//@ ensures tls_error_category_valid(self)
 //@ throws false
 //@ modifies self
 void contract_0042fab3d8536bab00d0(type_82c6c95ff491aba9& self) noexcept;
@@ -542,9 +542,9 @@ void contract_0042fab3d8536bab00d0(type_82c6c95ff491aba9& self) noexcept;
 //@ bind {"canonical_signature": "void (seastar::shared_ptr<seastar::tls::x509_cert::impl>)", "id": "clang:0104a7f4607960453538e57c0f6650fe63952a527b365af16da11ac70e2b24a4", "owner": {"column": 17, "file": "src/net/tls_gnutls.cc", "line": 256, "offset": 7550}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "c27ae1465a5ac842f8a1ea3f3cbedfdb7c88417dc06606b931d52f89afd076cd", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9c0db4c4f7f705b66b994bb29794f1c1916025752c7e53d99d900132bf1e19d1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_x509_cert_ctor_established(self, impl) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_x509_cert_ctor_established(self, impl)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
 void contract_0104a7f4607960453538(type_1a081e40c2531276& self, type_a5c1f338d48c0d8d impl);
@@ -553,9 +553,9 @@ void contract_0104a7f4607960453538(type_1a081e40c2531276& self, type_a5c1f338d48
 //@ bind {"canonical_signature": "seastar::basic_sstring<char, unsigned int, 15> () const", "id": "clang:010bcb53b4006a3a72850fcc61c8ab21b2cfaa9eac90f1b6a68790536a7e4ee9", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1303, "offset": 49506}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_protocol_version_closure_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_protocol_version_closure_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_4f168b953a30da5c contract_010bcb53b4006a3a7285(const type_59c35bb41733015e& self);
@@ -566,11 +566,11 @@ type_4f168b953a30da5c contract_010bcb53b4006a3a7285(const type_59c35bb41733015e&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_invoke_closure_future_scheduled(self, f, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_invoke_closure_future_scheduled(self, f, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_06ac888f7d20997f contract_01e0b896cf1a95fed3e5(const type_ba8adca6ee35b11a& self, type_985ccee9f848aaa0 f);
@@ -579,10 +579,10 @@ type_06ac888f7d20997f contract_01e0b896cf1a95fed3e5(const type_ba8adca6ee35b11a&
 //@ bind {"canonical_signature": "unsigned long () const", "id": "clang:02298dc890c0d1590b24e92cdc9bc2735ecaef2627b8b60d7899c3a4dce71aee", "owner": {"column": 12, "file": "src/net/tls_gnutls.cc", "line": 698, "offset": 24651}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_in_avail_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_in_avail_observed(self, result)
-//@ throws false
+//@ ensures tls_session_state_consistent(self, result)
+//@ throws true
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_02298dc890c0d1590b24(const type_e97544f3f27de6db& self);
 
@@ -590,20 +590,20 @@ type_1ccd4ff48d738a8a contract_02298dc890c0d1590b24(const type_e97544f3f27de6db&
 //@ bind {"canonical_signature": "int (gnutls_session_int *)", "id": "clang:03a7c558e0a446c115d11aa90f368e3be7b89b7117745e1eb7de3e81eb1642de", "owner": {"column": 16, "file": "src/net/tls_gnutls.cc", "line": 727, "offset": 25522}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_verify_wrapper_observed(gs, result) -> bool
+//@ antt tls_session_state_consistent(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_verify_wrapper_observed(gs, result)
+//@ ensures tls_session_state_consistent(result)
 //@ throws true
-//@ modifies nothing
+//@ modifies gs
 int contract_03a7c558e0a446c115d1(type_3bfa5f9a30e71082 gs);
 
 //@ target seastar::tls::gnutls::make_session(seastar::tls::session_type, seastar::shared_ptr<seastar::tls::certificate_credentials>, std::unique_ptr<seastar::net::connected_socket_impl>, const seastar::tls::tls_options &)
 //@ bind {"canonical_signature": "seastar::shared_ptr<seastar::tls::session_impl> (seastar::tls::session_type, seastar::shared_ptr<seastar::tls::certificate_credentials>, std::unique_ptr<seastar::net::connected_socket_impl>, const seastar::tls::tls_options &)", "id": "clang:0595b42eb88698d611222cb9d068c1f7830ace5ea0575cdf9bc8c3fdfb97f83e", "owner": {"column": 44, "file": "src/net/tls_gnutls.cc", "line": 1368, "offset": 51568}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "226393095b7096aaf5b6f7b92ad9686a199cfe3e089a46dd5ac16ba2eb4407e2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8bedccf75e316c6f5c6e76e6c1583ba2d74111d8153d74f6adc3d25dc0be4cfe"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_make_session_observed(type, creds, result) -> bool
+//@ antt tls_session_state_consistent(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_make_session_observed(type, creds, result)
+//@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_b53f6d2e3345f23c contract_0595b42eb88698d61122(type_4480348a7fea0a3c type, type_304aad0170910911 creds, type_f46ea04e7aad3113 sock, type_b7ad62328bdebf01 options);
@@ -612,9 +612,9 @@ type_b53f6d2e3345f23c contract_0595b42eb88698d61122(type_4480348a7fea0a3c type, 
 //@ bind {"canonical_signature": "gnutls_dh_params_int *() const", "id": "clang:069b52adf563d8d2c77004517013de034bd9968bf6e0df21b39f93ed9f0d729e", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 210, "offset": 6559}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_operator_gnutls_dh_params_int_observed(self, result) -> bool
+//@ antt tls_dh_params_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_operator_gnutls_dh_params_int_observed(self, result)
+//@ ensures tls_dh_params_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_3feb62d12fa9169f contract_069b52adf563d8d2c770(const type_770d41701eb4ed79& self);
@@ -625,11 +625,11 @@ type_3feb62d12fa9169f contract_069b52adf563d8d2c770(const type_770d41701eb4ed79&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_sync_closure_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_sync_closure_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_39dae5131f5c2a13 contract_079171d7627412d01de5(const type_71900a0d6fba76d5& self);
@@ -638,9 +638,9 @@ type_39dae5131f5c2a13 contract_079171d7627412d01de5(const type_71900a0d6fba76d5&
 //@ bind {"canonical_signature": "bool () const", "id": "clang:0be66bd87b146fc90e93bcc4a83e4b32bc3ec539bf4bcebe1d29566b8cab7f06", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 429, "offset": 13456}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_need_load_system_trust_observed(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_need_load_system_trust_observed(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_0be66bd87b146fc90e93(const type_f4b259a42d2a15e6& self);
@@ -649,9 +649,9 @@ bool contract_0be66bd87b146fc90e93(const type_f4b259a42d2a15e6& self);
 //@ bind {"canonical_signature": "void (seastar::tls::session::type, seastar::shared_ptr<seastar::tls::certificate_credentials>, seastar::connected_socket, seastar::tls::tls_options)", "id": "clang:0ce70826ee11d271024616f05db809c42eba2e776f6cbe3dea649e522962ba40", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 547, "offset": 18335}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_session_ctor_established(self, t, creds) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_session_ctor_established(self, t, creds)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_0ce70826ee11d2710246(type_e97544f3f27de6db& self, type_1303c06b0b014d0c t, type_30ae71ef45a0632a creds, type_74c219ca701bddd2 sock, type_584512d2cffeafd0 options);
@@ -660,9 +660,9 @@ void contract_0ce70826ee11d2710246(type_e97544f3f27de6db& self, type_1303c06b0b0
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &, const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:0f0db86bd055eb68d5c72fb7e33e14fb5ce2b6eae57d0bb841f9058027b7202b", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 341, "offset": 10216}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_x509_key_updated(self, cert, key) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_x509_key_updated(self, cert, key)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
 void contract_0f0db86bd055eb68d5c7(type_f4b259a42d2a15e6& self, type_5fbf8d2ec570bdf5 cert, type_5fbf8d2ec570bdf5 key, type_729757cd22cb5083 fmt);
@@ -673,11 +673,11 @@ void contract_0f0db86bd055eb68d5c7(type_f4b259a42d2a15e6& self, type_5fbf8d2ec57
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_invoke_closure_future_scheduled(self, f, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_invoke_closure_future_scheduled(self, f, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_70bd56c48eeca3c4 contract_11090c4551d7b24f6230(type_475eebd7865a0fc9& self, type_985ccee9f848aaa0 f);
@@ -686,9 +686,9 @@ type_70bd56c48eeca3c4 contract_11090c4551d7b24f6230(type_475eebd7865a0fc9& self,
 //@ bind {"canonical_signature": "std::unique_ptr<gnutls_x509_crt_int, void (*)(gnutls_x509_crt_int *)> () const", "id": "clang:115c4b33b8bfbcb79d1ea2afacbb267768036199a94713cea1edc8c6dd555ed9", "owner": {"column": 18, "file": "src/net/tls_gnutls.cc", "line": 1312, "offset": 49746}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_peer_certificate_observed(self, result) -> bool
+//@ antt tls_x509_cert_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_peer_certificate_observed(self, result)
+//@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_3e7c8f428df57c5a contract_115c4b33b8bfbcb79d1e(const type_e97544f3f27de6db& self);
@@ -698,10 +698,10 @@ type_3e7c8f428df57c5a contract_115c4b33b8bfbcb79d1e(const type_e97544f3f27de6db&
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_maybe_load_system_trust_future_scheduled(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_maybe_load_system_trust_future_scheduled(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_11c9deeb76699b005123(type_f4b259a42d2a15e6& self);
@@ -712,11 +712,11 @@ type_985ccee9f848aaa0 contract_11c9deeb76699b005123(type_f4b259a42d2a15e6& self)
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_12c4983a8450d4a05ec7(type_e97544f3f27de6db& self);
@@ -725,9 +725,9 @@ type_985ccee9f848aaa0 contract_12c4983a8450d4a05ec7(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "gnutls_x509_crt_int *() const", "id": "clang:13e45535fdc1831dc83110bb43f241d214d8a4f67e4431446133ea59ef68e028", "owner": {"column": 21, "file": "src/net/tls_gnutls.cc", "line": 231, "offset": 6981}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_impl_closure_observed(self, result) -> bool
+//@ antt tls_x509_cert_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_impl_closure_observed(self, result)
+//@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_8b06d75889bf2b50 contract_13e45535fdc1831dc831(const type_0a022028566ca1eb& self);
@@ -736,9 +736,9 @@ type_8b06d75889bf2b50 contract_13e45535fdc1831dc831(const type_0a022028566ca1eb&
 //@ bind {"canonical_signature": "void ()", "id": "clang:1701af3ae04818686090db2a8205003d69cd81ef6aec315acf10315d962f0943", "owner": {"column": 19, "file": "src/net/tls_gnutls.cc", "line": 1402, "offset": 52859}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "226393095b7096aaf5b6f7b92ad9686a199cfe3e089a46dd5ac16ba2eb4407e2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8bedccf75e316c6f5c6e76e6c1583ba2d74111d8153d74f6adc3d25dc0be4cfe"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_init_error_codes_effect() -> bool
+//@ antt tls_session_state_consistent() -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_init_error_codes_effect()
+//@ ensures tls_session_state_consistent()
 //@ throws true
 //@ modifies nothing
 void contract_1701af3ae04818686090();
@@ -747,11 +747,11 @@ void contract_1701af3ae04818686090();
 //@ bind {"canonical_signature": "seastar::tls::session *(void *)", "id": "clang:1806b45b70dc38b48ac8f3bee10fda93720ff69854b47f669f2319351f2b539f", "owner": {"column": 22, "file": "src/net/tls_gnutls.cc", "line": 723, "offset": 25370}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_from_transport_ptr_observed(ptr, result) -> bool
+//@ antt tls_session_state_consistent(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_from_transport_ptr_observed(ptr, result)
-//@ throws false
-//@ modifies nothing
+//@ ensures tls_session_state_consistent(result)
+//@ throws true
+//@ modifies ptr
 type_6fd37a7e51f8eb22 contract_1806b45b70dc38b48ac8(type_719ae30c3ada31c7 ptr);
 
 //@ target seastar::tls::session::do_handshake_sync::(lambda at src/net/tls_gnutls.cc:662:43)::operator()::(lambda at src/net/tls_gnutls.cc:663:48)::operator()() const
@@ -760,11 +760,11 @@ type_6fd37a7e51f8eb22 contract_1806b45b70dc38b48ac8(type_719ae30c3ada31c7 ptr);
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_sync_closure_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_sync_closure_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_06ac888f7d20997f contract_19bf4361411988329ace(const type_2a656f006493245e& self);
@@ -773,9 +773,9 @@ type_06ac888f7d20997f contract_19bf4361411988329ace(const type_2a656f006493245e&
 //@ bind {"canonical_signature": "void ()", "id": "clang:1bbeefc7ec89abf149a252ccdc335518f7124d428ae0d85415dfddc5228f50b2", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 208, "offset": 6509}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_gnutls_provider_dh_params_impl_dtor_reclaimed(self) -> bool
+//@ antt tls_dh_params_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_gnutls_provider_dh_params_impl_dtor_reclaimed(self)
+//@ ensures tls_dh_params_valid(self)
 //@ throws false
 //@ modifies self
 void contract_1bbeefc7ec89abf149a2(type_770d41701eb4ed79& self);
@@ -784,9 +784,9 @@ void contract_1bbeefc7ec89abf149a2(type_770d41701eb4ed79& self);
 //@ bind {"canonical_signature": "gnutls_certificate_credentials_st *() const", "id": "clang:1c51c4d6dbee71ed7a2d3956ec1cd9d5d6c3bfcb7c1a628c6acecb7fd96f07a8", "owner": {"column": 22, "file": "src/net/tls_gnutls.cc", "line": 310, "offset": 9152}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_gnutls_provider_certificate_credentials_impl_observed(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_gnutls_provider_certificate_credentials_impl_observed(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_a22819c7f8a72b95 contract_1c51c4d6dbee71ed7a2d(const type_ab8199590b68e84e& self);
@@ -797,11 +797,11 @@ type_a22819c7f8a72b95 contract_1c51c4d6dbee71ed7a2d(const type_ab8199590b68e84e&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_handshake_closure_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_handshake_closure_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_1d571c08b624de4f070b(const type_52fa2be5127f008a& self);
@@ -812,11 +812,11 @@ type_985ccee9f848aaa0 contract_1d571c08b624de4f070b(const type_52fa2be5127f008a&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_protocol_version_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_protocol_version_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_8926c7518452d94b contract_1f3b94451fe9571bcaf6(type_e97544f3f27de6db& self);
@@ -827,11 +827,11 @@ type_8926c7518452d94b contract_1f3b94451fe9571bcaf6(type_e97544f3f27de6db& self)
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_one_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_one_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_e4929ca1513dfed7 contract_201ff668da6674548738(type_9049f33dfa72ed97& self);
@@ -840,9 +840,9 @@ type_e4929ca1513dfed7 contract_201ff668da6674548738(type_9049f33dfa72ed97& self)
 //@ bind {"canonical_signature": "void ()", "id": "clang:20d78e76df109204398eda9ff5e0a27d6cfba1d227fb0013390a1ca7a5a84a97", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 743, "offset": 26088}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_verify_updated(self) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_verify_updated(self)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_20d78e76df109204398e(type_e97544f3f27de6db& self);
@@ -853,11 +853,11 @@ void contract_20d78e76df109204398e(type_e97544f3f27de6db& self);
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_invoke_closure_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_invoke_closure_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_234efdf04e8d6260286f(const type_c8ec3296590b3efb& self);
@@ -868,11 +868,11 @@ type_359703216daf0222 contract_234efdf04e8d6260286f(const type_c8ec3296590b3efb&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_wait_for_input_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_wait_for_input_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_25251e952e33b37cffc1(type_e97544f3f27de6db& self);
@@ -881,9 +881,9 @@ type_985ccee9f848aaa0 contract_25251e952e33b37cffc1(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &, seastar::tls::x509_crt_format, const seastar::basic_sstring<char, unsigned int, 15> &)", "id": "clang:26256867f9384bab9421a4ba8dd1be059b129c0f90164bb04b01946a742e7747", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 348, "offset": 10514}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_simple_pkcs12_updated(self, b, fmt) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_simple_pkcs12_updated(self, b, fmt)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_26256867f9384bab9421(type_f4b259a42d2a15e6& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt, type_ab24cb8636b93760 password);
@@ -892,9 +892,9 @@ void contract_26256867f9384bab9421(type_f4b259a42d2a15e6& self, type_5fbf8d2ec57
 //@ bind {"canonical_signature": "void (seastar::tls::session::type, seastar::shared_ptr<seastar::tls::certificate_credentials>, std::unique_ptr<seastar::net::connected_socket_impl>, seastar::tls::tls_options)", "id": "clang:280d7578db8c865d92bd3d5c48b2f3ce01c33e6f0117b8318f1bfa7f053e33bf", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 475, "offset": 14791}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_session_ctor_established(self, t, creds) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_session_ctor_established(self, t, creds)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_280d7578db8c865d92bd(type_e97544f3f27de6db& self, type_1303c06b0b014d0c t, type_304aad0170910911 creds, type_f46ea04e7aad3113 sock, type_584512d2cffeafd0 options);
@@ -903,9 +903,9 @@ void contract_280d7578db8c865d92bd(type_e97544f3f27de6db& self, type_1303c06b0b0
 //@ bind {"canonical_signature": "void (seastar::tls::client_auth)", "id": "clang:28facb26019190400202416f381c1a790fd80a7e38a9e4c54cfd99bf6af5d6c6", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 374, "offset": 11615}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_client_auth_updated(self, ca) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_client_auth_updated(self, ca)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_28facb26019190400202(type_f4b259a42d2a15e6& self, type_b49bef50e8fbfe15 ca);
@@ -914,9 +914,9 @@ void contract_28facb26019190400202(type_f4b259a42d2a15e6& self, type_b49bef50e8f
 //@ bind {"canonical_signature": "std::vector<seastar::tls::subject_alt_name> (std::unordered_set<seastar::tls::subject_alt_name_type>) const", "id": "clang:2a69e57cc2a9504a5907124a5bb4df1a6f9c524241468a9e008030d53c4dc65b", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1196, "offset": 45120}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_alt_name_information_closure_observed(self, types, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_alt_name_information_closure_observed(self, types, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_863e62e5e257e6bd contract_2a69e57cc2a9504a5907(const type_bf0cd181be28af1c& self, type_f8554b4c08570874 types);
@@ -927,11 +927,11 @@ type_863e62e5e257e6bd contract_2a69e57cc2a9504a5907(const type_bf0cd181be28af1c&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_future_scheduled(self, buf, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_future_scheduled(self, buf, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_2e32c56a019d9c3c323d(type_e97544f3f27de6db& self, type_5d82556cecb7d450 buf);
@@ -940,9 +940,9 @@ type_985ccee9f848aaa0 contract_2e32c56a019d9c3c323d(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:2fb9e7d910e0976ec4479869013e284abdb5c213b5436f7fcb15ff380d30290f", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 273, "offset": 8140}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_datum_ctor_established(self, s) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_datum_ctor_established(self, s)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_2fb9e7d910e0976ec447(type_9918fd8f9c702ec2& self, type_1ccd4ff48d738a8a s);
@@ -951,9 +951,9 @@ void contract_2fb9e7d910e0976ec447(type_9918fd8f9c702ec2& self, type_1ccd4ff48d7
 //@ bind {"canonical_signature": "std::optional<seastar::session_dn> () const", "id": "clang:3234f91ecbfc9c563292aa79973c8f631e39ab7f8009c233362562a6dee372aa", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1191, "offset": 44885}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_distinguished_name_closure_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_distinguished_name_closure_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_cdfd560eafe9da18 contract_3234f91ecbfc9c563292(const type_97042b8f84749f9d& self);
@@ -963,10 +963,10 @@ type_cdfd560eafe9da18 contract_3234f91ecbfc9c563292(const type_97042b8f84749f9d&
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt callback_contract_217(cb) -> bool
-//@ antt gnutls_set_dn_verification_callback_updated(self, cb) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires callback_contract_217(cb)
-//@ ensures gnutls_set_dn_verification_callback_updated(self, cb)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_34e0b196cc4e444a26da(type_f4b259a42d2a15e6& self, type_555d1e6f6a1c3e60 cb);
@@ -977,11 +977,11 @@ void contract_34e0b196cc4e444a26da(type_f4b259a42d2a15e6& self, type_555d1e6f6a1
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_c768435079fda568 contract_36b467ef65cb3afd4752(type_e97544f3f27de6db& self);
@@ -990,9 +990,9 @@ type_c768435079fda568 contract_36b467ef65cb3afd4752(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "std::vector<std::vector<unsigned char>> () const", "id": "clang:397edb4e469cb45d47740d59c9ed3d32a6092e2d8054d450ff317232908ed960", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1270, "offset": 48151}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_peer_certificate_chain_closure_observed(self, result) -> bool
+//@ antt tls_x509_cert_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_peer_certificate_chain_closure_observed(self, result)
+//@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_9f32e5b0003fb1b5 contract_397edb4e469cb45d4774(const type_aaf83067a0fe4d54& self);
@@ -1001,9 +1001,9 @@ type_9f32e5b0003fb1b5 contract_397edb4e469cb45d4774(const type_aaf83067a0fe4d54&
 //@ bind {"canonical_signature": "gnutls_sec_param_t (seastar::tls::dh_params::level)", "id": "clang:39a85c6f6bc5e8cbbf06b03145e3f8fd8a0b4b8f27ffd9ac3d15f748bb381fa8", "owner": {"column": 31, "file": "src/net/tls_gnutls.cc", "line": 155, "offset": 4447}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_to_gnutls_level_observed(l, result) -> bool
+//@ antt tls_dh_params_valid(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_to_gnutls_level_observed(l, result)
+//@ ensures tls_dh_params_valid(result)
 //@ throws true
 //@ modifies nothing
 type_0bfc7eb620b0940d contract_39a85c6f6bc5e8cbbf06(type_0081779c287d567d l);
@@ -1014,11 +1014,11 @@ type_0bfc7eb620b0940d contract_39a85c6f6bc5e8cbbf06(type_0081779c287d567d l);
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_3d1b2c7252e3980e5aa1(const type_05cd827b45bed8b0& self);
@@ -1028,10 +1028,10 @@ type_985ccee9f848aaa0 contract_3d1b2c7252e3980e5aa1(const type_05cd827b45bed8b0&
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_close_updated(self) -> bool
+//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_close_updated(self)
+//@ ensures tls_shutdown_state_consistent(self)
 //@ throws false
 //@ modifies self
 void contract_3d563324599464e2af92(type_e97544f3f27de6db& self) noexcept;
@@ -1042,11 +1042,11 @@ void contract_3d563324599464e2af92(type_e97544f3f27de6db& self) noexcept;
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_send_alert_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_send_alert_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_a2a682365244dc6c contract_3dc906ec3eeb037295ab(const type_3cd265bbb30929e0& self);
@@ -1057,11 +1057,11 @@ type_a2a682365244dc6c contract_3dc906ec3eeb037295ab(const type_3cd265bbb30929e0&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_handshake_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_handshake_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_3e4210b4265df2dc25eb(type_e97544f3f27de6db& self);
@@ -1070,9 +1070,9 @@ type_985ccee9f848aaa0 contract_3e4210b4265df2dc25eb(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "auto (unsigned long, const type-parameter-0-0 &) const", "id": "clang:3ed3b7f3f15b06f5b5ffe0ad013c3d2622b8bb2bd6739bb039b77416e8649238", "owner": {"column": 76, "file": "src/net/tls_gnutls.cc", "line": 950, "offset": 34973}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_put_closure_observed(self, s, b, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_put_closure_observed(self, s, b, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_3ed3b7f3f15b06f5b5ff(const type_276272ac7d585424& self, type_1ccd4ff48d738a8a s, type_004bf75262b961e7 b);
@@ -1081,9 +1081,9 @@ type_929260ad9b9ea9fe contract_3ed3b7f3f15b06f5b5ff(const type_276272ac7d585424&
 //@ bind {"canonical_signature": "bool () const", "id": "clang:41620b466be6f6c90d7d2fc8179017b95449d3df135e4551176abfead2c97334", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1165, "offset": 43756}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_is_resumed_closure_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_is_resumed_closure_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_41620b466be6f6c90d7d(const type_22994ce9b37b37d5& self);
@@ -1094,11 +1094,11 @@ bool contract_41620b466be6f6c90d7d(const type_22994ce9b37b37d5& self);
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_cipher_suite_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_cipher_suite_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_8926c7518452d94b contract_432a5f9fe2ddbcf06b4d(type_e97544f3f27de6db& self);
@@ -1107,9 +1107,9 @@ type_8926c7518452d94b contract_432a5f9fe2ddbcf06b4d(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "void ()", "id": "clang:43580c24e0e28262676359a752722358102fc4ef6c7bcc5210554f9747315fef", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 309, "offset": 9084}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_provider_certificate_credentials_impl_established(self) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_provider_certificate_credentials_impl_established(self)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_43580c24e0e282626763(type_f4b259a42d2a15e6& self);
@@ -1120,11 +1120,11 @@ void contract_43580c24e0e282626763(type_f4b259a42d2a15e6& self);
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_peer_certificate_chain_future_scheduled(self, result) -> bool
+//@ antt tls_x509_cert_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_peer_certificate_chain_future_scheduled(self, result)
+//@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
 type_07fb341bd5a736b1 contract_4402a747262938ab830f(type_e97544f3f27de6db& self);
@@ -1133,9 +1133,9 @@ type_07fb341bd5a736b1 contract_4402a747262938ab830f(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "std::unique_ptr<gnutls_dh_params_int, void (*)(gnutls_dh_params_int *)> () const", "id": "clang:449bda5b588dc854b00500616c51a646876027e86eb57d2205a56e2a60646fe1", "owner": {"column": 42, "file": "src/net/tls_gnutls.cc", "line": 202, "offset": 6356}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_gnutls_provider_dh_params_impl_closure_observed(self, result) -> bool
+//@ antt tls_dh_params_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_gnutls_provider_dh_params_impl_closure_observed(self, result)
+//@ ensures tls_dh_params_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_7694e3f8a31c3db3 contract_449bda5b588dc854b005(const type_b8a1defa3314de9f& self);
@@ -1144,9 +1144,9 @@ type_7694e3f8a31c3db3 contract_449bda5b588dc854b005(const type_b8a1defa3314de9f&
 //@ bind {"canonical_signature": "const gnutls_datum_t *() const", "id": "clang:452a0a836a57b8f50eea749290fdece80bf4b62257f2bef7cf354559b63a905a", "owner": {"column": 27, "file": "src/net/tls_gnutls.cc", "line": 396, "offset": 12459}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_session_resume_key_observed(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_session_resume_key_observed(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_b4011558b8c21d57 contract_452a0a836a57b8f50eea(const type_f4b259a42d2a15e6& self);
@@ -1157,11 +1157,11 @@ type_b4011558b8c21d57 contract_452a0a836a57b8f50eea(const type_f4b259a42d2a15e6&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_sync_future_scheduled(self, func, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_sync_future_scheduled(self, func, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_4550ae58e85fc48bba7d(type_e97544f3f27de6db& self, type_3c07e51ddd50d796 func);
@@ -1170,9 +1170,9 @@ type_985ccee9f848aaa0 contract_4550ae58e85fc48bba7d(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "void (const seastar::gnutls_datum &)", "id": "clang:4b1f019adb64fb02dc771cb3a9b559e2310b8e788084924d7bf45fd412b567f2", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 284, "offset": 8405}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_datum_ctor_established(self, arg0) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_datum_ctor_established(self, arg0)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_4b1f019adb64fb02dc77(type_9918fd8f9c702ec2& self, type_a5b1d8405be94159 arg0);
@@ -1181,9 +1181,9 @@ void contract_4b1f019adb64fb02dc77(type_9918fd8f9c702ec2& self, type_a5b1d8405be
 //@ bind {"canonical_signature": "const std::error_category &()", "id": "clang:4b4e5a1d1a5c3c0e079fc7d74e077ef3a9b0803fa09907487dd25211d3d61d24", "owner": {"column": 41, "file": "src/net/tls_gnutls.cc", "line": 1377, "offset": 51999}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "226393095b7096aaf5b6f7b92ad9686a199cfe3e089a46dd5ac16ba2eb4407e2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8bedccf75e316c6f5c6e76e6c1583ba2d74111d8153d74f6adc3d25dc0be4cfe"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_error_category_observed(result) -> bool
+//@ antt tls_error_category_valid(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_error_category_observed(result)
+//@ ensures tls_error_category_valid(result)
 //@ throws true
 //@ modifies nothing
 type_2bfab4b64deb2dda contract_4b4e5a1d1a5c3c0e079f();
@@ -1194,11 +1194,11 @@ type_2bfab4b64deb2dda contract_4b4e5a1d1a5c3c0e079f();
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_send_alert_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_send_alert_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_e4929ca1513dfed7 contract_4c171b7d99fc60405802(const type_efab454035f4afb5& self);
@@ -1207,9 +1207,9 @@ type_e4929ca1513dfed7 contract_4c171b7d99fc60405802(const type_efab454035f4afb5&
 //@ bind {"canonical_signature": "std::optional<seastar::session_dn> () const", "id": "clang:560ecde3f3f0306565931b411eb289457e4bdec8bf92437a72900fa1c58bad30", "owner": {"column": 31, "file": "src/net/tls_gnutls.cc", "line": 1326, "offset": 50390}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_extract_dn_information_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_extract_dn_information_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_cdfd560eafe9da18 contract_560ecde3f3f030656593(const type_e97544f3f27de6db& self);
@@ -1220,11 +1220,11 @@ type_cdfd560eafe9da18 contract_560ecde3f3f030656593(const type_e97544f3f27de6db&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_send_alert_future_scheduled(self, level, desc, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_send_alert_future_scheduled(self, level, desc, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_56aec213cc4eb50a2885(type_e97544f3f27de6db& self, type_022c83f55f8ea5ad level, type_8d2835b4b7b50c26 desc);
@@ -1233,9 +1233,9 @@ type_985ccee9f848aaa0 contract_56aec213cc4eb50a2885(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:587ba914cd973401e9ace189c48cf6e22bb7b6248f295baa51045811b3199968", "owner": {"column": 29, "file": "src/net/tls_gnutls.cc", "line": 711, "offset": 25021}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_wait_for_input_closure_observed(self, ep, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_wait_for_input_closure_observed(self, ep, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_587ba914cd973401e9ac(const type_82b2ebf6bc036819& self, type_929260ad9b9ea9fe ep);
@@ -1244,9 +1244,9 @@ type_929260ad9b9ea9fe contract_587ba914cd973401e9ac(const type_82b2ebf6bc036819&
 //@ bind {"canonical_signature": "seastar::basic_sstring<char, unsigned int, 15> () const", "id": "clang:5b6f936eeeeb498a85fc297a83dee921f7c42fc462140be54a38836a7013c405", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1297, "offset": 49329}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_cipher_suite_closure_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_cipher_suite_closure_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_4f168b953a30da5c contract_5b6f936eeeeb498a85fc(const type_7b4bd680ad99aed8& self);
@@ -1257,11 +1257,11 @@ type_4f168b953a30da5c contract_5b6f936eeeeb498a85fc(const type_7b4bd680ad99aed8&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_wait_for_eof_closure_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_wait_for_eof_closure_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_e4929ca1513dfed7 contract_5b9b7348ebc494737de8(const type_92c0c248d5164143& self);
@@ -1270,9 +1270,9 @@ type_e4929ca1513dfed7 contract_5b9b7348ebc494737de8(const type_92c0c248d5164143&
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:5cde15e2dd8319e80b0e7b3b014876cf0ae35df8899f766f040af017503553d9", "owner": {"column": 65, "file": "src/net/tls_gnutls.cc", "line": 664, "offset": 23526}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_do_handshake_sync_closure_observed(self, ep, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_do_handshake_sync_closure_observed(self, ep, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_5cde15e2dd8319e80b0e(const type_53bd02c6cee3318a& self, type_929260ad9b9ea9fe ep);
@@ -1281,9 +1281,9 @@ type_929260ad9b9ea9fe contract_5cde15e2dd8319e80b0e(const type_53bd02c6cee3318a&
 //@ bind {"canonical_signature": "void (const seastar::tls::dh_params &)", "id": "clang:5d66f16e18242f1688f74a9ff03b4793437e435eefa6558f36f9814085ad4429", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 355, "offset": 10822}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_dh_params_updated(self, dh) -> bool
+//@ antt tls_dh_params_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_dh_params_updated(self, dh)
+//@ ensures tls_dh_params_valid(self)
 //@ throws true
 //@ modifies self
 void contract_5d66f16e18242f1688f7(type_f4b259a42d2a15e6& self, type_0707ff1794b08a21 dh);
@@ -1292,9 +1292,9 @@ void contract_5d66f16e18242f1688f7(type_f4b259a42d2a15e6& self, type_0707ff1794b
 //@ bind {"canonical_signature": "void (const seastar::tls::gnutls_provider_dh_params_impl &)", "id": "clang:5f70b0b8fb8c0a76e703f28c2dedf8cb95570f761c37ce3a78ef7995b3e08c46", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 201, "offset": 6243}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_provider_dh_params_impl_ctor_established(self, v) -> bool
+//@ antt tls_dh_params_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_provider_dh_params_impl_ctor_established(self, v)
+//@ ensures tls_dh_params_valid(self)
 //@ throws true
 //@ modifies self
 void contract_5f70b0b8fb8c0a76e703(type_770d41701eb4ed79& self, type_aedc2f76160d918e v);
@@ -1303,9 +1303,9 @@ void contract_5f70b0b8fb8c0a76e703(type_770d41701eb4ed79& self, type_aedc2f76160
 //@ bind {"canonical_signature": "void (std::__exception_ptr::exception_ptr) const", "id": "clang:62a743439306f85f814a2a01277e065c31316f8fc2224dbd0cfa2857aa190bfb", "owner": {"column": 56, "file": "src/net/tls_gnutls.cc", "line": 1114, "offset": 41597}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_close_closure_effect(self, arg0) -> bool
+//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_close_closure_effect(self, arg0)
+//@ ensures tls_shutdown_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_62a743439306f85f814a(const type_5e52f41cea70e9f3& self, type_57beb24ed10e6c79 arg0);
@@ -1316,11 +1316,11 @@ void contract_62a743439306f85f814a(const type_5e52f41cea70e9f3& self, type_57beb
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_close_closure_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_close_closure_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_6d99b03e4d945d32 contract_648b8b50b4504f2357a4(const type_1ccd4420b6634141& self);
@@ -1331,11 +1331,11 @@ type_6d99b03e4d945d32 contract_648b8b50b4504f2357a4(const type_1ccd4420b6634141&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_invoke_closure_future_scheduled(self, output_future, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_invoke_closure_future_scheduled(self, output_future, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_7c017025d1ee4d4c contract_6b33f66f96eabdeab373(const type_4912d27977d7d439& self, type_985ccee9f848aaa0 output_future);
@@ -1346,11 +1346,11 @@ type_7c017025d1ee4d4c contract_6b33f66f96eabdeab373(const type_4912d27977d7d439&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_session_resume_data_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_session_resume_data_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_35fdea9b563a3d8f contract_6b6ef51c7c9e6fb775e0(type_e97544f3f27de6db& self);
@@ -1359,9 +1359,9 @@ type_35fdea9b563a3d8f contract_6b6ef51c7c9e6fb775e0(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:6d196ceeb5d821ef382c77d130c1500b367cf239fc0658b602f76593e036404c", "owner": {"column": 47, "file": "src/net/tls_gnutls.cc", "line": 1032, "offset": 38062}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_handle_output_error_closure_observed(self, f, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_handle_output_error_closure_observed(self, f, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_6d196ceeb5d821ef382c(const type_923389dd767b8376& self, type_929260ad9b9ea9fe f);
@@ -1370,9 +1370,9 @@ type_929260ad9b9ea9fe contract_6d196ceeb5d821ef382c(const type_923389dd767b8376&
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:71a16dbf88b8f59245cc878cca7a21237488b97a845d699b3dc3c04ec9068c5d", "owner": {"column": 17, "file": "src/net/tls_gnutls.cc", "line": 260, "offset": 7637}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "c27ae1465a5ac842f8a1ea3f3cbedfdb7c88417dc06606b931d52f89afd076cd", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9c0db4c4f7f705b66b994bb29794f1c1916025752c7e53d99d900132bf1e19d1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_x509_cert_ctor_established(self, b, fmt) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_x509_cert_ctor_established(self, b, fmt)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
 void contract_71a16dbf88b8f59245cc(type_1a081e40c2531276& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
@@ -1381,9 +1381,9 @@ void contract_71a16dbf88b8f59245cc(type_1a081e40c2531276& self, type_5fbf8d2ec57
 //@ bind {"canonical_signature": "void ()", "id": "clang:72fc96db96b2e4bf15447ef6ae1f73116c69cfe376a135a054ab81cf1355484a", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 88, "offset": 2299}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutlsobj_ctor_established(self) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutlsobj_ctor_established(self)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_72fc96db96b2e4bf1544(type_1b87953d09670a4f& self);
@@ -1394,11 +1394,11 @@ void contract_72fc96db96b2e4bf1544(type_1b87953d09670a4f& self);
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_send_alert_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_send_alert_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_a2a682365244dc6c contract_76c42396ea41ac74bd03(const type_40df83555e59b2dc& self);
@@ -1407,9 +1407,9 @@ type_a2a682365244dc6c contract_76c42396ea41ac74bd03(const type_40df83555e59b2dc&
 //@ bind {"canonical_signature": "std::optional<gnutls_sec_param_t> () const", "id": "clang:78fbe85a8a213ef84e1cc3d951fc115d35f5b93a27e111e61d0a9ede0a90b8b8", "owner": {"column": 39, "file": "src/net/tls_gnutls.cc", "line": 214, "offset": 6709}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_sec_param_observed(self, result) -> bool
+//@ antt tls_dh_params_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_sec_param_observed(self, result)
+//@ ensures tls_dh_params_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_51f1e0ddfc9def29 contract_78fbe85a8a213ef84e1c(const type_770d41701eb4ed79& self);
@@ -1418,9 +1418,9 @@ type_51f1e0ddfc9def29 contract_78fbe85a8a213ef84e1c(const type_770d41701eb4ed79&
 //@ bind {"canonical_signature": "seastar::basic_sstring<char, unsigned int, 15> (gnutls_certificate_type_t, unsigned int)", "id": "clang:78ff71c8463cdcbec2129ef5b55ad747e666b59d29d4e68cbb83c4c87bc85c45", "owner": {"column": 13, "file": "src/net/tls_gnutls.cc", "line": 560, "offset": 18733}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_cert_status_to_string_updated(self, type, status, result) -> bool
+//@ antt tls_x509_cert_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_cert_status_to_string_updated(self, type, status, result)
+//@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
 type_4f168b953a30da5c contract_78ff71c8463cdcbec212(type_e97544f3f27de6db& self, type_a72f2d27ef465137 type, unsigned int status);
@@ -1431,11 +1431,11 @@ type_4f168b953a30da5c contract_78ff71c8463cdcbec212(type_e97544f3f27de6db& self,
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_one_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_one_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_a2a682365244dc6c contract_7956f538a7823cb94128(const type_cb83044a4f1dd71e& self);
@@ -1444,9 +1444,9 @@ type_a2a682365244dc6c contract_7956f538a7823cb94128(const type_cb83044a4f1dd71e&
 //@ bind {"canonical_signature": "std::unique_ptr<gnutls_dh_params_int, void (*)(gnutls_dh_params_int *)> ()", "id": "clang:7979430493ed02f3eabe4417e119d6995e5b54450c57fb2529a6f3534c1d3ccf", "owner": {"column": 19, "file": "src/net/tls_gnutls.cc", "line": 171, "offset": 5164}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_new_dh_params_observed(result) -> bool
+//@ antt tls_dh_params_valid(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_new_dh_params_observed(result)
+//@ ensures tls_dh_params_valid(result)
 //@ throws true
 //@ modifies nothing
 type_7694e3f8a31c3db3 contract_7979430493ed02f3eabe();
@@ -1456,22 +1456,23 @@ type_7694e3f8a31c3db3 contract_7979430493ed02f3eabe();
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt callback_contract_217(f) -> bool
-//@ antt gnutls_state_checked_access_updated(self, f, args, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires callback_contract_217(f)
-//@ ensures gnutls_state_checked_access_updated(self, f, args, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ modifies args
 type_929260ad9b9ea9fe contract_79892be0aaced34c286f(type_e97544f3f27de6db& self, type_4201cba68c0c3f34 f, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::tls::x509_cert::impl::operator gnutls_x509_crt_int *() const
 //@ bind {"canonical_signature": "gnutls_x509_crt_int *() const", "id": "clang:7c669a97ab8b9e8d555672f639fde5e2da5e1249f15687045909919bd046572e", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 248, "offset": 7426}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_operator_gnutls_x509_crt_int_observed(self, result) -> bool
+//@ antt tls_x509_cert_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_operator_gnutls_x509_crt_int_observed(self, result)
+//@ ensures tls_x509_cert_valid(self, result)
 //@ throws false
 //@ modifies nothing
 type_8b06d75889bf2b50 contract_7c669a97ab8b9e8d5556(const type_9f22c0a1ad09ebe1& self);
@@ -1480,9 +1481,9 @@ type_8b06d75889bf2b50 contract_7c669a97ab8b9e8d5556(const type_9f22c0a1ad09ebe1&
 //@ bind {"canonical_signature": "void (const std::vector<seastar::basic_sstring<char, unsigned int, 15>> &)", "id": "clang:7cc3d61c9e57d7fcd81d1e7e6f3625257e14855117ba01c464cc92ea3509858e", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 421, "offset": 13260}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_alpn_protocols_updated(self, protocols) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_alpn_protocols_updated(self, protocols)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_7cc3d61c9e57d7fcd81d(type_f4b259a42d2a15e6& self, type_e2326e1a132035bc protocols);
@@ -1491,9 +1492,9 @@ void contract_7cc3d61c9e57d7fcd81d(type_f4b259a42d2a15e6& self, type_e2326e1a132
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:7cd53b40096a95b784722879f432c89e978d802f9eb4d24cec39a28d0562933e", "owner": {"column": 85, "file": "src/net/tls_gnutls.cc", "line": 717, "offset": 25243}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_wait_for_output_closure_observed(self, ep, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_wait_for_output_closure_observed(self, ep, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_7cd53b40096a95b78472(const type_147ac2801cc860f3& self, type_929260ad9b9ea9fe ep);
@@ -1502,11 +1503,12 @@ type_929260ad9b9ea9fe contract_7cd53b40096a95b78472(const type_147ac2801cc860f3&
 //@ bind {"canonical_signature": "long (void *, unsigned long)", "id": "clang:802fa7b19c01a2b0ba127d4b8e6273a78121f35b9a14e78dd191a00ae9a69fb4", "owner": {"column": 13, "file": "src/net/tls_gnutls.cc", "line": 967, "offset": 35617}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_pull_updated(self, dst, len, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_pull_updated(self, dst, len, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ modifies dst
 type_5d211299914f66d1 contract_802fa7b19c01a2b0ba12(type_e97544f3f27de6db& self, type_bbccd59c2eb9b737 dst, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::tls::session::do_put(std::vector<seastar::temporary_buffer<char>>)
@@ -1515,11 +1517,11 @@ type_5d211299914f66d1 contract_802fa7b19c01a2b0ba12(type_e97544f3f27de6db& self,
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_future_scheduled(self, bufs, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_future_scheduled(self, bufs, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_82c97c198c685e831026(type_e97544f3f27de6db& self, type_8aca86d60f5eabfb bufs);
@@ -1528,9 +1530,9 @@ type_985ccee9f848aaa0 contract_82c97c198c685e831026(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "void () const", "id": "clang:8581efa8721640d1b90f5353af54fa1c9a9570483dcda5b12dcfb17201f0e6c3", "owner": {"column": 20, "file": "src/net/tls_gnutls.cc", "line": 882, "offset": 31898}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_do_put_closure_effect(self) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_do_put_closure_effect(self)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_8581efa8721640d1b90f(const type_7019f68c052bd627& self);
@@ -1541,11 +1543,11 @@ void contract_8581efa8721640d1b90f(const type_7019f68c052bd627& self);
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_wait_for_eof_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_wait_for_eof_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_873e2ecb26abc692be6a(type_e97544f3f27de6db& self);
@@ -1554,9 +1556,9 @@ type_985ccee9f848aaa0 contract_873e2ecb26abc692be6a(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "void (seastar::tls::dh_params::level)", "id": "clang:884354d2feafa960101f24b19ddedbb7c29458f40e96225ae76ba203d6ba116a", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 180, "offset": 5426}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_provider_dh_params_impl_ctor_established(self, lvl) -> bool
+//@ antt tls_dh_params_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_provider_dh_params_impl_ctor_established(self, lvl)
+//@ ensures tls_dh_params_valid(self)
 //@ throws true
 //@ modifies self
 void contract_884354d2feafa960101f(type_770d41701eb4ed79& self, type_0081779c287d567d lvl);
@@ -1566,10 +1568,10 @@ void contract_884354d2feafa960101f(type_770d41701eb4ed79& self, type_0081779c287
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_from_file_closure_future_scheduled(self, buf, result) -> bool
+//@ antt tls_x509_cert_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_from_file_closure_future_scheduled(self, buf, result)
+//@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_e941a8286f058093 contract_89b8f328c47ebcbc3b6d(const type_5bb14ad35d5da206& self, type_5d82556cecb7d450 buf);
@@ -1578,11 +1580,12 @@ type_e941a8286f058093 contract_89b8f328c47ebcbc3b6d(const type_5bb14ad35d5da206&
 //@ bind {"canonical_signature": "long (void *, void *, unsigned long)", "id": "clang:89f7e1d25bf111fc82de67040a5ddf0bf76a936823d532d3a7433291bd8be512", "owner": {"column": 20, "file": "src/net/tls_gnutls.cc", "line": 739, "offset": 25950}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_pull_wrapper_observed(ptr, dst, result) -> bool
+//@ antt tls_session_state_consistent(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_pull_wrapper_observed(ptr, dst, result)
+//@ ensures tls_session_state_consistent(result)
 //@ throws true
-//@ modifies nothing
+//@ modifies ptr
+//@ modifies dst
 type_5d211299914f66d1 contract_89f7e1d25bf111fc82de(type_719ae30c3ada31c7 ptr, type_bbccd59c2eb9b737 dst, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::tls::session::do_shutdown()
@@ -1591,11 +1594,11 @@ type_5d211299914f66d1 contract_89f7e1d25bf111fc82de(type_719ae30c3ada31c7 ptr, t
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_shutdown_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_shutdown_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_8a944704de3b5251fe30(type_e97544f3f27de6db& self);
@@ -1604,9 +1607,9 @@ type_985ccee9f848aaa0 contract_8a944704de3b5251fe30(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "long (const iovec *, int)", "id": "clang:8b1bb70952ad2bb70d10cdf6a564f1f6380910fde09d678bd435ebd801576e1b", "owner": {"column": 13, "file": "src/net/tls_gnutls.cc", "line": 982, "offset": 36072}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_vec_push_updated(self, iov, iovcnt, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_vec_push_updated(self, iov, iovcnt, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_5d211299914f66d1 contract_8b1bb70952ad2bb70d10(type_e97544f3f27de6db& self, type_e3740d02efd21075 iov, int iovcnt);
@@ -1615,9 +1618,9 @@ type_5d211299914f66d1 contract_8b1bb70952ad2bb70d10(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:90c9892c65790a221c0f278f2415d7a1592cda61811bc8d5a43e87c22e8687f8", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 237, "offset": 7139}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_impl_ctor_established(self, b, fmt) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_impl_ctor_established(self, b, fmt)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
 void contract_90c9892c65790a221c0f(type_9f22c0a1ad09ebe1& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
@@ -1626,9 +1629,9 @@ void contract_90c9892c65790a221c0f(type_9f22c0a1ad09ebe1& self, type_5fbf8d2ec57
 //@ bind {"canonical_signature": "seastar::net::connected_socket_impl &() const", "id": "clang:912d9f96736203b8f1779e352c6efdb3238cfeae07c83adaadcf709af20ad086", "owner": {"column": 42, "file": "src/net/tls_gnutls.cc", "line": 1139, "offset": 42624}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_socket_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_socket_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_1d25e9db62aac435 contract_912d9f96736203b8f177(const type_e97544f3f27de6db& self);
@@ -1639,11 +1642,11 @@ type_1d25e9db62aac435 contract_912d9f96736203b8f177(const type_e97544f3f27de6db&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_flush_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_flush_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws false
 //@ modifies self
 type_985ccee9f848aaa0 contract_9144cc2d6001aafb861e(type_e97544f3f27de6db& self) noexcept;
@@ -1652,9 +1655,9 @@ type_985ccee9f848aaa0 contract_9144cc2d6001aafb861e(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:96fad82374e045676753a9cdd84e0c5e21b78abe58ac99401fa9c667c81d04e6", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 243, "offset": 7321}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_impl_dtor_reclaimed(self) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_impl_dtor_reclaimed(self)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws false
 //@ modifies self
 void contract_96fad82374e045676753(type_9f22c0a1ad09ebe1& self) noexcept;
@@ -1663,9 +1666,9 @@ void contract_96fad82374e045676753(type_9f22c0a1ad09ebe1& self) noexcept;
 //@ bind {"canonical_signature": "bool () const", "id": "clang:9ae53dbb02d69826da1e3e03ce92ca6638efa6f8f13a46adf33c6c6bad5ba9df", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 701, "offset": 24715}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_eof_observed(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_eof_observed(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_9ae53dbb02d69826da1e(const type_e97544f3f27de6db& self);
@@ -1674,9 +1677,9 @@ bool contract_9ae53dbb02d69826da1e(const type_e97544f3f27de6db& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:9c4f5ab50e5d2609575a35b6e939bb718183e0a31b1f7fc436c185ec8de33d51", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 230, "offset": 6954}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_impl_ctor_established(self) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_impl_ctor_established(self)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
 void contract_9c4f5ab50e5d2609575a(type_9f22c0a1ad09ebe1& self);
@@ -1685,9 +1688,9 @@ void contract_9c4f5ab50e5d2609575a(type_9f22c0a1ad09ebe1& self);
 //@ bind {"canonical_signature": "void (bool)", "id": "clang:9d2098eda1d991c600347af4a1b1f91e9f6b0370bc20550a8dbc37c6fbbf268c", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 417, "offset": 13133}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_enable_certificate_verification_updated(self, enable) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_enable_certificate_verification_updated(self, enable)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_9d2098eda1d991c60034(type_f4b259a42d2a15e6& self, bool enable);
@@ -1696,9 +1699,9 @@ void contract_9d2098eda1d991c60034(type_f4b259a42d2a15e6& self, bool enable);
 //@ bind {"canonical_signature": "seastar::gnutls_datum &(seastar::gnutls_datum &&)", "id": "clang:a007a408ac2568b06776ab5c8e38a4f2e752481724201b2af911158dfffebb45", "owner": {"column": 19, "file": "src/net/tls_gnutls.cc", "line": 285, "offset": 8467}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_assign_updated(self, other, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_assign_updated(self, other, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies other
@@ -1708,9 +1711,9 @@ type_29cb304326ff4e5f contract_a007a408ac2568b06776(type_9918fd8f9c702ec2& self,
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:a169a6ffd2596bf24a320767be7c5131b11a6f1262751546fc065d1f9af12d5c", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 329, "offset": 9736}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_x509_trust_updated(self, b, fmt) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_x509_trust_updated(self, b, fmt)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
 void contract_a169a6ffd2596bf24a32(type_f4b259a42d2a15e6& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
@@ -1721,11 +1724,11 @@ void contract_a169a6ffd2596bf24a32(type_f4b259a42d2a15e6& self, type_5fbf8d2ec57
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_shutdown_closure_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_shutdown_closure_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_a2a467067ab0314aec22(const type_4e8595a85fe19bb4& self);
@@ -1736,11 +1739,11 @@ type_985ccee9f848aaa0 contract_a2a467067ab0314aec22(const type_4e8595a85fe19bb4&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_force_rehandshake_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_force_rehandshake_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_a3037e3e397b92049299(type_e97544f3f27de6db& self);
@@ -1749,9 +1752,9 @@ type_985ccee9f848aaa0 contract_a3037e3e397b92049299(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &)", "id": "clang:a348be5c19184d34f4d6863aad97085f25f8e3a1c15a86053977645f3a5b29ee", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 64, "offset": 1736}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_blob_wrapper_ctor_established(self, in) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_blob_wrapper_ctor_established(self, in)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_a348be5c19184d34f4d6(type_67a183e1622b491c& self, type_891df10b5a3c62b6 in);
@@ -1760,9 +1763,9 @@ void contract_a348be5c19184d34f4d6(type_67a183e1622b491c& self, type_891df10b5a3
 //@ bind {"canonical_signature": "void (int)", "id": "clang:a54ba2603c7c35742a91f503273f3308c1a7607ad358ca3d0c0b3dc7535ce62c", "owner": {"column": 13, "file": "src/net/tls_gnutls.cc", "line": 119, "offset": 3300}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gtls_chk_effect(res) -> bool
+//@ antt tls_error_category_valid(res) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gtls_chk_effect(res)
+//@ ensures tls_error_category_valid(res)
 //@ throws true
 //@ modifies nothing
 void contract_a54ba2603c7c35742a91(int res);
@@ -1771,9 +1774,9 @@ void contract_a54ba2603c7c35742a91(int res);
 //@ bind {"canonical_signature": "gnutls_certificate_credentials_st *() const", "id": "clang:a77c849925756fb5c704d0d12ca041a58cc0821e45058eacb163de859c06409f", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 325, "offset": 9645}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_operator_gnutls_certificate_credentials_st_observed(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_operator_gnutls_certificate_credentials_st_observed(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_a22819c7f8a72b95 contract_a77c849925756fb5c704(const type_f4b259a42d2a15e6& self);
@@ -1782,9 +1785,9 @@ type_a22819c7f8a72b95 contract_a77c849925756fb5c704(const type_f4b259a42d2a15e6&
 //@ bind {"canonical_signature": "auto ()", "id": "clang:a8f1f5cbf7ef5c94c67c10635b89a6bcf4a2b74631fac13d23613700e440a211", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1155, "offset": 43251}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "state_checked_access(Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "state_checked_access", "usr": "c:@N@seastar@N@tls@S@session@FT@>2#T#pTstate_checked_access#&&t0.0#P&&t0.1# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_state_checked_access_closure_updated(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_state_checked_access_closure_updated(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_a8f1f5cbf7ef5c94c67c(type_9d87652df4dc3eae& self);
@@ -1793,9 +1796,9 @@ type_929260ad9b9ea9fe contract_a8f1f5cbf7ef5c94c67c(type_9d87652df4dc3eae& self)
 //@ bind {"canonical_signature": "std::optional<seastar::basic_sstring<char, unsigned int, 15>> () const", "id": "clang:a99bc26d8ca36f602981e6f0fb97e3fb5f733db2716e4a292b7eb18fdbb10767", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1286, "offset": 48849}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_selected_alpn_protocol_closure_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_selected_alpn_protocol_closure_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_dfb583c68ff568f7 contract_a99bc26d8ca36f602981(const type_1c886aa21f79d787& self);
@@ -1806,11 +1809,11 @@ type_dfb583c68ff568f7 contract_a99bc26d8ca36f602981(const type_1c886aa21f79d787&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_wait_for_output_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_wait_for_output_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_aa1362b134aeba6b8e53(type_e97544f3f27de6db& self);
@@ -1821,11 +1824,11 @@ type_985ccee9f848aaa0 contract_aa1362b134aeba6b8e53(type_e97544f3f27de6db& self)
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_put_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_put_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_ab91b28fccc229e23786(type_eec2f50b4c583074& self);
@@ -1836,11 +1839,11 @@ type_985ccee9f848aaa0 contract_ab91b28fccc229e23786(type_eec2f50b4c583074& self)
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_close_closure_future_scheduled(self, f) -> bool
+//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_close_closure_future_scheduled(self, f)
+//@ ensures tls_shutdown_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_aba51925c1c6bf2bf074(const type_3716bebc96472806& self, type_985ccee9f848aaa0 f);
@@ -1849,9 +1852,9 @@ void contract_aba51925c1c6bf2bf074(const type_3716bebc96472806& self, type_985cc
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:ad409f78b0912a7167c68988998febb1a7a8fe1d118fbe31dd152ad5584117bc", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 76, "offset": 2021}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_gnutlsinit_dtor_reclaimed(self) -> bool
+//@ antt tls_ffi_handle_released(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_gnutlsinit_dtor_reclaimed(self)
+//@ ensures tls_ffi_handle_released(self)
 //@ throws false
 //@ modifies self
 void contract_ad409f78b0912a7167c6(type_06ae623f1af34ee0& self) noexcept;
@@ -1862,11 +1865,11 @@ void contract_ad409f78b0912a7167c6(type_06ae623f1af34ee0& self) noexcept;
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_close_closure_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_close_closure_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_9147e1802b8190dc contract_adf73910874e96cb62d4(const type_faa914b078b7b52e& self);
@@ -1877,11 +1880,11 @@ type_9147e1802b8190dc contract_adf73910874e96cb62d4(const type_faa914b078b7b52e&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_flush_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_flush_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_af6653a79881663c69d3(const type_7cb828b490f81c5d& self);
@@ -1890,9 +1893,9 @@ type_985ccee9f848aaa0 contract_af6653a79881663c69d3(const type_7cb828b490f81c5d&
 //@ bind {"canonical_signature": "void () const", "id": "clang:b10686f025372346c481fbf40ace1c9463e799bbe749f1e2e99b6a671532e046", "owner": {"column": 74, "file": "src/net/tls_gnutls.cc", "line": 1097, "offset": 40632}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_shutdown_closure_effect(self) -> bool
+//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_shutdown_closure_effect(self)
+//@ ensures tls_shutdown_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_b10686f025372346c481(const type_2f7f223a245007b3& self);
@@ -1901,9 +1904,9 @@ void contract_b10686f025372346c481(const type_2f7f223a245007b3& self);
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:b2f24e6ab21d3a37270893116bbec43623f5a69a874a687346c515e14952703e", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 319, "offset": 9483}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_gnutls_provider_certificate_credentials_impl_reclaimed(self) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_gnutls_provider_certificate_credentials_impl_reclaimed(self)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws false
 //@ modifies self
 void contract_b2f24e6ab21d3a372708(type_f4b259a42d2a15e6& self) noexcept;
@@ -1914,11 +1917,11 @@ void contract_b2f24e6ab21d3a372708(type_f4b259a42d2a15e6& self) noexcept;
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_alt_name_information_future_scheduled(self, types, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_alt_name_information_future_scheduled(self, types, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_0356cbbab32bdd91 contract_b3c8a30b9c3a81498b90(type_e97544f3f27de6db& self, type_f8554b4c08570874 types);
@@ -1927,9 +1930,9 @@ type_0356cbbab32bdd91 contract_b3c8a30b9c3a81498b90(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:b5317e6f32873dce8d09d0d1942ca16b3034584ce3ddb273d8d31b6ba9d9b845", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 73, "offset": 1966}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutlsinit_ctor_established(self) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutlsinit_ctor_established(self)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_b5317e6f32873dce8d09(type_06ae623f1af34ee0& self);
@@ -1938,20 +1941,20 @@ void contract_b5317e6f32873dce8d09(type_06ae623f1af34ee0& self);
 //@ bind {"canonical_signature": "long (void *, const iovec *, int)", "id": "clang:bd3de0a8fd578203b62de3830b5dafdb50e5945b1e4cbdeb637cf89396fc7c2c", "owner": {"column": 20, "file": "src/net/tls_gnutls.cc", "line": 736, "offset": 25781}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_vec_push_wrapper_observed(ptr, iov, result) -> bool
+//@ antt tls_session_state_consistent(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_vec_push_wrapper_observed(ptr, iov, result)
+//@ ensures tls_session_state_consistent(result)
 //@ throws true
-//@ modifies nothing
+//@ modifies ptr
 type_5d211299914f66d1 contract_bd3de0a8fd578203b62d(type_719ae30c3ada31c7 ptr, type_e3740d02efd21075 iov, int iovcnt);
 
 //@ target seastar::local_error_category()
 //@ bind {"canonical_signature": "const std::error_category &()", "id": "clang:bf89d616280806f908bcec1c807f48f709d2eba13b9776cc26fd1494a5470261", "owner": {"column": 35, "file": "src/net/tls_gnutls.cc", "line": 113, "offset": 3168}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_local_error_category_observed(result) -> bool
+//@ antt tls_error_category_valid(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_local_error_category_observed(result)
+//@ ensures tls_error_category_valid(result)
 //@ throws true
 //@ modifies nothing
 type_2bfab4b64deb2dda contract_bf89d616280806f908bc();
@@ -1962,11 +1965,11 @@ type_2bfab4b64deb2dda contract_bf89d616280806f908bc();
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_handle_output_error_future_scheduled(self, res, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_handle_output_error_future_scheduled(self, res, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_c057284fbea9cb688614(type_e97544f3f27de6db& self, int res);
@@ -1975,9 +1978,9 @@ type_985ccee9f848aaa0 contract_c057284fbea9cb688614(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "void (seastar::tls::session_resume_mode, std::span<const unsigned char>)", "id": "clang:c0a47614b84a81846e4898c07edf201f9fdc14dbcabd39c7828f1b55d5bb7254", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 380, "offset": 11777}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_session_resume_mode_updated(self, m, key) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_session_resume_mode_updated(self, m, key)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_c0a47614b84a81846e48(type_f4b259a42d2a15e6& self, type_453c537fd738f93f m, type_e5a9b0df79f4e91a key);
@@ -1988,11 +1991,11 @@ void contract_c0a47614b84a81846e48(type_f4b259a42d2a15e6& self, type_453c537fd73
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_force_rehandshake_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_force_rehandshake_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_c13302a51327b8624889(type_e97544f3f27de6db& self);
@@ -2003,11 +2006,11 @@ type_985ccee9f848aaa0 contract_c13302a51327b8624889(type_e97544f3f27de6db& self)
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_selected_alpn_protocol_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_selected_alpn_protocol_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_09207c0cd4735739 contract_c1a03013fc3e05bc2e64(type_e97544f3f27de6db& self);
@@ -2017,10 +2020,10 @@ type_09207c0cd4735739 contract_c1a03013fc3e05bc2e64(type_e97544f3f27de6db& self)
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt gnutls_anonymous_closure_observed(self, func, args, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires callback_contract_217(func)
-//@ ensures gnutls_anonymous_closure_observed(self, func, args, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_c4dcd43e7cac81a00943(const type_95b3c212e9cf2ab8& self, type_929260ad9b9ea9fe func, type_834eeb909832a3cd args) noexcept;
@@ -2029,9 +2032,9 @@ type_929260ad9b9ea9fe contract_c4dcd43e7cac81a00943(const type_95b3c212e9cf2ab8&
 //@ bind {"canonical_signature": "const char *() const noexcept", "id": "clang:c50a1ce352e252e2d3d70e1d2a8928386c1b21df763dc55410c6ef0a436a4637", "owner": {"column": 18, "file": "src/net/tls_gnutls.cc", "line": 101, "offset": 2755}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_name_observed(self, result) -> bool
+//@ antt tls_error_category_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_name_observed(self, result)
+//@ ensures tls_error_category_valid(self, result)
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_c50a1ce352e252e2d3d7(const type_82c6c95ff491aba9& self) noexcept;
@@ -2040,9 +2043,9 @@ type_387c7058f6e8c669 contract_c50a1ce352e252e2d3d7(const type_82c6c95ff491aba9&
 //@ bind {"canonical_signature": "void (const seastar::basic_sstring<char, unsigned int, 15> &)", "id": "clang:c5ba1801bb428de527dedaf447bc1415853d134582ab2fad13c7908f86cbb270", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 399, "offset": 12544}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_priority_string_updated(self, prio) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_priority_string_updated(self, prio)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_c5ba1801bb428de527de(type_f4b259a42d2a15e6& self, type_ab24cb8636b93760 prio);
@@ -2051,9 +2054,9 @@ void contract_c5ba1801bb428de527de(type_f4b259a42d2a15e6& self, type_ab24cb8636b
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::tls::dh_params_impl> (const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:c7a35f5f5e19fa9bc7235b48013d98eb901069161d93c93377c17ef749f0ec71", "owner": {"column": 51, "file": "src/net/tls_gnutls.cc", "line": 1398, "offset": 52706}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "226393095b7096aaf5b6f7b92ad9686a199cfe3e089a46dd5ac16ba2eb4407e2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8bedccf75e316c6f5c6e76e6c1583ba2d74111d8153d74f6adc3d25dc0be4cfe"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_make_dh_params_observed(b, fmt, result) -> bool
+//@ antt tls_dh_params_valid(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_make_dh_params_observed(b, fmt, result)
+//@ ensures tls_dh_params_valid(result)
 //@ throws true
 //@ modifies nothing
 type_851894555eeaf60d contract_c7a35f5f5e19fa9bc723(type_891df10b5a3c62b6 b, type_a85475eabb25bc3a fmt);
@@ -2063,10 +2066,10 @@ type_851894555eeaf60d contract_c7a35f5f5e19fa9bc723(type_891df10b5a3c62b6 b, typ
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_maybe_load_system_trust_closure_future_scheduled(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_maybe_load_system_trust_closure_future_scheduled(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_c7de64f10fe00d63fb30(const type_34601ecc9323ca7b& self);
@@ -2077,11 +2080,11 @@ type_359703216daf0222 contract_c7de64f10fe00d63fb30(const type_34601ecc9323ca7b&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_closure_future_scheduled(self, buf, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_closure_future_scheduled(self, buf, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_e48238bf563affda contract_c989d9a12c71620543a5(const type_1bac444ab3f4d4c2& self, type_5d82556cecb7d450 buf);
@@ -2090,9 +2093,9 @@ type_e48238bf563affda contract_c989d9a12c71620543a5(const type_1bac444ab3f4d4c2&
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:cc6746075eb3e4c85bfbbaefa0670fde61f11624dd566152cfa4ceb6898a35bc", "owner": {"column": 38, "file": "src/net/tls_gnutls.cc", "line": 1080, "offset": 39849}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_wait_for_eof_closure_observed(self, buf, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_wait_for_eof_closure_observed(self, buf, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_cc6746075eb3e4c85bfb(const type_81360770fdacebc3& self, type_929260ad9b9ea9fe buf);
@@ -2101,9 +2104,9 @@ type_929260ad9b9ea9fe contract_cc6746075eb3e4c85bfb(const type_81360770fdacebc3&
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:ccda1c5c4379c73385ac6ae5cbe877cb3c1b322f2e5c89ecac54ae915ddb9791", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 554, "offset": 18602}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_session_dtor_reclaimed(self) -> bool
+//@ antt tls_ffi_handle_released(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_session_dtor_reclaimed(self)
+//@ ensures tls_ffi_handle_released(self)
 //@ throws false
 //@ modifies self
 void contract_ccda1c5c4379c73385ac(type_e97544f3f27de6db& self) noexcept;
@@ -2112,9 +2115,9 @@ void contract_ccda1c5c4379c73385ac(type_e97544f3f27de6db& self) noexcept;
 //@ bind {"canonical_signature": "std::vector<unsigned char> () const", "id": "clang:cdbb771d7414aa35b8d0cd88c3b9d66d52e82a7f494e588c4c492ee19776c888", "owner": {"column": 37, "file": "src/net/tls_gnutls.cc", "line": 1170, "offset": 43939}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_session_resume_data_closure_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_session_resume_data_closure_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_27aae0b46038dcca contract_cdbb771d7414aa35b8d0(const type_8f47a376440f3993& self);
@@ -2123,9 +2126,9 @@ type_27aae0b46038dcca contract_cdbb771d7414aa35b8d0(const type_8f47a376440f3993&
 //@ bind {"canonical_signature": "seastar::tls::client_auth () const", "id": "clang:cdd9f5763e3606dc81487bdea1f0654305a4801efe7a97785007129880c97f2b", "owner": {"column": 17, "file": "src/net/tls_gnutls.cc", "line": 377, "offset": 11707}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_client_auth_observed(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_client_auth_observed(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_b49bef50e8fbfe15 contract_cdd9f5763e3606dc8148(const type_f4b259a42d2a15e6& self);
@@ -2134,9 +2137,9 @@ type_b49bef50e8fbfe15 contract_cdd9f5763e3606dc8148(const type_f4b259a42d2a15e6&
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:ce8c163c622afece6f9f0c2c54da24221991a1f30e2e68ec02152c609b9f62d3", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 297, "offset": 8813}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_gnutls_datum_dtor_reclaimed(self) -> bool
+//@ antt tls_ffi_handle_released(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_gnutls_datum_dtor_reclaimed(self)
+//@ ensures tls_ffi_handle_released(self)
 //@ throws false
 //@ modifies self
 void contract_ce8c163c622afece6f9f(type_9918fd8f9c702ec2& self) noexcept;
@@ -2145,9 +2148,9 @@ void contract_ce8c163c622afece6f9f(type_9918fd8f9c702ec2& self) noexcept;
 //@ bind {"canonical_signature": "seastar::tls::session_resume_mode () const", "id": "clang:cf272a5e114704ff9195c93e1349dd4232ecebbf6b456bf299b64a5cbcc9354d", "owner": {"column": 25, "file": "src/net/tls_gnutls.cc", "line": 393, "offset": 12356}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_session_resume_mode_observed(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_session_resume_mode_observed(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_453c537fd738f93f contract_cf272a5e114704ff9195(const type_f4b259a42d2a15e6& self);
@@ -2158,11 +2161,11 @@ type_453c537fd738f93f contract_cf272a5e114704ff9195(const type_f4b259a42d2a15e6&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_wait_for_eof_closure_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_wait_for_eof_closure_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_cf8103cf0586fc3f1c7c(const type_17195f70cad84c28& self);
@@ -2171,9 +2174,9 @@ type_359703216daf0222 contract_cf8103cf0586fc3f1c7c(const type_17195f70cad84c28&
 //@ bind {"canonical_signature": "gnutls_priority_st *() const", "id": "clang:d35d0b38af9d830f0d40d5c7cfc1e9417044343fc0e46ca67c3a34c3bd28d69d", "owner": {"column": 23, "file": "src/net/tls_gnutls.cc", "line": 409, "offset": 12952}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_get_priority_observed(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_get_priority_observed(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_b4889f606e77b081 contract_d35d0b38af9d830f0d40(const type_f4b259a42d2a15e6& self);
@@ -2182,9 +2185,9 @@ type_b4889f606e77b081 contract_d35d0b38af9d830f0d40(const type_f4b259a42d2a15e6&
 //@ bind {"canonical_signature": "void (std::__exception_ptr::exception_ptr) const", "id": "clang:d543225a18c6250d945a5efc37b86b4ee101a8b776eabf584d80ea11f8fd453e", "owner": {"column": 57, "file": "src/net/tls_gnutls.cc", "line": 1118, "offset": 41780}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_close_closure_effect(self, arg0) -> bool
+//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_close_closure_effect(self, arg0)
+//@ ensures tls_shutdown_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_d543225a18c6250d945a(const type_1c7a77e744f53c6e& self, type_57beb24ed10e6c79 arg0);
@@ -2194,10 +2197,10 @@ void contract_d543225a18c6250d945a(const type_1c7a77e744f53c6e& self, type_57beb
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_close_closure_effect(self) -> bool
+//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_close_closure_effect(self)
+//@ ensures tls_shutdown_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_d8b2a61df66a9954761a(const type_7efaf2f7e7710a43& self);
@@ -2207,10 +2210,10 @@ void contract_d8b2a61df66a9954761a(const type_7efaf2f7e7710a43& self);
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_handle_error_future_scheduled(self, res, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_handle_error_future_scheduled(self, res, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_d90d50caeb7b37b1772c(type_e97544f3f27de6db& self, int res);
@@ -2219,9 +2222,9 @@ type_985ccee9f848aaa0 contract_d90d50caeb7b37b1772c(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:dbda1448eef78659c94d7c9e7dca50195888176ae8bedf03e74f1bc795941a41", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 280, "offset": 8336}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_datum_ctor_established(self) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_datum_ctor_established(self)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_dbda1448eef78659c94d(type_9918fd8f9c702ec2& self);
@@ -2230,9 +2233,9 @@ void contract_dbda1448eef78659c94d(type_9918fd8f9c702ec2& self);
 //@ bind {"canonical_signature": "std::unique_ptr<gnutls_dh_params_int, void (*)(gnutls_dh_params_int *)> () const", "id": "clang:dbedd69caeb07e43246fb64b16eb9c6e0c974a0a6e7fb6643593788e9fcadf65", "owner": {"column": 42, "file": "src/net/tls_gnutls.cc", "line": 194, "offset": 6018}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_gnutls_provider_dh_params_impl_closure_observed(self, result) -> bool
+//@ antt tls_dh_params_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_gnutls_provider_dh_params_impl_closure_observed(self, result)
+//@ ensures tls_dh_params_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_7694e3f8a31c3db3 contract_dbedd69caeb07e43246f(const type_054568a3bc0d204b& self);
@@ -2242,10 +2245,10 @@ type_7694e3f8a31c3db3 contract_dbedd69caeb07e43246f(const type_054568a3bc0d204b&
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_set_system_trust_future_scheduled(self, result) -> bool
+//@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_set_system_trust_future_scheduled(self, result)
+//@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_dd2ff69c15dd0e4405db(type_f4b259a42d2a15e6& self);
@@ -2254,9 +2257,9 @@ type_985ccee9f848aaa0 contract_dd2ff69c15dd0e4405db(type_f4b259a42d2a15e6& self)
 //@ bind {"canonical_signature": "void (seastar::temporary_buffer<char>) const", "id": "clang:de7f9ebf9159cdc3357ecd3f248805bc5eb3382bb5fcf9ec0091ed5070ea5013", "owner": {"column": 31, "file": "src/net/tls_gnutls.cc", "line": 708, "offset": 24901}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_wait_for_input_closure_effect(self, buf) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_wait_for_input_closure_effect(self, buf)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_de7f9ebf9159cdc3357e(const type_e21300ec99e08ac6& self, type_2a27531bc3503d9e buf);
@@ -2267,11 +2270,11 @@ void contract_de7f9ebf9159cdc3357e(const type_e21300ec99e08ac6& self, type_2a275
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_one_future_scheduled(self, ptr, size, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_one_future_scheduled(self, ptr, size, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_e065fd4d1f0a35bdb0bb(type_e97544f3f27de6db& self, type_387c7058f6e8c669 ptr, type_1ccd4ff48d738a8a size);
@@ -2280,9 +2283,9 @@ type_985ccee9f848aaa0 contract_e065fd4d1f0a35bdb0bb(type_e97544f3f27de6db& self,
 //@ bind {"canonical_signature": "gnutls_session_int *() const", "id": "clang:e1ceca2bbccaaa5334fcfd46b686646ca542734249cee12dec6615f31b212607", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 1016, "offset": 37441}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_operator_gnutls_session_int_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_operator_gnutls_session_int_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_3bfa5f9a30e71082 contract_e1ceca2bbccaaa5334fc(const type_e97544f3f27de6db& self);
@@ -2291,9 +2294,9 @@ type_3bfa5f9a30e71082 contract_e1ceca2bbccaaa5334fc(const type_e97544f3f27de6db&
 //@ bind {"canonical_signature": "std::basic_string<char> (int) const", "id": "clang:e1e7fc4cdad1876d5551ad4ec2bc409457dcfc8e417f4a21d13ba3282a24e634", "owner": {"column": 17, "file": "src/net/tls_gnutls.cc", "line": 104, "offset": 2835}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_message_observed(self, error, result) -> bool
+//@ antt tls_error_category_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_message_observed(self, error, result)
+//@ ensures tls_error_category_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_71fc1fac5cd5e6f9 contract_e1e7fc4cdad1876d5551(const type_82c6c95ff491aba9& self, int error);
@@ -2302,9 +2305,9 @@ type_71fc1fac5cd5e6f9 contract_e1e7fc4cdad1876d5551(const type_82c6c95ff491aba9&
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:e202c49296840bb166611b6c119e37e1a5aa3394f7578cadad34d90403e36b87", "owner": {"column": 10, "file": "src/net/tls_gnutls.cc", "line": 335, "offset": 9978}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_x509_crl_updated(self, b, fmt) -> bool
+//@ antt tls_x509_cert_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_x509_crl_updated(self, b, fmt)
+//@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
 void contract_e202c49296840bb16661(type_f4b259a42d2a15e6& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
@@ -2315,11 +2318,11 @@ void contract_e202c49296840bb16661(type_f4b259a42d2a15e6& self, type_5fbf8d2ec57
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_invoke_closure_future_scheduled(self, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_invoke_closure_future_scheduled(self, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_e256faeb353707e664e5(const type_9f72d347dbbf13cc& self);
@@ -2330,11 +2333,11 @@ type_985ccee9f848aaa0 contract_e256faeb353707e664e5(const type_9f72d347dbbf13cc&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_get_distinguished_name_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_get_distinguished_name_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_1037f5e0490113bb contract_e3fef99b4d5b03d80eb9(type_e97544f3f27de6db& self);
@@ -2343,9 +2346,9 @@ type_1037f5e0490113bb contract_e3fef99b4d5b03d80eb9(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "void (const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:e4067a27e7bbf7e09408e675fd610cf9b93caa62923022f184f694a6ddb4980a", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 193, "offset": 5906}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_gnutls_provider_dh_params_impl_ctor_established(self, pkcs3, fmt) -> bool
+//@ antt tls_dh_params_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_gnutls_provider_dh_params_impl_ctor_established(self, pkcs3, fmt)
+//@ ensures tls_dh_params_valid(self)
 //@ throws true
 //@ modifies self
 void contract_e4067a27e7bbf7e09408(type_770d41701eb4ed79& self, type_5fbf8d2ec570bdf5 pkcs3, type_729757cd22cb5083 fmt);
@@ -2354,9 +2357,9 @@ void contract_e4067a27e7bbf7e09408(type_770d41701eb4ed79& self, type_5fbf8d2ec57
 //@ bind {"canonical_signature": "void () const", "id": "clang:e4bc6bcbbc043be177707e1c7099d024c29876ef615a49f3bab2d5042c12f393", "owner": {"column": 22, "file": "src/net/tls_gnutls.cc", "line": 369, "offset": 11423}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_set_system_trust_closure_effect(self) -> bool
+//@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_set_system_trust_closure_effect(self)
+//@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_e4bc6bcbbc043be17770(const type_43e7a139ed00f780& self);
@@ -2368,12 +2371,12 @@ void contract_e4bc6bcbbc043be17770(const type_43e7a139ed00f780& self);
 //@ antt callback_contract_217(func) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_handshake_invoke_future_scheduled(self, func, result) -> bool
+//@ antt tls_handshake_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires callback_contract_217(func)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_handshake_invoke_future_scheduled(self, func, result)
+//@ ensures tls_handshake_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_e65348d92010046dfd99(type_e97544f3f27de6db& self, type_f25ea05d3a5a4869 func);
@@ -2383,10 +2386,10 @@ type_985ccee9f848aaa0 contract_e65348d92010046dfd99(type_e97544f3f27de6db& self,
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_is_resumed_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_is_resumed_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_dcd3d31da154d878 contract_e6605805b0945a95a7bf(type_e97544f3f27de6db& self);
@@ -2395,10 +2398,10 @@ type_dcd3d31da154d878 contract_e6605805b0945a95a7bf(type_e97544f3f27de6db& self)
 //@ bind {"canonical_signature": "seastar::shared_ptr<seastar::tls::credentials_impl> ()", "id": "clang:e667103973ef79eab4f82875bec7d4f4d59f13648be2ac43ab78a657faed322b", "owner": {"column": 48, "file": "src/net/tls_gnutls.cc", "line": 1390, "offset": 52392}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "226393095b7096aaf5b6f7b92ad9686a199cfe3e089a46dd5ac16ba2eb4407e2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8bedccf75e316c6f5c6e76e6c1583ba2d74111d8153d74f6adc3d25dc0be4cfe"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_make_credentials_impl_observed(result) -> bool
+//@ antt tls_credentials_state_consistent(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_make_credentials_impl_observed(result)
-//@ throws false
+//@ ensures tls_credentials_state_consistent(result)
+//@ throws true
 //@ modifies nothing
 type_7240cadab332512a contract_e667103973ef79eab4f8();
 
@@ -2408,11 +2411,11 @@ type_7240cadab332512a contract_e667103973ef79eab4f8();
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_closure_future_scheduled(self, b, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_closure_future_scheduled(self, b, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies b
 type_985ccee9f848aaa0 contract_e99158dc7cc5830f02dc(const type_d077f164334fefc8& self, type_49e7e842711a5b55 b);
@@ -2423,11 +2426,11 @@ type_985ccee9f848aaa0 contract_e99158dc7cc5830f02dc(const type_d077f164334fefc8&
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_put_future_scheduled(self, bufs, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_put_future_scheduled(self, bufs, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_eb8a5a4ff58dc1cca8a6(type_e97544f3f27de6db& self, type_7733aff5b35b3512 bufs);
@@ -2438,11 +2441,11 @@ type_985ccee9f848aaa0 contract_eb8a5a4ff58dc1cca8a6(type_e97544f3f27de6db& self,
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_shutdown_future_scheduled(self, result) -> bool
+//@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_shutdown_future_scheduled(self, result)
+//@ ensures tls_shutdown_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_edfb35c08b991aa42039(type_e97544f3f27de6db& self);
@@ -2452,10 +2455,10 @@ type_985ccee9f848aaa0 contract_edfb35c08b991aa42039(type_e97544f3f27de6db& self)
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt gnutls_from_file_future_scheduled(filename, fmt, result) -> bool
+//@ antt tls_x509_cert_valid(result) -> bool
 //@ requires gnutls_tls_ffi_219()
 //@ requires network_queue_fairness_216()
-//@ ensures gnutls_from_file_future_scheduled(filename, fmt, result)
+//@ ensures tls_x509_cert_valid(result)
 //@ throws true
 //@ modifies nothing
 type_0cd5f023bafe8920 contract_eea1ed65b683c3f6e355(type_ab24cb8636b93760 filename, type_729757cd22cb5083 fmt);
@@ -2466,11 +2469,11 @@ type_0cd5f023bafe8920 contract_eea1ed65b683c3f6e355(type_ab24cb8636b93760 filena
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_send_alert_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_send_alert_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_a2a682365244dc6c contract_f0a040ec7f9013184b4c(const type_e52598da01d2b0c0& self);
@@ -2479,11 +2482,9 @@ type_a2a682365244dc6c contract_f0a040ec7f9013184b4c(const type_e52598da01d2b0c0&
 //@ bind {"canonical_signature": "void (std::unique_ptr<gnutls_dh_params_int, void (*)(gnutls_dh_params_int *)>)", "id": "clang:f57199ae7a11f51acdd19a8d54e586b6a94c3793158d43d5f3ea84382988a91c", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 177, "offset": 5342}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt callback_contract_217(p) -> bool
-//@ antt gnutls_gnutls_provider_dh_params_impl_ctor_established(self, p) -> bool
+//@ antt tls_dh_params_valid(self) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ requires callback_contract_217(p)
-//@ ensures gnutls_gnutls_provider_dh_params_impl_ctor_established(self, p)
+//@ ensures tls_dh_params_valid(self)
 //@ throws true
 //@ modifies self
 void contract_f57199ae7a11f51acdd1(type_770d41701eb4ed79& self, type_7694e3f8a31c3db3 p);
@@ -2494,11 +2495,11 @@ void contract_f57199ae7a11f51acdd1(type_770d41701eb4ed79& self, type_7694e3f8a31
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_put_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_put_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_f625f38bd0c31eb28054(const type_acf28929621cfbcb& self);
@@ -2507,9 +2508,9 @@ type_985ccee9f848aaa0 contract_f625f38bd0c31eb28054(const type_acf28929621cfbcb&
 //@ bind {"canonical_signature": "void () const", "id": "clang:f66cb528f171d4efe57c40cee1e07cdb954b95a6e2c132df005d3959d86afae1", "owner": {"column": 20, "file": "src/net/tls_gnutls.cc", "line": 873, "offset": 31571}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_do_put_closure_effect(self) -> bool
+//@ antt tls_session_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_do_put_closure_effect(self)
+//@ ensures tls_session_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_f66cb528f171d4efe57c(const type_a73c19588d9cddcf& self);
@@ -2518,9 +2519,9 @@ void contract_f66cb528f171d4efe57c(const type_a73c19588d9cddcf& self);
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::tls::dh_params_impl> (seastar::tls::dh_params::level)", "id": "clang:f6f9f878e5c1b15c21ce1c6f87b83d80785c9a2702bc48d331319087decfc402", "owner": {"column": 51, "file": "src/net/tls_gnutls.cc", "line": 1394, "offset": 52543}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "226393095b7096aaf5b6f7b92ad9686a199cfe3e089a46dd5ac16ba2eb4407e2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8bedccf75e316c6f5c6e76e6c1583ba2d74111d8153d74f6adc3d25dc0be4cfe"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_make_dh_params_observed(lvl, result) -> bool
+//@ antt tls_dh_params_valid(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_make_dh_params_observed(lvl, result)
+//@ ensures tls_dh_params_valid(result)
 //@ throws true
 //@ modifies nothing
 type_851894555eeaf60d contract_f6f9f878e5c1b15c21ce(type_673a4ab525fc0b4a lvl);
@@ -2529,9 +2530,9 @@ type_851894555eeaf60d contract_f6f9f878e5c1b15c21ce(type_673a4ab525fc0b4a lvl);
 //@ bind {"canonical_signature": "gnutls_session_int *() const", "id": "clang:f9badb209ac543d6e047d244bbff7207817fca616eac8bbc53abed49465fb5e2", "owner": {"column": 54, "file": "src/net/tls_gnutls.cc", "line": 480, "offset": 15288}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
-//@ antt gnutls_session_closure_observed(self, result) -> bool
+//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
-//@ ensures gnutls_session_closure_observed(self, result)
+//@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_3bfa5f9a30e71082 contract_f9badb209ac543d6e047(const type_d3fe2b7e4012d40a& self);
@@ -2540,9 +2541,9 @@ type_3bfa5f9a30e71082 contract_f9badb209ac543d6e047(const type_d3fe2b7e4012d40a&
 //@ bind {"canonical_signature": "std::vector<unsigned char> ()", "id": "clang:fb6537695bf74c7075d2b9e0158c2bdab0bab6c61fc8c2de36d76e556c62fa42", "owner": {"column": 35, "file": "src/net/tls_gnutls.cc", "line": 1382, "offset": 52113}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "226393095b7096aaf5b6f7b92ad9686a199cfe3e089a46dd5ac16ba2eb4407e2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8bedccf75e316c6f5c6e76e6c1583ba2d74111d8153d74f6adc3d25dc0be4cfe"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt gnutls_tls_ffi_219() -> bool
-//@ antt gnutls_generate_session_ticket_key_observed(result) -> bool
+//@ antt tls_session_state_consistent(result) -> bool
 //@ requires gnutls_tls_ffi_219()
-//@ ensures gnutls_generate_session_ticket_key_observed(result)
+//@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_ba164e54fc50c7f6 contract_fb6537695bf74c7075d2();
@@ -2553,11 +2554,11 @@ type_ba164e54fc50c7f6 contract_fb6537695bf74c7075d2();
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_get_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_get_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_c768435079fda568 contract_fe4f90cacd3c1bd940f1(type_e97544f3f27de6db& self);
@@ -2568,11 +2569,11 @@ type_c768435079fda568 contract_fe4f90cacd3c1bd940f1(type_e97544f3f27de6db& self)
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt gnutls_do_get_closure_future_scheduled(self, result) -> bool
+//@ antt tls_record_io_future_live(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures gnutls_do_get_closure_future_scheduled(self, result)
+//@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_c768435079fda568 contract_ff0378b1f89288bd550d(const type_1c704e9c8ee72c8b& self);

@@ -146,9 +146,9 @@ struct record_3aa22018ce0f07baf97d;
 //@ bind {"canonical_signature": "seastar::net::datagram_channel (const seastar::socket_address &)", "id": "clang:0ff40a54da3bafcd6e024fd76cf165dfcb59262e0b53499c46b93e36ad067b22", "owner": {"column": 45, "file": "src/net/native-stack.cc", "line": 212, "offset": 7514}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_make_bound_datagram_channel_updated(self, local, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_make_bound_datagram_channel_updated(self, local, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_f7fce41c4d82fb92 contract_0ff40a54da3bafcd6e02(type_7ed3d92f5ce24cb3& self, type_861fdf1b8597568f local);
@@ -157,9 +157,9 @@ type_f7fce41c4d82fb92 contract_0ff40a54da3bafcd6e02(type_7ed3d92f5ce24cb3& self,
 //@ bind {"canonical_signature": "const std::vector<seastar::net::inet_address> &() const", "id": "clang:136d7c4e1e3fc2481b143914f6e58d59ee9e71542dce097a7cadd254ce3a8ba0", "owner": {"column": 43, "file": "src/net/native-stack.cc", "line": 396, "offset": 14442}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_addresses_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_addresses_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_062512944050ae2e contract_136d7c4e1e3fc2481b14(const type_202e197e62416b12& self);
@@ -168,9 +168,9 @@ type_062512944050ae2e contract_136d7c4e1e3fc2481b14(const type_202e197e62416b12&
 //@ bind {"canonical_signature": "const seastar::basic_sstring<char, unsigned int, 15> &() const", "id": "clang:1e3b139ae0391c912a2b5cbcd556d0fe55f29ec0c15fdf497846bf55e72c5041", "owner": {"column": 20, "file": "src/net/native-stack.cc", "line": 393, "offset": 14339}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_display_name_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_display_name_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_ab24cb8636b93760 contract_1e3b139ae0391c912a2b(const type_202e197e62416b12& self);
@@ -179,9 +179,9 @@ type_ab24cb8636b93760 contract_1e3b139ae0391c912a2b(const type_202e197e62416b12&
 //@ bind {"canonical_signature": "seastar::socket ()", "id": "clang:24e3cdc95f028fe36099a237b3fffe2e6f7aa3b58f92f9fe1a6627dae3a49f49", "owner": {"column": 39, "file": "src/net/native-stack.cc", "line": 236, "offset": 8568}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_socket_updated(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_socket_updated(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_40ec4ff542bfab13 contract_24e3cdc95f028fe36099(type_7ed3d92f5ce24cb3& self);
@@ -191,10 +191,10 @@ type_40ec4ff542bfab13 contract_24e3cdc95f028fe36099(type_7ed3d92f5ce24cb3& self)
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_create_native_net_device_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_create_native_net_device_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_2af35a510152752fde02(const type_ed59e31dcd41a788& self);
@@ -203,9 +203,9 @@ void contract_2af35a510152752fde02(const type_ed59e31dcd41a788& self);
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:3bdcd9dd75edcdfb8f4494cf059b9bd346b4f67aa36e9e42dd91903b85aaa788", "owner": {"column": 14, "file": "src/net/native-stack.cc", "line": 383, "offset": 14060}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_index_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_index_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_b30614e938007035 contract_3bdcd9dd75edcdfb8f44(const type_202e197e62416b12& self);
@@ -214,9 +214,9 @@ type_b30614e938007035 contract_3bdcd9dd75edcdfb8f44(const type_202e197e62416b12&
 //@ bind {"canonical_signature": "void (seastar::net::ethernet_address, seastar::net::ipv4_address)", "id": "clang:4397982d328edea1a2448d61b1b2b97880b1de75f46f34431345233bd6bc6ead", "owner": {"column": 6, "file": "src/net/native-stack.cc", "line": 313, "offset": 11276}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b8fe52cdc759bf3505320edf11da9db74a174d84b9271bd3a19b2d56340548dd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt native_stack_arp_learn_effect(l2, l3) -> bool
+//@ antt native_stack_socket_consistent(l2, l3) -> bool
 //@ requires native_netdev_boundary_219()
-//@ ensures native_stack_arp_learn_effect(l2, l3)
+//@ ensures native_stack_socket_consistent(l2, l3)
 //@ throws true
 //@ modifies nothing
 void contract_4397982d328edea1a244(type_34361a0304b4535c l2, type_7779c3ff5f793192 l3);
@@ -226,10 +226,10 @@ void contract_4397982d328edea1a244(type_34361a0304b4535c l2, type_7779c3ff5f7931
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_create_native_net_device_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_create_native_net_device_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_4a729765041fde02e99f(const type_ee5e1a38f1f372cd& self);
@@ -238,9 +238,9 @@ void contract_4a729765041fde02e99f(const type_ee5e1a38f1f372cd& self);
 //@ bind {"canonical_signature": "seastar::server_socket (seastar::socket_address, seastar::listen_options)", "id": "clang:4b50d637ecf9dc16891024b21cdc0b80f350198168129cd567516e993c4bdd7f", "owner": {"column": 23, "file": "src/net/native-stack.cc", "line": 231, "offset": 8320}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_listen_updated(self, sa, opts, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_listen_updated(self, sa, opts, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_4ebfa24c2f2766ce contract_4b50d637ecf9dc168910(type_7ed3d92f5ce24cb3& self, type_040e9493f6a119df sa, type_47127684de92f803 opts);
@@ -250,10 +250,10 @@ type_4ebfa24c2f2766ce contract_4b50d637ecf9dc168910(type_7ed3d92f5ce24cb3& self,
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_run_dhcp_future_scheduled(self, is_renew, res, result) -> bool
+//@ antt native_stack_io_future_live(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_run_dhcp_future_scheduled(self, is_renew, res, result)
+//@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_4fcb814d482ea2f3b6be(type_7ed3d92f5ce24cb3& self, bool is_renew, type_ce5b0245e3a16322 res);
@@ -263,10 +263,10 @@ type_985ccee9f848aaa0 contract_4fcb814d482ea2f3b6be(type_7ed3d92f5ce24cb3& self,
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_run_dhcp_closure_future_scheduled(self, lease, result) -> bool
+//@ antt native_stack_io_future_live(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_run_dhcp_closure_future_scheduled(self, lease, result)
+//@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_514c0f71c4bf0b08684f(const type_fcaa34d5d21994b4& self, type_6eca05c328bc21b7 lease);
@@ -276,10 +276,10 @@ type_359703216daf0222 contract_514c0f71c4bf0b08684f(const type_fcaa34d5d21994b4&
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_on_dhcp_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_on_dhcp_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_53c1a5979d6d30f70a7f(const type_bdb24c021563b95a& self);
@@ -289,10 +289,10 @@ void contract_53c1a5979d6d30f70a7f(const type_bdb24c021563b95a& self);
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt native_stack_create_future_scheduled(opts, result) -> bool
+//@ antt native_stack_io_future_live(result) -> bool
 //@ requires native_netdev_boundary_219()
 //@ requires network_queue_fairness_216()
-//@ ensures native_stack_create_future_scheduled(opts, result)
+//@ ensures native_stack_io_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_18a23002c6f6439f contract_577da8e74725564a433f(type_689ef7b728e75496 opts);
@@ -302,10 +302,10 @@ type_18a23002c6f6439f contract_577da8e74725564a433f(type_689ef7b728e75496 opts);
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_initialize_closure_future_scheduled(self, result) -> bool
+//@ antt native_stack_io_future_live(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_initialize_closure_future_scheduled(self, result)
+//@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_a28c9f55b1dbcabc contract_579f6bdd26fa1e0ee1f7(const type_1557c20bdeb247c0& self);
@@ -314,9 +314,9 @@ type_a28c9f55b1dbcabc contract_579f6bdd26fa1e0ee1f7(const type_1557c20bdeb247c0&
 //@ bind {"canonical_signature": "void (const seastar::net::native_network_stack::native_network_interface &)", "id": "clang:5c9f7519b78223e8b3e54974bdb7434545e966be85ea24f733910de494d836e1", "owner": {"column": 5, "file": "src/net/native-stack.cc", "line": 381, "offset": 13977}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt native_stack_native_network_interface_ctor_established(self, arg0) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219()
-//@ ensures native_stack_native_network_interface_ctor_established(self, arg0)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_5c9f7519b78223e8b3e5(type_202e197e62416b12& self, type_6044c0867decf5c4 arg0);
@@ -325,9 +325,9 @@ void contract_5c9f7519b78223e8b3e5(type_202e197e62416b12& self, type_6044c0867de
 //@ bind {"canonical_signature": "void (const seastar::net::native_network_stack &)", "id": "clang:63cc2ef15fa1b5b5046491b7f048dc3633d1769c1977b124c885ae4b385a26bb", "owner": {"column": 5, "file": "src/net/native-stack.cc", "line": 374, "offset": 13683}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt native_stack_native_network_interface_ctor_established(self, stack) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219()
-//@ ensures native_stack_native_network_interface_ctor_established(self, stack)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_63cc2ef15fa1b5b50464(type_202e197e62416b12& self, type_6ef5f92955bd20ad stack);
@@ -337,10 +337,10 @@ void contract_63cc2ef15fa1b5b50464(type_202e197e62416b12& self, type_6ef5f92955b
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_initialize_future_scheduled(self, result) -> bool
+//@ antt native_stack_io_future_live(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_initialize_future_scheduled(self, result)
+//@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_6984ae26d037a46ef377(type_7ed3d92f5ce24cb3& self);
@@ -349,9 +349,9 @@ type_985ccee9f848aaa0 contract_6984ae26d037a46ef377(type_7ed3d92f5ce24cb3& self)
 //@ bind {"canonical_signature": "const seastar::basic_sstring<char, unsigned int, 15> &() const", "id": "clang:6c15e1534e6b7b9f59ad78be69de5848778436579da20fcc5a0e83a90ce865ce", "owner": {"column": 20, "file": "src/net/native-stack.cc", "line": 389, "offset": 14226}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_name_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_name_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_ab24cb8636b93760 contract_6c15e1534e6b7b9f59ad(const type_202e197e62416b12& self);
@@ -360,9 +360,9 @@ type_ab24cb8636b93760 contract_6c15e1534e6b7b9f59ad(const type_202e197e62416b12&
 //@ bind {"canonical_signature": "void (const seastar::net::native_stack_options &, std::shared_ptr<seastar::net::device>)", "id": "clang:70646e0068d62fd688d5403e7ced48cf53d75bc9a321399fd49cf5e6c0bd2a31", "owner": {"column": 6, "file": "src/net/native-stack.cc", "line": 322, "offset": 11536}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "c52fb9871927cbb5d4a0d53f1385a30083fb75e15b617ac99ba9eedaf88084cb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2e50b1fb4e21f669641207e0be5975cb135454885cf45047b1b163391ef8f81c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt native_stack_create_native_stack_effect(opts, dev) -> bool
+//@ antt native_stack_socket_consistent(opts, dev) -> bool
 //@ requires native_netdev_boundary_219()
-//@ ensures native_stack_create_native_stack_effect(opts, dev)
+//@ ensures native_stack_socket_consistent(opts, dev)
 //@ throws true
 //@ modifies nothing
 void contract_70646e0068d62fd688d5(type_5a97e0d28bfa6b19 opts, type_4785324ae55cb5d3 dev);
@@ -371,11 +371,9 @@ void contract_70646e0068d62fd688d5(type_5a97e0d28bfa6b19 opts, type_4785324ae55c
 //@ bind {"canonical_signature": "void (const seastar::net::native_stack_options &, std::shared_ptr<seastar::net::device>)", "id": "clang:712ad9496f46cd34814da52a75d853a3aa82a3e32168b8986bda6e9d68486506", "owner": {"column": 23, "file": "src/net/native-stack.cc", "line": 216, "offset": 7646}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt network_queue_fairness_216() -> bool
-//@ antt native_stack_native_network_stack_ctor_established(self, opts, dev) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219()
-//@ requires network_queue_fairness_216()
-//@ ensures native_stack_native_network_stack_ctor_established(self, opts, dev)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_712ad9496f46cd34814d(type_7ed3d92f5ce24cb3& self, type_5a97e0d28bfa6b19 opts, type_4785324ae55cb5d3 dev);
@@ -385,10 +383,10 @@ void contract_712ad9496f46cd34814d(type_7ed3d92f5ce24cb3& self, type_5a97e0d28bf
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_create_native_net_device_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_create_native_net_device_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_7567384a7d3024f8e08d(const type_6fafe660382a71a3& self);
@@ -397,9 +395,9 @@ void contract_7567384a7d3024f8e08d(const type_6fafe660382a71a3& self);
 //@ bind {"canonical_signature": "void (const seastar::net::native_stack_options &)", "id": "clang:75b5d36410ce56e927ab2e325b7b35226f2300870162d072bd9dc8ff649cb1b8", "owner": {"column": 6, "file": "src/net/native-stack.cc", "line": 56, "offset": 1495}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt native_stack_create_native_net_device_effect(opts) -> bool
+//@ antt native_stack_socket_consistent(opts) -> bool
 //@ requires native_netdev_boundary_219()
-//@ ensures native_stack_create_native_net_device_effect(opts)
+//@ ensures native_stack_socket_consistent(opts)
 //@ throws true
 //@ modifies nothing
 void contract_75b5d36410ce56e927ab(type_5a97e0d28bfa6b19 opts);
@@ -408,9 +406,9 @@ void contract_75b5d36410ce56e927ab(type_5a97e0d28bfa6b19 opts);
 //@ bind {"canonical_signature": "bool () const", "id": "clang:7a0d7c2e2434381518d8a35170feb08e426e154a2fcb995b69a457adc3e57ca1", "owner": {"column": 10, "file": "src/net/native-stack.cc", "line": 402, "offset": 14620}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_is_loopback_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_is_loopback_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_7a0d7c2e2434381518d8(const type_202e197e62416b12& self);
@@ -419,9 +417,9 @@ bool contract_7a0d7c2e2434381518d8(const type_202e197e62416b12& self);
 //@ bind {"canonical_signature": "bool () const", "id": "clang:7ddc13a5829a20b5ad5714c7b9bde6dabe6c05be502a13d1b1d5ffd76e6a5d1b", "owner": {"column": 10, "file": "src/net/native-stack.cc", "line": 411, "offset": 14816}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_supports_ipv6_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_supports_ipv6_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_7ddc13a5829a20b5ad57(const type_202e197e62416b12& self);
@@ -430,9 +428,9 @@ bool contract_7ddc13a5829a20b5ad57(const type_202e197e62416b12& self);
 //@ bind {"canonical_signature": "void (unsigned int)", "id": "clang:8c7dea4ef9a1a39b1622515c59083e917c1079c11a42c7c53860a4238a430abc", "owner": {"column": 18, "file": "src/net/native-stack.cc", "line": 196, "offset": 6910}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_clear_stats_updated(self, scheduling_group_id) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_clear_stats_updated(self, scheduling_group_id)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_8c7dea4ef9a1a39b1622(type_7ed3d92f5ce24cb3& self, unsigned int scheduling_group_id);
@@ -441,9 +439,9 @@ void contract_8c7dea4ef9a1a39b1622(type_7ed3d92f5ce24cb3& self, unsigned int sch
 //@ bind {"canonical_signature": "bool ()", "id": "clang:92c9974aef9188f89598589e1641841012ca17d634f8fb98f54c4349a936f6a7", "owner": {"column": 18, "file": "src/net/native-stack.cc", "line": 178, "offset": 6272}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_has_per_core_namespace_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_has_per_core_namespace_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_92c9974aef9188f89598(type_7ed3d92f5ce24cb3& self);
@@ -452,9 +450,9 @@ bool contract_92c9974aef9188f89598(type_7ed3d92f5ce24cb3& self);
 //@ bind {"canonical_signature": "bool () const", "id": "clang:94afbd2b7637cf3049a5bc17e57622e5f1e2ec6ad9c4489cdca66f11cfc82534", "owner": {"column": 10, "file": "src/net/native-stack.cc", "line": 408, "offset": 14755}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_is_up_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_is_up_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_94afbd2b7637cf3049a5(const type_202e197e62416b12& self);
@@ -464,10 +462,10 @@ bool contract_94afbd2b7637cf3049a5(const type_202e197e62416b12& self);
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_create_native_net_device_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_create_native_net_device_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_9756674ee29e505a69f3(const type_7a56e7fe9cffea33& self);
@@ -476,9 +474,9 @@ void contract_9756674ee29e505a69f3(const type_7a56e7fe9cffea33& self);
 //@ bind {"canonical_signature": "std::vector<seastar::network_interface> ()", "id": "clang:990e37b0cdbe9e0a29cf2705c213e2df98e47cffdd1b273ff734a272c6a264d9", "owner": {"column": 54, "file": "src/net/native-stack.cc", "line": 416, "offset": 14934}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_network_interfaces_updated(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_network_interfaces_updated(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_f446694c3e1b2df3 contract_990e37b0cdbe9e0a29cf(type_7ed3d92f5ce24cb3& self);
@@ -487,9 +485,9 @@ type_f446694c3e1b2df3 contract_990e37b0cdbe9e0a29cf(type_7ed3d92f5ce24cb3& self)
 //@ bind {"canonical_signature": "void () const", "id": "clang:9d295fbadda0c03ef60cdeb52ee6468d897b3544b45d403e007cbd13b0f7295c", "owner": {"column": 21, "file": "src/net/native-stack.cc", "line": 285, "offset": 10437}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_on_dhcp_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_on_dhcp_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_9d295fbadda0c03ef60c(const type_97a94930f8e3e1b2& self);
@@ -498,9 +496,9 @@ void contract_9d295fbadda0c03ef60c(const type_97a94930f8e3e1b2& self);
 //@ bind {"canonical_signature": "void () const", "id": "clang:a668efbde9fffcf2a252a54890eea12de288693929a4cddfb8b28cfa26860e4e", "owner": {"column": 17, "file": "src/net/native-stack.cc", "line": 126, "offset": 4174}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_create_native_net_device_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_create_native_net_device_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_a668efbde9fffcf2a252(const type_053c37b649fcce9c& self);
@@ -509,9 +507,9 @@ void contract_a668efbde9fffcf2a252(const type_053c37b649fcce9c& self);
 //@ bind {"canonical_signature": "void () const", "id": "clang:a94cf76c3b9f0e501eaac55f2a2c140f14c17c4c26aebd6120956242e8861b47", "owner": {"column": 20, "file": "src/net/native-stack.cc", "line": 256, "offset": 9481}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_run_dhcp_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_run_dhcp_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_a94cf76c3b9f0e501eaa(const type_1892d2a802b45b9b& self);
@@ -520,9 +518,9 @@ void contract_a94cf76c3b9f0e501eaa(const type_1892d2a802b45b9b& self);
 //@ bind {"canonical_signature": "seastar::statistics (unsigned int)", "id": "clang:a98ae2cd9d3af57c94f13970f675fce214be187142c2097d8e4de62b130ead10", "owner": {"column": 24, "file": "src/net/native-stack.cc", "line": 189, "offset": 6639}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_stats_updated(self, scheduling_group_id, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_stats_updated(self, scheduling_group_id, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_49d4843163a72a45 contract_a98ae2cd9d3af57c94f1(type_7ed3d92f5ce24cb3& self, unsigned int scheduling_group_id);
@@ -531,9 +529,9 @@ type_49d4843163a72a45 contract_a98ae2cd9d3af57c94f1(type_7ed3d92f5ce24cb3& self,
 //@ bind {"canonical_signature": "void () const", "id": "clang:c451e8fa6169e33420d1e43b844c168005053ca735e18fc962dfc55659f21b4d", "owner": {"column": 39, "file": "src/net/native-stack.cc", "line": 252, "offset": 9233}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_run_dhcp_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_run_dhcp_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_c451e8fa6169e33420d1(const type_eb8aba54162d3e4f& self);
@@ -542,9 +540,9 @@ void contract_c451e8fa6169e33420d1(const type_eb8aba54162d3e4f& self);
 //@ bind {"canonical_signature": "bool () const", "id": "clang:ca36c7fdaea283e584fc9692df66a2171df456271935c6f4c249fc8c8cefddd4", "owner": {"column": 10, "file": "src/net/native-stack.cc", "line": 405, "offset": 14688}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_is_virtual_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_is_virtual_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_ca36c7fdaea283e584fc(const type_202e197e62416b12& self);
@@ -553,9 +551,9 @@ bool contract_ca36c7fdaea283e584fc(const type_202e197e62416b12& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:cdf173876009f3ea0dba3af89e9c68abb09c91b51e230067628c36c1903d1a81", "owner": {"column": 23, "file": "src/net/native-stack.cc", "line": 326, "offset": 11791}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "c52fb9871927cbb5d4a0d53f1385a30083fb75e15b617ac99ba9eedaf88084cb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2e50b1fb4e21f669641207e0be5975cb135454885cf45047b1b163391ef8f81c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt native_stack_native_stack_options_ctor_established(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219()
-//@ ensures native_stack_native_stack_options_ctor_established(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_cdf173876009f3ea0dba(type_bb41ec67678fea58& self);
@@ -565,10 +563,10 @@ void contract_cdf173876009f3ea0dba(type_bb41ec67678fea58& self);
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_on_dhcp_updated(self, lease, is_renew) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_on_dhcp_updated(self, lease, is_renew)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_d3c753c8d8cb412335d7(type_7ed3d92f5ce24cb3& self, type_6eca05c328bc21b7 lease, bool is_renew);
@@ -577,9 +575,9 @@ void contract_d3c753c8d8cb412335d7(type_7ed3d92f5ce24cb3& self, type_6eca05c328b
 //@ bind {"canonical_signature": "void () const", "id": "clang:d752c88b7393e30d0718b93022b87844df72b09aae336efad31e8a7c0a8b6cda", "owner": {"column": 31, "file": "src/net/native-stack.cc", "line": 246, "offset": 8855}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_run_dhcp_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_run_dhcp_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_d752c88b7393e30d0718(const type_5aec98f8d1e6982e& self);
@@ -588,9 +586,9 @@ void contract_d752c88b7393e30d0718(const type_5aec98f8d1e6982e& self);
 //@ bind {"canonical_signature": "const std::vector<unsigned char> () const", "id": "clang:db85f5307da31181b901f2f56237a22f4b8f6e2ef6a0c52be0d445145df7699c", "owner": {"column": 32, "file": "src/net/native-stack.cc", "line": 399, "offset": 14535}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_hardware_address_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_hardware_address_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_cc07b584bb0c21f7 contract_db85f5307da31181b901(const type_202e197e62416b12& self);
@@ -600,10 +598,10 @@ type_cc07b584bb0c21f7 contract_db85f5307da31181b901(const type_202e197e62416b12&
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt native_stack_run_dhcp_closure_future_scheduled(self, result) -> bool
+//@ antt native_stack_io_future_live(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures native_stack_run_dhcp_closure_future_scheduled(self, result)
+//@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_06ac888f7d20997f contract_ef4452512c1b9cd73049(type_c1ccbe67bbce2d8f& self);
@@ -612,9 +610,9 @@ type_06ac888f7d20997f contract_ef4452512c1b9cd73049(type_c1ccbe67bbce2d8f& self)
 //@ bind {"canonical_signature": "void (seastar::net::ethernet_address, seastar::net::ipv4_address)", "id": "clang:f1208c253738cfdeb8793a01f051b7f4738c6b70bb610893223ebd34298bd763", "owner": {"column": 10, "file": "src/net/native-stack.cc", "line": 179, "offset": 6333}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_arp_learn_updated(self, l2, l3) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_arp_learn_updated(self, l2, l3)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_f1208c253738cfdeb879(type_7ed3d92f5ce24cb3& self, type_34361a0304b4535c l2, type_7779c3ff5f793192 l3);
@@ -623,9 +621,9 @@ void contract_f1208c253738cfdeb879(type_7ed3d92f5ce24cb3& self, type_34361a0304b
 //@ bind {"canonical_signature": "seastar::network_stack_entry ()", "id": "clang:f22618c22895643b13eb0498c0530e52e858c5cbe20e070bbf20c8e55e80b79b", "owner": {"column": 21, "file": "src/net/native-stack.cc", "line": 365, "offset": 13298}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "c52fb9871927cbb5d4a0d53f1385a30083fb75e15b617ac99ba9eedaf88084cb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2e50b1fb4e21f669641207e0be5975cb135454885cf45047b1b163391ef8f81c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219() -> bool
-//@ antt native_stack_register_native_stack_observed(result) -> bool
+//@ antt native_stack_socket_consistent(result) -> bool
 //@ requires native_netdev_boundary_219()
-//@ ensures native_stack_register_native_stack_observed(result)
+//@ ensures native_stack_socket_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_1464486d0a2eb564 contract_f22618c22895643b13eb();
@@ -634,9 +632,9 @@ type_1464486d0a2eb564 contract_f22618c22895643b13eb();
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:f3072233e762799b776e1182443824dddd1addd034a0e7b014aac14e96585b58", "owner": {"column": 14, "file": "src/net/native-stack.cc", "line": 386, "offset": 14122}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_mtu_observed(self, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_mtu_observed(self, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_b30614e938007035 contract_f3072233e762799b776e(const type_202e197e62416b12& self);
@@ -645,20 +643,21 @@ type_b30614e938007035 contract_f3072233e762799b776e(const type_202e197e62416b12&
 //@ bind {"canonical_signature": "void (seastar::net::ip_packet_filter *)", "id": "clang:f61e1a9868aea7c001d45412d6bf0a351603258b4fffb18413418616ddec732b", "owner": {"column": 10, "file": "src/net/native-stack.cc", "line": 159, "offset": 5302}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_set_ipv4_packet_filter_updated(self, filter) -> bool
+//@ antt native_stack_socket_consistent(self, filter) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_set_ipv4_packet_filter_updated(self, filter)
+//@ ensures native_stack_socket_consistent(self, filter)
 //@ throws true
 //@ modifies self
+//@ modifies filter
 void contract_f61e1a9868aea7c001d4(type_7ed3d92f5ce24cb3& self, type_6c9b4f83a72aceaa filter);
 
 //@ target seastar::net::arp_learn::(lambda at src/net/native-stack.cc:316:30)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:fd273b948e9d2f9c434bd8cfac11bfddf17cce9a750e1a239cfbf8ead7a1c982", "owner": {"column": 30, "file": "src/net/native-stack.cc", "line": 316, "offset": 11407}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_arp_learn_closure_effect(self) -> bool
+//@ antt native_stack_socket_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_arp_learn_closure_effect(self)
+//@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_fd273b948e9d2f9c434b(const type_9bafb88e8a282715& self);
@@ -667,9 +666,9 @@ void contract_fd273b948e9d2f9c434b(const type_9bafb88e8a282715& self);
 //@ bind {"canonical_signature": "seastar::net::datagram_channel (unsigned short)", "id": "clang:ff75e93f9c08d6faa0f33a9a6a12cd0272845678073d128f2562b4b7f0eed054", "owner": {"column": 45, "file": "src/net/native-stack.cc", "line": 204, "offset": 7270}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9428c65062af43bf1d77d14f64496e96a95ae03ca2b294e31140f3f9ffdda8c5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3c7c5df35aa68d8a231f07a7e4f0ed249bb0b8a9ac08d1007eb4ef0e5e65fd15"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt native_netdev_boundary_219(self) -> bool
-//@ antt native_stack_make_unbound_datagram_channel_updated(self, family, result) -> bool
+//@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
-//@ ensures native_stack_make_unbound_datagram_channel_updated(self, family, result)
+//@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_f7fce41c4d82fb92 contract_ff75e93f9c08d6faa0f3(type_7ed3d92f5ce24cb3& self, type_9e6e358ea5daa087 family);

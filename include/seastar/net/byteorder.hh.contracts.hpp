@@ -57,9 +57,9 @@ void contract_082c96a3c97b91b6db71();
 //@ target seastar::net::ntoh(const type-parameter-0-0 &)
 //@ bind {"canonical_signature": "type-parameter-0-0 (const type-parameter-0-0 &)", "id": "clang:0aea493937924783058e21a8567938d78dac20a896ef5e71094da503fcd8ea2c", "owner": {"column": 3, "file": "include/seastar/net/byteorder.hh", "line": 112, "offset": 3130}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/net/byteorder.hh", "line": 110, "offset": 3112}, "end": {"column": 18, "file": "include/seastar/net/byteorder.hh", "line": 110, "offset": 3119}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt byteorder_ntoh_observed(x, result) -> bool
+//@ antt packed_scalar_endian_converted(result) -> bool
 //@ requires true
-//@ ensures byteorder_ntoh_observed(x, result)
+//@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
 type_e632b7095b0bf32c contract_0aea493937924783058e(type_1f48c1a6649c43dd x);
@@ -77,9 +77,9 @@ type_5713cb131243ab67 contract_0b5a142c8feb5829eb9b(type_5713cb131243ab67 x);
 //@ target seastar::net::hton(const type-parameter-0-0 &)
 //@ bind {"canonical_signature": "type-parameter-0-0 (const type-parameter-0-0 &)", "id": "clang:18d75b2f332c07674c03e8661d7ec114b470438e1aa33443b82cbff9dfdacaf8", "owner": {"column": 3, "file": "include/seastar/net/byteorder.hh", "line": 120, "offset": 3317}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/net/byteorder.hh", "line": 118, "offset": 3299}, "end": {"column": 18, "file": "include/seastar/net/byteorder.hh", "line": 118, "offset": 3306}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt byteorder_hton_observed(x, result) -> bool
+//@ antt packed_scalar_endian_converted(result) -> bool
 //@ requires true
-//@ ensures byteorder_hton_observed(x, result)
+//@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
 type_e632b7095b0bf32c contract_18d75b2f332c07674c03(type_1f48c1a6649c43dd x);
@@ -87,19 +87,19 @@ type_e632b7095b0bf32c contract_18d75b2f332c07674c03(type_1f48c1a6649c43dd x);
 //@ target seastar::net::ntoh::(lambda at include/seastar/net/byteorder.hh:114:27)::operator()(type-parameter-1-0 &&...) const
 //@ bind {"canonical_signature": "auto (type-parameter-1-0 &&...) const", "id": "clang:1d9f386adf69ce1a5981d2de79bb6e8cdbb091b48b498d2a1e073fa8168cd93a", "owner": {"column": 27, "file": "include/seastar/net/byteorder.hh", "line": 114, "offset": 3190}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "ntoh(const T &)", "kind": "FunctionTemplate", "name": "ntoh", "usr": "c:@N@seastar@N@net@FT@>1#Tntoh#&1t0.0#S1_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt byteorder_ntoh_closure_observed(self, what, result) -> bool
+//@ antt packed_scalar_endian_converted(self, result) -> bool
 //@ requires true
-//@ ensures byteorder_ntoh_closure_observed(self, what, result)
+//@ ensures packed_scalar_endian_converted(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies what
 type_929260ad9b9ea9fe contract_1d9f386adf69ce1a5981(const type_eafc32cc1386cc1f& self, type_3067a2e5b5bbe643 what);
 
 //@ target seastar::net::operator<<(std::basic_ostream<char> &, const seastar::unaligned<type-parameter-0-0> &)
 //@ bind {"canonical_signature": "std::basic_ostream<char> &(std::basic_ostream<char> &, const seastar::unaligned<type-parameter-0-0> &)", "id": "clang:23a29d1e4c9be2e37f325778e82ef03623ad0bc4b5ad5a5b8691a3ab690f4492", "owner": {"column": 22, "file": "include/seastar/net/byteorder.hh", "line": 86, "offset": 2594}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/net/byteorder.hh", "line": 85, "offset": 2561}, "end": {"column": 21, "file": "include/seastar/net/byteorder.hh", "line": 85, "offset": 2571}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt packed_scalar_streamed(os, v, result) -> bool
+//@ antt net_formatted_to_stream(result) -> bool
 //@ requires true
-//@ ensures packed_scalar_streamed(os, v, result)
+//@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
 type_62ef9f4c47e26107 contract_23a29d1e4c9be2e37f32(type_62ef9f4c47e26107 os, type_f6ce8f2f2568a1ce v);
@@ -149,9 +149,9 @@ type_807c8adab639ba06 contract_37ba8f19fbda5f40c9c8(type_807c8adab639ba06 x);
 //@ target seastar::net::hton(const seastar::unaligned<type-parameter-0-0> &)
 //@ bind {"canonical_signature": "type-parameter-0-0 (const seastar::unaligned<type-parameter-0-0> &)", "id": "clang:4401048d1822aba8c8fcc7d819d3ddb5edfc0b595fd1eb87399b6471bc1dadc5", "owner": {"column": 10, "file": "include/seastar/net/byteorder.hh", "line": 80, "offset": 2488}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/net/byteorder.hh", "line": 79, "offset": 2467}, "end": {"column": 21, "file": "include/seastar/net/byteorder.hh", "line": 79, "offset": 2477}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt byteorder_hton_observed(x, result) -> bool
+//@ antt packed_scalar_endian_converted(result) -> bool
 //@ requires true
-//@ ensures byteorder_hton_observed(x, result)
+//@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
 type_e632b7095b0bf32c contract_4401048d1822aba8c8fc(type_f6ce8f2f2568a1ce x);
@@ -159,9 +159,9 @@ type_e632b7095b0bf32c contract_4401048d1822aba8c8fc(type_f6ce8f2f2568a1ce x);
 //@ target seastar::net::ntoh(const seastar::unaligned<type-parameter-0-0> &)
 //@ bind {"canonical_signature": "type-parameter-0-0 (const seastar::unaligned<type-parameter-0-0> &)", "id": "clang:4b38ca8a241f44beeb6fe85ad37f2a545434d2247b1effcaa28ddd7260b1b5e8", "owner": {"column": 10, "file": "include/seastar/net/byteorder.hh", "line": 74, "offset": 2394}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/net/byteorder.hh", "line": 73, "offset": 2373}, "end": {"column": 21, "file": "include/seastar/net/byteorder.hh", "line": 73, "offset": 2383}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt byteorder_ntoh_observed(x, result) -> bool
+//@ antt packed_scalar_endian_converted(result) -> bool
 //@ requires true
-//@ ensures byteorder_ntoh_observed(x, result)
+//@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
 type_e632b7095b0bf32c contract_4b38ca8a241f44beeb6f(type_f6ce8f2f2568a1ce x);
@@ -213,9 +213,9 @@ void contract_7947e6f9cab25da6288e();
 //@ bind {"canonical_signature": "unsigned long (unsigned long)", "id": "clang:7f9a5553aa721528c791c25c59a2ca0646cea0af8f511cf376ddeeef65191502", "owner": {"column": 17, "file": "include/seastar/net/byteorder.hh", "line": 41, "offset": 1236}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt bswap64_bijection(v, result) -> bool
+//@ antt endian_swap_64_bijection(v, result) -> bool
 //@ requires true
-//@ ensures bswap64_bijection(v, result)
+//@ ensures endian_swap_64_bijection(v, result)
 //@ throws false
 //@ modifies nothing
 type_433ad827b46c52dd contract_7f9a5553aa721528c791(type_433ad827b46c52dd v);
@@ -255,9 +255,9 @@ type_0750fddd0372e139 contract_8a50406d4d24dc2db353(type_0750fddd0372e139 x);
 //@ target seastar::net::ntoh_inplace(type-parameter-0-0 &, type-parameter-0-1 &...)
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &, type-parameter-0-1 &...)", "id": "clang:8b39d41aa2083827bd38a4f4acad55692f65d266dc087ae21dcc08283482c93c", "owner": {"column": 6, "file": "include/seastar/net/byteorder.hh", "line": 98, "offset": 2806}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/net/byteorder.hh", "line": 96, "offset": 2760}, "end": {"column": 25, "file": "include/seastar/net/byteorder.hh", "line": 96, "offset": 2774}}, "kind": "TemplateTypeParameter", "name": "First"}, {"extent": {"begin": {"column": 27, "file": "include/seastar/net/byteorder.hh", "line": 96, "offset": 2776}, "end": {"column": 43, "file": "include/seastar/net/byteorder.hh", "line": 96, "offset": 2792}}, "kind": "TemplateTypeParameter", "name": "Rest"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt fields_ntoh_converted_inplace(first, rest) -> bool
+//@ antt endian_fields_swapped_inplace(first, rest) -> bool
 //@ requires true
-//@ ensures fields_ntoh_converted_inplace(first, rest)
+//@ ensures endian_fields_swapped_inplace(first, rest)
 //@ throws true
 //@ modifies first
 //@ modifies rest
@@ -299,9 +299,9 @@ type_f4434026a8fc5bca contract_9e1c006581e01ffa5fe4(type_f4434026a8fc5bca x);
 //@ bind {"canonical_signature": "unsigned long (unsigned long)", "id": "clang:bf29e1b7fb09db32e8a82133471af4a7b52a1c144f451f5e1885a40b214d4c68", "owner": {"column": 17, "file": "include/seastar/net/byteorder.hh", "line": 32, "offset": 966}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt bswap64_bijection(v, result) -> bool
+//@ antt endian_swap_64_bijection(v, result) -> bool
 //@ requires true
-//@ ensures bswap64_bijection(v, result)
+//@ ensures endian_swap_64_bijection(v, result)
 //@ throws false
 //@ modifies nothing
 type_433ad827b46c52dd contract_bf29e1b7fb09db32e8a8(type_433ad827b46c52dd v);
@@ -309,9 +309,9 @@ type_433ad827b46c52dd contract_bf29e1b7fb09db32e8a8(type_433ad827b46c52dd v);
 //@ target seastar::net::hton_inplace(type-parameter-0-0 &, type-parameter-0-1 &...)
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &, type-parameter-0-1 &...)", "id": "clang:c47a9c9ba96410fd3d5980c369eee70dcb8d5ea4316e4b173de12b3e9a46fcd0", "owner": {"column": 6, "file": "include/seastar/net/byteorder.hh", "line": 105, "offset": 2982}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/net/byteorder.hh", "line": 103, "offset": 2936}, "end": {"column": 25, "file": "include/seastar/net/byteorder.hh", "line": 103, "offset": 2950}}, "kind": "TemplateTypeParameter", "name": "First"}, {"extent": {"begin": {"column": 27, "file": "include/seastar/net/byteorder.hh", "line": 103, "offset": 2952}, "end": {"column": 43, "file": "include/seastar/net/byteorder.hh", "line": 103, "offset": 2968}}, "kind": "TemplateTypeParameter", "name": "Rest"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt fields_hton_converted_inplace(first, rest) -> bool
+//@ antt endian_fields_swapped_inplace(first, rest) -> bool
 //@ requires true
-//@ ensures fields_hton_converted_inplace(first, rest)
+//@ ensures endian_fields_swapped_inplace(first, rest)
 //@ throws true
 //@ modifies first
 //@ modifies rest
@@ -363,10 +363,10 @@ void contract_fce834ed795b743f149d();
 //@ target seastar::net::hton::(lambda at include/seastar/net/byteorder.hh:122:27)::operator()(type-parameter-1-0 &&...) const
 //@ bind {"canonical_signature": "auto (type-parameter-1-0 &&...) const", "id": "clang:ff1ef007d82a33dcca900842b9f0054a7c1bbdd9003d6490749ab82183e69f58", "owner": {"column": 27, "file": "include/seastar/net/byteorder.hh", "line": 122, "offset": 3377}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2efa62682abd49f515d8f5d7e614d5a17e0ec85e25f0d87fdafeb72ea8aa4045", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19b39187413a845906e74a61c1a01f8e7d5769601b4711f2e50713f03e1ede50"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "hton(const T &)", "kind": "FunctionTemplate", "name": "hton", "usr": "c:@N@seastar@N@net@FT@>1#Thton#&1t0.0#S1_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt byteorder_hton_closure_observed(self, what, result) -> bool
+//@ antt packed_scalar_endian_converted(self, result) -> bool
 //@ requires true
-//@ ensures byteorder_hton_closure_observed(self, what, result)
+//@ ensures packed_scalar_endian_converted(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies what
 type_929260ad9b9ea9fe contract_ff1ef007d82a33dcca90(const type_4552f30abc23a2ab& self, type_3067a2e5b5bbe643 what);
 }

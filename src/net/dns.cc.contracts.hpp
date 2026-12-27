@@ -359,9 +359,9 @@ struct record_8f1c41d7411f50d79647;
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:014ce5eb0a5b647a23f42cdb2a1ff92deba9e529c447af4cafb6c1bad4b0b5a1", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 186, "offset": 6181}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_dns_call_dtor_reclaimed(self) -> bool
+//@ antt dns_channel_resources_released(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_dns_call_dtor_reclaimed(self)
+//@ ensures dns_channel_resources_released(self)
 //@ throws false
 //@ modifies self
 void contract_014ce5eb0a5b647a23f4(type_55724a5fbb3ce951& self) noexcept;
@@ -371,10 +371,10 @@ void contract_014ce5eb0a5b647a23f4(type_55724a5fbb3ce951& self) noexcept;
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_use_updated(self, fd) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_use_updated(self, fd)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_04aa2fbd8b10111bf3cf(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd);
@@ -385,11 +385,11 @@ void contract_04aa2fbd8b10111bf3cf(type_078d33f816fc342f& self, type_27a7a23e02a
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_resolve_addr_future_scheduled(self, addr, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_resolve_addr_future_scheduled(self, addr, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_8926c7518452d94b contract_08ac4029b56f1040a800(type_078d33f816fc342f& self, type_676b9ddf6b651ac9 addr);
@@ -398,9 +398,9 @@ type_8926c7518452d94b contract_08ac4029b56f1040a800(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:0944834ad66ae34de1af38025dd48ede95a98d843ded56e357ca52374b032a95", "owner": {"column": 5, "file": "src/net/dns.cc", "line": 158, "offset": 5335}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_ares_initializer_dtor_reclaimed(self) -> bool
+//@ antt dns_channel_resources_released(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_ares_initializer_dtor_reclaimed(self)
+//@ ensures dns_channel_resources_released(self)
 //@ throws false
 //@ modifies self
 void contract_0944834ad66ae34de1af(type_4f1b348d48186520& self) noexcept;
@@ -409,9 +409,9 @@ void contract_0944834ad66ae34de1af(type_4f1b348d48186520& self) noexcept;
 //@ bind {"canonical_signature": "void (int)", "id": "clang:0ad44fa74d68853959ddcbaf31d38da0216a0e56c3acb18a207c20eb0b78a4a5", "owner": {"column": 13, "file": "src/net/dns.cc", "line": 148, "offset": 5074}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_check_ares_error_effect(error) -> bool
+//@ antt dns_error_category_valid(error) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_check_ares_error_effect(error)
+//@ ensures dns_error_category_valid(error)
 //@ throws true
 //@ modifies nothing
 void contract_0ad44fa74d68853959dd(int error);
@@ -420,11 +420,11 @@ void contract_0ad44fa74d68853959dd(int error);
 //@ bind {"canonical_signature": "long (int, const iovec *, int, void *) const", "id": "clang:0caa2d741b439b56d77869e78cef137474087cd19acdb667f77be556344ed7d7", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 456, "offset": 16950}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, s, vec, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, s, vec, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 type_5d211299914f66d1 contract_0caa2d741b439b56d778(const type_ace4f6756f8a1a56& self, type_27a7a23e02a4e051 s, type_be8ca542dabeee72 vec, int len, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::net::dns_resolver::impl::do_close::(lambda at src/net/dns.cc:1145:24)::operator()() const
@@ -433,11 +433,11 @@ type_5d211299914f66d1 contract_0caa2d741b439b56d778(const type_ace4f6756f8a1a56&
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_do_close_closure_future_scheduled(self, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_do_close_closure_future_scheduled(self, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_0e89c799b385e3f4b704(const type_5b3805e29ee12bb3& self);
@@ -448,11 +448,11 @@ type_985ccee9f848aaa0 contract_0e89c799b385e3f4b704(const type_5b3805e29ee12bb3&
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_resolve_addr_closure_future_scheduled(self, h, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_resolve_addr_closure_future_scheduled(self, h, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_4fdf9133b5062480 contract_11ad74b2c7dad235dcac(const type_f73d25b5508fe395& self, type_14c392022c34953f h);
@@ -461,9 +461,9 @@ type_4fdf9133b5062480 contract_11ad74b2c7dad235dcac(const type_f73d25b5508fe395&
 //@ bind {"canonical_signature": "void (seastar::net::datagram_channel)", "id": "clang:138a15eec2d2a28f0b1a38406941bfc3eb9155123d69b3133b238c1e8308bc1f", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 280, "offset": 9286}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_sock_entry_ctor_established(self, c) -> bool
+//@ antt dns_socket_table_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_sock_entry_ctor_established(self, c)
+//@ ensures dns_socket_table_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_138a15eec2d2a28f0b1a(type_a847c47663c50813& self, type_a54378f5075cf474 c);
@@ -474,11 +474,11 @@ void contract_138a15eec2d2a28f0b1a(type_a847c47663c50813& self, type_a54378f5075
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_get_host_by_name_future_scheduled(self, name, family, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_get_host_by_name_future_scheduled(self, name, family, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_082a3a9386c616f3 contract_1432429d50f21d496a5c(type_290a3d3f7cb200c6& self, type_ab24cb8636b93760 name, type_e50206addabad6aa family);
@@ -487,9 +487,9 @@ type_082a3a9386c616f3 contract_1432429d50f21d496a5c(type_290a3d3f7cb200c6& self,
 //@ bind {"canonical_signature": "void (seastar::connected_socket)", "id": "clang:146f98fe8089b152bce591924758ad8f493cabc33cd607ed9dc5e0252f491146", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 232, "offset": 7982}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_tcp_entry_ctor_established(self, s) -> bool
+//@ antt dns_socket_table_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_tcp_entry_ctor_established(self, s)
+//@ ensures dns_socket_table_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_146f98fe8089b152bce5(type_4b65810ad6d2064c& self, type_74c219ca701bddd2 s);
@@ -498,20 +498,21 @@ void contract_146f98fe8089b152bce5(type_4b65810ad6d2064c& self, type_74c219ca701
 //@ bind {"canonical_signature": "void (void *, int, int, ares_addrinfo *) const", "id": "clang:15d2b3dcd8ebce153a8a6049fe242a89435255d3a50052a648747ed984978e85", "owner": {"column": 66, "file": "src/net/dns.cc", "line": 564, "offset": 20537}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_get_host_by_name_closure_effect(self, arg, status) -> bool
+//@ antt dns_channel_state_consistent(self, arg, addrinfo) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_get_host_by_name_closure_effect(self, arg, status)
+//@ ensures dns_channel_state_consistent(self, arg, addrinfo)
 //@ throws true
-//@ modifies nothing
+//@ modifies arg
+//@ modifies addrinfo
 void contract_15d2b3dcd8ebce153a8a(const type_765547aa813ecf57& self, type_bbccd59c2eb9b737 arg, int status, int timeouts, type_5001740913c6d430 addrinfo);
 
 //@ target seastar::net::inet_address::find_all_impl::(lambda at src/net/dns.cc:1638:48)::operator()::(lambda at src/net/dns.cc:1639:59)::operator()(type-parameter-0-0 &) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &) const", "id": "clang:170f00dc14b50df94b7afb4dac8a65074d6c7ed76ff7da90ac2d78b2ead994a3", "owner": {"column": 59, "file": "src/net/dns.cc", "line": 1639, "offset": 57705}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_find_all_impl_closure_updated(self, entry, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_find_all_impl_closure_updated(self, entry, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies entry
 type_929260ad9b9ea9fe contract_170f00dc14b50df94b7a(const type_1222663ace636f0c& self, type_a4c6b434b99d02a7 entry);
@@ -522,11 +523,11 @@ type_929260ad9b9ea9fe contract_170f00dc14b50df94b7a(const type_1222663ace636f0c&
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_close_future_scheduled(self, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_close_future_scheduled(self, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_1a4e7f2f7ea1548f3a03(type_078d33f816fc342f& self);
@@ -537,11 +538,11 @@ type_985ccee9f848aaa0 contract_1a4e7f2f7ea1548f3a03(type_078d33f816fc342f& self)
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_do_recvfrom_closure_future_scheduled(self, f) -> bool
+//@ antt dns_query_future_live(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_do_recvfrom_closure_future_scheduled(self, f)
+//@ ensures dns_query_future_live(self)
 //@ throws true
 //@ modifies nothing
 void contract_1b17b4f8fba9f939c484(const type_e374627094642820& self, type_c768435079fda568 f);
@@ -550,20 +551,20 @@ void contract_1b17b4f8fba9f939c484(const type_e374627094642820& self, type_c7684
 //@ bind {"canonical_signature": "auto (void *, int, int, type-parameter-0-0) const", "id": "clang:20f65db154a6a233f4025fd15dd399ae29e8865608962900a5700b1bc87d103b", "owner": {"column": 92, "file": "src/net/dns.cc", "line": 609, "offset": 21964}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_get_host_by_addr_closure_observed(self, arg, status, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_get_host_by_addr_closure_observed(self, arg, status, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies arg
 type_929260ad9b9ea9fe contract_20f65db154a6a233f402(const type_bbb60a353bd30e57& self, type_bbccd59c2eb9b737 arg, int status, int timeouts, type_f8c04de03277dc99 host);
 
 //@ target seastar::net::dns_resolver::impl::do_send_udp(seastar::net::dns_resolver::impl::sock_entry &, std::vector<seastar::temporary_buffer<char>>, unsigned long, int)
 //@ bind {"canonical_signature": "long (seastar::net::dns_resolver::impl::sock_entry &, std::vector<seastar::temporary_buffer<char>>, unsigned long, int)", "id": "clang:2384e47f6da012bdf0bf29ba77c0b25b40733d6a0fc59d4bfe7d94e912ac9043", "owner": {"column": 29, "file": "src/net/dns.cc", "line": 1419, "offset": 50593}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_send_udp_updated(self, e, p, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_send_udp_updated(self, e, p, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies e
@@ -575,11 +576,11 @@ type_5d211299914f66d1 contract_2384e47f6da012bdf0bf(type_078d33f816fc342f& self,
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_find_all_impl_closure_future_scheduled(self, e, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_find_all_impl_closure_future_scheduled(self, e, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_89a65e6e6cfef679 contract_25ae82b48e054441cf35(const type_0bed849dbedc3120& self, type_14c392022c34953f e);
@@ -588,9 +589,9 @@ type_89a65e6e6cfef679 contract_25ae82b48e054441cf35(const type_0bed849dbedc3120&
 //@ bind {"canonical_signature": "void (seastar::connected_socket)", "id": "clang:2e47addc21234043940be2545287c362712cdd925e38e7fdaf3353d35fb11e4e", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 276, "offset": 9164}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_sock_entry_ctor_established(self, s) -> bool
+//@ antt dns_socket_table_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_sock_entry_ctor_established(self, s)
+//@ ensures dns_socket_table_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_2e47addc21234043940b(type_a847c47663c50813& self, type_74c219ca701bddd2 s);
@@ -599,11 +600,12 @@ void contract_2e47addc21234043940b(type_a847c47663c50813& self, type_74c219ca701
 //@ bind {"canonical_signature": "void (seastar::network_stack &, const seastar::net::dns_resolver::options &)", "id": "clang:2e495ce9df10b5a62fb2f5d42597b919c4f35ccfc9453c323d06553395197c29", "owner": {"column": 15, "file": "src/net/dns.cc", "line": 1552, "offset": 54783}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cee8a33900b618933a9fb26f0f6d845a46520aca24dbad68184bd076f4b04b1b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "794086e0e217fe1c88d788e830d0e845fe050d9fcb9019acb2ff58d0f063fb86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_dns_resolver_ctor_established(self, stack, opts) -> bool
+//@ antt dns_channel_state_consistent(self, stack) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_dns_resolver_ctor_established(self, stack, opts)
+//@ ensures dns_channel_state_consistent(self, stack)
 //@ throws true
 //@ modifies self
+//@ modifies stack
 void contract_2e495ce9df10b5a62fb2(type_290a3d3f7cb200c6& self, type_29c3b01810dc335f stack, type_4595c433cdb9e993 opts);
 
 //@ target seastar::net::dns_resolver::impl::do_recvfrom::(lambda at src/net/dns.cc:1339:42)::operator()(seastar::future<seastar::net::datagram>) const
@@ -612,11 +614,11 @@ void contract_2e495ce9df10b5a62fb2(type_290a3d3f7cb200c6& self, type_29c3b01810d
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_do_recvfrom_closure_future_scheduled(self, f) -> bool
+//@ antt dns_query_future_live(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_do_recvfrom_closure_future_scheduled(self, f)
+//@ ensures dns_query_future_live(self)
 //@ throws true
 //@ modifies nothing
 void contract_30ddf4482f22b43aa37d(const type_5041428c76eb5fb6& self, type_9a16948310f63c96 f);
@@ -626,10 +628,10 @@ void contract_30ddf4482f22b43aa37d(const type_5041428c76eb5fb6& self, type_9a169
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_do_close_updated(self, fd, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_do_close_updated(self, fd, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 int contract_332bbe37b7061b7ca48a(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd);
@@ -640,11 +642,11 @@ int contract_332bbe37b7061b7ca48a(type_078d33f816fc342f& self, type_27a7a23e02a4
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_resolve_name_future_scheduled(self, name, family, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_resolve_name_future_scheduled(self, name, family, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_f5c394fa3a0a6087 contract_34101b1429cdee5c6d2c(type_078d33f816fc342f& self, type_4f168b953a30da5c name, type_e50206addabad6aa family);
@@ -653,9 +655,9 @@ type_f5c394fa3a0a6087 contract_34101b1429cdee5c6d2c(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:35e1cb3e5eec2ff293a7600e61ffda2841ed2128b0451e738b6c19fa0458cd4f", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 468, "offset": 17268}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_dtor_reclaimed(self) -> bool
+//@ antt dns_channel_resources_released(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_dtor_reclaimed(self)
+//@ ensures dns_channel_resources_released(self)
 //@ throws false
 //@ modifies self
 void contract_35e1cb3e5eec2ff293a7(type_078d33f816fc342f& self) noexcept;
@@ -664,9 +666,9 @@ void contract_35e1cb3e5eec2ff293a7(type_078d33f816fc342f& self) noexcept;
 //@ bind {"canonical_signature": "void (const std::system_error &) const", "id": "clang:372bd4bc92624658942c9801e21463ed49d79964f7f5278ce6210fbdb64eae45", "owner": {"column": 49, "file": "src/net/dns.cc", "line": 1446, "offset": 51539}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_send_udp_closure_effect(self, e) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_send_udp_closure_effect(self, e)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_372bd4bc92624658942c(const type_5d28bb2476613f10& self, type_503d3ac50bcb6ad0 e);
@@ -675,9 +677,9 @@ void contract_372bd4bc92624658942c(const type_5d28bb2476613f10& self, type_503d3
 //@ bind {"canonical_signature": "int ()", "id": "clang:3ae59c589ea27a676f0815549601bf463e38e5d1271a508ed3429a82b6c6666e", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1527, "offset": 54245}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_next_fd_updated(self, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_next_fd_updated(self, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_27a7a23e02a4e051 contract_3ae59c589ea27a676f08(type_078d33f816fc342f& self);
@@ -688,11 +690,11 @@ type_27a7a23e02a4e051 contract_3ae59c589ea27a676f08(type_078d33f816fc342f& self)
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_aliases_closure_future_scheduled(self, e, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_aliases_closure_future_scheduled(self, e, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_68bc818620861bc7 contract_3afda0ae6d3e3fcca22a(const type_86f575ea50a06a8f& self, type_14c392022c34953f e);
@@ -701,9 +703,9 @@ type_68bc818620861bc7 contract_3afda0ae6d3e3fcca22a(const type_86f575ea50a06a8f&
 //@ bind {"canonical_signature": "void (seastar::net::dns_resolver::impl::sock_entry &&)", "id": "clang:45d17a9a5a82e37f901e7ef6d5b617ee781f92c924196bac7cbbf69b5813a9d1", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 260, "offset": 8724}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_sock_entry_ctor_established(self, e) -> bool
+//@ antt dns_socket_table_consistent(self, e) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_sock_entry_ctor_established(self, e)
+//@ ensures dns_socket_table_consistent(self, e)
 //@ throws true
 //@ modifies self
 //@ modifies e
@@ -713,9 +715,9 @@ void contract_45d17a9a5a82e37f901e(type_a847c47663c50813& self, type_04789495fbb
 //@ bind {"canonical_signature": "auto (unsigned long, const type-parameter-0-0 &) const", "id": "clang:4bc4aa57e742f03c13af80f1113cea519113bbc42392120d913b4965cf26118d", "owner": {"column": 97, "file": "src/net/dns.cc", "line": 1344, "offset": 48330}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_recvfrom_closure_observed(self, s, b, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_recvfrom_closure_observed(self, s, b, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_4bc4aa57e742f03c13af(const type_867efd7fc16f38e1& self, type_1ccd4ff48d738a8a s, type_004bf75262b961e7 b);
@@ -724,9 +726,9 @@ type_929260ad9b9ea9fe contract_4bc4aa57e742f03c13af(const type_867efd7fc16f38e1&
 //@ bind {"canonical_signature": "seastar::socket_address (const sockaddr *, unsigned int)", "id": "clang:4bfec1340a6046897c43f5d8f514d6f8332ff1abbd3d5938da14dd1430ec99e1", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1170, "offset": 41522}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_sock_addr_updated(self, addr, len, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_sock_addr_updated(self, addr, len, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_040e9493f6a119df contract_4bfec1340a6046897c43(type_078d33f816fc342f& self, type_c37845692b59ca1a addr, type_30a50e336ef7778b len);
@@ -735,9 +737,9 @@ type_040e9493f6a119df contract_4bfec1340a6046897c43(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "std::basic_ostream<char> &(std::basic_ostream<char> &, const std::optional<seastar::net::inet_address::family> &)", "id": "clang:4dbd40de3abd21c24d1cd85c312e104e8961f61e6b1c8d46ae79bc9559abac89", "owner": {"column": 15, "file": "src/net/dns.cc", "line": 74, "offset": 2542}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_stream_fmt_formatted(os, f, result) -> bool
+//@ antt net_formatted_to_stream(result) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_stream_fmt_formatted(os, f, result)
+//@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
 type_62ef9f4c47e26107 contract_4dbd40de3abd21c24d1c(type_62ef9f4c47e26107 os, type_de4405b427887509 f);
@@ -746,9 +748,9 @@ type_62ef9f4c47e26107 contract_4dbd40de3abd21c24d1c(type_62ef9f4c47e26107 os, ty
 //@ bind {"canonical_signature": "void (int, int, int)", "id": "clang:537a71da06e6bdeae50ce0da3c75f307fa5fa129d1244ba3cfe7476b392be753", "owner": {"column": 26, "file": "src/net/dns.cc", "line": 476, "offset": 17465}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_handle_socket_state_change_updated(self, fd, readable) -> bool
+//@ antt dns_socket_table_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_handle_socket_state_change_updated(self, fd, readable)
+//@ ensures dns_socket_table_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_537a71da06e6bdeae50c(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd, int readable, int writable);
@@ -757,9 +759,9 @@ void contract_537a71da06e6bdeae50c(type_078d33f816fc342f& self, type_27a7a23e02a
 //@ bind {"canonical_signature": "void ()", "id": "clang:5998e0a5f0e33a919f42b2617e14d5acfba9b027073bfdf6d3e50f84fd1d2915", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 747, "offset": 26877}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_end_call_updated(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_end_call_updated(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_5998e0a5f0e33a919f42(type_078d33f816fc342f& self);
@@ -767,9 +769,9 @@ void contract_5998e0a5f0e33a919f42(type_078d33f816fc342f& self);
 //@ target seastar::net::dns_resolver::impl::make_hostent(const hostent &)
 //@ bind {"canonical_signature": "seastar::net::hostent (const hostent &)", "id": "clang:6171d2d6d6080f1e83938d45e2f1e164ccef661ddc485aa181e78da9ffa5a645", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1047, "offset": 38038}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt dns_record_make_hostent_observed(host, result) -> bool
+//@ antt dns_hostent_record_valid(result) -> bool
 //@ requires true
-//@ ensures dns_record_make_hostent_observed(host, result)
+//@ ensures dns_hostent_record_valid(result)
 //@ throws true
 //@ modifies nothing
 type_14c392022c34953f contract_6171d2d6d6080f1e8393(type_f51f8ed7720dad1d host);
@@ -780,11 +782,11 @@ type_14c392022c34953f contract_6171d2d6d6080f1e8393(type_f51f8ed7720dad1d host);
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_resolve_name_future_scheduled(name, family, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_resolve_name_future_scheduled(name, family, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_f5c394fa3a0a6087 contract_63ff2c627c80d5846695(type_ab24cb8636b93760 name, type_e50206addabad6aa family);
@@ -795,11 +797,11 @@ type_f5c394fa3a0a6087 contract_63ff2c627c80d5846695(type_ab24cb8636b93760 name, 
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_find_all_impl_future_scheduled(name, f, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_find_all_impl_future_scheduled(name, f, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_dd386b89c995e1e3 contract_666975acf54098f56214(type_ab24cb8636b93760 name, type_e50206addabad6aa f);
@@ -810,11 +812,11 @@ type_dd386b89c995e1e3 contract_666975acf54098f56214(type_ab24cb8636b93760 name, 
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_find_all_future_scheduled(name, f, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_find_all_future_scheduled(name, f, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_dd386b89c995e1e3 contract_67a0797d7ba58f5bb7ff(type_ab24cb8636b93760 name, type_d34a569ab7aaa54d f);
@@ -823,9 +825,9 @@ type_dd386b89c995e1e3 contract_67a0797d7ba58f5bb7ff(type_ab24cb8636b93760 name, 
 //@ bind {"canonical_signature": "long (int, const iovec *, int)", "id": "clang:694f4f596f32777619e7b32b763e92ff09901c8f2ce2077458088e290dfcd8ec", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1460, "offset": 52058}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_sendv_updated(self, fd, vec, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_sendv_updated(self, fd, vec, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_5d211299914f66d1 contract_694f4f596f32777619e7(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd, type_caaf764665b5d7e5 vec, int len);
@@ -834,9 +836,9 @@ type_5d211299914f66d1 contract_694f4f596f32777619e7(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:6ab08f527feff3eeb01d22871c671b0f5feea251eb9e92d1d8861b90447715c2", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 284, "offset": 9408}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_sock_entry_dtor_reclaimed(self) -> bool
+//@ antt dns_socket_table_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_sock_entry_dtor_reclaimed(self)
+//@ ensures dns_socket_table_consistent(self)
 //@ throws false
 //@ modifies self
 void contract_6ab08f527feff3eeb01d(type_a847c47663c50813& self) noexcept;
@@ -844,20 +846,20 @@ void contract_6ab08f527feff3eeb01d(type_a847c47663c50813& self) noexcept;
 //@ target seastar::net::dns_resolver::impl::make_srv_records(ares_srv_reply *)
 //@ bind {"canonical_signature": "std::vector<seastar::net::srv_record> (ares_srv_reply *)", "id": "clang:721aac44a046257b2d72be25ea84b3a40ef3ad661153b825bdd9fc0b943b4b38", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 986, "offset": 35659}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt dns_record_make_srv_records_observed(start, result) -> bool
+//@ antt dns_srv_record_valid(result) -> bool
 //@ requires true
-//@ ensures dns_record_make_srv_records_observed(start, result)
+//@ ensures dns_srv_record_valid(result)
 //@ throws true
-//@ modifies nothing
+//@ modifies start
 type_2423a23157b700d4 contract_721aac44a046257b2d72(type_e4659a8b25df3a8c start);
 
 //@ target seastar::net::dns_resolver::impl::poll_sockets()
 //@ bind {"canonical_signature": "void ()", "id": "clang:722a318f753ab90cf5c8c4593c335010d076bf75a1a6206a470c59d71a1c8aa6", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 759, "offset": 27353}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_poll_sockets_updated(self) -> bool
+//@ antt dns_socket_table_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_poll_sockets_updated(self)
+//@ ensures dns_socket_table_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_722a318f753ab90cf5c8(type_078d33f816fc342f& self);
@@ -868,11 +870,11 @@ void contract_722a318f753ab90cf5c8(type_078d33f816fc342f& self);
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_close_future_scheduled(self, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_close_future_scheduled(self, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_74e7ffd4c0f730c076b0(type_290a3d3f7cb200c6& self);
@@ -882,10 +884,10 @@ type_985ccee9f848aaa0 contract_74e7ffd4c0f730c076b0(type_290a3d3f7cb200c6& self)
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_record_get_srv_records_future_scheduled(self, proto, service, result) -> bool
+//@ antt dns_srv_record_valid(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_record_get_srv_records_future_scheduled(self, proto, service, result)
+//@ ensures dns_srv_record_valid(self, result)
 //@ throws true
 //@ modifies self
 type_e208f2bcd0c3e9a2 contract_74fb4c629a267010369f(type_290a3d3f7cb200c6& self, type_17ed04873ed1fdb0 proto, type_ab24cb8636b93760 service, type_ab24cb8636b93760 domain);
@@ -895,10 +897,10 @@ type_e208f2bcd0c3e9a2 contract_74fb4c629a267010369f(type_290a3d3f7cb200c6& self,
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_record_get_srv_records_future_scheduled(self, proto, service, result) -> bool
+//@ antt dns_srv_record_valid(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_record_get_srv_records_future_scheduled(self, proto, service, result)
+//@ ensures dns_srv_record_valid(self, result)
 //@ throws true
 //@ modifies self
 type_e208f2bcd0c3e9a2 contract_76cb0fcfd423f95414f0(type_078d33f816fc342f& self, type_9d3978539887793a proto, type_ab24cb8636b93760 service, type_ab24cb8636b93760 domain);
@@ -909,11 +911,11 @@ type_e208f2bcd0c3e9a2 contract_76cb0fcfd423f95414f0(type_078d33f816fc342f& self,
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_resolve_name_future_scheduled(self, name, family, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_resolve_name_future_scheduled(self, name, family, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_f5c394fa3a0a6087 contract_7a5bd738532e7fe80b6b(type_290a3d3f7cb200c6& self, type_ab24cb8636b93760 name, type_e50206addabad6aa family);
@@ -922,9 +924,9 @@ type_f5c394fa3a0a6087 contract_7a5bd738532e7fe80b6b(type_290a3d3f7cb200c6& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:7c7b12058d49b4131cfbbd10c88133faa459f849c3d01fa3ed5020f897600343", "owner": {"column": 15, "file": "src/net/dns.cc", "line": 1544, "offset": 54627}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cee8a33900b618933a9fb26f0f6d845a46520aca24dbad68184bd076f4b04b1b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "794086e0e217fe1c88d788e830d0e845fe050d9fcb9019acb2ff58d0f063fb86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_dns_resolver_ctor_established(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_dns_resolver_ctor_established(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_7c7b12058d49b4131cfb(type_290a3d3f7cb200c6& self);
@@ -935,11 +937,11 @@ void contract_7c7b12058d49b4131cfb(type_290a3d3f7cb200c6& self);
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_do_send_udp_closure_future_scheduled(self, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_do_send_udp_closure_future_scheduled(self, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_7cabc7ac65f8f157572a(type_17ea0039391c263e& self);
@@ -948,9 +950,9 @@ type_985ccee9f848aaa0 contract_7cabc7ac65f8f157572a(type_17ea0039391c263e& self)
 //@ bind {"canonical_signature": "void (seastar::basic_sstring<char, unsigned int, 15>)", "id": "clang:7deaada85505807bcc5b185dcbdb79c7aff7d4ba350d02a72fe31a86b7225ecd", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 525, "offset": 19358}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_promise_wrap_ctor_established(self, s) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_promise_wrap_ctor_established(self, s)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_7deaada85505807bcc5b(type_1980eb40c5f229c7& self, type_4f168b953a30da5c s);
@@ -961,11 +963,11 @@ void contract_7deaada85505807bcc5b(type_1980eb40c5f229c7& self, type_4f168b953a3
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_get_host_by_addr_future_scheduled(self, addr, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_get_host_by_addr_future_scheduled(self, addr, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_082a3a9386c616f3 contract_7e90ced05e7c54cb3fbb(type_078d33f816fc342f& self, type_676b9ddf6b651ac9 addr);
@@ -974,9 +976,9 @@ type_082a3a9386c616f3 contract_7e90ced05e7c54cb3fbb(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "void () const", "id": "clang:86394a3826f1b2c917b4f9dc91e566139e373ea17f647b392af4e34170f64629", "owner": {"column": 23, "file": "src/net/dns.cc", "line": 1151, "offset": 41153}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_close_closure_effect(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_close_closure_effect(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_86394a3826f1b2c917b4(const type_0e9067eb70667a3b& self);
@@ -985,9 +987,9 @@ void contract_86394a3826f1b2c917b4(const type_0e9067eb70667a3b& self);
 //@ bind {"canonical_signature": "void (seastar::net::dns_resolver &&) noexcept", "id": "clang:8840eac46104a27a1bbad4d5789502526b838a0eca8715ab089b77f5de8023cc", "owner": {"column": 15, "file": "src/net/dns.cc", "line": 1559, "offset": 54935}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cee8a33900b618933a9fb26f0f6d845a46520aca24dbad68184bd076f4b04b1b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "794086e0e217fe1c88d788e830d0e845fe050d9fcb9019acb2ff58d0f063fb86"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_dns_resolver_ctor_established(self, arg0) -> bool
+//@ antt dns_channel_state_consistent(self, arg0) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_dns_resolver_ctor_established(self, arg0)
+//@ ensures dns_channel_state_consistent(self, arg0)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
@@ -997,9 +999,9 @@ void contract_8840eac46104a27a1bba(type_290a3d3f7cb200c6& self, type_844d0c012bd
 //@ bind {"canonical_signature": "void (const seastar::net::dns_resolver::options &)", "id": "clang:90c20094a1b1121b3e2670f0d2122883e9abeae077cf6beb5b4246e8fe1c3a19", "owner": {"column": 15, "file": "src/net/dns.cc", "line": 1548, "offset": 54690}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cee8a33900b618933a9fb26f0f6d845a46520aca24dbad68184bd076f4b04b1b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "794086e0e217fe1c88d788e830d0e845fe050d9fcb9019acb2ff58d0f063fb86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_dns_resolver_ctor_established(self, opts) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_dns_resolver_ctor_established(self, opts)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_90c20094a1b1121b3e26(type_290a3d3f7cb200c6& self, type_4595c433cdb9e993 opts);
@@ -1007,9 +1009,9 @@ void contract_90c20094a1b1121b3e26(type_290a3d3f7cb200c6& self, type_4595c433cdb
 //@ target seastar::net::dns_resolver::impl::make_hostent(const ares_addrinfo *)
 //@ bind {"canonical_signature": "seastar::net::hostent (const ares_addrinfo *)", "id": "clang:93d54ac05b44a6169ccf59eb5da639f3d440fcfac36013d00fa85a1d67923f76", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1000, "offset": 36159}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt dns_record_make_hostent_observed(ai, result) -> bool
+//@ antt dns_hostent_record_valid(result) -> bool
 //@ requires true
-//@ ensures dns_record_make_hostent_observed(ai, result)
+//@ ensures dns_hostent_record_valid(result)
 //@ throws true
 //@ modifies nothing
 type_14c392022c34953f contract_93d54ac05b44a6169ccf(type_13559368e664b749 ai);
@@ -1018,9 +1020,9 @@ type_14c392022c34953f contract_93d54ac05b44a6169ccf(type_13559368e664b749 ai);
 //@ bind {"canonical_signature": "void (seastar::net::dns_resolver::impl &)", "id": "clang:944858a5c0e0b8c37a95fdf55d199a901de926359657be96afaef694431dd767", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 182, "offset": 6094}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_dns_call_ctor_established(self, i) -> bool
+//@ antt dns_channel_state_consistent(self, i) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_dns_call_ctor_established(self, i)
+//@ ensures dns_channel_state_consistent(self, i)
 //@ throws true
 //@ modifies self
 //@ modifies i
@@ -1030,9 +1032,9 @@ void contract_944858a5c0e0b8c37a95(type_55724a5fbb3ce951& self, type_8eb92533895
 //@ bind {"canonical_signature": "long (seastar::net::dns_resolver::impl::sock_entry &, std::vector<seastar::temporary_buffer<char>>, unsigned long, int)", "id": "clang:971180859632e07f6bdd06da154db9efd979e6ab46f0502200d539413ebbd76e", "owner": {"column": 29, "file": "src/net/dns.cc", "line": 1377, "offset": 49388}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_send_tcp_updated(self, e, p, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_send_tcp_updated(self, e, p, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies e
@@ -1042,11 +1044,11 @@ type_5d211299914f66d1 contract_971180859632e07f6bdd(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "seastar::net::dns_resolver::impl *(void *) const", "id": "clang:9a358748b4219aa27a3f50ae96c19c85b2d64f8d5e80f45d3549c8180ed238fd", "owner": {"column": 28, "file": "src/net/dns.cc", "line": 357, "offset": 11920}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, p, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, p, result)
-//@ throws false
-//@ modifies nothing
+//@ ensures dns_channel_state_consistent(self, result)
+//@ throws true
+//@ modifies p
 type_caf3b9ce2672b705 contract_9a358748b4219aa27a3f(const type_547b8296d3406e71& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::net::dns::get_host_by_name(const seastar::basic_sstring<char, unsigned int, 15> &, std::optional<seastar::net::inet_address::family>)
@@ -1055,11 +1057,11 @@ type_caf3b9ce2672b705 contract_9a358748b4219aa27a3f(const type_547b8296d3406e71&
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_get_host_by_name_future_scheduled(name, family, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_get_host_by_name_future_scheduled(name, family, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_082a3a9386c616f3 contract_9b6ade7c0a6c61afe901(type_ab24cb8636b93760 name, type_e50206addabad6aa family);
@@ -1070,11 +1072,11 @@ type_082a3a9386c616f3 contract_9b6ade7c0a6c61afe901(type_ab24cb8636b93760 name, 
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_do_connect_closure_future_scheduled(self, f) -> bool
+//@ antt dns_query_future_live(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_do_connect_closure_future_scheduled(self, f)
+//@ ensures dns_query_future_live(self)
 //@ throws true
 //@ modifies nothing
 void contract_9ddf4516c549a165c314(const type_569e36b873b0c963& self, type_50e3faf4a69f6531 f);
@@ -1085,11 +1087,11 @@ void contract_9ddf4516c549a165c314(const type_569e36b873b0c963& self, type_50e3f
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_do_send_tcp_closure_future_scheduled(self, f) -> bool
+//@ antt dns_query_future_live(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_do_send_tcp_closure_future_scheduled(self, f)
+//@ ensures dns_query_future_live(self)
 //@ throws true
 //@ modifies nothing
 void contract_9dfedf289c72553ff4d8(const type_a42cdc3564382d0c& self, type_985ccee9f848aaa0 f);
@@ -1098,9 +1100,9 @@ void contract_9dfedf289c72553ff4d8(const type_a42cdc3564382d0c& self, type_985cc
 //@ bind {"canonical_signature": "void (seastar::net::inet_address)", "id": "clang:9e96af826ed9740dc70fd3ba77fc612cc0c762a59d24f6a20e72dd65afa3b613", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 593, "offset": 21407}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_promise_wrap_ctor_established(self, a) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_promise_wrap_ctor_established(self, a)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_9e96af826ed9740dc70f(type_44437446e3807aac& self, type_676b9ddf6b651ac9 a);
@@ -1109,11 +1111,12 @@ void contract_9e96af826ed9740dc70f(type_44437446e3807aac& self, type_676b9ddf6b6
 //@ bind {"canonical_signature": "void (seastar::network_stack &, const seastar::net::dns_resolver::options &)", "id": "clang:9fab11b793c94ba3ac8a419c69ece97a9c58c345072538af140fc6c73be07d7d", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 329, "offset": 10724}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_impl_ctor_established(self, stack, opts) -> bool
+//@ antt dns_channel_state_consistent(self, stack) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_impl_ctor_established(self, stack, opts)
+//@ ensures dns_channel_state_consistent(self, stack)
 //@ throws true
 //@ modifies self
+//@ modifies stack
 void contract_9fab11b793c94ba3ac8a(type_078d33f816fc342f& self, type_29c3b01810dc335f stack, type_4595c433cdb9e993 opts);
 
 //@ target seastar::net::dns_resolver::impl::get_host_by_name(seastar::basic_sstring<char, unsigned int, 15>, std::optional<seastar::net::inet_address::family>)
@@ -1122,11 +1125,11 @@ void contract_9fab11b793c94ba3ac8a(type_078d33f816fc342f& self, type_29c3b01810d
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_get_host_by_name_future_scheduled(self, name, family, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_get_host_by_name_future_scheduled(self, name, family, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_082a3a9386c616f3 contract_9fafe1c2d2d6a3b1b7f9(type_078d33f816fc342f& self, type_4f168b953a30da5c name, type_e50206addabad6aa family);
@@ -1135,9 +1138,9 @@ type_082a3a9386c616f3 contract_9fafe1c2d2d6a3b1b7f9(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:a008c666426e20110ada848ebaa135155bc11fbd84d507a55d5a8d41037d108c", "owner": {"column": 15, "file": "src/net/dns.cc", "line": 99, "offset": 3108}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_ares_error_category_ctor_established(self) -> bool
+//@ antt dns_error_category_valid(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_ares_error_category_ctor_established(self)
+//@ ensures dns_error_category_valid(self)
 //@ throws false
 //@ modifies self
 void contract_a008c666426e20110ada(type_6538699dfec0b485& self) noexcept;
@@ -1148,11 +1151,11 @@ void contract_a008c666426e20110ada(type_6538699dfec0b485& self) noexcept;
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_resolve_addr_future_scheduled(addr, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_resolve_addr_future_scheduled(addr, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_8926c7518452d94b contract_a1908fec2369ac68432f(type_e69e4fea4acf818f addr);
@@ -1161,9 +1164,9 @@ type_8926c7518452d94b contract_a1908fec2369ac68432f(type_e69e4fea4acf818f addr);
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:aa60071f043d848cc99fcb93628f019b44eecdbfa571105be60ef05b860534bb", "owner": {"column": 15, "file": "src/net/dns.cc", "line": 1556, "offset": 54901}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "794086e0e217fe1c88d788e830d0e845fe050d9fcb9019acb2ff58d0f063fb86"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_dns_resolver_dtor_reclaimed(self) -> bool
+//@ antt dns_channel_resources_released(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_dns_resolver_dtor_reclaimed(self)
+//@ ensures dns_channel_resources_released(self)
 //@ throws false
 //@ modifies self
 void contract_aa60071f043d848cc99f(type_290a3d3f7cb200c6& self) noexcept;
@@ -1172,9 +1175,9 @@ void contract_aa60071f043d848cc99f(type_290a3d3f7cb200c6& self) noexcept;
 //@ bind {"canonical_signature": "void (seastar::net::datagram_channel)", "id": "clang:abefe0dec87b63bcf8e06687ee52827d3ebe7aa62e8f93c79c108099a7663680", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 242, "offset": 8275}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_udp_entry_ctor_established(self, c) -> bool
+//@ antt dns_socket_table_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_udp_entry_ctor_established(self, c)
+//@ ensures dns_socket_table_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_abefe0dec87b63bcf8e0(type_b6d2221445916a1d& self, type_a54378f5075cf474 c);
@@ -1183,20 +1186,20 @@ void contract_abefe0dec87b63bcf8e0(type_b6d2221445916a1d& self, type_a54378f5075
 //@ bind {"canonical_signature": "int (int, const sockaddr *, unsigned int, void *) const", "id": "clang:acc26313378815107a8b3fe10d11a8e2dbf5d1d3317349060f133ab131bd47ef", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 452, "offset": 16611}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, s, addr, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, s, addr, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 int contract_acc26313378815107a8b(const type_4b3d6781518c2e77& self, type_27a7a23e02a4e051 s, type_4b9d9e90b3620351 addr, type_30a50e336ef7778b len, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::net::dns_resolver::impl::do_recvfrom::(lambda at src/net/dns.cc:1339:42)::operator()::(lambda at src/net/dns.cc:1342:79)::operator()() const
 //@ bind {"canonical_signature": "unsigned long () const", "id": "clang:aeeebd8574c63538ae01b019cf22966f37e168c283f12d1e5c212d810d8dfdb4", "owner": {"column": 79, "file": "src/net/dns.cc", "line": 1342, "offset": 48162}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_recvfrom_closure_observed(self, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_recvfrom_closure_observed(self, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 unsigned long contract_aeeebd8574c63538ae01(const type_5e44e20c70e77d4d& self);
@@ -1205,9 +1208,9 @@ unsigned long contract_aeeebd8574c63538ae01(const type_5e44e20c70e77d4d& self);
 //@ bind {"canonical_signature": "void () const", "id": "clang:b614951139c249fb7d96492546d37428e8f21ec2bb19ecd666ee006ef975a8d8", "owner": {"column": 22, "file": "src/net/dns.cc", "line": 629, "offset": 22668}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_get_host_by_addr_closure_effect(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_get_host_by_addr_closure_effect(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_b614951139c249fb7d96(const type_ddbd19b54cc97231& self);
@@ -1216,9 +1219,9 @@ void contract_b614951139c249fb7d96(const type_ddbd19b54cc97231& self);
 //@ bind {"canonical_signature": "void () const", "id": "clang:bb478deb78c7f17ce194cdf3e1a280468879f365a2f6e0b31244b9262de3141c", "owner": {"column": 22, "file": "src/net/dns.cc", "line": 584, "offset": 21222}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_get_host_by_name_closure_effect(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_get_host_by_name_closure_effect(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_bb478deb78c7f17ce194(const type_3d324ec771bd1a40& self);
@@ -1227,9 +1230,9 @@ void contract_bb478deb78c7f17ce194(const type_3d324ec771bd1a40& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:be6063aa1de21befd938806a91e6a9b0d8aaf974806e0d6a207223f43659e84a", "owner": {"column": 5, "file": "src/net/dns.cc", "line": 155, "offset": 5239}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_ares_initializer_ctor_established(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_ares_initializer_ctor_established(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_be6063aa1de21befd938(type_4f1b348d48186520& self);
@@ -1240,11 +1243,11 @@ void contract_be6063aa1de21befd938(type_4f1b348d48186520& self);
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_hostname_future_scheduled(self, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_hostname_future_scheduled(self, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_8926c7518452d94b contract_bea49297cf0d0c7cde91(const type_73d741def1bcbc36& self);
@@ -1253,9 +1256,9 @@ type_8926c7518452d94b contract_bea49297cf0d0c7cde91(const type_73d741def1bcbc36&
 //@ bind {"canonical_signature": "seastar::net::dns_resolver &(seastar::net::dns_resolver &&) noexcept", "id": "clang:bf7c514add27eb409594e7b785ceec3c527ecd1005a41de8287aabc37547e853", "owner": {"column": 29, "file": "src/net/dns.cc", "line": 1560, "offset": 55012}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cee8a33900b618933a9fb26f0f6d845a46520aca24dbad68184bd076f4b04b1b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "794086e0e217fe1c88d788e830d0e845fe050d9fcb9019acb2ff58d0f063fb86"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_assign_updated(self, arg0, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_assign_updated(self, arg0, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
@@ -1266,10 +1269,10 @@ type_1f55caa2d69b514f contract_bf7c514add27eb409594(type_290a3d3f7cb200c6& self,
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_release_updated(self, fd) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_release_updated(self, fd)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_c430f4b42b5c6afe0152(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd);
@@ -1279,10 +1282,10 @@ void contract_c430f4b42b5c6afe0152(type_078d33f816fc342f& self, type_27a7a23e02a
 //@ status ready
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_record_get_srv_records_future_scheduled(proto, service, result) -> bool
+//@ antt dns_srv_record_valid(result) -> bool
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_record_get_srv_records_future_scheduled(proto, service, result)
+//@ ensures dns_srv_record_valid(result)
 //@ throws true
 //@ modifies nothing
 type_e208f2bcd0c3e9a2 contract_c46eef11f41b3d3229e1(type_17ed04873ed1fdb0 proto, type_ab24cb8636b93760 service, type_ab24cb8636b93760 domain);
@@ -1291,9 +1294,9 @@ type_e208f2bcd0c3e9a2 contract_c46eef11f41b3d3229e1(type_17ed04873ed1fdb0 proto,
 //@ bind {"canonical_signature": "void () const", "id": "clang:c514781cc8a11d48b335c4051ed7a2bedcab6d5929639ecd38847dd1d2eead8a", "owner": {"column": 16, "file": "src/net/dns.cc", "line": 1428, "offset": 50975}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_send_udp_closure_effect(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_send_udp_closure_effect(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_c514781cc8a11d48b335(const type_1eb911db28761e3d& self);
@@ -1301,11 +1304,11 @@ void contract_c514781cc8a11d48b335(const type_1eb911db28761e3d& self);
 //@ target seastar::net::dns_resolver::impl::get_srv_records::(lambda at src/net/dns.cc:653:25)::operator()(void *, ares_status_t, unsigned long, const ares_dns_record *) const
 //@ bind {"canonical_signature": "void (void *, ares_status_t, unsigned long, const ares_dns_record *) const", "id": "clang:c5c72bde8a3d09cd3cd8a5d66de3dc6e37929e9431be6ed60c2dfaf97126207b", "owner": {"column": 25, "file": "src/net/dns.cc", "line": 653, "offset": 23467}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt dns_record_get_srv_records_closure_effect(self, arg, status) -> bool
+//@ antt dns_srv_record_valid(self, arg) -> bool
 //@ requires true
-//@ ensures dns_record_get_srv_records_closure_effect(self, arg, status)
+//@ ensures dns_srv_record_valid(self, arg)
 //@ throws true
-//@ modifies nothing
+//@ modifies arg
 void contract_c5c72bde8a3d09cd3cd8(const type_b13d8f3d7dcb591e& self, type_bbccd59c2eb9b737 arg, type_65823e3b837617f6 status, type_1ccd4ff48d738a8a timeouts, type_b12da4a129536c8b dnsrec);
 
 //@ target seastar::net::inet_address::find(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::net::inet_address::family)
@@ -1314,11 +1317,11 @@ void contract_c5c72bde8a3d09cd3cd8(const type_b13d8f3d7dcb591e& self, type_bbccd
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_find_future_scheduled(name, f, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_find_future_scheduled(name, f, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_f5c394fa3a0a6087 contract_c7732b0eecf07eb4a90d(type_ab24cb8636b93760 name, type_d34a569ab7aaa54d f);
@@ -1327,9 +1330,9 @@ type_f5c394fa3a0a6087 contract_c7732b0eecf07eb4a90d(type_ab24cb8636b93760 name, 
 //@ bind {"canonical_signature": "int (int, int, int)", "id": "clang:c89fcca7c8b636f6129895a9a05f593bdebfc43f9469f9bc4336a82a65c3b7ef", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1104, "offset": 39860}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_socket_updated(self, af, type, result) -> bool
+//@ antt dns_socket_table_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_socket_updated(self, af, type, result)
+//@ ensures dns_socket_table_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_27a7a23e02a4e051 contract_c89fcca7c8b636f61298(type_078d33f816fc342f& self, int af, int type, int protocol);
@@ -1338,9 +1341,9 @@ type_27a7a23e02a4e051 contract_c89fcca7c8b636f61298(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "void () const", "id": "clang:ce730c4bacbd9ccc97b57b6a0dae824bac3a16bbaf65221378d0d69e4276fd58", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1147, "offset": 41032}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_close_closure_effect(self) -> bool
+//@ antt dns_channel_state_consistent(self) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_close_closure_effect(self)
+//@ ensures dns_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_ce730c4bacbd9ccc97b5(const type_eda5983986013a0f& self);
@@ -1349,9 +1352,9 @@ void contract_ce730c4bacbd9ccc97b5(const type_eda5983986013a0f& self);
 //@ bind {"canonical_signature": "const char *() const noexcept", "id": "clang:cfd7bf83e2e776e35ecca9b1035da8415fc7cecf4caf3f4cec7c54e349dbe23e", "owner": {"column": 18, "file": "src/net/dns.cc", "line": 100, "offset": 3183}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_name_observed(self, result) -> bool
+//@ antt dns_error_category_valid(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_name_observed(self, result)
+//@ ensures dns_error_category_valid(self, result)
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_cfd7bf83e2e776e35ecc(const type_6538699dfec0b485& self) noexcept;
@@ -1362,11 +1365,11 @@ type_387c7058f6e8c669 contract_cfd7bf83e2e776e35ecc(const type_6538699dfec0b485&
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_get_host_by_addr_future_scheduled(addr, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_get_host_by_addr_future_scheduled(addr, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_082a3a9386c616f3 contract_cffdc8651a9e26c42476(type_e69e4fea4acf818f addr);
@@ -1375,10 +1378,10 @@ type_082a3a9386c616f3 contract_cffdc8651a9e26c42476(type_e69e4fea4acf818f addr);
 //@ bind {"canonical_signature": "seastar::net::dns_resolver &()", "id": "clang:d013a66011335f04e5c2dd95d58b7be267928723fcd2c05c8b50e631ae555be2", "owner": {"column": 22, "file": "src/net/dns.cc", "line": 1588, "offset": 56010}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_resolver_observed(result) -> bool
+//@ antt dns_channel_state_consistent(result) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_resolver_observed(result)
-//@ throws false
+//@ ensures dns_channel_state_consistent(result)
+//@ throws true
 //@ modifies nothing
 type_1f55caa2d69b514f contract_d013a66011335f04e5c2();
 
@@ -1386,20 +1389,23 @@ type_1f55caa2d69b514f contract_d013a66011335f04e5c2();
 //@ bind {"canonical_signature": "long (int, void *, unsigned long, int, sockaddr *, unsigned int *, void *) const", "id": "clang:d5884722c7fb1cbe4079e6d025095b41ce9fd08ffdce92aecd2aa58a78baacea", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 453, "offset": 16745}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, s, dst, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, s, dst, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies dst
+//@ modifies addr
+//@ modifies alen
+//@ modifies p
 type_5d211299914f66d1 contract_d5884722c7fb1cbe4079(const type_3700f9a3a14bd840& self, type_27a7a23e02a4e051 s, type_bbccd59c2eb9b737 dst, type_1ccd4ff48d738a8a len, int flags, type_18ca5f0d3cbe59a0 addr, type_177e66e690eb0f35 alen, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::net::dns_resolver::impl::do_connect(int, const sockaddr *, unsigned int)
 //@ bind {"canonical_signature": "int (int, const sockaddr *, unsigned int)", "id": "clang:d7513fa1efbdf383bf0963e7b070b19f5d243fed2343b7a732d0fc909b605ee4", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1179, "offset": 41770}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_connect_updated(self, fd, addr, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_connect_updated(self, fd, addr, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 int contract_d7513fa1efbdf383bf09(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd, type_c37845692b59ca1a addr, type_30a50e336ef7778b len);
@@ -1408,9 +1414,9 @@ int contract_d7513fa1efbdf383bf09(type_078d33f816fc342f& self, type_27a7a23e02a4
 //@ bind {"canonical_signature": "auto (unsigned long, const type-parameter-0-0 &) const", "id": "clang:d980d861905b34c23a412dbe7848e43628fb8f310e3a5c278fe8395559744950", "owner": {"column": 93, "file": "src/net/dns.cc", "line": 1304, "offset": 46451}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_recvfrom_closure_observed(self, s, b, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_recvfrom_closure_observed(self, s, b, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_d980d861905b34c23a41(const type_14dd53fdc76a5912& self, type_1ccd4ff48d738a8a s, type_004bf75262b961e7 b);
@@ -1421,11 +1427,11 @@ type_929260ad9b9ea9fe contract_d980d861905b34c23a41(const type_14dd53fdc76a5912&
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_resolve_addr_future_scheduled(self, addr, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_resolve_addr_future_scheduled(self, addr, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_8926c7518452d94b contract_da4ccf0435d18f81d9a2(type_290a3d3f7cb200c6& self, type_e69e4fea4acf818f addr);
@@ -1436,11 +1442,11 @@ type_8926c7518452d94b contract_da4ccf0435d18f81d9a2(type_290a3d3f7cb200c6& self,
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_aliases_future_scheduled(self, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_aliases_future_scheduled(self, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_0223bc66cd5ae874 contract_db6ccd7f7f49fcb407a4(const type_73d741def1bcbc36& self);
@@ -1449,9 +1455,9 @@ type_0223bc66cd5ae874 contract_db6ccd7f7f49fcb407a4(const type_73d741def1bcbc36&
 //@ bind {"canonical_signature": "in_addr (const seastar::net::inet_address &) const", "id": "clang:e1a033b147757e5261afef6e6462a83bbaa5775a372d18ca0e095fbbbaccc912", "owner": {"column": 98, "file": "src/net/dns.cc", "line": 375, "offset": 12749}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, a, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, a, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_2a8954c2a686917b contract_e1a033b147757e5261af(const type_dda9997d58fffebc& self, type_e69e4fea4acf818f a);
@@ -1460,9 +1466,9 @@ type_2a8954c2a686917b contract_e1a033b147757e5261af(const type_dda9997d58fffebc&
 //@ bind {"canonical_signature": "std::basic_string<char> (int) const", "id": "clang:e8d8ee6e7f4d5eaf6d92558a781b142053c61407b29a44b3fc3b85595c9373c3", "owner": {"column": 17, "file": "src/net/dns.cc", "line": 103, "offset": 3254}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_message_observed(self, error, result) -> bool
+//@ antt dns_error_category_valid(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_message_observed(self, error, result)
+//@ ensures dns_error_category_valid(self, result)
 //@ throws true
 //@ modifies nothing
 type_71fc1fac5cd5e6f9 contract_e8d8ee6e7f4d5eaf6d92(const type_6538699dfec0b485& self, int error);
@@ -1471,20 +1477,20 @@ type_71fc1fac5cd5e6f9 contract_e8d8ee6e7f4d5eaf6d92(const type_6538699dfec0b485&
 //@ bind {"canonical_signature": "void (void *, int, int, int) const", "id": "clang:ea5817b7807f825b973e6cef845a0c19c0e6e630cd0579b58e6235cd68a2b505", "owner": {"column": 28, "file": "src/net/dns.cc", "line": 362, "offset": 12215}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_effect(self, p, s) -> bool
+//@ antt dns_channel_state_consistent(self, p) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_effect(self, p, s)
+//@ ensures dns_channel_state_consistent(self, p)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 void contract_ea5817b7807f825b973e(const type_79e88ca8a19340a4& self, type_bbccd59c2eb9b737 p, type_27a7a23e02a4e051 s, int readable, int writable);
 
 //@ target seastar::net::dns_resolver::impl::impl::(lambda at src/net/dns.cc:388:97)::operator()(const seastar::basic_sstring<char, unsigned int, 15> &) const
 //@ bind {"canonical_signature": "const char *(const seastar::basic_sstring<char, unsigned int, 15> &) const", "id": "clang:eb9c325b0dd9fe517152521873ef73ec784917b7a699933eac657172201a09f6", "owner": {"column": 97, "file": "src/net/dns.cc", "line": 388, "offset": 13286}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, s, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, s, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_387c7058f6e8c669 contract_eb9c325b0dd9fe517152(const type_4c5066f7989370fe& self, type_ab24cb8636b93760 s);
@@ -1495,11 +1501,11 @@ type_387c7058f6e8c669 contract_eb9c325b0dd9fe517152(const type_4c5066f7989370fe&
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_get_host_by_addr_future_scheduled(self, addr, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_get_host_by_addr_future_scheduled(self, addr, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies self
 type_082a3a9386c616f3 contract_ec8da293bd931ed7db94(type_290a3d3f7cb200c6& self, type_e69e4fea4acf818f addr);
@@ -1508,9 +1514,9 @@ type_082a3a9386c616f3 contract_ec8da293bd931ed7db94(type_290a3d3f7cb200c6& self,
 //@ bind {"canonical_signature": "seastar::net::dns_resolver::impl::sock_entry &(int)", "id": "clang:ec9d9264607a043aad0579458189221fb82224b48df42c2a1b3b26a4a63a77ac", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1536, "offset": 54451}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_get_socket_entry_updated(self, fd, result) -> bool
+//@ antt dns_socket_table_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_get_socket_entry_updated(self, fd, result)
+//@ ensures dns_socket_table_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_02a56a06588012ad contract_ec9d9264607a043aad05(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd);
@@ -1519,30 +1525,33 @@ type_02a56a06588012ad contract_ec9d9264607a043aad05(type_078d33f816fc342f& self,
 //@ bind {"canonical_signature": "int (int, void *) const", "id": "clang:f195ea33e32903c77f5a85a3a5734356142b85d34c20bc45bc1decd5aa1e3bd5", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 451, "offset": 16535}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, s, p, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, s, p, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 int contract_f195ea33e32903c77f5a(const type_b7008b73c2c330a4& self, type_27a7a23e02a4e051 s, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::net::dns_resolver::impl::do_recvfrom(int, void *, unsigned long, int, sockaddr *, unsigned int *)
 //@ bind {"canonical_signature": "long (int, void *, unsigned long, int, sockaddr *, unsigned int *)", "id": "clang:f302d30c2bbdf56d27b99be704b33726398028aaba61189e521166d2f022ead8", "owner": {"column": 21, "file": "src/net/dns.cc", "line": 1233, "offset": 43444}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_do_recvfrom_updated(self, fd, dst, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_do_recvfrom_updated(self, fd, dst, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ modifies dst
+//@ modifies from
+//@ modifies from_len
 type_5d211299914f66d1 contract_f302d30c2bbdf56d27b9(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd, type_bbccd59c2eb9b737 dst, type_1ccd4ff48d738a8a len, int flags, type_18ca5f0d3cbe59a0 from, type_177e66e690eb0f35 from_len);
 
 //@ target seastar::net::dns_resolver::impl::get_srv_records::(lambda at src/net/dns.cc:722:22)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:f5c5200f9e5770b1fa97efb0d9d56bd4b687337c3d44e7a2bdde833343672dbe", "owner": {"column": 22, "file": "src/net/dns.cc", "line": 722, "offset": 26337}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt dns_record_get_srv_records_closure_effect(self) -> bool
+//@ antt dns_srv_record_valid(self) -> bool
 //@ requires true
-//@ ensures dns_record_get_srv_records_closure_effect(self)
+//@ ensures dns_srv_record_valid(self)
 //@ throws true
 //@ modifies nothing
 void contract_f5c5200f9e5770b1fa97(const type_2cbfe496e662199d& self);
@@ -1551,9 +1560,9 @@ void contract_f5c5200f9e5770b1fa97(const type_2cbfe496e662199d& self);
 //@ bind {"canonical_signature": "const std::error_category &()", "id": "clang:f7325af47c1fca25d2ff8a7c73dad69b1feb82cb7bbf3c3264741da4f9afab31", "owner": {"column": 33, "file": "src/net/dns.cc", "line": 1654, "offset": 58213}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cee8a33900b618933a9fb26f0f6d845a46520aca24dbad68184bd076f4b04b1b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "794086e0e217fe1c88d788e830d0e845fe050d9fcb9019acb2ff58d0f063fb86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219() -> bool
-//@ antt dns_ares_error_category_observed(result) -> bool
+//@ antt dns_error_category_valid(result) -> bool
 //@ requires c_ares_dns_ffi_219()
-//@ ensures dns_ares_error_category_observed(result)
+//@ ensures dns_error_category_valid(result)
 //@ throws true
 //@ modifies nothing
 type_2bfab4b64deb2dda contract_f7325af47c1fca25d2ff();
@@ -1564,11 +1573,11 @@ type_2bfab4b64deb2dda contract_f7325af47c1fca25d2ff();
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_find_all_future_scheduled(name, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_find_all_future_scheduled(name, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_dd386b89c995e1e3 contract_f95a495c780d7ec29913(type_ab24cb8636b93760 name);
@@ -1579,11 +1588,11 @@ type_dd386b89c995e1e3 contract_f95a495c780d7ec29913(type_ab24cb8636b93760 name);
 //@ antt c_ares_dns_ffi_219() -> bool
 //@ antt peer_liveness_211() -> bool
 //@ antt network_queue_fairness_216() -> bool
-//@ antt dns_ares_find_future_scheduled(name, result) -> bool
+//@ antt dns_query_future_live(result) -> bool
 //@ requires c_ares_dns_ffi_219()
 //@ requires peer_liveness_211()
 //@ requires network_queue_fairness_216()
-//@ ensures dns_ares_find_future_scheduled(name, result)
+//@ ensures dns_query_future_live(result)
 //@ throws true
 //@ modifies nothing
 type_f5c394fa3a0a6087 contract_fbe1aaa2ea763d451421(type_ab24cb8636b93760 name);
@@ -1592,11 +1601,11 @@ type_f5c394fa3a0a6087 contract_fbe1aaa2ea763d451421(type_ab24cb8636b93760 name);
 //@ bind {"canonical_signature": "int (int, int, int, void *) const", "id": "clang:fc533b8cf3db21d91257c5840bc47fb782c982097562f5fded2fbe26daddec13", "owner": {"column": 9, "file": "src/net/dns.cc", "line": 450, "offset": 16426}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e69ae4774fd7f1aa79f2dc40ce858ba71b0778a789e5b7bc94d3369bbc414f6c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bcd3f66b139b2ad106920c2046233f5fba673d34f30c7d08386e859ae8f7fbb6"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt c_ares_dns_ffi_219(self) -> bool
-//@ antt dns_ares_impl_closure_observed(self, af, type, result) -> bool
+//@ antt dns_channel_state_consistent(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
-//@ ensures dns_ares_impl_closure_observed(self, af, type, result)
+//@ ensures dns_channel_state_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 type_27a7a23e02a4e051 contract_fc533b8cf3db21d91257(const type_7c044ec41c177445& self, int af, int type, int protocol, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::net::dns_resolver::impl::resolve_name::(lambda at src/net/dns.cc:516:59)::operator()(seastar::net::hostent) const
@@ -1605,11 +1614,11 @@ type_27a7a23e02a4e051 contract_fc533b8cf3db21d91257(const type_7c044ec41c177445&
 //@ antt c_ares_dns_ffi_219(self) -> bool
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt dns_ares_resolve_name_closure_future_scheduled(self, h, result) -> bool
+//@ antt dns_query_future_live(self, result) -> bool
 //@ requires c_ares_dns_ffi_219(self)
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures dns_ares_resolve_name_closure_future_scheduled(self, h, result)
+//@ ensures dns_query_future_live(self, result)
 //@ throws true
 //@ modifies nothing
 type_7440ae02a40453a2 contract_ff13a2a789d4c26b8e98(const type_444f62f1671c42ef& self, type_14c392022c34953f h);

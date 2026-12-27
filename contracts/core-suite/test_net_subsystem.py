@@ -98,6 +98,12 @@ BANNED_BOILERPLATE_SUBSTRINGS = (
     "_value(",
     "_initialized_contract(",
     "_destroyed_resources_released(",
+    "_updated(",
+    "_observed(",
+    "_future_scheduled(",
+    "_ctor_established(",
+    "_effect(",
+    "_dtor_reclaimed(",
 )
 
 CALLABLE_PARAM_HINTS = (
@@ -113,8 +119,12 @@ CALLABLE_PARAM_HINTS = (
     "Visitor",
     "Pred",
     "Action",
-    "(*)(",
+    "Op",
 )
+
+# Clang ExceptionSpecificationType values that are unconditionally noexcept:
+# EST_DynamicNone=1, EST_BasicNoexcept=4, EST_NoexceptTrue=7
+UNCONDITIONAL_NOEXCEPT_SPECS = frozenset({1, 4, 7})
 
 # Canonical clang: IDs anchored directly to real //@ bind entries in Seastar net sidecars
 ID_INET_IN_FAMILY = "clang:07c2ce21050ef60ae291d967e5d13ec7de79f326c74781b377134ce42ed56b14"
@@ -149,6 +159,23 @@ def _all_net_sidecars() -> list[Path]:
     )
 
 
+def _signature_has_callable_param(sig: str) -> bool:
+    """Return True only when canonical signature contains a genuine callable parameter.
+
+    Explicitly ignores function-pointer deleters nested inside smart pointers such as
+    std::unique_ptr<T, void (*)(T *)>.
+    """
+    # Strip smart-pointer template wrappers so std::unique_ptr<T, void (*)(T *)> cannot falsely match
+    cleaned = re.sub(r"\b(?:std::)?(?:unique_ptr|shared_ptr|lw_shared_ptr|foreign_ptr)<[^<>]*>", "SMART_PTR", sig)
+    if any(h.lower() in cleaned.lower() for h in CALLABLE_PARAM_HINTS):
+        return True
+    if "type-parameter-" in cleaned:
+        return True
+    if "(*)" in cleaned:
+        return True
+    return False
+
+
 def _check_block_hygiene(target: str, payload: dict, anns: dict[str, list[str]]) -> list[str]:
     """Audit a single parsed sidecar block for boilerplate, ctor-self-requires, and dtor/noexcept throws."""
     violations: list[str] = []
@@ -173,18 +200,18 @@ def _check_block_hygiene(target: str, payload: dict, anns: dict[str, list[str]])
                 violations.append(f"constructor @requires references uninitialized self: {req}")
 
     es = payload.get("qualifiers", {}).get("exception_specification", 0)
-    if is_dtor or es in {1, 4, 9}:
+    if is_dtor or es in UNCONDITIONAL_NOEXCEPT_SPECS:
         throws_vals = [t.strip() for t in anns.get("throws", [])]
         if throws_vals != ["false"]:
             violations.append(f"dtor/noexcept must declare '@throws false', got {throws_vals}")
 
-    # callback_contract_217 must never attach to obviously non-callable scalar/address types
+    # callback_contract_217 must never attach to non-callable types (including unique_ptr with fn-ptr deleter)
     sig = payload.get("canonical_signature", "")
     for req in anns.get("requires", []):
         for m in re.finditer(r"\bcallback_contract_217\(([^)]*)\)", req):
             arg = m.group(1).strip()
             if arg and arg != "self":
-                if not any(h.lower() in sig.lower() for h in CALLABLE_PARAM_HINTS) and "type-parameter-" not in sig:
+                if not _signature_has_callable_param(sig):
                     violations.append(f"callback_contract_217({arg}) on non-callable signature {sig!r}")
     return violations
 
@@ -516,6 +543,12 @@ class NetSidecarReadinessAndHygieneTests(unittest.TestCase):
             "checksum_value(result)",
             "socket_initialized_contract(self)",
             "session_destroyed_resources_released(self)",
+            "tcp_state_updated(self)",
+            "sockaddr_len_observed(self, result)",
+            "dns_query_future_scheduled(self, result)",
+            "packet_ctor_established(self)",
+            "net_noop_effect(self)",
+            "session_dtor_reclaimed(self)",
         ):
             v = _check_block_hygiene(
                 "seastar::net::foo()",
@@ -532,21 +565,165 @@ class NetSidecarReadinessAndHygieneTests(unittest.TestCase):
         )
         self.assertTrue(any("uninitialized self" in msg for msg in v_ctor))
 
-        # Negative control: destructor or noexcept declaring throws true
-        v_dtor = _check_block_hygiene(
-            "seastar::socket::~socket()",
-            {"qualifiers": {"exception_specification": 4}, "canonical_signature": "void () noexcept"},
-            {"requires": ["true"], "ensures": ["true"], "throws": ["true"]},
-        )
-        self.assertTrue(any("@throws false" in msg for msg in v_dtor))
+        # Negative controls: destructor & unconditional noexcept (EST_BasicNoexcept=4, EST_NoexceptTrue=7) declaring throws true
+        for spec_code in (4, 7):
+            v_dtor = _check_block_hygiene(
+                "seastar::socket::~socket()",
+                {"qualifiers": {"exception_specification": spec_code}, "canonical_signature": "void () noexcept"},
+                {"requires": ["true"], "ensures": ["true"], "throws": ["true"]},
+            )
+            self.assertTrue(any("@throws false" in msg for msg in v_dtor))
 
-        # Negative control: callback_contract_217 on non-callable scalar parameter
+        # Negative controls: callback_contract_217 on scalar OR std::unique_ptr with fn-ptr deleter fails closed!
         v_cb = _check_block_hygiene(
             "seastar::net::packet::trim_front(unsigned long) noexcept",
             {"qualifiers": {"exception_specification": 4}, "canonical_signature": "void (unsigned long) noexcept"},
             {"requires": ["callback_contract_217(how_much)"], "ensures": ["true"], "throws": ["false"]},
         )
         self.assertTrue(any("non-callable" in msg for msg in v_cb))
+
+        v_uptr_cb = _check_block_hygiene(
+            "seastar::tls::gnutls_provider_dh_params_impl::gnutls_provider_dh_params_impl(std::unique_ptr<gnutls_dh_params_int, void (*)(gnutls_dh_params_int *)>)",
+            {
+                "qualifiers": {"exception_specification": 0},
+                "canonical_signature": "void (std::unique_ptr<gnutls_dh_params_int, void (*)(gnutls_dh_params_int *)>)",
+            },
+            {"requires": ["callback_contract_217(p)"], "ensures": ["true"], "throws": ["true"]},
+        )
+        self.assertTrue(any("non-callable" in msg for msg in v_uptr_cb))
+
+    def test_cohesive_shared_domain_models_and_cycle1_soundness_regressions(self):
+        # 1. Cohesive shared domain models: bounded unique @antt predicate count across all 1,923 targets
+        unique_antts: set[str] = set()
+        blocks_by_file_target: dict[tuple[str, str], dict[str, list[str]]] = {}
+        for path in _all_net_sidecars():
+            rel = path.relative_to(SOURCE_ROOT).as_posix()
+            for blk in blocks(path):
+                anns: dict[str, list[str]] = {}
+                for a in blk["annotations"]:
+                    k, _, v = a["text"].partition(" ")
+                    anns.setdefault(k, []).append(v)
+                if "bind" not in anns:
+                    continue
+                target = anns["target"][0]
+                blocks_by_file_target[(rel, target)] = anns
+                for t in anns.get("antt", []):
+                    m = re.match(r"([A-Za-z_]\w*)\(", t)
+                    if m:
+                        unique_antts.add(m.group(1))
+        self.assertLessEqual(
+            len(unique_antts),
+            200,
+            f"Expected cohesive shared domain predicates (<=200), observed {len(unique_antts)}",
+        )
+
+        # 2. Throwing non-noexcept functions must declare throws true
+        for rel, target_prefix in (
+            ("src/net/dns.cc.contracts.hpp", "seastar::net::resolver()"),
+            ("src/net/posix-stack.cc.contracts.hpp", "seastar::net::posix_data_source_impl::allocate_buffer()"),
+            ("src/net/tls_gnutls.cc.contracts.hpp", "seastar::tls::gnutls::make_credentials_impl()"),
+        ):
+            matches = [a for (r, t), a in blocks_by_file_target.items() if r == rel and t.startswith(target_prefix)]
+            self.assertTrue(matches, f"Missing target {target_prefix} in {rel}")
+            for anns in matches:
+                self.assertEqual(anns.get("throws"), ["true"], f"{rel} {target_prefix} must declare throws true")
+
+        # 3. Buffer writers, get_sockopt, fmt::formatter::format, operator delete, packet::impl::copy must not be modifies nothing
+        for rel, target_substr in (
+            ("include/seastar/net/ethernet.hh.contracts.hpp", "ethernet_address::write("),
+            ("include/seastar/net/ethernet.hh.contracts.hpp", "ethernet_address::produce("),
+            ("src/net/inet_address.cc.contracts.hpp", "ipv6_address::write("),
+            ("include/seastar/net/tcp.hh.contracts.hpp", "tcp_hdr::write("),
+            ("include/seastar/net/tcp.hh.contracts.hpp", "tcp_hdr::write_nbo_checksum("),
+            ("include/seastar/net/stack.hh.contracts.hpp", "connected_socket_impl::get_sockopt("),
+            ("src/net/stack.cc.contracts.hpp", "connected_socket::get_sockopt("),
+            ("src/net/posix-stack.cc.contracts.hpp", "posix_connected_socket_impl::get_sockopt("),
+            ("src/net/native-stack-impl.hh.contracts.hpp", "native_connected_socket_impl::get_sockopt("),
+            ("src/net/tls-impl.hh.contracts.hpp", "tls_connected_socket_impl::get_sockopt("),
+            ("include/seastar/net/tls.hh.contracts.hpp", "formatter::format("),
+            ("include/seastar/net/packet.hh.contracts.hpp", "packet::impl::operator delete("),
+            ("include/seastar/net/packet.hh.contracts.hpp", "packet::impl::copy("),
+        ):
+            matches = [
+                (t, a)
+                for (r, t), a in blocks_by_file_target.items()
+                if r == rel and target_substr in t and "(lambda" not in t
+            ]
+            self.assertTrue(matches, f"Missing {target_substr} in {rel}")
+            for t, anns in matches:
+                self.assertNotEqual(anns.get("modifies"), ["nothing"], f"{rel} {t} must not declare modifies nothing")
+
+        # 4. packet _impl, ipv6 buffer, and socket_address active-family union preconditions
+        for target_substr in (
+            "packet::linearize()",
+            "packet::release()",
+            "packet::share()",
+            "packet::fragments()",
+            "packet::fragment_array()",
+            "packet::reserve(",
+            "packet::set_offload_info(",
+            "packet::get_offload_info()",
+            "packet::offload_info_ref()",
+            "packet::rss_hash()",
+            "packet::set_rss_hash(",
+            "packet::prepend_header(",
+            "packet::get_header(",
+            "packet::allocate_headroom(",
+            "packet::append(",
+        ):
+            matches = [
+                (t, a)
+                for (r, t), a in blocks_by_file_target.items()
+                if r == "include/seastar/net/packet.hh.contracts.hpp" and target_substr in t
+            ]
+            self.assertTrue(matches, f"Missing {target_substr} in packet.hh")
+            for t, anns in matches:
+                self.assertIn("packet_has_impl(self)", anns.get("requires", []), f"{t} missing packet_has_impl(self)")
+
+        # packet::append also requires packet_has_impl_src(p)
+        append_anns = blocks_by_file_target[
+            ("include/seastar/net/packet.hh.contracts.hpp", "seastar::net::packet::append(seastar::net::packet &&)")
+        ]
+        self.assertIn("packet_has_impl_src(p)", append_anns.get("requires", []))
+
+        # socket_address::as_posix_sockaddr_in[6] active family preconditions
+        for method, expected_req in (
+            ("seastar::socket_address::as_posix_sockaddr_in() noexcept", "sockaddr_af_inet_active(self)"),
+            ("seastar::socket_address::as_posix_sockaddr_in() const noexcept", "sockaddr_af_inet_active(self)"),
+            ("seastar::socket_address::as_posix_sockaddr_in6() noexcept", "sockaddr_af_inet6_active(self)"),
+            ("seastar::socket_address::as_posix_sockaddr_in6() const noexcept", "sockaddr_af_inet6_active(self)"),
+        ):
+            anns = blocks_by_file_target[("include/seastar/net/socket_defs.hh.contracts.hpp", method)]
+            self.assertIn(expected_req, anns.get("requires", []))
+
+        # ipv6_address::read / write buffer preconditions
+        for method, expected_req in (
+            ("seastar::net::ipv6_address::write(char *) const noexcept", "ipv6_wire_bytes_writable(p)"),
+            ("seastar::net::ipv6_address::read(const char *) noexcept", "ipv6_wire_bytes_readable(s)"),
+        ):
+            anns = blocks_by_file_target[("src/net/inet_address.cc.contracts.hpp", method)]
+            self.assertIn(expected_req, anns.get("requires", []))
+
+        # 5. #217 callback accuracy: ssl_call has callback_contract_217(op); gnutls unique_ptr ctor does NOT
+        ssl_call_matches = [
+            a
+            for (r, t), a in blocks_by_file_target.items()
+            if r == "src/net/tls_openssl.cc.contracts.hpp" and "openssl_session::ssl_call(" in t
+        ]
+        self.assertEqual(len(ssl_call_matches), 1)
+        self.assertIn("callback_contract_217(op)", ssl_call_matches[0].get("requires", []))
+
+        gnutls_dh_matches = [
+            a
+            for (r, t), a in blocks_by_file_target.items()
+            if r == "src/net/tls_gnutls.cc.contracts.hpp"
+            and "gnutls_provider_dh_params_impl::gnutls_provider_dh_params_impl(std::unique_ptr" in t
+        ]
+        self.assertEqual(len(gnutls_dh_matches), 1)
+        self.assertFalse(
+            any("callback_contract_217" in r for r in gnutls_dh_matches[0].get("requires", [])),
+            "unique_ptr deleter parameter must not carry callback_contract_217",
+        )
 
     def test_every_clang_id_in_this_test_file_resolves_to_real_net_sidecar_binding(self):
         real_ids: set[str] = set()

@@ -89,9 +89,9 @@ struct record_49527dedbf26c84e9ce1;
 //@ bind {"canonical_signature": "bool (const seastar::socket_address &) const noexcept", "id": "clang:095d8ad6fcd8eedb30173ecb21ac456659f690f25b8197584cf1ead6776b8969", "owner": {"column": 10, "file": "include/seastar/net/socket_defs.hh", "line": 96, "offset": 3125}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt sockaddr_ne_cmp_relation(self, a, result) -> bool
+//@ antt sockaddr_relation(self, result) -> bool
 //@ requires true
-//@ ensures sockaddr_ne_cmp_relation(self, a, result)
+//@ ensures sockaddr_relation(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_095d8ad6fcd8eedb3017(const type_70a118d48fbcf4e8& self, type_861fdf1b8597568f a) noexcept;
@@ -100,9 +100,10 @@ bool contract_095d8ad6fcd8eedb3017(const type_70a118d48fbcf4e8& self, type_861fd
 //@ bind {"canonical_signature": "const sockaddr_in &() const noexcept", "id": "clang:1823f67385bc3c803e35122a57506b1e10b5161d5f53ebae218f736f604328fb", "owner": {"column": 26, "file": "include/seastar/net/socket_defs.hh", "line": 74, "offset": 2463}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt sockaddr_as_posix_sockaddr_in_observed(self, result) -> bool
-//@ requires true
-//@ ensures sockaddr_as_posix_sockaddr_in_observed(self, result)
+//@ antt sockaddr_af_inet_active(self) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
+//@ requires sockaddr_af_inet_active(self)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_4df7db8c766ff56d contract_1823f67385bc3c803e35(const type_70a118d48fbcf4e8& self) noexcept;
@@ -132,9 +133,10 @@ void contract_3253d3cad01a995bbd90(type_69efb6940418955c& self) noexcept;
 //@ target seastar::socket_address::as_posix_sockaddr_in6() noexcept
 //@ bind {"canonical_signature": "sockaddr_in6 &() noexcept", "id": "clang:4b922e0772b7a0c8155365c011fe4c6ba35abbadb03b7beae4699e9cb60c1325", "owner": {"column": 21, "file": "include/seastar/net/socket_defs.hh", "line": 72, "offset": 2313}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sockaddr_as_posix_sockaddr_in6_observed(self, result) -> bool
-//@ requires true
-//@ ensures sockaddr_as_posix_sockaddr_in6_observed(self, result)
+//@ antt sockaddr_af_inet6_active(self) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
+//@ requires sockaddr_af_inet6_active(self)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_15065d0a464e9da1 contract_4b922e0772b7a0c81553(type_70a118d48fbcf4e8& self) noexcept;
@@ -142,10 +144,10 @@ type_15065d0a464e9da1 contract_4b922e0772b7a0c81553(type_70a118d48fbcf4e8& self)
 //@ target seastar::socket_address::socket_address(const sockaddr_in &) noexcept
 //@ bind {"canonical_signature": "void (const sockaddr_in &) noexcept", "id": "clang:5c8deac385b70ea117440c167d5010c405358681bb0eddce17c0237aadc0130e", "owner": {"column": 5, "file": "include/seastar/net/socket_defs.hh", "line": 52, "offset": 1366}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sockaddr_in_copied(self, sa) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, sa) -> bool
 //@ requires true
 //@ ensures self.addr_length == 16
-//@ ensures sockaddr_in_copied(self, sa)
+//@ ensures sockaddr_family_and_len_consistent(self, sa)
 //@ throws false
 //@ modifies self.addr_length
 //@ modifies self.u
@@ -154,9 +156,10 @@ void contract_5c8deac385b70ea11744(type_70a118d48fbcf4e8& self, type_aaecf1e9e2e
 //@ target seastar::socket_address::as_posix_sockaddr_in() noexcept
 //@ bind {"canonical_signature": "sockaddr_in &() noexcept", "id": "clang:9de7cbd073a79a80bb461e07b32fca567f8cfd7bf54c11c2a1c21246531f4bfd", "owner": {"column": 20, "file": "include/seastar/net/socket_defs.hh", "line": 71, "offset": 2244}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sockaddr_as_posix_sockaddr_in_observed(self, result) -> bool
-//@ requires true
-//@ ensures sockaddr_as_posix_sockaddr_in_observed(self, result)
+//@ antt sockaddr_af_inet_active(self) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
+//@ requires sockaddr_af_inet_active(self)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_bf77e8e4bf3b071a contract_9de7cbd073a79a80bb46(type_70a118d48fbcf4e8& self) noexcept;
@@ -165,9 +168,9 @@ type_bf77e8e4bf3b071a contract_9de7cbd073a79a80bb46(type_70a118d48fbcf4e8& self)
 //@ bind {"canonical_signature": "unsigned long (seastar::transport) const", "id": "clang:9e13943182ba89c63f90574b4d9ee0a1337c230e43c135a96037ac70778b1f2d", "owner": {"column": 12, "file": "include/seastar/net/socket_defs.hh", "line": 181, "offset": 5518}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt net_hash_fmt_invoke_observed(self, tr, result) -> bool
+//@ antt net_hash_digest_deterministic(self, result) -> bool
 //@ requires true
-//@ ensures net_hash_fmt_invoke_observed(self, tr, result)
+//@ ensures net_hash_digest_deterministic(self, result)
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_9e13943182ba89c63f90(const type_a4a02fc734856765& self, type_710fe8195dbb94c6 tr);
@@ -185,9 +188,9 @@ bool contract_9f163f8912c9306915fa(const type_69efb6940418955c& self) noexcept;
 //@ target seastar::socket_address::as_posix_sockaddr() noexcept
 //@ bind {"canonical_signature": "sockaddr &() noexcept", "id": "clang:a35c3b411334ce2f4bdf164c66e6ccc7f5df43078de0db6b2fb6d4276404f7d5", "owner": {"column": 17, "file": "include/seastar/net/socket_defs.hh", "line": 70, "offset": 2179}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sockaddr_as_posix_sockaddr_observed(self, result) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sockaddr_as_posix_sockaddr_observed(self, result)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_5420652431680a50 contract_a35c3b411334ce2f4bdf(type_70a118d48fbcf4e8& self) noexcept;
@@ -206,9 +209,9 @@ bool contract_accec0c0ee78e15b200c(const type_69efb6940418955c& self) noexcept;
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:ae0223324220241e6060c410586f911ded1cb04cafc1682b87d89b216b735dd6", "owner": {"column": 10, "file": "include/seastar/net/socket_defs.hh", "line": 81, "offset": 2731}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt sockaddr_is_af_unix_observed(self, result) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sockaddr_is_af_unix_observed(self, result)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_ae0223324220241e6060(const type_70a118d48fbcf4e8& self) noexcept;
@@ -226,10 +229,10 @@ type_30a50e336ef7778b contract_b3f7f6b34a16a5c23d77(const type_70a118d48fbcf4e8&
 //@ target seastar::socket_address::socket_address(const sockaddr_in6 &) noexcept
 //@ bind {"canonical_signature": "void (const sockaddr_in6 &) noexcept", "id": "clang:b71eee3e78e4662a4ca0dbb172172c354d6c13ddccafa41225c326769afc3abc", "owner": {"column": 5, "file": "include/seastar/net/socket_defs.hh", "line": 55, "offset": 1481}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sockaddr_in6_copied(self, sa) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, sa) -> bool
 //@ requires true
 //@ ensures self.addr_length == 28
-//@ ensures sockaddr_in6_copied(self, sa)
+//@ ensures sockaddr_family_and_len_consistent(self, sa)
 //@ throws false
 //@ modifies self.addr_length
 //@ modifies self.u
@@ -239,9 +242,9 @@ void contract_b71eee3e78e4662a4ca0(type_70a118d48fbcf4e8& self, type_61a0783321e
 //@ bind {"canonical_signature": "const sockaddr &() const noexcept", "id": "clang:c4a9ed08ba0755a77f4a0e4de9ddd8e080b6ee6a00c14bfb2139b6d97c1f34a9", "owner": {"column": 23, "file": "include/seastar/net/socket_defs.hh", "line": 73, "offset": 2386}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt sockaddr_as_posix_sockaddr_observed(self, result) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sockaddr_as_posix_sockaddr_observed(self, result)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_2938be61e6b32010 contract_c4a9ed08ba0755a77f4a(const type_70a118d48fbcf4e8& self) noexcept;
@@ -250,9 +253,9 @@ type_2938be61e6b32010 contract_c4a9ed08ba0755a77f4a(const type_70a118d48fbcf4e8&
 //@ bind {"canonical_signature": "unsigned short () const noexcept", "id": "clang:c76c1f724a2a03e7cb25fde3b0031b3180221517a986e13dbcc5e17c2f0211ec", "owner": {"column": 17, "file": "include/seastar/net/socket_defs.hh", "line": 87, "offset": 2869}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt sockaddr_family_observed(self, result) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sockaddr_family_observed(self, result)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_9e6e358ea5daa087 contract_c76c1f724a2a03e7cb25(const type_70a118d48fbcf4e8& self) noexcept;
@@ -261,9 +264,10 @@ type_9e6e358ea5daa087 contract_c76c1f724a2a03e7cb25(const type_70a118d48fbcf4e8&
 //@ bind {"canonical_signature": "const sockaddr_in6 &() const noexcept", "id": "clang:cc4e73d74f035b2d1d484f69c51790ac35181fb1cf0df5d778d54a45a82dca64", "owner": {"column": 27, "file": "include/seastar/net/socket_defs.hh", "line": 75, "offset": 2544}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt sockaddr_as_posix_sockaddr_in6_observed(self, result) -> bool
-//@ requires true
-//@ ensures sockaddr_as_posix_sockaddr_in6_observed(self, result)
+//@ antt sockaddr_af_inet6_active(self) -> bool
+//@ antt sockaddr_family_and_len_consistent(self, result) -> bool
+//@ requires sockaddr_af_inet6_active(self)
+//@ ensures sockaddr_family_and_len_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_08d7a6bb9f8563a6 contract_cc4e73d74f035b2d1d48(const type_70a118d48fbcf4e8& self) noexcept;
@@ -292,9 +296,9 @@ void contract_d25989d1cb964b2f0628(type_69efb6940418955c& self, type_44c2cb405a3
 //@ target std::hash::operator()(const sockaddr_un &) const
 //@ bind {"canonical_signature": "unsigned long (const sockaddr_un &) const", "id": "clang:d2949a9b770d3578653dbb044c2a381844ab5df81ea7f9edc02b25218f0dcfc4", "owner": {"column": 12, "file": "include/seastar/net/socket_defs.hh", "line": 176, "offset": 5417}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "5e12bb309b4b1fbd236eedfda0e72ac7e9642b2f1abe3277a7c33fac999cad90", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d686a390dc1a67b221287c5b7eff1ea0ebea07ddd07001b64762fc854d4444a8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt net_hash_fmt_invoke_observed(self, arg0, result) -> bool
+//@ antt net_hash_digest_deterministic(self, result) -> bool
 //@ requires true
-//@ ensures net_hash_fmt_invoke_observed(self, arg0, result)
+//@ ensures net_hash_digest_deterministic(self, result)
 //@ throws true
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_d2949a9b770d3578653d(const type_c87281ccc57cd2e9& self, type_81494fab82db38eb arg0);

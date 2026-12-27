@@ -36,9 +36,9 @@ struct record_a23047b101f831b8b830;
 //@ bind {"canonical_signature": "bool (std::basic_string<char>) const", "id": "clang:243a9f3972d6e74ffe46e8a4bfcb3ba4b59ef5c6e2d21c2f0963280d73ab28cb", "owner": {"column": 65, "file": "src/net/config.cc", "line": 99, "offset": 3485}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2e5ec18e934e7d33f3da3d82af2d4c84890896e4be566524b0895d9e4b208f2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2eac48699f0d7fb493a0a6aa20a7828ca1d4b805d8806109012c7edd9c06c9c5"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt yaml_cpp_ffi_219(self) -> bool
-//@ antt net_config_decode_closure_observed(self, s, result) -> bool
+//@ antt device_config_consistent(self, result) -> bool
 //@ requires yaml_cpp_ffi_219(self)
-//@ ensures net_config_decode_closure_observed(self, s, result)
+//@ ensures device_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_243a9f3972d6e74ffe46(const type_105ad718cdc323a9& self, type_71fc1fac5cd5e6f9 s);
@@ -47,9 +47,9 @@ bool contract_243a9f3972d6e74ffe46(const type_105ad718cdc323a9& self, type_71fc1
 //@ bind {"canonical_signature": "std::unordered_map<std::basic_string<char>, seastar::net::device_config> (std::basic_istream<char> &)", "id": "clang:64f1d9da7c2544743eb1cf58898774c8bf9a934cb014e09ace93cdcb86e79f89", "owner": {"column": 5, "file": "src/net/config.cc", "line": 41, "offset": 1312}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "97bb74123f7590d706fbe10971252cbfc6c94ac1106f66c14592d80bb913d417", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "ad97bdabebe322916a123c58b0ba1ed607b98ce86fe531ff5a496e6e9fd103ea"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt yaml_cpp_ffi_219() -> bool
-//@ antt device_configs_mutually_consistent(result) -> bool
+//@ antt device_config_consistent(result) -> bool
 //@ requires yaml_cpp_ffi_219()
-//@ ensures device_configs_mutually_consistent(result)
+//@ ensures device_config_consistent(result)
 //@ throws true
 //@ modifies input
 type_6cd56ad6d7c94404 contract_64f1d9da7c2544743eb1(type_101b8d8b8c5cd37d input);
@@ -58,9 +58,9 @@ type_6cd56ad6d7c94404 contract_64f1d9da7c2544743eb1(type_101b8d8b8c5cd37d input)
 //@ bind {"canonical_signature": "bool (const YAML::Node &, seastar::net::device_config &)", "id": "clang:7bcc43d73a2e4f097432214cc486a25fc6bf89bbaf65bcc0c28e71a5012991eb", "owner": {"column": 5, "file": "src/net/config.cc", "line": 95, "offset": 3284}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2e5ec18e934e7d33f3da3d82af2d4c84890896e4be566524b0895d9e4b208f2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2eac48699f0d7fb493a0a6aa20a7828ca1d4b805d8806109012c7edd9c06c9c5"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt yaml_cpp_ffi_219() -> bool
-//@ antt net_config_decode_updated(node, dev_cfg, result) -> bool
+//@ antt device_config_consistent(result) -> bool
 //@ requires yaml_cpp_ffi_219()
-//@ ensures net_config_decode_updated(node, dev_cfg, result)
+//@ ensures device_config_consistent(result)
 //@ throws true
 //@ modifies dev_cfg
 bool contract_7bcc43d73a2e4f097432(type_f38e157b05601357 node, type_aead238b97a45482 dev_cfg);
@@ -70,10 +70,10 @@ bool contract_7bcc43d73a2e4f097432(type_f38e157b05601357 node, type_aead238b97a4
 //@ status ready
 //@ antt yaml_cpp_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt net_config_parse_config_closure_observed(self, p, result) -> bool
+//@ antt device_config_consistent(self, result) -> bool
 //@ requires yaml_cpp_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures net_config_parse_config_closure_observed(self, p, result)
+//@ ensures device_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_80b65e47439e8af87d21(const type_86f77e2d84cbd489& self, type_cf8b254aeb062870 p);
@@ -83,10 +83,10 @@ bool contract_80b65e47439e8af87d21(const type_86f77e2d84cbd489& self, type_cf8b2
 //@ status ready
 //@ antt yaml_cpp_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt net_config_parse_config_closure_observed(self, p, result) -> bool
+//@ antt device_config_consistent(self, result) -> bool
 //@ requires yaml_cpp_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures net_config_parse_config_closure_observed(self, p, result)
+//@ ensures device_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_ff5250715243f7e2a8ce(const type_9fe782586afb493e& self, type_cf8b254aeb062870 p);

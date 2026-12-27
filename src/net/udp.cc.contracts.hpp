@@ -79,10 +79,9 @@ struct record_10532bffdda234534547;
 //@ target seastar::net::ipv4_udp::ipv4_udp::(lambda at src/net/udp.cc:144:36)::operator()() const
 //@ bind {"canonical_signature": "std::optional<seastar::net::ipv4_traits::l4packet> () const", "id": "clang:00842a6a9e6560c2dc0654547d813514e0e3a1ce0fb42e9bd1f48b000e72ef58", "owner": {"column": 36, "file": "src/net/udp.cc", "line": 144, "offset": 3996}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt udp_ipv4_udp_closure_observed(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures udp_ipv4_udp_closure_observed(self, result)
+//@ antt udp_channel_state_consistent(self, result) -> bool
+//@ requires true
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_ecfd3686438a5f82 contract_00842a6a9e6560c2dc06(const type_b55ed4ac8e46a066& self);
@@ -91,9 +90,9 @@ type_ecfd3686438a5f82 contract_00842a6a9e6560c2dc06(const type_b55ed4ac8e46a066&
 //@ bind {"canonical_signature": "bool (seastar::net::forward_hash &, seastar::net::packet &, unsigned long)", "id": "clang:06e53a01a6a735531b7594e8a93b7008bbea44ccbf3a536d735f1f77d6946b65", "owner": {"column": 16, "file": "src/net/udp.cc", "line": 154, "offset": 4225}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "65cf6e92d81aa9e8f0185d52b3e31877990c48e1c718f486fa5ea4ac1d853f80"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_forward_updated(self, out_hash_data, p, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_forward_updated(self, out_hash_data, p, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies out_hash_data
@@ -103,10 +102,10 @@ bool contract_06e53a01a6a735531b75(type_a2b5708ae365379e& self, type_1909dd06fb1
 //@ target seastar::net::ipv4_udp_impl::native_channel::shutdown_input()
 //@ bind {"canonical_signature": "void ()", "id": "clang:1fd3c62819ceda4929f04417d572e9e2b3b3676ee01c2366ccb1573329db9608", "owner": {"column": 18, "file": "src/net/udp.cc", "line": 121, "offset": 3397}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt network_queue_fairness_216(self) -> bool
-//@ antt udp_shutdown_input_updated(self) -> bool
-//@ requires network_queue_fairness_216(self)
-//@ ensures udp_shutdown_input_updated(self)
+//@ antt on_reactor_shard(self) -> bool
+//@ antt udp_channel_state_consistent(self) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_1fd3c62819ceda4929f0(type_97f7bae097832778& self);
@@ -115,9 +114,9 @@ void contract_1fd3c62819ceda4929f0(type_97f7bae097832778& self);
 //@ bind {"canonical_signature": "seastar::socket_address () const", "id": "clang:22338392a29d16f128b5f609ccfe05c54b69894508ea09ef57ca82b97a1f6959", "owner": {"column": 20, "file": "src/net/udp.cc", "line": 95, "offset": 2421}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_local_address_observed(self, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_local_address_observed(self, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_040e9493f6a119df contract_22338392a29d16f128b5(const type_97f7bae097832778& self);
@@ -125,10 +124,10 @@ type_040e9493f6a119df contract_22338392a29d16f128b5(const type_97f7bae097832778&
 //@ target seastar::net::ipv4_udp::make_channel(seastar::ipv4_addr)
 //@ bind {"canonical_signature": "seastar::net::datagram_channel (seastar::ipv4_addr)", "id": "clang:2c9fdae823cc89506010fa750fa480b1512cb9f0b386c982e70979b1670f7835", "owner": {"column": 11, "file": "src/net/udp.cc", "line": 211, "offset": 5985}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "65cf6e92d81aa9e8f0185d52b3e31877990c48e1c718f486fa5ea4ac1d853f80"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt network_queue_fairness_216(self) -> bool
-//@ antt udp_make_channel_updated(self, addr, result) -> bool
-//@ requires network_queue_fairness_216(self)
-//@ ensures udp_make_channel_updated(self, addr, result)
+//@ antt on_reactor_shard(self) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_936f3dea9fe4a373 contract_2c9fdae823cc89506010(type_a2b5708ae365379e& self, type_cdbb4f159e1ff906 addr);
@@ -137,9 +136,9 @@ type_936f3dea9fe4a373 contract_2c9fdae823cc89506010(type_a2b5708ae365379e& self,
 //@ bind {"canonical_signature": "void (unsigned short, seastar::ipv4_addr, seastar::net::packet &&)", "id": "clang:3c3f11d22c2392857264d1562dc44e35cfc0e830ed05f7a39572ad3a4c430e9a", "owner": {"column": 16, "file": "src/net/udp.cc", "line": 176, "offset": 4817}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "65cf6e92d81aa9e8f0185d52b3e31877990c48e1c718f486fa5ea4ac1d853f80"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_send_updated(self, src_port, dst) -> bool
+//@ antt udp_channel_state_consistent(self, p) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_send_updated(self, src_port, dst)
+//@ ensures udp_channel_state_consistent(self, p)
 //@ throws true
 //@ modifies self
 //@ modifies p
@@ -149,9 +148,9 @@ void contract_3c3f11d22c2392857264(type_a2b5708ae365379e& self, type_44c2cb405a3
 //@ bind {"canonical_signature": "seastar::socket_address ()", "id": "clang:41e6c33bdd81b82599eb133597895c3e8bbf05d19f4a30eb9961506a9ba6f71b", "owner": {"column": 28, "file": "src/net/udp.cc", "line": 56, "offset": 1598}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_get_src_observed(self, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_get_src_observed(self, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_040e9493f6a119df contract_41e6c33bdd81b82599eb(type_64eed8556512eb6b& self);
@@ -160,9 +159,9 @@ type_040e9493f6a119df contract_41e6c33bdd81b82599eb(type_64eed8556512eb6b& self)
 //@ bind {"canonical_signature": "std::span<seastar::temporary_buffer<char>> ()", "id": "clang:49eca88a2bbafe139feb90cf03587720c451462a1c20bd4b7225babd50c5e4e4", "owner": {"column": 47, "file": "src/net/udp.cc", "line": 68, "offset": 1851}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_get_buffers_observed(self, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_get_buffers_observed(self, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_7733aff5b35b3512 contract_49eca88a2bbafe139feb(type_64eed8556512eb6b& self);
@@ -171,9 +170,9 @@ type_7733aff5b35b3512 contract_49eca88a2bbafe139feb(type_64eed8556512eb6b& self)
 //@ bind {"canonical_signature": "seastar::socket_address ()", "id": "clang:5567dc174fbb786f51496e43df9b34d456ebcbd4623406be70689898ac699b80", "owner": {"column": 28, "file": "src/net/udp.cc", "line": 60, "offset": 1675}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_get_dst_observed(self, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_get_dst_observed(self, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_040e9493f6a119df contract_5567dc174fbb786f5149(type_64eed8556512eb6b& self);
@@ -181,20 +180,21 @@ type_040e9493f6a119df contract_5567dc174fbb786f5149(type_64eed8556512eb6b& self)
 //@ target seastar::net::ipv4_udp_impl::native_channel::native_channel(seastar::net::ipv4_udp &, seastar::net::ipv4_udp::registration, seastar::lw_shared_ptr<seastar::net::udp_channel_state>)
 //@ bind {"canonical_signature": "void (seastar::net::ipv4_udp &, seastar::net::ipv4_udp::registration, seastar::lw_shared_ptr<seastar::net::udp_channel_state>)", "id": "clang:6037ec7287ce4e7443327357b554a66ba7dc2efa75b5064c0315e786152b8bcd", "owner": {"column": 5, "file": "src/net/udp.cc", "line": 81, "offset": 2102}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt udp_native_channel_ctor_established(self, proto, reg) -> bool
+//@ antt udp_channel_state_consistent(self, proto) -> bool
 //@ requires true
-//@ ensures udp_native_channel_ctor_established(self, proto, reg)
+//@ ensures udp_channel_state_consistent(self, proto)
 //@ throws true
 //@ modifies self
+//@ modifies proto
 void contract_6037ec7287ce4e744332(type_97f7bae097832778& self, type_a1f4b99c3cc16f2a proto, type_a8268db588bcd0c1 reg, type_51210b4cf1bc52f9 state);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::close()
 //@ bind {"canonical_signature": "void ()", "id": "clang:6126e797995f84708f255b3611e122c288a28813984da297dcf01be056d6fb30", "owner": {"column": 18, "file": "src/net/udp.cc", "line": 129, "offset": 3712}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_close_updated(self) -> bool
+//@ antt udp_channel_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_close_updated(self)
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_6126e797995f84708f25(type_97f7bae097832778& self);
@@ -202,9 +202,9 @@ void contract_6126e797995f84708f25(type_97f7bae097832778& self);
 //@ target seastar::net::ipv4_udp_impl::to_ipv4_addr(seastar::net::ipv4_address, unsigned short)
 //@ bind {"canonical_signature": "seastar::ipv4_addr (seastar::net::ipv4_address, unsigned short)", "id": "clang:63be391b98b219256b9be4a5312b1f1e1e6405ecd9be7cab357549dd28c1f0b3", "owner": {"column": 1, "file": "src/net/udp.cc", "line": 36, "offset": 1029}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt udp_to_ipv4_addr_observed(a, port, result) -> bool
+//@ antt udp_channel_state_consistent(result) -> bool
 //@ requires true
-//@ ensures udp_to_ipv4_addr_observed(a, port, result)
+//@ ensures udp_channel_state_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_cdbb4f159e1ff906 contract_63be391b98b219256b9b(type_7779c3ff5f793192 a, type_44c2cb405a38bf24 port);
@@ -212,20 +212,21 @@ type_cdbb4f159e1ff906 contract_63be391b98b219256b9b(type_7779c3ff5f793192 a, typ
 //@ target seastar::net::ipv4_udp::ipv4_udp(seastar::net::ipv4 &)
 //@ bind {"canonical_signature": "void (seastar::net::ipv4 &)", "id": "clang:6b54d2ec6413e1969cc05c7a06a72938bd948b8c18531093f339ae7d76b324a0", "owner": {"column": 11, "file": "src/net/udp.cc", "line": 141, "offset": 3920}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "65cf6e92d81aa9e8f0185d52b3e31877990c48e1c718f486fa5ea4ac1d853f80"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt udp_ipv4_udp_ctor_established(self, inet) -> bool
+//@ antt udp_channel_state_consistent(self, inet) -> bool
 //@ requires true
-//@ ensures udp_ipv4_udp_ctor_established(self, inet)
+//@ ensures udp_channel_state_consistent(self, inet)
 //@ throws true
 //@ modifies self
+//@ modifies inet
 void contract_6b54d2ec6413e1969cc0(type_a2b5708ae365379e& self, type_0ed46903abab24f4 inet);
 
 //@ target seastar::net::ipv4_udp_impl::native_datagram::get_dst_port()
 //@ bind {"canonical_signature": "unsigned short ()", "id": "clang:6ddea1e75618b10b0afb91aa65cf250ad5806d6c3fc0421cd3d65ac94296357e", "owner": {"column": 22, "file": "src/net/udp.cc", "line": 64, "offset": 1746}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_get_dst_port_observed(self, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_get_dst_port_observed(self, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_6ddea1e75618b10b0afb(type_64eed8556512eb6b& self);
@@ -233,10 +234,10 @@ type_44c2cb405a38bf24 contract_6ddea1e75618b10b0afb(type_64eed8556512eb6b& self)
 //@ target seastar::net::ipv4_udp_impl::native_channel::~native_channel() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:7a299d2de919bdf2501a2cd1533cd377cf761918de26ba94134094b4d23b787d", "owner": {"column": 5, "file": "src/net/udp.cc", "line": 89, "offset": 2328}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt udp_handle_valid_for_teardown(self) -> bool
-//@ antt udp_native_channel_dtor_reclaimed(self) -> bool
-//@ requires udp_handle_valid_for_teardown(self)
-//@ ensures udp_native_channel_dtor_reclaimed(self)
+//@ antt net_handle_valid_for_teardown(self) -> bool
+//@ antt udp_channel_state_consistent(self) -> bool
+//@ requires net_handle_valid_for_teardown(self)
+//@ ensures udp_channel_state_consistent(self)
 //@ throws false
 //@ modifies self
 void contract_7a299d2de919bdf2501a(type_97f7bae097832778& self) noexcept;
@@ -244,10 +245,9 @@ void contract_7a299d2de919bdf2501a(type_97f7bae097832778& self) noexcept;
 //@ target seastar::net::ipv4_udp_impl::native_channel::send::(lambda at src/net/udp.cc:111:55)::operator()()
 //@ bind {"canonical_signature": "void ()", "id": "clang:7d0d5e5f648ddef04985a526e1c6e3860938647776b2ff9cece0e7db31c6c5dc", "owner": {"column": 55, "file": "src/net/udp.cc", "line": 111, "offset": 3081}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt udp_send_closure_updated(self) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures udp_send_closure_updated(self)
+//@ antt udp_channel_state_consistent(self) -> bool
+//@ requires true
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_7d0d5e5f648ddef04985(type_d1f797c10064b3b2& self);
@@ -257,10 +257,10 @@ void contract_7d0d5e5f648ddef04985(type_d1f797c10064b3b2& self);
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt udp_receive_future_scheduled(self, result) -> bool
+//@ antt udp_datagram_io_live(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures udp_receive_future_scheduled(self, result)
+//@ ensures udp_datagram_io_live(self, result)
 //@ throws true
 //@ modifies self
 type_9a16948310f63c96 contract_94d7880858aece8f7bef(type_97f7bae097832778& self);
@@ -268,10 +268,9 @@ type_9a16948310f63c96 contract_94d7880858aece8f7bef(type_97f7bae097832778& self)
 //@ target seastar::net::ipv4_udp::send::(lambda at src/net/udp.cc:201:46)::operator()(seastar::net::ethernet_address)
 //@ bind {"canonical_signature": "void (seastar::net::ethernet_address)", "id": "clang:9ece4236d4cade8918bd5dfb84feeb5e21ad0488244a13ce75897c5301d9dfba", "owner": {"column": 46, "file": "src/net/udp.cc", "line": 201, "offset": 5639}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt udp_send_closure_updated(self, e_dst) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures udp_send_closure_updated(self, e_dst)
+//@ antt udp_channel_state_consistent(self) -> bool
+//@ requires true
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_9ece4236d4cade8918bd(type_a8653ff532731c7e& self, type_34361a0304b4535c e_dst);
@@ -279,10 +278,9 @@ void contract_9ece4236d4cade8918bd(type_a8653ff532731c7e& self, type_34361a0304b
 //@ target seastar::net::ipv4_udp_impl::native_channel::send::(lambda at src/net/udp.cc:111:55)::operator()::(lambda at src/net/udp.cc:112:51)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:a699807e4566d06df4846d3742ce7fa4267d49dbe948b3751e0ffdee5e0e8989", "owner": {"column": 51, "file": "src/net/udp.cc", "line": 112, "offset": 3179}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt udp_send_closure_effect(self) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures udp_send_closure_effect(self)
+//@ antt udp_channel_state_consistent(self) -> bool
+//@ requires true
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_a699807e4566d06df484(const type_58854f63e138c56a& self);
@@ -291,9 +289,9 @@ void contract_a699807e4566d06df484(const type_58854f63e138c56a& self);
 //@ bind {"canonical_signature": "bool () const", "id": "clang:b14ae2686543607e26758739559d5bf0cb3bfa3a897c83be32a281f1311f8f61", "owner": {"column": 18, "file": "src/net/udp.cc", "line": 117, "offset": 3320}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_is_closed_observed(self, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_is_closed_observed(self, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_b14ae2686543607e2675(const type_97f7bae097832778& self);
@@ -303,10 +301,10 @@ bool contract_b14ae2686543607e2675(const type_97f7bae097832778& self);
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt udp_send_future_scheduled(self, dst, msg, result) -> bool
+//@ antt udp_datagram_io_live(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures udp_send_future_scheduled(self, dst, msg, result)
+//@ ensures udp_datagram_io_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_ccaaebd98188e86177ff(type_97f7bae097832778& self, type_861fdf1b8597568f dst, type_387c7058f6e8c669 msg);
@@ -314,10 +312,10 @@ type_985ccee9f848aaa0 contract_ccaaebd98188e86177ff(type_97f7bae097832778& self,
 //@ target seastar::net::ipv4_udp_impl::native_channel::shutdown_output()
 //@ bind {"canonical_signature": "void ()", "id": "clang:e71d75732b970761811a3fda0087b3c693660753195e757fffc4b54844dbfc0a", "owner": {"column": 18, "file": "src/net/udp.cc", "line": 125, "offset": 3554}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt network_queue_fairness_216(self) -> bool
-//@ antt udp_shutdown_output_updated(self) -> bool
-//@ requires network_queue_fairness_216(self)
-//@ ensures udp_shutdown_output_updated(self)
+//@ antt on_reactor_shard(self) -> bool
+//@ antt udp_channel_state_consistent(self) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_e71d75732b970761811a(type_97f7bae097832778& self);
@@ -327,10 +325,10 @@ void contract_e71d75732b970761811a(type_97f7bae097832778& self);
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt udp_send_future_scheduled(self, dst, bufs, result) -> bool
+//@ antt udp_datagram_io_live(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures udp_send_future_scheduled(self, dst, bufs, result)
+//@ ensures udp_datagram_io_live(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_e8e95c8d7a1ef8706581(type_97f7bae097832778& self, type_861fdf1b8597568f dst, type_7733aff5b35b3512 bufs);
@@ -338,9 +336,9 @@ type_985ccee9f848aaa0 contract_e8e95c8d7a1ef8706581(type_97f7bae097832778& self,
 //@ target seastar::net::ipv4_udp_impl::native_datagram::native_datagram(seastar::net::ipv4_address, seastar::net::ipv4_address, seastar::net::packet)
 //@ bind {"canonical_signature": "void (seastar::net::ipv4_address, seastar::net::ipv4_address, seastar::net::packet)", "id": "clang:f0f22b336861903761ebb8e123cfc09579bd41a3597fbcdb78607452c86b84bd", "owner": {"column": 5, "file": "src/net/udp.cc", "line": 46, "offset": 1258}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "efa9251cb4190adfd807bc9b16dc28f09599ebe573e2ad6212c7222c9f33f506", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7bba902f52ec917b8ff440bea5c6bdbdd261af67d674b98fad39c77658cf0812"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt udp_native_datagram_ctor_established(self, src, dst) -> bool
+//@ antt udp_channel_state_consistent(self) -> bool
 //@ requires true
-//@ ensures udp_native_datagram_ctor_established(self, src, dst)
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_f0f22b336861903761eb(type_64eed8556512eb6b& self, type_7779c3ff5f793192 src, type_7779c3ff5f793192 dst, type_7426afc489d0eef9 _p);
@@ -349,9 +347,9 @@ void contract_f0f22b336861903761eb(type_64eed8556512eb6b& self, type_7779c3ff5f7
 //@ bind {"canonical_signature": "unsigned short (unsigned short)", "id": "clang:f523d1e6a55ac84fa0d2cf2a92b2de0fade5542413daa3982dd63fcadbd9bfc5", "owner": {"column": 20, "file": "src/net/udp.cc", "line": 206, "offset": 5836}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "65cf6e92d81aa9e8f0185d52b3e31877990c48e1c718f486fa5ea4ac1d853f80"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt udp_next_port_updated(self, port, result) -> bool
+//@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures udp_next_port_updated(self, port, result)
+//@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_44c2cb405a38bf24 contract_f523d1e6a55ac84fa0d2(type_a2b5708ae365379e& self, type_44c2cb405a38bf24 port);
@@ -359,10 +357,10 @@ type_44c2cb405a38bf24 contract_f523d1e6a55ac84fa0d2(type_a2b5708ae365379e& self,
 //@ target seastar::net::ipv4_udp::received(seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)
 //@ bind {"canonical_signature": "void (seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)", "id": "clang:fd32a7ff285753d86c13bd603109dada1824511edd9c64e2f69cd1b552cac1fe", "owner": {"column": 16, "file": "src/net/udp.cc", "line": 165, "offset": 4479}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ad86133ea3667b1d6d18009f5f3477673a1cd6cb2f9f300c96f3386d7f70f94e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "65cf6e92d81aa9e8f0185d52b3e31877990c48e1c718f486fa5ea4ac1d853f80"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt network_queue_fairness_216(self) -> bool
-//@ antt udp_received_updated(self, p, from) -> bool
-//@ requires network_queue_fairness_216(self)
-//@ ensures udp_received_updated(self, p, from)
+//@ antt on_reactor_shard(self) -> bool
+//@ antt udp_channel_state_consistent(self) -> bool
+//@ requires on_reactor_shard(self)
+//@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
 void contract_fd32a7ff285753d86c13(type_a2b5708ae365379e& self, type_7426afc489d0eef9 p, type_7779c3ff5f793192 from, type_7779c3ff5f793192 to);
