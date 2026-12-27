@@ -74,9 +74,13 @@ void contract_5d662aea037f71dcdbf4(type_fa6c7b31471748ba& self);
 //@ target seastar::memory::on_alloc_point()
 //@ bind {"canonical_signature": "void ()", "id": "clang:6926152c59efe9084ca1a85441ede44ed784a942aad9504f1608ac86016668ba", "owner": {"column": 6, "file": "include/seastar/util/alloc_failure_injector.hh", "line": 113, "offset": 3410}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cf0b6701dc7e7cedcbd4bc59253933489326acf73e271f63080c7c5cc951ebb2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2412ceb7c8ae819bd5c8caa9c7bc9eea52ea7113b1f95095233ac7e8b966d717"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ requires true
-//@ ensures true
-//@ throws true
+//@ antt local_injector_alloc_count() -> integer
+//@ antt local_injector_fail_at() -> integer
+//@ antt in_critical_alloc_section() -> bool
+//@ requires local_injector_alloc_count() < 18446744073709551615
+//@ ensures old(in_critical_alloc_section()) ==> local_injector_alloc_count() == old(local_injector_alloc_count())
+//@ ensures !old(in_critical_alloc_section()) ==> local_injector_alloc_count() == old(local_injector_alloc_count()) + 1
+//@ throws !old(in_critical_alloc_section()) && old(local_injector_alloc_count()) >= old(local_injector_fail_at())
 //@ modifies nothing
 void contract_6926152c59efe9084ca1();
 

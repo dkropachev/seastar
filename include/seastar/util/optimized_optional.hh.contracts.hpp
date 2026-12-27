@@ -67,8 +67,10 @@ void contract_15edc2d238fdf896158e(type_16415596dc929853& self, type_c71c7895fdc
 //@ bind {"canonical_signature": "type-parameter-0-0 *() noexcept", "id": "clang:238b02d4ac1b7cb46138507aae301b6ecdd63c72ab84ec79b9eecc1d4f2d8094", "owner": {"column": 8, "file": "include/seastar/util/optimized_optional.hh", "line": 77, "offset": 2490}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8fc94c9e3ee9f530bb712a79c2dc4a7b46c409dd500f7409c926279431f4ac45", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "533d6a93534bcde71abc4f62ceae43d68f1f6622ca90ebf250a6c09e1c981530"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "optimized_optional<T>", "kind": "ClassTemplate", "name": "optimized_optional", "usr": "c:@N@seastar@ST>1#T@optimized_optional"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt engaged(self) -> bool
+//@ antt refers_to_stored_object(self, result) -> bool
 //@ requires engaged(self)
 //@ ensures engaged(self)
+//@ ensures refers_to_stored_object(self, result)
 //@ throws false
 //@ modifies nothing
 type_20a548915dd456af contract_238b02d4ac1b7cb46138(type_16415596dc929853& self) noexcept;
@@ -134,8 +136,10 @@ type_ecc458b0327f6e5e contract_50de3200bd72d2787335(type_16415596dc929853& self,
 //@ bind {"canonical_signature": "const type-parameter-0-0 &() const noexcept", "id": "clang:52967486560bd5b7bdb2fb032d8272be1381d8ccd0cb59547d6aa6c061cce8bf", "owner": {"column": 14, "file": "include/seastar/util/optimized_optional.hh", "line": 81, "offset": 2657}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8fc94c9e3ee9f530bb712a79c2dc4a7b46c409dd500f7409c926279431f4ac45", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "533d6a93534bcde71abc4f62ceae43d68f1f6622ca90ebf250a6c09e1c981530"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "optimized_optional<T>", "kind": "ClassTemplate", "name": "optimized_optional", "usr": "c:@N@seastar@ST>1#T@optimized_optional"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt engaged(self) -> bool
+//@ antt refers_to_stored_object(self, result) -> bool
 //@ requires engaged(self)
 //@ ensures engaged(self)
+//@ ensures refers_to_stored_object(self, result)
 //@ throws false
 //@ modifies nothing
 type_1f48c1a6649c43dd contract_52967486560bd5b7bdb2(const type_16415596dc929853& self) noexcept;
@@ -187,8 +191,10 @@ type_ecc458b0327f6e5e contract_ad7aa56137d52964c2cb(type_16415596dc929853& self,
 //@ bind {"canonical_signature": "type-parameter-0-0 &() noexcept", "id": "clang:af0af41408fbcf773a5ac57f7af91079d55bc1919c7b33d97227cec72822d7e5", "owner": {"column": 8, "file": "include/seastar/util/optimized_optional.hh", "line": 80, "offset": 2603}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8fc94c9e3ee9f530bb712a79c2dc4a7b46c409dd500f7409c926279431f4ac45", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "533d6a93534bcde71abc4f62ceae43d68f1f6622ca90ebf250a6c09e1c981530"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "optimized_optional<T>", "kind": "ClassTemplate", "name": "optimized_optional", "usr": "c:@N@seastar@ST>1#T@optimized_optional"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt engaged(self) -> bool
+//@ antt refers_to_stored_object(self, result) -> bool
 //@ requires engaged(self)
 //@ ensures engaged(self)
+//@ ensures refers_to_stored_object(self, result)
 //@ throws false
 //@ modifies nothing
 type_f6921085750cc129 contract_af0af41408fbcf773a5a(type_16415596dc929853& self) noexcept;
@@ -207,9 +213,9 @@ bool contract_b3cd67b64b8f1cd858d1(const type_16415596dc929853& self, type_eb887
 //@ target seastar::operator<<(std::basic_ostream<char> &, const seastar::optimized_optional<T> &)
 //@ bind {"canonical_signature": "std::basic_ostream<char> &(std::basic_ostream<char> &, const seastar::optimized_optional<T> &)", "id": "clang:c9d09126e190093f5299515ef70baeb9965735a1d4431bafc3c9c372922d4bdd", "owner": {"column": 26, "file": "include/seastar/util/optimized_optional.hh", "line": 89, "offset": 2946}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8fc94c9e3ee9f530bb712a79c2dc4a7b46c409dd500f7409c926279431f4ac45", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "533d6a93534bcde71abc4f62ceae43d68f1f6622ca90ebf250a6c09e1c981530"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt postcondition_holds(out, result) -> bool
+//@ antt streamed_optional(out, opt, result) -> bool
 //@ requires true
-//@ ensures postcondition_holds(out, result)
+//@ ensures streamed_optional(out, opt, result)
 //@ throws true
 //@ modifies out
 type_62ef9f4c47e26107 contract_c9d09126e190093f5299(type_62ef9f4c47e26107 out, type_eb8871a783949f34 opt);
@@ -217,9 +223,9 @@ type_62ef9f4c47e26107 contract_c9d09126e190093f5299(type_62ef9f4c47e26107 out, t
 //@ target fmt::v11::formatter::format(const seastar::optimized_optional<type-parameter-0-0> &, fmt::context &) const
 //@ bind {"canonical_signature": "auto (const seastar::optimized_optional<type-parameter-0-0> &, fmt::context &) const", "id": "clang:d3320347cc668715306bd42ea39610de232309003a5f35f2a7e938bea21931db", "owner": {"column": 10, "file": "include/seastar/util/optimized_optional.hh", "line": 101, "offset": 3231}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8fc94c9e3ee9f530bb712a79c2dc4a7b46c409dd500f7409c926279431f4ac45", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "533d6a93534bcde71abc4f62ceae43d68f1f6622ca90ebf250a6c09e1c981530"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "formatter<seastar::optimized_optional<T>>", "kind": "ClassTemplatePartialSpecialization", "name": "formatter", "usr": "c:@N@fmt@N@v11@SP>1#T@formatter>#>@N@seastar@ST>1#T@optimized_optional1t0.0#C#v"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt formatted_optional(opt, ctx, result) -> bool
 //@ requires true
-//@ ensures postcondition_holds(self, result)
+//@ ensures formatted_optional(opt, ctx, result)
 //@ throws true
 //@ modifies ctx
 type_929260ad9b9ea9fe contract_d3320347cc668715306b(const type_25408dff2a9be7d7& self, type_b5c73956281575f2 opt, type_987e725911ee1aa0 ctx);
@@ -249,8 +255,10 @@ type_ecc458b0327f6e5e contract_e7326e907682b41e6228(type_16415596dc929853& self,
 //@ bind {"canonical_signature": "const type-parameter-0-0 *() const noexcept", "id": "clang:f2d3d937b2a5334e6befd6798c2002474ac8b428996371389fea02977791ed4c", "owner": {"column": 14, "file": "include/seastar/util/optimized_optional.hh", "line": 78, "offset": 2546}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8fc94c9e3ee9f530bb712a79c2dc4a7b46c409dd500f7409c926279431f4ac45", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "533d6a93534bcde71abc4f62ceae43d68f1f6622ca90ebf250a6c09e1c981530"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "optimized_optional<T>", "kind": "ClassTemplate", "name": "optimized_optional", "usr": "c:@N@seastar@ST>1#T@optimized_optional"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt engaged(self) -> bool
+//@ antt refers_to_stored_object(self, result) -> bool
 //@ requires engaged(self)
 //@ ensures engaged(self)
+//@ ensures refers_to_stored_object(self, result)
 //@ throws false
 //@ modifies nothing
 type_641ab19403d6701b contract_f2d3d937b2a5334e6bef(const type_16415596dc929853& self) noexcept;

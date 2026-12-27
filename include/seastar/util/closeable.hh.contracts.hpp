@@ -68,22 +68,20 @@ void contract_118622cf8d0681f012ac(type_30c010676a672743& self, type_5930b840863
 //@ target seastar::with_stoppable::(lambda at include/seastar/util/closeable.hh:167:36)::operator()::(lambda at include/seastar/util/closeable.hh:168:51)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:12799277141846b6eb5cf58f7967c51e151ba883383dbeb8e646bce69fe689ec", "owner": {"column": 51, "file": "include/seastar/util/closeable.hh", "line": 168, "offset": 5871}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@stoppable", "spelling": "stoppable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@stoppable", "spelling": "stoppable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-0-1"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@seastar@CT@stoppable"], "kind": "type-constraint", "tokens": ["stoppable"]}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable", "$B1", "$B0", "$B1", "$B1"]}], "display_name": "with_stoppable(Stoppable &&, Func)", "kind": "FunctionTemplate", "name": "with_stoppable", "usr": "c:@N@seastar@FT@>2#T#Twith_stoppable#&&t0.0#t0.1#^seastar::futurize<std::invoke_result<type-parameter-0-1, type-parameter-0-0 &>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures postcondition_holds(self, result)
-//@ throws true
+//@ antt is_stopped_future_started(result) -> bool
+//@ requires true
+//@ ensures is_stopped_future_started(result)
+//@ throws false
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_12799277141846b6eb5c(const type_64ff9d9df70420c8& self);
 
 //@ target seastar::with_closeable::(lambda at include/seastar/util/closeable.hh:98:36)::operator()::(lambda at include/seastar/util/closeable.hh:99:51)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:1cb421e4fc0ada1a7e7f214974b3c4ed9a738fdc9654a5fd17f643ae0b1120b7", "owner": {"column": 51, "file": "include/seastar/util/closeable.hh", "line": 99, "offset": 3418}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@closeable", "spelling": "closeable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@closeable", "spelling": "closeable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-0-1"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@seastar@CT@closeable"], "kind": "type-constraint", "tokens": ["closeable"]}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable", "$B1", "$B0", "$B1", "$B1"]}], "display_name": "with_closeable(Closeable &&, Func)", "kind": "FunctionTemplate", "name": "with_closeable", "usr": "c:@N@seastar@FT@>2#T#Twith_closeable#&&t0.0#t0.1#^seastar::futurize<std::invoke_result<type-parameter-0-1, type-parameter-0-0 &>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures postcondition_holds(self, result)
-//@ throws true
+//@ antt is_closed_future_started(result) -> bool
+//@ requires true
+//@ ensures is_closed_future_started(result)
+//@ throws false
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_1cb421e4fc0ada1a7e7f(const type_dff746338764661b& self);
 
@@ -92,7 +90,8 @@ type_929260ad9b9ea9fe contract_1cb421e4fc0ada1a7e7f(const type_dff746338764661b&
 //@ status ready
 //@ antt self_is_stopped(self) -> bool
 //@ antt other_is_stopped(x) -> bool
-//@ requires true
+//@ antt in_seastar_thread(self) -> bool
+//@ requires self_is_stopped(self) || in_seastar_thread(self)
 //@ ensures self_is_stopped(self) == old(other_is_stopped(x))
 //@ ensures other_is_stopped(x)
 //@ throws false
@@ -105,7 +104,8 @@ type_ac5adeac1d3854b4 contract_2651bf653a426190b86d(type_5b75699ed4314a95& self,
 //@ status ready
 //@ antt self_is_closed(self) -> bool
 //@ antt other_is_closed(x) -> bool
-//@ requires true
+//@ antt in_seastar_thread(self) -> bool
+//@ requires self_is_closed(self) || in_seastar_thread(self)
 //@ ensures self_is_closed(self) == old(other_is_closed(x))
 //@ ensures other_is_closed(x)
 //@ throws false
@@ -116,13 +116,11 @@ type_2455c9b3736e10f8 contract_4e8f824ffbad7d565b83(type_30c010676a672743& self,
 //@ target seastar::deferred_close::deferred_close<Object>(type-parameter-0-0 &) noexcept
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &) noexcept", "id": "clang:4fb37d2d0098406d605b52f417c02b2acb8f525ce7853b313475f5b3b6c7b992", "owner": {"column": 5, "file": "include/seastar/util/closeable.hh", "line": 63, "offset": 1899}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@closeable", "spelling": "closeable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "deferred_close<Object>", "kind": "ClassTemplate", "name": "deferred_close", "usr": "c:@N@seastar@ST>1#T@deferred_close"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt is_closed(self) -> bool
+//@ requires true
+//@ ensures !is_closed(self)
 //@ throws false
 //@ modifies self
-//@ modifies obj
 void contract_4fb37d2d0098406d605b(type_30c010676a672743& self, type_81d1ac81780d84ce obj) noexcept;
 
 //@ target seastar::deferred_stop::do_stop() noexcept
@@ -151,23 +149,21 @@ void contract_6da0417b95da05089f8c(type_30c010676a672743& self) noexcept;
 //@ target seastar::deferred_stop::deferred_stop<Object>(type-parameter-0-0 &) noexcept
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &) noexcept", "id": "clang:71181705b37104707327b7a21a0330284788b83800a3288b462a05fafedd52fb", "owner": {"column": 5, "file": "include/seastar/util/closeable.hh", "line": 132, "offset": 4365}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@stoppable", "spelling": "stoppable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "deferred_stop<Object>", "kind": "ClassTemplate", "name": "deferred_stop", "usr": "c:@N@seastar@ST>1#T@deferred_stop"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt is_stopped(self) -> bool
+//@ requires true
+//@ ensures !is_stopped(self)
 //@ throws false
 //@ modifies self
-//@ modifies obj
 void contract_71181705b37104707327(type_5b75699ed4314a95& self, type_81d1ac81780d84ce obj) noexcept;
 
 //@ target seastar::deferred_close::~deferred_close<Object>()
 //@ bind {"canonical_signature": "void ()", "id": "clang:711edad432ea5de652636ddddce0ebece9d205b86fe1a25e9bada0a0548ea60b", "owner": {"column": 5, "file": "include/seastar/util/closeable.hh", "line": 78, "offset": 2642}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@closeable", "spelling": "closeable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "deferred_close<Object>", "kind": "ClassTemplate", "name": "deferred_close", "usr": "c:@N@seastar@ST>1#T@deferred_close"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
-//@ throws true
+//@ antt is_closed(self) -> bool
+//@ antt in_seastar_thread(self) -> bool
+//@ requires is_closed(self) || in_seastar_thread(self)
+//@ ensures is_closed(self)
+//@ throws false
 //@ modifies self
 void contract_711edad432ea5de65263(type_30c010676a672743& self);
 
@@ -196,9 +192,9 @@ void contract_91745a9275845d9ac35f(type_5b75699ed4314a95& self) noexcept;
 //@ bind {"canonical_signature": "seastar::futurize<std::invoke_result<type-parameter-0-1, type-parameter-0-0 &>::type>::type (type-parameter-0-0 &&, type-parameter-0-1) noexcept", "id": "clang:91e1216b50bc4e436778dbc46f7ec417753e4ee36afa96a1f1424dd9a454a8b2", "owner": {"column": 1, "file": "include/seastar/util/closeable.hh", "line": 97, "offset": 3227}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/util/closeable.hh", "line": 94, "offset": 3012}, "end": {"column": 30, "file": "include/seastar/util/closeable.hh", "line": 94, "offset": 3031}}, "kind": "TemplateTypeParameter", "name": "Closeable"}, {"extent": {"begin": {"column": 37, "file": "include/seastar/util/closeable.hh", "line": 94, "offset": 3038}, "end": {"column": 63, "file": "include/seastar/util/closeable.hh", "line": 94, "offset": 3064}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt closed_on_completion_218(result) -> bool
+//@ antt is_closed_on_future_completion_218(result) -> bool
 //@ requires callback_contract_217(func)
-//@ ensures closed_on_completion_218(result)
+//@ ensures is_closed_on_future_completion_218(result)
 //@ throws false
 //@ modifies obj
 //@ modifies func
@@ -218,10 +214,11 @@ void contract_a2818b3fbeb1cf478aa7(type_30c010676a672743& self) noexcept;
 //@ target seastar::deferred_stop::deferred_stop<Object>(seastar::deferred_stop<Object> &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::deferred_stop<Object> &&) noexcept", "id": "clang:a2949de28663ba8c8bb7cda7bc8732173fad84ac8bcb5fd10684fc0df62c051f", "owner": {"column": 5, "file": "include/seastar/util/closeable.hh", "line": 135, "offset": 4508}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@stoppable", "spelling": "stoppable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "deferred_stop<Object>", "kind": "ClassTemplate", "name": "deferred_stop", "usr": "c:@N@seastar@ST>1#T@deferred_stop"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt self_is_stopped(self) -> bool
+//@ antt other_is_stopped(x) -> bool
+//@ requires true
+//@ ensures self_is_stopped(self) == old(other_is_stopped(x))
+//@ ensures other_is_stopped(x)
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -231,9 +228,9 @@ void contract_a2949de28663ba8c8bb7(type_5b75699ed4314a95& self, type_36ffe55187b
 //@ bind {"canonical_signature": "seastar::futurize<std::invoke_result<type-parameter-0-1, type-parameter-0-0 &>::type>::type (type-parameter-0-0 &&, type-parameter-0-1) noexcept", "id": "clang:c8d8a06b3d1230256513029c4e8e398d84c711a7f1727b492a2b566fe3cab203", "owner": {"column": 1, "file": "include/seastar/util/closeable.hh", "line": 166, "offset": 5680}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/util/closeable.hh", "line": 163, "offset": 5465}, "end": {"column": 30, "file": "include/seastar/util/closeable.hh", "line": 163, "offset": 5484}}, "kind": "TemplateTypeParameter", "name": "Stoppable"}, {"extent": {"begin": {"column": 37, "file": "include/seastar/util/closeable.hh", "line": 163, "offset": 5491}, "end": {"column": 63, "file": "include/seastar/util/closeable.hh", "line": 163, "offset": 5517}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt closed_on_completion_218(result) -> bool
+//@ antt is_stopped_on_future_completion_218(result) -> bool
 //@ requires callback_contract_217(func)
-//@ ensures closed_on_completion_218(result)
+//@ ensures is_stopped_on_future_completion_218(result)
 //@ throws false
 //@ modifies obj
 //@ modifies func
@@ -252,10 +249,11 @@ void contract_ccd492594b7df1947cf1(type_30c010676a672743& self) noexcept;
 //@ target seastar::deferred_close::deferred_close<Object>(seastar::deferred_close<Object> &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::deferred_close<Object> &&) noexcept", "id": "clang:d03e4b3d7effc04dc6ea08231260160c2b8cf0023ddb160e0ea5e30767ff8276", "owner": {"column": 5, "file": "include/seastar/util/closeable.hh", "line": 66, "offset": 2044}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@closeable", "spelling": "closeable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "deferred_close<Object>", "kind": "ClassTemplate", "name": "deferred_close", "usr": "c:@N@seastar@ST>1#T@deferred_close"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt self_is_closed(self) -> bool
+//@ antt other_is_closed(x) -> bool
+//@ requires true
+//@ ensures self_is_closed(self) == old(other_is_closed(x))
+//@ ensures other_is_closed(x)
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -264,11 +262,11 @@ void contract_d03e4b3d7effc04dc6ea(type_30c010676a672743& self, type_77b1075df89
 //@ target seastar::deferred_stop::~deferred_stop<Object>()
 //@ bind {"canonical_signature": "void ()", "id": "clang:d9014c64233a274496a0cbab2cc91bc7064676ae412eba9997b42032a8f55172", "owner": {"column": 5, "file": "include/seastar/util/closeable.hh", "line": 147, "offset": 5100}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@stoppable", "spelling": "stoppable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "deferred_stop<Object>", "kind": "ClassTemplate", "name": "deferred_stop", "usr": "c:@N@seastar@ST>1#T@deferred_stop"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
-//@ throws true
+//@ antt is_stopped(self) -> bool
+//@ antt in_seastar_thread(self) -> bool
+//@ requires is_stopped(self) || in_seastar_thread(self)
+//@ ensures is_stopped(self)
+//@ throws false
 //@ modifies self
 void contract_d9014c64233a274496a0(type_5b75699ed4314a95& self);
 
@@ -276,9 +274,9 @@ void contract_d9014c64233a274496a0(type_5b75699ed4314a95& self);
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &)", "id": "clang:e60cece0423d202bfc0af30f5068c212ae8bd1e2810b6807eceb730fd87e6eeb", "owner": {"column": 36, "file": "include/seastar/util/closeable.hh", "line": 167, "offset": 5769}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@stoppable", "spelling": "stoppable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@stoppable", "spelling": "stoppable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-0-1"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@seastar@CT@stoppable"], "kind": "type-constraint", "tokens": ["stoppable"]}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable", "$B1", "$B0", "$B1", "$B1"]}], "display_name": "with_stoppable(Stoppable &&, Func)", "kind": "FunctionTemplate", "name": "with_stoppable", "usr": "c:@N@seastar@FT@>2#T#Twith_stoppable#&&t0.0#t0.1#^seastar::futurize<std::invoke_result<type-parameter-0-1, type-parameter-0-0 &>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt is_stopped_finally_attached(result) -> bool
 //@ requires callback_contract_217(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures is_stopped_finally_attached(result)
 //@ throws true
 //@ modifies self
 //@ modifies obj
@@ -288,9 +286,9 @@ type_929260ad9b9ea9fe contract_e60cece0423d202bfc0a(type_1f7b54921cf1c27b& self,
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &)", "id": "clang:f33bbf45f3cf4bb6fa96f7b69394f9e30a152ae375c5e4f29d5e945979375816", "owner": {"column": 36, "file": "include/seastar/util/closeable.hh", "line": 98, "offset": 3316}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f21d0b97d6b450075d66c36df532c2eb87ee55a11c5211b25a71d562b33cbad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94b755daf596fa582cbd68b853a444803fc1dba31150301fdbf2a2535d97567c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@closeable", "spelling": "closeable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@CT@closeable", "spelling": "closeable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-0-1"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@seastar@CT@closeable"], "kind": "type-constraint", "tokens": ["closeable"]}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable", "$B1", "$B0", "$B1", "$B1"]}], "display_name": "with_closeable(Closeable &&, Func)", "kind": "FunctionTemplate", "name": "with_closeable", "usr": "c:@N@seastar@FT@>2#T#Twith_closeable#&&t0.0#t0.1#^seastar::futurize<std::invoke_result<type-parameter-0-1, type-parameter-0-0 &>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt is_closed_finally_attached(result) -> bool
 //@ requires callback_contract_217(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures is_closed_finally_attached(result)
 //@ throws true
 //@ modifies self
 //@ modifies obj

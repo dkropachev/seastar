@@ -77,8 +77,9 @@ void contract_e2011948a3272c020093(type_87cde6c2de014878& self) noexcept;
 //@ target seastar::internal::cpu_relax()
 //@ bind {"canonical_signature": "void ()", "id": "clang:ff54d735aa3be3ae2d8e8789b3a62ef754ce4bb6d79bbc3401c39d68a3e289a8", "owner": {"column": 13, "file": "include/seastar/util/spinlock.hh", "line": 44, "offset": 1477}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "91b97ccd3b606f3d64df160bdb9043eebed686d1f53cfcd1ef2dbc7eaed78ae0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "90b00de97f7b99f0ad90053b2abbd75522b52196bf7c6bc26e3a289560ba7f3d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ requires true
-//@ ensures true
+//@ antt cpu_memory_ordering_219() -> bool
+//@ requires cpu_memory_ordering_219()
+//@ ensures cpu_memory_ordering_219()
 //@ throws false
 //@ modifies nothing
 void contract_ff54d735aa3be3ae2d8e();

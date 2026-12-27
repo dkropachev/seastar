@@ -29,9 +29,9 @@ struct record_3d56449e7ee3e21edc10;
 //@ status ready
 //@ pure
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_buffer_capacity_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_buffer_capacity_returned(self, result)
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_0ec5e3fb1ba1afb74515(const type_c53acbdc24ce0301& self) noexcept;
@@ -41,9 +41,9 @@ type_1ccd4ff48d738a8a contract_0ec5e3fb1ba1afb74515(const type_c53acbdc24ce0301&
 //@ status ready
 //@ pure
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_buffer_data_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_buffer_data_returned(self, result)
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_113756ed20c5613d312f(const type_c53acbdc24ce0301& self) noexcept;
@@ -52,20 +52,20 @@ type_387c7058f6e8c669 contract_113756ed20c5613d312f(const type_c53acbdc24ce0301&
 //@ bind {"canonical_signature": "void ()", "id": "clang:185700d21bf7555e3f15e8e1d287df6981ade4b04e622afbb1d5b4aec24adefe", "owner": {"column": 5, "file": "include/seastar/util/log-impl.hh", "line": 103, "offset": 3286}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "f5b4f495e569f8a4ab52e7774543d311b5c9264c04cd3457b41d58cb8074f84c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
+//@ antt log_buffer_released(self) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures state_well_formed(self)
-//@ throws true
+//@ ensures log_buffer_released(self)
+//@ throws false
 //@ modifies self
 void contract_185700d21bf7555e3f15(type_c53acbdc24ce0301& self);
 
 //@ target seastar::internal::log_buf::inserter_iterator::inserter_iterator(seastar::internal::log_buf &) noexcept
 //@ bind {"canonical_signature": "void (seastar::internal::log_buf &) noexcept", "id": "clang:41640777837b68d8cbe8e003b77821fca6fcf6fcf39d8b702875c92e6faa7f2b", "owner": {"column": 18, "file": "include/seastar/util/log-impl.hh", "line": 73, "offset": 2322}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2414c98dee5ba108d3c9b9df30afd878f3848af1e32aba91769afe5d3cdf8e6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_logging_ffi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires os_logging_ffi_219(self)
-//@ ensures state_well_formed(self)
+//@ antt os_logging_ffi_219() -> bool
+//@ antt log_buffer_initialized(self) -> bool
+//@ requires os_logging_ffi_219()
+//@ ensures log_buffer_initialized(self)
 //@ throws false
 //@ modifies self
 //@ modifies buf
@@ -75,9 +75,9 @@ void contract_41640777837b68d8cbe8(type_46cc697001eeefe9& self, type_70708283ca2
 //@ bind {"canonical_signature": "seastar::internal::log_buf::inserter_iterator &() noexcept", "id": "clang:4baaaaa511c1a83f2e3700e20deff698f8f24e8cd9cda6f7643f637af8cff0e3", "owner": {"column": 28, "file": "include/seastar/util/log-impl.hh", "line": 86, "offset": 2790}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2414c98dee5ba108d3c9b9df30afd878f3848af1e32aba91769afe5d3cdf8e6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_inserter_advanced(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_inserter_advanced(self, result)
 //@ throws false
 //@ modifies self
 type_1f165c371559c9da contract_4baaaaa511c1a83f2e37(type_46cc697001eeefe9& self) noexcept;
@@ -86,9 +86,9 @@ type_1f165c371559c9da contract_4baaaaa511c1a83f2e37(type_46cc697001eeefe9& self)
 //@ bind {"canonical_signature": "seastar::internal::log_buf::inserter_iterator () noexcept", "id": "clang:72716ef535be2fcc4a1aae891c6220877283ca6a2ca3f5662be72c2017f7f7df", "owner": {"column": 23, "file": "include/seastar/util/log-impl.hh", "line": 109, "offset": 3642}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2414c98dee5ba108d3c9b9df30afd878f3848af1e32aba91769afe5d3cdf8e6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_inserter_created(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_inserter_created(self, result)
 //@ throws false
 //@ modifies self
 type_0ea6c303391db741 contract_72716ef535be2fcc4a1a(type_c53acbdc24ce0301& self) noexcept;
@@ -97,9 +97,9 @@ type_0ea6c303391db741 contract_72716ef535be2fcc4a1a(type_c53acbdc24ce0301& self)
 //@ bind {"canonical_signature": "seastar::internal::log_buf::inserter_iterator &() noexcept", "id": "clang:85276298b833d6603d2c74480d975039734fef54485e61c971313ae9723f0515", "owner": {"column": 28, "file": "include/seastar/util/log-impl.hh", "line": 83, "offset": 2704}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2414c98dee5ba108d3c9b9df30afd878f3848af1e32aba91769afe5d3cdf8e6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_inserter_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_inserter_returned(self, result)
 //@ throws false
 //@ modifies nothing
 type_1f165c371559c9da contract_85276298b833d6603d2c(type_46cc697001eeefe9& self) noexcept;
@@ -109,9 +109,9 @@ type_1f165c371559c9da contract_85276298b833d6603d2c(type_46cc697001eeefe9& self)
 //@ status ready
 //@ pure
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_buffer_size_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_buffer_size_returned(self, result)
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_ae6bbcf850972857e346(const type_c53acbdc24ce0301& self) noexcept;
@@ -120,9 +120,9 @@ type_1ccd4ff48d738a8a contract_ae6bbcf850972857e346(const type_c53acbdc24ce0301&
 //@ bind {"canonical_signature": "void ()", "id": "clang:afe641120b04ddc15b778a783920cf4da008cb6b4fdae0affd381ada46a6990f", "owner": {"column": 10, "file": "include/seastar/util/log-impl.hh", "line": 107, "offset": 3517}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2414c98dee5ba108d3c9b9df30afd878f3848af1e32aba91769afe5d3cdf8e6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
+//@ antt log_buffer_cleared(self) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures state_well_formed(self)
+//@ ensures log_buffer_cleared(self)
 //@ throws true
 //@ modifies self
 void contract_afe641120b04ddc15b77(type_c53acbdc24ce0301& self);
@@ -132,9 +132,9 @@ void contract_afe641120b04ddc15b77(type_c53acbdc24ce0301& self);
 //@ status ready
 //@ pure
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_buffer_view_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_buffer_view_returned(self, result)
 //@ throws false
 //@ modifies nothing
 type_944a8c1d9b091ec2 contract_b3a3a64ec23d1630645e(const type_c53acbdc24ce0301& self) noexcept;
@@ -143,9 +143,9 @@ type_944a8c1d9b091ec2 contract_b3a3a64ec23d1630645e(const type_c53acbdc24ce0301&
 //@ bind {"canonical_signature": "seastar::internal::log_buf::inserter_iterator (int) noexcept", "id": "clang:bb11e3d175058b4caecb4923b257509844df028133be9d907f0c03955ac6a472", "owner": {"column": 27, "file": "include/seastar/util/log-impl.hh", "line": 89, "offset": 2876}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2414c98dee5ba108d3c9b9df30afd878f3848af1e32aba91769afe5d3cdf8e6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_inserter_advanced(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_inserter_advanced(self, result)
 //@ throws false
 //@ modifies self
 type_0ea6c303391db741 contract_bb11e3d175058b4caecb(type_46cc697001eeefe9& self, int arg0) noexcept;
@@ -154,9 +154,9 @@ type_0ea6c303391db741 contract_bb11e3d175058b4caecb(type_46cc697001eeefe9& self,
 //@ bind {"canonical_signature": "seastar::internal::log_buf::inserter_iterator &(char) noexcept", "id": "clang:c6260338b560e3e80e6840fa9a16f08714ae80281803405447a3054cab9735b3", "owner": {"column": 28, "file": "include/seastar/util/log-impl.hh", "line": 75, "offset": 2408}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a2414c98dee5ba108d3c9b9df30afd878f3848af1e32aba91769afe5d3cdf8e6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "5ad910bcce6cfb1765245dda72835bd4092bf3e820c3c63be617e2dd01c57dc7"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_logging_ffi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt log_char_appended(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures log_char_appended(self, result)
 //@ throws false
 //@ modifies self
 type_1f165c371559c9da contract_c6260338b560e3e80e68(type_46cc697001eeefe9& self, char c) noexcept;

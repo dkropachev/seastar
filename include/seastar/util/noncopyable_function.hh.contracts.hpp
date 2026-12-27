@@ -94,20 +94,22 @@ struct record_31bb16bdcc0d83bbc7d3;
 //@ target seastar::noncopyable_function::is_direct()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:0189c722270c7529188d01793955a7549c1f60a722fde03528ad85ce402c826a", "owner": {"column": 27, "file": "include/seastar/util/noncopyable_function.hh", "line": 179, "offset": 7268}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/util/noncopyable_function.hh", "line": 178, "offset": 7227}, "end": {"column": 28, "file": "include/seastar/util/noncopyable_function.hh", "line": 178, "offset": 7240}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt result_well_formed(result) -> bool
+//@ antt valid_is_direct(result) -> bool
 //@ requires true
-//@ ensures result_well_formed(result)
-//@ throws true
+//@ ensures valid_is_direct(result)
+//@ throws false
 //@ modifies nothing
 bool contract_0189c722270c7529188d();
 
 //@ target seastar::noncopyable_function::indirect_vtable_for::call(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *, type-parameter-0-1...)
 //@ bind {"canonical_signature": "type-parameter-0-0 (const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *, type-parameter-0-1...) noexcept(Noexcept)", "id": "clang:03c78362a27eb98ac9c2b71a164858e3cd6111c8f2a2d654fd8f909603c25b7f", "owner": {"column": 20, "file": "include/seastar/util/noncopyable_function.hh", "line": 162, "offset": 6431}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 5, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "indirect_vtable_for<Func>", "kind": "ClassTemplate", "name": "indirect_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@indirect_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_null_fn(func) -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
+//@ antt invoked_target_result(func, result) -> bool
+//@ requires non_null_fn(func)
 //@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
+//@ ensures invoked_target_result(func, result)
 //@ throws true
 //@ modifies nothing
 type_bcb56df4778d1be4 contract_03c78362a27eb98ac9c2(type_3b4518c6f47973b3 func, type_4eb9f275f2108bf9 args);
@@ -116,21 +118,19 @@ type_bcb56df4778d1be4 contract_03c78362a27eb98ac9c2(type_3b4518c6f47973b3 func, 
 //@ bind {"canonical_signature": "void ()", "id": "clang:0dd60cc0f725cb75cf93ac7fbdcfb5c9b750db9a69c789f1a0ade9eb2e30aacf", "owner": {"column": 5, "file": "include/seastar/util/noncopyable_function.hh", "line": 199, "offset": 8328}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
+//@ antt stored_target_destroyed(self) -> bool
 //@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
-//@ throws true
+//@ ensures stored_target_destroyed(self)
+//@ throws false
 //@ modifies self
 void contract_0dd60cc0f725cb75cf93(type_e3d93372a9688bc9& self);
 
 //@ target seastar::internal::noncopyable_function_base::empty_destroy(seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *)", "id": "clang:15309fbdc23871c9decdcc7510105f74806cc1c04d3dd24e9dedca9a171f5632", "owner": {"column": 17, "file": "include/seastar/util/noncopyable_function.hh", "line": 51, "offset": 1534}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(arg0) -> bool
-//@ antt state_well_formed(arg0) -> bool
-//@ requires callback_contract_217(arg0)
-//@ ensures state_well_formed(arg0)
-//@ throws true
+//@ requires true
+//@ ensures true
+//@ throws false
 //@ modifies nothing
 void contract_15309fbdc23871c9decd(type_fe5ac114c72b25d4 arg0);
 
@@ -148,9 +148,10 @@ type_bcb56df4778d1be4 contract_1edc769a070e0cb55856(type_3b4518c6f47973b3 arg0, 
 //@ status ready
 //@ antt non_empty(self) -> bool
 //@ antt callback_contract_217(self) -> bool
+//@ antt invoked_callback_result(self, result) -> bool
 //@ requires non_empty(self)
 //@ requires callback_contract_217(self)
-//@ ensures callback_contract_217(self)
+//@ ensures invoked_callback_result(self, result)
 //@ throws true
 //@ modifies nothing
 type_bcb56df4778d1be4 contract_26d4e1f71d695e4b44ee(const type_e3d93372a9688bc9& self, type_4eb9f275f2108bf9 args);
@@ -158,43 +159,44 @@ type_bcb56df4778d1be4 contract_26d4e1f71d695e4b44ee(const type_e3d93372a9688bc9&
 //@ target seastar::noncopyable_function::direct_vtable_for::select_move_thunk()
 //@ bind {"canonical_signature": "void (*())(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)", "id": "clang:2b81327a6e40be1d6b1517197da77126ce1c5b3329f50866be63d7141c93a832", "owner": {"column": 36, "file": "include/seastar/util/noncopyable_function.hh", "line": 140, "offset": 5130}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt result_well_formed(result) -> bool
+//@ antt valid_select_move_thunk(result) -> bool
 //@ requires true
-//@ ensures result_well_formed(result)
-//@ throws true
+//@ ensures valid_select_move_thunk(result)
+//@ throws false
 //@ modifies nothing
 type_8faa01a60d35e6f9 contract_2b81327a6e40be1d6b15();
 
 //@ target seastar::noncopyable_function::indirect_vtable_for::access(seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "type-parameter-1-0 *(seastar::internal::noncopyable_function_base *)", "id": "clang:302c249066061c8a3f6fc0f116c2e2ff91befca8437ecd6ee2dd5fdaa7fe1a30", "owner": {"column": 22, "file": "include/seastar/util/noncopyable_function.hh", "line": 161, "offset": 6311}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "indirect_vtable_for<Func>", "kind": "ClassTemplate", "name": "indirect_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@indirect_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
-//@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
-//@ throws true
+//@ antt non_null_storage(func) -> bool
+//@ antt typed_storage_ptr(func, result) -> bool
+//@ requires non_null_storage(func)
+//@ ensures typed_storage_ptr(func, result)
+//@ throws false
 //@ modifies nothing
 type_c011f7bcb4903cf1 contract_302c249066061c8a3f6f(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::internal::noncopyable_function_base::indirect_move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)", "id": "clang:303e231836ddc2f85071782dbf2d26b273075654ef10ef091228bd849d72fb65", "owner": {"column": 17, "file": "include/seastar/util/noncopyable_function.hh", "line": 53, "offset": 1596}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(from) -> bool
-//@ antt state_well_formed(from) -> bool
-//@ requires callback_contract_217(from)
-//@ ensures state_well_formed(from)
-//@ throws true
-//@ modifies nothing
+//@ antt non_null_base(from) -> bool
+//@ antt indirect_pointer_transferred(from, to) -> bool
+//@ requires non_null_base(from)
+//@ requires non_null_base(to)
+//@ ensures indirect_pointer_transferred(from, to)
+//@ throws false
+//@ modifies to->_storage
 void contract_303e231836ddc2f85071(type_fe5ac114c72b25d4 from, type_fe5ac114c72b25d4 to);
 
 //@ target seastar::noncopyable_function::indirect_vtable_for::access(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
 //@ bind {"canonical_signature": "type-parameter-1-0 *(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)", "id": "clang:38c304054aa7df89a109ba8d4f501fe9b84cc71ebf1f187058968ac766ce2ad9", "owner": {"column": 22, "file": "include/seastar/util/noncopyable_function.hh", "line": 159, "offset": 6059}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "indirect_vtable_for<Func>", "kind": "ClassTemplate", "name": "indirect_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@indirect_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
-//@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
-//@ throws true
+//@ antt non_null_storage(func) -> bool
+//@ antt typed_storage_ptr(func, result) -> bool
+//@ requires non_null_storage(func)
+//@ ensures typed_storage_ptr(func, result)
+//@ throws false
 //@ modifies nothing
 type_c011f7bcb4903cf1 contract_38c304054aa7df89a109(type_dbed5eb4e47f87c2 func);
 
@@ -212,32 +214,31 @@ bool contract_4b88586cf05d9a4ebc61(const type_e3d93372a9688bc9& self);
 //@ target seastar::noncopyable_function::indirect_vtable_for::make_vtable()
 //@ bind {"canonical_signature": "seastar::noncopyable_function<type-parameter-0-0 (type-parameter-0-1...) noexcept(_NE)>::vtable ()", "id": "clang:5187f61e5d7add6d2e252d271c725fa969cede8615b9042620f5fbe37b38403f", "owner": {"column": 33, "file": "include/seastar/util/noncopyable_function.hh", "line": 171, "offset": 6898}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "indirect_vtable_for<Func>", "kind": "ClassTemplate", "name": "indirect_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@indirect_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt result_well_formed(result) -> bool
+//@ antt valid_make_vtable(result) -> bool
 //@ requires true
-//@ ensures result_well_formed(result)
-//@ throws true
+//@ ensures valid_make_vtable(result)
+//@ throws false
 //@ modifies nothing
 type_f176ff0365e1df3a contract_5187f61e5d7add6d2e25();
 
 //@ target seastar::internal::noncopyable_function_base::trivial_direct_move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)", "id": "clang:61dba42952274ee55c9c6ee11bc8d62d1b50db120b5ad905be4d2599ba5abc22", "owner": {"column": 17, "file": "include/seastar/util/noncopyable_function.hh", "line": 59, "offset": 1827}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/util/noncopyable_function.hh", "line": 58, "offset": 1801}, "end": {"column": 23, "file": "include/seastar/util/noncopyable_function.hh", "line": 58, "offset": 1809}}, "kind": "NonTypeTemplateParameter", "name": "N"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(from) -> bool
-//@ antt state_well_formed(from) -> bool
-//@ requires callback_contract_217(from)
-//@ ensures state_well_formed(from)
-//@ throws true
-//@ modifies nothing
+//@ antt non_null_base(from) -> bool
+//@ antt direct_bytes_transferred(from, to) -> bool
+//@ requires non_null_base(from)
+//@ requires non_null_base(to)
+//@ ensures direct_bytes_transferred(from, to)
+//@ throws false
+//@ modifies to->_storage
 void contract_61dba42952274ee55c9c(type_fe5ac114c72b25d4 from, type_fe5ac114c72b25d4 to);
 
 //@ target seastar::internal::noncopyable_function_base::trivial_direct_destroy(seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *)", "id": "clang:63aa9cee9d4c2eebf74b307e0d9a97be6fd11017d23197a1e9e697f279f18e6c", "owner": {"column": 17, "file": "include/seastar/util/noncopyable_function.hh", "line": 82, "offset": 2889}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(arg0) -> bool
-//@ antt state_well_formed(arg0) -> bool
-//@ requires callback_contract_217(arg0)
-//@ ensures state_well_formed(arg0)
-//@ throws true
+//@ requires true
+//@ ensures true
+//@ throws false
 //@ modifies nothing
 void contract_63aa9cee9d4c2eebf74b(type_fe5ac114c72b25d4 arg0);
 
@@ -246,9 +247,10 @@ void contract_63aa9cee9d4c2eebf74b(type_fe5ac114c72b25d4 arg0);
 //@ status ready
 //@ antt non_empty(self) -> bool
 //@ antt callback_contract_217(self) -> bool
+//@ antt invoked_callback_result(self, result) -> bool
 //@ requires non_empty(self)
 //@ requires callback_contract_217(self)
-//@ ensures callback_contract_217(self)
+//@ ensures invoked_callback_result(self, result)
 //@ throws true
 //@ modifies nothing
 type_bcb56df4778d1be4 contract_69008e96e1b4be813d7d(const type_e3d93372a9688bc9& self, type_4eb9f275f2108bf9 args);
@@ -256,45 +258,47 @@ type_bcb56df4778d1be4 contract_69008e96e1b4be813d7d(const type_e3d93372a9688bc9&
 //@ target seastar::internal::noncopyable_function_base::noncopyable_function_base()
 //@ bind {"canonical_signature": "void ()", "id": "clang:6a621b6f9574290ca871d395b2a9c68c0ea6486ca2aeaf6fe9c44eda67ace5bf", "owner": {"column": 5, "file": "include/seastar/util/noncopyable_function.hh", "line": 41, "offset": 1082}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
-//@ throws true
-//@ modifies self
+//@ antt storage_uninitialized(self) -> bool
+//@ requires true
+//@ ensures storage_uninitialized(self)
+//@ throws false
+//@ modifies self._storage
 void contract_6a621b6f9574290ca871(type_54b0ad734d4d1658& self);
 
 //@ target seastar::internal::noncopyable_function_base::empty_move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)", "id": "clang:6b941db18b1c3868e0715ead929372ed12ccd0cb03edd134a2e1d1259c3d2320", "owner": {"column": 17, "file": "include/seastar/util/noncopyable_function.hh", "line": 50, "offset": 1448}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(arg0) -> bool
-//@ antt state_well_formed(arg0) -> bool
-//@ requires callback_contract_217(arg0)
-//@ ensures state_well_formed(arg0)
-//@ throws true
+//@ requires true
+//@ ensures true
+//@ throws false
 //@ modifies nothing
 void contract_6b941db18b1c3868e071(type_fe5ac114c72b25d4 arg0, type_fe5ac114c72b25d4 arg1);
 
 //@ target seastar::noncopyable_function::indirect_vtable_for::initialize(type-parameter-1-0 &&, seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
 //@ bind {"canonical_signature": "void (type-parameter-1-0 &&, seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)", "id": "clang:6effe10aa5bd15d3d562d776db01f138ab32763e1bc66a79b72dd556a55c144f", "owner": {"column": 21, "file": "include/seastar/util/noncopyable_function.hh", "line": 168, "offset": 6741}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "indirect_vtable_for<Func>", "kind": "ClassTemplate", "name": "indirect_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@indirect_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_null_fn(to) -> bool
 //@ antt callback_contract_217(from) -> bool
-//@ antt state_well_formed(from) -> bool
+//@ antt indirect_storage_allocated_218(to) -> bool
+//@ requires non_null_fn(to)
 //@ requires callback_contract_217(from)
-//@ ensures state_well_formed(from)
+//@ ensures indirect_storage_allocated_218(to)
 //@ throws true
 //@ modifies from
+//@ modifies to[0]
 void contract_6effe10aa5bd15d3d562(type_4201cba68c0c3f34 from, type_dbed5eb4e47f87c2 to);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::destroy(seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *)", "id": "clang:719318bdef82b6f79251a1269a940f3cfa4dbc15892080a93b3150a5be44afdb", "owner": {"column": 21, "file": "include/seastar/util/noncopyable_function.hh", "line": 145, "offset": 5430}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_null_base(func) -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt state_well_formed(func) -> bool
+//@ antt stored_target_destroyed(func) -> bool
+//@ requires non_null_base(func)
 //@ requires callback_contract_217(func)
-//@ ensures state_well_formed(func)
-//@ throws true
-//@ modifies nothing
+//@ ensures stored_target_destroyed(func)
+//@ throws false
+//@ modifies func->_storage
 void contract_719318bdef82b6f79251(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::noncopyable_function::operator=(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> &)
@@ -309,11 +313,11 @@ type_7fe48ff0c44feb0f contract_7fce1615552cc84758ca(type_e3d93372a9688bc9& self,
 //@ target seastar::noncopyable_function::indirect_vtable_for::access(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
 //@ bind {"canonical_signature": "const type-parameter-1-0 *(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)", "id": "clang:7ffb21ed7d21866485e2789ad31ab74b210601315e08d977d8458abeeca6c308", "owner": {"column": 28, "file": "include/seastar/util/noncopyable_function.hh", "line": 160, "offset": 6182}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "indirect_vtable_for<Func>", "kind": "ClassTemplate", "name": "indirect_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@indirect_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
-//@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
-//@ throws true
+//@ antt non_null_storage(func) -> bool
+//@ antt typed_storage_ptr(func, result) -> bool
+//@ requires non_null_storage(func)
+//@ ensures typed_storage_ptr(func, result)
+//@ throws false
 //@ modifies nothing
 type_5e06a8f6acad1c8d contract_7ffb21ed7d21866485e2(type_3b4518c6f47973b3 func);
 
@@ -329,54 +333,62 @@ void contract_80a18683542da6d761ee(type_e3d93372a9688bc9& self, type_63b775b9f25
 //@ target seastar::noncopyable_function::indirect_vtable_for::destroy(seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *)", "id": "clang:83215cfc896e188295c3a01a9fa7be6106ed0eb0f99d9e9e2388892d7e2b7414", "owner": {"column": 21, "file": "include/seastar/util/noncopyable_function.hh", "line": 165, "offset": 6635}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "indirect_vtable_for<Func>", "kind": "ClassTemplate", "name": "indirect_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@indirect_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_null_base(func) -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt state_well_formed(func) -> bool
+//@ antt stored_target_destroyed(func) -> bool
+//@ requires non_null_base(func)
 //@ requires callback_contract_217(func)
-//@ ensures state_well_formed(func)
-//@ throws true
-//@ modifies nothing
+//@ ensures stored_target_destroyed(func)
+//@ throws false
+//@ modifies func->_storage
 void contract_83215cfc896e188295c3(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::access(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
 //@ bind {"canonical_signature": "const type-parameter-1-0 *(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)", "id": "clang:ac61bc655f44cfee61fb5b48ba7246a0bfd76473058db0c06d0c17303da11e3d", "owner": {"column": 28, "file": "include/seastar/util/noncopyable_function.hh", "line": 131, "offset": 4475}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
-//@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
-//@ throws true
+//@ antt non_null_storage(func) -> bool
+//@ antt typed_storage_ptr(func, result) -> bool
+//@ requires non_null_storage(func)
+//@ ensures typed_storage_ptr(func, result)
+//@ throws false
 //@ modifies nothing
 type_5e06a8f6acad1c8d contract_ac61bc655f44cfee61fb(type_3b4518c6f47973b3 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "void (seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)", "id": "clang:aca1e2f9c15fe5275569fb22a8e71d38d3c3561d87d9518ca16c8f654f3c1c9c", "owner": {"column": 21, "file": "include/seastar/util/noncopyable_function.hh", "line": 136, "offset": 4926}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_null_base(from) -> bool
 //@ antt callback_contract_217(from) -> bool
-//@ antt state_well_formed(from) -> bool
+//@ antt direct_target_moved_and_source_destroyed(from, to) -> bool
+//@ requires non_null_base(from)
+//@ requires non_null_base(to)
 //@ requires callback_contract_217(from)
-//@ ensures state_well_formed(from)
-//@ throws true
-//@ modifies nothing
+//@ ensures direct_target_moved_and_source_destroyed(from, to)
+//@ throws false
+//@ modifies from->_storage
+//@ modifies to->_storage
 void contract_aca1e2f9c15fe5275569(type_fe5ac114c72b25d4 from, type_fe5ac114c72b25d4 to);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::access(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
 //@ bind {"canonical_signature": "type-parameter-1-0 *(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)", "id": "clang:ba86148deb1ff88ce86d5a52f16941400715ed3eb6bba1f885864dbc1753888d", "owner": {"column": 22, "file": "include/seastar/util/noncopyable_function.hh", "line": 130, "offset": 4354}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
-//@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
-//@ throws true
+//@ antt non_null_storage(func) -> bool
+//@ antt typed_storage_ptr(func, result) -> bool
+//@ requires non_null_storage(func)
+//@ ensures typed_storage_ptr(func, result)
+//@ throws false
 //@ modifies nothing
 type_c011f7bcb4903cf1 contract_ba86148deb1ff88ce86d(type_dbed5eb4e47f87c2 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::call(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *, type-parameter-0-1...)
 //@ bind {"canonical_signature": "type-parameter-0-0 (const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *, type-parameter-0-1...) noexcept(Noexcept)", "id": "clang:c03e36780c736a1d4603c41e293bd9d034e84988ef2349335c681121a61c3c3d", "owner": {"column": 20, "file": "include/seastar/util/noncopyable_function.hh", "line": 133, "offset": 4722}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 5, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_null_fn(func) -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
+//@ antt invoked_target_result(func, result) -> bool
+//@ requires non_null_fn(func)
 //@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
+//@ ensures invoked_target_result(func, result)
 //@ throws true
 //@ modifies nothing
 type_bcb56df4778d1be4 contract_c03e36780c736a1d4603(type_3b4518c6f47973b3 func, type_4eb9f275f2108bf9 args);
@@ -384,10 +396,10 @@ type_bcb56df4778d1be4 contract_c03e36780c736a1d4603(type_3b4518c6f47973b3 func, 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(type-parameter-0-0 (type-parameter-1-0::*)(type-parameter-1-1...) const noexcept(Noexcept))
 //@ bind {"canonical_signature": "void (type-parameter-0-0 (type-parameter-1-0::*)(type-parameter-1-1...) const noexcept(Noexcept))", "id": "clang:c98b1639cd54d083337e8c63b4912048912f8ff0a96ba084f561b01e27877617", "owner": {"column": 5, "file": "include/seastar/util/noncopyable_function.hh", "line": 197, "offset": 8188}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/util/noncopyable_function.hh", "line": 196, "offset": 8139}, "end": {"column": 30, "file": "include/seastar/util/noncopyable_function.hh", "line": 196, "offset": 8154}}, "kind": "TemplateTypeParameter", "name": "Object"}, {"extent": {"begin": {"column": 32, "file": "include/seastar/util/noncopyable_function.hh", "line": 196, "offset": 8156}, "end": {"column": 58, "file": "include/seastar/util/noncopyable_function.hh", "line": 196, "offset": 8182}}, "kind": "TemplateTypeParameter", "name": "AllButFirstArg"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt non_empty(self) -> bool
+//@ antt non_null_member_ptr(member) -> bool
+//@ requires non_null_member_ptr(member)
+//@ ensures non_empty(self)
 //@ throws true
 //@ modifies self
 void contract_c98b1639cd54d083337e(type_e3d93372a9688bc9& self, type_4e66d616a276b079 member);
@@ -395,21 +407,21 @@ void contract_c98b1639cd54d083337e(type_e3d93372a9688bc9& self, type_4e66d616a27
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(type-parameter-1-0)
 //@ bind {"canonical_signature": "void (type-parameter-1-0)", "id": "clang:daee53dceb314b2b40792eb69d40861652ce36af48e799c21152e13ee20a5d0d", "owner": {"column": 5, "file": "include/seastar/util/noncopyable_function.hh", "line": 189, "offset": 7692}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/util/noncopyable_function.hh", "line": 187, "offset": 7618}, "end": {"column": 28, "file": "include/seastar/util/noncopyable_function.hh", "line": 187, "offset": 7631}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_empty(self) -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt state_well_formed(self) -> bool
 //@ requires callback_contract_217(func)
-//@ ensures state_well_formed(self)
+//@ ensures non_empty(self)
 //@ throws true
 //@ modifies self
+//@ modifies func
 void contract_daee53dceb314b2b4079(type_e3d93372a9688bc9& self, type_ebf8a72359821bd9 func);
 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:dd196f813fd9bd1539e976d2b89a9f585349dac12e7f628bcf1f05f9ba2f4818", "owner": {"column": 5, "file": "include/seastar/util/noncopyable_function.hh", "line": 186, "offset": 7541}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt non_empty(self) -> bool
+//@ requires true
+//@ ensures !non_empty(self)
 //@ throws false
 //@ modifies self
 void contract_dd196f813fd9bd1539e9(type_e3d93372a9688bc9& self) noexcept;
@@ -432,41 +444,43 @@ type_7fe48ff0c44feb0f contract_e1be793f49db96de60af(type_e3d93372a9688bc9& self,
 //@ target seastar::noncopyable_function::direct_vtable_for::make_vtable()
 //@ bind {"canonical_signature": "seastar::noncopyable_function<type-parameter-0-0 (type-parameter-0-1...) noexcept(_NE)>::vtable ()", "id": "clang:e535b2832b76719c3586092dae6234d698d8006eb03babc72522bb9165815835", "owner": {"column": 33, "file": "include/seastar/util/noncopyable_function.hh", "line": 154, "offset": 5851}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt result_well_formed(result) -> bool
+//@ antt valid_make_vtable(result) -> bool
 //@ requires true
-//@ ensures result_well_formed(result)
-//@ throws true
+//@ ensures valid_make_vtable(result)
+//@ throws false
 //@ modifies nothing
 type_f176ff0365e1df3a contract_e535b2832b76719c3586();
 
 //@ target seastar::noncopyable_function::direct_vtable_for::access(seastar::internal::noncopyable_function_base *)
 //@ bind {"canonical_signature": "type-parameter-1-0 *(seastar::internal::noncopyable_function_base *)", "id": "clang:ea9a02b522a1384460755daae559bc34fad0ef3d558b081e0ae06d686c819eaa", "owner": {"column": 22, "file": "include/seastar/util/noncopyable_function.hh", "line": 132, "offset": 4602}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(func) -> bool
-//@ antt postcondition_holds(func, result) -> bool
-//@ requires callback_contract_217(func)
-//@ ensures postcondition_holds(func, result)
-//@ throws true
+//@ antt non_null_storage(func) -> bool
+//@ antt typed_storage_ptr(func, result) -> bool
+//@ requires non_null_storage(func)
+//@ ensures typed_storage_ptr(func, result)
+//@ throws false
 //@ modifies nothing
 type_c011f7bcb4903cf1 contract_ea9a02b522a138446075(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::select_destroy_thunk()
 //@ bind {"canonical_signature": "void (*())(seastar::internal::noncopyable_function_base *)", "id": "clang:ed5004c9db1235289b07f2fb02ceb29e490c2f3a30e91ff8e9b30e42cff0392c", "owner": {"column": 39, "file": "include/seastar/util/noncopyable_function.hh", "line": 148, "offset": 5556}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt result_well_formed(result) -> bool
+//@ antt valid_select_destroy_thunk(result) -> bool
 //@ requires true
-//@ ensures result_well_formed(result)
-//@ throws true
+//@ ensures valid_select_destroy_thunk(result)
+//@ throws false
 //@ modifies nothing
 type_86241ccf64833faf contract_ed5004c9db1235289b07();
 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> &&) noexcept", "id": "clang:f3a9e1074f473f22c3293c4522ea17b79ec867121277c0158c890d006c9dea5d", "owner": {"column": 5, "file": "include/seastar/util/noncopyable_function.hh", "line": 206, "offset": 8537}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt non_empty(self) -> bool
+//@ antt other_non_empty(x) -> bool
+//@ antt callback_contract_217(x) -> bool
+//@ requires callback_contract_217(x)
+//@ ensures non_empty(self) == old(other_non_empty(x))
+//@ ensures !other_non_empty(x)
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -475,10 +489,10 @@ void contract_f3a9e1074f473f22c329(type_e3d93372a9688bc9& self, type_cd8e1d5ba0d
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(type-parameter-0-0 (type-parameter-1-0::*)(type-parameter-1-1...) noexcept(Noexcept))
 //@ bind {"canonical_signature": "void (type-parameter-0-0 (type-parameter-1-0::*)(type-parameter-1-1...) noexcept(Noexcept))", "id": "clang:f9397020a373f6d621d6e329732f7c263de3cd586a733ac689a217e069fb0aa1", "owner": {"column": 5, "file": "include/seastar/util/noncopyable_function.hh", "line": 195, "offset": 7996}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/util/noncopyable_function.hh", "line": 194, "offset": 7947}, "end": {"column": 30, "file": "include/seastar/util/noncopyable_function.hh", "line": 194, "offset": 7962}}, "kind": "TemplateTypeParameter", "name": "Object"}, {"extent": {"begin": {"column": 32, "file": "include/seastar/util/noncopyable_function.hh", "line": 194, "offset": 7964}, "end": {"column": 58, "file": "include/seastar/util/noncopyable_function.hh", "line": 194, "offset": 7990}}, "kind": "TemplateTypeParameter", "name": "AllButFirstArg"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(self)
-//@ ensures state_well_formed(self)
+//@ antt non_empty(self) -> bool
+//@ antt non_null_member_ptr(member) -> bool
+//@ requires non_null_member_ptr(member)
+//@ ensures non_empty(self)
 //@ throws true
 //@ modifies self
 void contract_f9397020a373f6d621d6(type_e3d93372a9688bc9& self, type_e02b6248633a8761 member);
@@ -486,11 +500,14 @@ void contract_f9397020a373f6d621d6(type_e3d93372a9688bc9& self, type_e02b6248633
 //@ target seastar::noncopyable_function::direct_vtable_for::initialize(type-parameter-1-0 &&, seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
 //@ bind {"canonical_signature": "void (type-parameter-1-0 &&, seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)", "id": "clang:fa90d2b7ad7d3ae38a5a080d4b1f79783e4781d560b168304ac5943f1da6e15b", "owner": {"column": 21, "file": "include/seastar/util/noncopyable_function.hh", "line": 151, "offset": 5705}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "98342301046eb43421b86951adf5562c4007f84264a7b836fa4a9ea27f68d439", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6536c35e3a62fd63e1f13c2aa0e944d3b6db885b764a5bded1bd2f66b7c2454e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "noncopyable_function<Ret (Args...) noexcept(Noexcept)>", "kind": "ClassTemplatePartialSpecialization", "name": "noncopyable_function", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)"}, {"constraints": [], "display_name": "direct_vtable_for<Func>", "kind": "ClassTemplate", "name": "direct_vtable_for", "usr": "c:@N@seastar@SP>3#T#pT#Nb@noncopyable_function>#Ft0.0(#Pt0.1)@ST>1#T@direct_vtable_for"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt non_null_fn(to) -> bool
 //@ antt callback_contract_217(from) -> bool
-//@ antt state_well_formed(from) -> bool
+//@ antt direct_storage_initialized(to) -> bool
+//@ requires non_null_fn(to)
 //@ requires callback_contract_217(from)
-//@ ensures state_well_formed(from)
-//@ throws true
+//@ ensures direct_storage_initialized(to)
+//@ throws false
 //@ modifies from
+//@ modifies to[0]
 void contract_fa90d2b7ad7d3ae38a5a(type_4201cba68c0c3f34 from, type_dbed5eb4e47f87c2 to);
 }

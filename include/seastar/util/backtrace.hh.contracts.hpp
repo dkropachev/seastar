@@ -107,9 +107,9 @@ type_1ccd4ff48d738a8a contract_0c4e2f4f7dfed39296e5(const type_11e3c407e58dc6a5&
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt traces_equal(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures traces_equal(self, result)
 //@ throws true
 //@ modifies nothing
 bool contract_13528a37d549a4d3fc3a(const type_8869646aa908fd96& self, type_fcbe27e9b6bb57d9 other);
@@ -118,9 +118,9 @@ bool contract_13528a37d549a4d3fc3a(const type_8869646aa908fd96& self, type_fcbe2
 //@ bind {"canonical_signature": "unsigned long (const seastar::simple_backtrace &) const", "id": "clang:1fa9b026eacd4850cf2b794c5f406aac0ab8162efe2feaa1b7878981a3322521", "owner": {"column": 12, "file": "include/seastar/util/backtrace.hh", "line": 195, "offset": 6056}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt trace_callback_or_hash_computed(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures trace_callback_or_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_1fa9b026eacd4850cf2b(const type_c5d5b58d160f9293& self, type_04542ef4ecbeeac8 b);
@@ -129,9 +129,9 @@ type_1ccd4ff48d738a8a contract_1fa9b026eacd4850cf2b(const type_c5d5b58d160f9293&
 //@ bind {"canonical_signature": "unsigned long (const seastar::tasktrace &) const", "id": "clang:243e1c868b7cbabaf0ac744c5b154c8a5134fb6921b79004847ccc685482b989", "owner": {"column": 12, "file": "include/seastar/util/backtrace.hh", "line": 202, "offset": 6202}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt trace_callback_or_hash_computed(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures trace_callback_or_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_243e1c868b7cbabaf0ac(const type_230f413ede912b00& self, type_1aec717fc0cbff75 b);
@@ -139,10 +139,10 @@ type_1ccd4ff48d738a8a contract_243e1c868b7cbabaf0ac(const type_230f413ede912b00&
 //@ target seastar::internal::backtraced::backtraced<Exc>(type-parameter-1-0 &&...)
 //@ bind {"canonical_signature": "void (type-parameter-1-0 &&...)", "id": "clang:36243e7551badae7b01dc6d539a33083fd67d797d05704781a6ebbd5ef177dd6", "owner": {"column": 5, "file": "include/seastar/util/backtrace.hh", "line": 246, "offset": 7724}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "backtraced<Exc>", "kind": "ClassTemplate", "name": "backtraced", "usr": "c:@N@seastar@N@internal@ST>1#T@backtraced"}], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "include/seastar/util/backtrace.hh", "line": 245, "offset": 7702}, "end": {"column": 30, "file": "include/seastar/util/backtrace.hh", "line": 245, "offset": 7718}}, "kind": "TemplateTypeParameter", "name": "Args"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires linker_unwinder_abi_219(self)
-//@ ensures state_well_formed(self)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt backtraced_exception_initialized(self) -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures backtraced_exception_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies args
@@ -151,12 +151,10 @@ void contract_36243e7551badae7b01d(type_6d0d1d3f8c61a486& self, type_7d8e6edaa97
 //@ target seastar::simple_backtrace::simple_backtrace(boost::container::static_vector<seastar::frame, 64>) noexcept
 //@ bind {"canonical_signature": "void (boost::container::static_vector<seastar::frame, 64>) noexcept", "id": "clang:42ee7b2623315d253686ebe222e4c3a4aab1496685739730d89fd020bcf2c03b", "owner": {"column": 5, "file": "include/seastar/util/backtrace.hh", "line": 109, "offset": 3369}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(f) -> bool
-//@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires callback_contract_217(f)
-//@ requires linker_unwinder_abi_219(self)
-//@ ensures state_well_formed(self)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt backtrace_frames_initialized(self) -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures backtrace_frames_initialized(self)
 //@ throws false
 //@ modifies self
 void contract_42ee7b2623315d253686(type_7166a96746890276& self, type_5242ceddb243aa89 f) noexcept;
@@ -164,10 +162,10 @@ void contract_42ee7b2623315d253686(type_7166a96746890276& self, type_5242ceddb24
 //@ target seastar::simple_backtrace::simple_backtrace() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:4890657a7d8a249f19e8585a930dd278983c12ae8f1b1e700edf4a719ca08311", "owner": {"column": 5, "file": "include/seastar/util/backtrace.hh", "line": 110, "offset": 3466}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires linker_unwinder_abi_219(self)
-//@ ensures state_well_formed(self)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt backtrace_frames_initialized(self) -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures backtrace_frames_initialized(self)
 //@ throws false
 //@ modifies self
 void contract_4890657a7d8a249f19e8(type_7166a96746890276& self) noexcept;
@@ -175,10 +173,10 @@ void contract_4890657a7d8a249f19e8(type_7166a96746890276& self) noexcept;
 //@ target seastar::tasktrace::tasktrace()
 //@ bind {"canonical_signature": "void ()", "id": "clang:48e5ae808fe98209d25c266cf39ea3275120cd10b58a98a039aba0760b86c0d8", "owner": {"column": 5, "file": "include/seastar/util/backtrace.hh", "line": 171, "offset": 5419}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires linker_unwinder_abi_219(self)
-//@ ensures state_well_formed(self)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt tasktrace_initialized(self) -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures tasktrace_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_48e5ae808fe98209d25c(type_11e3c407e58dc6a5& self);
@@ -188,9 +186,9 @@ void contract_48e5ae808fe98209d25c(type_11e3c407e58dc6a5& self);
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt traces_equal(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures traces_equal(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_4d036302a08391db350c(const type_7166a96746890276& self, type_bb556d45569fbbef o) noexcept;
@@ -198,10 +196,10 @@ bool contract_4d036302a08391db350c(const type_7166a96746890276& self, type_bb556
 //@ target seastar::make_backtraced_exception_ptr(type-parameter-0-1 &&...)
 //@ bind {"canonical_signature": "std::__exception_ptr::exception_ptr (type-parameter-0-1 &&...)", "id": "clang:502ffff0af2d9cb9f7bbde46c02451558090ef2dc01c454090995d8000c2012d", "owner": {"column": 20, "file": "include/seastar/util/backtrace.hh", "line": 272, "offset": 8692}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/util/backtrace.hh", "line": 271, "offset": 8644}, "end": {"column": 20, "file": "include/seastar/util/backtrace.hh", "line": 271, "offset": 8653}}, "kind": "TemplateTypeParameter", "name": "Exc"}, {"extent": {"begin": {"column": 22, "file": "include/seastar/util/backtrace.hh", "line": 271, "offset": 8655}, "end": {"column": 38, "file": "include/seastar/util/backtrace.hh", "line": 271, "offset": 8671}}, "kind": "TemplateTypeParameter", "name": "Args"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt linker_unwinder_abi_219(args) -> bool
-//@ antt postcondition_holds(args, result) -> bool
-//@ requires linker_unwinder_abi_219(args)
-//@ ensures postcondition_holds(args, result)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt backtraced_exception_ptr_created(args, result) -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures backtraced_exception_ptr_created(args, result)
 //@ throws true
 //@ modifies args
 type_57beb24ed10e6c79 contract_502ffff0af2d9cb9f7bb(type_7d8e6edaa97ceb7e args);
@@ -211,9 +209,9 @@ type_57beb24ed10e6c79 contract_502ffff0af2d9cb9f7bb(type_7d8e6edaa97ceb7e args);
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt non_null_what_cstr(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures non_null_what_cstr(self, result)
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_5640b7360a15745805bc(const type_6d0d1d3f8c61a486& self) noexcept;
@@ -223,9 +221,9 @@ type_387c7058f6e8c669 contract_5640b7360a15745805bc(const type_6d0d1d3f8c61a486&
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt traces_unequal(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures traces_unequal(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_5f09fe484c7bbeaf6ebc(const type_11e3c407e58dc6a5& self, type_488d9f7621bd64d9 o) noexcept;
@@ -234,9 +232,9 @@ bool contract_5f09fe484c7bbeaf6ebc(const type_11e3c407e58dc6a5& self, type_488d9
 //@ bind {"canonical_signature": "const char *(fmt::parse_context<char> &)", "id": "clang:69bf54798739356f6139f625e2a537db6a92818f453abac5f16c35c0335a2e52", "owner": {"column": 20, "file": "include/seastar/util/backtrace.hh", "line": 218, "offset": 6837}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt fmt_spec_parsed(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures fmt_spec_parsed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies ctx
@@ -246,9 +244,9 @@ type_ef9baedff2f457dd contract_69bf54798739356f6139(type_5e3d895fa60ec6af& self,
 //@ bind {"canonical_signature": "const char *(fmt::parse_context<char> &)", "id": "clang:6be14f07c55e03951520ba229ca2fd153f7f665f904ba5c91cce0f9f416cd6f9", "owner": {"column": 20, "file": "include/seastar/util/backtrace.hh", "line": 222, "offset": 7072}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt fmt_spec_parsed(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures fmt_spec_parsed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies ctx
@@ -258,9 +256,9 @@ type_ef9baedff2f457dd contract_6be14f07c55e03951520(type_c6acd3deffb0fa04& self,
 //@ bind {"canonical_signature": "const char *(fmt::parse_context<char> &)", "id": "clang:6d1204473b39f3dd1533a6fdfad2c1eee4f687b6137593494aa6e3e0b35e3974", "owner": {"column": 20, "file": "include/seastar/util/backtrace.hh", "line": 214, "offset": 6596}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt fmt_spec_parsed(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures fmt_spec_parsed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies ctx
@@ -271,9 +269,9 @@ type_ef9baedff2f457dd contract_6d1204473b39f3dd1533(type_356cb9029ce6d1fa& self,
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt traces_equal(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures traces_equal(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_ae1868a8e7f1e7ebc2ff(const type_96a468e1ac06d233& self, type_3695a7782a08a340 o) noexcept;
@@ -282,11 +280,11 @@ bool contract_ae1868a8e7f1e7ebc2ff(const type_96a468e1ac06d233& self, type_3695a
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &&, bool) noexcept(noexcept(func(frame())))", "id": "clang:ae1ee3c3b27b66051ca2fb4cea52dc929d092f82a41327e9142f58a7bf3632d9", "owner": {"column": 6, "file": "include/seastar/util/backtrace.hh", "line": 71, "offset": 2229}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 5, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/util/backtrace.hh", "line": 70, "offset": 2209}, "end": {"column": 23, "file": "include/seastar/util/backtrace.hh", "line": 70, "offset": 2222}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt linker_unwinder_abi_219(func) -> bool
-//@ antt state_well_formed(func) -> bool
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt backtrace_frames_visited(func) -> bool
 //@ requires callback_contract_217(func)
-//@ requires linker_unwinder_abi_219(func)
-//@ ensures state_well_formed(func)
+//@ requires linker_unwinder_abi_219()
+//@ ensures backtrace_frames_visited(func)
 //@ throws true
 //@ modifies func
 void contract_ae1ee3c3b27b66051ca2(type_4201cba68c0c3f34 func, bool incremental);
@@ -294,10 +292,9 @@ void contract_ae1ee3c3b27b66051ca2(type_4201cba68c0c3f34 func, bool incremental)
 //@ target seastar::throw_with_backtrace(type-parameter-0-1 &&...)
 //@ bind {"canonical_signature": "void (type-parameter-0-1 &&...)", "id": "clang:b138ab899465c5e1470313c770363125df6a437af5fff352c270e4143b6802e0", "owner": {"column": 1, "file": "include/seastar/util/backtrace.hh", "line": 291, "offset": 9486}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/util/backtrace.hh", "line": 288, "offset": 9439}, "end": {"column": 20, "file": "include/seastar/util/backtrace.hh", "line": 288, "offset": 9448}}, "kind": "TemplateTypeParameter", "name": "Exc"}, {"extent": {"begin": {"column": 22, "file": "include/seastar/util/backtrace.hh", "line": 288, "offset": 9450}, "end": {"column": 38, "file": "include/seastar/util/backtrace.hh", "line": 288, "offset": 9466}}, "kind": "TemplateTypeParameter", "name": "Args"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt linker_unwinder_abi_219(args) -> bool
-//@ antt state_well_formed(args) -> bool
-//@ requires linker_unwinder_abi_219(args)
-//@ ensures state_well_formed(args)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures false
 //@ throws true
 //@ modifies args
 void contract_b138ab899465c5e14703(type_7d8e6edaa97ceb7e args);
@@ -317,9 +314,9 @@ type_1ccd4ff48d738a8a contract_c29cdd726b308d32ee3b(const type_7166a96746890276&
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt hash_computed(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures hash_computed(self, result)
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_c2d1c3d1d91d5bd79cfa(const type_96a468e1ac06d233& self) noexcept;
@@ -329,9 +326,9 @@ type_1ccd4ff48d738a8a contract_c2d1c3d1d91d5bd79cfa(const type_96a468e1ac06d233&
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt traces_unequal(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures traces_unequal(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_c6497d6e51d78938a49e(const type_7166a96746890276& self, type_bb556d45569fbbef o) noexcept;
@@ -340,10 +337,8 @@ bool contract_c6497d6e51d78938a49e(const type_7166a96746890276& self, type_bb556
 //@ bind {"canonical_signature": "char () const noexcept", "id": "clang:c658989b1b63bafe339bec840b1f0bce4fe3b8db1e560d6f3028320ac483bb07", "owner": {"column": 10, "file": "include/seastar/util/backtrace.hh", "line": 113, "offset": 3566}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
-//@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ requires true
+//@ ensures result == self._delimeter
 //@ throws false
 //@ modifies nothing
 char contract_c658989b1b63bafe339b(const type_7166a96746890276& self) noexcept;
@@ -352,9 +347,9 @@ char contract_c658989b1b63bafe339b(const type_7166a96746890276& self) noexcept;
 //@ bind {"canonical_signature": "const char *(fmt::parse_context<char> &)", "id": "clang:c9c5f832813d131bcbfd65fe3763b43532b9fb168dd709d5ce5e6cbf67048056", "owner": {"column": 20, "file": "include/seastar/util/backtrace.hh", "line": 210, "offset": 6359}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt fmt_spec_parsed(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures fmt_spec_parsed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies ctx
@@ -364,9 +359,9 @@ type_ef9baedff2f457dd contract_c9c5f832813d131bcbfd(type_34ca5279e23def00& self,
 //@ bind {"canonical_signature": "seastar::tasktrace &(const seastar::tasktrace &)", "id": "clang:d284e81c5d852892dddd231d96d423c70e3f95e107c266c61eee56e52d4445c4", "owner": {"column": 16, "file": "include/seastar/util/backtrace.hh", "line": 174, "offset": 5604}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt tasktrace_copied(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures tasktrace_copied(self, result)
 //@ throws true
 //@ modifies self
 type_7fe4035bfb707a9b contract_d284e81c5d852892dddd(type_11e3c407e58dc6a5& self, type_488d9f7621bd64d9 arg0);
@@ -374,10 +369,10 @@ type_7fe4035bfb707a9b contract_d284e81c5d852892dddd(type_11e3c407e58dc6a5& self,
 //@ target seastar::tasktrace::tasktrace(const seastar::tasktrace &)
 //@ bind {"canonical_signature": "void (const seastar::tasktrace &)", "id": "clang:dccac74827fc76a9094d87aedc5eb394f37a5b20efa64396afcf847136a45279", "owner": {"column": 5, "file": "include/seastar/util/backtrace.hh", "line": 173, "offset": 5550}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires linker_unwinder_abi_219(self)
-//@ ensures state_well_formed(self)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt tasktrace_initialized(self) -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures tasktrace_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_dccac74827fc76a9094d(type_11e3c407e58dc6a5& self, type_488d9f7621bd64d9 arg0);
@@ -385,10 +380,10 @@ void contract_dccac74827fc76a9094d(type_11e3c407e58dc6a5& self, type_488d9f7621b
 //@ target seastar::task_entry::task_entry(const std::type_info &) noexcept
 //@ bind {"canonical_signature": "void (const std::type_info &) noexcept", "id": "clang:f1e3d662a7cf3e39184ff609c70a0aaad6a642f6655c8ff9d0b2bd57b5c3b071", "owner": {"column": 5, "file": "include/seastar/util/backtrace.hh", "line": 132, "offset": 4080}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "3ccadf7777d70686ed5cc1135337d3938c6832794752af3a85b06ed6e7e6e42e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0219e55e619a44acd5128ec0d2c908e4c102980df05105170566d790c22a9182"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires linker_unwinder_abi_219(self)
-//@ ensures state_well_formed(self)
+//@ antt linker_unwinder_abi_219() -> bool
+//@ antt task_entry_bound(self) -> bool
+//@ requires linker_unwinder_abi_219()
+//@ ensures task_entry_bound(self)
 //@ throws false
 //@ modifies self
 void contract_f1e3d662a7cf3e39184f(type_96a468e1ac06d233& self, type_df950e19c51dabc9 ti) noexcept;
@@ -398,9 +393,9 @@ void contract_f1e3d662a7cf3e39184f(type_96a468e1ac06d233& self, type_df950e19c51
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt delimiter_returned(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures delimiter_returned(self, result)
 //@ throws false
 //@ modifies nothing
 char contract_fcfb3b607b82dcb7b49c(const type_11e3c407e58dc6a5& self) noexcept;
@@ -410,9 +405,9 @@ char contract_fcfb3b607b82dcb7b49c(const type_11e3c407e58dc6a5& self) noexcept;
 //@ status ready
 //@ pure
 //@ antt linker_unwinder_abi_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt traces_unequal(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures traces_unequal(self, result)
 //@ throws false
 //@ modifies nothing
 bool contract_fe660988ac4a56d41ba2(const type_96a468e1ac06d233& self, type_3695a7782a08a340 o) noexcept;

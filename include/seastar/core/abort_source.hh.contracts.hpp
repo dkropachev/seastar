@@ -95,12 +95,13 @@ void contract_0e950dc740c14cb2543d(type_47e68346a571dad0& self);
 //@ target seastar::abort_source::operator=(seastar::abort_source &&)
 //@ bind {"canonical_signature": "seastar::abort_source &(seastar::abort_source &&)", "id": "clang:35285a7b5a1612f4a36f2df29ad65af0a58ebe33393e7619aaf83deff2f0c416", "owner": {"column": 19, "file": "include/seastar/core/abort_source.hh", "line": 145, "offset": 5135}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "328968b1a458271f7cc00988edac720a9f0feac60f029947edbd6309d6dacc92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt same_object(self, arg0) -> bool
 //@ requires on_owner_shard(self)
 //@ requires on_owner_shard(arg0)
 //@ ensures self.abort_requested() == old(arg0.abort_requested())
 //@ ensures subscriptions_well_formed(self)
 //@ ensures subscriptions_well_formed(arg0)
-//@ ensures subscriptions_empty(arg0)
+//@ ensures !same_object(self, arg0) ==> subscriptions_empty(arg0)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
@@ -197,8 +198,10 @@ bool contract_9228cafc4cce8ab574b4(const type_47e68346a571dad0& self) noexcept;
 //@ bind {"canonical_signature": "void (std::__exception_ptr::exception_ptr) noexcept", "id": "clang:a713dc88105508395973d6ed70e5e1dd9d0e5a03294f006c88e5335e86b89db7", "owner": {"column": 10, "file": "include/seastar/core/abort_source.hh", "line": 184, "offset": 7358}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "328968b1a458271f7cc00988edac720a9f0feac60f029947edbd6309d6dacc92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callbacks_contract_217(self) -> bool
+//@ antt non_empty_ex(ex) -> bool
 //@ requires on_owner_shard(self)
 //@ requires callbacks_contract_217(self)
+//@ requires self.abort_requested() || non_empty_ex(ex)
 //@ ensures self.abort_requested()
 //@ ensures subscriptions_empty(self)
 //@ ensures subscriptions_well_formed(self)
@@ -223,8 +226,10 @@ void contract_aa2a7e00a88133083596(const type_fb4e3fb6f3cb68dc& self, type_bf664
 //@ bind {"canonical_signature": "void (std::optional<std::__exception_ptr::exception_ptr>) noexcept", "id": "clang:afdbb1d10c60d28ec7a7b35ef65cdf240331f4093e29d79114c297038baa8cbd", "owner": {"column": 10, "file": "include/seastar/core/abort_source.hh", "line": 127, "offset": 4631}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "328968b1a458271f7cc00988edac720a9f0feac60f029947edbd6309d6dacc92", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callbacks_contract_217(self) -> bool
+//@ antt disengaged_or_non_empty_ex(ex) -> bool
 //@ requires on_owner_shard(self)
 //@ requires callbacks_contract_217(self)
+//@ requires self.abort_requested() || disengaged_or_non_empty_ex(ex)
 //@ ensures self.abort_requested()
 //@ ensures subscriptions_empty(self)
 //@ ensures subscriptions_well_formed(self)

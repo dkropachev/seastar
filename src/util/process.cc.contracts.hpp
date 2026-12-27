@@ -87,9 +87,9 @@ struct record_02c384cf722739c98fef;
 //@ bind {"canonical_signature": "seastar::temporary_buffer<char> ()", "id": "clang:0aab28c1c4832fef509037132cd55f6a6284ecc4df13ceec72de80a82788ae69", "owner": {"column": 32, "file": "src/util/process.cc", "line": 37, "offset": 1329}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt pipe_read_buffer_allocated(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures pipe_read_buffer_allocated(self, result)
 //@ throws true
 //@ modifies self
 type_5d82556cecb7d450 contract_0aab28c1c4832fef5090(type_76518164d28bd614& self);
@@ -97,10 +97,10 @@ type_5d82556cecb7d450 contract_0aab28c1c4832fef5090(type_76518164d28bd614& self)
 //@ target seastar::process::spawn(const std::filesystem::path &, seastar::spawn_parameters)
 //@ bind {"canonical_signature": "seastar::future<seastar::process> (const std::filesystem::path &, seastar::spawn_parameters)", "id": "clang:0ce14b2ba0088654862b64695d95a6ea4b7b3cfd08e387889d4fac66a2189b29", "owner": {"column": 26, "file": "src/util/process.cc", "line": 139, "offset": 4527}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(pathname) -> bool
-//@ antt postcondition_holds(pathname, result) -> bool
-//@ requires os_process_syscall_219(pathname)
-//@ ensures postcondition_holds(pathname, result)
+//@ antt os_process_syscall_219() -> bool
+//@ antt child_process_spawned_future(pathname, result) -> bool
+//@ requires os_process_syscall_219()
+//@ ensures child_process_spawned_future(pathname, result)
 //@ throws true
 //@ modifies nothing
 type_445f7c0e85080ca2 contract_0ce14b2ba0088654862b(type_22a6ccb915dbb614 pathname, type_22f864b9fdd0a4a4 params);
@@ -108,10 +108,10 @@ type_445f7c0e85080ca2 contract_0ce14b2ba0088654862b(type_22a6ccb915dbb614 pathna
 //@ target seastar::process::spawn(const std::filesystem::path &)
 //@ bind {"canonical_signature": "seastar::future<seastar::process> (const std::filesystem::path &)", "id": "clang:0f05b9a40a6ae7bc70f7cbfa582ea77e8541ae0b852234722a2bdaf85e0591a6", "owner": {"column": 26, "file": "src/util/process.cc", "line": 148, "offset": 5043}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(pathname) -> bool
-//@ antt postcondition_holds(pathname, result) -> bool
-//@ requires os_process_syscall_219(pathname)
-//@ ensures postcondition_holds(pathname, result)
+//@ antt os_process_syscall_219() -> bool
+//@ antt child_process_spawned_future(pathname, result) -> bool
+//@ requires os_process_syscall_219()
+//@ ensures child_process_spawned_future(pathname, result)
 //@ throws true
 //@ modifies nothing
 type_445f7c0e85080ca2 contract_0f05b9a40a6ae7bc70f7(type_22a6ccb915dbb614 pathname);
@@ -120,20 +120,21 @@ type_445f7c0e85080ca2 contract_0f05b9a40a6ae7bc70f7(type_22a6ccb915dbb614 pathna
 //@ bind {"canonical_signature": "seastar::future<seastar::temporary_buffer<char>> ()", "id": "clang:140ca1f95279b93b49d3b4fc953efcf58e7f5f3d7b1f49bdb83b254c653129a4", "owner": {"column": 36, "file": "src/util/process.cc", "line": 49, "offset": 1767}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt pipe_chunk_or_eof_future(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures pipe_chunk_or_eof_future(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies self._fd
+//@ modifies self._ba
 type_c768435079fda568 contract_140ca1f95279b93b49d3(type_91fa00ec0009022d& self);
 
 //@ target seastar::process::process(seastar::process::create_tag, int, seastar::file_desc &&, seastar::file_desc &&, seastar::file_desc &&)
 //@ bind {"canonical_signature": "void (seastar::process::create_tag, int, seastar::file_desc &&, seastar::file_desc &&, seastar::file_desc &&)", "id": "clang:22abcf93cc167338a6c0a129dd70fa56884f87a12e40362b0703765095e96b77", "owner": {"column": 10, "file": "src/util/process.cc", "line": 114, "offset": 3833}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires os_process_syscall_219(self)
-//@ ensures state_well_formed(self)
+//@ antt os_process_syscall_219() -> bool
+//@ antt child_process_handle_initialized(self) -> bool
+//@ requires os_process_syscall_219()
+//@ ensures child_process_handle_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies cin
@@ -145,9 +146,9 @@ void contract_22abcf93cc167338a6c0(type_bc055ffeb7c1f4ef& self, type_e71dcc44d65
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:292007b1478eb3f9da47e3573852e34ff346d5ce8944ab4018569df402ae5366", "owner": {"column": 14, "file": "src/util/process.cc", "line": 104, "offset": 3650}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt pipe_fd_closed_future(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures pipe_fd_closed_future(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_292007b1478eb3f9da47(type_ad81d8f13b3804fb& self);
@@ -156,9 +157,9 @@ type_985ccee9f848aaa0 contract_292007b1478eb3f9da47(type_ad81d8f13b3804fb& self)
 //@ bind {"canonical_signature": "void ()", "id": "clang:5040c8038079d8a2b786fac442664cc1b0a0a91a78f8ac60e590903a6976f4dd", "owner": {"column": 15, "file": "src/util/process.cc", "line": 131, "offset": 4391}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
+//@ antt sigterm_sent_to_child(self) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures state_well_formed(self)
+//@ ensures sigterm_sent_to_child(self)
 //@ throws true
 //@ modifies self
 void contract_5040c8038079d8a2b786(type_bc055ffeb7c1f4ef& self);
@@ -166,10 +167,10 @@ void contract_5040c8038079d8a2b786(type_bc055ffeb7c1f4ef& self);
 //@ target seastar::(anonymous)::pipe_data_source_impl::pipe_data_source_impl(seastar::pollable_fd)
 //@ bind {"canonical_signature": "void (seastar::pollable_fd)", "id": "clang:5388a2597a8064853a0eb7a8c630cac24af97276c51e9e8524abef6a41f8fb62", "owner": {"column": 14, "file": "src/util/process.cc", "line": 44, "offset": 1530}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires os_process_syscall_219(self)
-//@ ensures state_well_formed(self)
+//@ antt os_process_syscall_219() -> bool
+//@ antt pipe_source_initialized(self) -> bool
+//@ requires os_process_syscall_219()
+//@ ensures pipe_source_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_5388a2597a8064853a0e(type_91fa00ec0009022d& self, type_5b6e4ed3726d3192 fd);
@@ -178,9 +179,9 @@ void contract_5388a2597a8064853a0e(type_91fa00ec0009022d& self, type_5b6e4ed3726
 //@ bind {"canonical_signature": "seastar::future<> (unsigned long)", "id": "clang:6ca04f19ad2d29860cd56c4e287e9dc2b34a15a313b91a7aef2221940b826e4f", "owner": {"column": 13, "file": "src/util/process.cc", "line": 75, "offset": 2660}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt process_async_continuation_scheduled(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies self
 type_359703216daf0222 contract_6ca04f19ad2d29860cd5(type_68974460c9eba5ca& self, type_1ccd4ff48d738a8a written);
@@ -189,9 +190,9 @@ type_359703216daf0222 contract_6ca04f19ad2d29860cd5(type_68974460c9eba5ca& self,
 //@ bind {"canonical_signature": "seastar::future<seastar::process> (int, seastar::file_desc, seastar::file_desc, seastar::file_desc) const", "id": "clang:6fae91f5e2ebce9dc9ccec44d22de8badb4a51bd664926ac0181f7ad2b52a0f8", "owner": {"column": 13, "file": "src/util/process.cc", "line": 143, "offset": 4789}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt process_async_continuation_scheduled(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
 type_fcfb25edcedb8f6e contract_6fae91f5e2ebce9dc9cc(const type_ebdf27894ec67c26& self, type_0ec70da439cabded pid, type_f0398f5cedf1cbdc stdin_pipe, type_f0398f5cedf1cbdc stdout_pipe, type_f0398f5cedf1cbdc stderr_pipe);
@@ -199,10 +200,10 @@ type_fcfb25edcedb8f6e contract_6fae91f5e2ebce9dc9cc(const type_ebdf27894ec67c26&
 //@ target seastar::(anonymous)::pipe_data_source_impl::from_fd(seastar::file_desc &&)
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::(anonymous namespace)::pipe_data_source_impl> (seastar::file_desc &&)", "id": "clang:77c7f74fec689b822d14a42a78689f1d8357d9f9ea67dfd9859447f5b0728701", "owner": {"column": 17, "file": "src/util/process.cc", "line": 46, "offset": 1616}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(fd) -> bool
-//@ antt postcondition_holds(fd, result) -> bool
-//@ requires os_process_syscall_219(fd)
-//@ ensures postcondition_holds(fd, result)
+//@ antt os_process_syscall_219() -> bool
+//@ antt pipe_impl_created_from_fd(fd, result) -> bool
+//@ requires os_process_syscall_219()
+//@ ensures pipe_impl_created_from_fd(fd, result)
 //@ throws true
 //@ modifies fd
 type_fc4295a43cf456d1 contract_77c7f74fec689b822d14(type_949927527edc7373 fd);
@@ -211,9 +212,9 @@ type_fc4295a43cf456d1 contract_77c7f74fec689b822d14(type_949927527edc7373 fd);
 //@ bind {"canonical_signature": "std::variant<seastar::process::wait_exited, seastar::process::wait_signaled> (int) const", "id": "clang:8cd3d16e2ff6089e01059571f7a588db6f2ad1b8e609c0ed3cb05bb2cf794a9f", "owner": {"column": 40, "file": "src/util/process.cc", "line": 121, "offset": 4114}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt process_async_continuation_scheduled(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
 type_df3d4ec5c186d3ec contract_8cd3d16e2ff6089e0105(const type_cc68d0aab092ab39& self, int wstatus);
@@ -222,9 +223,9 @@ type_df3d4ec5c186d3ec contract_8cd3d16e2ff6089e0105(const type_cc68d0aab092ab39&
 //@ bind {"canonical_signature": "seastar::input_stream<char> ()", "id": "clang:a75e020d7b5d8770b0458c5b7c0531111962481dda97f68b372f68f365241822", "owner": {"column": 29, "file": "src/util/process.cc", "line": 156, "offset": 5308}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt child_stdout_stream_created(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures child_stdout_stream_created(self, result)
 //@ throws true
 //@ modifies self
 type_3088ab25720b884d contract_a75e020d7b5d8770b045(type_bc055ffeb7c1f4ef& self);
@@ -232,10 +233,9 @@ type_3088ab25720b884d contract_a75e020d7b5d8770b045(type_bc055ffeb7c1f4ef& self)
 //@ target seastar::(anonymous)::pipe_data_sink_impl::buffer_size() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:aeb1caa2cc52ca6749dae3f0f0faaf6b31dd2c4d4afcbafd6f17edec35942f31", "owner": {"column": 12, "file": "src/util/process.cc", "line": 108, "offset": 3743}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
-//@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ pure
+//@ requires true
+//@ ensures result == self._buffer_size
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_aeb1caa2cc52ca6749da(const type_ad81d8f13b3804fb& self) noexcept;
@@ -244,9 +244,9 @@ type_1ccd4ff48d738a8a contract_aeb1caa2cc52ca6749da(const type_ad81d8f13b3804fb&
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:b2615eecf32643b93cf6d48a05f956fa7ba61a698d3ff22c55fd172fee591c40", "owner": {"column": 14, "file": "src/util/process.cc", "line": 52, "offset": 1839}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt pipe_fd_closed_future(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures pipe_fd_closed_future(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_b2615eecf32643b93cf6(type_91fa00ec0009022d& self);
@@ -255,9 +255,9 @@ type_985ccee9f848aaa0 contract_b2615eecf32643b93cf6(type_91fa00ec0009022d& self)
 //@ bind {"canonical_signature": "seastar::output_stream<char> ()", "id": "clang:c65b190673db35f107d00544590b984e8e0142216dfcd008e3f786cb6f6fe377", "owner": {"column": 30, "file": "src/util/process.cc", "line": 152, "offset": 5177}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt child_stdin_stream_created(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures child_stdin_stream_created(self, result)
 //@ throws true
 //@ modifies self
 type_203259f2566547e0 contract_c65b190673db35f107d0(type_bc055ffeb7c1f4ef& self);
@@ -266,9 +266,9 @@ type_203259f2566547e0 contract_c65b190673db35f107d0(type_bc055ffeb7c1f4ef& self)
 //@ bind {"canonical_signature": "void ()", "id": "clang:c9e85ac6ab30892b61b0d26632af5ce05830b2fa65c368365377eebc4cd27130", "owner": {"column": 15, "file": "src/util/process.cc", "line": 135, "offset": 4456}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
+//@ antt sigkill_sent_to_child(self) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures state_well_formed(self)
+//@ ensures sigkill_sent_to_child(self)
 //@ throws true
 //@ modifies self
 void contract_c9e85ac6ab30892b61b0(type_bc055ffeb7c1f4ef& self);
@@ -277,9 +277,9 @@ void contract_c9e85ac6ab30892b61b0(type_bc055ffeb7c1f4ef& self);
 //@ bind {"canonical_signature": "seastar::future<> (std::span<seastar::temporary_buffer<char>>)", "id": "clang:cdc6066f4674d471d346055ac2f2b325b8816b07bfc39ed79cd59fe4f5d074c0", "owner": {"column": 14, "file": "src/util/process.cc", "line": 86, "offset": 2997}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt pipe_buffers_written_future(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures pipe_buffers_written_future(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_cdc6066f4674d471d346(type_ad81d8f13b3804fb& self, type_7733aff5b35b3512 bufs);
@@ -288,9 +288,9 @@ type_985ccee9f848aaa0 contract_cdc6066f4674d471d346(type_ad81d8f13b3804fb& self,
 //@ bind {"canonical_signature": "seastar::input_stream<char> ()", "id": "clang:d115c1f22b2750d5dc0c15ecab93710161db6719c681285471d544d25929e15b", "owner": {"column": 29, "file": "src/util/process.cc", "line": 160, "offset": 5444}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt child_stderr_stream_created(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures child_stderr_stream_created(self, result)
 //@ throws true
 //@ modifies self
 type_3088ab25720b884d contract_d115c1f22b2750d5dc0c(type_bc055ffeb7c1f4ef& self);
@@ -299,9 +299,9 @@ type_3088ab25720b884d contract_d115c1f22b2750d5dc0c(type_bc055ffeb7c1f4ef& self)
 //@ bind {"canonical_signature": "seastar::future<std::variant<seastar::process::wait_exited, seastar::process::wait_signaled>> ()", "id": "clang:d5f1ecd5d63d7498b36eed002cf14f287dc5fc0352270e38926889b898f17fd1", "owner": {"column": 39, "file": "src/util/process.cc", "line": 120, "offset": 4066}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f84cc91f3ace9ae8b7bc4dfc9f5966d9f8e2eb6a36fc68e2327976c62ff03b44"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt child_exit_status_future(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures child_exit_status_future(self, result)
 //@ throws true
 //@ modifies self
 type_23f23e41a1976e68 contract_d5f1ecd5d63d7498b36e(type_bc055ffeb7c1f4ef& self);
@@ -310,9 +310,9 @@ type_23f23e41a1976e68 contract_d5f1ecd5d63d7498b36e(type_bc055ffeb7c1f4ef& self)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::temporary_buffer<char>)", "id": "clang:dc95d77e7a66f5a76bdaf351d120b57a17472681ffb1b9cfbf92aff71df10c4d", "owner": {"column": 14, "file": "src/util/process.cc", "line": 71, "offset": 2396}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt pipe_buffer_written_future(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures pipe_buffer_written_future(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_dc95d77e7a66f5a76bda(type_ad81d8f13b3804fb& self, type_5d82556cecb7d450 buf);
@@ -320,10 +320,10 @@ type_985ccee9f848aaa0 contract_dc95d77e7a66f5a76bda(type_ad81d8f13b3804fb& self,
 //@ target seastar::(anonymous)::pipe_data_sink_impl::pipe_data_sink_impl(seastar::file_desc &&)
 //@ bind {"canonical_signature": "void (seastar::file_desc &&)", "id": "clang:def557def68be19eaaa0e8619a38f72affb73adbefbd5633543e5a5ed65be087", "owner": {"column": 14, "file": "src/util/process.cc", "line": 63, "offset": 2079}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(self) -> bool
-//@ antt state_well_formed(self) -> bool
-//@ requires os_process_syscall_219(self)
-//@ ensures state_well_formed(self)
+//@ antt os_process_syscall_219() -> bool
+//@ antt pipe_sink_initialized(self) -> bool
+//@ requires os_process_syscall_219()
+//@ ensures pipe_sink_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -332,10 +332,10 @@ void contract_def557def68be19eaaa0(type_ad81d8f13b3804fb& self, type_949927527ed
 //@ target seastar::(anonymous)::pipe_data_sink_impl::from_fd(seastar::file_desc &&)
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::(anonymous namespace)::pipe_data_sink_impl> (seastar::file_desc &&)", "id": "clang:f00b940d04ae8fc890ce7a064dfb351fb511e68111163909dd1f872a3942a2e3", "owner": {"column": 17, "file": "src/util/process.cc", "line": 67, "offset": 2273}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt os_process_syscall_219(fd) -> bool
-//@ antt postcondition_holds(fd, result) -> bool
-//@ requires os_process_syscall_219(fd)
-//@ ensures postcondition_holds(fd, result)
+//@ antt os_process_syscall_219() -> bool
+//@ antt pipe_impl_created_from_fd(fd, result) -> bool
+//@ requires os_process_syscall_219()
+//@ ensures pipe_impl_created_from_fd(fd, result)
 //@ throws true
 //@ modifies fd
 type_737295d9438cb1ca contract_f00b940d04ae8fc890ce(type_949927527edc7373 fd);
@@ -344,9 +344,9 @@ type_737295d9438cb1ca contract_f00b940d04ae8fc890ce(type_949927527edc7373 fd);
 //@ bind {"canonical_signature": "seastar::future<> (seastar::temporary_buffer<char> &&) const", "id": "clang:fbaa914a1d0ae1223748116b92a072d2b90ba096910928b2b737eb33f50b1471", "owner": {"column": 51, "file": "src/util/process.cc", "line": 87, "offset": 3102}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e6e38008369e381b266a8c63c5d97131643b99d13c47905ac57a1c5b74b08f63", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6f52b9bbb24d6637f07e8d2b72d1f5bcb8b83f18ee3d33aa7a4267db03c40d49"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_process_syscall_219(self) -> bool
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt process_async_continuation_scheduled(self, result) -> bool
 //@ requires os_process_syscall_219(self)
-//@ ensures postcondition_holds(self, result)
+//@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies buf
 type_985ccee9f848aaa0 contract_fbaa914a1d0ae1223748(const type_ad715ad810a25000& self, type_7e2f108a392dad42 buf);

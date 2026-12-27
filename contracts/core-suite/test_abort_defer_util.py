@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -232,18 +233,19 @@ class _CheckedAbortSource:
 class _CheckedDeferredAction:
     """Contract-checked model of seastar::deferred_action<Func> (include/seastar/util/defer.hh)."""
 
-    def __init__(self, func, *, callback_contract_217=True):
+    def __init__(self, func, *, callback_contract_217=True, _shared_runs=None):
         if not callback_contract_217:
             raise ContractViolationError("defer requires explicit #217 callback contract")
         self._func = func
         self._cancelled = False
         self._destroyed = False
+        self._shared_runs = _shared_runs if _shared_runs is not None else [0]
 
     def cancel(self):
         self._cancelled = True
 
     def move_to(self, *, broken_leave_source_active=False):
-        dest = _CheckedDeferredAction(self._func)
+        dest = _CheckedDeferredAction(self._func, _shared_runs=self._shared_runs)
         dest._cancelled = self._cancelled
         if not broken_leave_source_active:
             self._cancelled = True
@@ -253,13 +255,24 @@ class _CheckedDeferredAction:
         if self._destroyed:
             raise ContractViolationError("double destruction of deferred_action")
         self._destroyed = True
+        should_run = not self._cancelled
+        ran = False
         if broken_ignore_cancel:
             self._func()
-            return
-        if not self._cancelled:
-            if broken_drop_action:
-                return
+            self._shared_runs[0] += 1
+            ran = True
+        elif should_run and not broken_drop_action:
             self._func()
+            self._shared_runs[0] += 1
+            ran = True
+
+        # Enforce deferred_action::~deferred_action postconditions fail-closed:
+        if should_run and not ran:
+            raise ContractViolationError("postcondition violated: active deferred_action dropped execution on scope exit/unwind")
+        if not should_run and ran:
+            raise ContractViolationError("postcondition violated: cancelled deferred_action executed on destruction")
+        if self._shared_runs[0] > 1:
+            raise ContractViolationError("postcondition violated: deferred_action executed more than once across move")
 
 
 class _CheckedOptimizedOptional:
@@ -448,11 +461,18 @@ class _CheckedAllocFailureInjector:
     def run_with_callback(self, callback, to_run, *, broken_no_restore_on_throw=False):
         prev = self._on_alloc_failure
         self._on_alloc_failure = callback
+        caught = None
         try:
             to_run()
+        except Exception as exc:
+            caught = exc
         finally:
             if not broken_no_restore_on_throw:
                 self._on_alloc_failure = prev
+            if self._on_alloc_failure is not prev:
+                raise ContractViolationError("postcondition violated: run_with_callback failed to restore previous callback on exit")
+        if caught is not None:
+            raise caught
 
 
 # ---------------------------------------------------------------------------
@@ -509,6 +529,68 @@ class SidecarReadinessAndBoundaryTests(unittest.TestCase):
         )
         self.assertEqual(util_ready, 688)
         self.assertEqual(total_ready, 734)
+
+    def test_no_boilerplate_placeholders_no_dtor_throws_no_ctor_self_requires(self):
+        forbidden = ("postcondition_holds", "state_well_formed", "result_well_formed", "_post(")
+        for path in self._scope_sidecars():
+            rel = path.relative_to(ROOT).as_posix()
+            text = path.read_text(encoding="utf-8")
+            for marker in forbidden:
+                self.assertNotIn(marker, text, f"forbidden boilerplate {marker!r} in {rel}")
+            for block in parse_sidecar_blocks(path):
+                keys = {}
+                for ann in block["annotations"]:
+                    k, _, v = ann["text"].partition(" ")
+                    keys.setdefault(k, []).append(v)
+                if "type" in keys:
+                    continue
+                target = keys["target"][0]
+                fname = target.split("(", 1)[0]
+                if "::~" in fname:
+                    self.assertNotIn(
+                        "true",
+                        keys.get("throws", []),
+                        f"destructor must not declare throws true: {rel} {target}",
+                    )
+                parts = fname.split("::")
+                is_ctor = (
+                    len(parts) >= 2
+                    and parts[-1].split("<", 1)[0] == parts[-2].split("<", 1)[0]
+                    and not parts[-1].startswith("~")
+                )
+                if is_ctor:
+                    for req in keys.get("requires", []):
+                        self.assertIsNone(
+                            re.search(r"\bself\b", req),
+                            f"constructor must not require predicate on uninitialized self: {rel} {target} -> {req}",
+                        )
+
+        # Spot-check specific review soundness regressions:
+        assert_txt = (ROOT / "src/util/assert.cc.contracts.hpp").read_text(encoding="utf-8")
+        self.assertIn("//@ ensures false", assert_txt)
+        self.assertIn("//@ throws false", assert_txt)
+        self.assertNotIn("callback_contract_217", assert_txt)
+
+        log_cc_txt = (ROOT / "src/util/log.cc.contracts.hpp").read_text(encoding="utf-8")
+        self.assertIn("callback_contract_217(consume_key_value)", log_cc_txt)
+        self.assertNotIn("callback_contract_217(v)", log_cc_txt)
+
+        tuple_txt = (ROOT / "include/seastar/util/tuple_utils.hh.contracts.hpp").read_text(encoding="utf-8")
+        self.assertNotIn("callback_contract_217(t)", tuple_txt)
+
+        abort_txt = ABORT_SOURCE_SIDECAR.read_text(encoding="utf-8")
+        self.assertIn("self.abort_requested() || non_empty_ex(ex)", abort_txt)
+        self.assertIn("self.abort_requested() || disengaged_or_non_empty_ex(ex)", abort_txt)
+        self.assertIn("!same_object(self, arg0) ==> subscriptions_empty(arg0)", abort_txt)
+
+        bitset_txt = BITSET_ITER_SIDECAR.read_text(encoding="utf-8")
+        self.assertEqual(bitset_txt.count("//@ requires 0 <= offset && offset <= 64"), 3)
+
+        crit_txt = (ROOT / "include/seastar/util/critical_alloc_section.hh.contracts.hpp").read_text(encoding="utf-8")
+        self.assertIn("critical_alloc_depth() == old(critical_alloc_depth()) + 1", crit_txt)
+        self.assertIn("critical_alloc_depth() == old(critical_alloc_depth()) - 1", crit_txt)
+        self.assertIn("result == (critical_alloc_depth() > 0)", crit_txt)
+        self.assertNotIn("//@ throws true", crit_txt)
 
     def test_explicit_217_callback_and_219_os_boundaries_present_in_sidecars_and_docs(self):
         abort_txt = ABORT_SOURCE_SIDECAR.read_text(encoding="utf-8")
@@ -747,35 +829,29 @@ class DeferVerificationTests(unittest.TestCase):
         self.assertEqual(unwound[0], 1)
 
     def test_negative_defer_double_execution_dropped_unwind_and_missed_cancel_fail_closed(self):
-        # 1. Broken move leaving source active causes double execution -> rejected!
+        # 1. Broken move leaving source active causes double execution -> fails closed with ContractViolationError!
         runs = [0]
         src = _CheckedDeferredAction(lambda: runs.__setitem__(0, runs[0] + 1))
         dst = src.move_to(broken_leave_source_active=True)
         src.destroy()
-        dst.destroy()
-        with self.assertRaises(AssertionError):
-            self.assertEqual(runs[0], 1)  # Must NOT pass single-execution obligation (runs == 2)
-        self.assertEqual(runs[0], 2)
+        with self.assertRaisesRegex(ContractViolationError, "executed more than once"):
+            dst.destroy()
 
-        # 2. Dropped unwind execution fails single-execution postcondition!
+        # 2. Dropped unwind execution fails closed with ContractViolationError!
         unwound = [0]
         du = _CheckedDeferredAction(lambda: unwound.__setitem__(0, unwound[0] + 1))
-        try:
-            raise ValueError("unwind_err")
-        except ValueError:
-            du.destroy(broken_drop_action=True)
-        with self.assertRaises(AssertionError):
-            self.assertEqual(unwound[0], 1)
-        self.assertEqual(unwound[0], 0)
+        with self.assertRaisesRegex(ContractViolationError, "dropped execution"):
+            try:
+                raise ValueError("unwind_err")
+            except ValueError:
+                du.destroy(broken_drop_action=True)
 
-        # 3. Executing after cancel() (missed cancel) fails cancellation postcondition!
+        # 3. Executing after cancel() (missed cancel) fails closed with ContractViolationError!
         cancelled_runs = [0]
         dc = _CheckedDeferredAction(lambda: cancelled_runs.__setitem__(0, cancelled_runs[0] + 1))
         dc.cancel()
-        dc.destroy(broken_ignore_cancel=True)
-        with self.assertRaises(AssertionError):
-            self.assertEqual(cancelled_runs[0], 0)
-        self.assertEqual(cancelled_runs[0], 1)
+        with self.assertRaisesRegex(ContractViolationError, "cancelled deferred_action executed"):
+            dc.destroy(broken_ignore_cancel=True)
 
         # 4. Missing #217 callback contract fails closed.
         with self.assertRaisesRegex(ContractViolationError, "#217"):
@@ -902,15 +978,14 @@ class UtilPrimitivesVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ContractViolationError, "overflow"):
             inj.fail_after(inj.UINT64_MAX)
 
-        # Negative control 3: broken run_with_callback leaking custom callback on throw is caught.
+        # Negative control 3: broken run_with_callback leaking custom callback on throw fails closed with ContractViolationError.
         custom_cb = lambda: custom_hits.append(2)
-        with self.assertRaisesRegex(RuntimeError, "leak"):
+        with self.assertRaisesRegex(ContractViolationError, "failed to restore previous callback"):
             inj.run_with_callback(
                 custom_cb,
                 lambda: (_ for _ in ()).throw(RuntimeError("leak")),
                 broken_no_restore_on_throw=True,
             )
-        self.assertIsNot(inj._on_alloc_failure, inj._default_fail)
 
 
 @unittest.skipUnless(HAS_LIFETIME_191, "requires cpp-contracts #191 lifetime IR modules")

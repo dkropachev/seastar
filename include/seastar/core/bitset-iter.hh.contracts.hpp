@@ -38,9 +38,11 @@ int contract_03c5c0267a3f18f44f01(const type_ceed627574007c62& self) noexcept;
 //@ target seastar::bitsets::set_iterator::set_iterator<N>() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:062639ebb41c62a6ecb7bb5ff14f0955dfabf7b00d72e250447d435bb206f87f", "owner": {"column": 5, "file": "include/seastar/core/bitset-iter.hh", "line": 145, "offset": 3421}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8d7fd171ff463c8da14a5a9cf10e0b2736748da06a4ca49487089604f92917be", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "e3d6e0a8620db29ea8967c2d993b285bab24a71e22eeb0e026acf6f6f3a9925a"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "set_iterator<N>", "kind": "ClassTemplate", "name": "set_iterator", "usr": "c:@N@seastar@N@bitsets@ST>1#Nl@set_iterator"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt state_well_formed(self) -> bool
+//@ antt valid_iter_state(self) -> bool
+//@ antt index_is_zero(self) -> bool
 //@ requires true
-//@ ensures state_well_formed(self)
+//@ ensures valid_iter_state(self)
+//@ ensures index_is_zero(self)
 //@ throws false
 //@ modifies self
 void contract_062639ebb41c62a6ecb7(type_ceed627574007c62& self) noexcept;
@@ -156,9 +158,11 @@ type_1ccd4ff48d738a8a contract_8135396dc1662b79ee54(type_e632b7095b0bf32c value)
 //@ target seastar::bitsets::set_iterator::set_iterator<N>(std::bitset<value-parameter-0-0>, int) noexcept
 //@ bind {"canonical_signature": "void (std::bitset<value-parameter-0-0>, int) noexcept", "id": "clang:86e46e61131f47c63ee21dc41cf0b342645bfdf26b7ce60b6458345fab2098fc", "owner": {"column": 5, "file": "include/seastar/core/bitset-iter.hh", "line": 150, "offset": 3498}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8d7fd171ff463c8da14a5a9cf10e0b2736748da06a4ca49487089604f92917be", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "e3d6e0a8620db29ea8967c2d993b285bab24a71e22eeb0e026acf6f6f3a9925a"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "set_iterator<N>", "kind": "ClassTemplate", "name": "set_iterator", "usr": "c:@N@seastar@N@bitsets@ST>1#Nl@set_iterator"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt state_well_formed(self) -> bool
-//@ requires true
-//@ ensures state_well_formed(self)
+//@ antt valid_iter_state(self) -> bool
+//@ antt initialized_from_bitset(self, bitset, offset) -> bool
+//@ requires 0 <= offset && offset <= 64
+//@ ensures valid_iter_state(self)
+//@ ensures initialized_from_bitset(self, bitset, offset)
 //@ throws false
 //@ modifies self
 void contract_86e46e61131f47c63ee2(type_ceed627574007c62& self, type_debdc8a7bd0b2fb7 bitset, int offset) noexcept;
@@ -252,9 +256,11 @@ type_e9c5cc3778204261 contract_d5d9585511ea19e7740e(type_ceed627574007c62& self,
 //@ target seastar::bitsets::set_range::set_range<N>(std::bitset<value-parameter-0-0>, int) noexcept
 //@ bind {"canonical_signature": "void (std::bitset<value-parameter-0-0>, int) noexcept", "id": "clang:e67502ebddba5e40e006a1bdb246c19381b33147bd925b64ccbf91204834bed2", "owner": {"column": 15, "file": "include/seastar/core/bitset-iter.hh", "line": 198, "offset": 4460}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "8d7fd171ff463c8da14a5a9cf10e0b2736748da06a4ca49487089604f92917be", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "e3d6e0a8620db29ea8967c2d993b285bab24a71e22eeb0e026acf6f6f3a9925a"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "set_range<N>", "kind": "ClassTemplate", "name": "set_range", "usr": "c:@N@seastar@N@bitsets@ST>1#Nl@set_range"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt state_well_formed(self) -> bool
-//@ requires true
-//@ ensures state_well_formed(self)
+//@ antt valid_range(self) -> bool
+//@ antt range_bounds(self, bitset, offset) -> bool
+//@ requires 0 <= offset && offset <= 64
+//@ ensures valid_range(self)
+//@ ensures range_bounds(self, bitset, offset)
 //@ throws false
 //@ modifies self
 void contract_e67502ebddba5e40e006(type_9b91603d00598ca0& self, type_debdc8a7bd0b2fb7 bitset, int offset) noexcept;

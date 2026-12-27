@@ -18,19 +18,20 @@ struct record_3bb52fddd134a9b7c083;
 //@ target seastar::internal::array_map::at(unsigned long)
 //@ bind {"canonical_signature": "type-parameter-0-0 &(unsigned long)", "id": "clang:480648044e62589fbb2fabae6c6d1895b9f9252274378bc99766d8ebe9f78ec3", "owner": {"column": 12, "file": "include/seastar/util/internal/array_map.hh", "line": 47, "offset": 1366}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cf172754ef99d6503d0c2fd43aede7be21ad2275ea15ef30ee189b1c0386e23a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3836bc7a280519365164c924196841243f7fcee6c817b5bf8311f90dc39f3f26"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "array_map<Value, Max>", "kind": "ClassTemplate", "name": "array_map", "usr": "c:@N@seastar@N@internal@ST>2#T#Nl@array_map"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt postcondition_holds(self, result) -> bool
+//@ antt key_in_bounds(self, key) -> bool
+//@ antt array_map_entry_returned(self, result) -> bool
 //@ requires true
-//@ ensures postcondition_holds(self, result)
+//@ ensures array_map_entry_returned(self, result)
 //@ throws true
-//@ modifies self
+//@ modifies nothing
 type_05d90d639ce2e00b contract_480648044e62589fbb2f(type_5a60d458694087d7& self, type_1ccd4ff48d738a8a key);
 
 //@ target seastar::internal::array_map::array_map<Value, Max>(std::initializer_list<std::pair<unsigned long, type-parameter-0-0>>)
 //@ bind {"canonical_signature": "void (std::initializer_list<std::pair<unsigned long, type-parameter-0-0>>)", "id": "clang:7564ac5969c07794e8f8e76e5afbe9e6eba7ad9407c6ccf9f38875b5217d34bd", "owner": {"column": 5, "file": "include/seastar/util/internal/array_map.hh", "line": 39, "offset": 1089}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cf172754ef99d6503d0c2fd43aede7be21ad2275ea15ef30ee189b1c0386e23a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3836bc7a280519365164c924196841243f7fcee6c817b5bf8311f90dc39f3f26"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "array_map<Value, Max>", "kind": "ClassTemplate", "name": "array_map", "usr": "c:@N@seastar@N@internal@ST>2#T#Nl@array_map"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt state_well_formed(self) -> bool
+//@ antt array_map_populated(self) -> bool
 //@ requires true
-//@ ensures state_well_formed(self)
+//@ ensures array_map_populated(self)
 //@ throws true
 //@ modifies self
 void contract_7564ac5969c07794e8f8(type_5a60d458694087d7& self, type_99aee6cc7a13681e i);
@@ -38,9 +39,10 @@ void contract_7564ac5969c07794e8f8(type_5a60d458694087d7& self, type_99aee6cc7a1
 //@ target seastar::internal::array_map::operator[](unsigned long)
 //@ bind {"canonical_signature": "type-parameter-0-0 &(unsigned long)", "id": "clang:d323c8b600a0eff2653c76bfefb439bc97bbb81466cc30c1a4fd5b72b301e36f", "owner": {"column": 12, "file": "include/seastar/util/internal/array_map.hh", "line": 44, "offset": 1245}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cf172754ef99d6503d0c2fd43aede7be21ad2275ea15ef30ee189b1c0386e23a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3836bc7a280519365164c924196841243f7fcee6c817b5bf8311f90dc39f3f26"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "array_map<Value, Max>", "kind": "ClassTemplate", "name": "array_map", "usr": "c:@N@seastar@N@internal@ST>2#T#Nl@array_map"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt postcondition_holds(self, result) -> bool
-//@ requires true
-//@ ensures postcondition_holds(self, result)
+//@ antt key_in_bounds(self, key) -> bool
+//@ antt array_map_entry_returned(self, result) -> bool
+//@ requires key_in_bounds(self, key)
+//@ ensures array_map_entry_returned(self, result)
 //@ throws true
 //@ modifies nothing
 type_05d90d639ce2e00b contract_d323c8b600a0eff2653c(type_5a60d458694087d7& self, type_1ccd4ff48d738a8a key);
@@ -49,9 +51,10 @@ type_05d90d639ce2e00b contract_d323c8b600a0eff2653c(type_5a60d458694087d7& self,
 //@ bind {"canonical_signature": "const type-parameter-0-0 &(unsigned long) const", "id": "clang:ed43b7f08297da415f49bf6431c5f8b9c0979a6c331292b85c0d567c0e67f7f0", "owner": {"column": 18, "file": "include/seastar/util/internal/array_map.hh", "line": 45, "offset": 1305}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cf172754ef99d6503d0c2fd43aede7be21ad2275ea15ef30ee189b1c0386e23a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3836bc7a280519365164c924196841243f7fcee6c817b5bf8311f90dc39f3f26"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "array_map<Value, Max>", "kind": "ClassTemplate", "name": "array_map", "usr": "c:@N@seastar@N@internal@ST>2#T#Nl@array_map"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt postcondition_holds(self, result) -> bool
-//@ requires true
-//@ ensures postcondition_holds(self, result)
+//@ antt key_in_bounds(self, key) -> bool
+//@ antt array_map_entry_returned(self, result) -> bool
+//@ requires key_in_bounds(self, key)
+//@ ensures array_map_entry_returned(self, result)
 //@ throws true
 //@ modifies nothing
 type_76bac9871fdda82c contract_ed43b7f08297da415f49(const type_5a60d458694087d7& self, type_1ccd4ff48d738a8a key);
