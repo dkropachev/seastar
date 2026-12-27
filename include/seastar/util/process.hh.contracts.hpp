@@ -20,6 +20,11 @@ struct record_bd154ac284340ea31bff;
 
 //@ target seastar::process::pid() const
 //@ bind {"canonical_signature": "int () const", "id": "clang:140c95c2adbb12c729fa9fa5e32e74d10373e7791651f8a26d21811dfc3ba5c8", "owner": {"column": 11, "file": "include/seastar/util/process.hh", "line": 69, "offset": 2435}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f366616c7b807e83fbd77278c835cea28951784b23f391c8af538d6ef72eeb7c", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "bfe5608172ad8b735bcfea98ca651abc87301a9904d1bb06664a0bfd224e780c"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ pure
+//@ requires true
+//@ ensures result == self._pid
+//@ throws false
+//@ modifies nothing
 type_0ec70da439cabded contract_140c95c2adbb12c729fa(const type_bc055ffeb7c1f4ef& self);
 }
