@@ -65,15 +65,25 @@ Incremental selection is strictly conservative (handled by
      targets in that file (`sidecar_preamble_sha256`).
    - Editing a Seastar `.hh` or `.cc` source file invalidates all targets owned by that file
      (`source_file_sha256`).
-3. **Transitive Reverse-Dependency Widening:**
-   - **Intra-header widening:** targets referencing `self.<method>()` in contract clauses
-     (e.g., 12 `seastar::gate` methods referencing `self.is_closed()`) are transitively
-     re-selected when the referenced method changes.
-   - **Cross-header widening:** derived from the real Seastar `#include` DAG:
-     - `abort_source.hh` -> `semaphore.hh`, `condition-variable.hh`, `sharded.hh`
-     - `scheduling.hh` -> `future.hh` -> `gate.hh`, `semaphore.hh`, `condition-variable.hh`, `sharded.hh`
-     - `semaphore.hh` -> `condition-variable.hh`, `sharded.hh`
-     - Companion `.cc` files -> their respective `.hh` headers
+3. **Transitive Reverse-Dependency & Transitive Header Widening:**
+   - **Intra-header widening:** combines contract-clause receiver method calls (`obj.method()`),
+     brace-balanced C++ source body call scanning from `owner.offset`, and conservative
+     domain-class widening for same-header free functions/combinators (e.g., editing
+     `seastar::gate::enter()` conservatively re-selects all 4 `with_gate` / `try_with_gate` /
+     `invoke_func_with_gate` targets), lambdas, nested classes (`gate::holder`), and derived
+     classes (`named_gate`).
+   - **Cross-header selected sidecar widening:** every dependent unit folds the exact
+     `(source_sha256, sidecar_sha256)` of all transitively included selected headers into
+     `dependency_fingerprint`, so editing ANY target in an included header (including non-anchor
+     targets such as `seastar::abort_source::request_abort()`) conservatively invalidates all
+     dependent headers (`semaphore.hh`, `condition-variable.hh`, `sharded.hh`) while preserving
+     cache hits on unaffected headers (`gate.hh`, `future.hh`, `scheduling.hh`).
+   - **All transitive non-selected Seastar headers (56+ headers):** recursively traces both
+     `#include <seastar/...>` and relative `#include "..."` directives (rejecting symlinks and
+     path escapes), folds every reachable header's SHA-256 into `dependency_fingerprint`, and
+     pins all transitive headers inside `seastar-manifest.json` and `artifacts/`. Mutating any
+     transitive header (e.g., `include/seastar/net/unix_address.hh`) invalidates dependent targets
+     and fails replay verification closed.
    - **Modular summary reuse is OFF by default (`allow_modular_summary_reuse=False`):**
      affected callers are conservatively re-verified across callee changes unless an explicit
      checked call-composition theorem receipt is provided and verified.
@@ -101,14 +111,22 @@ by `replay_seastar_bundle` (also exposed via `python3 contracts/ci/incremental_p
 ### Independent Verification Phases (Never Trusting Cached Verdicts)
 1. **Structural & Pinned Artifact Integrity (Fail-Closed):**
    - Rejects any symlinked bundle directory, manifest, `replay-bundle.json`, or artifact file.
+   - Enforces strict integer `schema_version` (`type(...) is int`, rejecting `bool`), positive
+     integer `max_targets_per_file`, exact `replay_bundle_file == "replay-bundle.json"`, and
+     manifest/bundle `strategy` and `proof_scope` agreement.
    - Verifies `manifest_sha256`, `replay_bundle_file_sha256`, `replay_bundle_sha256`, and
-     every bundled source, sidecar, and `#219` boundary registry SHA-256.
-   - When `--source-root` is passed, re-hashes live Seastar `.hh`, `.contracts.hpp`, and
-     `contracts/boundaries/impossible-and-trusted.json` files to detect any live drift.
-   - When `--toolkit` is passed, verifies `toolchain.lock.json` and `cpp_contracts/incremental/*.py`
-     digests match the manifest.
-   - Enforces strict stage separation (`validate_stage_separation`), rejecting forged
-     `progress.discharged_by_safety=True` or `ready -> proved` conflation even if digests were re-signed.
+     every bundled source, sidecar, transitive non-selected header (`transitive_headers`), and
+     `#219` boundary registry SHA-256.
+   - When `--source-root` is passed, re-hashes live Seastar `.hh`, `.contracts.hpp`, all pinned
+     transitive headers, and `contracts/boundaries/impossible-and-trusted.json` to detect any drift.
+   - Verifies `manifest["toolkit"]` unconditionally against `replay-bundle.json` toolchain identity
+     AND against the active toolkit (`toolchain.lock.json` and `cpp_contracts/incremental/*.py`)
+     whenever a toolkit is passed or discoverable.
+   - Enforces strict stage separation (`validate_stage_separation`), requiring checked
+     `source_contract`, `source_contract_kernel`, `ir_to_rattle_mir`, and `backend_action_graph`
+     receipts for any passing verdict, rejecting empty proved/conditional target sets, and
+     rejecting forged `progress.discharged_by_safety=True` or `ready -> proved` conflation even
+     if digests were re-signed.
 2. **Phase 1 — Source Correspondence (`verify_replay_bundle`):**
    Re-extracts fresh inputs from the pinned artifacts (or live source tree) and checks profile
    configurations, source/contract/IR/dependency fingerprints, `source_receipt`, dependency edges,
@@ -129,14 +147,15 @@ profile `c++23-dev`, strategy `async`, `proof_scope="source-contracts"`, `max_wo
 
 | Scenario | Scope | Targets | Hits | Misses (Re-verified) | Hit Rate | Elapsed (ms) | Peak RSS (KiB) | Clean Equivalence |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Cold clean pass | 7 core headers | 559 | 0 | 559 | 0.00% | 348.288 | 39,804 | baseline |
-| Warm no-change pass | 7 core headers | 559 | 559 | 0 | 100.00% | 222.749 | 49,476 | `equivalent` |
-| Single-target edit (`gate::try_enter`) | 7 core headers | 559 | 558 | 1 | 99.82% | 227.469 | 59,756 | `equivalent` |
-| Intra-header widening (`gate::is_closed` edit) | 7 core headers | 559 | 546 | 13 | 97.67% | 216.300 | 59,716 | `equivalent` |
-| Cross-header widening (`abort_source.hh` edit) | 7 core headers | 559 | 311 | 248 | 55.64% | 265.579 | 67,140 | `equivalent` |
-| Cold clean pass (with 4 `.cc` companions) | 11 core files | 623 | 0 | 623 | 0.00% | 407.409 | 67,692 | baseline |
-| Warm no-change pass (with 4 `.cc` companions) | 11 core files | 623 | 623 | 0 | 100.00% | 268.794 | 68,716 | `equivalent` |
-| Single-target edit (with 4 `.cc` companions) | 11 core files | 623 | 622 | 1 | 99.84% | 268.583 | 68,716 | `equivalent` |
+| Cold clean pass | 7 core headers (+56 transitive) | 559 | 0 | 559 | 0.00% | 502.116 | 47,476 | baseline |
+| Warm no-change pass | 7 core headers (+56 transitive) | 559 | 559 | 0 | 100.00% | 352.439 | 59,276 | `equivalent` |
+| Intra-header widening (`gate::enter` -> 4/4 `with_gate` + callers) | 7 core headers (+56 transitive) | 559 | 537 | 22 | 96.06% | 398.692 | 72,012 | `equivalent` |
+| Intra-header widening (`gate::is_closed` edit) | 7 core headers (+56 transitive) | 559 | 524 | 35 | 93.74% | 389.726 | 72,332 | `equivalent` |
+| Cross-header non-anchor edit (`abort_source::request_abort`) | 7 core headers (+56 transitive) | 559 | 320 | 239 | 57.25% | 421.210 | 80,468 | `equivalent` |
+| Transitive non-selected header edit (`unix_address.hh`) | 7 core headers (+56 transitive) | 559 | 436 | 123 | 78.00% | 399.834 | 83,456 | `equivalent` |
+| Cold clean pass (with 4 `.cc` companions) | 11 core files | 623 | 0 | 623 | 0.00% | 649.376 | 81,036 | baseline |
+| Warm no-change pass (with 4 `.cc` companions) | 11 core files | 623 | 623 | 0 | 100.00% | 497.403 | 84,748 | `equivalent` |
+| Intra-header widening (`gate::is_closed`, with 4 `.cc` companions) | 11 core files | 623 | 561 | 62 | 90.05% | 515.797 | 84,748 | `equivalent` |
 
 ### Default CI Budget Thresholds (`SeastarBudgetThresholds`)
 

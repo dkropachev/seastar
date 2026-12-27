@@ -18,6 +18,7 @@ import json
 import math
 import os
 from pathlib import Path
+import posixpath
 import re
 import resource
 import shutil
@@ -66,11 +67,15 @@ VALID_ANNOTATION_STATUSES = frozenset({"ready", "pending"})
 VALID_PROOF_SCOPES = frozenset({"full", "source-contracts"})
 HEX64_RE = re.compile(r"[0-9a-f]{64}")
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s+[<"](seastar/[^>"]+)[>"]', re.MULTILINE)
+ANY_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+([<"])([^>"]+)[>"]', re.MULTILINE)
 BIND_RE = re.compile(r"^\s*//@\s+bind\s+(\{.*\})\s*$")
 TARGET_RE = re.compile(r"^\s*//@\s+target\s+(.+?)\s*$")
 STATUS_RE = re.compile(r"^\s*//@\s+status\s+(\S+)\s*$")
 CLAUSE_RE = re.compile(r"^\s*//@\s+(requires|ensures|throws|modifies|antt|ghost|invariant)\s+(.+?)\s*$")
 SELF_METHOD_CALL_RE = re.compile(r"\bself\.([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+DOT_METHOD_CALL_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\.([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+IDENT_CALL_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+CLASS_INHERIT_RE = re.compile(r"\b(?:class|struct)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*([^{;]+)\{")
 
 
 class SeastarIncrementalError(ValueError):
@@ -123,9 +128,16 @@ def _ensure_regular_contained_file(root: Path, relpath: str, *, label: str) -> P
 
 def discover_toolkit(toolkit_root: Path | str | None = None) -> Path | None:
     """Locate the cpp-contracts toolkit checkout via explicit arg, env, or sys.path."""
-    candidates: list[Path] = []
     if toolkit_root is not None:
-        candidates.append(Path(toolkit_root))
+        explicit_path = Path(toolkit_root)
+        if (
+            explicit_path.is_dir()
+            and not explicit_path.is_symlink()
+            and (explicit_path / "cpp_contracts/__init__.py").is_file()
+        ):
+            return explicit_path.resolve()
+        return None
+    candidates: list[Path] = []
     explicit = os.environ.get("CPP_CONTRACTS_TOOLKIT")
     if explicit:
         candidates.append(Path(explicit))
@@ -226,6 +238,22 @@ class SeastarBudgetThresholds:
     min_warm_cache_hit_rate: float = 0.95
     min_incremental_cache_hit_rate: float = 0.50
     max_incremental_reverified_ratio: float = 0.50
+
+    def __post_init__(self) -> None:
+        for name in ("max_cold_elapsed_ms", "max_warm_elapsed_ms", "max_incremental_elapsed_ms"):
+            val = getattr(self, name)
+            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)) or float(val) < 0.0:
+                raise SeastarIncrementalError(f"threshold {name!r} must be a finite non-negative number, got {val!r}")
+        if type(self.max_peak_memory_kib) is not int or self.max_peak_memory_kib < 1:
+            raise SeastarIncrementalError(
+                f"threshold 'max_peak_memory_kib' must be a positive integer, got {self.max_peak_memory_kib!r}"
+            )
+        for name in ("min_warm_cache_hit_rate", "min_incremental_cache_hit_rate", "max_incremental_reverified_ratio"):
+            val = getattr(self, name)
+            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)) or not (0.0 <= float(val) <= 1.0):
+                raise SeastarIncrementalError(
+                    f"threshold {name!r} must be a finite ratio in [0.0, 1.0], got {val!r}"
+                )
 
 
 def _validate_positive_finite(name: str, value: Any) -> float:
@@ -439,6 +467,8 @@ def validate_stage_separation(report_or_bundle: dict[str, Any]) -> dict[str, Any
         errors.append("object lacks both 'verdicts' (replay bundle) and 'profiles' (verification report)")
 
     checked_targets = 0
+    any_conditional = False
+    any_assumptions = bool(report_or_bundle.get("external_assumptions"))
     for pt_key, row, check_data in rows:
         checked_targets += 1
         ann = row.get("annotation_status")
@@ -455,20 +485,48 @@ def validate_stage_separation(report_or_bundle: dict[str, Any]) -> dict[str, Any
         assumptions = row.get("assumptions")
         if assumptions is None and isinstance(row.get("binding"), dict):
             assumptions = row["binding"].get("external_assumptions", [])
+        if list(assumptions or ()):
+            any_assumptions = True
+        if outcome == "conditional":
+            any_conditional = True
         if outcome == "proved" and list(assumptions or ()):
             errors.append(f"{pt_key}: target with external assumptions {assumptions!r} cannot claim unconditional 'proved'")
-        if outcome in {"proved", "conditional"} and isinstance(check_data, dict):
-            mir = check_data.get("ir_to_rattle_mir") if isinstance(check_data.get("ir_to_rattle_mir"), dict) else {}
-            sck = (
-                check_data.get("source_contract_kernel")
-                if isinstance(check_data.get("source_contract_kernel"), dict)
-                else {}
-            )
-            if mir.get("status") != "checked" or sck.get("status") != "checked":
-                errors.append(f"{pt_key}: passing outcome {outcome!r} lacks checked kernel and MIR receipts")
+        if outcome in {"proved", "conditional"}:
+            if not isinstance(check_data, dict):
+                errors.append(f"{pt_key}: passing outcome {outcome!r} is missing required checks/kernel_logs receipts")
+            else:
+                sc = check_data.get("source_contract") if isinstance(check_data.get("source_contract"), dict) else {}
+                sck = (
+                    check_data.get("source_contract_kernel")
+                    if isinstance(check_data.get("source_contract_kernel"), dict)
+                    else {}
+                )
+                mir = check_data.get("ir_to_rattle_mir") if isinstance(check_data.get("ir_to_rattle_mir"), dict) else {}
+                bag = (
+                    check_data.get("backend_action_graph")
+                    if isinstance(check_data.get("backend_action_graph"), dict)
+                    else {}
+                )
+                sck_sha = sck.get("log_sha256")
+                if (
+                    sc.get("status") != "checked"
+                    or sck.get("status") != "checked"
+                    or not isinstance(sck_sha, str)
+                    or not HEX64_RE.fullmatch(sck_sha)
+                    or mir.get("status") != "checked"
+                    or bag.get("status") != "checked"
+                ):
+                    errors.append(
+                        f"{pt_key}: passing outcome {outcome!r} lacks checked source_contract, kernel, MIR, and action-graph receipts"
+                    )
         row_progress = row.get("progress")
         if isinstance(row_progress, dict) and row_progress.get("discharged_by_safety") is not False:
             errors.append(f"{pt_key}: per-target progress illegally claims discharged_by_safety!=False")
+
+    if checked_targets == 0 and report_status in {"proved", "conditional"}:
+        errors.append(f"empty target set cannot claim whole-suite passing status {report_status!r}")
+    if report_status == "proved" and (any_conditional or any_assumptions):
+        errors.append("whole-suite status 'proved' is invalid when any target is conditional or has external assumptions")
 
     return {
         "schema_version": 1,
@@ -594,6 +652,8 @@ def compute_toolkit_identity(toolkit_root: Path | str | None = None) -> dict[str
     """Pin the cpp-contracts toolchain lock and incremental verifier module digests."""
     tk = discover_toolkit(toolkit_root)
     if tk is None:
+        if toolkit_root is not None:
+            raise SeastarIncrementalError(f"explicit toolkit_root is missing, symlinked, or invalid: {toolkit_root}")
         return {
             "toolkit_present": False,
             "toolchain_lock_sha256": _canonical_digest({"mode": "standalone-no-toolkit"}),
@@ -742,30 +802,85 @@ def parse_seastar_sidecar(source_root: Path | str, source_relpath: str) -> dict[
     }
 
 
-def _trace_transitive_includes(
+def _candidate_exists_or_symlink(root: Path, relpath: str) -> bool:
+    """Return True if any path component is a symlink or the target exists under root."""
+    if not relpath or relpath.startswith("/") or "\\" in relpath:
+        return False
+    parts = Path(relpath).parts
+    if ".." in parts or Path(relpath).as_posix() != relpath:
+        return False
+    cur = root
+    for part in parts:
+        cur = cur / part
+        if cur.is_symlink():
+            return True
+    return cur.exists()
+
+
+def _resolve_include_candidates(source_root: Path, current_relpath: str, text: str) -> list[str]:
+    """Resolve all repository-contained ``#include`` targets (``<seastar/...>`` and relative ``"..."``)."""
+    candidates: list[str] = []
+    current_dir = posixpath.dirname(current_relpath)
+    for delim, raw_target in ANY_INCLUDE_RE.findall(text):
+        target = raw_target.strip()
+        if not target or "\\" in target:
+            continue
+        cand: str | None = None
+        if target.startswith("seastar/"):
+            norm = posixpath.normpath("include/" + target)
+            if norm.startswith("include/"):
+                cand = norm
+        elif delim == '"':
+            norm = posixpath.normpath(posixpath.join(current_dir, target))
+            if norm.startswith(("include/", "src/")):
+                cand = norm
+            elif norm.startswith("seastar/"):
+                cand = posixpath.normpath("include/" + norm)
+        if cand is not None and _candidate_exists_or_symlink(source_root, cand):
+            candidates.append(cand)
+    return candidates
+
+
+def _trace_all_transitive_includes(
     source_root: Path,
     source_relpath: str,
     selected_sources_set: set[str],
-) -> list[str]:
-    """Trace transitive ``#include <seastar/...>`` directives within the repository."""
+    header_cache: dict[str, dict[str, Any]],
+) -> tuple[list[str], list[str]]:
+    """Trace ALL repository-contained transitive Seastar headers and pin their SHA-256 digests.
+
+    Enforces ``_ensure_regular_contained_file`` on every reachable header so
+    symlinked or path-escaping headers fail closed.
+
+    Returns ``(selected_includes, all_transitive_headers)``.
+    """
     seen: set[str] = {source_relpath}
     stack: list[str] = [source_relpath]
     selected_deps: set[str] = set()
+    all_deps: set[str] = set()
+
     while stack:
         current = stack.pop()
-        path = source_root / current
-        if path.is_symlink() or not path.is_file():
-            continue
+        path = _ensure_regular_contained_file(source_root, current, label="transitive Seastar header")
         text = path.read_text(encoding="utf-8", errors="ignore")
-        for inc in INCLUDE_RE.findall(text):
-            candidate = "include/" + inc
+        for candidate in _resolve_include_candidates(source_root, current, text):
             if candidate in seen:
                 continue
             seen.add(candidate)
-            if candidate in selected_sources_set and candidate != source_relpath:
-                selected_deps.add(candidate)
+            cand_path = _ensure_regular_contained_file(source_root, candidate, label="transitive Seastar header")
+            if candidate not in header_cache:
+                raw = cand_path.read_bytes()
+                header_cache[candidate] = {
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                    "size_bytes": len(raw),
+                }
+            if candidate != source_relpath:
+                all_deps.add(candidate)
+                if candidate in selected_sources_set:
+                    selected_deps.add(candidate)
             stack.append(candidate)
-    return sorted(selected_deps)
+
+    return sorted(selected_deps), sorted(all_deps)
 
 
 def _method_short_name(qualified_name: str) -> str:
@@ -782,25 +897,127 @@ def _owner_class_prefix(qualified_name: str) -> str:
     return ""
 
 
+def _extract_cpp_body_slice(src_text: str, offset: int, *, max_scan: int = 16384) -> str:
+    """Extract the brace-balanced C++ function body starting near ``offset``."""
+    if offset < 0 or offset >= len(src_text):
+        return ""
+    end_limit = min(len(src_text), offset + max_scan)
+    i = offset
+    # Find opening '{' before a terminating ';' (declaration without inline body).
+    depth = 0
+    started = False
+    start_idx = offset
+    in_line_comment = False
+    in_block_comment = False
+    in_string = False
+    in_char = False
+    escape = False
+    while i < end_limit:
+        ch = src_text[i]
+        nxt = src_text[i + 1] if i + 1 < end_limit else ""
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+            i += 1
+            continue
+        if in_block_comment:
+            if ch == "*" and nxt == "/":
+                in_block_comment = False
+                i += 2
+                continue
+            i += 1
+            continue
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            i += 1
+            continue
+        if in_char:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == "'":
+                in_char = False
+            i += 1
+            continue
+        if ch == "/" and nxt == "/":
+            in_line_comment = True
+            i += 2
+            continue
+        if ch == "/" and nxt == "*":
+            in_block_comment = True
+            i += 2
+            continue
+        if ch == '"':
+            in_string = True
+            i += 1
+            continue
+        if ch == "'":
+            in_char = True
+            i += 1
+            continue
+        if not started:
+            if ch == ";":
+                return src_text[offset : i + 1]
+            if ch == "{":
+                started = True
+                start_idx = i
+                depth = 1
+        else:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return src_text[start_idx : i + 1]
+        i += 1
+    return src_text[offset:end_limit]
+
+
+def _extract_class_inheritance(src_text: str) -> dict[str, set[str]]:
+    """Map unqualified derived class name -> set of unqualified base class names in a header."""
+    inherits: dict[str, set[str]] = {}
+    for cls_name, base_clause in CLASS_INHERIT_RE.findall(src_text):
+        bases: set[str] = set()
+        for part in base_clause.split(","):
+            tokens = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", part)
+            filtered = [tok for tok in tokens if tok not in {"public", "private", "protected", "virtual", "seastar", "internal"}]
+            if filtered:
+                bases.add(filtered[-1])
+        if bases:
+            inherits.setdefault(cls_name, set()).update(bases)
+    return inherits
+
+
 def _build_target_dependencies(
+    source_root: Path,
     parsed_files: dict[str, dict[str, Any]],
-    transitive_includes: dict[str, list[str]],
+    transitive_selected_includes: dict[str, list[str]],
     selected_targets_by_file: dict[str, list[dict[str, Any]]],
     *,
     incomplete_closure_targets: set[str],
 ) -> dict[str, tuple[list[dict[str, Any]], bool]]:
-    """Derive deterministic internal dependency edges from Seastar headers and contract clauses.
+    """Derive deterministic, conservative internal dependency edges from Seastar headers and sidecars.
 
-    1. Cross-header dependencies: when file A transitively ``#include``s file B
-       (both in the selected set), targets in A depend on the primary anchor
-       target of B so edits to B conservatively widen to dependent targets in A.
-    2. Intra-header dependencies: when a target's contract clauses reference
-       ``self.<method>()`` on the same class prefix within the same header (e.g.,
-       ``seastar::gate::enter`` referencing ``self.is_closed()`` and
-       ``self.get_count()``), record the internal dependency edge.
+    1. Cross-header dependencies: when file A transitively ``#include``s selected
+       file B, targets in A depend on B's anchor target in the graph AND fold
+       B's full ``source_sha256`` + ``sidecar_sha256`` into ``dependency_fingerprint``
+       so editing ANY target in B (anchor or non-anchor) conservatively widens to A.
+    2. Intra-header dependencies:
+       a) Contract-clause method calls (``obj.method()``, including ``self.`` and
+          free-function parameter receivers like ``g.is_closed()``).
+       b) C++ source body call scanning (brace-balanced body from ``owner.offset``).
+       c) Conservative domain-class widening for same-header free functions,
+          combinators (e.g. ``with_gate``, ``try_with_gate``, ``invoke_func_with_gate``),
+          lambdas, nested classes (e.g. ``gate::holder`` -> ``gate``), and derived
+          classes (e.g. ``named_gate`` -> ``gate``).
     No internal dependency is ever marked ``used_as_axiom=True``.
     """
-    # Primary anchor target per file (deterministic first sorted target_id).
     anchor_by_file: dict[str, dict[str, Any]] = {}
     for relpath, tlist in selected_targets_by_file.items():
         if tlist:
@@ -808,47 +1025,119 @@ def _build_target_dependencies(
 
     result: dict[str, tuple[list[dict[str, Any]], bool]] = {}
     for relpath, tlist in selected_targets_by_file.items():
-        # Index same-file methods by (owner_class_prefix, short_name) for intra-header references.
-        by_class_method: dict[tuple[str, str], dict[str, Any]] = {}
-        for t in sorted(tlist, key=lambda x: x["target_id"]):
-            key = (_owner_class_prefix(t["qualified_name"]), _method_short_name(t["qualified_name"]))
-            by_class_method.setdefault(key, t)
+        src_path = _ensure_regular_contained_file(source_root, relpath, label="Seastar source")
+        src_text = src_path.read_text(encoding="utf-8", errors="ignore")
+        inheritance = _extract_class_inheritance(src_text)
 
-        included_files = transitive_includes.get(relpath, [])
+        # Index same-file methods by (owner_class_prefix, short_name) and by short_name.
+        by_class_method: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        by_short_name: dict[str, list[dict[str, Any]]] = {}
+        methods_by_class: dict[str, list[dict[str, Any]]] = {}
+        short_to_full_classes: dict[str, set[str]] = {}
+
+        for t in sorted(tlist, key=lambda x: x["target_id"]):
+            owner_cls = _owner_class_prefix(t["qualified_name"])
+            short_m = _method_short_name(t["qualified_name"])
+            by_class_method.setdefault((owner_cls, short_m), []).append(t)
+            if short_m and not short_m.startswith(("operator", "~")):
+                by_short_name.setdefault(short_m, []).append(t)
+            # Identify real domain classes (not bare namespace prefixes like seastar / seastar::internal,
+            # not anonymous lambdas, and not pure exception classes).
+            if (
+                owner_cls
+                and owner_cls not in {"seastar", "seastar::internal", "seastar::compat", "seastar::memory"}
+                and "(lambda at " not in owner_cls
+                and not owner_cls.endswith("_exception")
+            ):
+                methods_by_class.setdefault(owner_cls, []).append(t)
+                cls_short = owner_cls.rsplit("::", 1)[-1].split("<", 1)[0]
+                if cls_short:
+                    short_to_full_classes.setdefault(cls_short, set()).add(owner_cls)
+
+        def _add_dep(deps_map: dict[str, dict[str, Any]], caller_tid: str, callee: dict[str, Any]) -> None:
+            ctid = callee["target_id"]
+            if ctid == caller_tid:
+                return
+            deps_map[ctid] = {
+                "target_id": ctid,
+                "qualified_name": callee["qualified_name"],
+                "kind": "internal",
+                "status": "extracted",
+                "used_as_axiom": False,
+            }
+
+        included_files = transitive_selected_includes.get(relpath, [])
         for t in tlist:
             tid = t["target_id"]
+            qname = t["qualified_name"]
+            sig = str(t["bind"].get("canonical_signature", ""))
+            owner_cls = _owner_class_prefix(qname)
             deps_map: dict[str, dict[str, Any]] = {}
 
-            # 1. Real transitive #include cross-header dependencies.
+            # 1. Cross-header anchor edge for every transitively included selected header.
             for inc_file in included_files:
                 anchor = anchor_by_file.get(inc_file)
-                if anchor is not None and anchor["target_id"] != tid:
-                    deps_map[anchor["target_id"]] = {
-                        "target_id": anchor["target_id"],
-                        "qualified_name": anchor["qualified_name"],
-                        "kind": "internal",
-                        "status": "extracted",
-                        "used_as_axiom": False,
-                    }
+                if anchor is not None:
+                    _add_dep(deps_map, tid, anchor)
 
-            # 2. Real intra-header self.<method>() contract clause references.
-            owner_cls = _owner_class_prefix(t["qualified_name"])
-            if owner_cls:
-                clause_text = " ".join(
-                    item
-                    for bucket in ("requires", "ensures", "throws")
-                    for item in t["clauses"].get(bucket, ())
-                )
-                for called_method in sorted(set(SELF_METHOD_CALL_RE.findall(clause_text))):
-                    callee = by_class_method.get((owner_cls, called_method))
-                    if callee is not None and callee["target_id"] != tid:
-                        deps_map[callee["target_id"]] = {
-                            "target_id": callee["target_id"],
-                            "qualified_name": callee["qualified_name"],
-                            "kind": "internal",
-                            "status": "extracted",
-                            "used_as_axiom": False,
-                        }
+            # 2a. Intra-header contract clause method references (self.m(), g.m(), etc.).
+            clause_text = " ".join(
+                item
+                for bucket in ("requires", "ensures", "throws")
+                for item in t["clauses"].get(bucket, ())
+            )
+            for called_method in sorted(set(DOT_METHOD_CALL_RE.findall(clause_text))):
+                matched = by_class_method.get((owner_cls, called_method), [])
+                if not matched:
+                    matched = by_short_name.get(called_method, [])
+                for callee in matched:
+                    _add_dep(deps_map, tid, callee)
+
+            # 2b. Intra-header C++ source body call scanning.
+            body_slice = _extract_cpp_body_slice(src_text, int(t["owner"].get("offset", 0)))
+            if body_slice:
+                for ident in sorted(set(IDENT_CALL_RE.findall(body_slice))):
+                    if ident in {"if", "for", "while", "switch", "return", "sizeof", "alignof", "decltype", "static_assert"}:
+                        continue
+                    matched = by_class_method.get((owner_cls, ident), [])
+                    if not matched:
+                        matched = by_short_name.get(ident, [])
+                    # Keep precision reasonable: avoid linking generic names with >8 unrelated overloads
+                    # unless they belong to the same owner class.
+                    if len(matched) <= 8 or by_class_method.get((owner_cls, ident)):
+                        for callee in matched:
+                            _add_dep(deps_map, tid, callee)
+
+            # 2c. Conservative intra-header domain-class widening for free functions,
+            # combinators, lambdas, nested classes, and derived classes in the same header.
+            is_free_or_lambda = (
+                owner_cls in {"", "seastar", "seastar::internal", "seastar::compat", "seastar::memory"}
+                or "(lambda at " in qname
+            )
+            referenced_classes: set[str] = set()
+            if is_free_or_lambda:
+                searchable = f"{qname} {sig} {clause_text}"
+                for cls_short, full_classes in short_to_full_classes.items():
+                    # Match either whole identifier or snake_case suffix like with_gate / invoke_func_with_gate.
+                    if re.search(rf"(?:^|[^A-Za-z0-9]){re.escape(cls_short)}(?:$|[^A-Za-z0-9])", searchable) or (
+                        f"_{cls_short}" in searchable.lower()
+                    ):
+                        referenced_classes.update(full_classes)
+            else:
+                # Nested class (e.g. seastar::gate::holder -> seastar::gate)
+                parts = owner_cls.split("::")
+                for depth_i in range(2, len(parts)):
+                    parent_cls = "::".join(parts[:depth_i])
+                    if parent_cls in methods_by_class:
+                        referenced_classes.add(parent_cls)
+                # Derived class (e.g. seastar::named_gate : public gate -> seastar::gate)
+                own_short = owner_cls.rsplit("::", 1)[-1].split("<", 1)[0]
+                for base_short in inheritance.get(own_short, ()):
+                    referenced_classes.update(short_to_full_classes.get(base_short, ()))
+
+            for ref_cls in sorted(referenced_classes):
+                for callee in methods_by_class.get(ref_cls, ()):
+                    _add_dep(deps_map, tid, callee)
 
             closure_complete = tid not in incomplete_closure_targets
             deps_list = [deps_map[k] for k in sorted(deps_map)]
@@ -880,7 +1169,8 @@ def extract_seastar_incremental_bundle(
 
     Returns ``(bundle, extraction_metadata)`` where ``bundle`` conforms directly
     to ``cpp_contracts.incremental`` selection/replay schemas and
-    ``extraction_metadata`` holds pinned file, sidecar, boundary, and toolkit digests.
+    ``extraction_metadata`` holds pinned file, sidecar, transitive-header,
+    boundary, and toolkit digests.
     """
     inc = _require_incremental()
     if strategy not in inc["VALID_STRATEGIES"]:
@@ -889,6 +1179,10 @@ def extract_seastar_incremental_bundle(
         raise SeastarIncrementalError("at least one Seastar profile_id is required")
     if len(set(profile_ids)) != len(profile_ids):
         raise SeastarIncrementalError("duplicate profile_ids are not allowed")
+    if max_targets_per_file is not None and (type(max_targets_per_file) is not int or max_targets_per_file < 1):
+        raise SeastarIncrementalError(
+            f"max_targets_per_file must be None or a positive integer, got {max_targets_per_file!r}"
+        )
 
     root = Path(source_root)
     if root.is_symlink() or not root.is_dir():
@@ -907,7 +1201,9 @@ def extract_seastar_incremental_bundle(
 
     parsed_files: dict[str, dict[str, Any]] = {}
     selected_targets_by_file: dict[str, list[dict[str, Any]]] = {}
-    transitive_includes: dict[str, list[str]] = {}
+    transitive_selected_includes: dict[str, list[str]] = {}
+    transitive_all_includes: dict[str, list[str]] = {}
+    transitive_header_cache: dict[str, dict[str, Any]] = {}
     for relpath in effective_sources:
         parsed = parse_seastar_sidecar(root, relpath)
         parsed_files[relpath] = parsed
@@ -915,11 +1211,16 @@ def extract_seastar_incremental_bundle(
         if max_targets_per_file is not None:
             tlist = tlist[:max_targets_per_file]
         selected_targets_by_file[relpath] = tlist
-        transitive_includes[relpath] = _trace_transitive_includes(root, relpath, selected_sources_set)
+        sel_incs, all_incs = _trace_all_transitive_includes(
+            root, relpath, selected_sources_set, transitive_header_cache
+        )
+        transitive_selected_includes[relpath] = sel_incs
+        transitive_all_includes[relpath] = all_incs
 
     deps_by_target = _build_target_dependencies(
+        root,
         parsed_files,
-        transitive_includes,
+        transitive_selected_includes,
         selected_targets_by_file,
         incomplete_closure_targets=set(incomplete_closure_targets),
     )
@@ -958,6 +1259,26 @@ def extract_seastar_incremental_bundle(
 
         for relpath in effective_sources:
             parsed = parsed_files[relpath]
+            inc_selected_digests = [
+                {
+                    "path": inc_rel,
+                    "source_sha256": parsed_files[inc_rel]["source_sha256"],
+                    "sidecar_sha256": parsed_files[inc_rel]["sidecar_sha256"],
+                }
+                for inc_rel in transitive_selected_includes[relpath]
+            ]
+            inc_all_header_digests = [
+                {
+                    "path": inc_rel,
+                    "sha256": transitive_header_cache[inc_rel]["sha256"],
+                }
+                for inc_rel in transitive_all_includes[relpath]
+            ]
+            transitive_headers_sha = _canonical_digest({
+                "selected": inc_selected_digests,
+                "all_headers": inc_all_header_digests,
+            })
+
             for target in selected_targets_by_file[relpath]:
                 tid = target["target_id"]
                 qname = target["qualified_name"]
@@ -978,7 +1299,8 @@ def extract_seastar_incremental_bundle(
                 })
                 dep_fp = _canonical_digest({
                     "direct_includes": parsed["direct_includes"],
-                    "transitive_selected_includes": transitive_includes[relpath],
+                    "transitive_selected_includes": inc_selected_digests,
+                    "transitive_all_headers": inc_all_header_digests,
                     "dependencies": deps,
                 })
                 ir_fp = _canonical_digest({
@@ -996,6 +1318,7 @@ def extract_seastar_incremental_bundle(
                     "source_file_sha256": parsed["source_sha256"],
                     "sidecar_preamble_sha256": parsed["preamble_sha256"],
                     "target_block_sha256": target["block_sha256"],
+                    "transitive_headers_sha256": transitive_headers_sha,
                     "canonical_signature": target["bind"].get("canonical_signature", qname),
                     "boundary_registry_sha256": registry_sha,
                     "matched_boundaries": matched_boundaries,
@@ -1065,6 +1388,12 @@ def extract_seastar_incremental_bundle(
         },
     }
 
+    pinned_nonselected_transitive = {
+        hdr_rel: dict(transitive_header_cache[hdr_rel])
+        for hdr_rel in sorted(transitive_header_cache)
+        if hdr_rel not in selected_sources_set
+    }
+
     extraction_metadata = {
         "sources": {
             relpath: {
@@ -1080,6 +1409,7 @@ def extract_seastar_incremental_bundle(
             }
             for relpath in effective_sources
         },
+        "transitive_headers": pinned_nonselected_transitive,
         "boundary_registry": {
             "path": BOUNDARY_REGISTRY_RELPATH,
             "sha256": registry_sha,
@@ -1522,6 +1852,7 @@ def run_seastar_incremental_pass(
                         checks=cached["checks"],
                         evidence_stages=cached["evidence_stages"],
                         obligations=cached["obligations"],
+                        generated_inputs=(cached.get("replay_bundle") or {}).get("generated_inputs", {}),
                         cache_status="hit",
                         reused=True,
                         reused_evidence_path=cached["evidence_path"],
@@ -1745,35 +2076,21 @@ def run_seastar_incremental_pass(
 
 
 def _copy_selected_tree(source_root: Path, dest_root: Path, selected_sources: list[str]) -> None:
-    """Create an isolated writable copy of only the Seastar files needed for an edited pass."""
+    """Create an isolated writable copy of selected sources, sidecars, and ALL transitive headers."""
     relpaths: set[str] = {
         BOUNDARY_REGISTRY_RELPATH,
         CONFIGURED_DEV_RELPATH,
     }
-    # Copy selected sources, sidecars, and transitive Seastar headers referenced via #include.
-    seen_headers: set[str] = set()
-    stack = list(selected_sources)
+    selected_set = set(selected_sources)
+    header_cache: dict[str, dict[str, Any]] = {}
     for rel in selected_sources:
         relpaths.add(rel)
         relpaths.add(rel + ".contracts.hpp")
-    while stack:
-        cur = stack.pop()
-        if cur in seen_headers:
-            continue
-        seen_headers.add(cur)
-        p = source_root / cur
-        if not p.is_file() or p.is_symlink():
-            continue
-        relpaths.add(cur)
-        for inc_rel in INCLUDE_RE.findall(p.read_text(encoding="utf-8", errors="ignore")):
-            target = "include/" + inc_rel
-            if target not in seen_headers and (source_root / target).is_file():
-                stack.append(target)
+        _, all_incs = _trace_all_transitive_includes(source_root, rel, selected_set, header_cache)
+        relpaths.update(all_incs)
 
     for rel in sorted(relpaths):
-        src = source_root / rel
-        if not src.is_file() or src.is_symlink():
-            continue
+        src = _ensure_regular_contained_file(source_root, rel, label="isolated source copy input")
         dst = dest_root / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
@@ -2057,25 +2374,17 @@ def export_seastar_replay_bundle(
         cfg_dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(cfg_src, cfg_dst)
 
-    # Copy transitive included headers needed for self-contained #include dependency tracing.
-    seen_inc: set[str] = set()
-    stack = list(pinned_sources.keys())
-    while stack:
-        cur = stack.pop()
-        if cur in seen_inc:
-            continue
-        seen_inc.add(cur)
-        p = src_root / cur
-        if not p.is_file() or p.is_symlink():
-            continue
-        for inc_rel in INCLUDE_RE.findall(p.read_text(encoding="utf-8", errors="ignore")):
-            target = "include/" + inc_rel
-            if target not in seen_inc and (src_root / target).is_file() and not (src_root / target).is_symlink():
-                dst = artifacts_dir / target
-                if not dst.exists():
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(src_root / target, dst)
-                stack.append(target)
+    # Pin and copy ALL non-selected transitive Seastar headers into artifacts/.
+    pinned_transitive_headers: dict[str, dict[str, Any]] = {}
+    for relpath, expected in sorted((extraction_meta.get("transitive_headers") or {}).items()):
+        hdr_file = _ensure_regular_contained_file(src_root, relpath, label="transitive Seastar header")
+        actual_sha = _file_sha256(hdr_file)
+        if actual_sha != expected["sha256"]:
+            raise SeastarIncrementalError(f"transitive Seastar header drifted before bundle export: {relpath}")
+        dst = artifacts_dir / relpath
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(hdr_file, dst)
+        pinned_transitive_headers[relpath] = {"sha256": actual_sha, "size_bytes": hdr_file.stat().st_size}
 
     replay_bundle_path = out_dir / "replay-bundle.json"
     replay_bundle_bytes = (json.dumps(core_bundle, indent=2, sort_keys=True) + "\n").encode("utf-8")
@@ -2085,6 +2394,8 @@ def export_seastar_replay_bundle(
     tk_identity = compute_toolkit_identity(toolkit_root=toolkit_root)
     if tk_identity["toolchain_lock_sha256"] != extraction_meta["toolkit"]["toolchain_lock_sha256"]:
         raise SeastarIncrementalError("toolkit toolchain.lock.json drifted before bundle export")
+    if tk_identity["incremental_module_sha256"] != extraction_meta["toolkit"]["incremental_module_sha256"]:
+        raise SeastarIncrementalError("toolkit cpp_contracts.incremental drifted before bundle export")
 
     manifest: dict[str, Any] = {
         "schema_version": SEASTAR_MANIFEST_SCHEMA_VERSION,
@@ -2100,6 +2411,7 @@ def export_seastar_replay_bundle(
         "max_targets_per_file": extraction_meta.get("max_targets_per_file"),
         "source_files": pinned_sources,
         "sidecar_files": pinned_sidecars,
+        "transitive_headers": pinned_transitive_headers,
         "boundary_registry": {
             "path": reg_rel,
             "sha256": reg_sha,
@@ -2193,11 +2505,22 @@ def replay_seastar_bundle(
 
     if not isinstance(manifest, dict):
         return _fail_report(manifest_errs=["seastar-manifest.json must be a JSON object"])
+    m_schema = manifest.get("schema_version")
     if (
-        manifest.get("schema_version") != SEASTAR_MANIFEST_SCHEMA_VERSION
+        type(m_schema) is not int
+        or m_schema != SEASTAR_MANIFEST_SCHEMA_VERSION
         or manifest.get("kind") != SEASTAR_MANIFEST_KIND
     ):
         manifest_errors.append("unsupported seastar-manifest schema_version or kind")
+    if manifest.get("replay_bundle_file") != "replay-bundle.json":
+        manifest_errors.append(
+            f"invalid replay_bundle_file in manifest: {manifest.get('replay_bundle_file')!r} (must be 'replay-bundle.json')"
+        )
+    max_tpf = manifest.get("max_targets_per_file")
+    if max_tpf is not None and (type(max_tpf) is not int or max_tpf < 1):
+        manifest_errors.append(
+            f"invalid max_targets_per_file in manifest: {max_tpf!r} (must be None or positive int)"
+        )
     expected_m_sha = manifest.get("manifest_sha256")
     m_body = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
     if not isinstance(expected_m_sha, str) or not HEX64_RE.fullmatch(expected_m_sha) or _canonical_digest(m_body) != expected_m_sha:
@@ -2207,6 +2530,9 @@ def replay_seastar_bundle(
     if not isinstance(prog, dict) or prog.get("discharged_by_safety") is not False:
         manifest_errors.append("manifest progress missing or illegally claims discharged_by_safety=True")
 
+    if not isinstance(manifest.get("transitive_headers"), dict):
+        manifest_errors.append("manifest missing transitive_headers digest map")
+
     # Verify replay-bundle.json exists, is not a symlink, and matches pinned file digest.
     core_bundle = None
     try:
@@ -2215,8 +2541,37 @@ def replay_seastar_bundle(
         if actual_rb_file_sha != manifest.get("replay_bundle_file_sha256"):
             manifest_errors.append("replay-bundle.json file digest differs from seastar-manifest.json")
         core_bundle = inc["load_replay_bundle"](rb_path)
+        cb_schema = core_bundle.get("schema_version")
+        if type(cb_schema) is not int or cb_schema != inc["REPLAY_SCHEMA_VERSION"]:
+            manifest_errors.append("replay-bundle.json has non-integer or unsupported schema_version")
         if core_bundle.get("bundle_sha256") != manifest.get("replay_bundle_sha256"):
             manifest_errors.append("replay-bundle.json bundle_sha256 differs from seastar-manifest.json")
+        if manifest.get("strategy") != core_bundle.get("strategy"):
+            manifest_errors.append(
+                f"manifest strategy {manifest.get('strategy')!r} differs from replay-bundle strategy {core_bundle.get('strategy')!r}"
+            )
+        if manifest.get("proof_scope") != core_bundle.get("proof_scope"):
+            manifest_errors.append(
+                f"manifest proof_scope {manifest.get('proof_scope')!r} differs from replay-bundle proof_scope {core_bundle.get('proof_scope')!r}"
+            )
+        # Reconcile manifest toolkit digests unconditionally against core_bundle toolchain identity.
+        pinned_tk = manifest.get("toolkit")
+        bundle_tc = ((core_bundle.get("build_identity") or {}).get("toolchain")) or {}
+        if not isinstance(pinned_tk, dict):
+            manifest_errors.append("manifest missing toolkit identity object")
+        else:
+            if (
+                not isinstance(pinned_tk.get("toolchain_lock_sha256"), str)
+                or not HEX64_RE.fullmatch(pinned_tk["toolchain_lock_sha256"])
+                or pinned_tk["toolchain_lock_sha256"] != bundle_tc.get("toolchain_lock_sha256")
+            ):
+                manifest_errors.append("manifest toolkit.toolchain_lock_sha256 differs from replay-bundle toolchain")
+            if (
+                not isinstance(pinned_tk.get("incremental_module_sha256"), str)
+                or not HEX64_RE.fullmatch(pinned_tk["incremental_module_sha256"])
+                or pinned_tk["incremental_module_sha256"] != bundle_tc.get("incremental_module_sha256")
+            ):
+                manifest_errors.append("manifest toolkit.incremental_module_sha256 differs from replay-bundle toolchain")
     except Exception as error:
         manifest_errors.append(f"failed to load replay-bundle.json: {error}")
 
@@ -2244,6 +2599,14 @@ def replay_seastar_bundle(
             except Exception as error:
                 artifact_errors.append(str(error))
 
+        for relpath, spec in sorted((manifest.get("transitive_headers") or {}).items()):
+            try:
+                p = _ensure_regular_contained_file(artifacts_dir, relpath, label="bundled transitive Seastar header")
+                if _file_sha256(p) != spec.get("sha256"):
+                    artifact_errors.append(f"bundled transitive header digest mismatch (tampered): {relpath}")
+            except Exception as error:
+                artifact_errors.append(str(error))
+
         reg_spec = manifest.get("boundary_registry") or {}
         try:
             reg_p = _ensure_regular_contained_file(
@@ -2254,7 +2617,7 @@ def replay_seastar_bundle(
         except Exception as error:
             artifact_errors.append(str(error))
 
-    # If live source_root is given, verify live files match pinned digests too!
+    # If live source_root is given, verify live files (including ALL transitive headers) match pinned digests!
     if source_root is not None:
         live_root = Path(source_root)
         if live_root.is_symlink() or not live_root.is_dir():
@@ -2274,6 +2637,13 @@ def replay_seastar_bundle(
                         artifact_errors.append(f"live Seastar sidecar drifted from replay bundle: {relpath}")
                 except Exception as error:
                     artifact_errors.append(str(error))
+            for relpath, spec in sorted((manifest.get("transitive_headers") or {}).items()):
+                try:
+                    p = _ensure_regular_contained_file(live_root, relpath, label="live transitive Seastar header")
+                    if _file_sha256(p) != spec.get("sha256"):
+                        artifact_errors.append(f"live transitive Seastar header drifted from replay bundle: {relpath}")
+                except Exception as error:
+                    artifact_errors.append(str(error))
             reg_spec = manifest.get("boundary_registry") or {}
             try:
                 reg_p = _ensure_regular_contained_file(
@@ -2284,8 +2654,9 @@ def replay_seastar_bundle(
             except Exception as error:
                 artifact_errors.append(str(error))
 
-    # Verify toolkit digest when toolkit_root is supplied
-    if toolkit_root is not None:
+    # Verify active toolkit digest UNCONDITIONALLY whenever a toolkit is explicitly passed or discoverable.
+    discovered_tk = discover_toolkit(toolkit_root)
+    if toolkit_root is not None or discovered_tk is not None:
         try:
             tk_now = compute_toolkit_identity(toolkit_root=toolkit_root)
             pinned_tk = manifest.get("toolkit") or {}

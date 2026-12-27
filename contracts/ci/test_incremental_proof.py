@@ -297,6 +297,115 @@ class SeastarIncrementalFoundationTests(unittest.TestCase):
             with self.assertRaisesRegex(MOD.SeastarIncrementalError, "symlink"):
                 MOD.parse_seastar_sidecar(root, "include/seastar/core/gate.hh")
 
+    def test_review_stage_separation_rejects_missing_checks_and_empty_proved_report(self):
+        # Missing checks/kernel_logs on a 'proved' target MUST fail closed!
+        no_checks = {
+            "proof_scope": "full",
+            "status": "proved",
+            "progress": {"status": "unproved", "discharged_by_safety": False, "premises": []},
+            "profiles": [
+                {
+                    "id": "c++23-dev",
+                    "functions": [
+                        {
+                            "target_id": "clang:" + "1" * 64,
+                            "annotation_status": "ready",
+                            "outcome": "proved",
+                            "assumptions": [],
+                        }
+                    ],
+                }
+            ],
+        }
+        res = MOD.validate_stage_separation(no_checks)
+        self.assertFalse(res["passed"])
+        self.assertTrue(any("missing required checks/kernel_logs" in e for e in res["errors"]))
+
+        # Replay bundle with outcome='conditional' and missing kernel_logs MUST fail closed!
+        no_klogs_bundle = {
+            "proof_scope": "full",
+            "report_status": "conditional",
+            "progress": {"status": "unproved", "discharged_by_safety": False, "premises": []},
+            "verdicts": {
+                "c++23-dev=clang:" + "2" * 64: {
+                    "annotation_status": "ready",
+                    "outcome": "conditional",
+                    "assumptions": ["boundary:env:fairness"],
+                }
+            },
+            "kernel_logs": {},
+        }
+        res2 = MOD.validate_stage_separation(no_klogs_bundle)
+        self.assertFalse(res2["passed"])
+        self.assertTrue(any("missing required checks/kernel_logs" in e for e in res2["errors"]))
+
+        # Incomplete checks (missing backend_action_graph checked status) MUST fail closed!
+        partial_checks = copy.deepcopy(no_checks)
+        partial_checks["profiles"][0]["functions"][0]["checks"] = {
+            "source_contract": {"status": "checked"},
+            "source_contract_kernel": {"status": "checked", "log_sha256": "a" * 64},
+            "ir_to_rattle_mir": {"status": "checked"},
+            "backend_action_graph": {"status": "unproved"},
+        }
+        res3 = MOD.validate_stage_separation(partial_checks)
+        self.assertFalse(res3["passed"])
+        self.assertTrue(any("action-graph" in e for e in res3["errors"]))
+
+        # Empty profiles: [] or verdicts: {} claiming 'proved' or 'conditional' MUST fail closed!
+        for claimed in ("proved", "conditional"):
+            empty_report = {
+                "proof_scope": "full",
+                "status": claimed,
+                "progress": {"status": "unproved", "discharged_by_safety": False, "premises": []},
+                "profiles": [],
+            }
+            r_emp = MOD.validate_stage_separation(empty_report)
+            self.assertFalse(r_emp["passed"])
+            self.assertTrue(any("empty target set" in e for e in r_emp["errors"]))
+
+            empty_bundle = {
+                "proof_scope": "full",
+                "report_status": claimed,
+                "progress": {"status": "unproved", "discharged_by_safety": False, "premises": []},
+                "verdicts": {},
+                "kernel_logs": {},
+            }
+            r_emp_b = MOD.validate_stage_separation(empty_bundle)
+            self.assertFalse(r_emp_b["passed"])
+            self.assertTrue(any("empty target set" in e for e in r_emp_b["errors"]))
+
+    def test_review_budget_thresholds_validation(self):
+        # Valid boundary values accepted
+        MOD.SeastarBudgetThresholds(
+            max_cold_elapsed_ms=0.0,
+            max_warm_elapsed_ms=10.5,
+            max_incremental_elapsed_ms=100,
+            max_peak_memory_kib=1,
+            min_warm_cache_hit_rate=0.0,
+            min_incremental_cache_hit_rate=1.0,
+            max_incremental_reverified_ratio=0.0,
+        )
+        # Invalid bool / NaN / inf / negative / out-of-range thresholds all fail closed
+        invalid_kwargs = [
+            {"max_cold_elapsed_ms": True},
+            {"max_warm_elapsed_ms": -1.0},
+            {"max_incremental_elapsed_ms": float("nan")},
+            {"max_incremental_elapsed_ms": float("inf")},
+            {"max_peak_memory_kib": True},
+            {"max_peak_memory_kib": 0},
+            {"max_peak_memory_kib": -10},
+            {"min_warm_cache_hit_rate": True},
+            {"min_warm_cache_hit_rate": -0.01},
+            {"min_warm_cache_hit_rate": 1.01},
+            {"min_incremental_cache_hit_rate": float("nan")},
+            {"max_incremental_reverified_ratio": 1.5},
+            {"max_incremental_reverified_ratio": -0.1},
+        ]
+        for kwargs in invalid_kwargs:
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(MOD.SeastarIncrementalError):
+                    MOD.SeastarBudgetThresholds(**kwargs)
+
 
 @unittest.skipUnless(
     _HAS_INCREMENTAL,
@@ -385,12 +494,24 @@ class SeastarIncrementalProofAndReplayTests(unittest.TestCase):
         self.assertTrue(result["passed"], json.dumps(result, indent=2))
         sel = result["edited_incremental"]["selection"]["c++23-dev"]
         self.assertFalse(sel["broadened_to_full"])
-        # abort_source targets are directly changed; semaphore targets (which include abort_source.hh) are affected callers!
-        self.assertGreater(len(sel["directly_changed"]), 0)
-        self.assertGreater(len(sel["affected_callers"]), 0)
+        cold_report = json.loads((self.work / "cross-hdr/run-cold/report.json").read_text(encoding="utf-8"))
+        by_file = {}
+        for fn in cold_report["profiles"][0]["functions"]:
+            by_file.setdefault(fn["source"]["file"], set()).add(fn["target_id"])
+        selected_set = set(sel["selected_targets"])
+        reusable_set = set(sel["reusable_candidates"])
+        # ALL abort_source.hh AND ALL semaphore.hh targets are conservatively selected!
+        self.assertTrue(by_file["include/seastar/core/abort_source.hh"] <= selected_set)
+        self.assertTrue(by_file["include/seastar/core/semaphore.hh"] <= selected_set)
         # gate.hh, future.hh, scheduling.hh targets remain reusable cache hits!
-        self.assertGreater(len(sel["reusable_candidates"]), 0)
+        for unaffected in (
+            "include/seastar/core/gate.hh",
+            "include/seastar/core/future.hh",
+            "include/seastar/core/scheduling.hh",
+        ):
+            self.assertTrue(by_file[unaffected] <= reusable_set)
         self.assertEqual(result["edited_incremental"]["cache"]["hits"], len(sel["reusable_candidates"]))
+        self.assertEqual(result["edited_incremental"]["cache"]["misses"], len(sel["selected_targets"]))
         self.assertTrue(result["edited_incremental"]["equivalence"]["equivalent"])
 
     def test_full_scope_checked_proofs_with_boundary_grading_and_two_phase_replay(self):
@@ -893,6 +1014,284 @@ class SeastarIncrementalProofAndReplayTests(unittest.TestCase):
         self.assertEqual(r_conf["status"], "failed")
         self.assertFalse(r_conf["stage_separation"]["passed"])
         self.assertTrue(len(r_conf["model_proof_validity"]["errors"]) > 0)
+
+    def test_review_non_anchor_abort_source_edit_widens_to_all_semaphore_targets(self):
+        """Editing non-anchor abort_source::request_abort() widens to ALL 64/64 semaphore.hh targets."""
+        def _edit_request_abort(isolated_root: Path):
+            sc = isolated_root / "include/seastar/core/abort_source.hh.contracts.hpp"
+            txt = sc.read_text(encoding="utf-8")
+            idx = txt.index("//@ target seastar::abort_source::request_abort() noexcept")
+            cidx = txt.index("//@ requires ", idx)
+            eol = txt.index("\n", cidx)
+            sc.write_text(txt[:eol] + " && true" + txt[eol:], encoding="utf-8")
+            return {"edited": "seastar::abort_source::request_abort() noexcept"}
+
+        result = MOD.run_seastar_incremental_check(
+            REPO_ROOT,
+            work_dir=self.work / "non-anchor-abort",
+            profile_ids=("c++23-dev",),
+            sources=MOD.DEFAULT_SEASTAR_SOURCES,
+            strategy="async",
+            proof_scope="source-contracts",
+            toolkit_root=_TOOLKIT,
+            edit_callback=_edit_request_abort,
+            thresholds=MOD.SeastarBudgetThresholds(
+                min_incremental_cache_hit_rate=0.40,
+                max_incremental_reverified_ratio=0.60,
+            ),
+        )
+        self.assertTrue(result["passed"], json.dumps(result, indent=2))
+        sel = result["edited_incremental"]["selection"]["c++23-dev"]
+        cold_report = json.loads((self.work / "non-anchor-abort/run-cold/report.json").read_text(encoding="utf-8"))
+        by_file = {}
+        for fn in cold_report["profiles"][0]["functions"]:
+            by_file.setdefault(fn["source"]["file"], set()).add(fn["target_id"])
+        selected_set = set(sel["selected_targets"])
+        reusable_set = set(sel["reusable_candidates"])
+        # ALL 64/64 semaphore.hh + 39/39 condition-variable.hh + 123/123 sharded.hh targets MUST re-verify!
+        for dep_hdr in (
+            "include/seastar/core/semaphore.hh",
+            "include/seastar/core/condition-variable.hh",
+            "include/seastar/core/sharded.hh",
+        ):
+            self.assertTrue(by_file[dep_hdr] <= selected_set, f"missed dependent targets in {dep_hdr}")
+        # Unaffected headers (gate, future, scheduling) MUST remain cache hits!
+        for indep_hdr in (
+            "include/seastar/core/gate.hh",
+            "include/seastar/core/future.hh",
+            "include/seastar/core/scheduling.hh",
+        ):
+            self.assertTrue(by_file[indep_hdr] <= reusable_set, f"unexpected miss in {indep_hdr}")
+        self.assertTrue(result["edited_incremental"]["equivalence"]["equivalent"])
+
+    def test_review_gate_enter_edit_widens_to_all_four_with_gate_targets(self):
+        """Editing gate::enter() conservatively re-selects ALL 4/4 with_gate targets as affected_callers."""
+        def _edit_gate_enter(isolated_root: Path):
+            sc = isolated_root / "include/seastar/core/gate.hh.contracts.hpp"
+            txt = sc.read_text(encoding="utf-8")
+            idx = txt.index("//@ target seastar::gate::enter()")
+            cidx = txt.index("//@ requires on_owner_shard(self)", idx)
+            sc.write_text(
+                txt[:cidx] + "//@ requires on_owner_shard(self) && true" + txt[cidx + len("//@ requires on_owner_shard(self)"):],
+                encoding="utf-8",
+            )
+            return {"edited": "seastar::gate::enter()"}
+
+        result = MOD.run_seastar_incremental_check(
+            REPO_ROOT,
+            work_dir=self.work / "gate-enter",
+            profile_ids=("c++23-dev",),
+            sources=MOD.DEFAULT_SEASTAR_SOURCES,
+            strategy="async",
+            proof_scope="source-contracts",
+            toolkit_root=_TOOLKIT,
+            edit_callback=_edit_gate_enter,
+        )
+        self.assertTrue(result["passed"], json.dumps(result, indent=2))
+        sel = result["edited_incremental"]["selection"]["c++23-dev"]
+        cold_report = json.loads((self.work / "gate-enter/run-cold/report.json").read_text(encoding="utf-8"))
+        with_gate_tids = {
+            fn["target_id"]
+            for fn in cold_report["profiles"][0]["functions"]
+            if fn["source"]["file"] == "include/seastar/core/gate.hh" and "with_gate" in fn["qualified_name"]
+        }
+        self.assertEqual(len(with_gate_tids), 4)
+        self.assertTrue(with_gate_tids <= set(sel["affected_callers"]))
+        self.assertGreater(result["edited_incremental"]["cache"]["hits"], 500)
+        self.assertTrue(result["edited_incremental"]["equivalence"]["equivalent"])
+
+    def test_review_mutated_transitive_non_selected_header_invalidates_cache_and_fails_replay(self):
+        """Mutating transitive non-selected header unix_address.hh invalidates dependents and fails replay."""
+        iso = self.work / "iso-trans"
+        MOD._copy_selected_tree(REPO_ROOT, iso, list(MOD.DEFAULT_SEASTAR_SOURCES))
+        store = self.work / "store-trans"
+        run1 = self.work / "run-trans-1"
+        bundle_dir = self.work / "bundle-trans"
+
+        _, idx1, _ = MOD.run_seastar_incremental_pass(
+            iso,
+            evidence_store=store,
+            output_dir=run1,
+            profile_ids=("c++23-dev",),
+            sources=MOD.DEFAULT_SEASTAR_SOURCES,
+            strategy="async",
+            proof_scope="source-contracts",
+            toolkit_root=_TOOLKIT,
+        )
+        manifest = MOD.export_seastar_replay_bundle(run1, bundle_dir, source_root=iso, toolkit_root=_TOOLKIT)
+        self.assertIn("include/seastar/net/unix_address.hh", manifest["transitive_headers"])
+        self.assertGreaterEqual(len(manifest["transitive_headers"]), 50)
+
+        # 1. Mutate transitive non-selected header in live tree -> fails replay AND invalidates sharded.hh!
+        unix_hdr = iso / "include/seastar/net/unix_address.hh"
+        orig_bytes = unix_hdr.read_bytes()
+        unix_hdr.write_text(unix_hdr.read_text(encoding="utf-8") + "\n// mutated transitive\n", encoding="utf-8")
+
+        rep_live = MOD.replay_seastar_bundle(bundle_dir, source_root=iso, toolkit_root=_TOOLKIT)
+        self.assertEqual(rep_live["status"], "failed")
+        self.assertTrue(
+            any("unix_address.hh" in e and "drifted" in e for e in rep_live["artifact_verification"]["errors"])
+        )
+
+        run2_report, _, _ = MOD.run_seastar_incremental_pass(
+            iso,
+            evidence_store=store,
+            output_dir=self.work / "run-trans-2",
+            previous_index=idx1,
+            profile_ids=("c++23-dev",),
+            sources=MOD.DEFAULT_SEASTAR_SOURCES,
+            strategy="async",
+            proof_scope="source-contracts",
+            toolkit_root=_TOOLKIT,
+        )
+        # All 123 sharded.hh targets that transitively include unix_address.hh MUST be invalidated!
+        self.assertEqual(run2_report["incremental"]["cache"]["misses"], 123)
+        self.assertEqual(run2_report["incremental"]["cache"]["hits"], 436)
+
+        # 2. Mutate bundled transitive artifact inside bundle/artifacts/ -> fails replay closed!
+        unix_hdr.write_bytes(orig_bytes)
+        b_tamper = self.work / "bundle-trans-tamper"
+        shutil.copytree(bundle_dir, b_tamper)
+        b_unix = b_tamper / "artifacts/include/seastar/net/unix_address.hh"
+        b_unix.write_text(b_unix.read_text(encoding="utf-8") + "\n// tampered\n", encoding="utf-8")
+        rep_art = MOD.replay_seastar_bundle(b_tamper, toolkit_root=_TOOLKIT)
+        self.assertEqual(rep_art["status"], "failed")
+        self.assertTrue(
+            any("unix_address.hh" in e and "tampered" in e for e in rep_art["artifact_verification"]["errors"])
+        )
+
+        # 3. Symlinked transitive header in live tree -> fails closed!
+        unix_hdr.unlink()
+        os.symlink(REPO_ROOT / "include/seastar/net/unix_address.hh", unix_hdr)
+        with self.assertRaisesRegex(MOD.SeastarIncrementalError, "symlink"):
+            MOD.extract_seastar_incremental_bundle(iso, sources=MOD.DEFAULT_SEASTAR_SOURCES, toolkit_root=_TOOLKIT)
+
+    def test_review_manifest_bool_schema_version_path_traversal_and_unconditional_toolkit_check(self):
+        """Reject bool schema_version/max_targets_per_file, replay_bundle_file traversal, and tampered toolkit with toolkit_root=None."""
+        store = self.work / "store-mhard"
+        run_dir = self.work / "run-mhard"
+        base_bundle = self.work / "bundle-mhard-base"
+
+        MOD.run_seastar_incremental_pass(
+            REPO_ROOT,
+            evidence_store=store,
+            output_dir=run_dir,
+            profile_ids=("c++23-dev",),
+            sources=("include/seastar/core/gate.hh",),
+            strategy="async",
+            proof_scope="full",
+            toolkit_root=_TOOLKIT,
+            unit_checker=_full_scope_deterministic_checker,
+            max_targets_per_file=3,
+        )
+        MOD.export_seastar_replay_bundle(run_dir, base_bundle, source_root=REPO_ROOT, toolkit_root=_TOOLKIT)
+
+        def _resign_manifest(bdir: Path, mutator) -> None:
+            mp = bdir / "seastar-manifest.json"
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            mutator(m)
+            m.pop("manifest_sha256", None)
+            m["manifest_sha256"] = MOD._canonical_digest(m)
+            mp.write_text(json.dumps(m, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+        # 1. schema_version: True in manifest (re-signed!) -> rejected
+        b1 = self.work / "mhard-bool-schema"
+        shutil.copytree(base_bundle, b1)
+        _resign_manifest(b1, lambda m: m.__setitem__("schema_version", True))
+        r1 = MOD.replay_seastar_bundle(b1, toolkit_root=_TOOLKIT)
+        self.assertEqual(r1["status"], "failed")
+        self.assertTrue(any("schema_version" in e for e in r1["manifest_integrity"]["errors"]))
+
+        # 2. schema_version: True in replay-bundle.json (re-signed!) -> rejected
+        b2 = self.work / "mhard-bool-core-schema"
+        shutil.copytree(base_bundle, b2)
+        _resign_tampered_bundle(b2, lambda b: b.__setitem__("schema_version", True))
+        r2 = MOD.replay_seastar_bundle(b2, toolkit_root=_TOOLKIT)
+        self.assertEqual(r2["status"], "failed")
+        self.assertTrue(any("schema_version" in e for e in r2["manifest_integrity"]["errors"]))
+
+        # 3. max_targets_per_file: True and 0 (re-signed!) -> rejected, AND extract rejects bool/0
+        with self.assertRaises(MOD.SeastarIncrementalError):
+            MOD.extract_seastar_incremental_bundle(REPO_ROOT, sources=("include/seastar/core/gate.hh",), max_targets_per_file=True, toolkit_root=_TOOLKIT)
+        with self.assertRaises(MOD.SeastarIncrementalError):
+            MOD.extract_seastar_incremental_bundle(REPO_ROOT, sources=("include/seastar/core/gate.hh",), max_targets_per_file=0, toolkit_root=_TOOLKIT)
+        for bad_max in (True, 0):
+            b3 = self.work / f"mhard-max-{bad_max}"
+            shutil.copytree(base_bundle, b3)
+            _resign_manifest(b3, lambda m, v=bad_max: m.__setitem__("max_targets_per_file", v))
+            r3 = MOD.replay_seastar_bundle(b3, toolkit_root=_TOOLKIT)
+            self.assertEqual(r3["status"], "failed")
+            self.assertTrue(any("max_targets_per_file" in e for e in r3["manifest_integrity"]["errors"]))
+
+        # 4. replay_bundle_file: "../evil.json" (re-signed!) -> rejected
+        b4 = self.work / "mhard-evil-rb-file"
+        shutil.copytree(base_bundle, b4)
+        _resign_manifest(b4, lambda m: m.__setitem__("replay_bundle_file", "../evil.json"))
+        r4 = MOD.replay_seastar_bundle(b4, toolkit_root=_TOOLKIT)
+        self.assertEqual(r4["status"], "failed")
+        self.assertTrue(any("replay_bundle_file" in e for e in r4["manifest_integrity"]["errors"]))
+
+        # 5. manifest strategy/proof_scope mismatch vs core_bundle (re-signed!) -> rejected
+        b5 = self.work / "mhard-strat-mismatch"
+        shutil.copytree(base_bundle, b5)
+        _resign_manifest(b5, lambda m: m.__setitem__("strategy", "scalar"))
+        r5 = MOD.replay_seastar_bundle(b5, toolkit_root=_TOOLKIT)
+        self.assertEqual(r5["status"], "failed")
+        self.assertTrue(any("strategy" in e for e in r5["manifest_integrity"]["errors"]))
+
+        # 6. Tampered manifest["toolkit"] replayed with toolkit_root=None -> rejected unconditionally!
+        b6 = self.work / "mhard-tampered-tk-none"
+        shutil.copytree(base_bundle, b6)
+        _resign_manifest(b6, lambda m: m["toolkit"].__setitem__("toolchain_lock_sha256", "0" * 64))
+        r6 = MOD.replay_seastar_bundle(b6, toolkit_root=None)
+        self.assertEqual(r6["status"], "failed")
+        self.assertTrue(
+            any("toolchain_lock_sha256" in e for e in r6["manifest_integrity"]["errors"])
+            or any("toolchain.lock.json" in e for e in r6["artifact_verification"]["errors"])
+        )
+
+    def test_review_warm_cache_hit_restores_generated_inputs_identically(self):
+        """Warm cache-hit replay-bundle.json restores exact generated_inputs matching cold clean pass."""
+        store = self.work / "store-genin"
+        cold_dir = self.work / "run-genin-cold"
+        warm_dir = self.work / "run-genin-warm"
+
+        _, cold_idx, cold_bundle = MOD.run_seastar_incremental_pass(
+            REPO_ROOT,
+            evidence_store=store,
+            output_dir=cold_dir,
+            profile_ids=("c++23-dev",),
+            sources=("include/seastar/core/gate.hh",),
+            strategy="async",
+            proof_scope="full",
+            toolkit_root=_TOOLKIT,
+            unit_checker=_full_scope_deterministic_checker,
+            max_targets_per_file=5,
+        )
+        warm_report, _, warm_bundle = MOD.run_seastar_incremental_pass(
+            REPO_ROOT,
+            evidence_store=store,
+            output_dir=warm_dir,
+            previous_index=cold_idx,
+            profile_ids=("c++23-dev",),
+            sources=("include/seastar/core/gate.hh",),
+            strategy="async",
+            proof_scope="full",
+            toolkit_root=_TOOLKIT,
+            unit_checker=_full_scope_deterministic_checker,
+            max_targets_per_file=5,
+        )
+        self.assertEqual(warm_report["incremental"]["cache"]["hits"], 5)
+        self.assertEqual(warm_report["incremental"]["cache"]["misses"], 0)
+        cold_targets = cold_bundle["proof_inputs"]["targets"]
+        warm_targets = warm_bundle["proof_inputs"]["targets"]
+        self.assertEqual(set(cold_targets), set(warm_targets))
+        for pt_key in cold_targets:
+            self.assertTrue(cold_targets[pt_key]["generated_inputs"])
+            self.assertEqual(
+                warm_targets[pt_key]["generated_inputs"],
+                cold_targets[pt_key]["generated_inputs"],
+            )
 
 
 if __name__ == "__main__":
