@@ -213,6 +213,12 @@ def _check_block_hygiene(target: str, payload: dict, anns: dict[str, list[str]])
             if arg and arg != "self":
                 if not _signature_has_callable_param(sig):
                     violations.append(f"callback_contract_217({arg}) on non-callable signature {sig!r}")
+
+    # Non-const pointer-reference (*&) parameters (e.g. char *&, const char *&) are mutable out/cursor refs
+    if "*&" in sig:
+        param_section = sig[sig.find("(") + 1 : sig.rfind(")")] if "(" in sig and ")" in sig else ""
+        if "*&" in param_section and anns.get("modifies") == ["nothing"]:
+            violations.append(f"non-const pointer-reference (*&) parameter cannot declare '@modifies nothing': {sig!r}")
     return violations
 
 
@@ -592,6 +598,17 @@ class NetSidecarReadinessAndHygieneTests(unittest.TestCase):
         )
         self.assertTrue(any("non-callable" in msg for msg in v_uptr_cb))
 
+        # Negative control: non-const pointer-reference (*&) declaring modifies nothing fails closed!
+        v_ptr_ref = _check_block_hygiene(
+            "seastar::net::operator+=(const char *&, seastar::net::tcp_option::option_len)",
+            {
+                "qualifiers": {"exception_specification": 0},
+                "canonical_signature": "const char *&(const char *&, seastar::net::tcp_option::option_len)",
+            },
+            {"requires": ["true"], "ensures": ["true"], "throws": ["true"], "modifies": ["nothing"]},
+        )
+        self.assertTrue(any("pointer-reference" in msg for msg in v_ptr_ref))
+
     def test_cohesive_shared_domain_models_and_cycle1_soundness_regressions(self):
         # 1. Cohesive shared domain models: bounded unique @antt predicate count across all 1,923 targets
         unique_antts: set[str] = set()
@@ -724,6 +741,23 @@ class NetSidecarReadinessAndHygieneTests(unittest.TestCase):
             any("callback_contract_217" in r for r in gnutls_dh_matches[0].get("requires", [])),
             "unique_ptr deleter parameter must not carry callback_contract_217",
         )
+
+        # 6. Cycle 2 regressions: operator+=(const char *&, option_len) modifies x; iterate_pem_certs modifies fn
+        tcp_ptr_inc = blocks_by_file_target[
+            (
+                "include/seastar/net/tcp.hh.contracts.hpp",
+                "seastar::net::operator+=(const char *&, seastar::net::tcp_option::option_len)",
+            )
+        ]
+        self.assertIn("x", tcp_ptr_inc.get("modifies", []))
+
+        iter_pem = [
+            a
+            for (r, t), a in blocks_by_file_target.items()
+            if r == "src/net/tls_openssl.cc.contracts.hpp" and "iterate_pem_certs(" in t
+        ]
+        self.assertEqual(len(iter_pem), 1)
+        self.assertIn("fn", iter_pem[0].get("modifies", []))
 
     def test_every_clang_id_in_this_test_file_resolves_to_real_net_sidecar_binding(self):
         real_ids: set[str] = set()
@@ -1319,7 +1353,7 @@ class NetCpp191LifetimeIRTests(unittest.TestCase):
             target_usr="c:@N@seastar@N@net@S@posix_data_source_impl@F@get#",
             source=src,
             preconditions=["posix_socket_syscall_219(self)", "peer_liveness_211(self)"],
-            postconditions=["posix_net_get_future_scheduled(self, result)"],
+            postconditions=["posix_io_future_live(self, result)"],
             modifies=[],
             noexcept=False,
             reentrancy="non-reentrant",

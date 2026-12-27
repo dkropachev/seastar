@@ -1423,7 +1423,7 @@ bool contract_ac95c903dd1e6e927a45(type_a57ba93825e9a389 s, type_a57ba93825e9a38
 //@ requires true
 //@ ensures tcp_tcb_state_consistent(result)
 //@ throws true
-//@ modifies nothing
+//@ modifies x
 type_5f107698b4f108a9 contract_ae53cce293b198ad339e(type_5f107698b4f108a9 x, type_28125cf69db9704f len);
 
 //@ target seastar::net::tcp::tcb::wait_for_all_data_acked()

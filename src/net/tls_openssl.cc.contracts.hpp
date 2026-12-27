@@ -2842,7 +2842,7 @@ void contract_d068d617a6e63aa6787f(type_4b2904f15634faf9& self, type_ab24cb8636b
 //@ requires callback_contract_217(fn)
 //@ ensures tls_credentials_state_consistent(cert_bio, fn)
 //@ throws true
-//@ modifies nothing
+//@ modifies fn
 void contract_d0bcd3ef1a3f1e08e8ff(type_37df124783f20467 cert_bio, type_ce41abe4905aebab fn);
 
 //@ target seastar::tls::openssl_provider_certificate_credentials_impl::set_simple_pkcs12(const std::basic_string_view<char> &, seastar::tls::x509_crt_format, const seastar::basic_sstring<char, unsigned int, 15> &)
