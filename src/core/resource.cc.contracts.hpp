@@ -148,7 +148,7 @@ unsigned int contract_1abe4a40e25743ac5086(type_4d3cf46a62378665 c);
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies self
 type_0bfb1a438372d848 contract_1e231534805b82126749(type_05e1d7a3773dcf04& self);
 
 //@ target seastar::resource::set_memory_to_hwloc_obj(hwloc_obj *, unsigned long)
@@ -377,11 +377,14 @@ type_1ccd4ff48d738a8a contract_d7b4220c076f0362894a();
 //@ target seastar::resource::io_queue_topology::io_queue_topology(seastar::resource::io_queue_topology &&)
 //@ bind {"canonical_signature": "void (seastar::resource::io_queue_topology &&)", "id": "clang:d7d2f67665e12a2a6d5fc3e52511688aa8aa020b23216b2771950c169cbf1da8", "owner": {"column": 20, "file": "src/core/resource.cc", "line": 280, "offset": 8947}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "c30f88fc8f4041f38b9d0eb98f72056f116cb7d54b2774826d3b14630ddff2dc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c3f5bb385e1ac9564980a418309475a82f8927ce5a09529dfbfc428afa6fe6e7"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt source_cpu_resource_layout_valid(o) -> bool
 //@ antt hwloc_ffi_219() -> bool
+//@ requires source_cpu_resource_layout_valid(o)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self)
 //@ throws true
 //@ modifies self
+//@ modifies o
 void contract_d7d2f67665e12a2a6d5f(type_8e6ef12561f5e14b& self, type_7f3157562e3b3a5f o);
 
 //@ target seastar::cgroup::cgroup2_path_my_pid()

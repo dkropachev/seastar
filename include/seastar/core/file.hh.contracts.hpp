@@ -243,10 +243,12 @@ void contract_112b975b52424c99e359(type_ab4811415c4ae1e2& self) noexcept;
 //@ target seastar::file_impl::list_directory(std::function<seastar::future<> (seastar::directory_entry)>)
 //@ bind {"canonical_signature": "seastar::subscription<seastar::directory_entry> (std::function<seastar::future<> (seastar::directory_entry)>)", "id": "clang:132731338de71344d96e0b5bddb6bf8c178f3d97186e71db4b09c05ece5cbc25", "owner": {"column": 43, "file": "include/seastar/core/file.hh", "line": 243, "offset": 10310}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "eedf3e3a80a182d7d4582690fbfe59853291ac8529019d1780f4dce13d18da2f", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6fd48ef4dcf3eed569b20626ef2398be775d254d810dcd68d8fba7db48b4dbae"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(next) -> bool
 //@ antt io_completion_progress_216(self) -> bool
 //@ antt storage_fault_boundary_218() -> bool
 //@ antt file_io_state_consistent(self, result) -> bool
 //@ requires file_handle_state_valid(self)
+//@ requires callback_contract_217(next)
 //@ requires io_completion_progress_216(self)
 //@ requires storage_fault_boundary_218()
 //@ ensures file_handle_state_valid(self) && file_io_state_consistent(self, result)

@@ -63,7 +63,7 @@ All blocking/waiting operations retain explicit `#216` progress predicates and
   (`iostream.hh`, `iostream-impl.hh`).
 - Disk I/O & thread pool: `io_queue_starvation_216` (`io_queue.hh`, `src/core/io_queue.cc`,
   `internal/io_sink.hh`), `io_completion_progress_216` (`file.hh`, `src/core/file-impl.hh`,
-  `src/core/file.cc`, `src/core/fstream.cc`, `fsnotify.hh`, `src/core/fsnotify.cc`),
+  `src/core/file.cc`, `src/core/fstream.cc`, `src/core/fsnotify.cc`),
   `thread_pool_work_progress_216` (`src/core/thread_pool.hh`, `src/core/thread_pool.cc`).
 
 ## Arbitrary User Callbacks and Functors (`dkropachev/cpp-contracts#217`)
@@ -71,18 +71,20 @@ All blocking/waiting operations retain explicit `#216` progress predicates and
 Higher-order APIs that invoke arbitrary caller-supplied functors, mappers, reducers, consumers,
 reclaimers, metric value callbacks, expiry/abort handlers, or unwinder callbacks cannot achieve
 unconditional `proved` verdicts (`environment/arbitrary-user-callbacks-and-functors`). Genuine
-callable parameters retain explicit `callback_contract_217(...)` preconditions (strictly excluded
-from non-callable types such as `std::unique_ptr<T, void(*)(T*)>`):
+callable parameters (and stored-callback invokers `reclaimer::do_reclaim` and
+`registered_metric::operator()`) retain explicit `callback_contract_217(...)` preconditions
+(strictly excluded from non-callable types such as `std::unique_ptr<T, void(*)(T*)>`):
 
 - Lifetime & aggregation combinators: `do_with.hh`, `map_reduce.hh`, `shared_mutex.hh`
-  (`with_shared`, `with_lock`), `circular_buffer.hh` / `circular_buffer_fixed_capacity.hh`
-  (`for_each`), `expiring_fifo.hh` (`OnExpiry`), `abortable_fifo.hh` (`OnAbort`).
+  (`with_shared`, `with_lock`), `circular_buffer.hh` (`for_each`), `expiring_fifo.hh`
+  (`OnExpiry`), `abortable_fifo.hh` (`OnAbort`).
 - Streams & I/O consumers: `stream.hh` (`listen`), `iostream.hh` / `iostream-impl.hh` (`consume`),
-  `simple-stream.hh`, `file.hh` (`list_directory`), `src/core/thread_pool.hh` (`submit`).
+  `simple-stream.hh` (`with_serialized_stream`, `with_stream`), `file.hh` / `src/core/file.cc`
+  (`list_directory`), `internal/io_sink.hh` (`drain`), `src/core/thread_pool.hh` (`submit`).
 - Allocator reclaimers, metrics & app runners: `memory.hh` / `src/core/memory.cc` (reclaimers and
   diagnostics writers), `slab.hh`, `metrics.hh` / `metrics_api.hh` / `src/core/prometheus.cc`
-  (metric value/label callbacks), `app-template.hh` (`run`), `src/core/exception_hacks.cc`
-  (`dl_iterate_phdr` callback).
+  (metric value/projection/foreach callbacks), `src/core/app-template.cc` (`run`),
+  `src/core/exception_hacks.cc` (`dl_iterate_phdr` callback).
 
 ## Memory Exhaustion, Storage Faults, and Process Abort (`dkropachev/cpp-contracts#218`)
 
@@ -119,4 +121,4 @@ The following external/kernel/generated surfaces remain explicit `#219` trust bo
 | `ffi/lttng-ust` | `include/seastar/core/internal/io_trace_tp.h.contracts.hpp`, `include/seastar/core/internal/reactor_trace_tp.h.contracts.hpp` | `lttng_ust_tracepoint_219` | LTTng-UST tracepoint registration and event emission hooks. |
 | `ffi/libprotobuf`, `generated/protoc-metrics2` | `src/core/metrics.cc.contracts.hpp`, `include/seastar/core/prometheus.hh.contracts.hpp`, `src/core/prometheus.cc.contracts.hpp` | `protobuf_metrics2_ffi_219`, `yaml_and_protobuf_metrics_219` | Generated `gen/src/proto/metrics2.pb.{h,cc}` and `libprotobuf` serialization. |
 | `ffi/glibc-libstdcxx-runtime` | `include/seastar/core/app-template.hh.contracts.hpp`, `src/core/app-template.cc.contracts.hpp`, `src/core/program_options.hh.contracts.hpp`, `src/core/program_options.cc.contracts.hpp`, `src/core/on_internal_error.cc.contracts.hpp`, `include/seastar/core/print.hh.contracts.hpp` | `boost_program_options_ffi_219`, `libc_abort_or_throw_219`, `os_stdio_write_219` | Boost `program_options` CLI parsing, `std::abort()`, and stdio writes. |
-| `kernel/reactor-syscalls-and-async-io` | `include/seastar/core/file.hh.contracts.hpp`, `src/core/file-impl.hh.contracts.hpp`, `src/core/file.cc.contracts.hpp`, `src/core/fstream.cc.contracts.hpp`, `include/seastar/core/fsnotify.hh.contracts.hpp`, `src/core/fsnotify.cc.contracts.hpp`, `src/core/fsqual.cc.contracts.hpp`, `include/seastar/core/posix.hh.contracts.hpp`, `src/core/posix.cc.contracts.hpp`, `src/core/syscall_result.hh.contracts.hpp`, `include/seastar/core/internal/uname.hh.contracts.hpp`, `src/core/uname.cc.contracts.hpp`, `src/core/thread_pool.hh.contracts.hpp`, `src/core/thread_pool.cc.contracts.hpp`, `src/core/memory.cc.contracts.hpp` | `os_file_io_syscall_219`, `os_posix_syscall_219`, `os_inotify_syscall_219`, `os_uname_syscall_219`, `os_mmap_syscall_219` | Linux `pread`/`pwrite`/`fsync`/`fallocate`/`inotify`/`uname`/`mmap`/`madvise`/POSIX descriptor syscalls. |
+| `kernel/reactor-syscalls-and-async-io` | `include/seastar/core/file.hh.contracts.hpp`, `src/core/file-impl.hh.contracts.hpp`, `src/core/file.cc.contracts.hpp`, `src/core/fstream.cc.contracts.hpp`, `src/core/fsnotify.cc.contracts.hpp`, `src/core/fsqual.cc.contracts.hpp`, `include/seastar/core/posix.hh.contracts.hpp`, `src/core/posix.cc.contracts.hpp`, `src/core/syscall_result.hh.contracts.hpp`, `include/seastar/core/internal/uname.hh.contracts.hpp`, `src/core/uname.cc.contracts.hpp`, `src/core/thread_pool.hh.contracts.hpp`, `src/core/thread_pool.cc.contracts.hpp`, `src/core/memory.cc.contracts.hpp` | `os_file_io_syscall_219`, `os_posix_syscall_219`, `os_inotify_syscall_219`, `os_uname_syscall_219`, `os_mmap_syscall_219` | Linux `pread`/`pwrite`/`fsync`/`fallocate`/`inotify`/`uname`/`mmap`/`madvise`/POSIX descriptor syscalls. |

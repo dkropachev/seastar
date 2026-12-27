@@ -483,12 +483,14 @@ type_387c7058f6e8c669 contract_0b7de224ba94ae22ca7f(const type_d94702c84ab2fd0e&
 //@ bind {"canonical_signature": "FMT_COMPILE_STRING () const", "id": "clang:0b996fbdaa33c0ce56affa39a28983e1e0b445aea8c55e32986bd9b1b3c3e8bc", "owner": {"column": 47, "file": "src/core/prometheus.cc", "line": 872, "offset": 29343}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt prometheus_exporter_state_valid(self) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires oom_allocation_boundary_218()
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_7b4aed9149ed0958 contract_0b996fbdaa33c0ce56af(const type_509305899b4b7355& self);
 
@@ -526,7 +528,7 @@ void contract_11967cdb4ac246ba5aaa(type_e178e031ff80e335& self, type_39f1b9c988d
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_1f165c371559c9da contract_1198b4dad0ece8205810(type_cb9e93f6615c0ed6& self) noexcept;
 
 //@ target seastar::prometheus::metrics_families_per_shard::begin() const
@@ -614,9 +616,8 @@ bool contract_1d40a667ffe43e1e295d(const type_1b85b2f400115440& self, type_ab24c
 //@ target seastar::prometheus::(anonymous)::fmt_buf::inserter_iterator::inserter_iterator(seastar::prometheus::(anonymous namespace)::fmt_buf &) noexcept
 //@ bind {"canonical_signature": "void (seastar::prometheus::(anonymous namespace)::fmt_buf &) noexcept", "id": "clang:1d670e85181687dfa7ca76bbdf31e87efa65be4e992073c49b6ad27980550c86", "owner": {"column": 18, "file": "src/core/prometheus.cc", "line": 208, "offset": 6433}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt prometheus_exporter_state_valid(self) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
-//@ requires prometheus_exporter_state_valid(self)
+//@ antt prometheus_exporter_state_valid(self) -> bool
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws false
@@ -640,23 +641,27 @@ type_b675045e2966e53a contract_1ea6f36e1a995d420ffd(type_d94702c84ab2fd0e& self,
 //@ target seastar::prometheus::write_value_as_string::(lambda at src/core/prometheus.cc:872:47)::operator()::FMT_COMPILE_STRING::operator basic_string_view() const
 //@ bind {"canonical_signature": "fmt::basic_string_view<char> () const", "id": "clang:20a5436702b1dbface2e7e0a6f07adbafd2957f81b596932d18f59e601b8f28d", "owner": {"column": 47, "file": "src/core/prometheus.cc", "line": 872, "offset": 29343}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires oom_allocation_boundary_218()
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_08366745554f3a64 contract_20a5436702b1dbface2e(const type_8b1cbf7e89f727d8& self);
 
 //@ target seastar::prometheus::write_name_and_labels(seastar::prometheus::(anonymous namespace)::fmt_buf &, std::basic_string_view<char>, type-parameter-0-1, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &, type-parameter-0-0)
 //@ bind {"canonical_signature": "void (seastar::prometheus::(anonymous namespace)::fmt_buf &, std::basic_string_view<char>, type-parameter-0-1, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &, type-parameter-0-0)", "id": "clang:21249591d38dad9e26dd13a495e8faa81d516c0184d744302d9dcb97327f1635", "owner": {"column": 13, "file": "src/core/prometheus.cc", "line": 394, "offset": 13085}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/core/prometheus.cc", "line": 393, "offset": 13046}, "end": {"column": 36, "file": "src/core/prometheus.cc", "line": 393, "offset": 13071}}, "kind": "TemplateTypeParameter", "name": "Extra"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(buf) -> bool
+//@ requires oom_allocation_boundary_218()
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exposition_consistent(buf)
-//@ throws false
+//@ throws true
 //@ modifies buf
 void contract_21249591d38dad9e26dd(type_c37811e2964ab26c buf, type_944a8c1d9b091ec2 name, type_929260ad9b9ea9fe suffix, type_ad73f92b6b0b1986 labels, type_7825c8cbb430faa5 ctx, type_2e4aaf05df1cbfb3 extra);
 
@@ -675,11 +680,13 @@ type_0fc84672cf244c94 contract_22c3791c62b3848e8a5b(type_b26caec5adfaeb48& self,
 //@ target seastar::prometheus::write_series(seastar::prometheus::(anonymous namespace)::fmt_buf &, std::basic_string_view<char>, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &, type-parameter-0-1, std::basic_string_view<char>, type-parameter-0-0)
 //@ bind {"canonical_signature": "void (seastar::prometheus::(anonymous namespace)::fmt_buf &, std::basic_string_view<char>, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &, type-parameter-0-1, std::basic_string_view<char>, type-parameter-0-0)", "id": "clang:23e3f5a73c56a380d1a729ec4b78f29bf64cf3495c5cb76138949e6f2bafb086", "owner": {"column": 20, "file": "src/core/prometheus.cc", "line": 822, "offset": 27385}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/core/prometheus.cc", "line": 821, "offset": 27339}, "end": {"column": 36, "file": "src/core/prometheus.cc", "line": 821, "offset": 27364}}, "kind": "TemplateTypeParameter", "name": "Extra"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(buf) -> bool
+//@ requires oom_allocation_boundary_218()
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exposition_consistent(buf)
-//@ throws false
+//@ throws true
 //@ modifies buf
 void contract_23e3f5a73c56a380d1a7(type_c37811e2964ab26c buf, type_944a8c1d9b091ec2 name, type_ad73f92b6b0b1986 labels, type_7825c8cbb430faa5 ctx, type_929260ad9b9ea9fe v, type_944a8c1d9b091ec2 suffix, type_2e4aaf05df1cbfb3 e);
 
@@ -755,8 +762,10 @@ type_359703216daf0222 contract_2a556f66b76c618033b4(type_5800b386a97dc005& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:2dfb815c9269ed1b77a5f26e48bb81afea91d37654bfdd610a710d2443f95dd6", "owner": {"column": 10, "file": "src/core/prometheus.cc", "line": 186, "offset": 5916}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt prometheus_exporter_state_valid(self) -> bool
+//@ antt container_non_empty(self) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires container_non_empty(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
@@ -803,9 +812,11 @@ type_929260ad9b9ea9fe contract_3f4fb919dacc81bf90ac(const type_8bbf4922bac04bbf&
 //@ target seastar::prometheus::metric_family_iterator::operator->()
 //@ bind {"canonical_signature": "seastar::prometheus::metric_family *()", "id": "clang:3f99851c51bc724605999a702f6f6af06e53e79e4c617ce5c23000f0e198bc47", "owner": {"column": 20, "file": "src/core/prometheus.cc", "line": 701, "offset": 23034}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
@@ -830,9 +841,11 @@ type_929260ad9b9ea9fe contract_40052d582ce958105742(const type_b588433be58e1267&
 //@ target seastar::prometheus::metric_family_iterator::operator*()
 //@ bind {"canonical_signature": "seastar::prometheus::metric_family &()", "id": "clang:41ddfa13bcf8d30285354064eea5b7fec6e297db7c292589f1d7025044631629", "owner": {"column": 20, "file": "src/core/prometheus.cc", "line": 697, "offset": 22972}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
@@ -937,9 +950,8 @@ type_0fc84672cf244c94 contract_573a4c8af34c1791e928(const type_021db8906166e7ad&
 //@ target seastar::prometheus::(anonymous)::fmt_buf::fmt_buf()
 //@ bind {"canonical_signature": "void ()", "id": "clang:597f6c1628a16f677b6df4726f8d38bcaef588fe6226a965339120bbe80bf168", "owner": {"column": 5, "file": "src/core/prometheus.cc", "line": 126, "offset": 3821}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt prometheus_exporter_state_valid(self) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
-//@ requires prometheus_exporter_state_valid(self)
+//@ antt prometheus_exporter_state_valid(self) -> bool
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
@@ -1074,9 +1086,10 @@ type_985ccee9f848aaa0 contract_6ad61bcfea277e20f10f(type_674c6dc80a15dffd& self,
 //@ target seastar::prometheus::(anonymous)::fmt_buf::fmt_buf(const seastar::prometheus::(anonymous namespace)::fmt_buf &)
 //@ bind {"canonical_signature": "void (const seastar::prometheus::(anonymous namespace)::fmt_buf &)", "id": "clang:6fc312bf72f5327473a160fd9c55814a928f693e5741574f10b58005977a754f", "owner": {"column": 5, "file": "src/core/prometheus.cc", "line": 131, "offset": 3915}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt prometheus_exporter_state_valid(self) -> bool
+//@ antt source_prometheus_exporter_state_valid(arg0) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
-//@ requires prometheus_exporter_state_valid(self)
+//@ antt prometheus_exporter_state_valid(self) -> bool
+//@ requires source_prometheus_exporter_state_valid(arg0)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws false
@@ -1086,12 +1099,14 @@ void contract_6fc312bf72f5327473a1(type_d94702c84ab2fd0e& self, type_8aea5e6ae98
 //@ target seastar::prometheus::write_series::(lambda at src/core/prometheus.cc:827:45)::operator()::FMT_COMPILE_STRING::operator basic_string_view() const
 //@ bind {"canonical_signature": "fmt::basic_string_view<char> () const", "id": "clang:6ffd7c6714d87f04f7fbbc49548b78ef872d474cde818e7591a0b3b5b75047fc", "owner": {"column": 45, "file": "src/core/prometheus.cc", "line": 827, "offset": 27865}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "write_series(buf_t &, std::string_view, const labels_type &, const config &, auto, std::string_view, Extra)", "kind": "FunctionTemplate", "name": "write_series", "usr": "c:prometheus.cc@N@seastar@N@prometheus@FT@>2#T#Twrite_series#&$@N@seastar@N@prometheus@aN@S@fmt_buf#$@N@std@S@basic_string_view>#C#$@N@std@S@char_traits>#C#&1$@N@std@S@map>#$@N@seastar@S@basic_sstring>#C#i#Vi15#Vb1#$@N@seastar@N@metrics@N@impl@S@escaped_string#$@N@std@S@less>#S6_#$@N@std@S@allocator>#$@N@std@S@pair>#1S6_#S7_#&1$@N@seastar@N@prometheus@S@config#t0.1#S2_#t0.0#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires oom_allocation_boundary_218()
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_08366745554f3a64 contract_6ffd7c6714d87f04f7fb(const type_8e1cca166ca22eff& self);
 
@@ -1110,9 +1125,11 @@ type_b30614e938007035 contract_7478cb0061261ec4a66a(const type_e178e031ff80e335&
 //@ target seastar::prometheus::metrics_families_per_shard::operator[](unsigned long) const
 //@ bind {"canonical_signature": "const seastar::foreign_ptr<seastar::shared_ptr<seastar::metrics::impl::values_copy>> &(unsigned long) const", "id": "clang:75bcbb9e1d6282a47614d4a5fb28ea762c6df576d1511fccd77aa6077cfbeeb0", "owner": {"column": 22, "file": "src/core/prometheus.cc", "line": 554, "offset": 18462}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt index_in_range(self, n) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires index_in_range(self, n)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
@@ -1163,7 +1180,7 @@ type_d09f2b689da97f59 contract_7dc258286a563f840754(type_d09f2b689da97f59 mt, ty
 //@ requires prometheus_exporter_state_valid(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_08366745554f3a64 contract_7deaa1758c0a909eca91(const type_6d4908d199903ff0& self);
 
@@ -1176,7 +1193,7 @@ type_08366745554f3a64 contract_7deaa1758c0a909eca91(const type_6d4908d199903ff0&
 //@ requires prometheus_exporter_state_valid(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_7f2979ef5057fdd10ee9(const type_1056c5dbf3917f3c& self);
 
@@ -1319,13 +1336,15 @@ type_62215705b0a713b1 contract_9018c9b74c80939e81cd(type_d94702c84ab2fd0e& self,
 //@ bind {"canonical_signature": "char ()", "id": "clang:92ec928b724c15465d6ca22a9fb90c530e283d641c21063019d4d6a300d86754", "owner": {"column": 10, "file": "src/core/prometheus.cc", "line": 191, "offset": 6024}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt prometheus_exporter_state_valid(self) -> bool
+//@ antt container_non_empty(self) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires container_non_empty(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 char contract_92ec928b724c15465d6c(type_d94702c84ab2fd0e& self);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::remaining() const noexcept
@@ -1457,8 +1476,10 @@ void contract_b249c36aa0f441fb50d6(type_b26caec5adfaeb48& self, type_c23d1741699
 //@ target seastar::prometheus::metric_family::foreach_metric(std::function<void (const seastar::metrics::impl::metric_value &, const seastar::metrics::impl::metric_series_metadata &)> &&)
 //@ bind {"canonical_signature": "void (std::function<void (const seastar::metrics::impl::metric_value &, const seastar::metrics::impl::metric_series_metadata &)> &&)", "id": "clang:b33863cbc6f681e19c36a72c8e761afa2dfcbc165ad215ff6b86ee4fdb8f6b69", "owner": {"column": 21, "file": "src/core/prometheus.cc", "line": 742, "offset": 24562}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(f) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires callback_contract_217(f)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
@@ -1617,9 +1638,11 @@ type_944a8c1d9b091ec2 contract_c3abc0a06eabdbbe2db5(const type_d94702c84ab2fd0e&
 //@ target seastar::prometheus::metrics_families_per_shard::operator[](unsigned long)
 //@ bind {"canonical_signature": "seastar::foreign_ptr<seastar::shared_ptr<seastar::metrics::impl::values_copy>> &(unsigned long)", "id": "clang:c4e13d5992a3509550b6d089281d80a3d3c6d6f6dbd2a1555b9de03aa1c77001", "owner": {"column": 16, "file": "src/core/prometheus.cc", "line": 550, "offset": 18386}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt index_in_range(self, n) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires index_in_range(self, n)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
@@ -1736,12 +1759,14 @@ type_985ccee9f848aaa0 contract_d4cfac46e7204189fd1b(type_040f582c7cc5ea05 server
 //@ bind {"canonical_signature": "auto () const", "id": "clang:da9332063ac7a7b1f890114a6c1d1e05b2242791ec3aaaaaaead21805a247aaa", "owner": {"column": 45, "file": "src/core/prometheus.cc", "line": 827, "offset": 27865}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "write_series(buf_t &, std::string_view, const labels_type &, const config &, auto, std::string_view, Extra)", "kind": "FunctionTemplate", "name": "write_series", "usr": "c:prometheus.cc@N@seastar@N@prometheus@FT@>2#T#Twrite_series#&$@N@seastar@N@prometheus@aN@S@fmt_buf#$@N@std@S@basic_string_view>#C#$@N@std@S@char_traits>#C#&1$@N@std@S@map>#$@N@seastar@S@basic_sstring>#C#i#Vi15#Vb1#$@N@seastar@N@metrics@N@impl@S@escaped_string#$@N@std@S@less>#S6_#$@N@std@S@allocator>#$@N@std@S@pair>#1S6_#S7_#&1$@N@seastar@N@prometheus@S@config#t0.1#S2_#t0.0#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt prometheus_exporter_state_valid(self) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires oom_allocation_boundary_218()
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_da9332063ac7a7b1f890(const type_b4259b863c448941& self);
 
@@ -1834,9 +1859,10 @@ type_1dbc391193870423 contract_e6f8236bbd505d1d1993(type_b26caec5adfaeb48& self)
 //@ target seastar::prometheus::(anonymous)::fmt_buf::fmt_buf(seastar::prometheus::(anonymous namespace)::fmt_buf &&)
 //@ bind {"canonical_signature": "void (seastar::prometheus::(anonymous namespace)::fmt_buf &&)", "id": "clang:eae33b50f9379dd3b943289c91b3c709fe05a8b84f2bc2252bfd6e91ea9f695a", "owner": {"column": 5, "file": "src/core/prometheus.cc", "line": 132, "offset": 3953}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt prometheus_exporter_state_valid(self) -> bool
+//@ antt source_prometheus_exporter_state_valid(arg0) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
-//@ requires prometheus_exporter_state_valid(self)
+//@ antt prometheus_exporter_state_valid(self) -> bool
+//@ requires source_prometheus_exporter_state_valid(arg0)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws false
@@ -1865,7 +1891,7 @@ void contract_edee1b4485fbc210eaf4(type_c37811e2964ab26c buf, type_7825c8cbb430f
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_95b6dac1fe486b61 contract_ee25ae7ddfc716cba955(type_d94702c84ab2fd0e& self) noexcept;
 
 //@ target seastar::prometheus::metrics_handler::write_body(seastar::prometheus::details::write_body_args, seastar::output_stream<char> &&)
@@ -1899,8 +1925,10 @@ type_62215705b0a713b1 contract_ef52c31d7bf070b73793(type_d94702c84ab2fd0e& self,
 //@ target seastar::prometheus::metric_family_iterator::foreach_metric(std::function<void (const seastar::metrics::impl::metric_value &, const seastar::metrics::impl::metric_series_metadata &)> &&)
 //@ bind {"canonical_signature": "void (std::function<void (const seastar::metrics::impl::metric_value &, const seastar::metrics::impl::metric_series_metadata &)> &&)", "id": "clang:efaad216390c0633919776f5b8e9c532be845c4c989f9d0b7a1cc43308a58f02", "owner": {"column": 10, "file": "src/core/prometheus.cc", "line": 720, "offset": 23396}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0d345c7983393777a2b794b18bf266d5eba105ace077e3e4cbd077741ec9c620", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "26e83908590cf47f9efcd8071ba47d29feae910a334e46ad1739df54aee17d4f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(f) -> bool
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires callback_contract_217(f)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true

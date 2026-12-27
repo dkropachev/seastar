@@ -791,6 +791,231 @@ class RemainingCoreSidecarReadinessAndSoundnessTests(unittest.TestCase):
         ):
             self.assertIn(token, doc)
 
+    def test_trust_doc_sidecar_lists_reconcile_with_actual_sidecar_predicates(self):
+        """Every sidecar listed under #216/#217/#218/#219 in remaining-core-trust-boundaries.md MUST contain the named predicate."""
+        doc_reconcile = (
+            # #216
+            ("lock_waiter_progress_216", ("include/seastar/core/rwlock.hh", "include/seastar/core/shared_mutex.hh")),
+            ("shared_future_waiter_progress_216", ("include/seastar/core/shared_future.hh",)),
+            ("scheduler_wakeup_progress_216", ("src/core/future-util.cc",)),
+            ("queue_waiter_progress_216", ("include/seastar/core/queue.hh",)),
+            ("pipe_waiter_progress_216", ("include/seastar/core/pipe.hh",)),
+            ("stream_consumer_progress_216", ("include/seastar/core/stream.hh",)),
+            ("stream_io_progress_216", ("include/seastar/core/iostream.hh", "include/seastar/core/iostream-impl.hh")),
+            ("io_queue_starvation_216", ("include/seastar/core/io_queue.hh", "src/core/io_queue.cc", "include/seastar/core/internal/io_sink.hh")),
+            ("io_completion_progress_216", ("include/seastar/core/file.hh", "src/core/file-impl.hh", "src/core/file.cc", "src/core/fstream.cc", "src/core/fsnotify.cc")),
+            ("thread_pool_work_progress_216", ("src/core/thread_pool.hh", "src/core/thread_pool.cc")),
+            # #217
+            ("callback_contract_217", (
+                "include/seastar/core/do_with.hh", "include/seastar/core/map_reduce.hh",
+                "include/seastar/core/shared_mutex.hh", "include/seastar/core/circular_buffer.hh",
+                "include/seastar/core/expiring_fifo.hh", "include/seastar/core/abortable_fifo.hh",
+                "include/seastar/core/stream.hh", "include/seastar/core/iostream.hh",
+                "include/seastar/core/iostream-impl.hh", "include/seastar/core/simple-stream.hh",
+                "include/seastar/core/file.hh", "src/core/file.cc",
+                "include/seastar/core/internal/io_sink.hh", "src/core/thread_pool.hh",
+                "include/seastar/core/memory.hh", "src/core/memory.cc",
+                "include/seastar/core/slab.hh", "include/seastar/core/metrics.hh",
+                "include/seastar/core/metrics_api.hh", "src/core/prometheus.cc",
+                "src/core/app-template.cc", "src/core/exception_hacks.cc",
+            )),
+            # #218
+            ("oom_allocation_boundary_218", (
+                "include/seastar/core/memory.hh", "src/core/memory.cc", "include/seastar/core/slab.hh",
+                "include/seastar/core/aligned_buffer.hh", "include/seastar/core/internal/buffer_allocator.hh",
+                "include/seastar/core/temporary_buffer.hh", "include/seastar/core/polymorphic_temporary_buffer.hh",
+                "include/seastar/core/deleter.hh", "include/seastar/core/shared_ptr.hh",
+                "include/seastar/core/sstring.hh", "src/core/sstring.cc", "include/seastar/core/circular_buffer.hh",
+                "include/seastar/core/chunked_fifo.hh", "include/seastar/core/expiring_fifo.hh",
+                "include/seastar/core/abortable_fifo.hh", "include/seastar/core/scattered_message.hh",
+                "include/seastar/core/vector-data-sink.hh", "include/seastar/core/format.hh",
+                "include/seastar/core/ragel.hh", "include/seastar/core/do_with.hh",
+                "include/seastar/core/map_reduce.hh", "include/seastar/core/shared_future.hh",
+                "include/seastar/core/iostream.hh", "include/seastar/core/iostream-impl.hh",
+                "include/seastar/core/metrics.hh", "include/seastar/core/metrics_api.hh",
+                "include/seastar/core/metrics_registration.hh", "src/core/metrics.cc",
+                "src/core/prometheus-impl.hh", "src/core/prometheus.cc",
+            )),
+            ("storage_fault_boundary_218", (
+                "include/seastar/core/file.hh", "src/core/file-impl.hh", "src/core/file.cc",
+                "src/core/fstream.cc", "src/core/fsqual.cc", "include/seastar/core/io_queue.hh",
+                "src/core/io_queue.cc",
+            )),
+            ("oom_or_abort_boundary_218", ("src/core/on_internal_error.cc",)),
+            # #219
+            ("openssl_ffi_219", ("src/core/crypto_openssl.cc",)),
+            ("gnutls_ffi_219", ("src/core/crypto_gnutls.cc",)),
+            ("dl_iterate_phdr_unwinder_219", ("src/core/exception_hacks.cc",)),
+            ("hwloc_ffi_219", ("include/seastar/core/resource.hh", "src/core/resource.cc")),
+            ("yaml_cpp_ffi_219", ("include/seastar/core/disk_params.hh", "src/core/disk_params.cc", "include/seastar/core/relabel_config.hh")),
+            ("yaml_and_protobuf_metrics_219", ("src/core/metrics.cc",)),
+            ("lttng_ust_tracepoint_219", ("include/seastar/core/internal/io_trace_tp.h", "include/seastar/core/internal/reactor_trace_tp.h")),
+            ("protobuf_metrics2_ffi_219", ("include/seastar/core/prometheus.hh", "src/core/prometheus.cc")),
+            ("boost_program_options_ffi_219", ("include/seastar/core/app-template.hh", "src/core/app-template.cc", "src/core/program_options.hh", "src/core/program_options.cc")),
+            ("libc_abort_or_throw_219", ("src/core/on_internal_error.cc",)),
+            ("os_stdio_write_219", ("include/seastar/core/print.hh",)),
+            ("os_file_io_syscall_219", ("include/seastar/core/file.hh", "src/core/file-impl.hh", "src/core/file.cc", "src/core/fstream.cc", "src/core/fsqual.cc")),
+            ("os_posix_syscall_219", ("include/seastar/core/posix.hh", "src/core/posix.cc", "src/core/syscall_result.hh", "src/core/thread_pool.hh", "src/core/thread_pool.cc")),
+            ("os_inotify_syscall_219", ("src/core/fsnotify.cc",)),
+            ("os_uname_syscall_219", ("include/seastar/core/internal/uname.hh", "src/core/uname.cc")),
+            ("os_mmap_syscall_219", ("src/core/memory.cc",)),
+        )
+        for pred, sources in doc_reconcile:
+            for src in sources:
+                txt = (ROOT / (src + ".contracts.hpp")).read_text(encoding="utf-8")
+                self.assertIn(pred, txt, f"trust-doc mismatch: {pred!r} missing from {src}.contracts.hpp")
+
+    def test_rc1_throws_modifies_bounds_and_boundary_regressions(self):
+        """Regression checks for PR #16 Review Cycle 1 findings 1-4 across all 95 sidecars."""
+        def find_blocks(rel_sidecar, target_substr):
+            matches = []
+            for block in parse_sidecar_blocks(ROOT / rel_sidecar):
+                keys = {}
+                for ann in block["annotations"]:
+                    k, _, v = ann["text"].partition(" ")
+                    keys.setdefault(k, []).append(v)
+                if "target" in keys and target_substr in keys["target"][0]:
+                    matches.append((keys["target"][0], keys, block["declaration"]))
+            return matches
+
+        # Finding 1: All 11 metrics.hh factories must declare throws true + oom_allocation_boundary_218(),
+        # and prometheus::write_series / write_name_and_labels must declare throws true.
+        for fn_substr in (
+            "seastar::metrics::make_queue_length(",
+            "seastar::metrics::make_current_bytes(",
+            "seastar::metrics::make_histogram(",
+            "seastar::metrics::make_gauge(",
+            "seastar::metrics::make_counter(",
+            "seastar::metrics::make_summary(",
+            "seastar::metrics::make_total_bytes(",
+            "seastar::metrics::make_total_operations(",
+        ):
+            found = find_blocks("include/seastar/core/metrics.hh.contracts.hpp", fn_substr)
+            self.assertTrue(found, f"missing {fn_substr}")
+            for tgt, keys, _ in found:
+                self.assertEqual(keys.get("throws"), ["true"], f"allocating factory must be throws true: {tgt}")
+                self.assertTrue(
+                    any("oom_allocation_boundary_218()" in r for r in keys.get("requires", [])),
+                    f"missing oom_allocation_boundary_218() on {tgt}",
+                )
+        for fn_substr in ("seastar::prometheus::write_series(", "seastar::prometheus::write_name_and_labels("):
+            found = find_blocks("src/core/prometheus.cc.contracts.hpp", fn_substr)
+            self.assertEqual(len(found), 1, fn_substr)
+            self.assertEqual(found[0][1].get("throws"), ["true"], fn_substr)
+
+        # Finding 2: Exact modifies footprints on mutating get()/operator[]/move-ctors/consume_be + global move-ctor sweep.
+        modifies_checks = (
+            ("include/seastar/core/iostream.hh.contracts.hpp", "seastar::data_source::get() noexcept", {"self"}),
+            ("src/core/fstream.cc.contracts.hpp", "seastar::pipe_data_source_impl::get()", {"self"}),
+            ("include/seastar/core/metrics_api.hh.contracts.hpp", "seastar::metrics::impl::metric_family::operator[](", {"self"}),
+            ("src/core/resource.cc.contracts.hpp", "seastar::resource::hwloc::internal::topology_holder::get()", {"self"}),
+            ("src/core/file.cc.contracts.hpp", "seastar::file_handle::file_handle(seastar::file_handle &&) noexcept", {"self", "x"}),
+            ("src/core/resource.cc.contracts.hpp", "seastar::resource::io_queue_topology::io_queue_topology(seastar::resource::io_queue_topology &&)", {"self", "o"}),
+            ("include/seastar/core/byteorder.hh.contracts.hpp", "seastar::consume_be(const char *&) noexcept", {"p"}),
+        )
+        for rel, substr, expected_mods in modifies_checks:
+            found = find_blocks(rel, substr)
+            self.assertTrue(found, f"missing {substr} in {rel}")
+            for tgt, keys, _ in found:
+                self.assertTrue(expected_mods <= set(keys.get("modifies", [])), f"{tgt} modifies={keys.get('modifies')} expected>={expected_mods}")
+        mf_op = find_blocks("include/seastar/core/metrics_api.hh.contracts.hpp", "seastar::metrics::impl::metric_family::operator[](")[0]
+        self.assertTrue(any("oom_allocation_boundary_218()" in r for r in mf_op[1].get("requires", [])))
+
+        # Global sweep: ZERO move constructors omit their && source param from modifies, and ZERO *& / && params have modifies nothing.
+        for rel in IN_SCOPE_95_SIDECARS:
+            txt = (ROOT / rel).read_text(encoding="utf-8")
+            aliases = {m.group(2): m.group(1) for m in re.finditer(r"// symbolic C\+\+ type: (.+)\nstruct (type_[0-9a-f]+);", txt)}
+            for block in parse_sidecar_blocks(ROOT / rel):
+                keys = {}
+                for ann in block["annotations"]:
+                    k, _, v = ann["text"].partition(" ")
+                    keys.setdefault(k, []).append(v)
+                if "type" in keys:
+                    continue
+                target = keys["target"][0]
+                parts = target.split("(", 1)[0].split("::")
+                is_ctor = len(parts) >= 2 and parts[-1].split("<", 1)[0] == parts[-2].split("<", 1)[0] and not parts[-1].startswith("~")
+                mods = set(keys.get("modifies", []))
+                m = re.search(r"\((.*)\)", block["declaration"])
+                if not m or not m.group(1).strip():
+                    continue
+                for rp in m.group(1).split(","):
+                    ps = rp.strip().rsplit(" ", 1)
+                    if len(ps) != 2 or ps[1] == "self":
+                        continue
+                    bt = ps[0].strip().removeprefix("const ").removesuffix("&").strip()
+                    ct = aliases.get(bt, bt)
+                    if is_ctor and ct.strip().endswith("&&"):
+                        self.assertIn(ps[1], mods, f"move ctor missing && source in modifies: {rel} {target}")
+                    if mods == {"nothing"}:
+                        self.assertFalse("*&" in ct or ct.strip().endswith("&&"), f"mutable *&/&& param with modifies nothing: {rel} {target} {ps[1]} ({ct})")
+
+        # Finding 3: Non-null, non-empty, dereferenceable-iterator, and index-in-range preconditions.
+        guard_checks = (
+            ("include/seastar/core/shared_ptr.hh.contracts.hpp", "seastar::shared_ptr::operator*()", "shared_ptr_non_null(self)"),
+            ("include/seastar/core/shared_ptr.hh.contracts.hpp", "seastar::shared_ptr::operator->()", "shared_ptr_non_null(self)"),
+            ("include/seastar/core/shared_ptr.hh.contracts.hpp", "seastar::lw_shared_ptr::operator*()", "shared_ptr_non_null(self)"),
+            ("include/seastar/core/shared_ptr.hh.contracts.hpp", "seastar::lw_shared_ptr::operator->()", "shared_ptr_non_null(self)"),
+            ("include/seastar/core/weak_ptr.hh.contracts.hpp", "seastar::weak_ptr::operator->()", "weak_ptr_engaged(self)"),
+            ("include/seastar/core/weak_ptr.hh.contracts.hpp", "seastar::weak_ptr::operator*()", "weak_ptr_engaged(self)"),
+            ("include/seastar/core/sstring.hh.contracts.hpp", "seastar::basic_sstring::operator[](", "index_in_range(self,"),
+            ("include/seastar/core/sstring.hh.contracts.hpp", "seastar::basic_sstring::front()", "container_non_empty(self)"),
+            ("include/seastar/core/sstring.hh.contracts.hpp", "seastar::basic_sstring::back()", "container_non_empty(self)"),
+            ("include/seastar/core/circular_buffer.hh.contracts.hpp", "seastar::circular_buffer::operator[](", "index_in_range(self,"),
+            ("include/seastar/core/circular_buffer.hh.contracts.hpp", "seastar::circular_buffer::cbiterator::operator*()", "iterator_dereferenceable(self)"),
+            ("include/seastar/core/circular_buffer.hh.contracts.hpp", "seastar::circular_buffer::cbiterator::operator->()", "iterator_dereferenceable(self)"),
+            ("include/seastar/core/circular_buffer_fixed_capacity.hh.contracts.hpp", "seastar::circular_buffer_fixed_capacity::operator[](", "index_in_range(self,"),
+            ("include/seastar/core/circular_buffer_fixed_capacity.hh.contracts.hpp", "seastar::circular_buffer_fixed_capacity::cbiterator::operator[](", "index_in_range(self,"),
+            ("include/seastar/core/circular_buffer_fixed_capacity.hh.contracts.hpp", "seastar::circular_buffer_fixed_capacity::cbiterator::operator*()", "iterator_dereferenceable(self)"),
+            ("include/seastar/core/circular_buffer_fixed_capacity.hh.contracts.hpp", "seastar::circular_buffer_fixed_capacity::cbiterator::operator->()", "iterator_dereferenceable(self)"),
+            ("include/seastar/core/chunked_fifo.hh.contracts.hpp", "seastar::chunked_fifo::basic_iterator::operator*()", "iterator_dereferenceable(self)"),
+            ("include/seastar/core/chunked_fifo.hh.contracts.hpp", "seastar::chunked_fifo::basic_iterator::operator->()", "iterator_dereferenceable(self)"),
+            ("include/seastar/core/internal/estimated_histogram.hh.contracts.hpp", "approximate_exponential_histogram::operator[](", "index_in_range(self,"),
+            ("include/seastar/core/internal/estimated_histogram.hh.contracts.hpp", "approximate_exponential_histogram::get(unsigned long)", "index_in_range(self,"),
+            ("src/core/io_queue.cc.contracts.hpp", "cancellable_queue::pop_front()", "container_non_empty(self)"),
+            ("src/core/memory.cc.contracts.hpp", "small_pool_array::operator[](", "index_in_range(self,"),
+            ("src/core/memory.cc.contracts.hpp", "page_list::back(", "container_non_empty(self)"),
+            ("src/core/memory.cc.contracts.hpp", "page_list::front(", "page_array_non_null("),
+            ("src/core/memory.cc.contracts.hpp", "page_list::pop_front(", "container_non_empty(self)"),
+            ("src/core/prometheus.cc.contracts.hpp", "fmt_buf::pop_back()", "container_non_empty(self)"),
+            ("src/core/prometheus.cc.contracts.hpp", "fmt_buf::back()", "container_non_empty(self)"),
+            ("src/core/prometheus.cc.contracts.hpp", "metrics_families_per_shard::operator[](", "index_in_range(self,"),
+        )
+        for rel, substr, req_substr in guard_checks:
+            found = find_blocks(rel, substr)
+            self.assertTrue(found, f"missing {substr} in {rel}")
+            for tgt, keys, _ in found:
+                self.assertTrue(
+                    any(req_substr in r for r in keys.get("requires", [])),
+                    f"missing {req_substr!r} in requires of {rel} {tgt}: {keys.get('requires')}",
+                )
+
+        # Finding 4: #217 callback_contract_217, #216 lock_waiter_progress_216, and #218 oom_or_abort_boundary_218.
+        boundary_checks = (
+            ("include/seastar/core/file.hh.contracts.hpp", "file_impl::list_directory(", "callback_contract_217(next)"),
+            ("src/core/file.cc.contracts.hpp", "posix_file_impl::list_directory(std::function", "callback_contract_217(next)"),
+            ("src/core/file.cc.contracts.hpp", "file::list_directory(std::function", "callback_contract_217(next)"),
+            ("src/core/app-template.cc.contracts.hpp", "app_template::run(", "callback_contract_217(func)"),
+            ("src/core/prometheus.cc.contracts.hpp", "metric_family::foreach_metric(", "callback_contract_217(f)"),
+            ("src/core/prometheus.cc.contracts.hpp", "metric_family_iterator::foreach_metric(", "callback_contract_217(f)"),
+            ("include/seastar/core/simple-stream.hh.contracts.hpp", "with_serialized_stream(", "callback_contract_217(visitor)"),
+            ("include/seastar/core/simple-stream.hh.contracts.hpp", "with_stream(", "callback_contract_217(visitor)"),
+            ("include/seastar/core/metrics.hh.contracts.hpp", "collector<type-parameter-0-0>> &, type-parameter-0-1", "callback_contract_217(proj)"),
+            ("include/seastar/core/memory.hh.contracts.hpp", "reclaimer::do_reclaim(", "callback_contract_217(self)"),
+            ("include/seastar/core/metrics_api.hh.contracts.hpp", "registered_metric::operator()(", "callback_contract_217(self)"),
+            ("include/seastar/core/shared_mutex.hh.contracts.hpp", "seastar::with_shared(seastar::shared_mutex &,", "lock_waiter_progress_216(sm)"),
+            ("src/core/on_internal_error.cc.contracts.hpp", "seastar::on_internal_error_noexcept(", "oom_or_abort_boundary_218()"),
+            ("src/core/on_internal_error.cc.contracts.hpp", "seastar::on_fatal_internal_error(", "oom_or_abort_boundary_218()"),
+        )
+        for rel, substr, req_substr in boundary_checks:
+            found = find_blocks(rel, substr)
+            self.assertTrue(found, f"missing {substr} in {rel}")
+            for tgt, keys, _ in found:
+                self.assertTrue(
+                    any(req_substr in r for r in keys.get("requires", [])),
+                    f"missing {req_substr!r} in requires of {rel} {tgt}: {keys.get('requires')}",
+                )
+
 
 class MemoryBufferPointerContainerVerificationTests(unittest.TestCase):
     """Positive proofs and fail-closed negative controls for temporary_buffer, shared_ptr, weak_ptr, sstring, circular_buffer."""

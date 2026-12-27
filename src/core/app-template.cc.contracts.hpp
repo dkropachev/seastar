@@ -162,9 +162,11 @@ type_6c29cf7df205d8b3 contract_3fb52f6fb3c1c7c7612e(type_b316c9f76cf77e1b& self)
 //@ target seastar::app_template::run(int, char **, std::function<seastar::future<> ()> &&) noexcept
 //@ bind {"canonical_signature": "int (int, char **, std::function<seastar::future<> ()> &&) noexcept", "id": "clang:46f7f708c3a4c9ee3162a89802ca1f8e5bf1262cf803352ad9b6420ac10a65ba", "owner": {"column": 15, "file": "src/core/app-template.cc", "line": 171, "offset": 5581}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "24fd681bd53c4bbd977914c567fc3deb12b73213f1c702af192590489fcb076e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b80b281a181fab26a219d6fe14c2bb1a4c04edd234ff4ab69e9fe78a50a8f689"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(func) -> bool
 //@ antt boost_program_options_ffi_219() -> bool
 //@ antt app_template_runtime_consistent(self, result) -> bool
 //@ requires app_template_options_valid(self)
+//@ requires callback_contract_217(func)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws false
@@ -298,9 +300,11 @@ type_95fbb71d63d19128 contract_90fb70e091770ad9c1c3(type_b316c9f76cf77e1b& self)
 //@ target seastar::app_template::run(int, char **, std::function<seastar::future<int> ()> &&) noexcept
 //@ bind {"canonical_signature": "int (int, char **, std::function<seastar::future<int> ()> &&) noexcept", "id": "clang:9729ce83e4b30bef70084dfd277fed9a4b11527a18de2701a7b60e8c13fa1d1b", "owner": {"column": 15, "file": "src/core/app-template.cc", "line": 156, "offset": 4957}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "24fd681bd53c4bbd977914c567fc3deb12b73213f1c702af192590489fcb076e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b80b281a181fab26a219d6fe14c2bb1a4c04edd234ff4ab69e9fe78a50a8f689"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(func) -> bool
 //@ antt boost_program_options_ffi_219() -> bool
 //@ antt app_template_runtime_consistent(self, result) -> bool
 //@ requires app_template_options_valid(self)
+//@ requires callback_contract_217(func)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws false

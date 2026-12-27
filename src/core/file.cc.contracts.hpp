@@ -616,11 +616,13 @@ type_85e298c11cea490f contract_0bfa68bf449f5b92a548(type_2a064dfd0c614938& self,
 //@ target seastar::file_handle::file_handle(seastar::file_handle &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::file_handle &&) noexcept", "id": "clang:0c1772a3c6b4fdeff163af90d69310fb8d07d3ca859cb2672fed67fdb08f7dcf", "owner": {"column": 14, "file": "src/core/file.cc", "line": 124, "offset": 4142}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "eedf3e3a80a182d7d4582690fbfe59853291ac8529019d1780f4dce13d18da2f", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94cbc4a9b3a9eef5ff84b4b824f6ee83c3d9f8e5528254e932902bc3c1049956"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt source_posix_file_impl_state_valid(x) -> bool
 //@ antt posix_file_impl_state_valid(self) -> bool
-//@ requires true
+//@ requires source_posix_file_impl_state_valid(x)
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ modifies x
 void contract_0c1772a3c6b4fdeff163(type_1b97f52d0e03e154& self, type_2e5df67c08eeb5f1 x) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::flush() noexcept
@@ -2002,8 +2004,10 @@ type_985ccee9f848aaa0 contract_93673fad835c499f1a65(type_e462a81f8bacb6c1& self,
 //@ target seastar::file_handle::file_handle(const seastar::file_handle &)
 //@ bind {"canonical_signature": "void (const seastar::file_handle &)", "id": "clang:94048a4df748a1cb072f9cc6e9a7595e43a3915a773a1f8c7b5494726ed3cf3f", "owner": {"column": 14, "file": "src/core/file.cc", "line": 120, "offset": 4008}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "eedf3e3a80a182d7d4582690fbfe59853291ac8529019d1780f4dce13d18da2f", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94cbc4a9b3a9eef5ff84b4b824f6ee83c3d9f8e5528254e932902bc3c1049956"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt source_posix_file_impl_state_valid(x) -> bool
 //@ antt storage_fault_boundary_218() -> bool
 //@ antt posix_file_impl_state_valid(self) -> bool
+//@ requires source_posix_file_impl_state_valid(x)
 //@ requires storage_fault_boundary_218()
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
@@ -2368,11 +2372,13 @@ type_98144aca63b49392 contract_b726852d85d90c959e3b(const type_e462a81f8bacb6c1&
 //@ target seastar::posix_file_impl::list_directory(std::function<seastar::future<> (seastar::directory_entry)>)
 //@ bind {"canonical_signature": "seastar::subscription<seastar::directory_entry> (std::function<seastar::future<> (seastar::directory_entry)>)", "id": "clang:b9254d4013dd5ac141c949297a1debbfeadd9f26841b415f4ec5a784c29eae14", "owner": {"column": 18, "file": "src/core/file.cc", "line": 549, "offset": 18976}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "0b789b544cca776da25a23a523140eb1a8a9eb56dbbf2788fa5ef1ba3b78bdee", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "d5f870001a8260964d2e3a417b082dc48e0a7d162c9db141f0b5dddf4d6a9083"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(next) -> bool
 //@ antt io_completion_progress_216(self) -> bool
 //@ antt storage_fault_boundary_218() -> bool
 //@ antt os_file_io_syscall_219() -> bool
 //@ antt posix_file_io_consistent(self, result) -> bool
 //@ requires posix_file_impl_state_valid(self)
+//@ requires callback_contract_217(next)
 //@ requires io_completion_progress_216(self)
 //@ requires storage_fault_boundary_218()
 //@ requires os_file_io_syscall_219()
@@ -2449,10 +2455,12 @@ void contract_c61908c55de47a3adafb(type_2a064dfd0c614938& self, type_433ad827b46
 //@ bind {"canonical_signature": "seastar::subscription<seastar::directory_entry> (std::function<seastar::future<> (seastar::directory_entry)>)", "id": "clang:c6a9605e0766ea3b71505d42014dc2ad55296b3c0536c758a8a811f9c2609cea", "owner": {"column": 7, "file": "src/core/file.cc", "line": 1479, "offset": 54933}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "eedf3e3a80a182d7d4582690fbfe59853291ac8529019d1780f4dce13d18da2f", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "94cbc4a9b3a9eef5ff84b4b824f6ee83c3d9f8e5528254e932902bc3c1049956"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt posix_file_impl_state_valid(self) -> bool
+//@ antt callback_contract_217(next) -> bool
 //@ antt io_completion_progress_216(self) -> bool
 //@ antt storage_fault_boundary_218() -> bool
 //@ antt posix_file_io_consistent(self, result) -> bool
 //@ requires posix_file_impl_state_valid(self)
+//@ requires callback_contract_217(next)
 //@ requires io_completion_progress_216(self)
 //@ requires storage_fault_boundary_218()
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)

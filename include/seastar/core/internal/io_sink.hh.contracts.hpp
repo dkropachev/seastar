@@ -53,9 +53,11 @@ void contract_6012d1a1b4c0d6e6527d(type_8451f6d4a539bcec& self, type_f793b7f028a
 //@ bind {"canonical_signature": "unsigned long (type-parameter-0-0 &&)", "id": "clang:78eb9a46c81c648f93a00056789b1f4ffb935f2f3e1aaa92b17f70dd6d6f1d31", "owner": {"column": 12, "file": "include/seastar/core/internal/io_sink.hh", "line": 61, "offset": 1739}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "19727bda4b73762c26df3f836fc1a0f4072aaa8a7479b858dd84ed1be70bc092"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/internal/io_sink.hh", "line": 57, "offset": 1524}, "end": {"column": 26, "file": "include/seastar/core/internal/io_sink.hh", "line": 57, "offset": 1535}}, "kind": "TemplateTypeParameter", "name": "Fn"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(consume) -> bool
+//@ antt io_queue_starvation_216(self) -> bool
 //@ antt io_sink_submission_consistent(self, result) -> bool
 //@ requires io_sink_queue_valid(self)
 //@ requires callback_contract_217(consume)
+//@ requires io_queue_starvation_216(self)
 //@ ensures io_sink_queue_valid(self) && io_sink_submission_consistent(self, result)
 //@ throws true
 //@ modifies self

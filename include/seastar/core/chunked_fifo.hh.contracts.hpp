@@ -73,8 +73,10 @@ struct record_6502d5b243267b8c04c5;
 //@ status ready
 //@ pure
 //@ antt chunked_fifo_chain_valid(self) -> bool
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt chunked_fifo_order_consistent(self, result) -> bool
 //@ requires chunked_fifo_chain_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -560,8 +562,10 @@ type_70d93fd84ea65dba contract_f9a94d45870b0e933bac(type_908eec9c8cc1fe4c& self)
 //@ status ready
 //@ pure
 //@ antt chunked_fifo_chain_valid(self) -> bool
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt chunked_fifo_order_consistent(self, result) -> bool
 //@ requires chunked_fifo_chain_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing

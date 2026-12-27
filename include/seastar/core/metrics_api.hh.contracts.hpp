@@ -356,8 +356,10 @@ type_9cacbfd4f72765d9 contract_24b73cb29bb2183c21f5(const type_62972adf933c997d&
 //@ target seastar::metrics::impl::registered_metric::operator()() const
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_value () const", "id": "clang:32253af77fa3888e1f0a7a60e1f3471a3d2f3c590b442744146e335d31ddb9be", "owner": {"column": 18, "file": "include/seastar/core/metrics_api.hh", "line": 244, "offset": 6471}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "57f63e7d923f7301da5d83d39235b5e502b8ac86aafb50f508b8be4a7d266818", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(self) -> bool
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
+//@ requires callback_contract_217(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
 //@ throws true
 //@ modifies nothing
@@ -372,7 +374,7 @@ type_df13cb5fc0ae7b7b contract_32253af77fa3888e1f0a(const type_57910c79e5b3259f&
 //@ requires oom_allocation_boundary_218()
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies self
 type_7892c76cb0627ad2 contract_3415ef674bbf26434513(type_d62a7e6f85776c49& self, type_1ad62f6a475c2750 l);
 
 //@ target seastar::metrics::impl::metric_family::begin()

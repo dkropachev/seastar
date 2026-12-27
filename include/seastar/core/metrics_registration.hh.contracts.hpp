@@ -59,8 +59,10 @@ void contract_1ff4c3aa8a5107f60ce2(type_e65af7a8ef648bed& self);
 //@ target seastar::metrics::metric_groups::operator=(seastar::metrics::metric_groups &&)
 //@ bind {"canonical_signature": "seastar::metrics::metric_groups &(seastar::metrics::metric_groups &&)", "id": "clang:47e37016c9036516c9defbf2fee927f652aadf04d307dc5e9d6bb3d92341ea78", "owner": {"column": 20, "file": "include/seastar/core/metrics_registration.hh", "line": 96, "offset": 2774}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "bf4f4d8a53e43b8556050f6fc8de4730edc77fd0765c1df0799504d40fb7b6aa", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "ac5dcd6df0644ad28f33634b8cba5e6e14ae9151dfd2332a307582ec998f2a8d"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_group_lifecycle_consistent(self, result) -> bool
 //@ requires metric_group_registration_valid(self)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_group_registration_valid(self) && metric_group_lifecycle_consistent(self, result)
 //@ throws true
 //@ modifies self
@@ -81,7 +83,9 @@ void contract_65b01a728e7898c974aa(type_91027cd62d6055c4& self, type_91bc3090114
 //@ bind {"canonical_signature": "void (seastar::metrics::metric_groups &&)", "id": "clang:8725446e8882bc4837052d1d44374fffc40ee548d97f32f84549f94c7892ff7e", "owner": {"column": 5, "file": "include/seastar/core/metrics_registration.hh", "line": 94, "offset": 2683}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "bf4f4d8a53e43b8556050f6fc8de4730edc77fd0765c1df0799504d40fb7b6aa", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "ac5dcd6df0644ad28f33634b8cba5e6e14ae9151dfd2332a307582ec998f2a8d"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt source_metric_group_registration_valid(arg0) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ requires source_metric_group_registration_valid(arg0)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_group_registration_valid(self)
 //@ throws true
 //@ modifies self
@@ -101,8 +105,10 @@ void contract_abb477e2fd44b25f1d2d(type_20a68b8a4226856a& self, type_e02ef3779bf
 //@ target seastar::metrics::metric_group::operator=(seastar::metrics::metric_group &&)
 //@ bind {"canonical_signature": "seastar::metrics::metric_group &(seastar::metrics::metric_group &&)", "id": "clang:c1e0cd805787267982f5972e0235d2eef7377bcdadbcb54492bd648fda067f71", "owner": {"column": 19, "file": "include/seastar/core/metrics_registration.hh", "line": 162, "offset": 5300}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "bf4f4d8a53e43b8556050f6fc8de4730edc77fd0765c1df0799504d40fb7b6aa", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "ac5dcd6df0644ad28f33634b8cba5e6e14ae9151dfd2332a307582ec998f2a8d"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_group_lifecycle_consistent(self, result) -> bool
 //@ requires metric_group_registration_valid(self)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_group_registration_valid(self) && metric_group_lifecycle_consistent(self, result)
 //@ throws true
 //@ modifies self
@@ -123,7 +129,9 @@ void contract_eabca98edb33bf225745(type_91027cd62d6055c4& self);
 //@ bind {"canonical_signature": "void (seastar::metrics::metric_group &&)", "id": "clang:f4229290fec67c7a1a6c8ffc45d3093b7a7a3290c44401aa9bfd319390da9cbf", "owner": {"column": 5, "file": "include/seastar/core/metrics_registration.hh", "line": 160, "offset": 5213}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "bf4f4d8a53e43b8556050f6fc8de4730edc77fd0765c1df0799504d40fb7b6aa", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "ac5dcd6df0644ad28f33634b8cba5e6e14ae9151dfd2332a307582ec998f2a8d"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt source_metric_group_registration_valid(arg0) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ requires source_metric_group_registration_valid(arg0)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_group_registration_valid(self)
 //@ throws true
 //@ modifies self

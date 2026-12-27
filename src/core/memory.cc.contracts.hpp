@@ -963,8 +963,10 @@ type_ba4c6ae38d6c5c72 contract_4fa4e17f4849f438ef7c(type_1ccd4ff48d738a8a size);
 //@ bind {"canonical_signature": "seastar::memory::small_pool &(unsigned int)", "id": "clang:50615155ecc851044476415eea160c3f9910160b994d8685bb5d7ea39a2940ab", "owner": {"column": 17, "file": "src/core/memory.cc", "line": 542, "offset": 18104}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "small_pool_array<sampled>", "kind": "ClassTemplate", "name": "small_pool_array", "usr": "c:@N@seastar@N@memory@ST>1#Nb@small_pool_array"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cpu_pages_heap_invariant(self) -> bool
+//@ antt index_in_range(self, idx) -> bool
 //@ antt cpu_pages_span_consistent(self, result) -> bool
 //@ requires cpu_pages_heap_invariant(self)
+//@ requires index_in_range(self, idx)
 //@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -1099,9 +1101,11 @@ void contract_5caecc155122a44fb275(type_bbccd59c2eb9b737 addr, type_1ccd4ff48d73
 //@ bind {"canonical_signature": "type-parameter-0-0 &()", "id": "clang:5d3b80b503adc25d2c03550754b380142dbdfc3f54987c29bad411de2e99f58d", "owner": {"column": 8, "file": "src/core/memory.cc", "line": 597, "offset": 20837}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "manual_lifetime<T>", "kind": "ClassTemplate", "name": "manual_lifetime", "usr": "c:@N@seastar@N@memory@ST>1#T@manual_lifetime"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cpu_pages_heap_invariant(self) -> bool
+//@ antt manual_lifetime_constructed(self) -> bool
 //@ antt oom_allocation_boundary_218() -> bool
 //@ antt cpu_pages_span_consistent(self, result) -> bool
 //@ requires cpu_pages_heap_invariant(self)
+//@ requires manual_lifetime_constructed(self)
 //@ requires oom_allocation_boundary_218()
 //@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
 //@ throws true
@@ -1111,10 +1115,11 @@ type_f6921085750cc129 contract_5d3b80b503adc25d2c03(type_9d1c510364ca1c57& self)
 //@ target seastar::memory::free(void *, type-parameter-0-0)
 //@ bind {"canonical_signature": "void (void *, type-parameter-0-0)", "id": "clang:63ad65d5db2afa565d0ee410029fd5a610ad9cff28600cfa9b06e4bd0038aff5", "owner": {"column": 13, "file": "src/core/memory.cc", "line": 1884, "offset": 65771}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/core/memory.cc", "line": 1882, "offset": 65714}, "end": {"column": 31, "file": "src/core/memory.cc", "line": 1882, "offset": 65734}}, "kind": "TemplateTypeParameter", "name": "S"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt cpu_pages_span_consistent(obj) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures cpu_pages_span_consistent(obj)
-//@ throws false
+//@ throws true
 //@ modifies obj
 void contract_63ad65d5db2afa565d0e(type_bbccd59c2eb9b737 obj, type_8de0b3c47f112c59 size);
 
@@ -1178,9 +1183,9 @@ void contract_677ec2a139b80d52b35f(type_bbccd59c2eb9b737 ptr);
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:6a2fadb99c80e3952af90b82c1f30c8d8bf9342b152cbea39c51391c92d2d29d", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 760, "offset": 27404}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ddb53ce553b746f2e8b113987019c38f601801bf60e80bd692bec9438d37f1d5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt oom_allocation_boundary_218() -> bool
-//@ antt cpu_pages_span_consistent() -> bool
+//@ antt cpu_pages_span_consistent(enable) -> bool
 //@ requires oom_allocation_boundary_218()
-//@ ensures cpu_pages_span_consistent()
+//@ ensures cpu_pages_span_consistent(enable)
 //@ throws true
 //@ modifies nothing
 void contract_6a2fadb99c80e3952af9(type_1ccd4ff48d738a8a enable);
@@ -1371,9 +1376,11 @@ type_157407b12409972e contract_7e9cca2d8d0453a35589();
 //@ bind {"canonical_signature": "type-parameter-0-0 *()", "id": "clang:7faa79731103b6c7dc490fe6468da5daaba6578b7a9bb2bba58d9f6c2de13a3f", "owner": {"column": 8, "file": "src/core/memory.cc", "line": 598, "offset": 20875}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "manual_lifetime<T>", "kind": "ClassTemplate", "name": "manual_lifetime", "usr": "c:@N@seastar@N@memory@ST>1#T@manual_lifetime"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cpu_pages_heap_invariant(self) -> bool
+//@ antt manual_lifetime_constructed(self) -> bool
 //@ antt oom_allocation_boundary_218() -> bool
 //@ antt cpu_pages_span_consistent(self, result) -> bool
 //@ requires cpu_pages_heap_invariant(self)
+//@ requires manual_lifetime_constructed(self)
 //@ requires oom_allocation_boundary_218()
 //@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
 //@ throws true
@@ -1418,9 +1425,9 @@ void contract_81b9c2d354664157e0b9(type_39c04e089d9ed77e& self) noexcept;
 //@ bind {"canonical_signature": "unsigned long (unsigned long, unsigned int)", "id": "clang:837614618c105d82bb306a18d397e1bed618684e9f04c8c0c0e68b22e4e2a0be", "owner": {"column": 11, "file": "src/core/memory.cc", "line": 1980, "offset": 68567}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ddb53ce553b746f2e8b113987019c38f601801bf60e80bd692bec9438d37f1d5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt oom_allocation_boundary_218() -> bool
-//@ antt cpu_pages_span_consistent(result) -> bool
+//@ antt cpu_pages_span_consistent(mem, result) -> bool
 //@ requires oom_allocation_boundary_218()
-//@ ensures cpu_pages_span_consistent(result)
+//@ ensures cpu_pages_span_consistent(mem, result)
 //@ throws true
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_837614618c105d82bb30(type_1ccd4ff48d738a8a mem, unsigned int procs);
@@ -1670,8 +1677,12 @@ type_bbccd59c2eb9b737 contract_9b6585aa38afd8582407(type_c3567fecb5a88aa0& self,
 //@ target seastar::memory::page_list::back(seastar::memory::page *)
 //@ bind {"canonical_signature": "seastar::memory::page &(seastar::memory::page *)", "id": "clang:9b9bad79cefb2520356ad4fb93ea67e2566c617c28958fcc4d37003c6e91562c", "owner": {"column": 11, "file": "src/core/memory.cc", "line": 380, "offset": 12287}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt container_non_empty(self) -> bool
+//@ antt page_array_non_null(ary) -> bool
 //@ antt cpu_pages_span_consistent(self, result) -> bool
 //@ requires cpu_pages_heap_invariant(self)
+//@ requires container_non_empty(self)
+//@ requires page_array_non_null(ary)
 //@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -1842,8 +1853,12 @@ void contract_a8fc2f858347d80ef2f6(type_1ccd4ff48d738a8a size);
 //@ target seastar::memory::page_list::front(seastar::memory::page *)
 //@ bind {"canonical_signature": "seastar::memory::page &(seastar::memory::page *)", "id": "clang:aa778f9b4beef54bfc0c7a9f8c44bcebb49e28f727a7a9355b946ead0db94d02", "owner": {"column": 11, "file": "src/core/memory.cc", "line": 379, "offset": 12236}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt container_non_empty(self) -> bool
+//@ antt page_array_non_null(ary) -> bool
 //@ antt cpu_pages_span_consistent(self, result) -> bool
 //@ requires cpu_pages_heap_invariant(self)
+//@ requires container_non_empty(self)
+//@ requires page_array_non_null(ary)
 //@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -2314,8 +2329,12 @@ void contract_e018f7987f6d8bc9b483(type_bbccd59c2eb9b737 ptr, type_1ccd4ff48d738
 //@ target seastar::memory::page_list::pop_front(seastar::memory::page *)
 //@ bind {"canonical_signature": "void (seastar::memory::page *)", "id": "clang:e1b0acdd7baaf3441f45e8186f31ae53fffe5f926d457855498d7c70cea6cd9d", "owner": {"column": 10, "file": "src/core/memory.cc", "line": 405, "offset": 13025}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt container_non_empty(self) -> bool
+//@ antt page_array_non_null(ary) -> bool
 //@ antt oom_allocation_boundary_218() -> bool
 //@ requires cpu_pages_heap_invariant(self)
+//@ requires container_non_empty(self)
+//@ requires page_array_non_null(ary)
 //@ requires oom_allocation_boundary_218()
 //@ ensures cpu_pages_heap_invariant(self)
 //@ throws true

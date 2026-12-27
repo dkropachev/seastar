@@ -600,7 +600,7 @@ void contract_b64b3bd21b30e4d493f9(type_1c647d21dc4bfd12& self, type_f25f027cc91
 //@ requires stream_io_progress_216(self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
-//@ modifies nothing
+//@ modifies self
 type_d3f73c9024e21f00 contract_b7f3cce65e6098f89cf3(type_1777448641170987& self) noexcept;
 
 //@ target seastar::data_source_impl::close()

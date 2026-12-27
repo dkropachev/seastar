@@ -121,8 +121,10 @@ type_10c4708d2374ff35 contract_2321c3bd89f1be195387(type_10c4708d2374ff35 a, typ
 //@ bind {"canonical_signature": "unsigned long &(unsigned long) noexcept", "id": "clang:2638419361712621d06a4d8c3715f64272fb048db017dc93bdb8083dd3abb8fd", "owner": {"column": 15, "file": "include/seastar/core/internal/estimated_histogram.hh", "line": 324, "offset": 11577}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1223e3cdfbcc3721fddd31cf1cb9e5175c2bf2fac15962616960ec124858041e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "approximate_exponential_histogram<Min, Max, Precision>", "kind": "ClassTemplate", "name": "approximate_exponential_histogram", "usr": "c:@N@seastar@N@metrics@N@internal@ST>3#Nl#Nl#Nl@approximate_exponential_histogram"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt histogram_buckets_monotonic(self) -> bool
+//@ antt index_in_range(self, b) -> bool
 //@ antt histogram_sample_consistent(self, result) -> bool
 //@ requires histogram_buckets_monotonic(self)
+//@ requires index_in_range(self, b)
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -241,8 +243,10 @@ type_1682e5af36bb37c4 contract_7996e48a35f54cd337d9(type_18be1724ab778c00& self,
 //@ status ready
 //@ pure
 //@ antt histogram_buckets_monotonic(self) -> bool
+//@ antt index_in_range(self, bucket) -> bool
 //@ antt histogram_sample_consistent(self, result) -> bool
 //@ requires histogram_buckets_monotonic(self)
+//@ requires index_in_range(self, bucket)
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing

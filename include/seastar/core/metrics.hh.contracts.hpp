@@ -186,20 +186,22 @@ struct record_9961c906407902bf6f1e;
 //@ target seastar::metrics::make_queue_length(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)", "id": "clang:07c9a2a676663514f8517b3d4dbbb945b96b44e67e45797c339e509a9de74d69", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 834, "offset": 26871}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 833, "offset": 26830}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 833, "offset": 26840}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies val
 type_8762fc93ba3f786a contract_07c9a2a676663514f851(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 
 //@ target seastar::metrics::make_current_bytes(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)", "id": "clang:07d38b0ccaa10068b877349223ecfcd74083287621f00816fecd61b66a8f57e9", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 820, "offset": 26459}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 819, "offset": 26418}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 819, "offset": 26428}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies val
 type_8762fc93ba3f786a contract_07d38b0ccaa10068b877(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 
@@ -282,11 +284,13 @@ void contract_20eec448574f6a6f0022(type_bacc88aa5deb3fd6& self) noexcept;
 //@ target seastar::metrics::make_histogram(seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:216e09d30cee872d1ca171852a15c26f3b018299ae27732fcf1f0893c3e39ad8", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 768, "offset": 24429}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 767, "offset": 24341}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 767, "offset": 24351}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 22, "file": "include/seastar/core/metrics.hh", "line": 767, "offset": 24353}, "end": {"column": 67, "file": "include/seastar/core/metrics.hh", "line": 767, "offset": 24398}}, "kind": "TemplateTypeParameter", "name": "Projection"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ pure
+//@ antt callback_contract_217(proj) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires callback_contract_217(proj)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_8762fc93ba3f786a contract_216e09d30cee872d1ca1(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
@@ -363,22 +367,26 @@ void contract_3df9f48be554dc30525c(type_110925a0e0b4a57c& self);
 //@ target seastar::metrics::make_gauge(seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:3e0a1cf2ec3040fa0a217f1b014025f8fa26926ec7f11b54623f4c45c5b4a615", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 660, "offset": 20232}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 659, "offset": 20147}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 659, "offset": 20157}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 22, "file": "include/seastar/core/metrics.hh", "line": 659, "offset": 20159}, "end": {"column": 64, "file": "include/seastar/core/metrics.hh", "line": 659, "offset": 20201}}, "kind": "TemplateTypeParameter", "name": "Projection"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ pure
+//@ antt callback_contract_217(proj) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires callback_contract_217(proj)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_8762fc93ba3f786a contract_3e0a1cf2ec3040fa0a21(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::make_counter(seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:50d611b5ae9bb44d59222a1578d538b6c3a41afb06598092902522ee87f1c892", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 717, "offset": 22385}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 716, "offset": 22300}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 716, "offset": 22310}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 22, "file": "include/seastar/core/metrics.hh", "line": 716, "offset": 22312}, "end": {"column": 64, "file": "include/seastar/core/metrics.hh", "line": 716, "offset": 22354}}, "kind": "TemplateTypeParameter", "name": "Projection"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ pure
+//@ antt callback_contract_217(proj) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires callback_contract_217(proj)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_8762fc93ba3f786a contract_50d611b5ae9bb44d5922(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
@@ -478,8 +486,10 @@ type_ab24cb8636b93760 contract_73f982ce2e12551a7aab(const type_cb9e8fcefe61c53d&
 //@ target seastar::metrics::internal::make_collected_definition(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::metric_type, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-1-0>> &, type-parameter-1-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::metric_type, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-1-0>> &, type-parameter-1-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:76bf9328a601928171feadc3f28d5f09e23fb578cae75ffddc34cbffecf1fe48", "owner": {"column": 51, "file": "include/seastar/core/metrics.hh", "line": 542, "offset": 15761}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/metrics.hh", "line": 540, "offset": 15621}, "end": {"column": 25, "file": "include/seastar/core/metrics.hh", "line": 540, "offset": 15631}}, "kind": "TemplateTypeParameter", "name": "U"}, {"extent": {"begin": {"column": 27, "file": "include/seastar/core/metrics.hh", "line": 540, "offset": 15633}, "end": {"column": 46, "file": "include/seastar/core/metrics.hh", "line": 540, "offset": 15652}}, "kind": "TemplateTypeParameter", "name": "Projection"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(proj) -> bool
 //@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
+//@ requires callback_contract_217(proj)
 //@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
@@ -634,11 +644,13 @@ double contract_b9d9577dbb19634b9638(const type_110925a0e0b4a57c& self);
 //@ target seastar::metrics::make_summary(seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:bc11f0d2dbe9552264aff6adaa1d5b87b057b8c0992f2a65663eac5b923da977", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 792, "offset": 25465}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 791, "offset": 25377}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 791, "offset": 25387}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 22, "file": "include/seastar/core/metrics.hh", "line": 791, "offset": 25389}, "end": {"column": 67, "file": "include/seastar/core/metrics.hh", "line": 791, "offset": 25434}}, "kind": "TemplateTypeParameter", "name": "Projection"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ pure
+//@ antt callback_contract_217(proj) -> bool
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires callback_contract_217(proj)
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_8762fc93ba3f786a contract_bc11f0d2dbe9552264af(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
@@ -732,20 +744,22 @@ type_929260ad9b9ea9fe contract_d243bb1f100638646661(const type_6ab528c38c2f5297&
 //@ target seastar::metrics::make_gauge(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:d4de9904f0921cf208ffa94f36358ea1de36ae3b9486c9a4517d90871c82012c", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 617, "offset": 18482}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 616, "offset": 18441}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 616, "offset": 18451}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies val
 type_8762fc93ba3f786a contract_d4de9904f0921cf208ff(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::make_counter(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:d6cc6fd22bed0f82de90c629b585e9c718947dae625c2c50744a7adb8a701bcd", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 676, "offset": 20851}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 675, "offset": 20810}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 675, "offset": 20820}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies val
 type_8762fc93ba3f786a contract_d6cc6fd22bed0f82de90(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
@@ -771,18 +785,21 @@ bool contract_d7efe19b78b189d9da32(const type_cb9e8fcefe61c53d& self, type_6f7b3
 //@ target seastar::metrics::make_histogram(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:dfd36efe4a81b9b051f130308393a7a887d577bbe294eceb05120d2923690300", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 731, "offset": 22986}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 730, "offset": 22945}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 730, "offset": 22955}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies val
 type_8762fc93ba3f786a contract_dfd36efe4a81b9b051f1(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::internal::make_collected_definition(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::metric_type, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::metric_type, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)", "id": "clang:e102686fbe4b949ffd452879e4ddb36b650e3fcaa2df667185808b5b571718cb", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 585, "offset": 17470}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/metrics.hh", "line": 583, "offset": 17355}, "end": {"column": 21, "file": "include/seastar/core/metrics.hh", "line": 583, "offset": 17365}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 23, "file": "include/seastar/core/metrics.hh", "line": 583, "offset": 17367}, "end": {"column": 42, "file": "include/seastar/core/metrics.hh", "line": 583, "offset": 17386}}, "kind": "TemplateTypeParameter", "name": "Projection"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(proj) -> bool
 //@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
+//@ requires callback_contract_217(proj)
 //@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
@@ -802,10 +819,11 @@ type_1f6d8a95b4cacbe5 contract_e4ab3e2abb732fc5b29c(const type_110925a0e0b4a57c&
 //@ target seastar::metrics::make_total_bytes(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)", "id": "clang:e531eecdcfd6c48cbd04a95942fa7c8e6d711ad3d9a7a2cadf23b63f3727c80b", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 806, "offset": 25988}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 805, "offset": 25947}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 805, "offset": 25957}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies val
 type_8762fc93ba3f786a contract_e531eecdcfd6c48cbd04(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 
@@ -833,10 +851,11 @@ type_ab24cb8636b93760 contract_f40ffd52abe378ced52f(const type_6f489a92b102b367&
 //@ target seastar::metrics::make_total_operations(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_definition_impl (seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)", "id": "clang:f73a29509c1f60544494ea32cafe091399211600371b4e5ccf100a57b1bf1742", "owner": {"column": 30, "file": "include/seastar/core/metrics.hh", "line": 848, "offset": 27306}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "230e02a82edf03bc17abade97768e02bb27b1e6fc4de1d2a0ded076c99ab5ad9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b7b41c3346ea1c100f8afe34728aac648c931ef600d1f355630a10bf70985016"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/metrics.hh", "line": 847, "offset": 27265}, "end": {"column": 20, "file": "include/seastar/core/metrics.hh", "line": 847, "offset": 27275}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_allocation_boundary_218() -> bool
 //@ antt metric_registration_consistent(name, result) -> bool
-//@ requires true
+//@ requires oom_allocation_boundary_218()
 //@ ensures metric_registration_consistent(name, result)
-//@ throws false
+//@ throws true
 //@ modifies val
 type_8762fc93ba3f786a contract_f73a29509c1f60544494(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 

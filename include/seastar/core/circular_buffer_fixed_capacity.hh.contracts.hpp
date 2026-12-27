@@ -105,8 +105,10 @@ type_1ccd4ff48d738a8a contract_13a459bab57b15bf4953(const type_36cff5114d9a1b63&
 //@ bind {"canonical_signature": "type-parameter-1-0 &() const", "id": "clang:14d96fbb83da3727b471f6644816c3aa534cee1ec89e742ce277a9381b25d05b", "owner": {"column": 20, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 92, "offset": 3256}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "11dbd9acdac05808f8200125bcc2dbbc66956d858a798a6fafcadd5330a90fd7", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "circular_buffer_fixed_capacity<T, Capacity>", "kind": "ClassTemplate", "name": "circular_buffer_fixed_capacity", "usr": "c:@N@seastar@ST>2#T#Nl@circular_buffer_fixed_capacity"}, {"constraints": [], "display_name": "cbiterator<ValueType>", "kind": "ClassTemplate", "name": "cbiterator", "usr": "c:@N@seastar@ST>2#T#Nl@circular_buffer_fixed_capacity@ST>1#T@cbiterator"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt fixed_ring_bounds_valid(self) -> bool
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
@@ -473,8 +475,10 @@ void contract_b2fc592627a18de542c0(type_36cff5114d9a1b63& self, type_dc1ed78c45d
 //@ status ready
 //@ pure
 //@ antt fixed_ring_bounds_valid(self) -> bool
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -603,8 +607,10 @@ type_f6921085750cc129 contract_ee240e86ab9958080ee6(type_36cff5114d9a1b63& self,
 //@ bind {"canonical_signature": "type-parameter-0-0 &(unsigned long)", "id": "clang:f120233af7d382baf5b0603580c0e228b0111b245fd5ef719f2c2f12206ddb9e", "owner": {"column": 46, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 335, "offset": 9785}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "11dbd9acdac05808f8200125bcc2dbbc66956d858a798a6fafcadd5330a90fd7", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "circular_buffer_fixed_capacity<T, Capacity>", "kind": "ClassTemplate", "name": "circular_buffer_fixed_capacity", "usr": "c:@N@seastar@ST>2#T#Nl@circular_buffer_fixed_capacity"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 332, "offset": 9701}, "end": {"column": 21, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 332, "offset": 9711}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 23, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 332, "offset": 9713}, "end": {"column": 38, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 332, "offset": 9728}}, "kind": "NonTypeTemplateParameter", "name": "Capacity"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt fixed_ring_bounds_valid(self) -> bool
+//@ antt index_in_range(self, idx) -> bool
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
+//@ requires index_in_range(self, idx)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
@@ -634,8 +640,10 @@ bool contract_fd13d566851449e1fd99(const type_8f2d97acc2472365& self, type_53b5f
 //@ bind {"canonical_signature": "type-parameter-1-0 &(long) const", "id": "clang:ffdd32ece7f2dbbc65a7fea4b9161acef6c0a7c60d5049915381229be3274be4", "owner": {"column": 20, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 133, "offset": 4441}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "11dbd9acdac05808f8200125bcc2dbbc66956d858a798a6fafcadd5330a90fd7", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "circular_buffer_fixed_capacity<T, Capacity>", "kind": "ClassTemplate", "name": "circular_buffer_fixed_capacity", "usr": "c:@N@seastar@ST>2#T#Nl@circular_buffer_fixed_capacity"}, {"constraints": [], "display_name": "cbiterator<ValueType>", "kind": "ClassTemplate", "name": "cbiterator", "usr": "c:@N@seastar@ST>2#T#Nl@circular_buffer_fixed_capacity@ST>1#T@cbiterator"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt fixed_ring_bounds_valid(self) -> bool
+//@ antt index_in_range(self, n) -> bool
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
+//@ requires index_in_range(self, n)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing

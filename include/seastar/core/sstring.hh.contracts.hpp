@@ -188,8 +188,10 @@ type_84233072824bde02 contract_049a3a7e7076734a2e49(type_58c94c408d2d5fc2& self)
 //@ bind {"canonical_signature": "type-parameter-0-0 &(type-parameter-0-1) noexcept", "id": "clang:078e7d24b9761f6136b24e61f65d4d7e79b69b7cf324ccff200b5c19b2454319", "owner": {"column": 16, "file": "include/seastar/core/sstring.hh", "line": 671, "offset": 21284}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "af8941f99d5d1dd83f167e640f37f1990d26e051f973f03b41a2223efc0f16cb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "12dbdaf57fd61139f636d7b2a4d676d079d0eee5cd9ba21aab55b5892fe36814"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "basic_sstring<char_type, Size, max_size, NulTerminate>", "kind": "ClassTemplate", "name": "basic_sstring", "usr": "c:@N@seastar@ST>4#T#T#Nt0.1#Nb@basic_sstring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt sstring_union_rep_valid(self) -> bool
+//@ antt index_in_range(self, pos) -> bool
 //@ antt sstring_contents_consistent(self, result) -> bool
 //@ requires sstring_union_rep_valid(self)
+//@ requires index_in_range(self, pos)
 //@ ensures sstring_union_rep_valid(self) && sstring_contents_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -412,8 +414,10 @@ type_7bb2bb5d18543cab contract_30b167a1aa8a635176a9(const type_58c94c408d2d5fc2&
 //@ status ready
 //@ pure
 //@ antt sstring_union_rep_valid(self) -> bool
+//@ antt container_non_empty(self) -> bool
 //@ antt sstring_contents_consistent(self, result) -> bool
 //@ requires sstring_union_rep_valid(self)
+//@ requires container_non_empty(self)
 //@ ensures sstring_union_rep_valid(self) && sstring_contents_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -619,8 +623,10 @@ type_1ccd4ff48d738a8a contract_5fe5dff7f08f0a33026b(const type_58c94c408d2d5fc2&
 //@ status ready
 //@ pure
 //@ antt sstring_union_rep_valid(self) -> bool
+//@ antt container_non_empty(self) -> bool
 //@ antt sstring_contents_consistent(self, result) -> bool
 //@ requires sstring_union_rep_valid(self)
+//@ requires container_non_empty(self)
 //@ ensures sstring_union_rep_valid(self) && sstring_contents_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -676,8 +682,10 @@ bool contract_76cc0175ab2d1ce3d6e1(const type_58c94c408d2d5fc2& self, type_6435c
 //@ bind {"canonical_signature": "type-parameter-0-0 &() noexcept", "id": "clang:76db191cb31d462b1add30a125f399221b585f8e32b7ef635dcc46b93f2a7783", "owner": {"column": 5, "file": "include/seastar/core/sstring.hh", "line": 467, "offset": 14992}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "af8941f99d5d1dd83f167e640f37f1990d26e051f973f03b41a2223efc0f16cb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "12dbdaf57fd61139f636d7b2a4d676d079d0eee5cd9ba21aab55b5892fe36814"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "basic_sstring<char_type, Size, max_size, NulTerminate>", "kind": "ClassTemplate", "name": "basic_sstring", "usr": "c:@N@seastar@ST>4#T#T#Nt0.1#Nb@basic_sstring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt sstring_union_rep_valid(self) -> bool
+//@ antt container_non_empty(self) -> bool
 //@ antt sstring_contents_consistent(self, result) -> bool
 //@ requires sstring_union_rep_valid(self)
+//@ requires container_non_empty(self)
 //@ ensures sstring_union_rep_valid(self) && sstring_contents_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -952,8 +960,10 @@ type_c6ab29e915aecc5d contract_af2dcad202d67a2296e7(type_4f168b953a30da5c value)
 //@ status ready
 //@ pure
 //@ antt sstring_union_rep_valid(self) -> bool
+//@ antt index_in_range(self, pos) -> bool
 //@ antt sstring_contents_consistent(self, result) -> bool
 //@ requires sstring_union_rep_valid(self)
+//@ requires index_in_range(self, pos)
 //@ ensures sstring_union_rep_valid(self) && sstring_contents_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -1249,8 +1259,10 @@ type_1ccd4ff48d738a8a contract_eecb1d227c34a9b88c29(const type_58c94c408d2d5fc2&
 //@ bind {"canonical_signature": "type-parameter-0-0 &() noexcept", "id": "clang:f4d675658a09ebbbf7e1a73f63232c71ff39870cc5a69236d0e3a1928ac71a5b", "owner": {"column": 5, "file": "include/seastar/core/sstring.hh", "line": 489, "offset": 15558}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "af8941f99d5d1dd83f167e640f37f1990d26e051f973f03b41a2223efc0f16cb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "12dbdaf57fd61139f636d7b2a4d676d079d0eee5cd9ba21aab55b5892fe36814"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "basic_sstring<char_type, Size, max_size, NulTerminate>", "kind": "ClassTemplate", "name": "basic_sstring", "usr": "c:@N@seastar@ST>4#T#T#Nt0.1#Nb@basic_sstring"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt sstring_union_rep_valid(self) -> bool
+//@ antt container_non_empty(self) -> bool
 //@ antt sstring_contents_consistent(self, result) -> bool
 //@ requires sstring_union_rep_valid(self)
+//@ requires container_non_empty(self)
 //@ ensures sstring_union_rep_valid(self) && sstring_contents_consistent(self, result)
 //@ throws false
 //@ modifies nothing

@@ -101,12 +101,11 @@ type_e632b7095b0bf32c contract_937d85694c09f15bb2e4(type_387c7058f6e8c669 p) noe
 //@ target seastar::consume_be(const char *&) noexcept
 //@ bind {"canonical_signature": "type-parameter-0-0 (const char *&) noexcept", "id": "clang:9bbe234d11687817c81f149627c0f775c803b173f7a04f445e61527652ea409e", "owner": {"column": 1, "file": "include/seastar/core/byteorder.hh", "line": 96, "offset": 2267}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "815e31ce71ce63f19f7ba468d02a4fb87d300fae78ef2e22358273e4ed6ea3b8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "710e56a51a433c1ff8867455769ff7884a34c7598f8ad0364acb8efe8d537de8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/byteorder.hh", "line": 93, "offset": 2246}, "end": {"column": 21, "file": "include/seastar/core/byteorder.hh", "line": 93, "offset": 2256}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ pure
 //@ antt byteorder_encoding_exact(p, result) -> bool
 //@ requires true
 //@ ensures byteorder_encoding_exact(p, result)
 //@ throws false
-//@ modifies nothing
+//@ modifies p
 type_e632b7095b0bf32c contract_9bbe234d11687817c81f(type_5f107698b4f108a9 p) noexcept;
 
 //@ target seastar::write_be(char *, type-parameter-0-0) noexcept

@@ -283,8 +283,10 @@ type_1ccd4ff48d738a8a contract_2be78da71002ccdf258a(const type_b5362a100da977c7&
 //@ bind {"canonical_signature": "type-parameter-0-0 &(unsigned long) noexcept", "id": "clang:364464755b7a8a501239cef97e8184cf1e8919b8b419b5766ce0acac5c9d8dfb", "owner": {"column": 28, "file": "include/seastar/core/circular_buffer.hh", "line": 468, "offset": 13830}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "73d5d51559f0f20e7c127122cab0e50857c02f083351964d548a3d7f37f44d80", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "circular_buffer<T, Alloc>", "kind": "ClassTemplate", "name": "circular_buffer", "usr": "c:@N@seastar@ST>2#T#T@circular_buffer"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/circular_buffer.hh", "line": 465, "offset": 13765}, "end": {"column": 21, "file": "include/seastar/core/circular_buffer.hh", "line": 465, "offset": 13775}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 23, "file": "include/seastar/core/circular_buffer.hh", "line": 465, "offset": 13777}, "end": {"column": 37, "file": "include/seastar/core/circular_buffer.hh", "line": 465, "offset": 13791}}, "kind": "TemplateTypeParameter", "name": "Alloc"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt circular_ring_bounds_valid(self) -> bool
+//@ antt index_in_range(self, idx) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ requires index_in_range(self, idx)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -536,8 +538,10 @@ void contract_9c86570d2e486518508d(type_b5362a100da977c7& self, type_1f48c1a6649
 //@ status ready
 //@ pure
 //@ antt circular_ring_bounds_valid(self) -> bool
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -688,8 +692,10 @@ type_c298f7b5e40a8494 contract_ccf96cda80f1b239b552(const type_b5362a100da977c7&
 //@ status ready
 //@ pure
 //@ antt circular_ring_bounds_valid(self) -> bool
+//@ antt index_in_range(self, idx) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ requires index_in_range(self, idx)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -819,8 +825,10 @@ void contract_f9032fce812b51c4e61c(type_b5362a100da977c7& self, type_7d8e6edaa97
 //@ status ready
 //@ pure
 //@ antt circular_ring_bounds_valid(self) -> bool
+//@ antt iterator_dereferenceable(self) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ requires iterator_dereferenceable(self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing

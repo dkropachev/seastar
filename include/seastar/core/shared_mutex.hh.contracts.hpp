@@ -107,8 +107,10 @@ bool contract_0232fb240cce6767a985(type_083139c6d3850621& self) noexcept;
 //@ bind {"canonical_signature": "auto () const", "id": "clang:1f2236ce74ba26f074b5a7c3bda81b95c9704ffff42386ba512b9e248d5727e0", "owner": {"column": 46, "file": "include/seastar/core/shared_mutex.hh", "line": 169, "offset": 5663}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable"]}], "display_name": "with_shared(shared_mutex &, Func &&)", "kind": "FunctionTemplate", "name": "with_shared", "usr": "c:@N@seastar@FT@>1#Twith_shared#&$@N@seastar@S@shared_mutex#&&t0.0#^seastar::futurize<std::invoke_result<type-parameter-0-0>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_mutex_exclusion_valid(self) -> bool
+//@ antt lock_waiter_progress_216(self) -> bool
 //@ antt shared_mutex_lock_consistent(self, result) -> bool
 //@ requires shared_mutex_exclusion_valid(self)
+//@ requires lock_waiter_progress_216(self)
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
@@ -130,10 +132,10 @@ void contract_289159f91bfc47f05605(type_083139c6d3850621& self, type_802fa8154be
 //@ bind {"canonical_signature": "seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::type (seastar::shared_mutex &, type-parameter-0-0 &&) noexcept", "id": "clang:3317d49829e532f4005dcb3ed702716d63f4a1ed4ad066d53b1de9a28a640a78", "owner": {"column": 1, "file": "include/seastar/core/shared_mutex.hh", "line": 208, "offset": 6949}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 16, "file": "include/seastar/core/shared_mutex.hh", "line": 204, "offset": 6823}, "end": {"column": 30, "file": "include/seastar/core/shared_mutex.hh", "line": 204, "offset": 6837}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt lock_waiter_progress_216() -> bool
+//@ antt lock_waiter_progress_216(sm) -> bool
 //@ antt shared_mutex_lock_consistent(sm, result) -> bool
 //@ requires callback_contract_217(func)
-//@ requires lock_waiter_progress_216()
+//@ requires lock_waiter_progress_216(sm)
 //@ ensures shared_mutex_lock_consistent(sm, result)
 //@ throws false
 //@ modifies sm
@@ -144,8 +146,10 @@ type_ffae53cce9faeb4a contract_3317d49829e532f4005d(type_2aac24bf900343d1 sm, ty
 //@ bind {"canonical_signature": "auto ()", "id": "clang:33b16662b1d7825d34fac1196c4ca56ae3454e386e6ebd92af455a8224d9327f", "owner": {"column": 34, "file": "include/seastar/core/shared_mutex.hh", "line": 168, "offset": 5566}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable"]}], "display_name": "with_shared(shared_mutex &, Func &&)", "kind": "FunctionTemplate", "name": "with_shared", "usr": "c:@N@seastar@FT@>1#Twith_shared#&$@N@seastar@S@shared_mutex#&&t0.0#^seastar::futurize<std::invoke_result<type-parameter-0-0>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_mutex_exclusion_valid(self) -> bool
+//@ antt lock_waiter_progress_216(self) -> bool
 //@ antt shared_mutex_lock_consistent(self, result) -> bool
 //@ requires shared_mutex_exclusion_valid(self)
+//@ requires lock_waiter_progress_216(self)
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
@@ -190,8 +194,10 @@ type_929260ad9b9ea9fe contract_45368f9cda0a11eff3fb(const type_3ede7f04669b83e6&
 //@ bind {"canonical_signature": "seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::type (seastar::shared_mutex &, type-parameter-0-0 &&) noexcept", "id": "clang:4efcae14358d6431095e9ca5a1bd5e8d200a039cf6b20cb5329799d09156926a", "owner": {"column": 1, "file": "include/seastar/core/shared_mutex.hh", "line": 167, "offset": 5479}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 16, "file": "include/seastar/core/shared_mutex.hh", "line": 163, "offset": 5353}, "end": {"column": 30, "file": "include/seastar/core/shared_mutex.hh", "line": 163, "offset": 5367}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
+//@ antt lock_waiter_progress_216(sm) -> bool
 //@ antt shared_mutex_lock_consistent(sm, result) -> bool
 //@ requires callback_contract_217(func)
+//@ requires lock_waiter_progress_216(sm)
 //@ ensures shared_mutex_lock_consistent(sm, result)
 //@ throws false
 //@ modifies sm
@@ -202,8 +208,10 @@ type_ffae53cce9faeb4a contract_4efcae14358d6431095e(type_2aac24bf900343d1 sm, ty
 //@ bind {"canonical_signature": "auto () const", "id": "clang:5949ef9f8bd28f7cfcad7f975b1911b314e28b87b20919f6fc7e0b6071eea3b2", "owner": {"column": 24, "file": "include/seastar/core/shared_mutex.hh", "line": 185, "offset": 6169}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "UnaryOperator", "type": "<dependent type>"}], "kind": "ParenExpr", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable"]}], "display_name": "with_shared(shared_mutex &, Func &&)", "kind": "FunctionTemplate", "name": "with_shared", "usr": "c:@N@seastar@FT@>1#Twith_shared#&$@N@seastar@S@shared_mutex#&&t0.0#^seastar::futurize<std::invoke_result<type-parameter-0-0>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_mutex_exclusion_valid(self) -> bool
+//@ antt lock_waiter_progress_216(self) -> bool
 //@ antt shared_mutex_lock_consistent(self, result) -> bool
 //@ requires shared_mutex_exclusion_valid(self)
+//@ requires lock_waiter_progress_216(self)
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
@@ -248,8 +256,10 @@ type_985ccee9f848aaa0 contract_8129c3cb6cd65107c4e0(type_083139c6d3850621& self)
 //@ bind {"canonical_signature": "seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::type (seastar::shared_mutex &, type-parameter-0-0 &&) noexcept", "id": "clang:9b5e7fbd0dd66aff0b348587c1534825748b50fa61806d2a4a150f1b11f93e90", "owner": {"column": 1, "file": "include/seastar/core/shared_mutex.hh", "line": 179, "offset": 5870}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 16, "file": "include/seastar/core/shared_mutex.hh", "line": 175, "offset": 5741}, "end": {"column": 30, "file": "include/seastar/core/shared_mutex.hh", "line": 175, "offset": 5755}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
+//@ antt lock_waiter_progress_216(sm) -> bool
 //@ antt shared_mutex_lock_consistent(sm, result) -> bool
 //@ requires callback_contract_217(func)
+//@ requires lock_waiter_progress_216(sm)
 //@ ensures shared_mutex_lock_consistent(sm, result)
 //@ throws false
 //@ modifies sm
@@ -295,8 +305,10 @@ type_985ccee9f848aaa0 contract_b00d4312c67a267cc7a1(type_083139c6d3850621& self)
 //@ bind {"canonical_signature": "auto () const", "id": "clang:b69ff0de0f0fec1651632a09e173466c463f1e4c45d21baf478bc5dd2bb41dba", "owner": {"column": 42, "file": "include/seastar/core/shared_mutex.hh", "line": 183, "offset": 6105}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_move_constructible_v", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "UnaryOperator", "type": "<dependent type>"}], "kind": "ParenExpr", "type": "<dependent type>"}, "kind": "expression"}, {"concepts": ["c:@N@std@CT@invocable"], "kind": "type-constraint", "tokens": ["invocable"]}], "display_name": "with_shared(shared_mutex &, Func &&)", "kind": "FunctionTemplate", "name": "with_shared", "usr": "c:@N@seastar@FT@>1#Twith_shared#&$@N@seastar@S@shared_mutex#&&t0.0#^seastar::futurize<std::invoke_result<type-parameter-0-0>::type>:::type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_mutex_exclusion_valid(self) -> bool
+//@ antt lock_waiter_progress_216(self) -> bool
 //@ antt shared_mutex_lock_consistent(self, result) -> bool
 //@ requires shared_mutex_exclusion_valid(self)
+//@ requires lock_waiter_progress_216(self)
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
@@ -322,9 +334,11 @@ type_929260ad9b9ea9fe contract_bb79686cd6ebc2268e02(const type_ebd7ec1e6ba6adc0&
 //@ status ready
 //@ antt shared_mutex_exclusion_valid(self) -> bool
 //@ antt callback_contract_217(func) -> bool
+//@ antt lock_waiter_progress_216(self) -> bool
 //@ antt shared_mutex_lock_consistent(self, result) -> bool
 //@ requires shared_mutex_exclusion_valid(self)
 //@ requires callback_contract_217(func)
+//@ requires lock_waiter_progress_216(self)
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies func
@@ -376,10 +390,10 @@ void contract_e944f9c8abef7fd2b251(type_2545f6e8ae4b0247& self, type_e6dd41e4bc8
 //@ bind {"canonical_signature": "seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::type (seastar::shared_mutex &, type-parameter-0-0 &&) noexcept", "id": "clang:ec99041761f6ef030406c071250439b97050575049997f45695775a64c2ba95d", "owner": {"column": 1, "file": "include/seastar/core/shared_mutex.hh", "line": 221, "offset": 7325}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1d0391509274ca51e708bbebffcf388bdbea8f9c9c78eefe46d60f96187b4874", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a2e56209b41e96de4dd1ce2b8c48a32c931d14c6be11a854c0af36f45cad8c8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 16, "file": "include/seastar/core/shared_mutex.hh", "line": 217, "offset": 7196}, "end": {"column": 30, "file": "include/seastar/core/shared_mutex.hh", "line": 217, "offset": 7210}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt lock_waiter_progress_216() -> bool
+//@ antt lock_waiter_progress_216(sm) -> bool
 //@ antt shared_mutex_lock_consistent(sm, result) -> bool
 //@ requires callback_contract_217(func)
-//@ requires lock_waiter_progress_216()
+//@ requires lock_waiter_progress_216(sm)
 //@ ensures shared_mutex_lock_consistent(sm, result)
 //@ throws false
 //@ modifies sm

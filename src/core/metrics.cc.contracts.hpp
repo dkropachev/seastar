@@ -591,9 +591,9 @@ type_ea778191b4b6508a contract_8334fa76de2876d2b19a(type_9b123229307797c3& self,
 //@ bind {"canonical_signature": "void (const std::vector<seastar::metrics::metric_family_config> &)", "id": "clang:8a024b8055ccb80e868f7c18ccb1fb2a30e23cfc0e9df3d8938183083d1e5abc", "owner": {"column": 6, "file": "src/core/metrics.cc", "line": 147, "offset": 5203}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "57f63e7d923f7301da5d83d39235b5e502b8ac86aafb50f508b8be4a7d266818", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "e332f82948e89d448f0218033f01cd34e4d932cd2a8d947c8535ea73ccf2b104"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt yaml_and_protobuf_metrics_219() -> bool
-//@ antt metric_family_consistent() -> bool
+//@ antt metric_family_consistent(family_config) -> bool
 //@ requires yaml_and_protobuf_metrics_219()
-//@ ensures metric_family_consistent()
+//@ ensures metric_family_consistent(family_config)
 //@ throws true
 //@ modifies nothing
 void contract_8a024b8055ccb80e868f(type_f3b5e581aec19b1d family_config);
@@ -753,8 +753,10 @@ type_985ccee9f848aaa0 contract_b0b6e427fafec97376ae(type_4595c433cdb9e993 opts);
 //@ target seastar::metrics::metric_definition::metric_definition(const seastar::metrics::impl::metric_definition_impl &) noexcept
 //@ bind {"canonical_signature": "void (const seastar::metrics::impl::metric_definition_impl &) noexcept", "id": "clang:b25c8de8cfd2003ec0ce9b53ac34d61d79b948be209ab8f9fa3c4f62d3b6b87b", "owner": {"column": 20, "file": "src/core/metrics.cc", "line": 82, "offset": 2737}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "bf4f4d8a53e43b8556050f6fc8de4730edc77fd0765c1df0799504d40fb7b6aa", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4927afc0efa9819ced6829ae94ae03c64af5f237429b7c405d17dc6d3e15311b"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt source_metric_registry_consistent(m) -> bool
 //@ antt yaml_and_protobuf_metrics_219() -> bool
 //@ antt metric_registry_consistent(self) -> bool
+//@ requires source_metric_registry_consistent(m)
 //@ requires yaml_and_protobuf_metrics_219()
 //@ ensures metric_registry_consistent(self)
 //@ throws false

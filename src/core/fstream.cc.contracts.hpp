@@ -934,7 +934,7 @@ type_3d79cd782903016f contract_ca3106aee6706abf42db(type_4a3d975f48aa5d24 path, 
 //@ requires os_file_io_syscall_219()
 //@ ensures file_stream_buffer_valid(self) && file_stream_io_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies self
 type_c768435079fda568 contract_cbcfca32f11ba80ae2f3(type_2ebe3b306cc5e7dd& self);
 
 //@ target seastar::file_data_source_impl::close()

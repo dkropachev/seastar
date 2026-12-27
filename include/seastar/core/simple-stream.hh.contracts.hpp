@@ -405,8 +405,9 @@ void contract_23ae0f664a3a708db880(type_084e88991e02a1b2& self, type_342ba697856
 //@ target seastar::with_serialized_stream(type-parameter-1-0 &, type-parameter-1-1 &&)
 //@ bind {"canonical_signature": "decltype(auto) (type-parameter-1-0 &, type-parameter-1-1 &&)", "id": "clang:24c72d1c26c4954b3b73be6fab5f2ddeeb24385f90bb84fb975d2537159d8f86", "owner": {"column": 27, "file": "include/seastar/core/simple-stream.hh", "line": 622, "offset": 19601}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "f41f04e213db3663ba921464accada17029bafd4a032c7b974be3be63a3ea6fe", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c4284fea97fd53f309d22c5d8d2c37e49d44f58e0719d035d7386287a6b5904e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "include/seastar/core/simple-stream.hh", "line": 621, "offset": 19534}, "end": {"column": 29, "file": "include/seastar/core/simple-stream.hh", "line": 621, "offset": 19549}}, "kind": "TemplateTypeParameter", "name": "Stream"}, {"extent": {"begin": {"column": 31, "file": "include/seastar/core/simple-stream.hh", "line": 621, "offset": 19551}, "end": {"column": 53, "file": "include/seastar/core/simple-stream.hh", "line": 621, "offset": 19573}}, "kind": "TemplateTypeParameter", "name": "StreamVisitor"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(visitor) -> bool
 //@ antt simple_stream_transfer_consistent(stream, result) -> bool
-//@ requires true
+//@ requires callback_contract_217(visitor)
 //@ ensures simple_stream_transfer_consistent(stream, result)
 //@ throws true
 //@ modifies stream
@@ -555,8 +556,10 @@ void contract_4f15599464e017c76eef(type_19d78436d3a4dde2& self, type_b25e0beeffd
 //@ bind {"canonical_signature": "decltype(auto) (type-parameter-1-0 &&) const", "id": "clang:4f311edcc6688230773fdba74e644ee757a9a14eeffa8e518a1a1f35cb8f194b", "owner": {"column": 20, "file": "include/seastar/core/simple-stream.hh", "line": 514, "offset": 15881}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f41f04e213db3663ba921464accada17029bafd4a032c7b974be3be63a3ea6fe", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c4284fea97fd53f309d22c5d8d2c37e49d44f58e0719d035d7386287a6b5904e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "memory_input_stream<Iterator>", "kind": "ClassTemplate", "name": "memory_input_stream", "usr": "c:@N@seastar@ST>1#T@memory_input_stream"}], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "include/seastar/core/simple-stream.hh", "line": 512, "offset": 15811}, "end": {"column": 36, "file": "include/seastar/core/simple-stream.hh", "line": 512, "offset": 15833}}, "kind": "TemplateTypeParameter", "name": "StreamVisitor"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt simple_stream_cursor_bounded(self) -> bool
+//@ antt callback_contract_217(visitor) -> bool
 //@ antt simple_stream_transfer_consistent(self, result) -> bool
 //@ requires simple_stream_cursor_bounded(self)
+//@ requires callback_contract_217(visitor)
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies visitor
@@ -723,8 +726,9 @@ void contract_74bc72fb7f8c8b809626(type_dd4228c4ee72809a& self, type_1ccd4ff48d7
 //@ target seastar::with_serialized_stream(type-parameter-0-0 &, type-parameter-0-1 &&)
 //@ bind {"canonical_signature": "decltype(auto) (type-parameter-0-0 &, type-parameter-0-1 &&)", "id": "clang:785ba797f0d298c115d8b4fd81148e7cbb4105cc10024ac61525de81da050ad5", "owner": {"column": 2, "file": "include/seastar/core/simple-stream.hh", "line": 672, "offset": 21527}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f41f04e213db3663ba921464accada17029bafd4a032c7b974be3be63a3ea6fe", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c4284fea97fd53f309d22c5d8d2c37e49d44f58e0719d035d7386287a6b5904e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/simple-stream.hh", "line": 668, "offset": 21396}, "end": {"column": 25, "file": "include/seastar/core/simple-stream.hh", "line": 668, "offset": 21411}}, "kind": "TemplateTypeParameter", "name": "Stream"}, {"extent": {"begin": {"column": 27, "file": "include/seastar/core/simple-stream.hh", "line": 668, "offset": 21413}, "end": {"column": 49, "file": "include/seastar/core/simple-stream.hh", "line": 668, "offset": 21435}}, "kind": "TemplateTypeParameter", "name": "StreamVisitor"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(visitor) -> bool
 //@ antt simple_stream_transfer_consistent(stream, result) -> bool
-//@ requires true
+//@ requires callback_contract_217(visitor)
 //@ ensures simple_stream_transfer_consistent(stream, result)
 //@ throws true
 //@ modifies stream
@@ -747,8 +751,9 @@ void contract_789e9938701e422fe8d8(type_dd4228c4ee72809a& self, type_1ccd4ff48d7
 //@ target seastar::with_serialized_stream(type-parameter-0-0 &, type-parameter-0-1 &&)
 //@ bind {"canonical_signature": "decltype(auto) (type-parameter-0-0 &, type-parameter-0-1 &&)", "id": "clang:7bb75a536dcea06a7f8994b06ecaceaa7f9886a9326b9b67adfee8b20a440c77", "owner": {"column": 2, "file": "include/seastar/core/simple-stream.hh", "line": 664, "offset": 21249}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f41f04e213db3663ba921464accada17029bafd4a032c7b974be3be63a3ea6fe", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c4284fea97fd53f309d22c5d8d2c37e49d44f58e0719d035d7386287a6b5904e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/simple-stream.hh", "line": 660, "offset": 21121}, "end": {"column": 25, "file": "include/seastar/core/simple-stream.hh", "line": 660, "offset": 21136}}, "kind": "TemplateTypeParameter", "name": "Stream"}, {"extent": {"begin": {"column": 27, "file": "include/seastar/core/simple-stream.hh", "line": 660, "offset": 21138}, "end": {"column": 49, "file": "include/seastar/core/simple-stream.hh", "line": 660, "offset": 21160}}, "kind": "TemplateTypeParameter", "name": "StreamVisitor"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(visitor) -> bool
 //@ antt simple_stream_transfer_consistent(stream, result) -> bool
-//@ requires true
+//@ requires callback_contract_217(visitor)
 //@ ensures simple_stream_transfer_consistent(stream, result)
 //@ throws true
 //@ modifies stream
@@ -856,8 +861,10 @@ void contract_99ef484d5f8c7c5c8c49(type_800ccc0dfdaff6db& self, type_95b6dac1fe4
 //@ bind {"canonical_signature": "decltype(auto) (type-parameter-1-0 &&)", "id": "clang:9f062a187141d49cd05eee65d5e8c2f1b5cb0dcc394f3b70b911f141b5d3da7d", "owner": {"column": 20, "file": "include/seastar/core/simple-stream.hh", "line": 505, "offset": 15618}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f41f04e213db3663ba921464accada17029bafd4a032c7b974be3be63a3ea6fe", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c4284fea97fd53f309d22c5d8d2c37e49d44f58e0719d035d7386287a6b5904e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "memory_input_stream<Iterator>", "kind": "ClassTemplate", "name": "memory_input_stream", "usr": "c:@N@seastar@ST>1#T@memory_input_stream"}], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "include/seastar/core/simple-stream.hh", "line": 503, "offset": 15548}, "end": {"column": 36, "file": "include/seastar/core/simple-stream.hh", "line": 503, "offset": 15570}}, "kind": "TemplateTypeParameter", "name": "StreamVisitor"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt simple_stream_cursor_bounded(self) -> bool
+//@ antt callback_contract_217(visitor) -> bool
 //@ antt simple_stream_transfer_consistent(self, result) -> bool
 //@ requires simple_stream_cursor_bounded(self)
+//@ requires callback_contract_217(visitor)
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
@@ -940,8 +947,10 @@ void contract_af4c4743eec43b9e7e47(type_00a253eef48989ac& self, type_1ccd4ff48d7
 //@ bind {"canonical_signature": "decltype(auto) (type-parameter-1-0 &&) const", "id": "clang:b19843bede5df910628d433c6a622632650cc396c6310f0265d104a67268513d", "owner": {"column": 20, "file": "include/seastar/core/simple-stream.hh", "line": 231, "offset": 6913}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f41f04e213db3663ba921464accada17029bafd4a032c7b974be3be63a3ea6fe", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c4284fea97fd53f309d22c5d8d2c37e49d44f58e0719d035d7386287a6b5904e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "memory_output_stream<Iterator>", "kind": "ClassTemplate", "name": "memory_output_stream", "usr": "c:@N@seastar@ST>1#T@memory_output_stream"}], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "include/seastar/core/simple-stream.hh", "line": 229, "offset": 6843}, "end": {"column": 36, "file": "include/seastar/core/simple-stream.hh", "line": 229, "offset": 6865}}, "kind": "TemplateTypeParameter", "name": "StreamVisitor"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt simple_stream_cursor_bounded(self) -> bool
+//@ antt callback_contract_217(visitor) -> bool
 //@ antt simple_stream_transfer_consistent(self, result) -> bool
 //@ requires simple_stream_cursor_bounded(self)
+//@ requires callback_contract_217(visitor)
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies visitor
@@ -1155,8 +1164,10 @@ type_1ccd4ff48d738a8a contract_edf7f3e6f3d613aa8199(const type_dd4228c4ee72809a&
 //@ bind {"canonical_signature": "decltype(auto) (type-parameter-1-0 &&)", "id": "clang:f6386d0adbc25c40cee1cc2017ae54eadd806aff0d9117d5b1c963255c52aa86", "owner": {"column": 20, "file": "include/seastar/core/simple-stream.hh", "line": 222, "offset": 6650}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "f41f04e213db3663ba921464accada17029bafd4a032c7b974be3be63a3ea6fe", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "c4284fea97fd53f309d22c5d8d2c37e49d44f58e0719d035d7386287a6b5904e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "memory_output_stream<Iterator>", "kind": "ClassTemplate", "name": "memory_output_stream", "usr": "c:@N@seastar@ST>1#T@memory_output_stream"}], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "include/seastar/core/simple-stream.hh", "line": 220, "offset": 6580}, "end": {"column": 36, "file": "include/seastar/core/simple-stream.hh", "line": 220, "offset": 6602}}, "kind": "TemplateTypeParameter", "name": "StreamVisitor"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt simple_stream_cursor_bounded(self) -> bool
+//@ antt callback_contract_217(visitor) -> bool
 //@ antt simple_stream_transfer_consistent(self, result) -> bool
 //@ requires simple_stream_cursor_bounded(self)
+//@ requires callback_contract_217(visitor)
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self

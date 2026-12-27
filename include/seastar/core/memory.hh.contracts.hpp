@@ -440,9 +440,11 @@ void contract_e707b02434886d30259c(type_9c44d73b6fda416f& self, type_c074f6ffea1
 //@ target seastar::memory::reclaimer::do_reclaim(unsigned long)
 //@ bind {"canonical_signature": "seastar::memory::reclaiming_result (unsigned long)", "id": "clang:e91878ded52523508afcc650995258187df5c547bccb26b034ed2549f4c64806", "owner": {"column": 23, "file": "include/seastar/core/memory.hh", "line": 239, "offset": 8220}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ddb53ce553b746f2e8b113987019c38f601801bf60e80bd692bec9438d37f1d5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "f9723b9756963daa54422bfaef91da5fd7bbac10f90725757bf7dfe6a97f043f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt callback_contract_217(self) -> bool
 //@ antt oom_allocation_boundary_218() -> bool
 //@ antt allocator_memory_state_consistent(self, result) -> bool
 //@ requires allocator_shard_state_valid(self)
+//@ requires callback_contract_217(self)
 //@ requires oom_allocation_boundary_218()
 //@ ensures allocator_shard_state_valid(self) && allocator_memory_state_consistent(self, result)
 //@ throws true

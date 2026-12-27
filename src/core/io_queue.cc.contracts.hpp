@@ -842,7 +842,9 @@ type_4f168b953a30da5c contract_46ee0ae338184ba73522(const type_1e63f70713a83093&
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:4b097cad5024818345673ecf4e9712f2546f3df4340ae05b1ea170cdf043e9f9", "owner": {"column": 25, "file": "src/core/io_queue.cc", "line": 1003, "offset": 37054}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "64ac8aa04606249d81fedc141debaea47fcd8ec52e887c1b8119d8d292788ad2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1e0bfd642de9a206e94b59a89399e24033e7e1c976ad4d1de2985414f326efad"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt io_queue_budget_valid(self) -> bool
+//@ antt container_non_empty(self) -> bool
 //@ requires io_queue_budget_valid(self)
+//@ requires container_non_empty(self)
 //@ ensures io_queue_budget_valid(self)
 //@ throws false
 //@ modifies self

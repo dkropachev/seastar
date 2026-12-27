@@ -376,8 +376,10 @@ long contract_17054211ab143a7bb68e(const type_e68f7a1e88738b7e& self) noexcept;
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
+//@ antt shared_ptr_non_null(self) -> bool
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
+//@ requires shared_ptr_non_null(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -611,8 +613,10 @@ type_d2485ba9333fc9ad contract_462d8d57f53c22ba31ad(type_d26a5b4518e36d4d& self,
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
+//@ antt shared_ptr_non_null(self) -> bool
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
+//@ requires shared_ptr_non_null(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -769,8 +773,10 @@ type_5807c3a5baa3038a contract_5f1af0492251491da4fe(type_17c0f36a7a08033b p);
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
+//@ antt shared_ptr_non_null(self) -> bool
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
+//@ requires shared_ptr_non_null(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -892,8 +898,10 @@ void contract_76a75449aed2a386e2ed(type_f85fbb6b2be45d00& self) noexcept;
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
+//@ antt shared_ptr_non_null(self) -> bool
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
+//@ requires shared_ptr_non_null(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing

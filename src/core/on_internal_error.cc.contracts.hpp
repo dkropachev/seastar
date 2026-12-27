@@ -13,8 +13,10 @@ struct type_944a8c1d9b091ec2;
 //@ target seastar::on_internal_error_noexcept(seastar::logger &, std::basic_string_view<char>) noexcept
 //@ bind {"canonical_signature": "void (seastar::logger &, std::basic_string_view<char>) noexcept", "id": "clang:304e71802a6b113f66477a82453690901622094582552b6a3f0cfdfb64694ad7", "owner": {"column": 15, "file": "src/core/on_internal_error.cc", "line": 72, "offset": 2113}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b85cb9b1563c3ea72409bfb556328abb4db1564fe655b8273e4919586212b9e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "982835f5962d635a7ad67f8b409416e66b3a0e16b15728c1d2338ed51349e2cb"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_or_abort_boundary_218() -> bool
 //@ antt libc_abort_or_throw_219() -> bool
 //@ antt internal_error_handling_consistent(logger) -> bool
+//@ requires oom_or_abort_boundary_218()
 //@ requires libc_abort_or_throw_219()
 //@ ensures internal_error_handling_consistent(logger)
 //@ throws false
@@ -70,8 +72,10 @@ void contract_87477439ad1c89bd108f(type_148286d944283e77 logger, type_5530b3fe3e
 //@ target seastar::on_fatal_internal_error(seastar::logger &, std::basic_string_view<char>) noexcept
 //@ bind {"canonical_signature": "void (seastar::logger &, std::basic_string_view<char>) noexcept", "id": "clang:b3d25f32236e891407f126e18877404e790f36f1cbcf380596298467c0fe0f3b", "owner": {"column": 15, "file": "src/core/on_internal_error.cc", "line": 79, "offset": 2313}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1b85cb9b1563c3ea72409bfb556328abb4db1564fe655b8273e4919586212b9e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "982835f5962d635a7ad67f8b409416e66b3a0e16b15728c1d2338ed51349e2cb"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt oom_or_abort_boundary_218() -> bool
 //@ antt libc_abort_or_throw_219() -> bool
 //@ antt internal_error_handling_consistent(logger) -> bool
+//@ requires oom_or_abort_boundary_218()
 //@ requires libc_abort_or_throw_219()
 //@ ensures internal_error_handling_consistent(logger)
 //@ throws false
