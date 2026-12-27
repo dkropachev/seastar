@@ -562,8 +562,10 @@ type_929260ad9b9ea9fe contract_3209429059082bdadefc(const type_bcc4c24ea5cfaa42&
 //@ target seastar::rpc::connection::close_sink()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:325212ede1ace1d95b37f7bfad7ed0a1b5fd636a4010d649fe254ed8d01a2368", "owner": {"column": 14, "file": "include/seastar/rpc/rpc.hh", "line": 351, "offset": 12999}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ca0722d5117b5603b75662f4b5653ddf700590e849e7ac5c15ba6c8cd5bb4836", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "744f5a4485f256993b1ca35c2e22b2460875bc9e98c4979600086846332ac2ce"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt connected_socket_present(self) -> bool
 //@ antt stream_closed_if_twoway_future(self, result) -> bool
 //@ requires on_owner_shard(self)
+//@ requires self._error || connected_socket_present(self)
 //@ ensures self._sink_closed == true
 //@ ensures stream_closed_if_twoway_future(self, result)
 //@ throws true
@@ -571,6 +573,9 @@ type_929260ad9b9ea9fe contract_3209429059082bdadefc(const type_bcc4c24ea5cfaa42&
 //@ modifies self._stream_closing
 //@ modifies self._sink_closed_future
 //@ modifies self._outgoing_queue_ready
+//@ modifies self._error
+//@ modifies self._connected
+//@ modifies self._stopped
 type_985ccee9f848aaa0 contract_325212ede1ace1d95b37(type_315ec9cd36fbfa10& self);
 
 //@ target seastar::rpc::internal::batched_queue::enqueue(type-parameter-0-0 *) noexcept
@@ -582,6 +587,7 @@ type_985ccee9f848aaa0 contract_325212ede1ace1d95b37(type_315ec9cd36fbfa10& self)
 //@ ensures elem_queued_and_loop_running(self, buf)
 //@ throws false
 //@ modifies self
+//@ modifies buf
 void contract_3de1f414ee17838ceca7(type_0d62dc50ff21aae1& self, type_20a548915dd456af buf) noexcept;
 
 //@ target seastar::rpc::protocol_base::~protocol_base() noexcept
@@ -810,8 +816,10 @@ void contract_83fcfb66e1460e575586(type_78066042f4d38de4& self);
 //@ target seastar::rpc::connection::close_source()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:8500fa2d01aef15a79babcb7a3cec7d1f77fe4bf23b4e915f352ae9ac7c914fe", "owner": {"column": 14, "file": "include/seastar/rpc/rpc.hh", "line": 361, "offset": 13262}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ca0722d5117b5603b75662f4b5653ddf700590e849e7ac5c15ba6c8cd5bb4836", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "744f5a4485f256993b1ca35c2e22b2460875bc9e98c4979600086846332ac2ce"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt connected_socket_present(self) -> bool
 //@ antt stream_closed_if_twoway_future(self, result) -> bool
 //@ requires on_owner_shard(self)
+//@ requires self._error || connected_socket_present(self)
 //@ ensures self._source_closed == true
 //@ ensures stream_closed_if_twoway_future(self, result)
 //@ throws true
@@ -819,6 +827,9 @@ void contract_83fcfb66e1460e575586(type_78066042f4d38de4& self);
 //@ modifies self._stream_closing
 //@ modifies self._sink_closed_future
 //@ modifies self._outgoing_queue_ready
+//@ modifies self._error
+//@ modifies self._connected
+//@ modifies self._stopped
 type_985ccee9f848aaa0 contract_8500fa2d01aef15a79ba(type_315ec9cd36fbfa10& self);
 
 //@ target seastar::rpc::logger::set(seastar::logger *)

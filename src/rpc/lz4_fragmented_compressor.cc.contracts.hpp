@@ -81,7 +81,7 @@ type_387c7058f6e8c669 contract_367041d4334562a76686(const type_8c186a3cb10a352f&
 //@ requires liblz4_ffi_contract_219()
 //@ ensures lz4_decode_stream_freed(stream)
 //@ throws false
-//@ modifies nothing
+//@ modifies stream
 void contract_3f55040d5a18f6b38e8a(const type_b28951777fc6dfdc& self, type_16410c3ceccf1995 stream) noexcept;
 
 //@ target seastar::rpc::lz4_fragmented_compressor::name() const
@@ -121,7 +121,6 @@ void contract_8a8393fcb927fb496d6a(const type_0cb74e6cb7cd6552& self, type_1ccd4
 //@ target seastar::rpc::lz4_fragmented_compressor::factory::supported() const
 //@ bind {"canonical_signature": "const seastar::basic_sstring<char, unsigned int, 15> &() const", "id": "clang:a2a73056be52ee7bf654e9ac84e6461c879818542481b30fc95f6eeac1c86956", "owner": {"column": 52, "file": "src/rpc/lz4_fragmented_compressor.cc", "line": 40, "offset": 1359}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "967afe52b0a622afd9338180565029c20e5e424c17737303a48b28f8c607abb1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "a9b340a4e3c86da2abcf783367fd7cbe903abab41820e00fda7bb6f3277d0469"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ pure
 //@ antt is_lz4_fragmented_feature(result) -> bool
 //@ requires true
 //@ ensures is_lz4_fragmented_feature(result)
@@ -137,7 +136,7 @@ type_ab24cb8636b93760 contract_a2a73056be52ee7bf654(const type_37120b52da6f33b0&
 //@ requires liblz4_ffi_contract_219()
 //@ ensures lz4_stream_freed(stream)
 //@ throws false
-//@ modifies nothing
+//@ modifies stream
 void contract_be84b7d3525fcf105051(const type_e39f2da5f8d3922d& self, type_7d5d82e6980d0721 stream) noexcept;
 
 //@ target seastar::rpc::lz4_fragmented_compressor::decompress::(lambda at src/rpc/lz4_fragmented_compressor.cc:233:21)::operator()(char *, unsigned long) const
@@ -151,7 +150,7 @@ void contract_be84b7d3525fcf105051(const type_e39f2da5f8d3922d& self, type_7d5d8
 //@ ensures remaining_src_bytes(self) == old(remaining_src_bytes(self)) - n
 //@ ensures copied_contiguous_src(self, dst, n, result)
 //@ throws false
-//@ modifies nothing
+//@ modifies dst
 type_387c7058f6e8c669 contract_d1c99a7c1fa957acd7e1(const type_06e2637bf1a9470c& self, type_95b6dac1fe486b61 dst, type_1ccd4ff48d738a8a n);
 
 //@ target seastar::rpc::lz4_fragmented_compressor::factory::negotiate(seastar::basic_sstring<char, unsigned int, 15>, bool) const

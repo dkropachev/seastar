@@ -58,7 +58,7 @@ struct record_7f63d4431e28d6d60b7d;
 //@ ensures result > 0
 //@ ensures lz4_decompress_safe_succeeded(self, dst, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies dst
 unsigned int contract_16a4e13fd8d76b43be75(const type_77d46d9fe953ce59& self, type_95b6dac1fe486b61 dst);
 
 //@ target seastar::rpc::lz4_compressor::decompress(seastar::rpc::rcv_buf)
@@ -117,7 +117,6 @@ type_b4ab0996991c62f9 contract_652b0a945072605a5e39(type_27dd6746ae3e9a76& self,
 //@ target seastar::rpc::lz4_compressor::factory::supported() const
 //@ bind {"canonical_signature": "const seastar::basic_sstring<char, unsigned int, 15> &() const", "id": "clang:86bfc1e496b2f17f3303833ef9ed224514cabaa6c6833a6d2d955672c4fb08ea", "owner": {"column": 41, "file": "src/rpc/lz4_compressor.cc", "line": 34, "offset": 1030}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "45d2647be6d67130009a4bfd56ab0a3669c2b8315a55aa33c919ba78ed0a5a9a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "262db81011f8409834692c29720637f9f1fbd2bf31fc6b4ef68d5c0a3c0d49f4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ pure
 //@ antt is_lz4_feature(result) -> bool
 //@ requires true
 //@ ensures is_lz4_feature(result)
@@ -153,7 +152,7 @@ type_b2439bcb8dee14b6 contract_947c65ad0d8261039c0d(type_7721c7a7f2ea288c& self,
 //@ ensures result > 4
 //@ ensures lz4_compress_default_wrote_frame(self, dst, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies dst
 type_1ccd4ff48d738a8a contract_9490f8733a981d903795(const type_dc5cad6f597e429e& self, type_95b6dac1fe486b61 dst);
 
 //@ target seastar::rpc::reusable_buffer::reserve(unsigned long)

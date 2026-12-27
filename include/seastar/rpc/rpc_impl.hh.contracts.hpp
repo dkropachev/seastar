@@ -429,6 +429,7 @@ type_929260ad9b9ea9fe contract_0f0fd4af54ab705d42f4(type_dc1ed78c45d9add3 x);
 //@ ensures reply_slot_registered_in_outstanding(dst, msg_id, result)
 //@ throws true
 //@ modifies dst
+//@ modifies cancel
 type_929260ad9b9ea9fe contract_0fae41b71d2d6fd3c224(type_b99acc9cfa4218ce arg0, type_c95a1403c13bce2f timeout, type_e7f5a1e16486d19b start, type_bb0019ab39fa8620 cancel, type_ac524648b6703c29 dst, type_cb27f85acb3a7b0b msg_id, type_10bf893a0a2ad3ca arg6);
 
 //@ target seastar::rpc::internal::request_handler::~request_handler()
@@ -553,6 +554,7 @@ type_b4ab0996991c62f9 contract_28570d7ed31bf9c2cb72(type_6a408543d28929b3 serial
 //@ ensures rpc_call_dispatched_or_closed_future(dst, timeout, result)
 //@ throws true
 //@ modifies dst
+//@ modifies cancel
 type_929260ad9b9ea9fe contract_2ea9d02d1a272db899ae(type_6687d70cd89c0a52& self, type_ac524648b6703c29 dst, type_c95a1403c13bce2f timeout, type_bb0019ab39fa8620 cancel, type_75812b409fc706af args);
 
 //@ target seastar::rpc::internal::send_function::operator()(seastar::rpc::client &, std::chrono::duration<long, std::ratio<1, 1000000000>>, seastar::rpc::cancellable &, const type-parameter-0-3 &...)
@@ -1020,7 +1022,7 @@ type_48818db625a93865 contract_7eb2e08f9456b6afcace(const type_8887b49ce30d37f8&
 //@ requires buf_ptr_owned_heap(buf)
 //@ ensures buffer_deleted_on_local_shard(result)
 //@ throws false
-//@ modifies nothing
+//@ modifies buf
 type_929260ad9b9ea9fe contract_896d078d518af195d554(const type_206c7ead28b9539e& self, type_9edcdd340342f3f4 buf);
 
 //@ target seastar::rpc::internal::sink_impl::send_buffer(seastar::rpc::snd_buf *)

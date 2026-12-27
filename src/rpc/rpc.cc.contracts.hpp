@@ -1056,7 +1056,7 @@ void contract_2d992a3f29ec4563aa95(type_72e0c2f5a977a317& self, type_4868460dc33
 //@ ensures !id_in_outstanding(self, id)
 //@ ensures self.incoming_queue_length() == old(self.incoming_queue_length()) - 1
 //@ throws true
-//@ modifies self._outstanding
+//@ modifies self
 void contract_2f795409c3de083051c0(type_22f4ae8fdcb1bf5f& self, type_cb27f85acb3a7b0b id);
 
 //@ target seastar::rpc::connection::abort()
@@ -1295,6 +1295,7 @@ type_929260ad9b9ea9fe contract_4efbd45f1f86312d7b0b(const type_15c35cb67ed43135&
 //@ throws true
 //@ modifies self
 //@ modifies buf
+//@ modifies cancel
 type_985ccee9f848aaa0 contract_51540c90569b098f988c(type_22f4ae8fdcb1bf5f& self, type_433ad827b46c52dd type, type_f4434026a8fc5bca msg_id, type_b4ab0996991c62f9 buf, type_c95a1403c13bce2f timeout, type_bb0019ab39fa8620 cancel);
 
 //@ target seastar::rpc::server::shutdown::(lambda at src/rpc/rpc.cc:1477:42)::operator()::(lambda at src/rpc/rpc.cc:1478:63)::operator()(seastar::shared_ptr<seastar::rpc::server::connection>) const
@@ -1897,8 +1898,10 @@ type_985ccee9f848aaa0 contract_a729a388a784ad6ffc46(const type_c560d55e7c8d8406&
 //@ target seastar::rpc::connection::stream_close()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:a7758288488d64fb922b1273bdd5307d8c3af6344677dd56bf273db0fca19169", "owner": {"column": 22, "file": "src/rpc/rpc.cc", "line": 623, "offset": 26437}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ca0722d5117b5603b75662f4b5653ddf700590e849e7ac5c15ba6c8cd5bb4836", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "27742fe7631bae24b9bc538720644414ec5644d59877ace4f313432ef4ea3b77"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt connected_socket_present(self) -> bool
 //@ antt stream_write_closed_and_stopped_future(self, result) -> bool
 //@ requires on_owner_shard(self)
+//@ requires self._error || connected_socket_present(self)
 //@ ensures !old(self._error) ==> self._stream_closing == true
 //@ ensures stream_write_closed_and_stopped_future(self, result)
 //@ throws true
@@ -1907,6 +1910,7 @@ type_985ccee9f848aaa0 contract_a729a388a784ad6ffc46(const type_c560d55e7c8d8406&
 //@ modifies self._outgoing_queue_ready
 //@ modifies self._error
 //@ modifies self._connected
+//@ modifies self._stopped
 type_985ccee9f848aaa0 contract_a7758288488d64fb922b(type_315ec9cd36fbfa10& self);
 
 //@ target seastar::rpc::connection::stream_receive(seastar::circular_buffer<seastar::foreign_ptr<std::unique_ptr<seastar::rpc::rcv_buf>>> &)
@@ -2386,6 +2390,7 @@ void contract_da5d2f97784f4ceca294(type_22f4ae8fdcb1bf5f& self, type_8a17f1ba949
 //@ throws true
 //@ modifies self._outstanding
 //@ modifies h
+//@ modifies cancel
 void contract_da60f8795829b1d525a2(type_22f4ae8fdcb1bf5f& self, type_cb27f85acb3a7b0b id, type_326c08e4d2a487f7 h, type_c95a1403c13bce2f timeout, type_bb0019ab39fa8620 cancel);
 
 //@ target seastar::rpc::server::connection::negotiate_protocol::(lambda at src/rpc/rpc.cc:1264:72)::operator()(std::map<seastar::rpc::protocol_features, seastar::basic_sstring<char, unsigned int, 15>>) const
@@ -2432,8 +2437,10 @@ type_1ef063a6b74aa873 contract_dc9c595abc6267e22a90(const type_c69b3f0522c4bd0b&
 //@ target seastar::rpc::connection::stop() noexcept
 //@ bind {"canonical_signature": "seastar::future<> () noexcept", "id": "clang:dcb867ed4470e64fdf06959e0fa3a93d8d51aed1f658579c6fa3b564e1da8142", "owner": {"column": 22, "file": "src/rpc/rpc.cc", "line": 427, "offset": 17358}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "ca0722d5117b5603b75662f4b5653ddf700590e849e7ac5c15ba6c8cd5bb4836", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "27742fe7631bae24b9bc538720644414ec5644d59877ace4f313432ef4ea3b77"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt connected_socket_present(self) -> bool
 //@ antt stopped_future_returned(self, result) -> bool
 //@ requires on_owner_shard(self)
+//@ requires self._error || connected_socket_present(self)
 //@ ensures self._error == true
 //@ ensures stopped_future_returned(self, result)
 //@ throws false
@@ -2561,6 +2568,7 @@ type_7d69cb106fb7516f contract_ec85aeaac31482a20b9c(type_4f168b953a30da5c name);
 //@ modifies self._outgoing_queue_size
 //@ modifies self._outgoing_queue_ready
 //@ modifies buf
+//@ modifies cancel
 type_985ccee9f848aaa0 contract_ef27dddd04fa4836b8be(type_315ec9cd36fbfa10& self, type_b4ab0996991c62f9 buf, type_c95a1403c13bce2f timeout, type_bb0019ab39fa8620 cancel);
 
 //@ target seastar::rpc::client::client(const seastar::rpc::logger &, void *, seastar::rpc::client_options, seastar::socket, const seastar::socket_address &, const seastar::socket_address &)

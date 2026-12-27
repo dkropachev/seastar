@@ -621,6 +621,12 @@ class RpcSidecarSoundnessAndBindingTests(unittest.TestCase):
                         keys.get("throws", []),
                         f"destructor/noexcept must not declare throws true: {rel} {target}",
                     )
+                if "pure" in keys:
+                    self.assertNotIn(
+                        "true",
+                        keys.get("throws", []),
+                        f"@pure function must not declare throws true: {rel} {target}",
+                    )
                 parts = fname.split("::")
                 is_ctor = (
                     len(parts) >= 2
@@ -663,6 +669,14 @@ class RpcSidecarSoundnessAndBindingTests(unittest.TestCase):
         self.assertIn("result == 20", rpc_cc)
         self.assertIn("result == 28", rpc_cc)
         self.assertIn("result == 12", rpc_cc)
+        # Review Cycle 1 regressions: modifies cancel on all 5 cancellable* paths and
+        # connected_socket_present guard on abort/stop/stream_close/close_sink/close_source.
+        self.assertEqual(rpc_cc.count("//@ modifies cancel"), 3)
+        self.assertEqual(rpc_impl.count("//@ modifies cancel"), 5)  # 2 pointer paths + 3 reference overloads
+        self.assertEqual(rpc_hh.count("//@ requires self._error || connected_socket_present(self)"), 2)
+        self.assertEqual(rpc_cc.count("//@ requires self._error || connected_socket_present(self)"), 3)
+        multi_algo_hh = (ROOT / "include/seastar/rpc/multi_algo_compressor_factory.hh.contracts.hpp").read_text(encoding="utf-8")
+        self.assertIn("//@ pure\n//@ requires true\n//@ ensures result == self._features\n//@ throws false", multi_algo_hh)
         self.assertIn("result == 16", rpc_cc)
         self.assertIn("result == 4", rpc_cc)
         self.assertIn("ensures false", rpc_cc)  # [[noreturn]] report_missing_auxiliary
