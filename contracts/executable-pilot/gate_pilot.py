@@ -17,12 +17,15 @@ boundary registry to the four-stage executable evidence chain from
      ``GateMachine.antt``, ``GateDrain.rt``, ``GateDrainMir.antt``, ...), real
      #15 ``preservation_summary``, and axiom-clean constructive ``seplogic``
      overlay via ``cpp_contracts.executable.constructive_logic``.
-  3. Stage 3 (Checked ``dev`` / ``o3`` codegen + dual-kernel AnTT): real
-     ``clang++`` compilation/linking of ``gate-harness.cc`` against real
-     ``gate.hh``, real ``antt check`` + ``antt-core --kernel both`` with ZERO
+  3. Stage 3 (Checked ``dev`` / ``o3`` Clang build + dual-kernel AnTT): real
+     ``antt check`` + ``antt-core --kernel both`` on the profile-bound
+     constructive ``SeastarGatePilot`` proof closure with ZERO
      ``--allow-axioms`` and ZERO ``--allow-holes`` (asserting ``kernel: new``,
      ``kernel: proved``, ``axioms: none``, ``0 with holes``, terminal
-     ``passed``), and real #16 preservation-to-codegen bridge.
+     ``passed``), alongside real ``clang++`` compilation/linking of
+     ``gate-harness.cc`` against real ``gate.hh`` with an explicit ``#219``
+     ``compiler/ordinary-clang-seastar-executable`` compiler boundary (NEVER
+     misrepresenting ``clang++`` as a Rattle ``RattleVerdict`` proved compiler).
   4. Stage 4 (ABI/linking/runtime composition & compiled executable artifact):
      real x86-64 ELF inspection and checked runtime/process observation,
      explicit build/link/toolchain digests (``environment/toolchain.lock.json``),
@@ -31,8 +34,9 @@ boundary registry to the four-stage executable evidence chain from
      ``cpp_contracts.executable.pilot.evidence_chain`` composition.
 
 Never fabricates proof witnesses, never passes ``--allow-axioms`` or
-``--allow-holes``, never claims ``progress.discharged_by_safety=True``, and
-never promotes #219 trusted-base boundaries to unconditional ``proved``.
+``--allow-holes``, never claims ``progress.discharged_by_safety=True``, never
+misrepresents Clang as a proved Rattle backend, and never promotes #219
+trusted-base boundaries to unconditional ``proved``.
 """
 
 from __future__ import annotations
@@ -43,16 +47,14 @@ import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
 from types import SimpleNamespace
 from typing import Any
 
-from cpp_contracts.executable.codegen.actions import BackendError, input_snapshot, sha256
-from cpp_contracts.executable.codegen.bridge import connect_preservation_to_codegen
-from cpp_contracts.executable.codegen.check import implementation_identity as codegen_impl
+from cpp_contracts.executable.codegen.actions import BackendError
 from cpp_contracts.executable.codegen.transcript import kernel_observations
 from cpp_contracts.executable.composition import (
     BoundaryClassification,
@@ -64,6 +66,7 @@ from cpp_contracts.executable.composition import (
     LINUX_X86_64_SYSV_ABI,
     LinkedComponent,
     PTR_TYPE,
+    REQUIRED_BOUNDARY_CATEGORIES,
     RuntimeIdentity,
     TrustedExternalDeclaration,
     U64_TYPE,
@@ -71,16 +74,21 @@ from cpp_contracts.executable.composition import (
     assess_abi_linking_boundaries,
     inspect_elf_boundaries,
 )
-from cpp_contracts.executable.pilot.check import VALID_EXECUTABLE_OUTCOMES
+from cpp_contracts.executable.composition.capture import (
+    _digest as _composition_digest,
+    _encoded as _composition_encoded,
+)
 from cpp_contracts.inventory.extract import digest
 from cpp_contracts.preservation.check import (
     AST_FINGERPRINT_FORMAT,
     implementation_identity as preservation_impl,
     preservation_summary,
+    verify_preservation_summary,
 )
 from cpp_contracts.preservation.state import SEMANTICS as PRES_STATE_SEMANTICS
+from cpp_contracts.verification import VerificationError
 from cpp_contracts.verification.backend import BackendConfig, backend_identity
-from cpp_contracts.verification.check import invoke, snapshot as verification_snapshot
+from cpp_contracts.verification.check import invoke
 
 try:
     from cpp_contracts.executable.constructive_logic import (
@@ -88,7 +96,6 @@ try:
         UPSTREAM_SEPLOGIC_FILES,
         _DERIVERS,
         _canonical_project_json,
-        _has_forbidden_flag,
         _verify_overlay_checks,
         build_constructive_seplogic_overlay,
         parse_oantt_header,
@@ -100,7 +107,6 @@ except ImportError:  # pragma: no cover - guarded for pre-#230 toolkits
     UPSTREAM_SEPLOGIC_FILES = {}
     _DERIVERS = {}
     _canonical_project_json = None
-    _has_forbidden_flag = None
     _verify_overlay_checks = None
     build_constructive_seplogic_overlay = None
     parse_oantt_header = None
@@ -118,6 +124,11 @@ BOUNDARIES_REGISTRY_PATH = "contracts/boundaries/impossible-and-trusted.json"
 
 GATE_PILOT_KIND = "seastar-gate-executable-pilot-evidence"
 GATE_PILOT_SCHEMA_VERSION = 1
+CODEGEN_REPRESENTATION = "clang-cpp23-explicit-boundary"
+CLANG_COMPILER_BOUNDARY_ID = "compiler/ordinary-clang-seastar-executable"
+REQUIRED_PIE_POLICY = "pie-noexecstack-relro-now"
+REQUIRED_LINKER_HARDENING_FLAGS = ("-pie", "-Wl,-z,noexecstack", "-Wl,-z,relro", "-Wl,-z,now")
+FORBIDDEN_LINKER_FLAGS = frozenset({"-Wl,-z,execstack", "-z,execstack", "-no-pie", "-fno-pie"})
 
 DEFAULT_ANTT = Path("/usr/local/bin/antt")
 DEFAULT_ANTT_CORE = Path("/usr/local/bin/antt-core")
@@ -283,10 +294,29 @@ class GatePilotVerificationError(GatePilotError):
         self.reasons = list(reasons or ())
 
 
+def _is_strict_int(value: Any) -> bool:
+    """Return True iff ``value`` is an exact ``int`` (excluding ``bool``)."""
+    return type(value) is int
+
+
 def _require_regular_file(path: Path | str, label: str, *, base: Path | None = None) -> Path:
     p = Path(path)
     if p.is_symlink() or not p.is_file():
         raise GatePilotError(f"missing or symlinked {label}: {p}")
+    if base is not None:
+        base_resolved = base.resolve(strict=True)
+        try:
+            rel = p.relative_to(base)
+        except ValueError:
+            try:
+                rel = p.resolve(strict=True).relative_to(base_resolved)
+            except (OSError, ValueError) as exc:
+                raise GatePilotError(f"{label} escapes {base}: {p}") from exc
+        cur = base
+        for part in rel.parts:
+            cur = cur / part
+            if cur.is_symlink():
+                raise GatePilotError(f"{label} traverses symlink component: {cur}")
     resolved = p.resolve(strict=True)
     if base is not None and not resolved.is_relative_to(base.resolve(strict=True)):
         raise GatePilotError(f"{label} escapes {base}: {p}")
@@ -299,6 +329,17 @@ def _file_sha256(path: Path | str) -> str:
         raise GatePilotError(f"cannot hash missing or symlinked file: {p}")
     with p.open("rb", buffering=0) as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _resolve_pinned_clang(clang_binary: Path | str) -> tuple[Path, Path, str]:
+    """Validate clang++ launcher (may symlink to clang-NN) and hash its real binary."""
+    cmd_path = Path(clang_binary)
+    if not cmd_path.is_file():
+        raise GatePilotError(f"missing clang++ binary: {cmd_path}")
+    resolved = cmd_path.resolve(strict=True)
+    if resolved.is_symlink() or not resolved.is_file():
+        raise GatePilotError(f"resolved clang++ binary is not a regular file: {resolved}")
+    return cmd_path, resolved, _file_sha256(resolved)
 
 
 def _load_boundaries_policy(repo_root: Path):
@@ -563,15 +604,30 @@ holder_acquire_release_preserves_count n lt = leave_after_enter n lt
 """
 
 
-def _command_has_forbidden_flags(command: list[str]) -> bool:
+def _command_has_forbidden_flags(command: Any) -> bool:
     if not isinstance(command, list) or not all(isinstance(w, str) for w in command):
         return True
     return any(
         w in _FORBIDDEN_ANTT_FLAGS
         or any(w.startswith(flag + "=") for flag in _FORBIDDEN_ANTT_FLAGS)
         or w.startswith("--kernel=")
+        or w.startswith("--show=")
         for w in command
     )
+
+
+def _extract_show_roots(command: list[str]) -> list[str] | None:
+    roots: list[str] = []
+    idx = 0
+    while idx < len(command):
+        if command[idx] == "--show":
+            if idx + 1 >= len(command):
+                return None
+            roots.append(command[idx + 1])
+            idx += 2
+        else:
+            idx += 1
+    return roots
 
 
 def _compute_profile_hash(profile: str, profile_id: str, backend_cfg: dict[str, Any], opt_flag: str) -> str:
@@ -743,12 +799,84 @@ def _progress_payload() -> dict[str, Any]:
     }
 
 
+def _verify_stage3_cache_directory(
+    cache_dir_raw: Any,
+    *,
+    overlay: dict[str, Any] | None,
+) -> list[str]:
+    """Fail-closed inspection of Stage 3 AnTT cache_dir: no symlinks, valid SeastarGatePilot.oantt, zero classical axioms."""
+    if not HAS_CONSTRUCTIVE_LOGIC:
+        return ["cpp_contracts.executable.constructive_logic unavailable for cache_dir verification"]
+    if not isinstance(cache_dir_raw, str) or not cache_dir_raw:
+        return ["stage3 antt_proof missing cache_dir"]
+    cdir = Path(cache_dir_raw)
+    if cdir.is_symlink() or not cdir.is_dir():
+        return [f"stage3 antt_proof cache_dir missing or symlinked: {cdir}"]
+
+    errors: list[str] = []
+    oantt_files: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(cdir, followlinks=False):
+        dp = Path(dirpath)
+        kept = []
+        for dname in sorted(dirnames):
+            dpath = dp / dname
+            if dpath.is_symlink():
+                errors.append(f"stage3 cache_dir contains symlinked directory: {dpath}")
+                continue
+            if dname == "records":
+                continue
+            kept.append(dname)
+        dirnames[:] = kept
+        for fname in sorted(filenames):
+            fpath = dp / fname
+            if fpath.is_symlink() or not fpath.is_file():
+                errors.append(f"stage3 cache_dir contains symlink or non-regular entry: {fpath}")
+                continue
+            if fname.endswith(".oantt"):
+                oantt_files.append(fpath)
+
+    pilot_oantt = cdir / "SeastarGatePilot.oantt"
+    if pilot_oantt.is_symlink() or not pilot_oantt.is_file():
+        errors.append("stage3 cache_dir missing regular SeastarGatePilot.oantt")
+    else:
+        try:
+            phdr = parse_oantt_header(pilot_oantt)
+            if phdr["module"] != "SeastarGatePilot" or phdr["is_part"] is not False:
+                errors.append("SeastarGatePilot.oantt header mismatch")
+        except Exception as exc:
+            errors.append(f"SeastarGatePilot.oantt failed header verification: {exc}")
+
+    overlay_mods = (overlay.get("modules") if isinstance(overlay, dict) else None) or {}
+    for fpath in oantt_files:
+        try:
+            hdr = parse_oantt_header(fpath)
+        except Exception as exc:
+            errors.append(f"stage3 cache_dir .oantt header invalid ({fpath.name}): {exc}")
+            continue
+        mod = hdr["module"]
+        if any("Prim.Axiom" in dep for dep in hdr["imports"] + hdr["saw"]):
+            errors.append(f"stage3 cache_dir module references Prim.Axiom: {mod}")
+        if mod in UPSTREAM_AXIOM_MODULES:
+            ov = overlay_mods.get(mod)
+            if (
+                not isinstance(ov, dict)
+                or _file_sha256(fpath) != ov.get("oantt_sha256")
+                or hdr["digest"] != ov.get("oantt_digest")
+            ):
+                errors.append(
+                    f"stage3 cache_dir module {mod} disagrees with verified constructive seplogic overlay"
+                )
+    return errors
+
+
 def _verify_antt_dual_kernel_artifacts(
-    antt_proof: dict[str, Any],
+    antt_proof: Any,
     *,
     expected_profile_tag: int,
-    antt_binary: Path | None = None,
-    antt_core_binary: Path | None = None,
+    overlay: dict[str, Any] | None,
+    antt_root: Path | None,
+    antt_binary: Path | None,
+    antt_core_binary: Path | None,
 ) -> list[str]:
     errors: list[str] = []
     if not isinstance(antt_proof, dict):
@@ -763,10 +891,72 @@ def _verify_antt_dual_kernel_artifacts(
         errors.append("stage3 antt_proof does not certify axioms_none == True")
     if antt_proof.get("dual_kernel_verified") is not True:
         errors.append("stage3 antt_proof does not certify dual_kernel_verified == True")
-    if antt_proof.get("profile_tag_nat") != expected_profile_tag:
+    if not _is_strict_int(antt_proof.get("profile_tag_nat")) or antt_proof.get("profile_tag_nat") != expected_profile_tag:
         errors.append(
-            f"stage3 antt_proof profile_tag_nat ({antt_proof.get('profile_tag_nat')}) "
+            f"stage3 antt_proof profile_tag_nat ({antt_proof.get('profile_tag_nat')!r}) "
             f"disagrees with expected profile tag ({expected_profile_tag})"
+        )
+    if antt_proof.get("roots") != list(ANTT_PROOF_ROOTS):
+        errors.append("stage3 antt_proof roots list disagrees with ANTT_PROOF_ROOTS")
+
+    # Verify Lib.antt and antt-project.json exact contents (no symlinks, no axioms key, constructive seplogic mount).
+    mod_file_raw = antt_proof.get("module_file")
+    if not isinstance(mod_file_raw, str) or Path(mod_file_raw).is_symlink() or not Path(mod_file_raw).is_file():
+        errors.append("stage3 generated SeastarGatePilot Lib.antt missing or symlinked")
+    else:
+        mod_path = Path(mod_file_raw)
+        if _file_sha256(mod_path) != antt_proof.get("module_sha256"):
+            errors.append("stage3 generated SeastarGatePilot Lib.antt hash changed on disk")
+        elif mod_path.read_text(encoding="utf-8") != _render_seastar_gate_antt_module(expected_profile_tag):
+            errors.append("stage3 generated SeastarGatePilot Lib.antt content disagrees with expected profile module")
+
+    proj_file_raw = antt_proof.get("project_file")
+    if not isinstance(proj_file_raw, str) or Path(proj_file_raw).is_symlink() or not Path(proj_file_raw).is_file():
+        errors.append("stage3 generated SeastarGatePilot antt-project.json missing or symlinked")
+    else:
+        proj_path = Path(proj_file_raw)
+        if _file_sha256(proj_path) != antt_proof.get("project_sha256"):
+            errors.append("stage3 generated SeastarGatePilot antt-project.json hash changed on disk")
+        else:
+            try:
+                proj_data = json.loads(proj_path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                errors.append(f"stage3 antt-project.json malformed JSON: {exc}")
+            else:
+                if not isinstance(proj_data, dict) or proj_data.get("name") != "SeastarGatePilot":
+                    errors.append("stage3 antt-project.json has unexpected project name")
+                if "axioms" in proj_data:
+                    errors.append("stage3 antt-project.json must not declare an 'axioms' key")
+                if proj_data.get("native-extensions") != ["nat", "list", "char", "string"]:
+                    errors.append("stage3 antt-project.json native-extensions mismatch")
+                mounts = proj_data.get("mounts")
+                if not isinstance(mounts, dict):
+                    errors.append("stage3 antt-project.json missing mounts")
+                else:
+                    if isinstance(overlay, dict) and isinstance(overlay.get("derived_project_file"), str):
+                        expected_sep = str(Path(overlay["derived_project_file"]).parent.resolve())
+                        if mounts.get("seplogic") != expected_sep:
+                            errors.append("stage3 antt-project.json seplogic mount does not point to constructive overlay")
+                    else:
+                        errors.append("stage3 cannot validate seplogic mount without constructive overlay")
+                    if antt_root is not None and antt_root.is_dir():
+                        ar = antt_root.resolve(strict=True)
+                        for mkey, rel in (("std", "lib"), ("native", "lib/native"), ("collections", "port/collections")):
+                            if mounts.get(mkey) != str((ar / rel).resolve()):
+                                errors.append(f"stage3 antt-project.json mount {mkey!r} differs from pinned antt_root")
+
+    # Verify cache_dir existence, SeastarGatePilot.oantt header, and zero classical axiom modules.
+    errors.extend(_verify_stage3_cache_directory(antt_proof.get("cache_dir"), overlay=overlay))
+
+    # Strict int checks on declaration counts.
+    admitted = antt_proof.get("admitted_declarations")
+    rejected = antt_proof.get("rejected_declarations")
+    holes = antt_proof.get("hole_declarations")
+    if not (_is_strict_int(admitted) and _is_strict_int(rejected) and _is_strict_int(holes)):
+        errors.append("stage3 antt_proof declaration counts must be strict integers (not bool)")
+    elif admitted <= 0 or rejected != 0 or holes != 0:
+        errors.append(
+            f"stage3 antt_proof invalid declaration counts: admitted={admitted}, rejected={rejected}, holes={holes}"
         )
 
     elab = antt_proof.get("elaboration")
@@ -777,13 +967,16 @@ def _verify_antt_dual_kernel_artifacts(
         if _command_has_forbidden_flags(cmd) or not isinstance(cmd, list) or len(cmd) < 3 or cmd[1] != "check":
             errors.append("stage3 antt check command is malformed or uses forbidden flags")
         if antt_binary is not None and isinstance(cmd, list) and cmd:
-            if Path(cmd[0]).resolve() != antt_binary.resolve():
-                errors.append("stage3 antt check binary differs from pinned antt binary")
-        if elab.get("status") != "checked" or elab.get("exit_code") != 0:
+            try:
+                if Path(cmd[0]).is_symlink() or Path(cmd[0]).resolve(strict=True) != antt_binary.resolve(strict=True):
+                    errors.append("stage3 antt check binary differs from verifier-pinned antt binary")
+            except OSError:
+                errors.append("stage3 antt check binary does not exist on disk")
+        if elab.get("status") != "checked" or not _is_strict_int(elab.get("exit_code")) or elab.get("exit_code") != 0:
             errors.append("stage3 antt check did not exit 0 cleanly")
         log_path_raw = elab.get("log")
-        if not isinstance(log_path_raw, str) or not Path(log_path_raw).is_file() or Path(log_path_raw).is_symlink():
-            errors.append("stage3 antt check log missing on disk")
+        if not isinstance(log_path_raw, str) or Path(log_path_raw).is_symlink() or not Path(log_path_raw).is_file():
+            errors.append("stage3 antt check log missing or symlinked on disk")
         else:
             log_path = Path(log_path_raw)
             if _file_sha256(log_path) != elab.get("log_sha256"):
@@ -791,8 +984,14 @@ def _verify_antt_dual_kernel_artifacts(
             else:
                 text = log_path.read_text(encoding="utf-8", errors="strict")
                 m = _HOLES_RE.search(text)
-                if not m or int(m.group(2)) != 0 or int(m.group(3)) != 0 or int(m.group(1)) <= 0:
-                    errors.append("stage3 antt check log does not report zero rejected and 0 with holes")
+                if not m:
+                    errors.append("stage3 antt check log missing declaration summary line")
+                else:
+                    log_adm, log_rej, log_holes = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                    if log_adm <= 0 or log_rej != 0 or log_holes != 0:
+                        errors.append("stage3 antt check log does not report positive admitted, 0 rejected, and 0 with holes")
+                    if _is_strict_int(admitted) and (admitted, rejected, holes) != (log_adm, log_rej, log_holes):
+                        errors.append("stage3 antt_proof declaration counts disagree with elaboration log")
 
     kernel = antt_proof.get("dual_kernel")
     if not isinstance(kernel, dict):
@@ -807,15 +1006,25 @@ def _verify_antt_dual_kernel_artifacts(
             or cmd[cmd.index("--kernel") + 1] != "both"
         ):
             errors.append("stage3 antt-core command is malformed, not --kernel both, or uses forbidden flags")
+        else:
+            shown = _extract_show_roots(cmd)
+            if shown != list(ANTT_PROOF_ROOTS):
+                errors.append("stage3 antt-core command --show roots disagree with ANTT_PROOF_ROOTS")
+            cache_dir = antt_proof.get("cache_dir")
+            if not isinstance(cache_dir, str) or not cmd or cmd[-1] != cache_dir:
+                errors.append("stage3 antt-core command must terminate with cache_dir")
         if antt_core_binary is not None and isinstance(cmd, list) and cmd:
-            if Path(cmd[0]).resolve() != antt_core_binary.resolve():
-                errors.append("stage3 antt-core binary differs from pinned antt-core binary")
-        if kernel.get("status") != "checked" or kernel.get("exit_code") != 0:
+            try:
+                if Path(cmd[0]).is_symlink() or Path(cmd[0]).resolve(strict=True) != antt_core_binary.resolve(strict=True):
+                    errors.append("stage3 antt-core binary differs from verifier-pinned antt-core binary")
+            except OSError:
+                errors.append("stage3 antt-core binary does not exist on disk")
+        if kernel.get("status") != "checked" or not _is_strict_int(kernel.get("exit_code")) or kernel.get("exit_code") != 0:
             errors.append("stage3 antt-core --kernel both did not exit 0 cleanly")
         log_path_raw = kernel.get("log")
         cache_dir = antt_proof.get("cache_dir")
-        if not isinstance(log_path_raw, str) or not Path(log_path_raw).is_file() or Path(log_path_raw).is_symlink():
-            errors.append("stage3 antt-core log missing on disk")
+        if not isinstance(log_path_raw, str) or Path(log_path_raw).is_symlink() or not Path(log_path_raw).is_file():
+            errors.append("stage3 antt-core log missing or symlinked on disk")
         elif not isinstance(cache_dir, str):
             errors.append("stage3 antt_proof missing cache_dir")
         else:
@@ -857,7 +1066,7 @@ def _verify_antt_dual_kernel_artifacts(
     return errors
 
 
-def _verify_overlay_record(overlay: dict[str, Any], *, antt_root: Path, antt_binary: Path | None, antt_core_binary: Path | None) -> list[str]:
+def _verify_overlay_record(overlay: Any, *, antt_root: Path, antt_binary: Path, antt_core_binary: Path) -> list[str]:
     if not HAS_CONSTRUCTIVE_LOGIC:
         return ["cpp_contracts.executable.constructive_logic is unavailable in current toolkit"]
     errors: list[str] = []
@@ -873,11 +1082,11 @@ def _verify_overlay_record(overlay: dict[str, Any], *, antt_root: Path, antt_bin
     overlay_cache = Path(overlay_cache_raw).resolve(strict=True)
     upstream_sep = resolved_antt_root / "port/seplogic"
     upstream_proj = upstream_sep / "antt-project.json"
-    if not upstream_proj.is_file() or _file_sha256(upstream_proj) != overlay.get("upstream_project_sha256"):
+    if upstream_proj.is_symlink() or not upstream_proj.is_file() or _file_sha256(upstream_proj) != overlay.get("upstream_project_sha256"):
         errors.append("upstream seplogic antt-project.json changed")
     derived_proj_raw = overlay.get("derived_project_file")
-    if not isinstance(derived_proj_raw, str) or not Path(derived_proj_raw).is_file():
-        errors.append("derived constructive seplogic antt-project.json missing")
+    if not isinstance(derived_proj_raw, str) or Path(derived_proj_raw).is_symlink() or not Path(derived_proj_raw).is_file():
+        errors.append("derived constructive seplogic antt-project.json missing or symlinked")
     else:
         derived_proj = Path(derived_proj_raw)
         if (
@@ -891,29 +1100,101 @@ def _verify_overlay_record(overlay: dict[str, Any], *, antt_root: Path, antt_bin
     else:
         for mod in UPSTREAM_AXIOM_MODULES:
             info = modules[mod]
+            if not isinstance(info, dict):
+                errors.append(f"malformed overlay module metadata: {mod}")
+                continue
             rel = UPSTREAM_SEPLOGIC_FILES[mod]
             up = upstream_sep / rel
-            if not up.is_file() or _file_sha256(up) != info.get("upstream_sha256"):
+            if up.is_symlink() or not up.is_file() or _file_sha256(up) != info.get("upstream_sha256"):
                 errors.append(f"upstream seplogic source changed: {mod}")
                 continue
-            derived = Path(info["derived_file"])
-            if (
-                not derived.is_file()
-                or derived.read_text(encoding="utf-8") != _DERIVERS[mod](up.read_text(encoding="utf-8"))
-                or _file_sha256(derived) != info.get("derived_sha256")
-            ):
-                errors.append(f"derived constructive seplogic source changed: {mod}")
-            oantt = Path(info["oantt_file"])
-            if not oantt.is_file() or _file_sha256(oantt) != info.get("oantt_sha256"):
-                errors.append(f"compiled constructive seplogic .oantt changed: {mod}")
+            derived_raw = info.get("derived_file")
+            if not isinstance(derived_raw, str) or Path(derived_raw).is_symlink() or not Path(derived_raw).is_file():
+                errors.append(f"derived constructive seplogic source missing or symlinked: {mod}")
             else:
-                hdr = parse_oantt_header(oantt)
-                if hdr["module"] != mod or hdr["is_part"] is not False or hdr["digest"] != info.get("oantt_digest"):
-                    errors.append(f"compiled constructive seplogic .oantt header mismatch: {mod}")
+                derived = Path(derived_raw)
+                if (
+                    derived.read_text(encoding="utf-8") != _DERIVERS[mod](up.read_text(encoding="utf-8"))
+                    or _file_sha256(derived) != info.get("derived_sha256")
+                ):
+                    errors.append(f"derived constructive seplogic source changed: {mod}")
+            oantt_raw = info.get("oantt_file")
+            if not isinstance(oantt_raw, str) or Path(oantt_raw).is_symlink() or not Path(oantt_raw).is_file():
+                errors.append(f"compiled constructive seplogic .oantt missing or symlinked: {mod}")
+            else:
+                oantt = Path(oantt_raw)
+                if _file_sha256(oantt) != info.get("oantt_sha256"):
+                    errors.append(f"compiled constructive seplogic .oantt changed: {mod}")
+                else:
+                    hdr = parse_oantt_header(oantt)
+                    if hdr["module"] != mod or hdr["is_part"] is not False or hdr["digest"] != info.get("oantt_digest"):
+                        errors.append(f"compiled constructive seplogic .oantt header mismatch: {mod}")
     try:
         _verify_overlay_checks(overlay, overlay_cache, core_binary=antt_core_binary, antt_binary=antt_binary)
     except Exception as exc:
         errors.append(f"constructive seplogic overlay dual-kernel check invalid: {exc}")
+    return errors
+
+
+def _validate_abi_boundary_report(boundary_report: Any) -> list[str]:
+    """Internally validate Stage 4 #17 abi_boundary_report fingerprint and non-promotion."""
+    errors: list[str] = []
+    if not isinstance(boundary_report, dict):
+        return ["stage4 abi_boundary_report must be a dictionary"]
+    manifest = boundary_report.get("manifest")
+    boundaries = boundary_report.get("boundaries")
+    call_edges = boundary_report.get("call_edges")
+    blocking_reasons = boundary_report.get("blocking_reasons")
+    if (
+        not isinstance(manifest, dict)
+        or not isinstance(boundaries, dict)
+        or not isinstance(call_edges, list)
+        or not isinstance(blocking_reasons, list)
+    ):
+        return ["stage4 abi_boundary_report is structurally malformed"]
+    expected_manifest_fp = _composition_digest(_composition_encoded(manifest))
+    if boundary_report.get("manifest_fingerprint") != expected_manifest_fp:
+        errors.append("stage4 abi_boundary_report manifest_fingerprint mismatch")
+    core_payload = {
+        "manifest": manifest,
+        "boundaries": boundaries,
+        "call_edges": call_edges,
+        "elf_observations": boundary_report.get("elf_observations"),
+        "composition_status": boundary_report.get("composition_status"),
+        "outcome": boundary_report.get("outcome"),
+        "applicability": boundary_report.get("applicability"),
+        "unconditional_proved": boundary_report.get("unconditional_proved"),
+        "blocking_reasons": blocking_reasons,
+    }
+    expected_report_fp = _composition_digest(_composition_encoded(core_payload))
+    if boundary_report.get("report_fingerprint") != expected_report_fp:
+        errors.append("stage4 abi_boundary_report report_fingerprint mismatch")
+    if boundary_report.get("unconditional_proved") is not False:
+        errors.append("stage4 abi_boundary_report must keep unconditional_proved=False")
+    if boundary_report.get("outcome") != "conditional":
+        errors.append(f"stage4 abi_boundary_report outcome must be 'conditional', got {boundary_report.get('outcome')!r}")
+    if set(boundaries) != set(REQUIRED_BOUNDARY_CATEGORIES):
+        errors.append("stage4 abi_boundary_report must classify all 4 required boundary categories")
+    else:
+        for cat in REQUIRED_BOUNDARY_CATEGORIES:
+            b = boundaries.get(cat)
+            if not isinstance(b, dict) or b.get("status") not in {"checked", "conditional"}:
+                errors.append(f"stage4 abi_boundary_report category {cat!r} has invalid or unsupported status")
+    return errors
+
+
+def _validate_optional_codegen_bridge(bridge: Any) -> list[str]:
+    """Validate an embedded #16 codegen_bridge if present (fails closed on promotion or bad fingerprint)."""
+    errors: list[str] = []
+    if not isinstance(bridge, dict):
+        return ["stage3 codegen_bridge must be None or a dictionary"]
+    expected_fp = digest({k: v for k, v in bridge.items() if k != "bridge_fingerprint"})
+    if bridge.get("bridge_fingerprint") != expected_fp:
+        errors.append("stage3 codegen_bridge bridge_fingerprint mismatch")
+    if bridge.get("outcome") not in {"unproved", "unsupported", "tool-error"}:
+        errors.append(f"stage3 codegen_bridge has promoted or invalid outcome: {bridge.get('outcome')!r}")
+    if bridge.get("correspondence_status") == "proved":
+        errors.append("stage3 codegen_bridge must not assert correspondence_status='proved'")
     return errors
 
 
@@ -957,11 +1238,11 @@ def run_seastar_gate_pilot(
 
     antt_bin = _require_regular_file(antt_binary, "antt binary")
     antt_core_bin = _require_regular_file(antt_core_binary, "antt-core binary")
-    clang_cmd_path = Path(clang_binary)
-    if not clang_cmd_path.is_file():
-        raise GatePilotError(f"missing clang++ binary: {clang_cmd_path}")
-    clang_bin_resolved = clang_cmd_path.resolve(strict=True)
-    antt_root_dir = Path(antt_root).resolve(strict=True)
+    clang_cmd_path, clang_bin_resolved, clang_bin_sha = _resolve_pinned_clang(clang_binary)
+    antt_root_dir = Path(antt_root)
+    if antt_root_dir.is_symlink() or not antt_root_dir.is_dir():
+        raise GatePilotError(f"missing or symlinked pinned antt_root: {antt_root_dir}")
+    antt_root_dir = antt_root_dir.resolve(strict=True)
     if not (antt_root_dir / "lib").is_dir() or not (antt_root_dir / "port/seplogic").is_dir():
         raise GatePilotError(f"incomplete pinned antt_root: {antt_root_dir}")
 
@@ -1073,7 +1354,7 @@ def run_seastar_gate_pilot(
     overlay = build_constructive_seplogic_overlay(tools_ns, stage2_dir / "constructive-seplogic-overlay", jobs=jobs)
 
     # ------------------------------------------------------------------
-    # Stage 3: Dual-kernel AnTT verification + checked dev/O3 compilation
+    # Stage 3: Dual-kernel AnTT verification + honest Clang dev/O3 build
     # ------------------------------------------------------------------
     stage3_dir = out / "stage3"
     stage3_dir.mkdir()
@@ -1201,10 +1482,7 @@ def run_seastar_gate_pilot(
 
     linker_flags = [
         *spec["extra_link_flags"],
-        "-pie",
-        "-Wl,-z,noexecstack",
-        "-Wl,-z,relro",
-        "-Wl,-z,now",
+        *REQUIRED_LINKER_HARDENING_FLAGS,
     ]
     link_cmd = [str(clang_cmd_path), *linker_flags, str(harness_obj), str(runtime_obj), "-o", str(elf_path)]
     link_res = invoke(link_cmd, compile_dir, compile_dir / "link-elf.log", timeout=timeout)
@@ -1219,7 +1497,7 @@ def run_seastar_gate_pilot(
 
     # Compute exact digests for toolchain, profile, model, build_inputs, link_inputs.
     toolchain_binaries = {
-        "clang++": {"file": str(clang_bin_resolved), "sha256": _file_sha256(clang_bin_resolved)},
+        "clang++": {"file": str(clang_bin_resolved), "sha256": clang_bin_sha},
         "antt": {"file": str(antt_bin), "sha256": _file_sha256(antt_bin)},
         "antt-core": {"file": str(antt_core_bin), "sha256": _file_sha256(antt_core_bin)},
     }
@@ -1247,10 +1525,11 @@ def run_seastar_gate_pilot(
         {"name": harness_obj.name, "file": str(harness_obj.resolve(strict=True)), "sha256": harness_obj_sha},
         {"name": runtime_obj.name, "file": str(runtime_obj.resolve(strict=True)), "sha256": runtime_obj_sha},
     ]
-    pie_policy = "pie-noexecstack-relro-now"
-    link_inputs_fp = _compute_link_inputs_hash(linker_flags, linked_objects, pie_policy)
+    link_inputs_fp = _compute_link_inputs_hash(linker_flags, linked_objects, REQUIRED_PIE_POLICY)
 
-    # Build real Stage 1/2/3/4 inputs for cpp_contracts.executable.pilot.evidence_chain.
+    # Build real Stage 1/2/4 inputs for cpp_contracts.executable.pilot.evidence_chain.
+    # Stage 3 intentionally omits any fabricated RattleVerdict bridge because real clang++ compiled
+    # gate-harness.cc under the explicit #219 compiler/ordinary-clang-seastar-executable boundary.
     anchor = pilot.GATE_READY_METHODS[method_name]
     location = {"file": anchor.file, "line": anchor.line}
     rattle_rev = toolchain_meta["rattle_revision"]
@@ -1315,7 +1594,7 @@ def run_seastar_gate_pilot(
         extractor=extractor,
         tools=source_tools,
         trusted_components=[
-            "Clang 22.1.8 frontend and x86-64 backend",
+            "Clang 22.1.8 frontend and x86-64 backend (#219 compiler/ordinary-clang-seastar-executable)",
             "AnTT elaborator and dual kernels (new + proved)",
             "Seastar runtime hooks (gate-runtime-hooks.o)",
             "Linux x86-64 kernel and glibc/libstdc++ runtime",
@@ -1399,137 +1678,20 @@ def run_seastar_gate_pilot(
     }
     stage2 = {**stage2_payload, "stage_fingerprint": digest(stage2_payload)}
 
-    # Build #16 codegen bridge bound to our real compiled ELF & dual-kernel proof.
-    cg_dir = stage3_dir / "codegen-bridge"
-    cg_project = cg_dir / "proj"
-    cg_exec_root = cg_dir / "execroot"
-    (cg_project / "src").mkdir(parents=True)
-    (cg_project / "antt/src").mkdir(parents=True)
-    (cg_project / "bazel-bin").mkdir(parents=True)
-    (cg_exec_root / "bin").mkdir(parents=True)
-    (cg_exec_root / "inputs").mkdir(parents=True)
-    (cg_project / "BUILD.bazel").write_text("# Seastar gate executable pilot codegen bridge\n", encoding="utf-8")
-    (cg_project / "MODULE.bazel").write_text("# Seastar gate executable pilot\n", encoding="utf-8")
-    (cg_project / "antt/antt-project.json").write_bytes(antt_proj_json.read_bytes())
-    (cg_project / "antt/src/Lib.antt").write_bytes(antt_src_file.read_bytes())
-    (cg_project / "src/GateDrain.rt").write_bytes((pilot_rel_root / "GateDrain.rt").read_bytes())
-    compiler_copy = cg_exec_root / "bin/clangxx-driver-id"
-    compiler_copy.write_text(f"{clang_bin_resolved}\n{clang_version_line}\n{toolchain_binaries['clang++']['sha256']}\n", encoding="utf-8")
-    (cg_exec_root / "inputs/gate-harness.ll").write_bytes(ir_path.read_bytes())
-    verdict_elf = cg_project / "bazel-bin/checked.verdict"
-    verdict_elf.write_bytes(elf_path.read_bytes())
-
-    extra_verdict = ["-O3", "--whole-program"] if profile == "o3" else []
-    action_args = [
-        "bin/clangxx-driver-id",
-        "verdict",
-        *extra_verdict,
-        "--no-fallback",
-        "--output",
-        "bazel-out/k8-fastbuild/bin/checked.verdict",
-    ]
-    graph = {
-        "targets": [{"id": "1", "label": "//:checked"}],
-        "pathFragments": [
-            {"id": "1", "label": "inputs"},
-            {"id": "2", "label": "gate-harness.ll", "parentId": "1"},
-            {"id": "3", "label": "bazel-out"},
-            {"id": "4", "label": "k8-fastbuild", "parentId": "3"},
-            {"id": "5", "label": "bin", "parentId": "4"},
-            {"id": "6", "label": "checked.verdict", "parentId": "5"},
-        ],
-        "artifacts": [
-            {"id": "10", "pathFragmentId": "2"},
-            {"id": "20", "pathFragmentId": "6"},
-        ],
-        "depSetOfFiles": [{"id": "100", "directArtifactIds": ["10"], "transitiveDepSetIds": []}],
-        "actions": [{
-            "targetId": "1",
-            "mnemonic": "RattleVerdict",
-            "arguments": action_args,
-            "inputDepSetIds": ["100"],
-            "outputIds": ["20"],
-            "environmentVariables": [],
-        }],
+    clang_build_record = {
+        "compiler": str(clang_cmd_path),
+        "compiler_binary_resolved": str(clang_bin_resolved),
+        "compiler_binary_sha256": clang_bin_sha,
+        "compiler_version": clang_version_line,
+        "opt_flag": opt_flag,
+        "compiler_boundary": CLANG_COMPILER_BOUNDARY_ID,
+        "compiler_translation_proved": False,
+        "note": (
+            "Real clang++ compiled and linked gate-harness.cc against include/seastar/core/gate.hh; "
+            "Clang translation is explicitly bounded under #219 compiler/ordinary-clang-seastar-executable "
+            "and is never represented as a Rattle RattleVerdict proved whole-program compiler."
+        ),
     }
-    graph_path = cg_project / "rattle-actions.json"
-    graph_path.write_text(json.dumps(graph, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    src_report = cg_dir / "source-report.json"
-    src_report.write_text(json.dumps({"kind": "seastar-gate-source-contract", "profile_id": profile_id}, sort_keys=True) + "\n", encoding="utf-8")
-    input_ir_json = cg_dir / "input-ir.json"
-    input_ir_json.write_text(json.dumps({"ir_sha256": ir_sha, "profile": profile}, sort_keys=True) + "\n", encoding="utf-8")
-    input_contracts_json = cg_dir / "input-contracts.json"
-    input_contracts_json.write_text(json.dumps({"contract_sha256": gate_sidecar_sha, "profile": profile}, sort_keys=True) + "\n", encoding="utf-8")
-
-    action_obj = {"arguments": action_args, "environment": {}, "inputs": ["inputs/gate-harness.ll"]}
-    codegen_report = {
-        "schema_version": 1,
-        "kind": "codegen-development-assessment",
-        "outcome": "unproved",
-        "entry": {"target": anchor.qualified_name, "profile": profile},
-        "implementation": codegen_impl(),
-        "configurations": [
-            {
-                "preset": profile,
-                "outcome": "unproved",
-                "source_report": str(src_report),
-                "source_report_sha256": sha256(src_report),
-                "input_ir_sha256": sha256(input_ir_json),
-                "input_contracts_sha256": sha256(input_contracts_json),
-                "tools": {
-                    **source_tools,
-                    "backend": backend_cfg_id,
-                    "binaries": {
-                        **source_tools["binaries"],
-                        "rattle": {"file": str(compiler_copy.resolve()), "sha256": sha256(compiler_copy)},
-                    },
-                },
-                "profiles": [
-                    {
-                        "id": profile_id,
-                        "status": "checked",
-                        "functions": [
-                            {
-                                "target_id": anchor.canonical_id,
-                                "source_outcome": "unproved",
-                                "outcome": "unproved",
-                                "source_binding": copy.deepcopy(ver_binding),
-                                "backend": {
-                                    "outcome": "unproved",
-                                    "project": str(cg_project),
-                                    "generated_inputs": verification_snapshot(cg_project),
-                                    "execution_root": str(cg_exec_root.resolve()),
-                                    "action": action_obj,
-                                    "compiler": {"file": str(compiler_copy.resolve()), "sha256": sha256(compiler_copy)},
-                                    "backend_inputs": input_snapshot(cg_exec_root, action_obj),
-                                    "artifacts": {
-                                        "action_graph": {
-                                            "file": str(graph_path),
-                                            "sha256": sha256(graph_path),
-                                            "size": graph_path.stat().st_size,
-                                        },
-                                        "checked.verdict": {
-                                            "file": str(verdict_elf),
-                                            "sha256": sha256(verdict_elf),
-                                            "size": verdict_elf.stat().st_size,
-                                        },
-                                    },
-                                    "checks": {},
-                                },
-                            }
-                        ],
-                    }
-                ],
-            }
-        ],
-    }
-    codegen_bridge = connect_preservation_to_codegen(
-        pres_report,
-        codegen_report,
-        profile_id=profile_id,
-        target_id=anchor.canonical_id,
-        expected_presets=(profile,),
-    )
 
     stage3_payload = {
         "stage": 3,
@@ -1537,7 +1699,10 @@ def run_seastar_gate_pilot(
         "previous_stage_fingerprint": stage2["stage_fingerprint"],
         "profile": profile,
         "profile_id": profile_id,
+        "codegen_representation": CODEGEN_REPRESENTATION,
+        "rattle_verdict_bridge_present": False,
         "backend_config": backend_cfg_id,
+        "clang_build": clang_build_record,
         "build_inputs": {
             "compiler": str(clang_cmd_path),
             "compiler_flags": list(base_compile_flags),
@@ -1555,7 +1720,7 @@ def run_seastar_gate_pilot(
             "sha256": elf_sha,
             "size": elf_size,
         },
-        "codegen_bridge": codegen_bridge,
+        "codegen_bridge": None,
     }
     stage3 = {**stage3_payload, "stage_fingerprint": digest(stage3_payload)}
 
@@ -1704,13 +1869,14 @@ def run_seastar_gate_pilot(
         fail_closed=True,
     )
 
-    # Compose the 4-stage cpp_contracts.executable.pilot.evidence_chain.
+    # Compose the cpp_contracts.executable.pilot.evidence_chain honestly (codegen_bridge=None because
+    # real clang++ ran under the #219 compiler boundary, never a synthetic RattleVerdict).
     composed_chain = pilot.compose_gate_pilot_chain(
         method_name,
         profile_id=profile_id,
         source_evidence=source_evidence,
         preservation_summary=pres_sum,
-        codegen_bridge=codegen_bridge,
+        codegen_bridge=None,
         boundary_report=abi_boundary_report,
         executable_path=elf_path,
         selected_preset=profile,
@@ -1728,7 +1894,7 @@ def run_seastar_gate_pilot(
         "link_inputs": {
             "linker": str(clang_cmd_path),
             "linker_flags": list(linker_flags),
-            "pie_policy": pie_policy,
+            "pie_policy": REQUIRED_PIE_POLICY,
             "objects": linked_objects,
         },
         "link_inputs_fingerprint": link_inputs_fp,
@@ -1799,14 +1965,20 @@ def verify_seastar_gate_pilot_evidence(
     expected_input_hashes: dict[str, str] | None = None,
     toolkit_root: Path | str | None = None,
     antt_root: Path | str | None = DEFAULT_ANTT_ROOT,
+    antt_binary: Path | str = DEFAULT_ANTT,
+    antt_core_binary: Path | str = DEFAULT_ANTT_CORE,
+    clang_binary: Path | str = DEFAULT_CLANGXX,
+    require_clean_revision: bool = False,
     fail_closed: bool = False,
 ) -> dict[str, Any]:
     """Fail-closed verifier for 4-stage Seastar ``gate`` executable pilot evidence.
 
     Checks cryptographic continuity across all 4 stages, top-level fingerprint,
-    ``input_hashes``, dual-kernel ``axioms: none`` and ``holes_zero == True``,
+    ``input_hashes``, verifier-pinned tool binaries, constructive ``seplogic``
+    overlay, dual-kernel ``axioms: none`` and ``holes_zero == True``,
     ``progress.discharged_by_safety == False``, #219 boundary honesty via
-    ``contracts/boundaries/policy.py``, and live 10-axis invalidation.
+    ``contracts/boundaries/policy.py``, embedded sub-report integrity, and live
+    10-axis invalidation.
     """
     invalidated_axes: list[str] = []
     reasons: list[str] = []
@@ -1836,19 +2008,23 @@ def verify_seastar_gate_pilot_evidence(
     if not isinstance(evidence, dict):
         invalidate("evidence_tampering", "evidence payload must be a JSON object")
         return finish()
-    if evidence.get("kind") != GATE_PILOT_KIND or evidence.get("schema_version") != GATE_PILOT_SCHEMA_VERSION:
-        invalidate("evidence_tampering", "unexpected evidence kind or schema_version")
+    if (
+        evidence.get("kind") != GATE_PILOT_KIND
+        or not _is_strict_int(evidence.get("schema_version"))
+        or evidence.get("schema_version") != GATE_PILOT_SCHEMA_VERSION
+    ):
+        invalidate("evidence_tampering", "unexpected evidence kind or non-integer schema_version")
         return finish()
 
-    # 1. Top-level fingerprint & non-promotion checks
+    # 1. Top-level fingerprint & strict passing verdict checks
     expected_fp = digest({k: v for k, v in evidence.items() if k != "evidence_fingerprint"})
     if evidence.get("evidence_fingerprint") != expected_fp:
         invalidate("evidence_tampering", "top-level evidence_fingerprint mismatch")
     if evidence.get("unconditional_proved") is not False:
         invalidate("evidence_tampering", "evidence must never claim unconditional_proved=True")
     outcome = evidence.get("outcome")
-    if outcome == "proved" or outcome not in VALID_EXECUTABLE_OUTCOMES:
-        invalidate("evidence_tampering", f"forbidden or invalid executable outcome: {outcome!r}")
+    if outcome != "conditional":
+        invalidate("evidence_tampering", f"passing pilot evidence requires outcome='conditional', got {outcome!r}")
 
     # Progress separation check
     top_progress = evidence.get("progress")
@@ -1858,6 +2034,7 @@ def verify_seastar_gate_pilot_evidence(
         or top_progress.get("discharged_by_safety") is not False
         or not isinstance(top_progress.get("premises"), list)
         or not top_progress["premises"]
+        or not all(isinstance(p, str) and p.strip() for p in top_progress["premises"])
     ):
         invalidate("progress_integrity", "progress must stay unproved with discharged_by_safety=False and explicit premises")
 
@@ -1884,12 +2061,14 @@ def verify_seastar_gate_pilot_evidence(
         return finish()
 
     # 2. Cryptographic continuity across all 4 stages
-    for label, stg in (
-        ("stage1", stage1),
-        ("stage2", stage2),
-        ("stage3", stage3),
-        ("stage4", stage4),
+    for expected_num, label, stg in (
+        (1, "stage1", stage1),
+        (2, "stage2", stage2),
+        (3, "stage3", stage3),
+        (4, "stage4", stage4),
     ):
+        if not _is_strict_int(stg.get("stage")) or stg.get("stage") != expected_num:
+            invalidate("stage_continuity", f"{label} has invalid or non-integer stage number")
         recomputed = digest({k: v for k, v in stg.items() if k != "stage_fingerprint"})
         if stg.get("stage_fingerprint") != recomputed:
             invalidate("stage_continuity", f"{label} stage_fingerprint mismatch")
@@ -1916,9 +2095,44 @@ def verify_seastar_gate_pilot_evidence(
             if axis in TEN_INVALIDATION_AXES and input_hashes.get(axis) != expected_val:
                 invalidate(axis, f"input_hashes[{axis!r}] disagrees with expected value")
 
-    repo = Path(repo_root).resolve(strict=True)
+    # Resolve verifier-pinned tool binaries (never trust paths supplied in untrusted evidence JSON).
+    pinned_antt: Path | None = None
+    pinned_antt_sha: str | None = None
+    pinned_core: Path | None = None
+    pinned_core_sha: str | None = None
+    pinned_clang_resolved: Path | None = None
+    pinned_clang_sha: str | None = None
+    try:
+        pinned_antt = _require_regular_file(antt_binary, "verifier-pinned antt binary")
+        pinned_antt_sha = _file_sha256(pinned_antt)
+    except GatePilotError as exc:
+        invalidate("toolchain", str(exc))
+    try:
+        pinned_core = _require_regular_file(antt_core_binary, "verifier-pinned antt-core binary")
+        pinned_core_sha = _file_sha256(pinned_core)
+    except GatePilotError as exc:
+        invalidate("toolchain", str(exc))
+    try:
+        _, pinned_clang_resolved, pinned_clang_sha = _resolve_pinned_clang(clang_binary)
+    except GatePilotError as exc:
+        invalidate("toolchain", str(exc))
 
-    # 3. Axis 1: Source (include/seastar/core/gate.hh)
+    repo = Path(repo_root).resolve(strict=True)
+    chain = evidence.get("pilot_chain")
+    chain_prov = (chain.get("provenance") if isinstance(chain, dict) else None) or {}
+
+    # 3. Axis 1: Source (include/seastar/core/gate.hh) & Stage 1 payload integrity
+    if stage1.get("annotation_readiness") != "ready":
+        invalidate("contract", f"stage1 annotation_readiness must be 'ready', got {stage1.get('annotation_readiness')!r}")
+    if stage1.get("proof_outcome") != "unproved":
+        invalidate("evidence_tampering", f"stage1 proof_outcome must stay 'unproved', got {stage1.get('proof_outcome')!r}")
+    if not isinstance(stage1.get("source_revision"), str) or not stage1["source_revision"].strip():
+        invalidate("source", "stage1 source_revision is missing or invalid")
+    if type(stage1.get("source_dirty")) is not bool:
+        invalidate("source", "stage1 source_dirty must be a boolean")
+    elif require_clean_revision and stage1["source_dirty"]:
+        invalidate("source", "dirty source tree cannot satisfy require_clean_revision=True")
+
     try:
         live_header = _require_regular_file(repo / GATE_HEADER, "gate.hh", base=repo)
         live_header_sha = _file_sha256(live_header)
@@ -1929,22 +2143,37 @@ def verify_seastar_gate_pilot_evidence(
     except GatePilotError as exc:
         invalidate("source", str(exc))
 
-    # 4. Axis 2: Contract (include/seastar/core/gate.hh.contracts.hpp)
+    # 4. Axis 2: Contract (include/seastar/core/gate.hh.contracts.hpp) & full sidecar anchor equality
     try:
         live_sidecar = _require_regular_file(repo / GATE_SIDECAR, "gate.hh.contracts.hpp", base=repo)
         live_sidecar_sha = _file_sha256(live_sidecar)
         if live_sidecar_sha != stage1.get("gate_sidecar_sha256") or live_sidecar_sha != input_hashes.get("contract"):
             invalidate("contract", "live include/seastar/core/gate.hh.contracts.hpp digest disagrees with recorded evidence")
+        if stage1.get("contract_fingerprint") != stage1.get("gate_sidecar_sha256"):
+            invalidate("contract", "stage1 contract_fingerprint disagrees with gate_sidecar_sha256")
         live_anchors = pilot.verify_gate_sidecar_anchors(repo)
-        if live_anchors.get("fingerprint") != (stage1.get("sidecar_anchors") or {}).get("fingerprint"):
-            invalidate("contract", "live gate sidecar anchors disagree with stage1 sidecar_anchors")
+        if stage1.get("sidecar_anchors") != live_anchors:
+            invalidate("contract", "stage1 sidecar_anchors disagrees with live verified gate sidecar anchors")
+        live_targets = _parse_ready_gate_and_holder_targets(live_sidecar)
+        if stage1.get("ready_gate_targets") != live_targets["gate"] or stage1.get("ready_holder_targets") != live_targets["holder"]:
+            invalidate("contract", "stage1 ready_gate_targets/ready_holder_targets disagree with live sidecar")
+        for tgt in (stage1.get("ready_gate_targets") or []) + (stage1.get("ready_holder_targets") or []):
+            if not isinstance(tgt, dict) or tgt.get("status") != "ready" or tgt.get("proof_status") != "unproved":
+                invalidate("contract", "stage1 target promoted proof_status or altered readiness status")
+                break
     except (GatePilotError, pilot.PilotChainError) as exc:
         invalidate("contract", str(exc))
 
-    # 5. Axis 3: Dependency (header dependency closure)
+    # 5. Axis 3: Dependency (header dependency closure, strict anti-traversal / anti-symlink)
     dep_closure = stage2.get("dependency_closure")
-    if not isinstance(dep_closure, dict) or not isinstance(dep_closure.get("files"), dict) or not dep_closure["files"]:
-        invalidate("dependency", "stage2 dependency_closure is missing or empty")
+    if (
+        not isinstance(dep_closure, dict)
+        or not isinstance(dep_closure.get("files"), dict)
+        or not dep_closure["files"]
+        or not _is_strict_int(dep_closure.get("file_count"))
+        or dep_closure["file_count"] != len(dep_closure["files"])
+    ):
+        invalidate("dependency", "stage2 dependency_closure is missing, empty, or has mismatched file_count")
     else:
         dep_files = dep_closure["files"]
         if GATE_HEADER not in dep_files or "include/seastar/core/future.hh" not in dep_files:
@@ -1953,14 +2182,65 @@ def verify_seastar_gate_pilot_evidence(
         if recomputed_dep_fp != stage2.get("dependency_fingerprint") or recomputed_dep_fp != input_hashes.get("dependency"):
             invalidate("dependency", "dependency_fingerprint disagrees with dependency_closure files")
         for key, recorded_sha in dep_files.items():
-            p = Path(key) if Path(key).is_absolute() else (repo / key)
-            if not p.is_file():
-                invalidate("dependency", f"recorded dependency file missing on disk: {key}")
+            if not isinstance(key, str) or not key or "\x00" in key or not isinstance(recorded_sha, str):
+                invalidate("dependency", f"malformed dependency key/hash: {key!r}")
                 break
-            with p.resolve(strict=True).open("rb", buffering=0) as stream:
-                live_dep_sha = hashlib.file_digest(stream, "sha256").hexdigest()
+            if Path(key).is_absolute():
+                p = Path(key)
+                if ".." in p.parts:
+                    invalidate("dependency", f"dependency path contains traversal component '..': {key}")
+                    break
+                if p.is_symlink() or not p.is_file():
+                    invalidate("dependency", f"recorded dependency file missing or symlinked: {key}")
+                    break
+                with p.resolve(strict=True).open("rb", buffering=0) as stream:
+                    live_dep_sha = hashlib.file_digest(stream, "sha256").hexdigest()
+            else:
+                posix_parts = PurePosixPath(key).parts
+                if key.startswith("/") or ".." in posix_parts or "\\" in key:
+                    invalidate("dependency", f"relative dependency path attempts traversal or invalid prefix: {key}")
+                    break
+                try:
+                    resolved_dep = _require_regular_file(repo / key, f"dependency {key}", base=repo)
+                except GatePilotError as exc:
+                    invalidate("dependency", str(exc))
+                    break
+                live_dep_sha = _file_sha256(resolved_dep)
             if live_dep_sha != recorded_sha:
                 invalidate("dependency", f"live dependency file changed on disk: {key}")
+                break
+
+    # Stage 2 IR file and #15 preservation_summary verification
+    ir_file_raw = stage2.get("ir_file")
+    if not isinstance(ir_file_raw, str) or Path(ir_file_raw).is_symlink() or not Path(ir_file_raw).is_file():
+        invalidate("stage_continuity", "stage2 ir_file is missing or symlinked on disk")
+    else:
+        live_ir_sha = _file_sha256(ir_file_raw)
+        if live_ir_sha != stage2.get("ir_sha256"):
+            invalidate("stage_continuity", "stage2 ir_file SHA-256 changed on disk")
+        if chain_prov.get("ast_observations_fingerprint") != stage2.get("ir_sha256"):
+            invalidate("stage_continuity", "pilot_chain ast_observations_fingerprint disagrees with stage2 ir_sha256")
+
+    pres_sum = stage2.get("preservation_summary")
+    if not isinstance(pres_sum, dict):
+        invalidate("stage_continuity", "stage2 preservation_summary missing or malformed")
+    else:
+        try:
+            verify_preservation_summary(pres_sum)
+        except (VerificationError, KeyError, TypeError, ValueError) as exc:
+            invalidate("stage_continuity", f"stage2 preservation_summary failed integrity check: {exc}")
+        if pres_sum.get("outcome") != "unproved":
+            invalidate("evidence_tampering", f"stage2 preservation_summary outcome must stay 'unproved', got {pres_sum.get('outcome')!r}")
+        fn_entries = pres_sum.get("functions")
+        if isinstance(fn_entries, dict):
+            fn_iter = fn_entries.values()
+        elif isinstance(fn_entries, list):
+            fn_iter = fn_entries
+        else:
+            fn_iter = ()
+        for fn_entry in fn_iter:
+            if isinstance(fn_entry, dict) and fn_entry.get("outcome") == "proved":
+                invalidate("evidence_tampering", "stage2 preservation_summary function promoted to 'proved'")
                 break
 
     # 6. Axis 4: Profile (dev <-> o3 & cross-profile replay protection)
@@ -2006,26 +2286,27 @@ def verify_seastar_gate_pilot_evidence(
                     invalidate("model", f"live Seastar gate model changed on disk: {fname}")
             except GatePilotError as exc:
                 invalidate("model", str(exc))
-    antt_proof = stage3.get("antt_proof") or {}
-    mod_file_raw = antt_proof.get("module_file")
-    proj_file_raw = antt_proof.get("project_file")
-    if not isinstance(mod_file_raw, str) or not Path(mod_file_raw).is_file():
-        invalidate("model", "generated SeastarGatePilot Lib.antt missing on disk")
-    elif _file_sha256(mod_file_raw) != antt_proof.get("module_sha256"):
-        invalidate("model", "generated SeastarGatePilot Lib.antt changed on disk")
-    if not isinstance(proj_file_raw, str) or not Path(proj_file_raw).is_file():
-        invalidate("model", "generated SeastarGatePilot antt-project.json missing on disk")
-    elif _file_sha256(proj_file_raw) != antt_proof.get("project_sha256"):
-        invalidate("model", "generated SeastarGatePilot antt-project.json changed on disk")
 
     overlay = stage2.get("constructive_seplogic_overlay")
-    toolchain_bins = (stage4.get("toolchain") or {}).get("binaries") or {}
-    pinned_antt = Path(toolchain_bins["antt"]["file"]) if isinstance(toolchain_bins.get("antt"), dict) and toolchain_bins["antt"].get("file") else None
-    pinned_core = Path(toolchain_bins["antt-core"]["file"]) if isinstance(toolchain_bins.get("antt-core"), dict) and toolchain_bins["antt-core"].get("file") else None
-    if antt_root is not None and Path(antt_root).is_dir():
-        for err in _verify_overlay_record(overlay, antt_root=Path(antt_root), antt_binary=pinned_antt, antt_core_binary=pinned_core):
+    # Fail closed whenever constructive_logic is unavailable or antt_root is missing/None/symlinked!
+    resolved_antt_root: Path | None = None
+    if not HAS_CONSTRUCTIVE_LOGIC:
+        invalidate("model", "cpp_contracts.executable.constructive_logic is unavailable; cannot verify constructive overlay")
+    elif antt_root is None or Path(antt_root).is_symlink() or not Path(antt_root).is_dir():
+        invalidate("model", f"pinned antt_root is missing, None, or symlinked: {antt_root!r}")
+    elif pinned_antt is None or pinned_core is None:
+        invalidate("model", "verifier-pinned antt/antt-core binaries unavailable for constructive overlay check")
+    else:
+        resolved_antt_root = Path(antt_root).resolve(strict=True)
+        for err in _verify_overlay_record(
+            overlay,
+            antt_root=resolved_antt_root,
+            antt_binary=pinned_antt,
+            antt_core_binary=pinned_core,
+        ):
             invalidate("model", err)
 
+    antt_proof = stage3.get("antt_proof") or {}
     if isinstance(recorded_models, dict) and isinstance(overlay, dict) and isinstance(overlay.get("modules"), dict):
         try:
             recomputed_model_fp = _compute_model_hash(
@@ -2045,13 +2326,47 @@ def verify_seastar_gate_pilot_evidence(
     for err in _verify_antt_dual_kernel_artifacts(
         antt_proof,
         expected_profile_tag=expected_tag,
+        overlay=overlay if isinstance(overlay, dict) else None,
+        antt_root=resolved_antt_root,
         antt_binary=pinned_antt,
         antt_core_binary=pinned_core,
     ):
-        axis = "profile" if "profile_tag_nat" in err else "dual_kernel_proof"
-        invalidate(axis, err)
+        if "profile_tag_nat" in err:
+            invalidate("profile", err)
+        elif "Lib.antt" in err or "antt-project.json" in err:
+            invalidate("model", err)
+        else:
+            invalidate("dual_kernel_proof", err)
 
-    # 9. Axis 6: Toolchain (toolchain.lock.json + clang++/antt/antt-core binaries)
+    # Honest Stage 3 Clang build & optional #16 codegen_bridge validation
+    clang_build = stage3.get("clang_build")
+    if (
+        not isinstance(clang_build, dict)
+        or clang_build.get("compiler_boundary") != CLANG_COMPILER_BOUNDARY_ID
+        or clang_build.get("compiler_translation_proved") is not False
+        or (spec is not None and clang_build.get("opt_flag") != spec["opt_flag"])
+    ):
+        invalidate("evidence_tampering", "stage3 clang_build missing explicit #219 compiler boundary honesty")
+    elif pinned_clang_resolved is not None and (
+        clang_build.get("compiler_binary_resolved") != str(pinned_clang_resolved)
+        or clang_build.get("compiler_binary_sha256") != pinned_clang_sha
+    ):
+        invalidate("toolchain", "stage3 clang_build binary disagrees with verifier-pinned clang++")
+
+    stage3_bridge = stage3.get("codegen_bridge")
+    if stage3_bridge is not None:
+        if stage3.get("rattle_verdict_bridge_present") is not True:
+            invalidate("stage_continuity", "stage3 codegen_bridge present while rattle_verdict_bridge_present != True")
+        for err in _validate_optional_codegen_bridge(stage3_bridge):
+            invalidate("evidence_tampering", err)
+    else:
+        if (
+            stage3.get("rattle_verdict_bridge_present") is not False
+            or stage3.get("codegen_representation") != CODEGEN_REPRESENTATION
+        ):
+            invalidate("evidence_tampering", "stage3 codegen_representation inconsistent with absent RattleVerdict bridge")
+
+    # 9. Axis 6: Toolchain (toolchain.lock.json + verifier-pinned clang++/antt/antt-core binaries)
     tc = stage4.get("toolchain")
     if not isinstance(tc, dict) or not isinstance(tc.get("binaries"), dict):
         invalidate("toolchain", "stage4 toolchain metadata missing or malformed")
@@ -2066,19 +2381,26 @@ def verify_seastar_gate_pilot_evidence(
         elif tc.get("lock_file") and Path(tc["lock_file"]).is_file():
             if _file_sha256(tc["lock_file"]) != tc.get("lock_sha256"):
                 invalidate("toolchain", "recorded toolchain.lock.json changed on disk")
-        for bname in ("clang++", "antt", "antt-core"):
+
+        pinned_bin_expectations = {
+            "clang++": (pinned_clang_resolved, pinned_clang_sha),
+            "antt": (pinned_antt, pinned_antt_sha),
+            "antt-core": (pinned_core, pinned_core_sha),
+        }
+        for bname, (exp_path, exp_sha) in pinned_bin_expectations.items():
             binfo = tc["binaries"].get(bname)
-            if not isinstance(binfo, dict) or not binfo.get("file") or not binfo.get("sha256"):
+            if not isinstance(binfo, dict) or not isinstance(binfo.get("file"), str) or not isinstance(binfo.get("sha256"), str):
                 invalidate("toolchain", f"missing binary identity for {bname}")
-            else:
-                bpath = Path(binfo["file"])
-                if not bpath.is_file():
-                    invalidate("toolchain", f"live binary {bname} missing on disk")
-                else:
-                    with bpath.resolve(strict=True).open("rb", buffering=0) as stream:
-                        live_bin_sha = hashlib.file_digest(stream, "sha256").hexdigest()
-                    if live_bin_sha != binfo["sha256"]:
-                        invalidate("toolchain", f"live binary {bname} hash changed on disk")
+                continue
+            bpath = Path(binfo["file"])
+            if bpath.is_symlink() or not bpath.is_file():
+                invalidate("toolchain", f"recorded binary {bname} is missing or symlinked: {bpath}")
+                continue
+            live_bin_sha = _file_sha256(bpath)
+            if live_bin_sha != binfo["sha256"]:
+                invalidate("toolchain", f"live binary {bname} hash changed on disk")
+            if exp_path is not None and (bpath.resolve(strict=True) != exp_path or binfo["sha256"] != exp_sha):
+                invalidate("toolchain", f"recorded binary {bname} disagrees with verifier-pinned {exp_path}")
         try:
             recomputed_tc_fp = _compute_toolchain_hash(tc.get("lock_sha256"), tc.get("clang_version", ""), tc["binaries"])
         except (KeyError, TypeError):
@@ -2087,11 +2409,34 @@ def verify_seastar_gate_pilot_evidence(
             if recomputed_tc_fp != stage4.get("toolchain_fingerprint") or recomputed_tc_fp != input_hashes.get("toolchain"):
                 invalidate("toolchain", "toolchain_fingerprint disagrees with recorded toolchain metadata")
 
-    # 10. Axis 7: Build inputs (compiler flags, defines, includes, harness & runtime-hooks source)
+    # 10. Axis 7: Build inputs (required compiler flags, defines, harness, & exact runtime_hooks source)
     bi = stage3.get("build_inputs")
     if not isinstance(bi, dict):
         invalidate("build_inputs", "stage3 build_inputs missing or malformed")
     else:
+        cflags = bi.get("compiler_flags")
+        defines = bi.get("defines")
+        include_dirs = bi.get("include_dirs")
+        if not isinstance(cflags, list) or not all(isinstance(f, str) for f in cflags):
+            invalidate("build_inputs", "stage3 build_inputs.compiler_flags must be a list of strings")
+        else:
+            required_flags = ["-std=c++23", "-fPIE", "-DSEASTAR_SCHEDULING_GROUPS_COUNT=16", "-I"]
+            if spec is not None:
+                required_flags.extend([spec["opt_flag"], *spec["extra_compile_flags"]])
+            for req_flag in required_flags:
+                if req_flag not in cflags:
+                    invalidate("build_inputs", f"stage3 build_inputs.compiler_flags missing required flag {req_flag!r}")
+        if not isinstance(defines, list) or "SEASTAR_SCHEDULING_GROUPS_COUNT=16" not in defines:
+            invalidate("build_inputs", "stage3 build_inputs.defines missing SEASTAR_SCHEDULING_GROUPS_COUNT=16")
+        if not isinstance(include_dirs, list) or not include_dirs:
+            invalidate("build_inputs", "stage3 build_inputs.include_dirs missing or empty")
+        comp_raw = bi.get("compiler")
+        if not isinstance(comp_raw, str) or not Path(comp_raw).is_file():
+            invalidate("build_inputs", "stage3 build_inputs.compiler missing on disk")
+        elif pinned_clang_resolved is not None and Path(comp_raw).resolve(strict=True) != pinned_clang_resolved:
+            invalidate("toolchain", "stage3 build_inputs.compiler differs from verifier-pinned clang++")
+        if bi.get("harness_file") != GATE_HARNESS:
+            invalidate("build_inputs", f"stage3 build_inputs.harness_file must be {GATE_HARNESS!r}")
         try:
             live_harness = _require_regular_file(repo / GATE_HARNESS, "gate-harness.cc", base=repo)
             if _file_sha256(live_harness) != bi.get("harness_sha256"):
@@ -2099,34 +2444,95 @@ def verify_seastar_gate_pilot_evidence(
         except GatePilotError as exc:
             invalidate("build_inputs", str(exc))
         hooks_src_raw = bi.get("runtime_hooks_file")
-        if not isinstance(hooks_src_raw, str) or not Path(hooks_src_raw).is_file():
-            invalidate("build_inputs", "gate-runtime-hooks.cc missing on disk")
-        elif _file_sha256(hooks_src_raw) != bi.get("runtime_hooks_sha256"):
-            invalidate("build_inputs", "gate-runtime-hooks.cc changed on disk")
-        recomputed_bi_fp = _compute_build_inputs_hash(
-            bi.get("compiler_flags", []),
-            bi.get("defines", []),
-            bi.get("include_dirs", []),
-            bi.get("harness_sha256", ""),
-            bi.get("runtime_hooks_sha256", ""),
-        )
-        if recomputed_bi_fp != stage3.get("build_inputs_fingerprint") or recomputed_bi_fp != input_hashes.get("build_inputs"):
-            invalidate("build_inputs", "build_inputs_fingerprint disagrees with compiler flags/defines/sources")
+        if not isinstance(hooks_src_raw, str) or Path(hooks_src_raw).is_symlink() or not Path(hooks_src_raw).is_file():
+            invalidate("build_inputs", "gate-runtime-hooks.cc missing or symlinked on disk")
+        else:
+            hooks_path = Path(hooks_src_raw)
+            if _file_sha256(hooks_path) != bi.get("runtime_hooks_sha256"):
+                invalidate("build_inputs", "gate-runtime-hooks.cc hash changed on disk")
+            elif hooks_path.read_text(encoding="utf-8") != _RUNTIME_HOOKS_SOURCE:
+                invalidate("build_inputs", "gate-runtime-hooks.cc content disagrees with expected runtime hooks source")
+        if isinstance(cflags, list) and isinstance(defines, list) and isinstance(include_dirs, list):
+            recomputed_bi_fp = _compute_build_inputs_hash(
+                cflags,
+                defines,
+                include_dirs,
+                bi.get("harness_sha256", ""),
+                bi.get("runtime_hooks_sha256", ""),
+            )
+            if recomputed_bi_fp != stage3.get("build_inputs_fingerprint") or recomputed_bi_fp != input_hashes.get("build_inputs"):
+                invalidate("build_inputs", "build_inputs_fingerprint disagrees with compiler flags/defines/sources")
 
-    # 11. Axis 8: Link inputs (linker flags, PIE/noexecstack/relro policy, linked object hashes)
+    # 11. Axis 8: Link inputs (hardening flags, PIE policy, ELF object magic, & Stage 4 ABI manifest agreement)
+    abi_report = stage4.get("abi_boundary_report")
+    for err in _validate_abi_boundary_report(abi_report):
+        invalidate("evidence_tampering", err)
+
     li = stage4.get("link_inputs")
-    if not isinstance(li, dict) or not isinstance(li.get("objects"), list) or not li["objects"]:
+    if not isinstance(li, dict) or not isinstance(li.get("objects"), list) or len(li["objects"]) < 2:
         invalidate("link_inputs", "stage4 link_inputs missing or malformed")
     else:
+        lflags = li.get("linker_flags")
+        if not isinstance(lflags, list) or not all(isinstance(f, str) for f in lflags):
+            invalidate("link_inputs", "stage4 link_inputs.linker_flags must be a list of strings")
+        else:
+            if any(f in FORBIDDEN_LINKER_FLAGS for f in lflags):
+                invalidate("link_inputs", "stage4 link_inputs.linker_flags contains forbidden hardening-weakening flag")
+            required_lflags = list(REQUIRED_LINKER_HARDENING_FLAGS)
+            if spec is not None:
+                required_lflags.append(spec["opt_flag"])
+            for req_lf in required_lflags:
+                if req_lf not in lflags:
+                    invalidate("link_inputs", f"stage4 link_inputs.linker_flags missing required flag {req_lf!r}")
+        if li.get("pie_policy") != REQUIRED_PIE_POLICY:
+            invalidate("link_inputs", f"stage4 link_inputs.pie_policy must be {REQUIRED_PIE_POLICY!r}")
+        linker_raw = li.get("linker")
+        if not isinstance(linker_raw, str) or not Path(linker_raw).is_file():
+            invalidate("link_inputs", "stage4 link_inputs.linker missing on disk")
+        elif pinned_clang_resolved is not None and Path(linker_raw).resolve(strict=True) != pinned_clang_resolved:
+            invalidate("toolchain", "stage4 link_inputs.linker differs from verifier-pinned clang++")
+
+        obj_by_name: dict[str, str] = {}
         for obj in li["objects"]:
             opath_raw = obj.get("file") if isinstance(obj, dict) else None
-            if not isinstance(opath_raw, str) or not Path(opath_raw).is_file() or Path(opath_raw).is_symlink():
-                invalidate("link_inputs", f"linked object missing on disk: {opath_raw}")
-            elif _file_sha256(opath_raw) != obj.get("sha256"):
-                invalidate("link_inputs", f"linked object changed on disk: {obj.get('name')}")
+            oname = obj.get("name") if isinstance(obj, dict) else None
+            osha = obj.get("sha256") if isinstance(obj, dict) else None
+            if (
+                not isinstance(opath_raw, str)
+                or not isinstance(oname, str)
+                or not isinstance(osha, str)
+                or Path(opath_raw).is_symlink()
+                or not Path(opath_raw).is_file()
+            ):
+                invalidate("link_inputs", f"linked object missing or symlinked on disk: {opath_raw}")
+                continue
+            opath = Path(opath_raw)
+            with opath.open("rb") as fobj:
+                magic = fobj.read(4)
+            if magic != b"\x7fELF":
+                invalidate("link_inputs", f"linked object does not have ELF magic bytes: {oname}")
+            if _file_sha256(opath) != osha:
+                invalidate("link_inputs", f"linked object changed on disk: {oname}")
+            obj_by_name[oname] = osha
+
+        # Verify exact agreement with stage4["abi_boundary_report"]["manifest"] link_inputs & runtime_identities.
+        if isinstance(abi_report, dict) and isinstance(abi_report.get("manifest"), dict):
+            manifest = abi_report["manifest"]
+            abi_link_inputs = manifest.get("link_inputs") or []
+            abi_runtimes = manifest.get("runtime_identities") or []
+            for item in abi_link_inputs:
+                if isinstance(item, dict):
+                    iname, isha = item.get("name"), item.get("sha256")
+                    if iname not in obj_by_name or obj_by_name[iname] != isha:
+                        invalidate("link_inputs", f"stage4 link_inputs disagrees with abi_boundary_report for {iname!r}")
+            for rt in abi_runtimes:
+                if isinstance(rt, dict) and rt.get("sha256") is not None:
+                    if rt["sha256"] not in obj_by_name.values():
+                        invalidate("link_inputs", "stage4 link_inputs disagrees with abi_boundary_report runtime object digest")
+
         try:
             recomputed_li_fp = _compute_link_inputs_hash(
-                li.get("linker_flags", []),
+                lflags if isinstance(lflags, list) else [],
                 li["objects"],
                 li.get("pie_policy", ""),
             )
@@ -2136,25 +2542,42 @@ def verify_seastar_gate_pilot_evidence(
             if recomputed_li_fp != stage4.get("link_inputs_fingerprint") or recomputed_li_fp != input_hashes.get("link_inputs"):
                 invalidate("link_inputs", "link_inputs_fingerprint disagrees with linker flags/objects")
 
-    # 12. Axes 9 & 10: ELF digest & live ELF bytes (single-byte flip check)
+    # 12. Axes 9 & 10: ELF digest, Stage 3/4 ELF equality, process observation, & live ELF bytes
     s3_elf = stage3.get("elf") or {}
     s4_elf = stage4.get("elf") or {}
     obs = stage4.get("process_observation") or {}
-    chain = evidence.get("pilot_chain") or {}
-    chain_elf = chain.get("executable_artifact") or {}
+    chain_elf = (chain.get("executable_artifact") if isinstance(chain, dict) else None) or {}
 
     recorded_elf_sha = s4_elf.get("sha256")
     recorded_elf_size = s4_elf.get("size")
     if (
         not isinstance(recorded_elf_sha, str)
+        or not _is_strict_int(recorded_elf_size)
+        or recorded_elf_size <= 0
+        or not _is_strict_int(s3_elf.get("size"))
+        or s3_elf.get("file") != s4_elf.get("file")
+        or s3_elf.get("size") != recorded_elf_size
         or s3_elf.get("sha256") != recorded_elf_sha
+        or not _is_strict_int(chain_elf.get("size"))
+        or chain_elf.get("size") != recorded_elf_size
         or chain_elf.get("sha256") != recorded_elf_sha
         or input_hashes.get("elf_digest") != recorded_elf_sha
         or obs.get("elf_sha256_before") != recorded_elf_sha
         or obs.get("elf_sha256_after") != recorded_elf_sha
+        or not _is_strict_int(obs.get("exit_code"))
         or obs.get("exit_code") != 0
     ):
-        invalidate("elf_digest", "ELF SHA-256 or process observation disagrees across stages 3, 4, and pilot_chain")
+        invalidate("elf_digest", "ELF metadata or process observation disagrees across stages 3, 4, and pilot_chain")
+
+    if (
+        not isinstance(obs.get("command"), list)
+        or len(obs["command"]) != 1
+        or obs["command"][0] != s4_elf.get("file")
+        or not isinstance(obs.get("observed_checks"), list)
+        or not obs["observed_checks"]
+        or not all(isinstance(c, str) and c.strip() for c in obs["observed_checks"])
+    ):
+        invalidate("stage_continuity", "stage4 process_observation command or observed_checks is invalid")
 
     expected_elf_bytes_fp = digest({"sha256": recorded_elf_sha, "size": recorded_elf_size})
     if input_hashes.get("elf_bytes") != expected_elf_bytes_fp:
@@ -2190,9 +2613,17 @@ def verify_seastar_gate_pilot_evidence(
         registry = policy_module.load_registry(registry_path, repo_root=repo)
         live_reg_digest = policy_module.registry_digest(registry)
         recorded_reg = stage4.get("boundary_registry") or {}
-        if recorded_reg.get("registry_digest") != live_reg_digest:
-            invalidate("boundary_policy", "live #219 boundary registry digest disagrees with stage4")
+        if (
+            recorded_reg.get("registry_digest") != live_reg_digest
+            or recorded_reg.get("policy_status") != "passed"
+            or not _is_strict_int(recorded_reg.get("checked_boundaries"))
+            or recorded_reg.get("checked_boundaries") < 1
+            or recorded_reg.get("checked_boundaries") != len(registry["entries"])
+        ):
+            invalidate("boundary_policy", "stage4 boundary_registry metadata disagrees with live #219 registry")
         bpr = evidence.get("boundary_policy_report")
+        if not isinstance(bpr, dict) or bpr.get("overall_verdict") != "conditional":
+            invalidate("boundary_policy", "boundary_policy_report overall_verdict must be 'conditional'")
         eval_res = policy_module.evaluate_report(
             registry,
             bpr,
@@ -2209,22 +2640,59 @@ def verify_seastar_gate_pilot_evidence(
     except Exception as exc:
         invalidate("boundary_policy", f"#219 boundary policy check error: {exc}")
 
-    # 14. Revalidate composed cpp_contracts.executable.pilot.evidence_chain
+    # 14. Revalidate composed cpp_contracts.executable.pilot.evidence_chain & cross-check provenance
     method_name = evidence.get("method_name")
     if isinstance(chain, dict) and method_name in pilot.GATE_READY_METHODS and spec is not None:
         chain_stages = chain.get("stages") or {}
-        if (chain_stages.get("preservation") or {}).get("summary_fingerprint") != (stage2.get("preservation_summary") or {}).get("fingerprint"):
+        if (chain_stages.get("preservation") or {}).get("summary_fingerprint") != (
+            pres_sum.get("fingerprint") if isinstance(pres_sum, dict) else None
+        ):
             invalidate("stage_continuity", "pilot_chain preservation summary_fingerprint disagrees with stage2")
-        if (chain_stages.get("codegen") or {}).get("bridge_fingerprint") != (stage3.get("codegen_bridge") or {}).get("bridge_fingerprint"):
-            invalidate("stage_continuity", "pilot_chain codegen bridge_fingerprint disagrees with stage3")
-        if (chain_stages.get("abi_linking") or {}).get("report_fingerprint") != (stage4.get("abi_boundary_report") or {}).get("report_fingerprint"):
+        if stage3_bridge is None:
+            if (chain_stages.get("codegen") or {}).get("present") is not False:
+                invalidate("stage_continuity", "pilot_chain codegen stage claims present=True without RattleVerdict bridge")
+        else:
+            if (chain_stages.get("codegen") or {}).get("bridge_fingerprint") != stage3_bridge.get("bridge_fingerprint"):
+                invalidate("stage_continuity", "pilot_chain codegen bridge_fingerprint disagrees with stage3")
+        if (chain_stages.get("abi_linking") or {}).get("report_fingerprint") != (
+            abi_report.get("report_fingerprint") if isinstance(abi_report, dict) else None
+        ):
             invalidate("stage_continuity", "pilot_chain abi_linking report_fingerprint disagrees with stage4")
+
+        # Cross-check ALL pilot_chain provenance fields against Stages 1-4.
+        expected_prov = {
+            "source_revision": stage1.get("source_revision"),
+            "source_dirty": stage1.get("source_dirty"),
+            "profile_id": spec["profile_id"],
+            "source_fingerprint": stage1.get("gate_header_sha256"),
+            "contract_fingerprint": stage1.get("gate_sidecar_sha256"),
+            "dependency_fingerprint": stage2.get("dependency_fingerprint"),
+            "ast_observations_fingerprint": stage2.get("ir_sha256"),
+            "preservation_inputs_fingerprint": stage2.get("model_fingerprint"),
+            "profile_input_fingerprint": input_hashes.get("profile"),
+            "stages_present": {
+                "source": True,
+                "preservation": True,
+                "codegen": stage3_bridge is not None,
+                "abi_linking": True,
+                "published_executable": True,
+            },
+        }
+        for pkey, pval in expected_prov.items():
+            if chain_prov.get(pkey) != pval:
+                invalidate("stage_continuity", f"pilot_chain provenance[{pkey!r}] disagrees with stage metadata")
+
         try:
             chain_res = pilot.revalidate_gate_pilot_chain(
                 chain,
                 method_name,
                 profile_id=spec["profile_id"],
+                preservation_summary=pres_sum if isinstance(pres_sum, dict) else None,
+                codegen_bridge=stage3_bridge if isinstance(stage3_bridge, dict) else None,
+                boundary_report=abi_report if isinstance(abi_report, dict) else None,
                 executable_path=target_elf_path if (target_elf_path and target_elf_path.is_file()) else None,
+                selected_preset=profile,
+                require_clean_revision=require_clean_revision,
             )
             if not chain_res.get("valid"):
                 for c_axis in chain_res.get("invalidated_axes", ()):
@@ -2267,6 +2735,7 @@ def main(argv: list[str] | None = None) -> int:
         expected_elf_path=evidence["stages"]["stage4_abi_linking_runtime"]["elf"]["file"],
         expected_profile=args.profile,
         toolkit_root=args.toolkit,
+        require_clean_revision=args.require_clean_revision,
         fail_closed=True,
     )
     print(
@@ -2276,6 +2745,8 @@ def main(argv: list[str] | None = None) -> int:
                 "profile_id": evidence["profile_id"],
                 "outcome": evidence["outcome"],
                 "unconditional_proved": evidence["unconditional_proved"],
+                "codegen_representation": evidence["stages"]["stage3_codegen_dual_kernel"]["codegen_representation"],
+                "rattle_verdict_bridge_present": evidence["stages"]["stage3_codegen_dual_kernel"]["rattle_verdict_bridge_present"],
                 "progress_discharged_by_safety": evidence["progress"]["discharged_by_safety"],
                 "dual_kernel_axioms_none": evidence["stages"]["stage3_codegen_dual_kernel"]["antt_proof"]["axioms_none"],
                 "dual_kernel_holes_zero": evidence["stages"]["stage3_codegen_dual_kernel"]["antt_proof"]["holes_zero"],

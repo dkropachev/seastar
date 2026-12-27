@@ -30,15 +30,19 @@ and `pilot.evidence_chain`):
    the axiom-clean constructive `seplogic` overlay (`seplogic.Ra.IProd`,
    `seplogic.Ra.Constructions.Opt`, `seplogic.Ra.Share.Defs.PosShare`) via
    `cpp_contracts.executable.constructive_logic`.
-3. **Stage 3 (Checked `dev` & `o3` codegen + dual-kernel AnTT):** Elaborates
+3. **Stage 3 (Checked `dev` & `o3` Clang build + dual-kernel AnTT):** Elaborates
    and dual-kernel checks the profile-bound `SeastarGatePilot` constructive
    AnTT proof closure using real `antt check` and `antt-core --kernel both`
    with **ZERO `--allow-axioms`** and **ZERO `--allow-holes`**, asserting
    `"kernel: new"`, `"kernel: proved"`, `"axioms: none"` on every root,
    `"0 with holes"`, and terminal `"passed"` (exit 0). Compiles and links real
    `gate-harness.cc` against `include/seastar/core/gate.hh` for both `dev`
-   (`c++23-dev`, `-O0`) and `o3` (`c++23-o3`, `-O3`) profiles with `#16`
-   preservation-to-codegen bridging (`BackendConfig(..., fallback=False)`).
+   (`c++23-dev`, `-O0`) and `o3` (`c++23-o3`, `-O3`) profiles under the
+   explicit `#219` `compiler/ordinary-clang-seastar-executable` boundary
+   (`codegen_representation = "clang-cpp23-explicit-boundary"`,
+   `rattle_verdict_bridge_present = False`, `codegen_bridge = None`) — never
+   misrepresenting `clang++` as a Rattle `RattleVerdict` proved whole-program
+   compiler.
 4. **Stage 4 (ABI/linking/runtime composition & executable artifact):**
    Inspects the real compiled x86-64 ELF binary (`inspect_elf_boundaries`),
    runs a live process observation (`exit_code == 0`, ELF SHA-256 verified
