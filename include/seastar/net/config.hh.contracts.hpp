@@ -20,6 +20,11 @@ struct record_eddb072cdc20496cd1d7;
 
 //@ target seastar::net::config_exception::config_exception(const std::basic_string<char> &)
 //@ bind {"canonical_signature": "void (const std::basic_string<char> &)", "id": "clang:13cfa636c150e926061c328b11cd5effcc41effc304c4ebc5a0021d4d431c19c", "owner": {"column": 9, "file": "include/seastar/net/config.hh", "line": 60, "offset": 1669}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "97bb74123f7590d706fbe10971252cbfc6c94ac1106f66c14592d80bb913d417", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "793a69992c70084f2bd9c6000011dec1f85bd1b99f0119d81cd5c74ccd5a0a53"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt net_config_error_valid(self) -> bool
+//@ requires true
+//@ ensures net_config_error_valid(self)
+//@ throws true
+//@ modifies self
 void contract_13cfa636c150e926061c(type_1f6ad64020489285& self, type_ddaeb94057014449 msg);
 }
