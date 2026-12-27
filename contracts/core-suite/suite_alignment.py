@@ -191,10 +191,19 @@ SEASTAR_CORE_AREAS = (
     CoreAreaAnchor(
         short_name="future_completion",
         canonical_area="future-completion",
-        headers=("include/seastar/core/future.hh",),
+        headers=(
+            "include/seastar/core/future.hh",
+            "src/core/future.cc",
+            "include/seastar/core/when_all.hh",
+        ),
         sidecar="include/seastar/core/future.hh.contracts.hpp",
         sidecar_source="include/seastar/core/future.hh",
-        expected_ready_count=0,
+        additional_sidecars=(
+            ("src/core/future.cc.contracts.hpp", "src/core/future.cc"),
+            ("include/seastar/core/when_all.hh.contracts.hpp", "include/seastar/core/when_all.hh"),
+        ),
+        expected_ready_count=237,
+        expected_additional_ready_counts=(27, 48),
         retained_anchors=(
             RetainedAnchor(
                 "seastar::future_state::set",
@@ -219,6 +228,18 @@ SEASTAR_CORE_AREAS = (
                 "clang:21dcfc0f9afcdf304f48efb5182f84274a7abde5a2c0bfdc373dfe2c90bf9712",
                 "include/seastar/core/future.hh",
                 2191,
+            ),
+            RetainedAnchor(
+                "seastar::internal::promise_base::clear_on_broken",
+                "clang:983d051c352c36dd48aef3d2f893dda9ab947c7b56bb7ec2e230000aa3f24d3b",
+                "src/core/future.cc",
+                83,
+            ),
+            RetainedAnchor(
+                "seastar::when_all",
+                "clang:f3ef85b34d5ade804b389b67cc83c40375c5d453d25dde80c8d5281f488df208",
+                "include/seastar/core/when_all.hh",
+                248,
             ),
         ),
     ),
@@ -280,10 +301,25 @@ SEASTAR_CORE_AREAS = (
     CoreAreaAnchor(
         short_name="coroutine_lifetimes",
         canonical_area="coroutine-lifetimes",
-        headers=("include/seastar/core/coroutine.hh",),
+        headers=(
+            "include/seastar/core/coroutine.hh",
+            "include/seastar/coroutine/all.hh",
+            "include/seastar/coroutine/as_future.hh",
+            "include/seastar/coroutine/exception.hh",
+            "include/seastar/coroutine/generator.hh",
+            "include/seastar/coroutine/switch_to.hh",
+        ),
         sidecar="include/seastar/core/coroutine.hh.contracts.hpp",
         sidecar_source="include/seastar/core/coroutine.hh",
-        expected_ready_count=0,
+        additional_sidecars=(
+            ("include/seastar/coroutine/all.hh.contracts.hpp", "include/seastar/coroutine/all.hh"),
+            ("include/seastar/coroutine/as_future.hh.contracts.hpp", "include/seastar/coroutine/as_future.hh"),
+            ("include/seastar/coroutine/exception.hh.contracts.hpp", "include/seastar/coroutine/exception.hh"),
+            ("include/seastar/coroutine/generator.hh.contracts.hpp", "include/seastar/coroutine/generator.hh"),
+            ("include/seastar/coroutine/switch_to.hh.contracts.hpp", "include/seastar/coroutine/switch_to.hh"),
+        ),
+        expected_ready_count=50,
+        expected_additional_ready_counts=(13, 8, 12, 76, 8),
         retained_anchors=(
             RetainedAnchor(
                 "seastar::internal::coroutine_traits_base::promise_type::unhandled_exception",
@@ -308,6 +344,18 @@ SEASTAR_CORE_AREAS = (
                 "clang:56cededccb7f0327ab1f92d7ad327ab47941b184743c10dc84b92cd97898101e",
                 "include/seastar/core/coroutine.hh",
                 246,
+            ),
+            RetainedAnchor(
+                "seastar::coroutine::all::awaiter::await_suspend",
+                "clang:3b086f950de22a2da9f305242f4fa6e6d53a0a33fe8cb0ddb45d31b69dec24c8",
+                "include/seastar/coroutine/all.hh",
+                165,
+            ),
+            RetainedAnchor(
+                "seastar::coroutine::switch_to::await_suspend",
+                "clang:36938ac3c49f7f21ac449b0acc10be31d32f55448199f6db462a92c1c7f78112",
+                "include/seastar/coroutine/switch_to.hh",
+                73,
             ),
         ),
     ),
@@ -537,8 +585,8 @@ def inspect_seastar_core_anchors(source_root=SOURCE_ROOT, *, areas=SEASTAR_CORE_
         },
         "limits": [
             "anchor and sidecar alignment verifies source/contract bindings across all 7 areas; it proves neither source nor MIR",
-            "gate.hh, semaphore.hh, semaphore.cc, condition-variable.hh, and condition-variable.cc have 0 pending contracts (all ready), but annotation readiness is not proof and checked source/MIR proofs remain open",
-            "pending sidecars across future.hh, abort_source.hh, defer.hh, coroutine.hh, sharded.hh, and smp.hh still require ready contracts and source/MIR proofs",
+            "gate.hh, semaphore.hh, semaphore.cc, condition-variable.hh, condition-variable.cc, future.hh, future.cc, when_all.hh, coroutine.hh, and coroutine/{all,as_future,exception,generator,switch_to}.hh have 0 pending contracts (all ready), but annotation readiness is not proof and checked source/MIR proofs remain open",
+            "pending sidecars across abort_source.hh, defer.hh, sharded.hh, and smp.hh still require ready contracts and source/MIR proofs",
             "progress stays strictly separate from safety (discharged_by_safety=False)",
         ],
     }

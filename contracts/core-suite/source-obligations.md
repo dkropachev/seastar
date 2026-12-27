@@ -21,10 +21,14 @@ The preserved actual configured gate/semaphore receipts identify 41/77 header
 targets under the historical tooling/context pin. Across the current
 synchronization-primitive sidecars (`gate.hh`: 41, `semaphore.hh`: 64,
 `semaphore.cc`: 15, `condition-variable.hh`: 39, `condition-variable.cc`: 11;
-170 targets total), all contracts are now `status ready` (`0` pending), while
-proof status stays strictly `unproved` and progress stays strictly separate
-from safety (`progress.discharged_by_safety=False`). Their canonical IDs and
-source locations remain in `build/core-suite/{gate,semaphore}-inspection-*`;
+170 targets total) and the current future/promise/coroutine sidecars
+(`future.hh`: 237, `future.cc`: 27, `when_all.hh`: 48, `coroutine.hh`: 50,
+`coroutine/all.hh`: 13, `coroutine/as_future.hh`: 8, `coroutine/exception.hh`:
+12, `coroutine/generator.hh`: 76, `coroutine/switch_to.hh`: 8; 479 targets
+total), all contracts are now `status ready` (`0` pending), while proof status
+stays strictly `unproved` and progress stays strictly separate from safety
+(`progress.discharged_by_safety=False`). Their canonical IDs and source
+locations remain in `build/core-suite/{gate,semaphore}-inspection-*`;
 extraction stopping early does not prove absence of internal dependencies.
 Fresh reports must rebind current compiler, source/dependency bytes, selected
 concrete native USRs and implementation identities. Pending/unsupported/internal
