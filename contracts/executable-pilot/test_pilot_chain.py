@@ -459,7 +459,7 @@ class SeastarPilotChainTests(unittest.TestCase):
         self.assertEqual(anchors["proof_status"], "unproved")
         self.assertEqual(tuple(anchors["ready_methods"]), pilot.READY_METHOD_ORDER)
         self.assertEqual(anchors["total_sidecar_targets"], 41)
-        self.assertEqual(anchors["pending_sidecar_targets"], 36)
+        self.assertEqual(anchors["pending_sidecar_targets"], 0)
         for name, info in anchors["ready_methods"].items():
             self.assertEqual(info["status"], "ready")
             self.assertEqual(info["proof_status"], "unproved")

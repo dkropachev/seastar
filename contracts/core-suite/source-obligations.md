@@ -18,12 +18,17 @@ specialization or a hidden lifecycle call.
 | Shard ownership | `include/seastar/core/sharded.hh`: `foreign_ptr::destroy` 949, `destroy_on` 959, constructors 987/994, dtor 1004; `include/seastar/core/smp.hh`: `submit_to` 408 | Owner CPU stored with the actual resource, `this_shard_id` TLS state, cross-shard message/capture lifetime, local/remote destruction, submission and failure cleanup. Remote resource destruction must occur on its owner; sender-side lambda destruction is a distinct event. |
 
 The preserved actual configured gate/semaphore receipts identify 41/77 header
-targets under the historical tooling/context pin. Their canonical IDs and source
-locations remain in `build/core-suite/{gate,semaphore}-inspection-*`; extraction
-stopping early does not prove absence of internal dependencies. Fresh reports
-must rebind current compiler, source/dependency bytes, selected concrete native
-USRs and implementation identities. Pending/unsupported/internal bodies are
-never first-party axioms.
+targets under the historical tooling/context pin. Across the current
+synchronization-primitive sidecars (`gate.hh`: 41, `semaphore.hh`: 64,
+`semaphore.cc`: 15, `condition-variable.hh`: 39, `condition-variable.cc`: 11;
+170 targets total), all contracts are now `status ready` (`0` pending), while
+proof status stays strictly `unproved` and progress stays strictly separate
+from safety (`progress.discharged_by_safety=False`). Their canonical IDs and
+source locations remain in `build/core-suite/{gate,semaphore}-inspection-*`;
+extraction stopping early does not prove absence of internal dependencies.
+Fresh reports must rebind current compiler, source/dependency bytes, selected
+concrete native USRs and implementation identities. Pending/unsupported/internal
+bodies are never first-party axioms.
 
 The deferred-action caller's four ready statements are `normal == 1`,
 `cancel == 0`, `move == 1` and `exception == 1` callback invocations. They use the
