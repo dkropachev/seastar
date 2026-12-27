@@ -128,206 +128,457 @@ struct record_7f98b61534e81c5482f0;
 
 //@ target seastar::reactor::task_queue_group::account_task_quota_violation(seastar::reactor &, std::chrono::duration<long, std::ratio<1, 1000000000>>)
 //@ bind {"canonical_signature": "void (seastar::reactor &, std::chrono::duration<long, std::ratio<1, 1000000000>>)", "id": "clang:0483a7fa237fb4474f18db89f70d58671ca6e2b363fd7386545800301a78b13c", "owner": {"column": 22, "file": "include/seastar/core/reactor.hh", "line": 326, "offset": 10712}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt task_queue_group_account_task_quota_violation_completed(self, arg0, arg1) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures task_queue_group_account_task_quota_violation_completed(self, arg0, arg1)
+//@ throws true
+//@ modifies self
+//@ modifies arg0
 void contract_0483a7fa237fb4474f18(type_4af0d17e311f2839& self, type_9943f32293a628f7 arg0, type_0a399df5bf480667 arg1);
 
 //@ target std::hash::operator()(sockaddr_in) const
 //@ bind {"canonical_signature": "unsigned long (sockaddr_in) const", "id": "clang:048cb619b44366f2fd9c6393aea170e9688e89bbffff53e0f8e5356beb8490d2", "owner": {"column": 12, "file": "include/seastar/core/reactor.hh", "line": 93, "offset": 2753}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt hash_op_value(self, a) -> integer
+//@ requires true
+//@ ensures result == hash_op_value(self, a)
+//@ ensures result >= 0
+//@ throws true
+//@ modifies nothing
 type_1ccd4ff48d738a8a contract_048cb619b44366f2fd9c(const type_6bdfb13ae0d658b5& self, type_f657576ffe929da0 a);
 
 //@ target seastar::reactor::file_exists(std::basic_string_view<char>) noexcept
 //@ bind {"canonical_signature": "seastar::future<bool> (std::basic_string_view<char>) noexcept", "id": "clang:0f49f4a304f920d9746fd0ed73dd2879a4104e0ed684d9e600c01fddedb09b12", "owner": {"column": 18, "file": "include/seastar/core/reactor.hh", "line": 567, "offset": 21492}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_file_exists_returns(self, pathname, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_file_exists_returns(self, pathname, result)
+//@ throws false
+//@ modifies self
 type_dcd3d31da154d878 contract_0f49f4a304f920d9746f(type_8cf4ffed8189d470& self, type_944a8c1d9b091ec2 pathname) noexcept;
 
 //@ target seastar::reactor::sched_entity::account_task_quota_violation(seastar::reactor &, std::chrono::duration<long, std::ratio<1, 1000000000>>)
 //@ bind {"canonical_signature": "void (seastar::reactor &, std::chrono::duration<long, std::ratio<1, 1000000000>>)", "id": "clang:111f1e44015be106affa2510a645f3213307acf16ae12abb3817dfed748e65ab", "owner": {"column": 22, "file": "include/seastar/core/reactor.hh", "line": 291, "offset": 9236}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt sched_entity_account_task_quota_violation_completed(self, arg0, runtime) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures sched_entity_account_task_quota_violation_completed(self, arg0, runtime)
+//@ throws true
+//@ modifies self
+//@ modifies arg0
 void contract_111f1e44015be106affa(type_9b0b3793682f079b& self, type_9943f32293a628f7 arg0, type_0a399df5bf480667 runtime);
 
 //@ target seastar::reactor::wait_for_stop::(lambda at include/seastar/core/reactor.hh:598:46)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:1533dce1f6653e335a8304573990bf7a430f5f7047f4652c5a5d68fdadb5a0cc", "owner": {"column": 46, "file": "include/seastar/core/reactor.hh", "line": 598, "offset": 23166}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "wait_for_stop(std::chrono::duration<Rep, Period>)", "kind": "FunctionTemplate", "name": "wait_for_stop", "usr": "c:@N@seastar@S@reactor@FT@>2#T#Twait_for_stop#>@N@std@N@chrono@ST>2#T#T@duration2t0.0t0.1#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt wait_for_stop_op__returns(self, result) -> bool
+//@ requires true
+//@ ensures wait_for_stop_op__returns(self, result)
+//@ throws false
+//@ modifies nothing
 type_929260ad9b9ea9fe contract_1533dce1f6653e335a83(const type_03df6c79e67e5e20& self);
 
 //@ target seastar::reactor::get_io_stats() const
 //@ bind {"canonical_signature": "const seastar::reactor::io_stats &() const", "id": "clang:1bfc9184d1c3818a195ffa57cb4e7b2606ceebcbddb3f08e43f7e730cd88c545", "owner": {"column": 21, "file": "include/seastar/core/reactor.hh", "line": 692, "offset": 27006}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_get_io_stats_returns(self, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_get_io_stats_returns(self, result)
+//@ throws false
+//@ modifies nothing
 type_48d8bc793b7cf748 contract_1bfc9184d1c3818a195f(const type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::at_destroy(type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &&)", "id": "clang:1c3b3c014fc86deb604d4a218e40a9baf1287dc3dc5a5366873b98ea7dfa71e5", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 626, "offset": 24273}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/reactor.hh", "line": 624, "offset": 24133}, "end": {"column": 28, "file": "include/seastar/core/reactor.hh", "line": 624, "offset": 24146}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(func) -> bool
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_at_destroy_completed(self, func) -> bool
+//@ requires callback_contract_217(func)
+//@ requires on_owner_shard(self)
+//@ ensures reactor_at_destroy_completed(self, func)
+//@ throws true
+//@ modifies self
+//@ modifies func
 void contract_1c3b3c014fc86deb604d(type_8cf4ffed8189d470& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::reactor::stopped() const noexcept
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:1c8a9029be34d2eea8d7e8fbdeebbd9e4735f010bed8e2a0bf1d69f6a04afa49", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 422, "offset": 15071}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_stopped_holds(self) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures result == reactor_stopped_holds(self)
+//@ throws false
+//@ modifies nothing
 bool contract_1c8a9029be34d2eea8d7(const type_8cf4ffed8189d470& self) noexcept;
 
 //@ target seastar::reactor::net()
 //@ bind {"canonical_signature": "seastar::network_stack &()", "id": "clang:1e990ed9e14d1afed56b1a53508219bcd3993c298ae29008369e60470da1185f", "owner": {"column": 20, "file": "include/seastar/core/reactor.hh", "line": 680, "offset": 26553}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_net_returns(self, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_net_returns(self, result)
+//@ throws true
+//@ modifies self
 type_29c3b01810dc335f contract_1e990ed9e14d1afed56b(type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::do_at_destroy(type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &&)", "id": "clang:200bb2ea1266e0f1241b027d214b01659317575f06a02b5a8d92df4cb6aa1549", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 632, "offset": 24458}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/reactor.hh", "line": 631, "offset": 24434}, "end": {"column": 24, "file": "include/seastar/core/reactor.hh", "line": 631, "offset": 24447}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(func) -> bool
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_do_at_destroy_completed(self, func) -> bool
+//@ requires callback_contract_217(func)
+//@ requires on_owner_shard(self)
+//@ ensures reactor_do_at_destroy_completed(self, func)
+//@ throws true
+//@ modifies self
+//@ modifies func
 void contract_200bb2ea1266e0f1241b(type_8cf4ffed8189d470& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::reactor::current_task() const
 //@ bind {"canonical_signature": "seastar::task *() const", "id": "clang:202a38cf185bccb5d3290bbefe7a7e09d47f09ca29993429d1e88d24b5d17cdb", "owner": {"column": 11, "file": "include/seastar/core/reactor.hh", "line": 636, "offset": 24617}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_current_task_returns(self, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_current_task_returns(self, result)
+//@ throws false
+//@ modifies nothing
 type_554dd0f36047a30b contract_202a38cf185bccb5d329(const type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::set_idle_cpu_handler(seastar::noncopyable_function<seastar::idle_cpu_handler_result (const seastar::noncopyable_function<bool ()> &)> &&)
 //@ bind {"canonical_signature": "void (seastar::noncopyable_function<seastar::idle_cpu_handler_result (const seastar::noncopyable_function<bool ()> &)> &&)", "id": "clang:2550a58a1d14a79afe57cba24aa99e870d2472b947f931ef47b379a5b5b47ae3", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 673, "offset": 26355}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_set_idle_cpu_handler_completed(self, handler) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_set_idle_cpu_handler_completed(self, handler)
+//@ throws true
+//@ modifies self
+//@ modifies handler
 void contract_2550a58a1d14a79afe57(type_8cf4ffed8189d470& self, type_aeb42337c103061e handler);
 
 //@ target seastar::reactor::(lambda at include/seastar/core/reactor.hh:354:41)::operator()(const seastar::noncopyable_function<bool ()> &) const
 //@ bind {"canonical_signature": "seastar::idle_cpu_handler_result (const seastar::noncopyable_function<bool ()> &) const", "id": "clang:336f0980a26c3ef771fec1fad3cf9084efa9bd9947c4dcdc93e6518c5a98c9bc", "owner": {"column": 41, "file": "include/seastar/core/reactor.hh", "line": 354, "offset": 12147}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt reactor_op__returns(self, arg0, result) -> bool
+//@ requires true
+//@ ensures reactor_op__returns(self, arg0, result)
+//@ throws false
+//@ modifies nothing
 type_f6a8c93b84d92d3e contract_336f0980a26c3ef771fe(const type_7c6742093b99ec05& self, type_771d3819f2746b43 arg0);
 
 //@ target seastar::reactor::polls() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:35f3869aea95a6649ff96415f85361cea5ea3733c9544dcbd90bcc4f7e3b8f77", "owner": {"column": 14, "file": "include/seastar/core/reactor.hh", "line": 424, "offset": 15147}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_polls_value(self) -> integer
+//@ requires on_owner_shard(self)
+//@ ensures result == reactor_polls_value(self)
+//@ ensures result >= 0
+//@ throws false
+//@ modifies nothing
 type_433ad827b46c52dd contract_35f3869aea95a6649ff9(const type_8cf4ffed8189d470& self) noexcept;
 
 //@ target seastar::engine_is_ready()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:50dba8d8905c7000b109e82e34d7c4e7bc50370f3b8106bbc184ce76bf051e3d", "owner": {"column": 13, "file": "include/seastar/core/reactor.hh", "line": 814, "offset": 32668}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt reactor_engine_is_ready_holds() -> bool
+//@ requires true
+//@ ensures result == reactor_engine_is_ready_holds()
+//@ throws true
+//@ modifies nothing
 bool contract_50dba8d8905c7000b109();
 
 //@ target seastar::engine()
 //@ bind {"canonical_signature": "seastar::reactor &()", "id": "clang:5992736fa4c7ee9df3ce1fb8dd6135f87ddf170ee837c6140c4f2007ce3959e3", "owner": {"column": 17, "file": "include/seastar/core/reactor.hh", "line": 810, "offset": 32616}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt reactor_engine_returns(result) -> bool
+//@ requires true
+//@ ensures reactor_engine_returns(result)
+//@ throws true
+//@ modifies nothing
 type_9943f32293a628f7 contract_5992736fa4c7ee9df3ce();
 
 //@ target seastar::reactor::operator=(const seastar::reactor &)
 //@ bind {"canonical_signature": "void (const seastar::reactor &)", "id": "clang:6988852f69fbe21f4476151c7bb0c38086ef2da894dc7ac7b4a2b8805c83e3f7", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 503, "offset": 18304}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_6988852f69fbe21f4476(type_8cf4ffed8189d470& self, type_7a6fc5235f62871c arg0);
 
 //@ target seastar::reactor::posix_connect(seastar::pollable_fd, seastar::socket_address, seastar::socket_address)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::pollable_fd, seastar::socket_address, seastar::socket_address)", "id": "clang:6d7dfc025387f83d72008c98b4279118f1dc008c9e0ced3a55f9c1caa68b110d", "owner": {"column": 14, "file": "include/seastar/core/reactor.hh", "line": 548, "offset": 20135}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_posix_connect_returns(self, pfd, sa, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_posix_connect_returns(self, pfd, sa, result)
+//@ throws true
+//@ modifies self
 type_985ccee9f848aaa0 contract_6d7dfc025387f83d7200(type_8cf4ffed8189d470& self, type_5b6e4ed3726d3192 pfd, type_040e9493f6a119df sa, type_040e9493f6a119df local);
 
 //@ target seastar::reactor::reactor(const seastar::reactor &)
 //@ bind {"canonical_signature": "void (const seastar::reactor &)", "id": "clang:6e0e50fe752b8fdb5d13124ccd10180a97d7b8b912c64b2ba459f1b54c2b3b05", "owner": {"column": 5, "file": "include/seastar/core/reactor.hh", "line": 501, "offset": 18245}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_6e0e50fe752b8fdb5d13(type_8cf4ffed8189d470& self, type_7a6fc5235f62871c arg0);
 
 //@ target seastar::reactor::posix_reuseport_available() const
 //@ bind {"canonical_signature": "bool () const", "id": "clang:6ea59eaa0f9ce141aade04dd54c6444da9656afb7fa565fdddb04057b840c489", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 540, "offset": 19766}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_posix_reuseport_available_holds(self) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures result == reactor_posix_reuseport_available_holds(self)
+//@ throws false
+//@ modifies nothing
 bool contract_6ea59eaa0f9ce141aade(const type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::sched_entity::run_tasks()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:74dbdd51c9eec64df0499e6434aa6a96d518954557eada1e4e27bd66acf404ae", "owner": {"column": 22, "file": "include/seastar/core/reactor.hh", "line": 290, "offset": 9198}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt scheduler_fair_dispatch_216() -> bool
+//@ antt on_owner_shard(self) -> bool
+//@ antt sched_entity_run_tasks_holds(self) -> bool
+//@ requires scheduler_fair_dispatch_216()
+//@ requires on_owner_shard(self)
+//@ ensures result == sched_entity_run_tasks_holds(self)
+//@ throws true
+//@ modifies self
 bool contract_74dbdd51c9eec64df049(type_9b0b3793682f079b& self);
 
 //@ target seastar::reactor::abandoned_failed_futures() const
 //@ bind {"canonical_signature": "unsigned long () const", "id": "clang:88edb747e5b1d9f57c73c1b6f34b71a33d8fe6c3ce3996993ff97beb595f7c57", "owner": {"column": 14, "file": "include/seastar/core/reactor.hh", "line": 700, "offset": 27435}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_abandoned_failed_futures_value(self) -> integer
+//@ requires on_owner_shard(self)
+//@ ensures result == reactor_abandoned_failed_futures_value(self)
+//@ ensures result >= 0
+//@ throws false
+//@ modifies nothing
 type_433ad827b46c52dd contract_88edb747e5b1d9f57c73(const type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::update_lowres_clocks() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:9341cd86ca6d92c8a220e41fc80a648862349c77be4603bd0a2ebea12280b086", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 395, "offset": 14098}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt cooperative_reactor_deadline_212() -> bool
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_update_lowres_clocks_completed(self) -> bool
+//@ requires cooperative_reactor_deadline_212()
+//@ requires on_owner_shard(self)
+//@ ensures reactor_update_lowres_clocks_completed(self)
+//@ throws false
+//@ modifies self
 void contract_9341cd86ca6d92c8a220(type_8cf4ffed8189d470& self) noexcept;
 
 //@ target seastar::reactor::sched_entity::~sched_entity()
 //@ bind {"canonical_signature": "void ()", "id": "clang:93ff5c07e9efdb211537b4712f82a5e6f09e6713512aff1d070880a11a018280", "owner": {"column": 9, "file": "include/seastar/core/reactor.hh", "line": 275, "offset": 8698}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "21d0102e08ee853111b3b133d46e26bffbda0e08baf2986f56b4c678b0464eff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt sched_entity_destroyed_resources_released(self) -> bool
+//@ requires true
+//@ ensures sched_entity_destroyed_resources_released(self)
+//@ throws false
+//@ modifies self
 void contract_93ff5c07e9efdb211537(type_9b0b3793682f079b& self);
 
 //@ target seastar::hrtimer_signal()
 //@ bind {"canonical_signature": "int ()", "id": "clang:9dd8457042a90379f12e0070308a583fa2077f3e2fa600c96259af278b49ae6a", "owner": {"column": 12, "file": "include/seastar/core/reactor.hh", "line": 818, "offset": 32738}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt cooperative_reactor_deadline_212() -> bool
+//@ antt reactor_hrtimer_signal_value() -> integer
+//@ requires cooperative_reactor_deadline_212()
+//@ ensures result == reactor_hrtimer_signal_value()
+//@ throws true
+//@ modifies nothing
 int contract_9dd8457042a90379f12e();
 
 //@ target seastar::reactor::cxx_exceptions() const
 //@ bind {"canonical_signature": "unsigned long () const", "id": "clang:a360558c77e828d081a0e8944fdc475a7266274201f10d93492384854ef9aa1f", "owner": {"column": 14, "file": "include/seastar/core/reactor.hh", "line": 699, "offset": 27371}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt reactor_cxx_exceptions_value(self) -> integer
+//@ requires true
+//@ ensures result == reactor_cxx_exceptions_value(self)
+//@ ensures result >= 0
+//@ throws false
+//@ modifies nothing
 type_433ad827b46c52dd contract_a360558c77e828d081a0(const type_8cf4ffed8189d470& self);
 
 //@ target seastar::io_completion::complete(unsigned long) noexcept
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:aed2dd5ab1471d5f8f02e44d592d015c161aa0012aee582278b670244d8a3415", "owner": {"column": 18, "file": "include/seastar/core/reactor.hh", "line": 147, "offset": 3876}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt io_completion_complete_completed(self, res) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures io_completion_complete_completed(self, res)
+//@ throws false
+//@ modifies self
 void contract_aed2dd5ab1471d5f8f02(type_893fecd94d2ce489& self, type_1ccd4ff48d738a8a res) noexcept;
 
 //@ target seastar::reactor::uptime() const
 //@ bind {"canonical_signature": "std::chrono::duration<long, std::ratio<1, 1000000000>> () const", "id": "clang:b2667852e2b56f5bb328ad52a0a01c508f89de7f7cc1ac84a137ce014973df78", "owner": {"column": 27, "file": "include/seastar/core/reactor.hh", "line": 508, "offset": 18460}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_uptime_returns(self, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_uptime_returns(self, result)
+//@ throws true
+//@ modifies nothing
 type_0a399df5bf480667 contract_b2667852e2b56f5bb328(const type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::wait_for_stop(std::chrono::duration<type-parameter-0-0, type-parameter-0-1>)
 //@ bind {"canonical_signature": "seastar::future<> (std::chrono::duration<type-parameter-0-0, type-parameter-0-1>)", "id": "clang:c02bb7f19d13094eac62b96b71e63c8fa55f13584406db389dbdf381fee516d6", "owner": {"column": 14, "file": "include/seastar/core/reactor.hh", "line": 597, "offset": 23061}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/reactor.hh", "line": 596, "offset": 23017}, "end": {"column": 27, "file": "include/seastar/core/reactor.hh", "line": 596, "offset": 23029}}, "kind": "TemplateTypeParameter", "name": "Rep"}, {"extent": {"begin": {"column": 29, "file": "include/seastar/core/reactor.hh", "line": 596, "offset": 23031}, "end": {"column": 44, "file": "include/seastar/core/reactor.hh", "line": 596, "offset": 23046}}, "kind": "TemplateTypeParameter", "name": "Period"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_wait_for_stop_returns(self, timeout, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_wait_for_stop_returns(self, timeout, result)
+//@ throws true
+//@ modifies self
 type_985ccee9f848aaa0 contract_c02bb7f19d13094eac62(type_8cf4ffed8189d470& self, type_ae7a9f48a0116de6 timeout);
 
 //@ target seastar::reactor::~reactor()
 //@ bind {"canonical_signature": "void ()", "id": "clang:c44cc8c94da7401bac7029c8a13780a457c519b97459b735b2accd943f6d524a", "owner": {"column": 5, "file": "include/seastar/core/reactor.hh", "line": 502, "offset": 18283}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "21d0102e08ee853111b3b133d46e26bffbda0e08baf2986f56b4c678b0464eff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt reactor_destroyed_resources_released(self) -> bool
+//@ requires true
+//@ ensures reactor_destroyed_resources_released(self)
+//@ throws false
+//@ modifies self
 void contract_c44cc8c94da7401bac70(type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::now() noexcept
 //@ bind {"canonical_signature": "std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>> () noexcept", "id": "clang:c882b9962d6e433d6ea0edf426e21d7bb27c39918f49af64fb0a32d0661e6097", "owner": {"column": 36, "file": "include/seastar/core/reactor.hh", "line": 505, "offset": 18376}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt reactor_now_returns(result) -> bool
+//@ requires true
+//@ ensures reactor_now_returns(result)
+//@ throws false
+//@ modifies nothing
 type_1cd9fba0d34e74d0 contract_c882b9962d6e433d6ea0() noexcept;
 
 //@ target seastar::reactor::run_in_background(type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &&)", "id": "clang:c98dbaf8f10961378750c5a0be1b95a9184cc9f2172adcb33554dd5eeaa6174b", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 661, "offset": 25736}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/reactor.hh", "line": 660, "offset": 25712}, "end": {"column": 28, "file": "include/seastar/core/reactor.hh", "line": 660, "offset": 25725}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(func) -> bool
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_run_in_background_completed(self, func) -> bool
+//@ requires callback_contract_217(func)
+//@ requires on_owner_shard(self)
+//@ ensures reactor_run_in_background_completed(self, func)
+//@ throws true
+//@ modifies self
+//@ modifies func
 void contract_c98dbaf8f10961378750(type_8cf4ffed8189d470& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::reactor::posix_reuseport_detect()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:c9fbb3d50b479f6f86f19a08ffb93e050f8828252413187f1d26fa066adf698d", "owner": {"column": 10, "file": "include/seastar/core/reactor.hh", "line": 455, "offset": 16231}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_posix_reuseport_detect_holds(self) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures result == reactor_posix_reuseport_detect_holds(self)
+//@ throws true
+//@ modifies self
 bool contract_c9fbb3d50b479f6f86f1(type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::io_stats::local() noexcept
 //@ bind {"canonical_signature": "seastar::reactor::io_stats &() noexcept", "id": "clang:e4abe6094c336599065a19d14eecf3f5cfdc988640d45fe6ad81694865f93627", "owner": {"column": 32, "file": "include/seastar/core/reactor.hh", "line": 824, "offset": 32912}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt io_stats_local_returns(result) -> bool
+//@ requires true
+//@ ensures io_stats_local_returns(result)
+//@ throws false
+//@ modifies nothing
 type_adc47746beaf82d9 contract_e4abe6094c336599065a() noexcept;
 
 //@ target seastar::internal::at_destroy(type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "void (type-parameter-0-0 &&)", "id": "clang:e4bffcc744a4f986ea9c6a1dbaf77c10f40ddb99b344b405cafff4bb0e4472eb", "owner": {"column": 6, "file": "include/seastar/core/reactor.hh", "line": 833, "offset": 33061}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/reactor.hh", "line": 832, "offset": 33041}, "end": {"column": 24, "file": "include/seastar/core/reactor.hh", "line": 832, "offset": 33054}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(func) -> bool
+//@ antt reactor_at_destroy_completed(func) -> bool
+//@ requires callback_contract_217(func)
+//@ ensures reactor_at_destroy_completed(func)
+//@ throws true
+//@ modifies func
 void contract_e4bffcc744a4f986ea9c(type_4201cba68c0c3f34 func);
 
 //@ target seastar::io_completion::set_exception(std::__exception_ptr::exception_ptr) noexcept
 //@ bind {"canonical_signature": "void (std::__exception_ptr::exception_ptr) noexcept", "id": "clang:e9525b7fb0a178ffb414124bb281ce0cfdaca4c091afc427a0283ca255a43df1", "owner": {"column": 18, "file": "include/seastar/core/reactor.hh", "line": 148, "offset": 3928}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt io_completion_set_exception_completed(self, eptr) -> bool
+//@ requires true
+//@ ensures io_completion_set_exception_completed(self, eptr)
+//@ throws false
+//@ modifies self
 void contract_e9525b7fb0a178ffb414(type_893fecd94d2ce489& self, type_57beb24ed10e6c79 eptr) noexcept;
 
 //@ target seastar::reactor::signals::~signals()
 //@ bind {"canonical_signature": "void ()", "id": "clang:ec8a0f58ff11340ecde75b913901cc2c755a09d97590bdd2deff0b07871da576", "owner": {"column": 9, "file": "include/seastar/core/reactor.hh", "line": 430, "offset": 15258}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "21d0102e08ee853111b3b133d46e26bffbda0e08baf2986f56b4c678b0464eff", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt signals_destroyed_resources_released(self) -> bool
+//@ requires true
+//@ ensures signals_destroyed_resources_released(self)
+//@ throws false
+//@ modifies self
 void contract_ec8a0f58ff11340ecde7(type_6018c530d88db4fd& self);
 
 //@ target seastar::reactor::posix_listen(seastar::socket_address, seastar::listen_options)
 //@ bind {"canonical_signature": "seastar::pollable_fd (seastar::socket_address, seastar::listen_options)", "id": "clang:ed1550fd1b3125dca9de1b73efbe01288b8e1412a2213ed32ba9189ef4829d90", "owner": {"column": 17, "file": "include/seastar/core/reactor.hh", "line": 534, "offset": 19517}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt reactor_posix_listen_returns(self, sa, opts, result) -> bool
+//@ requires true
+//@ ensures reactor_posix_listen_returns(self, sa, opts, result)
+//@ throws true
+//@ modifies self
 type_5b6e4ed3726d3192 contract_ed1550fd1b3125dca9de(type_8cf4ffed8189d470& self, type_040e9493f6a119df sa, type_47127684de92f803 opts);
 
 //@ target seastar::reactor::when_started()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:eeb880122ab689a0dedb00aabcd973077b94ab541c854d927ea16c2bbada1cad", "owner": {"column": 14, "file": "include/seastar/core/reactor.hh", "line": 593, "offset": 22809}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_when_started_returns(self, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_when_started_returns(self, result)
+//@ throws true
+//@ modifies self
 type_985ccee9f848aaa0 contract_eeb880122ab689a0dedb(type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::get_sg_data(const seastar::scheduling_group &)
 //@ bind {"canonical_signature": "seastar::internal::scheduling_group_specific_thread_local_data::per_scheduling_group &(const seastar::scheduling_group &)", "id": "clang:f5072ac98d288736ab53dbbf6fda1858f3f8dc577ee29029cdcb6eb1fbdf6ec0", "owner": {"column": 18, "file": "include/seastar/core/reactor.hh", "line": 384, "offset": 13688}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt cpu_memory_ordering_219() -> bool
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_get_sg_data_returns(self, sg, result) -> bool
+//@ requires cpu_memory_ordering_219()
+//@ requires on_owner_shard(self)
+//@ ensures reactor_get_sg_data_returns(self, sg, result)
+//@ throws true
+//@ modifies self
 type_731dff65cdf39592 contract_f5072ac98d288736ab53(type_8cf4ffed8189d470& self, type_fd5c4f04be406148 sg);
 
 //@ target seastar::reactor::alien()
 //@ bind {"canonical_signature": "seastar::alien::instance &()", "id": "clang:fcbe98596269c3fd4960dab27becb306a3931ff5a0ff2363c427353b9083bb15", "owner": {"column": 22, "file": "include/seastar/core/reactor.hh", "line": 223, "offset": 6714}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d40a251bb879e3ef4f3cdb67787928ae5006d72efebd2ee67bfa21670c12293d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b2afae3f03023b49c666de171ab60e14573011a146f444aa05a63254598436a1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt on_owner_shard(self) -> bool
+//@ antt reactor_alien_returns(self, result) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures reactor_alien_returns(self, result)
+//@ throws true
+//@ modifies self
 type_f2e474fff92e1168 contract_fcbe98596269c3fd4960(type_8cf4ffed8189d470& self);
 }

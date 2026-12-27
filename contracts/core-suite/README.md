@@ -11,18 +11,26 @@ Clang-inventoried adjacent sidecars (`gate.hh.contracts.hpp`,
 `coroutine/{all,as_future,exception,generator,switch_to}.hh.contracts.hpp`,
 and `sharded.hh.contracts.hpp` + `smp.hh.contracts.hpp`) via
 `suite_alignment.py`, and adds actual-source integration probes, sync primitive
-regression checks (`test_sync_primitives.py`), future/promise/coroutine
-regression checks (`test_future_coroutine.py`), and partial cleanup checks.
+regression checks (`test_sync_primitives.py`), util/abort/defer regression
+checks (`test_abort_defer_util.py`), future/promise/coroutine regression checks
+(`test_future_coroutine.py`), sharding/SMP/scheduling/reactor regression checks
+(`test_sharded_smp_reactor.py`), and partial cleanup checks.
 All 170 synchronization-primitive targets (`gate.hh`: 41, `semaphore.hh`: 64,
-`semaphore.cc`: 15, `condition-variable.hh`: 39, `condition-variable.cc`: 11)
-and all 479 future/promise/coroutine targets (`future.hh`: 237, `future.cc`:
-27, `when_all.hh`: 48, `coroutine.hh`: 50, `coroutine/all.hh`: 13,
-`coroutine/as_future.hh`: 8, `coroutine/exception.hh`: 12,
-`coroutine/generator.hh`: 76, `coroutine/switch_to.hh`: 8) now carry
-`status ready` contracts (`0` pending), with explicit `#216` conditional
-progress boundaries and `#217` callback assumptions. Annotation readiness is
-never conflated with proof: aggregate status stays explicitly `unproved` with
-`progress.discharged_by_safety=False`. Gate closure/accounting, semaphore
+`semaphore.cc`: 15, `condition-variable.hh`: 39, `condition-variable.cc`: 11),
+all 734 abort/defer/bitset/util targets, all 479 future/promise/coroutine
+targets (`future.hh`: 237, `future.cc`: 27, `when_all.hh`: 48, `coroutine.hh`:
+50, `coroutine/all.hh`: 13, `coroutine/as_future.hh`: 8,
+`coroutine/exception.hh`: 12, `coroutine/generator.hh`: 76,
+`coroutine/switch_to.hh`: 8), and all 1,652 targets across the 46 `#198`
+sharding/SMP/scheduling/reactor/fair_queue/execution_stage/alien/timer/signal/task/loop/preempt/thread/membarrier
+sidecars (`sharded.hh`: 123, `smp.hh`: 50, `scheduling.hh`: 33,
+`src/core/reactor.cc`: 591, `src/core/reactor_backend.cc`: 268, etc.; see
+[`sharded-reactor-trust-boundaries.md`](sharded-reactor-trust-boundaries.md))
+now carry `status ready` contracts (`0` pending), with explicit `#212`
+cooperative deadline, `#216` conditional progress/fairness, `#217` callback,
+and `#219` kernel/syscall/ucontext/membarrier/FFI trust boundaries. Annotation
+readiness is never conflated with proof: aggregate status stays explicitly
+`unproved` with `progress.discharged_by_safety=False`. Gate closure/accounting, semaphore
 accounting, condition-variable waiter/exception lifecycles, cancellation,
 future completion, cleanup, coroutine lifetimes and shard ownership still
 require complete checked source-to-MIR proofs. No scalar probe, native trace,
