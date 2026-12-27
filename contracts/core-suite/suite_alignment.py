@@ -368,7 +368,8 @@ SEASTAR_CORE_AREAS = (
         additional_sidecars=(
             ("include/seastar/core/smp.hh.contracts.hpp", "include/seastar/core/smp.hh"),
         ),
-        expected_ready_count=0,
+        expected_ready_count=123,
+        expected_additional_ready_counts=(50,),
         retained_anchors=(
             RetainedAnchor(
                 "seastar::sharded::stop",
@@ -585,8 +586,7 @@ def inspect_seastar_core_anchors(source_root=SOURCE_ROOT, *, areas=SEASTAR_CORE_
         },
         "limits": [
             "anchor and sidecar alignment verifies source/contract bindings across all 7 areas; it proves neither source nor MIR",
-            "gate.hh, semaphore.hh, semaphore.cc, condition-variable.hh, condition-variable.cc, future.hh, future.cc, when_all.hh, coroutine.hh, and coroutine/{all,as_future,exception,generator,switch_to}.hh have 0 pending contracts (all ready), but annotation readiness is not proof and checked source/MIR proofs remain open",
-            "pending sidecars across abort_source.hh, defer.hh, sharded.hh, and smp.hh still require ready contracts and source/MIR proofs",
+            "all 7 core Seastar semantic areas (gate, semaphore/condition-variable, abort_source, future/when_all, defer/cleanup, coroutine, and sharded/smp) have 0 pending contracts (all ready), but annotation readiness is not proof and checked source/MIR proofs remain open across all 7 areas",
             "progress stays strictly separate from safety (discharged_by_safety=False)",
         ],
     }

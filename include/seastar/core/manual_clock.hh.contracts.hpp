@@ -14,11 +14,24 @@ struct record_4b74bd5d8f25df4b413a;
 
 //@ target seastar::manual_clock::now() noexcept
 //@ bind {"canonical_signature": "std::chrono::time_point<seastar::manual_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>> () noexcept", "id": "clang:5550012403529ba97f48b3fdedd1a2809dab49c108da10289d6d2f4b766a68c3", "owner": {"column": 23, "file": "include/seastar/core/manual_clock.hh", "line": 42, "offset": 1260}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "6e1881c59c45f80524143a8383e3928424fa2a8853a480ae94976f10c9cbd45a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "96a474c5594f94b500e71ee10390704dde953f0a8cca503057f28ced734ac70c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt cpu_memory_ordering_219() -> bool
+//@ antt cooperative_reactor_deadline_212() -> bool
+//@ antt timer_clock_reading_consistent(result) -> bool
+//@ requires cpu_memory_ordering_219()
+//@ requires cooperative_reactor_deadline_212()
+//@ ensures timer_clock_reading_consistent(result)
+//@ throws false
+//@ modifies nothing
 type_e073c602c13dfb19 contract_5550012403529ba97f48() noexcept;
 
 //@ target seastar::manual_clock::manual_clock() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:b6a526147acd036be2bd81d8219ba65758d840c2cf15eddaa1e608ca16cbb975", "owner": {"column": 5, "file": "include/seastar/core/manual_clock.hh", "line": 41, "offset": 1213}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "6e1881c59c45f80524143a8383e3928424fa2a8853a480ae94976f10c9cbd45a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "96a474c5594f94b500e71ee10390704dde953f0a8cca503057f28ced734ac70c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt timer_wheel_initialized(self) -> bool
+//@ requires true
+//@ ensures timer_wheel_initialized(self)
+//@ throws false
+//@ modifies self
 void contract_b6a526147acd036be2bd(type_c51495e089f94dcf& self) noexcept;
 }

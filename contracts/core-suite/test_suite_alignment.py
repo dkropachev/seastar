@@ -242,8 +242,14 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
         self.assertIn("include/seastar/core/sharded.hh", areas["shard-ownership"]["headers"])
         self.assertIn("include/seastar/core/smp.hh", areas["shard-ownership"]["headers"])
         self.assertEqual(areas["shard-ownership"]["sidecar"]["target_count"], 123)
+        self.assertEqual(areas["shard-ownership"]["sidecar"]["ready_count"], 123)
+        self.assertEqual(areas["shard-ownership"]["sidecar"]["pending_count"], 0)
+        self.assertEqual(areas["shard-ownership"]["sidecar"]["proof_status"], "unproved")
         self.assertEqual(len(areas["shard-ownership"]["additional_sidecars"]), 1)
         self.assertEqual(areas["shard-ownership"]["additional_sidecars"][0]["target_count"], 50)
+        self.assertEqual(areas["shard-ownership"]["additional_sidecars"][0]["ready_count"], 50)
+        self.assertEqual(areas["shard-ownership"]["additional_sidecars"][0]["pending_count"], 0)
+        self.assertEqual(areas["shard-ownership"]["additional_sidecars"][0]["proof_status"], "unproved")
 
         for area_data in areas.values():
             self.assertIsNotNone(area_data["sidecar"])
