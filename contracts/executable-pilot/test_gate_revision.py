@@ -21,7 +21,7 @@ class GateRevisionTests(unittest.TestCase):
         self.git("init", "-q")
         self.path = self.root / SIDECAR
         self.path.parent.mkdir(parents=True)
-        entry = dict(id="clang:sample", canonical_signature="bool ()", qualifiers={"static": False, "exception_specification": 0},
+        entry = dict(id="clang:sample", qualified_name="sample", canonical_signature="bool ()", qualifiers={"static": False, "exception_specification": 0},
                      kind="FunctionDecl", contexts=[], parameters=[], result_type="bool",
                      template_context=[], template_parameters=[], owner={"file": "include/gate.hh"},
                      ownership="definition", source_fingerprint="source", dependency_fingerprint="deps")

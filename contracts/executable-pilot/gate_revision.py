@@ -11,6 +11,18 @@ SIDECAR = Path("include/seastar/core/gate.hh.contracts.hpp")
 PREFIX = b"//@ bind "
 
 
+def _resolve_inventory_item(item, profile):
+    if "variants" in item:
+        profiles = item.get("profiles", {})
+        if set(profiles) != {profile}:
+            raise ValueError("gate binding differs outside the configured profile")
+        variant = profiles[profile]
+        return variant["entry"], variant["profiles"]
+    if set(item.get("profiles", {})) != {profile}:
+        raise ValueError("gate binding differs outside the configured profile")
+    return item["entry"], item["profiles"]
+
+
 def configured_bytes(committed, inventory, *, profile="gnu++23-dev"):
     """Regenerate only the profile data on every committed binding, exactly once."""
     entries = entries_by_id(inventory)
@@ -21,12 +33,13 @@ def configured_bytes(committed, inventory, *, profile="gnu++23-dev"):
             item = entries.pop(previous["id"], None)
             if item is None:
                 raise ValueError("duplicate or absent configured gate target")
-            fixed = dict(binding(item["entry"]), toolchain=inventory["toolchain"]["lock_fingerprint"])
+            entry, profiles = _resolve_inventory_item(item, profile)
+            fixed = dict(binding(entry), toolchain=inventory["toolchain"]["lock_fingerprint"])
             if not isinstance(previous.pop("profiles", None), dict):
                 raise ValueError("missing committed binding profiles")
-            if previous != fixed or set(item["profiles"]) != {profile}:
+            if previous != fixed or set(profiles) != {profile}:
                 raise ValueError("gate binding differs outside the configured profile")
-            payload = dict(fixed, profiles=item["profiles"])
+            payload = dict(fixed, profiles=profiles)
             line = PREFIX + json.dumps(payload, sort_keys=True).encode() + b"\n"
         result.append(line)
     if entries:
