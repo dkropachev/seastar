@@ -166,7 +166,8 @@ void contract_0a696eeb91b43595df7e(type_7319c6c059e10861& self) noexcept;
 //@ ensures transferred_or_scheduled_consumer(self, producer, result)
 //@ ensures progress_conditional_on_fair_scheduler(self, result)
 //@ throws false
-//@ modifies nothing
+//@ modifies producer
+//@ modifies self
 type_f5adc6b74ce20511 contract_0fad18d59bb70bd87193(type_b4a3554864167f50& self, type_f86c9acc09327278 producer, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::experimental::internal::unbuffered::generator_promise_base::run_and_dispose() noexcept
@@ -439,7 +440,8 @@ type_0c6ec2ad4b317140 contract_5603ac9fd26e295bcb9e(type_63115f20b442a6e1& self)
 //@ ensures transferred_or_scheduled_consumer(self, producer, result)
 //@ ensures progress_conditional_on_fair_scheduler(self, result)
 //@ throws false
-//@ modifies nothing
+//@ modifies producer
+//@ modifies self
 type_f5adc6b74ce20511 contract_5be041d90c29ad287564(type_444a41fd1ea51cf5& self, type_f86c9acc09327278 producer, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::experimental::internal::unbuffered::generator::call_awaiter::call_awaiter(seastar::coroutine::experimental::internal::unbuffered::generator<Ref, Value> *) noexcept
@@ -493,6 +495,7 @@ bool contract_76cde2f901e71afb7d96(const type_4e583b9baee3aaa5& self) noexcept;
 //@ ensures progress_conditional_on_fair_scheduler(self, result)
 //@ throws false
 //@ modifies self._value_ptr
+//@ modifies producer
 type_f5adc6b74ce20511 contract_7aab2a14bba8016dda1a(type_ac5daca57d861225& self, type_f86c9acc09327278 producer, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::experimental::internal::buffered::generator_promise_base::generator_promise_base<Container>(const seastar::coroutine::experimental::internal::buffered::generator_promise_base<Container> &)

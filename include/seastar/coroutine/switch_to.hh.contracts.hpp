@@ -22,9 +22,9 @@ struct record_07bf47890c0ee872a251;
 //@ target seastar::coroutine::switch_to::switch_to(seastar::scheduling_group) noexcept
 //@ bind {"canonical_signature": "void (seastar::scheduling_group) noexcept", "id": "clang:064baedaff45a22bd8a1e957646e09d1e86cecfeba986a06ad62d1e6b2d5f7a3", "owner": {"column": 14, "file": "include/seastar/coroutine/switch_to.hh", "line": 60, "offset": 1962}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "166dbd950f5316fc622065a7cd689bbbc12d258a46d59291c88ee97ec386e8c4", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "035ffc4ebc7f3c7e20fba038cdc9786281f8b46debf2f21794afa26e45b7158f"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
+//@ antt on_reactor_shard() -> bool
 //@ antt prev_sg_captured_and_target_stored(self, new_sg) -> bool
-//@ requires on_owner_shard(self)
+//@ requires on_reactor_shard()
 //@ ensures prev_sg_captured_and_target_stored(self, new_sg)
 //@ throws false
 //@ modifies self._prev_sg

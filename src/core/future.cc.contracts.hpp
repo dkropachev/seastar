@@ -139,6 +139,7 @@ void contract_38caa105b6cd590dc111(unsigned int count, type_835175d8e5ed1dc0 fun
 //@ requires promise_unresolved_or_abandoned(self)
 //@ ensures promise_resolved_with_current_exception_or_reported(self)
 //@ throws false
+//@ modifies self._state
 //@ modifies self._task
 void contract_39feee96fd16cd1f5b8a(type_b2f2514559d5e8cd& self) noexcept;
 
@@ -344,7 +345,8 @@ void contract_be8764a83585d99f7cf7(type_daf513646e03455c state) noexcept;
 //@ requires valid_thread_context(self)
 //@ ensures thread_switched_in(self)
 //@ throws false
-//@ modifies nothing
+//@ modifies self._thread
+//@ modifies self
 void contract_d1f115646456e81c27ff(type_4140368358ff8e95& self) noexcept;
 
 //@ target seastar::internal::report_failed_future(const std::__exception_ptr::exception_ptr &) noexcept
@@ -371,9 +373,9 @@ void contract_f83c339b45eecfec0f44(type_f278c8c838ba8d72& self, type_bf4948c9c3d
 //@ target seastar::internal::promise_base::promise_base(seastar::internal::promise_base &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::internal::promise_base &&) noexcept", "id": "clang:fc724d47d2dd9abd35c2ac601c65f6debc5a93fdf7806082b94b225af6aac2cd", "owner": {"column": 15, "file": "src/core/future.cc", "line": 79, "offset": 2989}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "60d47a45577d9cc58026a37a15202213ea48ca41d660735c6873431551ba2feb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
+//@ antt on_owner_shard(x) -> bool
 //@ antt promise_links_transferred_and_source_cleared(self, x) -> bool
-//@ requires on_owner_shard(self)
+//@ requires on_owner_shard(x)
 //@ ensures promise_links_transferred_and_source_cleared(self, x)
 //@ throws false
 //@ modifies self._task

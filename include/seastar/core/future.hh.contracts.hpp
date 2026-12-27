@@ -709,9 +709,9 @@ void contract_0ca0f369ceb6d31d914f(type_f1a053551cb334bc& self);
 //@ target seastar::future::future<T>(seastar::future<T> &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::future<T> &&) noexcept", "id": "clang:119d279c9fa0a5340d4c1c74256962a4f580034ded756bdf2366afbafa401042", "owner": {"column": 5, "file": "include/seastar/core/future.hh", "line": 1582, "offset": 59400}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "60d47a45577d9cc58026a37a15202213ea48ca41d660735c6873431551ba2feb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "ce3da803828b3cbf2d5e6ee1ebf2cf4684c21bdea0af1bc57dc6de1bba538239"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "future<T>", "kind": "ClassTemplate", "name": "future", "usr": "c:@N@seastar@ST>1#T@future"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
+//@ antt on_owner_shard(x) -> bool
 //@ antt future_state_and_promise_link_moved(self, x) -> bool
-//@ requires on_owner_shard(self)
+//@ requires on_owner_shard(x)
 //@ ensures future_state_and_promise_link_moved(self, x)
 //@ throws false
 //@ modifies self
@@ -733,9 +733,9 @@ void contract_121ac919cd3a27c97311(type_0842b31e6bcc2246& self, type_19209b8ac88
 //@ target seastar::promise::promise<T>(seastar::promise<T> &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::promise<T> &&) noexcept", "id": "clang:12db8c01a8d51b3cb60083ffaf46053ef9bcacc6d3042a1068caa2a4df1f67fb", "owner": {"column": 5, "file": "include/seastar/core/future.hh", "line": 1096, "offset": 40572}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "60d47a45577d9cc58026a37a15202213ea48ca41d660735c6873431551ba2feb", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "ce3da803828b3cbf2d5e6ee1ebf2cf4684c21bdea0af1bc57dc6de1bba538239"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "promise<T>", "kind": "ClassTemplate", "name": "promise", "usr": "c:@N@seastar@ST>1#T@promise"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
+//@ antt on_owner_shard(x) -> bool
 //@ antt promise_and_local_state_moved(self, x) -> bool
-//@ requires on_owner_shard(self)
+//@ requires on_owner_shard(x)
 //@ ensures promise_and_local_state_moved(self, x)
 //@ throws false
 //@ modifies self
@@ -878,6 +878,7 @@ void contract_1e12da8035f93f1fafda(type_9de1a32208e5412c& self, type_a0a0bb67e45
 //@ requires promise_unresolved_or_abandoned(self)
 //@ ensures exception_stored_and_ready_or_reported(self, val)
 //@ throws false
+//@ modifies self._state
 //@ modifies self._task
 //@ modifies val
 void contract_1eee714d75d9be6ac3c9(type_b2f2514559d5e8cd& self, type_dc1ed78c45d9add3 val) noexcept;
@@ -979,6 +980,7 @@ type_0a56931c44ec3325 contract_238c67c4a206f84b7bc0(type_3476de36117c63f9 state)
 //@ requires promise_unresolved_or_abandoned(self)
 //@ ensures exception_stored_and_ready_or_reported(self, ex)
 //@ throws false
+//@ modifies self._state
 //@ modifies self._task
 //@ modifies ex
 void contract_27b856bf306fd990cda6(type_b2f2514559d5e8cd& self, type_016c9a098ab4a75d ex) noexcept;
@@ -1073,6 +1075,7 @@ type_60d073d815a2067b contract_33801dac4668fe5f0be3(type_9bb6f669438c3cd5& self)
 //@ requires promise_unresolved_or_abandoned(self)
 //@ ensures exception_stored_and_ready_or_reported(self, ex)
 //@ throws false
+//@ modifies self._state
 //@ modifies self._task
 void contract_33f07b669391f22ffc74(type_b2f2514559d5e8cd& self, type_d685256372b2927f ex) noexcept;
 
@@ -1412,6 +1415,7 @@ void contract_5a6032fdec2fdc47504e(type_9bb6f669438c3cd5& self, type_bbe3dd22952
 //@ requires promise_unresolved_or_abandoned(self)
 //@ ensures exception_stored_and_ready_or_reported(self, e)
 //@ throws false
+//@ modifies self._state
 //@ modifies self._task
 //@ modifies e
 void contract_5bd6ab9d52b740f3c985(type_b2f2514559d5e8cd& self, type_ccd95216386c913e e) noexcept;
@@ -2172,6 +2176,7 @@ void contract_9699675200d366e50acf(type_2a3be5b8dc6a9eef& self) noexcept;
 //@ requires promise_unresolved_or_abandoned(self)
 //@ ensures exception_stored_and_ready_or_reported(self, state)
 //@ throws false
+//@ modifies self._state
 //@ modifies self._task
 //@ modifies state._u
 void contract_97608132732a2306c8b6(type_b2f2514559d5e8cd& self, type_3476de36117c63f9 state) noexcept;

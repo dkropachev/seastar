@@ -108,10 +108,10 @@ bool contract_4f6b939f59dd466c860c(const type_3d41b6ea678325e9& self);
 //@ target seastar::coroutine::all::all<Futures...>(type-parameter-1-0 &&...)
 //@ bind {"canonical_signature": "void (type-parameter-1-0 &&...)", "id": "clang:51286b2c7fa3ffbe2527cc40158fd7c3b4c576b42cca9247a7be852ae0c17591", "owner": {"column": 14, "file": "include/seastar/coroutine/all.hh", "line": 203, "offset": 8732}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "650efc4d154bcc13a5ed0a8b9955ead6b991d83b17445b20f28928180b0d28af", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2f76517d3d2d521a6478c53c23ab23c2b7681d9404c580ea1e2f3a62d489a553"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "SizeOfPackExpr", "type": "unsigned long"}, {"children": [{"children": [], "kind": "IntegerLiteral", "literal": ["0"], "type": "int"}], "kind": "UnexposedExpr", "type": "unsigned long"}], "kind": "BinaryOperator", "spelling": ">", "type": "bool"}], "kind": "ParenExpr", "type": "bool"}, "kind": "expression"}], "display_name": "all<Futures>", "kind": "ClassTemplate", "name": "all", "usr": "c:@N@seastar@N@coroutine@ST>1#pT@all"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/coroutine/all.hh", "line": 201, "offset": 8606}, "end": {"column": 31, "file": "include/seastar/coroutine/all.hh", "line": 201, "offset": 8622}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
+//@ antt on_reactor_shard() -> bool
 //@ antt callback_safety_contract(funcs) -> bool
 //@ antt all_futures_launched(self, funcs) -> bool
-//@ requires on_owner_shard(self)
+//@ requires on_reactor_shard()
 //@ requires callback_safety_contract(funcs)
 //@ ensures all_futures_launched(self, funcs)
 //@ throws false
@@ -141,9 +141,9 @@ void contract_7d3208003d4ccb48c532(type_3d41b6ea678325e9& self, type_8e4b7f04d2c
 //@ bind {"canonical_signature": "auto (std::integer_sequence<unsigned long, value-parameter-1-0...>) const", "id": "clang:7e4fb5686648b88264be2bfca033b50c7bac69050652e2d423a038be9380402f", "owner": {"column": 20, "file": "include/seastar/coroutine/all.hh", "line": 182, "offset": 7816}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "650efc4d154bcc13a5ed0a8b9955ead6b991d83b17445b20f28928180b0d28af", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2f76517d3d2d521a6478c53c23ab23c2b7681d9404c580ea1e2f3a62d489a553"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "SizeOfPackExpr", "type": "unsigned long"}, {"children": [{"children": [], "kind": "IntegerLiteral", "literal": ["0"], "type": "int"}], "kind": "UnexposedExpr", "type": "unsigned long"}], "kind": "BinaryOperator", "spelling": ">", "type": "bool"}], "kind": "ParenExpr", "type": "bool"}, "kind": "expression"}], "display_name": "all<Futures>", "kind": "ClassTemplate", "name": "all", "usr": "c:@N@seastar@N@coroutine@ST>1#pT@all"}], "template_parameters": [{"extent": {"begin": {"column": 25, "file": "include/seastar/coroutine/all.hh", "line": 182, "offset": 7821}, "end": {"column": 38, "file": "include/seastar/coroutine/all.hh", "line": 182, "offset": 7834}}, "kind": "NonTypeTemplateParameter", "name": "Idx"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt all_non_void_futures_succeeded(self) -> bool
-//@ antt non_void_values_extracted(self, result) -> bool
+//@ antt non_void_values_extracted_and_captured_futures_consumed(self, result) -> bool
 //@ requires all_non_void_futures_succeeded(self)
-//@ ensures non_void_values_extracted(self, result)
+//@ ensures non_void_values_extracted_and_captured_futures_consumed(self, result)
 //@ throws false
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_7e4fb5686648b88264be(const type_3fbbec0899cb6043& self, type_e2d674099f3499c2 arg0);

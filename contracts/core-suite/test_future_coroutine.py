@@ -674,6 +674,195 @@ class FutureCoroutineSidecarCompletenessTests(unittest.TestCase):
                 }
             self.assertIn(cid, ids_by_sidecar[sc_rel], f"{cid} missing from {sc_rel}")
 
+    @staticmethod
+    def _is_constructor_target(target_name: str) -> bool:
+        head = target_name.split("(", 1)[0]
+        parts = head.split("::")
+        if len(parts) < 2:
+            return False
+        cls_name = parts[-2].split("<", 1)[0]
+        mem_name = parts[-1].split("<", 1)[0]
+        return bool(cls_name) and cls_name == mem_name
+
+    @staticmethod
+    def _is_destructor_target(target_name: str) -> bool:
+        head = target_name.split("(", 1)[0]
+        parts = head.split("::")
+        return len(parts) >= 2 and parts[-1].startswith("~")
+
+    @classmethod
+    def _check_block_hygiene(
+        cls,
+        target_name: str,
+        bind_payload: dict,
+        annotations: list[str],
+    ) -> list[str]:
+        """Return hygiene violations for a single sidecar function contract block."""
+        violations: list[str] = []
+        placeholder_re = re.compile(
+            r"(?:^|[^a-zA-Z0-9])(?:todo|placeholder|tbd|stub|fixme)(?:$|[^a-zA-Z0-9]|_)"
+            r"|\b(?:contract_holds|valid_call|postcondition_holds|pending_contract)\b",
+            re.IGNORECASE,
+        )
+        exspec = bind_payload.get("qualifiers", {}).get("exception_specification")
+        unconditional_noexcept = exspec in (1, 4, 9)
+        is_dtor = cls._is_destructor_target(target_name)
+        is_ctor = cls._is_constructor_target(target_name)
+
+        for text in annotations:
+            kind, _, body = text.partition(" ")
+            body = body.strip()
+            if kind in ("requires", "ensures", "throws", "modifies", "antt"):
+                if placeholder_re.search(body):
+                    violations.append(f"placeholder predicate in '{text}'")
+            if kind == "throws" and (is_dtor or unconditional_noexcept):
+                if body != "false":
+                    violations.append(
+                        f"destructor/unconditional-noexcept target declares 'throws {body}' instead of 'throws false'"
+                    )
+            if kind == "requires" and is_ctor:
+                if re.search(r"\bself\b", body):
+                    violations.append(
+                        f"constructor requires references uninitialized 'self': '{text}'"
+                    )
+        return violations
+
+    def test_sidecar_hygiene_and_footprint_invariants(self):
+        checked_targets = 0
+        ctor_count = 0
+        dtor_count = 0
+        noexcept_count = 0
+        by_id: dict[str, tuple[str, list[str]]] = {}
+        all_violations: list[str] = []
+
+        for sc_rel, _, _ in FUTURE_CORO_SIDECARS:
+            for blk in blocks(SOURCE_ROOT / sc_rel):
+                anns = [a["text"] for a in blk["annotations"]]
+                tgts = [a[len("target "):] for a in anns if a.startswith("target ")]
+                binds = [json.loads(a[len("bind "):]) for a in anns if a.startswith("bind ")]
+                if not tgts or not binds:
+                    continue
+                target_name = tgts[0]
+                bind_payload = binds[0]
+                checked_targets += 1
+                by_id[bind_payload["id"]] = (target_name, anns)
+                if self._is_constructor_target(target_name):
+                    ctor_count += 1
+                if self._is_destructor_target(target_name):
+                    dtor_count += 1
+                if bind_payload.get("qualifiers", {}).get("exception_specification") in (1, 4, 9):
+                    noexcept_count += 1
+                for v in self._check_block_hygiene(target_name, bind_payload, anns):
+                    all_violations.append(f"{sc_rel} ({target_name}): {v}")
+
+        self.assertEqual(checked_targets, 479)
+        self.assertGreaterEqual(ctor_count, 100)
+        self.assertGreaterEqual(dtor_count, 10)
+        self.assertGreaterEqual(noexcept_count, 300)
+        self.assertEqual(all_violations, [], f"Sidecar hygiene violations:\n" + "\n".join(all_violations))
+
+        # Regression invariants for Review Cycle 1 footprint & constructor fixes:
+        # 1. Move constructors constrain `x`, not uninitialized `self`;
+        #    non-move constructors with shard context use 0-arg `on_reactor_shard()`.
+        for move_ctor_id in (
+            "clang:119d279c9fa0a5340d4c1c74256962a4f580034ded756bdf2366afbafa401042",
+            "clang:12db8c01a8d51b3cb60083ffaf46053ef9bcacc6d3042a1068caa2a4df1f67fb",
+            "clang:fc724d47d2dd9abd35c2ac601c65f6debc5a93fdf7806082b94b225af6aac2cd",
+        ):
+            _, anns = by_id[move_ctor_id]
+            self.assertIn("requires on_owner_shard(x)", anns, move_ctor_id)
+
+        for shard_ctor_id in (
+            "clang:51286b2c7fa3ffbe2527cc40158fd7c3b4c576b42cca9247a7be852ae0c17591",
+            "clang:064baedaff45a22bd8a1e957646e09d1e86cecfeba986a06ad62d1e6b2d5f7a3",
+        ):
+            _, anns = by_id[shard_ctor_id]
+            self.assertIn("requires on_reactor_shard()", anns, shard_ctor_id)
+
+        # 2. All 6 promise_base::set_exception* / set_to_current_exception targets declare modifies self._state.
+        for set_exc_id in (
+            "clang:1eee714d75d9be6ac3c9de98dcb99b0ef8f423338b546fd596d0b8e853b35cfc",
+            "clang:27b856bf306fd990cda67011420f33b150bcfd0b4dd963e3b038ba469b6bd66c",
+            "clang:33f07b669391f22ffc74105f98329de6aa96cd41598e6cc905f3ac230db4039f",
+            "clang:5bd6ab9d52b740f3c98577de5d8d36e3f5d30734b12d7f8edff4513fff86ae0e",
+            "clang:97608132732a2306c8b6d6d802e63ccbb8dbbbea0d7cdf9eb495223963e0d9fd",
+            "clang:39feee96fd16cd1f5b8a1a4975430a0c8c706e3ecc2c67417b8d6a1758a2d395",
+        ):
+            _, anns = by_id[set_exc_id]
+            self.assertIn("modifies self._state", anns, set_exc_id)
+
+        # 3. Iterator-range when_all targets declare modifies begin.
+        for iter_wa_id in (
+            "clang:2ab30564961631a9f1b46c73d22d68ae0896f7ceb3194f1cdf7359cdbecd7682",
+            "clang:32903be17dcf8c5a0a063f2ea09e29a8cbcdada69f8fe831a4494a2ac1eed81b",
+            "clang:b7084b01fdb4388d50b72d02423a97f12d08706448dc4c3a2dab28e8df74c579",
+        ):
+            _, anns = by_id[iter_wa_id]
+            self.assertIn("modifies begin", anns, iter_wa_id)
+
+        # 4. Mutating helper/awaiter/task targets declare their mutated footprints (not `modifies nothing`).
+        expected_modifies = {
+            "clang:67f5e78617e9621aee20d64b1aae1e34e1a45ddf0bff778ac569cb8aa089d7f1": (
+                "modifies future",
+                "modifies continuation",
+                "modifies wasb",
+            ),
+            "clang:3510113ace6d9182b8252527b1f2a473904dc4489541fd3d6e5d782d37cc51aa": (
+                "modifies self._continuation",
+                "modifies self",
+            ),
+            "clang:0fad18d59bb70bd87193eb8f91a98a9de0805c34110cbb453e53df400b34f979": (
+                "modifies producer",
+                "modifies self",
+            ),
+            "clang:5be041d90c29ad287564f827a57aa0788eb120e3d8e2be9a10da8fb83739904d": (
+                "modifies producer",
+                "modifies self",
+            ),
+            "clang:7aab2a14bba8016dda1ad14b85cdf83b6e00cc4699de7c48dcd08bce5518f0aa": (
+                "modifies self._value_ptr",
+                "modifies producer",
+            ),
+            "clang:d1f115646456e81c27ff9cec2d1a2ecc863d4ecdb3548e861932a990b8828caf": (
+                "modifies self._thread",
+                "modifies self",
+            ),
+        }
+        for cid, req_mods in expected_modifies.items():
+            _, anns = by_id[cid]
+            self.assertNotIn("modifies nothing", anns, cid)
+            for mod_clause in req_mods:
+                self.assertIn(mod_clause, anns, cid)
+
+        # Negative controls: verify the hygiene checker fails closed on each forbidden pattern.
+        bad_ctor = self._check_block_hygiene(
+            "seastar::future::future<T>(seastar::future<T> &&) noexcept",
+            {"qualifiers": {"exception_specification": 4}},
+            ["requires on_owner_shard(self)", "throws false"],
+        )
+        self.assertTrue(any("uninitialized 'self'" in v for v in bad_ctor), bad_ctor)
+
+        bad_noexcept = self._check_block_hygiene(
+            "seastar::future::available() noexcept",
+            {"qualifiers": {"exception_specification": 4}},
+            ["requires true", "throws true"],
+        )
+        self.assertTrue(any("throws true" in v for v in bad_noexcept), bad_noexcept)
+
+        bad_dtor = self._check_block_hygiene(
+            "seastar::future::~future<T>()",
+            {"qualifiers": {"exception_specification": 0}},
+            ["requires true", "throws true"],
+        )
+        self.assertTrue(any("throws true" in v for v in bad_dtor), bad_dtor)
+
+        bad_placeholder = self._check_block_hygiene(
+            "seastar::future::get()",
+            {"qualifiers": {"exception_specification": 0}},
+            ["requires valid_call(self)", "ensures todo_result(result)", "throws true"],
+        )
+        self.assertEqual(len(bad_placeholder), 2, bad_placeholder)
+
 
 # ---------------------------------------------------------------------------
 # Suite 2: Positive & fail-closed negative controls on future/promise/coroutine safety
