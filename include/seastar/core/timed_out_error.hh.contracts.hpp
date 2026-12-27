@@ -18,9 +18,9 @@ struct record_37926083e00b2ec3b509;
 //@ bind {"canonical_signature": "seastar::timed_out_error ()", "id": "clang:9bc57a4395b008cfde10a1e781244ebe30eba5b4eac82364961421144c5873a2", "owner": {"column": 17, "file": "include/seastar/core/timed_out_error.hh", "line": 38, "offset": 1068}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "a7d5434a2014e6e33e7aacb7d37170c811f59b259cae644fa7a2b2f44f8fdc48", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "874cbf4f3b1bda8a83169ac36d2403ec6cd8c080fff8392c6e0130ea3560b58a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt default_timeout_exception_fa_timeout_produced(result) -> bool
+//@ antt timer_clock_reading_consistent(result) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures default_timeout_exception_fa_timeout_produced(result)
+//@ ensures timer_clock_reading_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_e651e795c33577a9 contract_9bc57a4395b008cfde10();

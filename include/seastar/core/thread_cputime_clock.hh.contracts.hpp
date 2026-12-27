@@ -12,10 +12,10 @@ struct record_f3ede4947069385a5ca8;
 //@ status ready
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt thread_cputime_clock_now_snapshot(result) -> bool
+//@ antt timer_clock_reading_consistent(result) -> bool
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures thread_cputime_clock_now_snapshot(result)
+//@ ensures timer_clock_reading_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_e073c602c13dfb19 contract_289442f838149f526845();

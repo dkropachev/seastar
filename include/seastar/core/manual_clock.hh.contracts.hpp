@@ -17,10 +17,10 @@ struct record_4b74bd5d8f25df4b413a;
 //@ status ready
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt manual_clock_now_snapshot(result) -> bool
+//@ antt timer_clock_reading_consistent(result) -> bool
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures manual_clock_now_snapshot(result)
+//@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies nothing
 type_e073c602c13dfb19 contract_5550012403529ba97f48() noexcept;
@@ -28,10 +28,9 @@ type_e073c602c13dfb19 contract_5550012403529ba97f48() noexcept;
 //@ target seastar::manual_clock::manual_clock() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:b6a526147acd036be2bd81d8219ba65758d840c2cf15eddaa1e608ca16cbb975", "owner": {"column": 5, "file": "include/seastar/core/manual_clock.hh", "line": 41, "offset": 1213}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "6e1881c59c45f80524143a8383e3928424fa2a8853a480ae94976f10c9cbd45a", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "96a474c5594f94b500e71ee10390704dde953f0a8cca503057f28ced734ac70c"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt cpu_memory_ordering_219() -> bool
-//@ antt manual_clock_wheel_slot_unarmed(self) -> bool
-//@ requires cpu_memory_ordering_219()
-//@ ensures manual_clock_wheel_slot_unarmed(self)
+//@ antt timer_wheel_initialized(self) -> bool
+//@ requires true
+//@ ensures timer_wheel_initialized(self)
 //@ throws false
 //@ modifies self
 void contract_b6a526147acd036be2bd(type_c51495e089f94dcf& self) noexcept;

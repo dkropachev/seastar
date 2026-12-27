@@ -9,10 +9,10 @@ struct type_d0b0145368f9bc3a;
 //@ status ready
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt callback_contract_217(handler) -> bool
-//@ antt signal_handle_signal_dispatched(signo, handler, once) -> bool
+//@ antt signal_dispatch_table_valid(signo) -> bool
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires callback_contract_217(handler)
-//@ ensures signal_handle_signal_dispatched(signo, handler, once)
+//@ ensures signal_dispatch_table_valid(signo)
 //@ throws true
 //@ modifies handler
 void contract_e3645a29506b35b6a5f0(int signo, type_d0b0145368f9bc3a handler, bool once);

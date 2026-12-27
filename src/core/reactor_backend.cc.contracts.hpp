@@ -452,11 +452,11 @@ struct record_bb0105c57bc0052f7af0;
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_signal_received_dispatched(self, signo, siginfo, ignore) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_signal_received_dispatched(self, signo, siginfo, ignore)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies siginfo
@@ -466,20 +466,20 @@ void contract_018c56a692fe389fe78c(type_c141f34497b5dd6c& self, int signo, type_
 //@ target seastar::reactor_backend_uring_base::accept_completion_base::socklen_ptr()
 //@ bind {"canonical_signature": "unsigned int *()", "id": "clang:02022f013d695d1f87ea03c1b87e04b3513f4cb2cf3bbf92b40ab15ab43aaa7c", "owner": {"column": 20, "file": "src/core/reactor_backend.cc", "line": 1564, "offset": 53996}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt accept_completion_base_socklen_ptr_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures accept_completion_base_socklen_ptr_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
-//@ modifies self
+//@ modifies nothing
 type_177e66e690eb0f35 contract_02022f013d695d1f87ea(type_272d1998b0a80d30& self);
 
 //@ target seastar::aio_storage_context::iocb_pool::iocb_pool()
 //@ bind {"canonical_signature": "void ()", "id": "clang:05d2c4653fd91a079e6e8a56ff9a8e4b67135ba34b00ed2d746209f68f559e26", "owner": {"column": 33, "file": "src/core/reactor_backend.cc", "line": 129, "offset": 4048}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt iocb_pool_kernel_backend_configured(self) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures iocb_pool_kernel_backend_configured(self)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_05d2c4653fd91a079e6e(type_ee82ebc34f1233e3& self);
@@ -487,9 +487,9 @@ void contract_05d2c4653fd91a079e6e(type_ee82ebc34f1233e3& self);
 //@ target seastar::task_quota_aio_completion::task_quota_aio_completion(seastar::file_desc &)
 //@ bind {"canonical_signature": "void (seastar::file_desc &)", "id": "clang:07a082619eecdc4df9bb3c804ccc824ebfd3bfea14396292bd09d9330ed349ec", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 490, "offset": 16361}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt task_quota_aio_completion_kernel_backend_configured(self, fd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures task_quota_aio_completion_kernel_backend_configured(self, fd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -498,9 +498,9 @@ void contract_07a082619eecdc4df9bb(type_cfcf69fb59fff5e7& self, type_05bf07cce4e
 //@ target seastar::uring::compute_assignments::(lambda at src/core/reactor_backend.cc:2320:31)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "std::vector<unsigned int> (unsigned int) const", "id": "clang:0a3f6e67f05ff5b828e1cac4481d09b008c1d1abdf33674e6e9781afecfccbed", "owner": {"column": 31, "file": "src/core/reactor_backend.cc", "line": 2320, "offset": 83040}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt compute_assignments_op_produced(self, shard, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures compute_assignments_op_produced(self, shard, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_df2f64a6a51c00a6 contract_0a3f6e67f05ff5b828e1(const type_8c9a53abb2b49ca8& self, unsigned int shard);
@@ -511,11 +511,11 @@ type_df2f64a6a51c00a6 contract_0a3f6e67f05ff5b828e1(const type_8c9a53abb2b49ca8&
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt preempt_io_context_start_tick_applied(self) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures preempt_io_context_start_tick_applied(self)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_0ae3637bd5338dd0ea25(type_bae92c7bd4e1f8ed& self);
@@ -523,9 +523,9 @@ void contract_0ae3637bd5338dd0ea25(type_bae92c7bd4e1f8ed& self);
 //@ target seastar::uring::try_create_asymmetric_uring(const std::variant<std::monostate, int, io_uring> &, bool)
 //@ bind {"canonical_signature": "std::optional<io_uring> (const std::variant<std::monostate, int, io_uring> &, bool)", "id": "clang:0d128137438eb5a3604071f2f2826d29ac91b25a60bc251dfba3f447d59fe532", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 2185, "offset": 78224}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt uring_try_create_asymmetric_uring_constructed(variant, throw_on_error, result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires true
-//@ ensures uring_try_create_asymmetric_uring_constructed(variant, throw_on_error, result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_618bac18e9366d98 contract_0d128137438eb5a36040(type_56d5ddf9276a614d variant, bool throw_on_error);
@@ -534,9 +534,9 @@ type_618bac18e9366d98 contract_0d128137438eb5a36040(type_56d5ddf9276a614d varian
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:0e28fa506898c26ff3a38c47494d882c6cf525de29c02bbcad2abcd64e30a4bc", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 2107, "offset": 75582}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt try_create_asymmetric_uring_op_effected(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures try_create_asymmetric_uring_op_effected(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies nothing
 void contract_0e28fa506898c26ff3a3(const type_3b5f6c549c7b6040& self) noexcept;
@@ -546,10 +546,10 @@ void contract_0e28fa506898c26ff3a3(const type_3b5f6c549c7b6040& self) noexcept;
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_readable_io_read_future(self, fd, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_readable_io_read_future(self, fd, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -559,9 +559,9 @@ type_985ccee9f848aaa0 contract_0e41b0fddf9d22d92a95(type_f3ab21023c883a82& self,
 //@ bind {"canonical_signature": "bool ()", "id": "clang:0e6c13d28dbd0b437be7add93d5a173a1c169c56d570a8c7e9b283a39f87eae7", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1752, "offset": 60499}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_kernel_submit_progressed(self) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures result == reactor_backend_uring_base_kernel_submit_progressed(self)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_0e6c13d28dbd0b437be7(type_e01c80310bf91c72& self);
@@ -570,9 +570,9 @@ bool contract_0e6c13d28dbd0b437be7(type_e01c80310bf91c72& self);
 //@ bind {"canonical_signature": "io_uring_sqe *()", "id": "clang:0e8ff59fd28bb667847e5695b5771285d7acfaf36da8847870d00df09b5fd870", "owner": {"column": 21, "file": "src/core/reactor_backend.cc", "line": 1511, "offset": 52155}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_try_get_sqe_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_uring_base_try_get_sqe_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_0f1bebfe0059c434 contract_0e8ff59fd28bb667847e(type_e01c80310bf91c72& self);
@@ -582,10 +582,10 @@ type_0f1bebfe0059c434 contract_0e8ff59fd28bb667847e(type_e01c80310bf91c72& self)
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_connect_startup_future(self, fd, sa, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_connect_startup_future(self, fd, sa, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -595,9 +595,9 @@ type_985ccee9f848aaa0 contract_10ab566761ccdb441950(type_c141f34497b5dd6c& self,
 //@ target seastar::reactor_backend_asymmetric_uring::writev(seastar::pollable_fd_state &, std::span<iovec>)
 //@ bind {"canonical_signature": "seastar::future<unsigned long> (seastar::pollable_fd_state &, std::span<iovec>)", "id": "clang:120d2a09f5f81eb38d7de6d72b18593f4c905ffb9bccd71438a506904d3c18c5", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 2547, "offset": 93887}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_asymmetric_u_writev_io_write_future(self, fd, iovs, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_asymmetric_u_writev_io_write_future(self, fd, iovs, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -609,11 +609,11 @@ type_85e298c11cea490f contract_120d2a09f5f81eb38d7d(type_34260b4775114673& self,
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_signal_received_dispatched(self, signo, siginfo, ignore) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_signal_received_dispatched(self, signo, siginfo, ignore)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies siginfo
@@ -624,9 +624,9 @@ void contract_121d8e5223e7593d6325(type_f3ab21023c883a82& self, int signo, type_
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:1383818a74f2772b996e3b73bc6441c25dd20c452080d9aec809b48753fad1a8", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1916, "offset": 67542}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt recvmsg_completion_complete_dispatched(self, bytes) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures recvmsg_completion_complete_dispatched(self, bytes)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_1383818a74f2772b996e(type_cf01a978a4faef6f& self, type_1ccd4ff48d738a8a bytes) noexcept;
@@ -636,10 +636,10 @@ void contract_1383818a74f2772b996e(type_cf01a978a4faef6f& self, type_1ccd4ff48d7
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_poll_rdhup_async_future(self, fd, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_poll_rdhup_async_future(self, fd, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -650,10 +650,10 @@ type_985ccee9f848aaa0 contract_1396d9e1fa7579ee9be4(type_c141f34497b5dd6c& self,
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt accept_completion_complete_dispatched(self, fd) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures accept_completion_complete_dispatched(self, fd)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_13f6cb5c2f06f87296ce(type_9fa1a0acd0bd94ff& self, type_1ccd4ff48d738a8a fd) noexcept;
@@ -662,9 +662,9 @@ void contract_13f6cb5c2f06f87296ce(type_9fa1a0acd0bd94ff& self, type_1ccd4ff48d7
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:1536cba769b728596ad41435671fa82e323960931c1e7419295a38143c641d06", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 2490, "offset": 90789}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt accept_completion_complete_dispatched(self, fd) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures accept_completion_complete_dispatched(self, fd)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_1536cba769b728596ad4(type_0c2d6e7c6e7f2ea2& self, type_1ccd4ff48d738a8a fd) noexcept;
@@ -672,9 +672,9 @@ void contract_1536cba769b728596ad4(type_0c2d6e7c6e7f2ea2& self, type_1ccd4ff48d7
 //@ target seastar::uring::try_create_base_asymmetric_uring::(lambda at src/core/reactor_backend.cc:2142:24)::operator()(type-parameter-0-0) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:1594743679f66f7624be2a478d288f6ae1d023186a5a78c880b695cfab116bd0", "owner": {"column": 24, "file": "src/core/reactor_backend.cc", "line": 2142, "offset": 76912}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt try_create_base_asymmetric_u_op_produced(self, arg0_exception, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures try_create_base_asymmetric_u_op_produced(self, arg0_exception, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_1594743679f66f7624be(const type_90c8c4f17799a78c& self, type_929260ad9b9ea9fe arg0_exception);
@@ -683,9 +683,9 @@ type_929260ad9b9ea9fe contract_1594743679f66f7624be(const type_90c8c4f17799a78c&
 //@ bind {"canonical_signature": "timespec *() const", "id": "clang:159631ac18da71a71a89dfdf6d6bf970a8d298049dd0a27c15211e14d05344cc", "owner": {"column": 23, "file": "src/core/reactor_backend.cc", "line": 581, "offset": 19326}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt await_events_op_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures await_events_op_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies nothing
 type_c15c5dc828442329 contract_159631ac18da71a71a89(const type_c8018c49458097c1& self);
@@ -695,10 +695,10 @@ type_c15c5dc828442329 contract_159631ac18da71a71a89(const type_c8018c49458097c1&
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_reap_completions_progressed(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == aio_storage_context_reap_completions_progressed(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_159bac64c0127024c82a(type_a6a687016202432f& self);
@@ -708,10 +708,10 @@ bool contract_159bac64c0127024c82a(type_a6a687016202432f& self);
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_detach_removed(self, fd) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_detach_removed(self, fd)
+//@ ensures epoll_ring_invariant(self)
 //@ throws false
 //@ modifies self
 //@ modifies fd
@@ -721,9 +721,9 @@ void contract_16840de380f23ed49bb4(type_c141f34497b5dd6c& self, type_705a4c6dc97
 //@ bind {"canonical_signature": "bool ()", "id": "clang:17c666e01e99dde0c4048ba42c23f7147e130ec5aa1d3f1cb63ae92abc48a3d6", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 1334, "offset": 45107}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_detect_asymmetric_io_uri_satisfied() -> bool
+//@ antt uring_cqes_pending() -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures result == reactor_backend_detect_asymmetric_io_uri_satisfied()
+//@ ensures result == uring_cqes_pending()
 //@ throws true
 //@ modifies nothing
 bool contract_17c666e01e99dde0c404();
@@ -732,9 +732,9 @@ bool contract_17c666e01e99dde0c404();
 //@ bind {"canonical_signature": "void (seastar::file_desc &)", "id": "clang:19eff10cc090f69bd0fc8436539f3e0f359347897db70f61242592337f28e0ab", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1465, "offset": 50261}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt recurring_eventfd_or_timerfd_kernel_backend_configured(self, fd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_signal_timer_syscall_219()
-//@ ensures recurring_eventfd_or_timerfd_kernel_backend_configured(self, fd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -743,9 +743,9 @@ void contract_19eff10cc090f69bd0fc(type_7a3fadd18ec7fbed& self, type_05bf07cce4e
 //@ target seastar::uring::compute_assignments::(lambda at src/core/reactor_backend.cc:2274:32)::operator()::(lambda at src/core/reactor_backend.cc:2279:13)::operator()(unsigned int, unsigned int) const
 //@ bind {"canonical_signature": "bool (unsigned int, unsigned int) const", "id": "clang:19f87ab80a81598900713f7de4711ca44b8be817c6c04e43ed79673a86e0cbe9", "owner": {"column": 13, "file": "src/core/reactor_backend.cc", "line": 2279, "offset": 81637}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt compute_assignments_op_satisfied(self, a, b) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires true
-//@ ensures result == compute_assignments_op_satisfied(self, a, b)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_19f87ab80a8159890071(const type_6eb0f089c3a14845& self, unsigned int a, unsigned int b);
@@ -755,10 +755,10 @@ bool contract_19f87ab80a8159890071(const type_6eb0f089c3a14845& self, unsigned i
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_reap_kernel_comple_progressed(self) -> bool
+//@ antt epoll_events_pending(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_epoll_reap_kernel_comple_progressed(self)
+//@ ensures result == epoll_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_1abb837ad7bc63c61efb(type_c141f34497b5dd6c& self);
@@ -766,9 +766,9 @@ bool contract_1abb837ad7bc63c61efb(type_c141f34497b5dd6c& self);
 //@ target seastar::epoll_pollable_fd_state::complete_with(int)
 //@ bind {"canonical_signature": "void (int)", "id": "clang:1be9423b4f9f444ab2513a7240d7efc744b0df66a77a929585f9b0795c19aad8", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1047, "offset": 36062}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt epoll_pollable_fd_state_complete_with_dispatched(self, event) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures epoll_pollable_fd_state_complete_with_dispatched(self, event)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_1be9423b4f9f444ab251(type_e439d541d83ef092& self, int event);
@@ -776,10 +776,9 @@ void contract_1be9423b4f9f444ab251(type_e439d541d83ef092& self, int event);
 //@ target seastar::reactor_backend_asymmetric_uring::get_backend_name() const
 //@ bind {"canonical_signature": "std::basic_string_view<char> () const", "id": "clang:1c1d8aa0827b7e8638ff3614e3c2e98a1c664d6ddfc6b5ca12cc2fd8f2df0347", "owner": {"column": 30, "file": "src/core/reactor_backend.cc", "line": 2481, "offset": 90383}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_asymmetric_u_get_backend_snapshot(self, result) -> bool
-//@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_asymmetric_u_get_backend_snapshot(self, result)
+//@ antt backend_selector_consistent(self, result) -> bool
+//@ requires true
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_944a8c1d9b091ec2 contract_1c1d8aa0827b7e8638ff(const type_34260b4775114673& self);
@@ -787,9 +786,9 @@ type_944a8c1d9b091ec2 contract_1c1d8aa0827b7e8638ff(const type_34260b4775114673&
 //@ target seastar::uring::compute_assignments::(lambda at src/core/reactor_backend.cc:2307:31)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "std::vector<unsigned int> (unsigned int) const", "id": "clang:1d56c958b9e7dc2b79017f79bb09cc127193382c3f756d278b57241c7d832b37", "owner": {"column": 31, "file": "src/core/reactor_backend.cc", "line": 2307, "offset": 82603}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt compute_assignments_op_produced(self, shard, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures compute_assignments_op_produced(self, shard, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_df2f64a6a51c00a6 contract_1d56c958b9e7dc2b7901(const type_4b77c6434da6bbda& self, unsigned int shard);
@@ -798,9 +797,9 @@ type_df2f64a6a51c00a6 contract_1d56c958b9e7dc2b7901(const type_4b77c6434da6bbda&
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:1dffcea826e5ca890918fd9f95ec2c3f529490fee52d5f6cdb3b61f694eca8fa", "owner": {"column": 19, "file": "src/core/reactor_backend.cc", "line": 145, "offset": 4668}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt aio_storage_context_op_async_future(self, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures aio_storage_context_op_async_future(self, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_1dffcea826e5ca890918(const type_2495ad05b2480034& self);
@@ -808,10 +807,9 @@ type_985ccee9f848aaa0 contract_1dffcea826e5ca890918(const type_2495ad05b2480034&
 //@ target seastar::aio_pollable_fd_state::get_desc(int)
 //@ bind {"canonical_signature": "seastar::pollable_fd_state_completion *(int)", "id": "clang:1e051bb6350c583b9daf3c2004e58d3416592e43bf5c5d1b59dd5aa6d9f5e189", "owner": {"column": 35, "file": "src/core/reactor_backend.cc", "line": 688, "offset": 23042}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt aio_pollable_fd_state_get_desc_handle_ref(self, events, result) -> bool
-//@ requires kernel_linux_aio_syscall_219()
-//@ ensures aio_pollable_fd_state_get_desc_handle_ref(self, events, result)
+//@ antt backend_completion_bound(self, result) -> bool
+//@ requires true
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_0947c0e21b7fd017 contract_1e051bb6350c583b9daf(type_af5c92f6816fe9f9& self, int events);
@@ -819,9 +817,9 @@ type_0947c0e21b7fd017 contract_1e051bb6350c583b9daf(type_af5c92f6816fe9f9& self,
 //@ target seastar::reactor_backend_uring_base::submit_request(std::unique_ptr<type-parameter-0-0, std::default_delete<type-parameter-0-0>>, seastar::internal::io_request &&) noexcept
 //@ bind {"canonical_signature": "auto (std::unique_ptr<type-parameter-0-0, std::default_delete<type-parameter-0-0>>, seastar::internal::io_request &&) noexcept", "id": "clang:1e7675b49de23a6cce54fa01448e64277bc8b6afc540ccec9d5c3b6c1769acce", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1727, "offset": 59344}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1726, "offset": 59314}, "end": {"column": 33, "file": "src/core/reactor_backend.cc", "line": 1726, "offset": 59333}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_submit_reques_produced(self, desc, req, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_uring_base_submit_reques_produced(self, desc, req, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies req
@@ -830,9 +828,9 @@ type_929260ad9b9ea9fe contract_1e7675b49de23a6cce54(type_e01c80310bf91c72& self,
 //@ target seastar::reactor_backend_uring_base::accept_completion_base::accept_completion_base(seastar::pollable_fd_state &)
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &)", "id": "clang:1ecb26957de429135bc86c621e47d8d7b4e9f8c102f6075a61c8625d0e820b97", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1543, "offset": 53128}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt accept_completion_base_kernel_backend_configured(self, listenfd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures accept_completion_base_kernel_backend_configured(self, listenfd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies listenfd
@@ -843,10 +841,10 @@ void contract_1ecb26957de429135bc8(type_272d1998b0a80d30& self, type_705a4c6dc97
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_read_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_read_some_io_read_future(self, fd, ba, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -856,9 +854,9 @@ type_c768435079fda568 contract_1fcedb64353d0e911743(type_c141f34497b5dd6c& self,
 //@ target seastar::reactor_backend_uring_base::accept_completion_base::posix_sockaddr()
 //@ bind {"canonical_signature": "sockaddr *()", "id": "clang:2196f385f05d6c96ff3bbf797c7a93e4c2700cb46f622221e6fd3bc88cce0916", "owner": {"column": 21, "file": "src/core/reactor_backend.cc", "line": 1561, "offset": 53903}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt accept_completion_base_posix_sockaddr_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures accept_completion_base_posix_sockaddr_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_fa678642aaa632db contract_2196f385f05d6c96ff3b(type_272d1998b0a80d30& self);
@@ -868,10 +866,10 @@ type_fa678642aaa632db contract_2196f385f05d6c96ff3b(type_272d1998b0a80d30& self)
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_retry_iocb_effected(self, iocb) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures aio_storage_context_retry_iocb_effected(self, iocb)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies iocb
@@ -881,9 +879,9 @@ void contract_21a44c35f83a51d80074(type_a6a687016202432f& self, type_8da86e314ae
 //@ bind {"canonical_signature": "seastar::future<std::tuple<seastar::pollable_fd, seastar::socket_address>> (seastar::pollable_fd_state &)", "id": "clang:238765cdd29cfbf1dd059317b192c54d923e0227202a125e04476893476ddd14", "owner": {"column": 61, "file": "src/core/reactor_backend.cc", "line": 2485, "offset": 90524}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt reactor_backend_asymmetric_u_accept_io_read_future(self, listenfd, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures reactor_backend_asymmetric_u_accept_io_read_future(self, listenfd, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies listenfd
@@ -892,9 +890,9 @@ type_3588fe0f5f31b768 contract_238765cdd29cfbf1dd05(type_34260b4775114673& self,
 //@ target seastar::reactor_backend_uring_base::queue_pending_file_io::(lambda at src/core/reactor_backend.cc:1691:34)::operator()(const seastar::internal::io_request &, seastar::io_completion *) const
 //@ bind {"canonical_signature": "bool (const seastar::internal::io_request &, seastar::io_completion *) const", "id": "clang:24477dafa8c64f61c543f3dec5d4fd75c6eedb23b2db2e90cadf1a116bd0e697", "owner": {"column": 34, "file": "src/core/reactor_backend.cc", "line": 1691, "offset": 57990}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt queue_pending_file_io_op_satisfied(self, req, completion) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires true
-//@ ensures result == queue_pending_file_io_op_satisfied(self, req, completion)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies completion
 bool contract_24477dafa8c64f61c543(const type_06defecbf2e6e636& self, type_2ebd23fbeb1da012 req, type_8dc179796c4d031a completion);
@@ -904,10 +902,10 @@ bool contract_24477dafa8c64f61c543(const type_06defecbf2e6e636& self, type_2ebd2
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_start_handling_signa_dispatched(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_start_handling_signa_dispatched(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_25916bbd617373382d49(type_f3ab21023c883a82& self);
@@ -915,9 +913,9 @@ void contract_25916bbd617373382d49(type_f3ab21023c883a82& self);
 //@ target seastar::aio_pollable_fd_state::get_completion_future(int)
 //@ bind {"canonical_signature": "seastar::future<> (int)", "id": "clang:25ae824ea58f3e3447dd1f2617b36cfe920bb021534791b5fa38b93812fa7c05", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 709, "offset": 23676}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt aio_pollable_fd_state_get_completion_fut_async_future(self, events, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures aio_pollable_fd_state_get_completion_fut_async_future(self, events, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_25ae824ea58f3e3447dd(type_af5c92f6816fe9f9& self, int events);
@@ -927,10 +925,10 @@ type_985ccee9f848aaa0 contract_25ae824ea58f3e3447dd(type_af5c92f6816fe9f9& self,
 //@ status ready
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt reactor_backend_uring_base_arm_highres_t_enqueued(self, its) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures reactor_backend_uring_base_arm_highres_t_enqueued(self, its)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_26e5b24a81c6c720659c(type_e01c80310bf91c72& self, type_369384e4fb2ae7af its);
@@ -939,9 +937,9 @@ void contract_26e5b24a81c6c720659c(type_e01c80310bf91c72& self, type_369384e4fb2
 //@ bind {"canonical_signature": "void (io_uring_sqe *, const seastar::internal::io_request &, seastar::io_completion *)", "id": "clang:27e380e5707da5b27e27d69297211f601b2ec6241fca42740c5081a4fc2c2441", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 1358, "offset": 46030}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_prepare_sqe_effected(sqe, req, completion) -> bool
+//@ antt uring_ring_invariant(sqe) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_prepare_sqe_effected(sqe, req, completion)
+//@ ensures uring_ring_invariant(sqe)
 //@ throws true
 //@ modifies sqe
 //@ modifies completion
@@ -952,10 +950,10 @@ void contract_27e380e5707da5b27e27(type_751c7da829b9ea3a sqe, type_2ebd23fbeb1da
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_read_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_read_some_io_read_future(self, fd, ba, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -965,9 +963,9 @@ type_c768435079fda568 contract_283a45120da1843e2cf7(type_f3ab21023c883a82& self,
 //@ target seastar::uring::compute_assignments::(lambda at src/core/reactor_backend.cc:2333:31)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "std::vector<unsigned int> (unsigned int) const", "id": "clang:2873f3c25d5ac0092fb47bdaf07811ee39d077963288f6ad12e49664b4472af8", "owner": {"column": 31, "file": "src/core/reactor_backend.cc", "line": 2333, "offset": 83502}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt compute_assignments_op_produced(self, arg0, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures compute_assignments_op_produced(self, arg0, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_df2f64a6a51c00a6 contract_2873f3c25d5ac0092fb4(const type_6688aa7541a366a0& self, unsigned int arg0);
@@ -976,20 +974,20 @@ type_df2f64a6a51c00a6 contract_2873f3c25d5ac0092fb4(const type_6688aa7541a366a0&
 //@ bind {"canonical_signature": "void (boost::container::static_vector<seastar::internal::linux_abi::iocb *, 1024> &) const", "id": "clang:290a056d77b24459eedd47d6c4326b659c7df683640f87c2509dd63aa1652cac", "owner": {"column": 25, "file": "src/core/reactor_backend.cc", "line": 158, "offset": 5068}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt reap_pending_retries_op_effected(self, retries) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures reap_pending_retries_op_effected(self, retries)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
-//@ modifies nothing
+//@ modifies retries
 void contract_290a056d77b24459eedd(const type_20098671622ad1b4& self, type_ac2890e8609d1961 retries);
 
 //@ target seastar::aio_storage_context::retry_loop::(lambda at src/core/reactor_backend.cc:361:76)::operator()()
 //@ bind {"canonical_signature": "seastar::syscall_result<int> ()", "id": "clang:29503f15e5b9a9bba301b1b8d374b14f67faeb8066eeed9d51aca0e694b2fa84", "owner": {"column": 76, "file": "src/core/reactor_backend.cc", "line": 361, "offset": 11697}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt retry_loop_op_produced(self, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures retry_loop_op_produced(self, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_27439444ae5d7957 contract_29503f15e5b9a9bba301(type_a31af10ce5f50a61& self);
@@ -998,9 +996,9 @@ type_27439444ae5d7957 contract_29503f15e5b9a9bba301(type_a31af10ce5f50a61& self)
 //@ bind {"canonical_signature": "void (seastar::internal::linux_abi::iocb *)", "id": "clang:29acee665a133d2b807bb7f2b64f4ec4a286945aaad918655d313e940c2d5fd5", "owner": {"column": 33, "file": "src/core/reactor_backend.cc", "line": 211, "offset": 6750}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt iocb_pool_put_one_effected(self, io) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures iocb_pool_put_one_effected(self, io)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies io
@@ -1011,10 +1009,10 @@ void contract_29acee665a133d2b807b(type_ee82ebc34f1233e3& self, type_f75056516a8
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_recv_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_recv_some_io_read_future(self, fd, ba, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1024,9 +1022,9 @@ type_c768435079fda568 contract_2b864481c7e2f156fb11(type_c141f34497b5dd6c& self,
 //@ target seastar::noop_reactor_backend_configurator::verify_allocations(const std::vector<seastar::resource::cpu> &) const
 //@ bind {"canonical_signature": "void (const std::vector<seastar::resource::cpu> &) const", "id": "clang:2cb288d18ceda44b9e01804a0874e6f7f2b8dc81af5f7c560bf35b399aa85133", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 2591, "offset": 95511}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt noop_reactor_backend_configu_verify_allo_effected(self, arg0) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures noop_reactor_backend_configu_verify_allo_effected(self, arg0)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies nothing
 void contract_2cb288d18ceda44b9e01(const type_59c4d005a5e21289& self, type_014e6699a024e458 arg0);
@@ -1034,9 +1032,9 @@ void contract_2cb288d18ceda44b9e01(const type_59c4d005a5e21289& self, type_014e6
 //@ target seastar::smp_wakeup_aio_completion::complete_with(long)
 //@ bind {"canonical_signature": "void (long)", "id": "clang:2db7baac708175e1106f5dc7ab9b0b6103cdf36e610868db04cc30b0ac72215b", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 516, "offset": 17060}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt smp_wakeup_aio_completion_complete_with_dispatched(self, ret) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures smp_wakeup_aio_completion_complete_with_dispatched(self, ret)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_2db7baac708175e1106f(type_a1831f2f02be2666& self, type_5d211299914f66d1 ret);
@@ -1044,9 +1042,9 @@ void contract_2db7baac708175e1106f(type_a1831f2f02be2666& self, type_5d211299914
 //@ target seastar::reactor_backend_uring_base::kernel_events_can_sleep() const
 //@ bind {"canonical_signature": "bool () const", "id": "clang:2e3509adc5896530bc0b0963d30c8310df34c62e037d18c1eefeecc03ee1ba31", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1759, "offset": 60768}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_kernel_events_satisfied(self) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires true
-//@ ensures result == reactor_backend_uring_base_kernel_events_satisfied(self)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_2e3509adc5896530bc0b(const type_e01c80310bf91c72& self);
@@ -1055,9 +1053,9 @@ bool contract_2e3509adc5896530bc0b(const type_e01c80310bf91c72& self);
 //@ bind {"canonical_signature": "void (std::set<unsigned int>, const seastar::reactor_options &, const seastar::smp_options &)", "id": "clang:2eb211117da4d4f0c807a83722e16b835a5a7337fc6a59d004ed99e8116805dd", "owner": {"column": 5, "file": "src/core/reactor_backend.cc", "line": 2407, "offset": 86945}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt asymmetric_uring_reactor_bac_kernel_backend_configured(self, cpu_set, reactor_opts) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures asymmetric_uring_reactor_bac_kernel_backend_configured(self, cpu_set, reactor_opts)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_2eb211117da4d4f0c807(type_c281fbf6143b189b& self, type_fc869e120652b28e cpu_set, type_9f1cdfe96f4126af reactor_opts, type_63e882ae023f3d1d smp_opts);
@@ -1069,12 +1067,12 @@ void contract_2eb211117da4d4f0c807(type_c281fbf6143b189b& self, type_fc869e12065
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_complete_hrtimer_satisfied(self) -> bool
+//@ antt epoll_events_pending(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_epoll_complete_hrtimer_satisfied(self)
+//@ ensures result == epoll_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_2ed138e001522b1e4da5(type_c141f34497b5dd6c& self);
@@ -1085,11 +1083,11 @@ bool contract_2ed138e001522b1e4da5(type_c141f34497b5dd6c& self);
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt preempt_io_context_stop_tick_removed(self) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures preempt_io_context_stop_tick_removed(self)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_312f70199fd2e4ae47b5(type_bae92c7bd4e1f8ed& self);
@@ -1097,9 +1095,9 @@ void contract_312f70199fd2e4ae47b5(type_bae92c7bd4e1f8ed& self);
 //@ target seastar::reactor_backend_uring_base::uring_pollable_fd_state::get_completion_future(int)
 //@ bind {"canonical_signature": "seastar::future<> (int)", "id": "clang:31362889d00b804a43f5e9f2212e17565a81f8d967f5ef870f067e4f4b670240", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1456, "offset": 49947}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt uring_pollable_fd_state_get_completion_f_async_future(self, events, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures uring_pollable_fd_state_get_completion_f_async_future(self, events, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_31362889d00b804a43f5(type_f7a577f2e3297d8a& self, int events);
@@ -1110,11 +1108,11 @@ type_985ccee9f848aaa0 contract_31362889d00b804a43f5(type_f7a577f2e3297d8a& self,
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt reactor_backend_detect_aio_poll_progressed() -> bool
+//@ antt aio_events_pending() -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures result == reactor_backend_detect_aio_poll_progressed()
+//@ ensures result == aio_events_pending()
 //@ throws true
 //@ modifies nothing
 bool contract_31560b630d8e8ff51838();
@@ -1122,9 +1120,9 @@ bool contract_31560b630d8e8ff51838();
 //@ target seastar::reactor_backend_uring_base::connect_completion_base::complete(unsigned long) noexcept
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:3344768ca621379a7fcfd9218ea9298809723bd01029b13fc070838b360748c8", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1575, "offset": 54302}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt connect_completion_base_complete_dispatched(self, arg0) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures connect_completion_base_complete_dispatched(self, arg0)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_3344768ca621379a7fcf(type_44722cee4805025f& self, type_1ccd4ff48d738a8a arg0) noexcept;
@@ -1134,10 +1132,10 @@ void contract_3344768ca621379a7fcf(type_44722cee4805025f& self, type_1ccd4ff48d7
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_read_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_read_some_io_read_future(self, fd, ba, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1149,10 +1147,10 @@ type_c768435079fda568 contract_34812b1ec181612e5ce8(type_74256a2e938b0f3a& self,
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_reap_pending_retries_dispatched(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures aio_storage_context_reap_pending_retries_dispatched(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_34bffac53e3a27febbe9(type_a6a687016202432f& self);
@@ -1163,11 +1161,11 @@ void contract_34bffac53e3a27febbe9(type_a6a687016202432f& self);
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_stop_tick_removed(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_stop_tick_removed(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_34eef539817d9f0969b0(type_f3ab21023c883a82& self);
@@ -1175,9 +1173,9 @@ void contract_34eef539817d9f0969b0(type_f3ab21023c883a82& self);
 //@ target seastar::reactor_backend_uring_base::read_completion_base::get_write()
 //@ bind {"canonical_signature": "char *()", "id": "clang:361b55b895e342cb5367a2bdfdf4c40113a2198cfb968a4428d860153052bad2", "owner": {"column": 15, "file": "src/core/reactor_backend.cc", "line": 1613, "offset": 55493}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt read_completion_base_get_write_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures read_completion_base_get_write_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_95b6dac1fe486b61 contract_361b55b895e342cb5367(type_cd8b5cc48fc9ada5& self);
@@ -1187,10 +1185,10 @@ type_95b6dac1fe486b61 contract_361b55b895e342cb5367(type_cd8b5cc48fc9ada5& self)
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_general_context_queue_enqueued(self, iocb) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures aio_general_context_queue_enqueued(self, iocb)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies iocb
@@ -1200,9 +1198,9 @@ void contract_37431857776115dcf949(type_db67bd8515ab5117& self, type_8da86e314ae
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:3911fcb80e95d96f158999e7f1457209a725aa916f1a5513aacbc35e8e41506a", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1881, "offset": 65985}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt connect_completion_complete_dispatched(self, fd) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures connect_completion_complete_dispatched(self, fd)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_3911fcb80e95d96f1589(type_cfd05c60276204bc& self, type_1ccd4ff48d738a8a fd) noexcept;
@@ -1210,20 +1208,21 @@ void contract_3911fcb80e95d96f1589(type_cfd05c60276204bc& self, type_1ccd4ff48d7
 //@ target seastar::aio_pollable_fd_state::aio_pollable_fd_state(seastar::file_desc, seastar::pollable_fd_state::speculation)
 //@ bind {"canonical_signature": "void (seastar::file_desc, seastar::pollable_fd_state::speculation)", "id": "clang:3b5993a6607ee3d67ad794726337e1835071f3c2e8eaa6a28c1603cc202f5ee0", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 706, "offset": 23532}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt aio_pollable_fd_state_kernel_backend_configured(self, fd, speculate) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures aio_pollable_fd_state_kernel_backend_configured(self, fd, speculate)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
+//@ modifies fd
 void contract_3b5993a6607ee3d67ad7(type_af5c92f6816fe9f9& self, type_f0398f5cedf1cbdc fd, type_660ab05c8cc799d5 speculate);
 
 //@ target seastar::aio_storage_context::stop::(lambda at src/core/reactor_backend.cc:186:81)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:3ba81284960701aea93bb5d0a9b566074cf856bde0f796a4b70d9297875228ab", "owner": {"column": 81, "file": "src/core/reactor_backend.cc", "line": 186, "offset": 6105}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt stop_op_async_future(self, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures stop_op_async_future(self, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_3ba81284960701aea93b(const type_8cb186166f8f9cbd& self);
@@ -1233,10 +1232,10 @@ type_985ccee9f848aaa0 contract_3ba81284960701aea93b(const type_8cb186166f8f9cbd&
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_read_io_read_future(self, fd, buffer, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_read_io_read_future(self, fd, buffer, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1247,9 +1246,9 @@ type_85e298c11cea490f contract_3c71e5ed71adad10aeaf(type_c141f34497b5dd6c& self,
 //@ bind {"canonical_signature": "std::optional<io_uring> (unsigned int, bool)", "id": "clang:3e3a4e7a843df1f1870f00588f100b8c1ffea63aca3df9c79b61ad63a1c47545", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 2141, "offset": 76812}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt uring_try_create_base_asymmetric_uring_constructed(worker_cpu, throw_on_error, result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures uring_try_create_base_asymmetric_uring_constructed(worker_cpu, throw_on_error, result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_618bac18e9366d98 contract_3e3a4e7a843df1f1870f(unsigned int worker_cpu, bool throw_on_error);
@@ -1258,9 +1257,9 @@ type_618bac18e9366d98 contract_3e3a4e7a843df1f1870f(unsigned int worker_cpu, boo
 //@ bind {"canonical_signature": "void ()", "id": "clang:3f9bca96065a23f40fce4f5d81d4dabe5b39a24d40b15ebd16750bf115416d63", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1821, "offset": 63161}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt reactor_backend_uring_base_request_preem_effected(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures reactor_backend_uring_base_request_preem_effected(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_3f9bca96065a23f40fce(type_e01c80310bf91c72& self);
@@ -1269,15 +1268,13 @@ void contract_3f9bca96065a23f40fce(type_e01c80310bf91c72& self);
 //@ bind {"canonical_signature": "void ()", "id": "clang:40b1efa2f12761bc228bba299ebb1ac7d611364a31ad02c128633508037c2449", "owner": {"column": 27, "file": "src/core/reactor_backend.cc", "line": 816, "offset": 26661}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_reset_preemption_mon_removed(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_reset_preemption_mon_removed(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_40b1efa2f12761bc228b(type_f3ab21023c883a82& self);
@@ -1287,10 +1284,10 @@ void contract_40b1efa2f12761bc228b(type_f3ab21023c883a82& self);
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt active_shard_count() -> integer
-//@ antt asymmetric_uring_reactor_bac_finalize_ap_snapshot(self, shard, cfg, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires shard < active_shard_count()
-//@ ensures asymmetric_uring_reactor_bac_finalize_ap_snapshot(self, shard, cfg, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_ee90961dc3090344 contract_418688c5256bbcbd441b(type_c281fbf6143b189b& self, type_b1bcf07f36014c2b shard, type_ee90961dc3090344 cfg);
@@ -1299,9 +1296,9 @@ type_ee90961dc3090344 contract_418688c5256bbcbd441b(type_c281fbf6143b189b& self,
 //@ bind {"canonical_signature": "void (io_uring_cqe **, unsigned long)", "id": "clang:42a1fcd8b8b4a9a70fe452e0359026253d18293e05d9675ee2dfbbd4245e05b0", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1700, "offset": 58348}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_do_process_re_dispatched(self, buf, nr) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_uring_base_do_process_re_dispatched(self, buf, nr)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies buf
@@ -1312,10 +1309,10 @@ void contract_42a1fcd8b8b4a9a70fe4(type_e01c80310bf91c72& self, type_ca2170a5eb6
 //@ status ready
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt hrtimer_completion_complete_with_dispatched(self, res) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures hrtimer_completion_complete_with_dispatched(self, res)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_445de86fa8ba49eb7ef8(type_4a1fc66a03fadc99& self, type_5d211299914f66d1 res);
@@ -1324,9 +1321,9 @@ void contract_445de86fa8ba49eb7ef8(type_4a1fc66a03fadc99& self, type_5d211299914
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:46d9c1396df5e82ba0eddeddf5f4589a943657fea0caf3288edfd86bb4bc886e", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 2161, "offset": 77486}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt try_create_base_asymmetric_u_op_effected(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures try_create_base_asymmetric_u_op_effected(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies nothing
 void contract_46d9c1396df5e82ba0ed(const type_330f50fdc82eb6f8& self) noexcept;
@@ -1338,12 +1335,12 @@ void contract_46d9c1396df5e82ba0ed(const type_330f50fdc82eb6f8& self) noexcept;
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt kernel_futex_pthread_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt reactor_backend_aio_kernel_backend_configured(self, r) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires kernel_futex_pthread_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures reactor_backend_aio_kernel_backend_configured(self, r)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -1353,9 +1350,9 @@ void contract_4718e5b3e29eacec6368(type_f3ab21023c883a82& self, type_9943f32293a
 //@ bind {"canonical_signature": "seastar::future<std::tuple<seastar::pollable_fd, seastar::socket_address>> () const", "id": "clang:47b4c341e9e4761bacce4b5cdc71993f2236f294017db0681c0f70cf08db6e77", "owner": {"column": 53, "file": "src/core/reactor_backend.cc", "line": 1868, "offset": 65291}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt accept_op_async_future(self, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures accept_op_async_future(self, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies nothing
 type_b033df33e8c09e58 contract_47b4c341e9e4761bacce(const type_a1760da6ca741a4d& self);
@@ -1369,14 +1366,14 @@ type_b033df33e8c09e58 contract_47b4c341e9e4761bacce(const type_a1760da6ca741a4d&
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_task_quota_timer_t_effected(self) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires kernel_futex_pthread_syscall_219()
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_task_quota_timer_t_effected(self)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_48d3b17ffbbced38ef19(type_c141f34497b5dd6c& self);
@@ -1385,9 +1382,9 @@ void contract_48d3b17ffbbced38ef19(type_c141f34497b5dd6c& self);
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:49322f1ecfb0052168ec9cef41765affa5675154f0e008a38f9237f240ae14d2", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 1950, "offset": 69140}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt read_some_op_effected(self, bytes) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures read_some_op_effected(self, bytes)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_49322f1ecfb0052168ec(type_3ccdfd7c8455cb7d& self, type_1ccd4ff48d738a8a bytes) noexcept;
@@ -1400,13 +1397,13 @@ void contract_49322f1ecfb0052168ec(type_3ccdfd7c8455cb7d& self, type_1ccd4ff48d7
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt preempt_io_context_request_preemption_effected(self) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures preempt_io_context_request_preemption_effected(self)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_49ccdfbeeafea7661200(type_bae92c7bd4e1f8ed& self);
@@ -1416,10 +1413,10 @@ void contract_49ccdfbeeafea7661200(type_bae92c7bd4e1f8ed& self);
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_writev_io_write_future(self, fd, iovs, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_writev_io_write_future(self, fd, iovs, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1429,20 +1426,20 @@ type_85e298c11cea490f contract_4a1c6438024241a4a43d(type_74256a2e938b0f3a& self,
 //@ bind {"canonical_signature": "seastar::reactor_config (unsigned int, seastar::reactor_config)", "id": "clang:4c0ddd9f594725df4c18893c64f09b1cb04db1d606938a2d8374273c812b1fe6", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 2603, "offset": 95880}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt noop_reactor_backend_configu_finalize_ap_snapshot(self, id, cfg, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires id < active_shard_count()
-//@ ensures noop_reactor_backend_configu_finalize_ap_snapshot(self, id, cfg, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
-//@ modifies self
+//@ modifies nothing
 type_ee90961dc3090344 contract_4c0ddd9f594725df4c18(type_59c4d005a5e21289& self, type_b1bcf07f36014c2b id, type_ee90961dc3090344 cfg);
 
 //@ target seastar::reactor_backend_epoll::get_backend_name() const
 //@ bind {"canonical_signature": "std::basic_string_view<char> () const", "id": "clang:4c7a871e40b0621cf8813943403435d0e7c9b2dd090bb43a3a98c210571bab06", "owner": {"column": 41, "file": "src/core/reactor_backend.cc", "line": 906, "offset": 30178}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_get_backend_name_snapshot(self, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_get_backend_name_snapshot(self, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_944a8c1d9b091ec2 contract_4c7a871e40b0621cf881(const type_c141f34497b5dd6c& self);
@@ -1452,10 +1449,10 @@ type_944a8c1d9b091ec2 contract_4c7a871e40b0621cf881(const type_c141f34497b5dd6c&
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_recv_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_recv_some_io_read_future(self, fd, ba, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1467,10 +1464,10 @@ type_c768435079fda568 contract_4c8ff855922bba974a4b(type_f3ab21023c883a82& self,
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_forget_effected(self, fd) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_forget_effected(self, fd)
+//@ ensures aio_ring_invariant(self)
 //@ throws false
 //@ modifies self
 //@ modifies fd
@@ -1479,10 +1476,9 @@ void contract_4dbb4c2ce477ecdbc791(type_f3ab21023c883a82& self, type_705a4c6dc97
 //@ target seastar::aio_general_context::aio_general_context(unsigned long)
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:4ec6308b1f51215cce3cc4296f8ebf3d3f4a0d1c6de9d8dea1b05f1b508bb2c1", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 431, "offset": 14604}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt aio_general_context_kernel_backend_configured(self, nr) -> bool
-//@ requires kernel_signal_timer_syscall_219()
-//@ ensures aio_general_context_kernel_backend_configured(self, nr)
+//@ antt backend_io_ring_initialized(self) -> bool
+//@ requires true
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_4ec6308b1f51215cce3c(type_db67bd8515ab5117& self, type_1ccd4ff48d738a8a nr);
@@ -1490,9 +1486,9 @@ void contract_4ec6308b1f51215cce3c(type_db67bd8515ab5117& self, type_1ccd4ff48d7
 //@ target seastar::noop_reactor_backend_configurator::noop_reactor_backend_configurator(std::set<unsigned int>)
 //@ bind {"canonical_signature": "void (std::set<unsigned int>)", "id": "clang:4f375bc8d5b45e961db38cd02d8c71926b831c75a6604e1afad8de4e99534b82", "owner": {"column": 5, "file": "src/core/reactor_backend.cc", "line": 2584, "offset": 95297}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt noop_reactor_backend_configu_kernel_backend_configured(self, cpu_set) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures noop_reactor_backend_configu_kernel_backend_configured(self, cpu_set)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_4f375bc8d5b45e961db3(type_59c4d005a5e21289& self, type_fc869e120652b28e cpu_set);
@@ -1500,9 +1496,9 @@ void contract_4f375bc8d5b45e961db3(type_59c4d005a5e21289& self, type_fc869e12065
 //@ target seastar::reactor_backend_uring_base::read_completion_base::complete(unsigned long) noexcept
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:51724891819debcd1dc263f72610a9effa0eed3de2350dff52aa6c5b85fe8d47", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1608, "offset": 55317}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt read_completion_base_complete_dispatched(self, bytes) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures read_completion_base_complete_dispatched(self, bytes)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_51724891819debcd1dc2(type_cd8b5cc48fc9ada5& self, type_1ccd4ff48d738a8a bytes) noexcept;
@@ -1512,10 +1508,10 @@ void contract_51724891819debcd1dc2(type_cd8b5cc48fc9ada5& self, type_1ccd4ff48d7
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt active_shard_count() -> integer
-//@ antt asymmetric_uring_reactor_bac_initialize_applied(self, shard) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires shard < active_shard_count()
-//@ ensures asymmetric_uring_reactor_bac_initialize_applied(self, shard)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_51d5f19dfe4707682b94(type_c281fbf6143b189b& self, type_b1bcf07f36014c2b shard);
@@ -1526,11 +1522,11 @@ void contract_51d5f19dfe4707682b94(type_c281fbf6143b189b& self, type_b1bcf07f360
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt reactor_backend_uring_base_kernel_backend_configured(self, r, uring) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures reactor_backend_uring_base_kernel_backend_configured(self, r, uring)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -1541,10 +1537,10 @@ void contract_528deb38eeff3dbb8601(type_e01c80310bf91c72& self, type_9943f32293a
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_complete_epoll_eve_dispatched(self, pfd, events, event) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_complete_epoll_eve_dispatched(self, pfd, events, event)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies pfd
@@ -1554,9 +1550,9 @@ void contract_53adbffebbebd3cd1dc1(type_c141f34497b5dd6c& self, type_705a4c6dc97
 //@ bind {"canonical_signature": "void () const", "id": "clang:55f7e194d53bd1dd59521e37d749607a72aa2ca407f672fbebb32d7e463119fa", "owner": {"column": 23, "file": "src/core/reactor_backend.cc", "line": 347, "offset": 10967}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt retry_loop_op_effected(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures retry_loop_op_effected(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies nothing
 void contract_55f7e194d53bd1dd5952(const type_357a8616e4860f4c& self);
@@ -1566,10 +1562,10 @@ void contract_55f7e194d53bd1dd5952(const type_357a8616e4860f4c& self);
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt recurring_eventfd_or_timerfd_maybe_rearm_enqueued(self, be) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures recurring_eventfd_or_timerfd_maybe_rearm_enqueued(self, be)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies be
@@ -1578,9 +1574,9 @@ void contract_56bee7d305c8e7c480fb(type_7a3fadd18ec7fbed& self, type_331ac7c5a20
 //@ target seastar::smp_wakeup_aio_completion::smp_wakeup_aio_completion(seastar::file_desc &)
 //@ bind {"canonical_signature": "void (seastar::file_desc &)", "id": "clang:56c1530bb7142aad71342a435b92e18c77156db329af94ad4e53014aaf9943fd", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 494, "offset": 16515}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt smp_wakeup_aio_completion_kernel_backend_configured(self, fd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures smp_wakeup_aio_completion_kernel_backend_configured(self, fd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1590,9 +1586,9 @@ void contract_56c1530bb7142aad7134(type_a1831f2f02be2666& self, type_05bf07cce4e
 //@ bind {"canonical_signature": "void ()", "id": "clang:56d6ad2b394c6df272bf2f4abf0cd52e566aea1ca4967739c35b8517fd9cbc18", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1809, "offset": 62725}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt reactor_backend_uring_base_start_tick_applied(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures reactor_backend_uring_base_start_tick_applied(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_56d6ad2b394c6df272bf(type_e01c80310bf91c72& self);
@@ -1600,9 +1596,9 @@ void contract_56d6ad2b394c6df272bf(type_e01c80310bf91c72& self);
 //@ target seastar::reactor_backend_uring_base::send_completion_base::to_write() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:57972ee9cf4d10ee3df53d51d1a997bbff04a3a8e2a0e6ff4068fe4d6ae42072", "owner": {"column": 16, "file": "src/core/reactor_backend.cc", "line": 1647, "offset": 56532}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt send_completion_base_to_write_processed(self) -> integer
+//@ antt backend_completions_reaped(self) -> integer
 //@ requires true
-//@ ensures result == send_completion_base_to_write_processed(self)
+//@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
 //@ throws false
 //@ modifies nothing
@@ -1611,9 +1607,9 @@ type_1ccd4ff48d738a8a contract_57972ee9cf4d10ee3df5(const type_d97de764a6e2690a&
 //@ target seastar::reactor_backend_asymmetric_uring::sendmsg(seastar::pollable_fd_state &, std::span<iovec>, unsigned long)
 //@ bind {"canonical_signature": "seastar::future<unsigned long> (seastar::pollable_fd_state &, std::span<iovec>, unsigned long)", "id": "clang:58a6184205a4d3c4993d9873efbcd24cc738fcfa4fa6337e1a4654c1c167967e", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 2527, "offset": 92806}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_asymmetric_u_sendmsg_io_write_future(self, fd, iovs, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_asymmetric_u_sendmsg_io_write_future(self, fd, iovs, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1626,12 +1622,12 @@ type_85e298c11cea490f contract_58a6184205a4d3c4993d(type_34260b4775114673& self,
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt reactor_backend_aio_make_timerfd_constructed(result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures reactor_backend_aio_make_timerfd_constructed(result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_f0398f5cedf1cbdc contract_5b16d7cf2e40fd4de69b();
@@ -1641,10 +1637,10 @@ type_f0398f5cedf1cbdc contract_5b16d7cf2e40fd4de69b();
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_sendmsg_io_write_future(self, fd, iovs, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_sendmsg_io_write_future(self, fd, iovs, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1654,9 +1650,9 @@ type_85e298c11cea490f contract_5cb4765d6dd7213ce7f4(type_f3ab21023c883a82& self,
 //@ bind {"canonical_signature": "void (unsigned int)", "id": "clang:5d7b225f58d1e866b93a2320f20a8a8299c37fbc707edd35d2b8716c16a56c19", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 2599, "offset": 95790}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt noop_reactor_backend_configu_initialize_applied(self, id) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires id < active_shard_count()
-//@ ensures noop_reactor_backend_configu_initialize_applied(self, id)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_5d7b225f58d1e866b93a(type_59c4d005a5e21289& self, type_b1bcf07f36014c2b id);
@@ -1669,13 +1665,13 @@ void contract_5d7b225f58d1e866b93a(type_59c4d005a5e21289& self, type_b1bcf07f360
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_stop_tick_removed(self) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_stop_tick_removed(self)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_5d94704ff6994b4ad3f6(type_c141f34497b5dd6c& self);
@@ -1684,15 +1680,11 @@ void contract_5d94704ff6994b4ad3f6(type_c141f34497b5dd6c& self);
 //@ bind {"canonical_signature": "bool (int, const __sigset_t *)", "id": "clang:5edae04ab664060832109744299ef1a81582e3fb1d6ca7569d1765379d88dced", "owner": {"column": 27, "file": "src/core/reactor_backend.cc", "line": 579, "offset": 19220}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt kernel_posix_io_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_await_events_satisfied(self, timeout, active_sigmask) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ requires kernel_signal_timer_syscall_219()
-//@ requires kernel_posix_io_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_aio_await_events_satisfied(self, timeout, active_sigmask)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_5edae04ab66406083210(type_f3ab21023c883a82& self, int timeout, type_2435e48d667bb833 active_sigmask);
@@ -1700,9 +1692,9 @@ bool contract_5edae04ab66406083210(type_f3ab21023c883a82& self, int timeout, typ
 //@ target seastar::reactor_backend_uring_base::sized_promise_completion_base::complete(unsigned long) noexcept
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:60995c24bd43728cf3b778cd6a46f114d323dd6c4485144311a7a26c967d1128", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1532, "offset": 52785}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sized_promise_completion_bas_complete_dispatched(self, bytes) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures sized_promise_completion_bas_complete_dispatched(self, bytes)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_60995c24bd43728cf3b7(type_993afc2bb89dcdc6& self, type_1ccd4ff48d738a8a bytes) noexcept;
@@ -1711,9 +1703,9 @@ void contract_60995c24bd43728cf3b7(type_993afc2bb89dcdc6& self, type_1ccd4ff48d7
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &) noexcept", "id": "clang:60a5e7263f78d96873a53096126a6222c97ff2593053aff3d5f1ebb5dee11785", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1801, "offset": 62420}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_forget_effected(self, fd) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_uring_base_forget_effected(self, fd)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 //@ modifies fd
@@ -1723,9 +1715,9 @@ void contract_60a5e7263f78d96873a5(type_e01c80310bf91c72& self, type_705a4c6dc97
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:612225ec4294c833c967d032cbe5440445047531f2497d5171e4691956412220", "owner": {"column": 24, "file": "src/core/reactor_backend.cc", "line": 904, "offset": 30101}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
-//@ antt reactor_backend_epoll_kernel_rings_closed(self) -> bool
+//@ antt backend_io_ring_closed(self) -> bool
 //@ requires kernel_epoll_syscall_219()
-//@ ensures reactor_backend_epoll_kernel_rings_closed(self)
+//@ ensures backend_io_ring_closed(self)
 //@ throws false
 //@ modifies self
 void contract_612225ec4294c833c967(type_c141f34497b5dd6c& self) noexcept;
@@ -1733,9 +1725,9 @@ void contract_612225ec4294c833c967(type_c141f34497b5dd6c& self) noexcept;
 //@ target seastar::reactor_backend_uring_base::connect_completion_base::socklen() const
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:61e9f38d49080bda8e9e1fa9e8148702020f1cfc38be34c087a60a07a8890727", "owner": {"column": 19, "file": "src/core/reactor_backend.cc", "line": 1582, "offset": 54519}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt connect_completion_base_socklen_produced(self, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures connect_completion_base_socklen_produced(self, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_30a50e336ef7778b contract_61e9f38d49080bda8e9e(const type_44722cee4805025f& self);
@@ -1744,9 +1736,9 @@ type_30a50e336ef7778b contract_61e9f38d49080bda8e9e(const type_44722cee4805025f&
 //@ bind {"canonical_signature": "void (unsigned int, const std::vector<seastar::resource::cpu> &)", "id": "clang:6223ed86d1062b37d7004b20b61b1de7986ea88895fbca041b7b55b4d8fc0961", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 2595, "offset": 95607}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt noop_reactor_backend_configu_initialize_applied(self, id, allocations) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires id < active_shard_count()
-//@ ensures noop_reactor_backend_configu_initialize_applied(self, id, allocations)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_6223ed86d1062b37d700(type_59c4d005a5e21289& self, type_b1bcf07f36014c2b id, type_014e6699a024e458 allocations);
@@ -1756,10 +1748,10 @@ void contract_6223ed86d1062b37d700(type_59c4d005a5e21289& self, type_b1bcf07f360
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt submit_work_op_satisfied(self, req, desc) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
-//@ ensures result == submit_work_op_satisfied(self, req, desc)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies desc
 bool contract_62ba6ed1df2ef07effcf(const type_ef7575e1a40c79ea& self, type_2ebd23fbeb1da012 req, type_8dc179796c4d031a desc);
@@ -1767,10 +1759,9 @@ bool contract_62ba6ed1df2ef07effcf(const type_ef7575e1a40c79ea& self, type_2ebd2
 //@ target seastar::aio_pollable_fd_state::get_iocb(int)
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb *(int)", "id": "clang:62bfc55a0b8bca926ce3b757fc3bce4c9d2f758e3df2a82fb7d9f7da294fd3c7", "owner": {"column": 32, "file": "src/core/reactor_backend.cc", "line": 697, "offset": 23305}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt aio_pollable_fd_state_get_iocb_handle_ref(self, events, result) -> bool
-//@ requires kernel_linux_aio_syscall_219()
-//@ ensures aio_pollable_fd_state_get_iocb_handle_ref(self, events, result)
+//@ antt backend_completion_bound(self, result) -> bool
+//@ requires true
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_f75056516a8b2525 contract_62bfc55a0b8bca926ce3(type_af5c92f6816fe9f9& self, int events);
@@ -1779,9 +1770,9 @@ type_f75056516a8b2525 contract_62bfc55a0b8bca926ce3(type_af5c92f6816fe9f9& self,
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:6399a89ae49a7803b8ac148b62894ae7f248d43f01f1a39e72d62afc632153d3", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1985, "offset": 70717}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt sendmsg_completion_complete_dispatched(self, bytes) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures sendmsg_completion_complete_dispatched(self, bytes)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_6399a89ae49a7803b8ac(type_599ba623b81b6649& self, type_1ccd4ff48d738a8a bytes) noexcept;
@@ -1789,9 +1780,9 @@ void contract_6399a89ae49a7803b8ac(type_599ba623b81b6649& self, type_1ccd4ff48d7
 //@ target seastar::uring::asymmetric_uring_reactor_backend_configurator::maybe_remove_overlapping_cpus(const seastar::reactor_options &, const seastar::smp_options &)
 //@ bind {"canonical_signature": "void (const seastar::reactor_options &, const seastar::smp_options &)", "id": "clang:6684a2b884c01a3774f255d8f31580263485d1ae1a699b9f6b05bd5d47288d98", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 2373, "offset": 85189}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt asymmetric_uring_reactor_bac_maybe_remov_removed(self, reactor_opts, smp_opts) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures asymmetric_uring_reactor_bac_maybe_remov_removed(self, reactor_opts, smp_opts)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_6684a2b884c01a3774f2(type_c281fbf6143b189b& self, type_9f1cdfe96f4126af reactor_opts, type_63e882ae023f3d1d smp_opts);
@@ -1803,12 +1794,12 @@ void contract_6684a2b884c01a3774f2(type_c281fbf6143b189b& self, type_9f1cdfe96f4
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_arm_highres_timer_enqueued(self, its) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_arm_highres_timer_enqueued(self, its)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_66a680c93680942b6f01(type_f3ab21023c883a82& self, type_369384e4fb2ae7af its);
@@ -1817,9 +1808,9 @@ void contract_66a680c93680942b6f01(type_f3ab21023c883a82& self, type_369384e4fb2
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &, seastar::temporary_buffer<char>)", "id": "clang:671ba756b1b9946ed7c7666d7ff64f74db58d915f93c821168b571ba30d8046d", "owner": {"column": 13, "file": "src/core/reactor_backend.cc", "line": 2054, "offset": 73563}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt recv_some_completion_kernel_backend_configured(self, fd, buffer) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures recv_some_completion_kernel_backend_configured(self, fd, buffer)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1828,9 +1819,9 @@ void contract_671ba756b1b9946ed7c7(type_f970f808339a7ffd& self, type_705a4c6dc97
 //@ target seastar::reactor_backend_uring_base::poll_rdhup(seastar::pollable_fd_state &)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::pollable_fd_state &)", "id": "clang:678bf108f947f3373ed34d5004dd3589a6a188c7f053f2941c97635278db9ce4", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 1798, "offset": 62316}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_poll_rdhup_async_future(self, fd, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_uring_base_poll_rdhup_async_future(self, fd, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1839,9 +1830,9 @@ type_985ccee9f848aaa0 contract_678bf108f947f3373ed3(type_e01c80310bf91c72& self,
 //@ target seastar::reactor_backend_uring_base::do_process_kernel_completions()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:679e16a69b67bf87bfdb1018e0c6d896a4ef02efb2172dbd7a6cc3d6a64aeac8", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1718, "offset": 59058}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_do_process_ke_progressed(self) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires true
-//@ ensures result == reactor_backend_uring_base_do_process_ke_progressed(self)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_679e16a69b67bf87bfdb(type_e01c80310bf91c72& self);
@@ -1850,9 +1841,9 @@ bool contract_679e16a69b67bf87bfdb(type_e01c80310bf91c72& self);
 //@ bind {"canonical_signature": "std::basic_string_view<char> () const", "id": "clang:67b7fb0e52874dd8ae8b35877ee3a3d0d64eb242f8f3e76f4f8f09ac31a8024c", "owner": {"column": 39, "file": "src/core/reactor_backend.cc", "line": 643, "offset": 21623}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_get_backend_name_snapshot(self, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_get_backend_name_snapshot(self, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_944a8c1d9b091ec2 contract_67b7fb0e52874dd8ae8b(const type_f3ab21023c883a82& self);
@@ -1860,11 +1851,11 @@ type_944a8c1d9b091ec2 contract_67b7fb0e52874dd8ae8b(const type_f3ab21023c883a82&
 //@ target seastar::uring::compute_assignments::(lambda at src/core/reactor_backend.cc:2288:38)::operator()(type-parameter-0-0 &&) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &&) const", "id": "clang:6892676bdf74dcd3f2e729949177a5ea188a21eb7d010b73dc4d7e1c5051bcd5", "owner": {"column": 38, "file": "src/core/reactor_backend.cc", "line": 2288, "offset": 81925}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt compute_assignments_op_produced(self, candidate_selector, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures compute_assignments_op_produced(self, candidate_selector, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies candidate_selector
 type_929260ad9b9ea9fe contract_6892676bdf74dcd3f2e7(const type_88fe36f4c8147011& self, type_7ca62bf08eed9b77 candidate_selector);
 
 //@ target seastar::reactor_backend_epoll::readable_or_writeable(seastar::pollable_fd_state &)
@@ -1872,10 +1863,10 @@ type_929260ad9b9ea9fe contract_6892676bdf74dcd3f2e7(const type_88fe36f4c8147011&
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_readable_or_writea_io_read_future(self, fd, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_readable_or_writea_io_read_future(self, fd, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1884,9 +1875,9 @@ type_985ccee9f848aaa0 contract_6969c31a55f0f2af5eed(type_c141f34497b5dd6c& self,
 //@ target seastar::reactor_backend_uring_base::send_completion_base::send_completion_base(unsigned long)
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:696adec3d9ec90dd44a25f73840646c3a329c673be3032293ad49c4508d5a7c1", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1645, "offset": 56442}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt send_completion_base_kernel_backend_configured(self, to_write) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures send_completion_base_kernel_backend_configured(self, to_write)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_696adec3d9ec90dd44a2(type_d97de764a6e2690a& self, type_1ccd4ff48d738a8a to_write);
@@ -1894,9 +1885,9 @@ void contract_696adec3d9ec90dd44a2(type_d97de764a6e2690a& self, type_1ccd4ff48d7
 //@ target seastar::prepare_iocb(const seastar::internal::io_request &, seastar::io_completion *, seastar::internal::linux_abi::iocb &)
 //@ bind {"canonical_signature": "void (const seastar::internal::io_request &, seastar::io_completion *, seastar::internal::linux_abi::iocb &)", "id": "clang:69b2c22aed268e0b36da75a7e79f101d1f590df3d6222b3e0155eb586815e9ad", "owner": {"column": 6, "file": "src/core/reactor_backend.cc", "line": 93, "offset": 2678}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_prepare_iocb_effected(req, desc, iocb) -> bool
+//@ antt backend_io_ring_invariant(req) -> bool
 //@ requires true
-//@ ensures reactor_backend_prepare_iocb_effected(req, desc, iocb)
+//@ ensures backend_io_ring_invariant(req)
 //@ throws true
 //@ modifies desc
 //@ modifies iocb
@@ -1905,9 +1896,9 @@ void contract_69b2c22aed268e0b36da(type_c0f96e244b4615b2 req, type_8dc179796c4d0
 //@ target seastar::task_quota_aio_completion::complete_with(long)
 //@ bind {"canonical_signature": "void (long)", "id": "clang:6b367890bde184f1559b1d5fc7082733e9f987b4a579121349e9406ca3163f35", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 509, "offset": 16914}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt task_quota_aio_completion_complete_with_dispatched(self, ret) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures task_quota_aio_completion_complete_with_dispatched(self, ret)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_6b367890bde184f1559b(type_cfcf69fb59fff5e7& self, type_5d211299914f66d1 ret);
@@ -1917,10 +1908,10 @@ void contract_6b367890bde184f1559b(type_cfcf69fb59fff5e7& self, type_5d211299914
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_general_context_flush_processed(self) -> integer
+//@ antt backend_completions_reaped(self) -> integer
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == aio_general_context_flush_processed(self)
+//@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
 //@ throws true
 //@ modifies self
@@ -1932,11 +1923,11 @@ type_1ccd4ff48d738a8a contract_6c62659ab9786810f798(type_db67bd8515ab5117& self)
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_submit_work_progressed(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == aio_storage_context_submit_work_progressed(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_6e189d8cb2572bd4858a(type_a6a687016202432f& self);
@@ -1946,10 +1937,10 @@ bool contract_6e189d8cb2572bd4858a(type_a6a687016202432f& self);
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_writeable_io_write_future(self, fd, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_writeable_io_write_future(self, fd, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -1959,9 +1950,9 @@ type_985ccee9f848aaa0 contract_71aca1e376b5043a8063(type_f3ab21023c883a82& self,
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:72d70fcf40b1e893c46ab32264edf0186de444cebc670652d33197d2cdfdf602", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 2057, "offset": 73742}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt recv_some_completion_complete_dispatched(self, bytes) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures recv_some_completion_complete_dispatched(self, bytes)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_72d70fcf40b1e893c46a(type_f970f808339a7ffd& self, type_1ccd4ff48d738a8a bytes) noexcept;
@@ -1969,10 +1960,9 @@ void contract_72d70fcf40b1e893c46a(type_f970f808339a7ffd& self, type_1ccd4ff48d7
 //@ target seastar::uring::try_create_asymmetric_uring_impl::(lambda at src/core/reactor_backend.cc:2095:24)::operator()(type-parameter-0-0) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:7477822805c305af9a4b67dccabf9f5e7ad67d024b83f7bbef39d04c4c4f08a7", "owner": {"column": 24, "file": "src/core/reactor_backend.cc", "line": 2095, "offset": 75184}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt try_create_asymmetric_uring_op_produced(self, arg0_exception, result) -> bool
-//@ requires kernel_io_uring_ffi_219()
-//@ ensures try_create_asymmetric_uring_op_produced(self, arg0_exception, result)
+//@ antt backend_selector_consistent(self, result) -> bool
+//@ requires true
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_7477822805c305af9a4b(const type_d6bba572b84765e6& self, type_929260ad9b9ea9fe arg0_exception);
@@ -1983,11 +1973,11 @@ type_929260ad9b9ea9fe contract_7477822805c305af9a4b(const type_d6bba572b84765e6&
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_start_tick_applied(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_start_tick_applied(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_74bad0e61bf086a0b091(type_f3ab21023c883a82& self);
@@ -1996,9 +1986,9 @@ void contract_74bad0e61bf086a0b091(type_f3ab21023c883a82& self);
 //@ bind {"canonical_signature": "void (seastar::reactor &, seastar::file_desc &)", "id": "clang:74cb885f1185b2294367480091dac1de0d33fe25e164bd7f3d0b534b7cacec6b", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1492, "offset": 51451}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt hrtimer_completion_kernel_backend_configured(self, r, timerfd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_signal_timer_syscall_219()
-//@ ensures hrtimer_completion_kernel_backend_configured(self, r, timerfd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -2010,10 +2000,10 @@ void contract_74cb885f1185b2294367(type_4a1fc66a03fadc99& self, type_9943f32293a
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_writeable_io_write_future(self, fd, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_writeable_io_write_future(self, fd, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2024,10 +2014,10 @@ type_985ccee9f848aaa0 contract_74fa3dae82d153513efb(type_c141f34497b5dd6c& self,
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_readable_io_read_future(self, fd, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_readable_io_read_future(self, fd, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2036,9 +2026,9 @@ type_985ccee9f848aaa0 contract_75a3bb33e87553c0e15e(type_c141f34497b5dd6c& self,
 //@ target seastar::reactor_backend_uring_base::read_completion_base::get_size()
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:77cccf35c5c49ea1825ed63fd6a960211383b4e32a408acd8b9e30f16193b496", "owner": {"column": 16, "file": "src/core/reactor_backend.cc", "line": 1616, "offset": 55572}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt read_completion_base_get_size_total(self) -> integer
+//@ antt backend_completions_reaped(self) -> integer
 //@ requires true
-//@ ensures result == read_completion_base_get_size_total(self)
+//@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
 //@ throws true
 //@ modifies self
@@ -2050,11 +2040,11 @@ type_1ccd4ff48d738a8a contract_77cccf35c5c49ea1825e(type_cd8b5cc48fc9ada5& self)
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_accept_io_read_future(self, listenfd, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires kernel_posix_io_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_accept_io_read_future(self, listenfd, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies listenfd
@@ -2066,11 +2056,11 @@ type_3588fe0f5f31b768 contract_7aa528e3b9b7b22ee17c(type_74256a2e938b0f3a& self,
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_request_preemption_effected(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_request_preemption_effected(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_7d30b775443bb7c4c4d9(type_f3ab21023c883a82& self);
@@ -2078,9 +2068,9 @@ void contract_7d30b775443bb7c4c4d9(type_f3ab21023c883a82& self);
 //@ target seastar::uring::asymmetric_uring_reactor_backend_configurator::verify_allocations(const std::vector<seastar::resource::cpu> &) const
 //@ bind {"canonical_signature": "void (const std::vector<seastar::resource::cpu> &) const", "id": "clang:7d4d69ea2d7cebf4c3e796a2a6b50e1aaa8d4b3c724bce8cb6a621a2b8089707", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 2424, "offset": 87823}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt asymmetric_uring_reactor_bac_verify_allo_effected(self, allocations) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures asymmetric_uring_reactor_bac_verify_allo_effected(self, allocations)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies nothing
 void contract_7d4d69ea2d7cebf4c3e7(const type_c281fbf6143b189b& self, type_014e6699a024e458 allocations);
@@ -2089,9 +2079,9 @@ void contract_7d4d69ea2d7cebf4c3e7(const type_c281fbf6143b189b& self, type_014e6
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:80399c38b53e7625a4cb416c8091e43238a07428a0932109b20b3b743de38718", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 151, "offset": 4811}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt aio_storage_context_kernel_rings_closed(self) -> bool
+//@ antt backend_io_ring_closed(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures aio_storage_context_kernel_rings_closed(self)
+//@ ensures backend_io_ring_closed(self)
 //@ throws false
 //@ modifies self
 void contract_80399c38b53e7625a4cb(type_a6a687016202432f& self) noexcept;
@@ -2102,11 +2092,11 @@ void contract_80399c38b53e7625a4cb(type_a6a687016202432f& self) noexcept;
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt reactor_backend_uring_base_make_timerfd_constructed(result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures reactor_backend_uring_base_make_timerfd_constructed(result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_f0398f5cedf1cbdc contract_811d90155645b7afb884();
@@ -2115,9 +2105,9 @@ type_f0398f5cedf1cbdc contract_811d90155645b7afb884();
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:836fc6287584c9768e612571258833bf59c01c1c0443a76ed0e3ec0d0f3b4760", "owner": {"column": 29, "file": "src/core/reactor_backend.cc", "line": 2119, "offset": 76120}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt try_create_asymmetric_uring_op_effected(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures try_create_asymmetric_uring_op_effected(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies nothing
 void contract_836fc6287584c9768e61(const type_cb31d7758437cc96& self) noexcept;
@@ -2127,10 +2117,10 @@ void contract_836fc6287584c9768e61(const type_cb31d7758437cc96& self) noexcept;
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_accept_io_read_future(self, listenfd, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_accept_io_read_future(self, listenfd, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies listenfd
@@ -2141,20 +2131,21 @@ type_3588fe0f5f31b768 contract_840581712f7a08b9e726(type_c141f34497b5dd6c& self,
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_make_pollable_fd_s_constructed(self, fd, speculate, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_make_pollable_fd_s_constructed(self, fd, speculate, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ modifies fd
 type_33dd3a94d178a29d contract_85845263033b1f4fd53e(type_c141f34497b5dd6c& self, type_f0398f5cedf1cbdc fd, type_2ee842f4af8c9a48 speculate);
 
 //@ target seastar::reactor_backend_uring_base::promise_completion_base::get_future()
 //@ bind {"canonical_signature": "seastar::future<type-parameter-0-0> ()", "id": "clang:85e3bda0b2b5ed2005dbb2a454a70bdf31fc6903ccc940219e6e27020cb43d32", "owner": {"column": 19, "file": "src/core/reactor_backend.cc", "line": 1525, "offset": 52603}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "promise_completion_base<T>", "kind": "ClassTemplate", "name": "promise_completion_base", "usr": "c:@N@seastar@S@reactor_backend_uring_base@ST>1#T@promise_completion_base"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt promise_completion_base_get_future_async_future(self, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures promise_completion_base_get_future_async_future(self, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 type_a7666b1bde793549 contract_85e3bda0b2b5ed2005db(type_3e83b2bdc7332c32& self);
@@ -2163,9 +2154,9 @@ type_a7666b1bde793549 contract_85e3bda0b2b5ed2005db(type_3e83b2bdc7332c32& self)
 //@ bind {"canonical_signature": "bool ()", "id": "clang:864352f5867b17caa11a0952148517599e7d21d110a58926f478f16dc47c42d5", "owner": {"column": 32, "file": "src/core/reactor_backend.cc", "line": 2608, "offset": 96020}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt reactor_backend_selector_has_enough_aio_flag() -> bool
+//@ antt aio_events_pending() -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures result == reactor_backend_selector_has_enough_aio_flag()
+//@ ensures result == aio_events_pending()
 //@ throws true
 //@ modifies nothing
 bool contract_864352f5867b17caa11a();
@@ -2174,9 +2165,9 @@ bool contract_864352f5867b17caa11a();
 //@ bind {"canonical_signature": "io_uring_sqe *()", "id": "clang:871e1be572d0ff1fdde76c50d85c52b0f9d89ca3b29dc1895b0c16f3b0585d08", "owner": {"column": 21, "file": "src/core/reactor_backend.cc", "line": 1663, "offset": 56968}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_get_sqe_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_uring_base_get_sqe_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_0f1bebfe0059c434 contract_871e1be572d0ff1fdde7(type_e01c80310bf91c72& self);
@@ -2184,12 +2175,10 @@ type_0f1bebfe0059c434 contract_871e1be572d0ff1fdde7(type_e01c80310bf91c72& self)
 //@ target seastar::reactor_backend_uring_base::reset_preemption_monitor()
 //@ bind {"canonical_signature": "void ()", "id": "clang:87487dd24d890a8aca1b5c18db12e863282ef32630af6ede291609408f6516e7", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1818, "offset": 63044}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt reactor_backend_uring_base_reset_preempt_removed(self) -> bool
-//@ requires kernel_signal_timer_syscall_219()
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures reactor_backend_uring_base_reset_preempt_removed(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_87487dd24d890a8aca1b(type_e01c80310bf91c72& self);
@@ -2198,9 +2187,9 @@ void contract_87487dd24d890a8aca1b(type_e01c80310bf91c72& self);
 //@ bind {"canonical_signature": "std::optional<io_uring> (int, bool)", "id": "clang:882bd407849bd626aa487881eea40570032cb3e88048d8d9bc458b4ae4db8b1b", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 2133, "offset": 76506}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt uring_try_create_attached_asymmetric_uri_constructed(uring_fd, throw_on_error, result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures uring_try_create_attached_asymmetric_uri_constructed(uring_fd, throw_on_error, result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_618bac18e9366d98 contract_882bd407849bd626aa48(int uring_fd, bool throw_on_error);
@@ -2208,9 +2197,9 @@ type_618bac18e9366d98 contract_882bd407849bd626aa48(int uring_fd, bool throw_on_
 //@ target seastar::completion_with_iocb::completion_with_iocb(int, int, void *)
 //@ bind {"canonical_signature": "void (int, int, void *)", "id": "clang:883e1d93647a5f21e41ec536587127faa9bff0055ac92716ad75a4be12db870f", "owner": {"column": 23, "file": "src/core/reactor_backend.cc", "line": 473, "offset": 15859}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt completion_with_iocb_kernel_backend_configured(self, fd, events) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures completion_with_iocb_kernel_backend_configured(self, fd, events)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies user_data
@@ -2219,9 +2208,9 @@ void contract_883e1d93647a5f21e41e(type_3ca54f1af386eb17& self, int fd, int even
 //@ target seastar::reactor_backend_selector::create(seastar::reactor &)
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::reactor_backend> (seastar::reactor &)", "id": "clang:893eadb4c365d85d8b389087e6a63ac6b8c91574e94c243f3749c3cb5c707f5c", "owner": {"column": 60, "file": "src/core/reactor_backend.cc", "line": 2627, "offset": 96932}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_selector_create_constructed(self, r, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_selector_create_constructed(self, r, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -2232,10 +2221,10 @@ type_314a4589c9768753 contract_893eadb4c365d85d8b38(type_bdbe534927145fa0& self,
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_kernel_submit_work_progressed(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_aio_kernel_submit_work_progressed(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_895b12f257b7bb3f41d2(type_f3ab21023c883a82& self);
@@ -2260,31 +2249,33 @@ void contract_8aa5bf56982da3f8da46(type_f3ab21023c883a82& self, type_2435e48d667
 //@ target seastar::epoll_pollable_fd_state::epoll_pollable_fd_state(seastar::file_desc, seastar::pollable_fd_state::speculation)
 //@ bind {"canonical_signature": "void (seastar::file_desc, seastar::pollable_fd_state::speculation)", "id": "clang:8b0e8b3b2603695e36bbc26aa2426388b751f698a8263661f9de2ce0edc747eb", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1038, "offset": 35770}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt epoll_pollable_fd_state_kernel_backend_configured(self, fd, speculate) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures epoll_pollable_fd_state_kernel_backend_configured(self, fd, speculate)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
+//@ modifies fd
 void contract_8b0e8b3b2603695e36bb(type_e439d541d83ef092& self, type_f0398f5cedf1cbdc fd, type_660ab05c8cc799d5 speculate);
 
 //@ target seastar::reactor_backend_uring_base::make_pollable_fd_state(seastar::file_desc, seastar::pollable_fd_state::speculation)
 //@ bind {"canonical_signature": "boost::intrusive_ptr<seastar::pollable_fd_state> (seastar::file_desc, seastar::pollable_fd_state::speculation)", "id": "clang:8ca843cf70b11f35ede264538745e288466ae37127ea633bd13f96852e70a11f", "owner": {"column": 35, "file": "src/core/reactor_backend.cc", "line": 1827, "offset": 63396}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_make_pollable_constructed(self, fd, speculate, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_uring_base_make_pollable_constructed(self, fd, speculate, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ modifies fd
 type_33dd3a94d178a29d contract_8ca843cf70b11f35ede2(type_e01c80310bf91c72& self, type_f0398f5cedf1cbdc fd, type_2ee842f4af8c9a48 speculate);
 
 //@ target seastar::reactor_backend_uring_base::uring_pollable_fd_state::uring_pollable_fd_state(seastar::file_desc, seastar::pollable_fd_state::speculation)
 //@ bind {"canonical_signature": "void (seastar::file_desc, seastar::pollable_fd_state::speculation)", "id": "clang:8ff21e711160b898921c926bc1dfff587a7b06570f1c28575979d6a86d4c6c15", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1444, "offset": 49460}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt uring_pollable_fd_state_kernel_backend_configured(self, desc, speculate) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures uring_pollable_fd_state_kernel_backend_configured(self, desc, speculate)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_8ff21e711160b898921c(type_f7a577f2e3297d8a& self, type_f0398f5cedf1cbdc desc, type_660ab05c8cc799d5 speculate);
@@ -2294,10 +2285,10 @@ void contract_8ff21e711160b898921c(type_f7a577f2e3297d8a& self, type_f0398f5cedf
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_get_epoll_future_async_future(self, pfd, event, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_get_epoll_future_async_future(self, pfd, event, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies pfd
@@ -2306,9 +2297,9 @@ type_985ccee9f848aaa0 contract_91075ff0ea57ceeb7789(type_c141f34497b5dd6c& self,
 //@ target seastar::reactor_backend_asymmetric_uring::connect(seastar::pollable_fd_state &, seastar::socket_address &)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::pollable_fd_state &, seastar::socket_address &)", "id": "clang:91383eec11e46adaaf88cdd434a843afb58f92636339e86b639756c3025e7639", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 2501, "offset": 91299}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_asymmetric_u_connect_startup_future(self, fd, sa, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_asymmetric_u_connect_startup_future(self, fd, sa, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2319,9 +2310,9 @@ type_985ccee9f848aaa0 contract_91383eec11e46adaaf88(type_34260b4775114673& self,
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &, seastar::temporary_buffer<char>)", "id": "clang:915d8cb174e1042850468f3298d978ba2949f80fbe68430e6ee2e9cafd002cc0", "owner": {"column": 17, "file": "src/core/reactor_backend.cc", "line": 1947, "offset": 68949}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt read_some_op_effected(self, fd, buffer) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures read_some_op_effected(self, fd, buffer)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2331,11 +2322,9 @@ void contract_915d8cb174e104285046(type_3ccdfd7c8455cb7d& self, type_705a4c6dc97
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:91af57a510354ac6cc5d84165d8a93107740ee550c9a07f8c06277728ad6bd2c", "owner": {"column": 5, "file": "src/core/reactor_backend.cc", "line": 1746, "offset": 60287}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt reactor_backend_uring_base_kernel_rings_closed(self) -> bool
+//@ antt backend_io_ring_closed(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ requires kernel_posix_io_syscall_219()
-//@ ensures reactor_backend_uring_base_kernel_rings_closed(self)
+//@ ensures backend_io_ring_closed(self)
 //@ throws false
 //@ modifies self
 void contract_91af57a510354ac6cc5d(type_e01c80310bf91c72& self) noexcept;
@@ -2345,10 +2334,10 @@ void contract_91af57a510354ac6cc5d(type_e01c80310bf91c72& self) noexcept;
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_poll_async_future(self, fd, events, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_poll_async_future(self, fd, events, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2359,10 +2348,10 @@ type_985ccee9f848aaa0 contract_91b165c0e09c402987ca(type_f3ab21023c883a82& self,
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_recvmsg_io_read_future(self, fd, iov, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_recvmsg_io_read_future(self, fd, iov, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2373,10 +2362,10 @@ type_85e298c11cea490f contract_93573c07ef20b010d7aa(type_c141f34497b5dd6c& self,
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_stop_teardown_future(self, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures aio_storage_context_stop_teardown_future(self, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws false
 //@ modifies self
 type_985ccee9f848aaa0 contract_93e2d12de321ab8623c1(type_a6a687016202432f& self) noexcept;
@@ -2384,9 +2373,9 @@ type_985ccee9f848aaa0 contract_93e2d12de321ab8623c1(type_a6a687016202432f& self)
 //@ target seastar::reactor_backend_uring_base::queue_pending_file_io()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:94594c8466876da55ac29e68006cef81ba17d0dbfc78fe8281d5d2c6f1730f65", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1690, "offset": 57931}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_queue_pending_satisfied(self) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires true
-//@ ensures result == reactor_backend_uring_base_queue_pending_satisfied(self)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_94594c8466876da55ac2(type_e01c80310bf91c72& self);
@@ -2397,11 +2386,11 @@ bool contract_94594c8466876da55ac2(type_e01c80310bf91c72& self);
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt reactor_backend_epoll_kernel_backend_configured(self, r) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures reactor_backend_epoll_kernel_backend_configured(self, r)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -2411,9 +2400,9 @@ void contract_946717723424aae1c784(type_c141f34497b5dd6c& self, type_9943f32293a
 //@ bind {"canonical_signature": "seastar::future<> (seastar::pollable_fd_state &, int)", "id": "clang:961556d8ac6bc9fb95e3bac49bd2372a4cc34ff885dbc44dab621a01de1de61d", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1673, "offset": 57273}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_poll_async_future(self, fd, events, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_uring_base_poll_async_future(self, fd, events, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2424,10 +2413,10 @@ type_985ccee9f848aaa0 contract_961556d8ac6bc9fb95e3(type_e01c80310bf91c72& self,
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt scheduler_fair_dispatch_216() -> bool
-//@ antt reactor_backend_uring_base_wait_and_proc_dispatched(self, active_sigmask) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires scheduler_fair_dispatch_216()
-//@ ensures reactor_backend_uring_base_wait_and_proc_dispatched(self, active_sigmask)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_96fd4ea5da428d464f18(type_e01c80310bf91c72& self, type_2435e48d667bb833 active_sigmask);
@@ -2435,12 +2424,10 @@ void contract_96fd4ea5da428d464f18(type_e01c80310bf91c72& self, type_2435e48d667
 //@ target seastar::reactor_backend_uring::get_backend_name() const
 //@ bind {"canonical_signature": "std::basic_string_view<char> () const", "id": "clang:9747531d74c09698f6cac689df75f07ea15cd18e95ad3a9f8b8e501eed38d335", "owner": {"column": 30, "file": "src/core/reactor_backend.cc", "line": 1838, "offset": 63849}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_get_backend_name_snapshot(self, result) -> bool
-//@ requires kernel_io_uring_ffi_219()
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_get_backend_name_snapshot(self, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_944a8c1d9b091ec2 contract_9747531d74c09698f6ca(const type_74256a2e938b0f3a& self);
@@ -2449,9 +2436,9 @@ type_944a8c1d9b091ec2 contract_9747531d74c09698f6ca(const type_74256a2e938b0f3a&
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:978d18bfcf2ea7113e9f2f4856dd087a66c205352aaa700faac4736188c6217d", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 1267, "offset": 43089}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt try_create_uring_op_effected(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures try_create_uring_op_effected(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies nothing
 void contract_978d18bfcf2ea7113e9f(const type_2b8a9a5b0a893bf3& self) noexcept;
@@ -2459,9 +2446,9 @@ void contract_978d18bfcf2ea7113e9f(const type_2b8a9a5b0a893bf3& self) noexcept;
 //@ target seastar::completion_with_iocb::maybe_queue(seastar::aio_general_context &)
 //@ bind {"canonical_signature": "void (seastar::aio_general_context &)", "id": "clang:99276022facd18bdf122ad10838f5628d3cab11e49e1feacbda2dbf300f2f3c7", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 478, "offset": 16026}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt completion_with_iocb_maybe_queue_enqueued(self, context) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures completion_with_iocb_maybe_queue_enqueued(self, context)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies context
@@ -2471,15 +2458,13 @@ void contract_99276022facd18bdf122(type_3ca54f1af386eb17& self, type_9444a56d1db
 //@ bind {"canonical_signature": "void (int, seastar::file_desc &, seastar::file_desc &)", "id": "clang:9bdabf120f66ad80190fd3a3b4308b500798377065d559c7b599c8f3a5b37691", "owner": {"column": 29, "file": "src/core/reactor_backend.cc", "line": 943, "offset": 31659}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
-//@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_maybe_switch_stead_applied(self, timeout, from, to) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
-//@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_maybe_switch_stead_applied(self, timeout, from, to)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies from
@@ -2489,9 +2474,9 @@ void contract_9bdabf120f66ad80190f(type_c141f34497b5dd6c& self, int timeout, typ
 //@ target seastar::epoll_pollable_fd_state::get_completion_future(int)
 //@ bind {"canonical_signature": "seastar::future<> (int)", "id": "clang:9dd8d42fd86cc5392bac3001272766a718c64fc51928cb014cce25d2184db71d", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1041, "offset": 35916}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt epoll_pollable_fd_state_get_completion_f_async_future(self, event, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures epoll_pollable_fd_state_get_completion_f_async_future(self, event, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_9dd8d42fd86cc5392bac(type_e439d541d83ef092& self, int event);
@@ -2500,9 +2485,9 @@ type_985ccee9f848aaa0 contract_9dd8d42fd86cc5392bac(type_e439d541d83ef092& self,
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:9de2110216174621845acf9e3a28a7533e3147b9d7aead793809cd325be65bfc", "owner": {"column": 15, "file": "src/core/reactor_backend.cc", "line": 1304, "offset": 44264}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt reactor_backend_mlock_limit_quantity() -> integer
+//@ antt backend_completions_reaped() -> integer
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures result == reactor_backend_mlock_limit_quantity()
+//@ ensures result == backend_completions_reaped()
 //@ ensures result >= 0
 //@ throws true
 //@ modifies nothing
@@ -2511,9 +2496,9 @@ type_1ccd4ff48d738a8a contract_9de2110216174621845a();
 //@ target seastar::reactor_backend_selector::available()
 //@ bind {"canonical_signature": "std::vector<seastar::reactor_backend_selector> ()", "id": "clang:9e47306cd673c86c98b66363f963afcf1381d2f4b48b302a9869072d0b7d6be1", "owner": {"column": 65, "file": "src/core/reactor_backend.cc", "line": 2650, "offset": 97703}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_selector_available_produced(result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires true
-//@ ensures reactor_backend_selector_available_produced(result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_6ec8870df9ba9852 contract_9e47306cd673c86c98b6();
@@ -2522,9 +2507,9 @@ type_6ec8870df9ba9852 contract_9e47306cd673c86c98b6();
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &, const seastar::socket_address &)", "id": "clang:9f0445dd9bd1f7ba69c8e46626d25f7b3ab802cb915afa07b748554052bfef75", "owner": {"column": 13, "file": "src/core/reactor_backend.cc", "line": 1878, "offset": 65825}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt connect_completion_kernel_backend_configured(self, fd, sa) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures connect_completion_kernel_backend_configured(self, fd, sa)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2534,9 +2519,9 @@ void contract_9f0445dd9bd1f7ba69c8(type_cfd05c60276204bc& self, type_705a4c6dc97
 //@ bind {"canonical_signature": "std::optional<io_uring> (io_uring_params, bool)", "id": "clang:9f37aa5a721eada0f26d4df421d49bce24ec38a2776217cd8cda7fb79db514fd", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 2075, "offset": 74459}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt uring_try_create_asymmetric_uring_impl_constructed(params, throw_on_error, result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures uring_try_create_asymmetric_uring_impl_constructed(params, throw_on_error, result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_618bac18e9366d98 contract_9f37aa5a721eada0f26d(type_05f0600fa5205c02 params, bool throw_on_error);
@@ -2548,12 +2533,12 @@ type_618bac18e9366d98 contract_9f37aa5a721eada0f26d(type_05f0600fa5205c02 params
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_switch_steady_cloc_applied(self, from, to) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_switch_steady_cloc_applied(self, from, to)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies from
@@ -2563,9 +2548,9 @@ void contract_a02a822d7c13d96d81e7(type_c141f34497b5dd6c& self, type_05bf07cce4e
 //@ target seastar::reactor_backend_asymmetric_uring::recvmsg(seastar::pollable_fd_state &, const std::vector<iovec> &)
 //@ bind {"canonical_signature": "seastar::future<unsigned long> (seastar::pollable_fd_state &, const std::vector<iovec> &)", "id": "clang:a14c738b5de8f304da3be23a752a8f8d8b61f9027e96ca3ffb2f44466e6f9ece", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 2514, "offset": 92026}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_asymmetric_u_recvmsg_io_read_future(self, fd, iov, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_asymmetric_u_recvmsg_io_read_future(self, fd, iov, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2575,9 +2560,9 @@ type_85e298c11cea490f contract_a14c738b5de8f304da3b(type_34260b4775114673& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:a244e284ee7e7df591a303885235035e3de9607ea621c9bb7ce71f6d324d8c57", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1812, "offset": 62814}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt reactor_backend_uring_base_stop_tick_removed(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures reactor_backend_uring_base_stop_tick_removed(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_a244e284ee7e7df591a3(type_e01c80310bf91c72& self);
@@ -2585,11 +2570,11 @@ void contract_a244e284ee7e7df591a3(type_e01c80310bf91c72& self);
 //@ target seastar::reactor_backend_uring_base::recvmsg_completion_base::msghdr()
 //@ bind {"canonical_signature": "msghdr *()", "id": "clang:a2723270da06395beed90afac3733e479ddb84b8110e7281ad9049708cb657ae", "owner": {"column": 19, "file": "src/core/reactor_backend.cc", "line": 1597, "offset": 54980}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt recvmsg_completion_base_msghdr_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures recvmsg_completion_base_msghdr_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
-//@ modifies self
+//@ modifies nothing
 type_4e8880d88cdfe576 contract_a2723270da06395beed9(type_8fab3f424e9c797a& self);
 
 //@ target seastar::reactor_backend_epoll::sendmsg(seastar::pollable_fd_state &, std::span<iovec>, unsigned long)
@@ -2597,10 +2582,10 @@ type_4e8880d88cdfe576 contract_a2723270da06395beed9(type_8fab3f424e9c797a& self)
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_sendmsg_io_write_future(self, fd, iovs, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_sendmsg_io_write_future(self, fd, iovs, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2611,10 +2596,10 @@ type_85e298c11cea490f contract_a2a2d8d74d85419aae79(type_c141f34497b5dd6c& self,
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt active_shard_count() -> integer
-//@ antt asymmetric_uring_reactor_bac_initialize_applied(self, shard, allocations) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires shard < active_shard_count()
-//@ ensures asymmetric_uring_reactor_bac_initialize_applied(self, shard, allocations)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_a3046155c6df44d19c0a(type_c281fbf6143b189b& self, type_b1bcf07f36014c2b shard, type_014e6699a024e458 allocations);
@@ -2624,10 +2609,10 @@ void contract_a3046155c6df44d19c0a(type_c281fbf6143b189b& self, type_b1bcf07f360
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_retry_loop_async_future(self, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures aio_storage_context_retry_loop_async_future(self, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_a3d7732c9318505816af(type_a6a687016202432f& self);
@@ -2635,9 +2620,9 @@ type_985ccee9f848aaa0 contract_a3d7732c9318505816af(type_a6a687016202432f& self)
 //@ target seastar::reactor_backend_uring_base::connect_completion_base::connect_completion_base(const seastar::socket_address &)
 //@ bind {"canonical_signature": "void (const seastar::socket_address &)", "id": "clang:a6162318597b452e5ff3cd02bc9e6a5340efb3fb8005b1517ac4be93630061ae", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1573, "offset": 54214}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt connect_completion_base_kernel_backend_configured(self, sa) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures connect_completion_base_kernel_backend_configured(self, sa)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_a6162318597b452e5ff3(type_44722cee4805025f& self, type_861fdf1b8597568f sa);
@@ -2645,10 +2630,9 @@ void contract_a6162318597b452e5ff3(type_44722cee4805025f& self, type_861fdf1b859
 //@ target seastar::try_create_uring::(lambda at src/core/reactor_backend.cc:1254:24)::operator()(type-parameter-0-0) const
 //@ bind {"canonical_signature": "auto (type-parameter-0-0) const", "id": "clang:a6ef1b6b0f6102f948db405a01333ff07d1ea58d0e90afd2a5f8796eb9f124a1", "owner": {"column": 24, "file": "src/core/reactor_backend.cc", "line": 1254, "offset": 42659}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt try_create_uring_op_produced(self, arg0_exception, result) -> bool
-//@ requires kernel_io_uring_ffi_219()
-//@ ensures try_create_uring_op_produced(self, arg0_exception, result)
+//@ antt backend_selector_consistent(self, result) -> bool
+//@ requires true
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_a6ef1b6b0f6102f948db(const type_0497f82664200cd1& self, type_929260ad9b9ea9fe arg0_exception);
@@ -2656,10 +2640,9 @@ type_929260ad9b9ea9fe contract_a6ef1b6b0f6102f948db(const type_0497f82664200cd1&
 //@ target seastar::reactor_backend_uring_base::reap_kernel_completions()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:a73745e121551eb79452876dd14c8188e04aaaa2b8a14dc369940462f01c2ca3", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1749, "offset": 60391}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_reap_kernel_c_progressed(self) -> bool
-//@ requires kernel_io_uring_ffi_219()
-//@ ensures result == reactor_backend_uring_base_reap_kernel_c_progressed(self)
+//@ antt uring_cqes_pending(self) -> bool
+//@ requires true
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_a73745e121551eb79452(type_e01c80310bf91c72& self);
@@ -2669,10 +2652,10 @@ bool contract_a73745e121551eb79452(type_e01c80310bf91c72& self);
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_recv_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_recv_some_io_read_future(self, fd, ba, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2683,9 +2666,9 @@ type_c768435079fda568 contract_a76895cf6285246a9477(type_74256a2e938b0f3a& self,
 //@ bind {"canonical_signature": "bool ()", "id": "clang:a7ff66c0d9deaec741cda262ec57314bc0d38d49d3542a906f22b8b3e6d2b141", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 1315, "offset": 44480}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_detect_io_uring_satisfied() -> bool
+//@ antt uring_cqes_pending() -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures result == reactor_backend_detect_io_uring_satisfied()
+//@ ensures result == uring_cqes_pending()
 //@ throws true
 //@ modifies nothing
 bool contract_a7ff66c0d9deaec741cd();
@@ -2693,9 +2676,9 @@ bool contract_a7ff66c0d9deaec741cd();
 //@ target seastar::epoll_pollable_fd_state::get_desc(int)
 //@ bind {"canonical_signature": "seastar::pollable_fd_state_completion *(int)", "id": "clang:a8100135fbbe0566bbeb9c7ae714fdafc9705780414d3dc2d6a9eefe09da1107", "owner": {"column": 35, "file": "src/core/reactor_backend.cc", "line": 1028, "offset": 35548}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt epoll_pollable_fd_state_get_desc_handle_ref(self, events, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures epoll_pollable_fd_state_get_desc_handle_ref(self, events, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_0947c0e21b7fd017 contract_a8100135fbbe0566bbeb(type_e439d541d83ef092& self, int events);
@@ -2703,9 +2686,9 @@ type_0947c0e21b7fd017 contract_a8100135fbbe0566bbeb(type_e439d541d83ef092& self,
 //@ target seastar::reactor_backend_uring_base::read_completion_base::read_completion_base(seastar::temporary_buffer<char>)
 //@ bind {"canonical_signature": "void (seastar::temporary_buffer<char>)", "id": "clang:a9ce803cc99ade00102ebfb40162166c908537001f1b6c810e23443c062f6fea", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1606, "offset": 55208}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt read_completion_base_kernel_backend_configured(self, buffer) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures read_completion_base_kernel_backend_configured(self, buffer)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_a9ce803cc99ade00102e(type_cd8b5cc48fc9ada5& self, type_5d82556cecb7d450 buffer);
@@ -2714,9 +2697,9 @@ void contract_a9ce803cc99ade00102e(type_cd8b5cc48fc9ada5& self, type_5d82556cecb
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:aaf7373bd7dd3e81866a51cfcaea896519caf2d7383501c70e6eb8d0e827c86e", "owner": {"column": 29, "file": "src/core/reactor_backend.cc", "line": 1279, "offset": 43627}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt try_create_uring_op_effected(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures try_create_uring_op_effected(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies nothing
 void contract_aaf7373bd7dd3e81866a(const type_6cf7ff0a8ba446ff& self) noexcept;
@@ -2726,10 +2709,10 @@ void contract_aaf7373bd7dd3e81866a(const type_6cf7ff0a8ba446ff& self) noexcept;
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_read_io_read_future(self, fd, buffer, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_read_io_read_future(self, fd, buffer, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2740,13 +2723,11 @@ type_85e298c11cea490f contract_ab6c2937e54bbd082baa(type_f3ab21023c883a82& self,
 //@ bind {"canonical_signature": "void ()", "id": "clang:ae459c85961b8e4848b954c7f3173d28485cd899e4ccf985f1adfd1f4356fd7f", "owner": {"column": 29, "file": "src/core/reactor_backend.cc", "line": 1217, "offset": 41395}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
-//@ antt cpu_memory_ordering_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_start_handling_sig_dispatched(self) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
-//@ requires cpu_memory_ordering_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_start_handling_sig_dispatched(self)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_ae459c85961b8e4848b9(type_c141f34497b5dd6c& self);
@@ -2754,9 +2735,9 @@ void contract_ae459c85961b8e4848b9(type_c141f34497b5dd6c& self);
 //@ target seastar::reactor_backend_uring_base::connect_completion_base::posix_sockaddr()
 //@ bind {"canonical_signature": "sockaddr *()", "id": "clang:af1bcbfc208f83e96fc94559043a82715855ac103ee9d1416507a396fd5dfb56", "owner": {"column": 21, "file": "src/core/reactor_backend.cc", "line": 1579, "offset": 54427}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt connect_completion_base_posix_sockaddr_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures connect_completion_base_posix_sockaddr_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_fa678642aaa632db contract_af1bcbfc208f83e96fc9(type_44722cee4805025f& self);
@@ -2766,10 +2747,10 @@ type_fa678642aaa632db contract_af1bcbfc208f83e96fc9(type_44722cee4805025f& self)
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_writev_io_write_future(self, fd, iovs, result) -> bool
+//@ antt epoll_io_future_armed(self, result) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_writev_io_write_future(self, fd, iovs, result)
+//@ ensures epoll_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2780,10 +2761,10 @@ type_85e298c11cea490f contract_b02787957476fc495ced(type_c141f34497b5dd6c& self,
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt aio_storage_context_kernel_backend_configured(self, r) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
-//@ ensures aio_storage_context_kernel_backend_configured(self, r)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -2793,9 +2774,9 @@ void contract_b1bfc14030affe9cfc2b(type_a6a687016202432f& self, type_9943f32293a
 //@ bind {"canonical_signature": "bool () const", "id": "clang:b2cea4f9f64dc66f9066283e9c3283b24f8d453f044bcfd95873624ee7f25838", "owner": {"column": 37, "file": "src/core/reactor_backend.cc", "line": 386, "offset": 12957}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt retry_loop_op_satisfied(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures result == retry_loop_op_satisfied(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_b2cea4f9f64dc66f9066(const type_4fb9339bb0d02081& self);
@@ -2805,20 +2786,21 @@ bool contract_b2cea4f9f64dc66f9066(const type_4fb9339bb0d02081& self);
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_make_pollable_fd_sta_constructed(self, fd, speculate, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_make_pollable_fd_sta_constructed(self, fd, speculate, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ modifies fd
 type_33dd3a94d178a29d contract_b4b477e53340d89d5597(type_f3ab21023c883a82& self, type_f0398f5cedf1cbdc fd, type_2ee842f4af8c9a48 speculate);
 
 //@ target seastar::noop_reactor_backend_configurator::configured_cpuset() const
 //@ bind {"canonical_signature": "const std::set<unsigned int> &() const", "id": "clang:b4ddf3f7b0738de8dd010862b72640bae4f4ce8a257ab5289cd1dc8b0e3bc755", "owner": {"column": 37, "file": "src/core/reactor_backend.cc", "line": 2587, "offset": 95425}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt noop_reactor_backend_configu_configured_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures noop_reactor_backend_configu_configured_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies nothing
 type_711d712055efdf66 contract_b4ddf3f7b0738de8dd01(const type_59c4d005a5e21289& self);
@@ -2826,9 +2808,9 @@ type_711d712055efdf66 contract_b4ddf3f7b0738de8dd01(const type_59c4d005a5e21289&
 //@ target seastar::pollable_fd_state_completion::reset()
 //@ bind {"canonical_signature": "void ()", "id": "clang:b58c1ce3070bf6a0b294df840f04082e07fd97dd707752fe4b1a94567651dd74", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 88, "offset": 2626}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt pollable_fd_state_completion_reset_removed(self) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures pollable_fd_state_completion_reset_removed(self)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_b58c1ce3070bf6a0b294(type_b1deba59bba096be& self);
@@ -2838,10 +2820,10 @@ void contract_b58c1ce3070bf6a0b294(type_b1deba59bba096be& self);
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_poll_rdhup_async_future(self, fd, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_poll_rdhup_async_future(self, fd, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2850,9 +2832,9 @@ type_985ccee9f848aaa0 contract_b62e2c2def29f9ecc0f5(type_f3ab21023c883a82& self,
 //@ target seastar::reactor_backend_asymmetric_uring::read_some(seastar::pollable_fd_state &, seastar::internal::buffer_allocator *)
 //@ bind {"canonical_signature": "seastar::future<seastar::temporary_buffer<char>> (seastar::pollable_fd_state &, seastar::internal::buffer_allocator *)", "id": "clang:b688c50244b8aa5fd168d3b682a0fc1615593afe81cba066d9db271b4ed1581d", "owner": {"column": 44, "file": "src/core/reactor_backend.cc", "line": 2520, "offset": 92368}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_asymmetric_u_read_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_asymmetric_u_read_some_io_read_future(self, fd, ba, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2864,10 +2846,10 @@ type_c768435079fda568 contract_b688c50244b8aa5fd168(type_34260b4775114673& self,
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_sendmsg_io_write_future(self, fd, iovs, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_sendmsg_io_write_future(self, fd, iovs, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2877,9 +2859,9 @@ type_85e298c11cea490f contract_b6e9f2808a89e269cfb4(type_74256a2e938b0f3a& self,
 //@ bind {"canonical_signature": "seastar::future<seastar::temporary_buffer<char>> () const", "id": "clang:b733177826123355acbe3e5bd4ba2ae133205cdefbaa6dd0b4917833c400b41b", "owner": {"column": 34, "file": "src/core/reactor_backend.cc", "line": 1943, "offset": 68778}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt read_some_op_async_future(self, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures read_some_op_async_future(self, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies nothing
 type_5520c6cc2c2eeb4b contract_b733177826123355acbe(const type_1bfcfc9bbe20ea4d& self);
@@ -2889,10 +2871,10 @@ type_5520c6cc2c2eeb4b contract_b733177826123355acbe(const type_1bfcfc9bbe20ea4d&
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_recvmsg_io_read_future(self, fd, iov, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_recvmsg_io_read_future(self, fd, iov, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2902,9 +2884,9 @@ type_85e298c11cea490f contract_b8be6fedb7083f509fdc(type_74256a2e938b0f3a& self,
 //@ bind {"canonical_signature": "void (int, siginfo_t *, void *)", "id": "clang:b90fb801545d52a103735a4254deeb37aae98a68115873a58fff851ea74ca8d3", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1806, "offset": 62578}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt reactor_backend_uring_base_signal_receiv_dispatched(self, signo, siginfo, ignore) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires kernel_signal_timer_syscall_219()
-//@ ensures reactor_backend_uring_base_signal_receiv_dispatched(self, signo, siginfo, ignore)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies siginfo
@@ -2914,9 +2896,9 @@ void contract_b90fb801545d52a10373(type_e01c80310bf91c72& self, int signo, type_
 //@ target seastar::reactor_backend_uring_base::readable_or_writeable(seastar::pollable_fd_state &)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::pollable_fd_state &)", "id": "clang:b924d53b9ce200a013aaeb229837577211ea6eba7030ecd1fcf013a31842c092", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 1795, "offset": 62190}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_readable_or_w_io_read_future(self, fd, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_uring_base_readable_or_w_io_read_future(self, fd, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -2926,9 +2908,9 @@ type_985ccee9f848aaa0 contract_b924d53b9ce200a013aa(type_e01c80310bf91c72& self,
 //@ bind {"canonical_signature": "void (long)", "id": "clang:bac0cc0b78121799c50ae9aa07916e0af9d4f582eecd6f8c11d4b7ae563460dc", "owner": {"column": 25, "file": "src/core/reactor_backend.cc", "line": 499, "offset": 16679}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt hrtimer_aio_completion_complete_with_dispatched(self, ret) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures hrtimer_aio_completion_complete_with_dispatched(self, ret)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_bac0cc0b78121799c50a(type_fc33a2d15323de92& self, type_5d211299914f66d1 ret);
@@ -2939,11 +2921,11 @@ void contract_bac0cc0b78121799c50a(type_fc33a2d15323de92& self, type_5d211299914
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt preempt_io_context_service_preempting_io_progressed(self) -> bool
+//@ antt backend_events_ready(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures result == preempt_io_context_service_preempting_io_progressed(self)
+//@ ensures result == backend_events_ready(self)
 //@ throws true
 //@ modifies self
 bool contract_bb77285c3a565086625f(type_bae92c7bd4e1f8ed& self);
@@ -2954,11 +2936,11 @@ bool contract_bb77285c3a565086625f(type_bae92c7bd4e1f8ed& self);
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt preempt_io_context_reset_preemption_moni_removed(self) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures preempt_io_context_reset_preemption_moni_removed(self)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_bbe177d247f6a12c6c9b(type_bae92c7bd4e1f8ed& self);
@@ -2967,9 +2949,9 @@ void contract_bbe177d247f6a12c6c9b(type_bae92c7bd4e1f8ed& self);
 //@ bind {"canonical_signature": "bool () const", "id": "clang:bcfb98155050da92e2e3708d6e44182fd1317bfa48bed12e8f6b4fb8267c06df", "owner": {"column": 33, "file": "src/core/reactor_backend.cc", "line": 234, "offset": 7484}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt iocb_pool_has_capacity_flag(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures result == iocb_pool_has_capacity_flag(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_bcfb98155050da92e2e3(const type_ee82ebc34f1233e3& self);
@@ -2978,9 +2960,9 @@ bool contract_bcfb98155050da92e2e3(const type_ee82ebc34f1233e3& self);
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:beb20b380b2e05260a000751f39b63d673157e229713d484b334af184b9c3c63", "owner": {"column": 71, "file": "src/core/reactor_backend.cc", "line": 187, "offset": 6184}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt stop_op_async_future(self, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures stop_op_async_future(self, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies nothing
 type_06ac888f7d20997f contract_beb20b380b2e05260a00(const type_855b4533456235e6& self);
@@ -2988,14 +2970,10 @@ type_06ac888f7d20997f contract_beb20b380b2e05260a00(const type_855b4533456235e6&
 //@ target seastar::reactor_backend_epoll::kernel_events_can_sleep() const
 //@ bind {"canonical_signature": "bool () const", "id": "clang:bf97a9d95801d08958d6c25349508f7380c9d639b6058080db3683aa6e210317", "owner": {"column": 29, "file": "src/core/reactor_backend.cc", "line": 1089, "offset": 37471}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_epoll_syscall_219() -> bool
-//@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_kernel_events_can_satisfied(self) -> bool
-//@ requires kernel_epoll_syscall_219()
-//@ requires cooperative_reactor_deadline_212()
+//@ antt epoll_events_pending(self) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_epoll_kernel_events_can_satisfied(self)
+//@ ensures result == epoll_events_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_bf97a9d95801d08958d6(const type_c141f34497b5dd6c& self);
@@ -3003,9 +2981,9 @@ bool contract_bf97a9d95801d08958d6(const type_c141f34497b5dd6c& self);
 //@ target seastar::reactor_backend_asymmetric_uring::recv_some(seastar::pollable_fd_state &, seastar::internal::buffer_allocator *)
 //@ bind {"canonical_signature": "seastar::future<seastar::temporary_buffer<char>> (seastar::pollable_fd_state &, seastar::internal::buffer_allocator *)", "id": "clang:c34e71168931aa0a6277c2ac0399d344111566e775bd409a9eaff6f419cfc54e", "owner": {"column": 44, "file": "src/core/reactor_backend.cc", "line": 2541, "offset": 93525}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_asymmetric_u_recv_some_io_read_future(self, fd, ba, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_asymmetric_u_recv_some_io_read_future(self, fd, ba, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3019,12 +2997,12 @@ type_c768435079fda568 contract_c34e71168931aa0a6277(type_34260b4775114673& self,
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_reset_preemption_m_removed(self) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_reset_preemption_m_removed(self)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_c36fc7beb48db7a08545(type_c141f34497b5dd6c& self);
@@ -3032,9 +3010,9 @@ void contract_c36fc7beb48db7a08545(type_c141f34497b5dd6c& self);
 //@ target seastar::reactor_backend_uring_base::sendmsg_completion_base::sendmsg_completion_base(std::span<iovec>, unsigned long)
 //@ bind {"canonical_signature": "void (std::span<iovec>, unsigned long)", "id": "clang:c3f2450fd68c832c50303e381c2dca3a7a5ef97799bd3d2c030e277de02b47f7", "owner": {"column": 9, "file": "src/core/reactor_backend.cc", "line": 1628, "offset": 55921}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sendmsg_completion_base_kernel_backend_configured(self, iovs, to_write) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures sendmsg_completion_base_kernel_backend_configured(self, iovs, to_write)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_c3f2450fd68c832c5030(type_050c323a68af5134& self, type_4a31c5d54042ba6e iovs, type_1ccd4ff48d738a8a to_write);
@@ -3042,9 +3020,9 @@ void contract_c3f2450fd68c832c5030(type_050c323a68af5134& self, type_4a31c5d5404
 //@ target seastar::have_md_devices()
 //@ bind {"canonical_signature": "bool ()", "id": "clang:c44ebad88f1136c09b73168e4a09b660b6bfbb1db8a1762881d5caba044eae9b", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 1294, "offset": 43999}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_have_md_devices_satisfied() -> bool
+//@ antt backend_events_ready() -> bool
 //@ requires true
-//@ ensures result == reactor_backend_have_md_devices_satisfied()
+//@ ensures result == backend_events_ready()
 //@ throws true
 //@ modifies nothing
 bool contract_c44ebad88f1136c09b73();
@@ -3054,10 +3032,10 @@ bool contract_c44ebad88f1136c09b73();
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_recvmsg_io_read_future(self, fd, iov, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_recvmsg_io_read_future(self, fd, iov, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3068,10 +3046,10 @@ type_85e298c11cea490f contract_c4ac9c8419bf8a2729ad(type_f3ab21023c883a82& self,
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_kernel_submit_work_progressed(self) -> bool
+//@ antt epoll_events_pending(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_epoll_kernel_submit_work_progressed(self)
+//@ ensures result == epoll_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_c5a2d974b3ad0575c63f(type_c141f34497b5dd6c& self);
@@ -3079,9 +3057,9 @@ bool contract_c5a2d974b3ad0575c63f(type_c141f34497b5dd6c& self);
 //@ target seastar::reactor_backend_uring_base::promise_completion_base::~promise_completion_base<T>()
 //@ bind {"canonical_signature": "void ()", "id": "clang:c657cdb27e20a0355ae109e16c362332306e9d41c47196a0c5b7a008790764a8", "owner": {"column": 17, "file": "src/core/reactor_backend.cc", "line": 1520, "offset": 52388}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "promise_completion_base<T>", "kind": "ClassTemplate", "name": "promise_completion_base", "usr": "c:@N@seastar@S@reactor_backend_uring_base@ST>1#T@promise_completion_base"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt promise_completion_base_kernel_rings_closed(self) -> bool
+//@ antt backend_io_ring_closed(self) -> bool
 //@ requires true
-//@ ensures promise_completion_base_kernel_rings_closed(self)
+//@ ensures backend_io_ring_closed(self)
 //@ throws false
 //@ modifies self
 void contract_c657cdb27e20a0355ae1(type_3e83b2bdc7332c32& self);
@@ -3089,9 +3067,9 @@ void contract_c657cdb27e20a0355ae1(type_3e83b2bdc7332c32& self);
 //@ target seastar::hrtimer_aio_completion::hrtimer_aio_completion(seastar::reactor &, seastar::file_desc &)
 //@ bind {"canonical_signature": "void (seastar::reactor &, seastar::file_desc &)", "id": "clang:c685e9edeb34f1fc1e3944074798fc27e2810edbe1fa4d3082801daa701c8fde", "owner": {"column": 25, "file": "src/core/reactor_backend.cc", "line": 485, "offset": 16186}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt hrtimer_aio_completion_kernel_backend_configured(self, r, fd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures hrtimer_aio_completion_kernel_backend_configured(self, r, fd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -3101,9 +3079,9 @@ void contract_c685e9edeb34f1fc1e39(type_fc33a2d15323de92& self, type_9943f32293a
 //@ target seastar::reactor_backend_uring_base::submit_io_request(const seastar::internal::io_request &, seastar::io_completion *)
 //@ bind {"canonical_signature": "void (const seastar::internal::io_request &, seastar::io_completion *)", "id": "clang:c72135b7ba3d779bc7ad06cde1b6708c870eaf8b90a2a15640d37f2b81bc7ea4", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1684, "offset": 57704}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_submit_io_req_dispatched(self, req, completion) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures reactor_backend_uring_base_submit_io_req_dispatched(self, req, completion)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies completion
@@ -3113,9 +3091,9 @@ void contract_c72135b7ba3d779bc7ad(type_e01c80310bf91c72& self, type_2ebd23fbeb1
 //@ bind {"canonical_signature": "std::optional<io_uring> (unsigned int, bool)", "id": "clang:c89ee0148af56d863299a6a35d554322ff99ba8f1a9b4aed8a2cce6e6146a741", "owner": {"column": 1, "file": "src/core/reactor_backend.cc", "line": 1236, "offset": 42034}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_try_create_uring_constructed(queue_len, throw_on_error, result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_try_create_uring_constructed(queue_len, throw_on_error, result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_618bac18e9366d98 contract_c89ee0148af56d863299(unsigned int queue_len, bool throw_on_error);
@@ -3125,10 +3103,10 @@ type_618bac18e9366d98 contract_c89ee0148af56d863299(unsigned int queue_len, bool
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_reap_kernel_completi_progressed(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_aio_reap_kernel_completi_progressed(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_c94da653a7b147a4ba7d(type_f3ab21023c883a82& self);
@@ -3137,9 +3115,9 @@ bool contract_c94da653a7b147a4ba7d(type_f3ab21023c883a82& self);
 //@ bind {"canonical_signature": "std::shared_ptr<seastar::reactor_backend_configurator> (std::set<unsigned int>, const seastar::reactor_options &, const seastar::smp_options &) const", "id": "clang:ca9af59405eaa6671363c54f3689793fc1596f6b371163d8a7ec87ef842c6d59", "owner": {"column": 73, "file": "src/core/reactor_backend.cc", "line": 2667, "offset": 98276}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_selector_configurator_snapshot(self, cpu_set, reactor_opts, result) -> bool
+//@ antt backend_selector_consistent(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_selector_configurator_snapshot(self, cpu_set, reactor_opts, result)
+//@ ensures backend_selector_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_eb122d4490aa3fd0 contract_ca9af59405eaa6671363(const type_bdbe534927145fa0& self, type_fc869e120652b28e cpu_set, type_9f1cdfe96f4126af reactor_opts, type_63e882ae023f3d1d smp_opts);
@@ -3148,9 +3126,9 @@ type_eb122d4490aa3fd0 contract_ca9af59405eaa6671363(const type_bdbe534927145fa0&
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:ccac7977876c86e59490c8828297ca55bfcf8cf8da84fbb2c77309dfbc0127b7", "owner": {"column": 33, "file": "src/core/reactor_backend.cc", "line": 228, "offset": 7374}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt iocb_pool_outstanding_quantity(self) -> integer
+//@ antt backend_completions_reaped(self) -> integer
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures result == iocb_pool_outstanding_quantity(self)
+//@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
 //@ throws true
 //@ modifies nothing
@@ -3163,12 +3141,12 @@ unsigned int contract_ccac7977876c86e59490(const type_ee82ebc34f1233e3& self);
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_can_sleep_flag(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures result == aio_storage_context_can_sleep_flag(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_cd1bda292f8581373f89(const type_a6a687016202432f& self);
@@ -3176,9 +3154,9 @@ bool contract_cd1bda292f8581373f89(const type_a6a687016202432f& self);
 //@ target seastar::pollable_fd_state_completion::complete_with(long)
 //@ bind {"canonical_signature": "void (long)", "id": "clang:ce06ae47551771f1bee98f17e0ed5ba24d22e76b6f872c16289fea4b5773d0b5", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 78, "offset": 2204}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt pollable_fd_state_completion_complete_wi_dispatched(self, res) -> bool
+//@ antt backend_io_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures pollable_fd_state_completion_complete_wi_dispatched(self, res)
+//@ ensures backend_io_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_ce06ae47551771f1bee9(type_b1deba59bba096be& self, type_5d211299914f66d1 res);
@@ -3188,10 +3166,10 @@ void contract_ce06ae47551771f1bee9(type_b1deba59bba096be& self, type_5d211299914
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_read_io_read_future(self, fd, buffer, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_read_io_read_future(self, fd, buffer, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3222,12 +3200,12 @@ void contract_d032404c3937dc602414(type_c141f34497b5dd6c& self, type_2435e48d667
 //@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_arm_highres_timer_enqueued(self, its) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_arm_highres_timer_enqueued(self, its)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_d119a6685adfbdfc2bc2(type_c141f34497b5dd6c& self, type_369384e4fb2ae7af its);
@@ -3239,12 +3217,12 @@ void contract_d119a6685adfbdfc2bc2(type_c141f34497b5dd6c& self, type_369384e4fb2
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_request_preemption_effected(self) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_request_preemption_effected(self)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_d1e0fc9630677647c5c3(type_c141f34497b5dd6c& self);
@@ -3253,9 +3231,9 @@ void contract_d1e0fc9630677647c5c3(type_c141f34497b5dd6c& self);
 //@ bind {"canonical_signature": "bool ()", "id": "clang:d33125833f87605c54c146e72e8650db547117d0aef57e5c5807640d98d83f32", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1709, "offset": 58704}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_do_process_ke_progressed(self) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures result == reactor_backend_uring_base_do_process_ke_progressed(self)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_d33125833f87605c54c1(type_e01c80310bf91c72& self);
@@ -3263,9 +3241,9 @@ bool contract_d33125833f87605c54c1(type_e01c80310bf91c72& self);
 //@ target seastar::uring::compute_assignments::(lambda at src/core/reactor_backend.cc:2274:32)::operator()(const std::vector<unsigned int> &) const
 //@ bind {"canonical_signature": "unsigned int (const std::vector<unsigned int> &) const", "id": "clang:d3355775f73807ea6c44c30010c5010d7d0c4eb16e88b1a6506eef6e9da27afa", "owner": {"column": 32, "file": "src/core/reactor_backend.cc", "line": 2274, "offset": 81437}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt compute_assignments_op_quantity(self, candidates) -> integer
+//@ antt backend_completions_reaped(self) -> integer
 //@ requires true
-//@ ensures result == compute_assignments_op_quantity(self, candidates)
+//@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
 //@ throws true
 //@ modifies nothing
@@ -3274,14 +3252,10 @@ unsigned int contract_d3355775f73807ea6c44(const type_0b82b3735da04cd9& self, ty
 //@ target seastar::reactor_backend_aio::kernel_events_can_sleep() const
 //@ bind {"canonical_signature": "bool () const", "id": "clang:d42dc03374e4c15cfdd1c2489824470d8a75b6b7e01885c5af550c696de01e8a", "owner": {"column": 27, "file": "src/core/reactor_backend.cc", "line": 660, "offset": 22097}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_kernel_events_can_sl_satisfied(self) -> bool
-//@ requires kernel_linux_aio_syscall_219()
-//@ requires cooperative_reactor_deadline_212()
+//@ antt aio_events_pending(self) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_aio_kernel_events_can_sl_satisfied(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_d42dc03374e4c15cfdd1(const type_f3ab21023c883a82& self);
@@ -3289,9 +3263,9 @@ bool contract_d42dc03374e4c15cfdd1(const type_f3ab21023c883a82& self);
 //@ target seastar::reactor_backend_asymmetric_uring::read(seastar::pollable_fd_state &, void *, unsigned long)
 //@ bind {"canonical_signature": "seastar::future<unsigned long> (seastar::pollable_fd_state &, void *, unsigned long)", "id": "clang:d57a911ca453f54f97c9c131d6895608358389f7a77aae97937b94f142ef48c8", "owner": {"column": 28, "file": "src/core/reactor_backend.cc", "line": 2507, "offset": 91635}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_asymmetric_u_read_io_read_future(self, fd, buffer, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_asymmetric_u_read_io_read_future(self, fd, buffer, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3301,10 +3275,9 @@ type_85e298c11cea490f contract_d57a911ca453f54f97c9(type_34260b4775114673& self,
 //@ target seastar::reactor_backend_uring_base::uring_pollable_fd_state::get_desc(int)
 //@ bind {"canonical_signature": "seastar::pollable_fd_state_completion *(int)", "id": "clang:d5cc65c2f714c989b7361a4d3dd48ced820e2c2d505321ff9e5cca40a1d5648f", "owner": {"column": 39, "file": "src/core/reactor_backend.cc", "line": 1447, "offset": 49648}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt uring_pollable_fd_state_get_desc_handle_ref(self, events, result) -> bool
-//@ requires kernel_io_uring_ffi_219()
-//@ ensures uring_pollable_fd_state_get_desc_handle_ref(self, events, result)
+//@ antt backend_completion_bound(self, result) -> bool
+//@ requires true
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_0947c0e21b7fd017 contract_d5cc65c2f714c989b736(type_f7a577f2e3297d8a& self, int events);
@@ -3313,9 +3286,9 @@ type_0947c0e21b7fd017 contract_d5cc65c2f714c989b736(type_f7a577f2e3297d8a& self,
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &, const std::vector<iovec> &)", "id": "clang:d5d3b6f215b0c073b4a3619cc781cf7a0ebde8a0c4fc2d170aa30d807e71c877", "owner": {"column": 13, "file": "src/core/reactor_backend.cc", "line": 1913, "offset": 67376}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt recvmsg_completion_kernel_backend_configured(self, fd, iov) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures recvmsg_completion_kernel_backend_configured(self, fd, iov)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3324,9 +3297,9 @@ void contract_d5d3b6f215b0c073b4a3(type_cf01a978a4faef6f& self, type_705a4c6dc97
 //@ target seastar::uring::asymmetric_uring_reactor_backend_configurator::allocate_async_workers(const seastar::reactor_options &, const seastar::smp_options &)
 //@ bind {"canonical_signature": "void (const seastar::reactor_options &, const seastar::smp_options &)", "id": "clang:d87df620cdf1fa32411c65bcd1251e1427983147b39fe845cd4bbd214d291080", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 2398, "offset": 86582}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt asymmetric_uring_reactor_bac_allocate_as_effected(self, reactor_opts, smp_opts) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures asymmetric_uring_reactor_bac_allocate_as_effected(self, reactor_opts, smp_opts)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_d87df620cdf1fa32411c(type_c281fbf6143b189b& self, type_9f1cdfe96f4126af reactor_opts, type_63e882ae023f3d1d smp_opts);
@@ -3334,9 +3307,9 @@ void contract_d87df620cdf1fa32411c(type_c281fbf6143b189b& self, type_9f1cdfe96f4
 //@ target seastar::uring::asymmetric_uring_reactor_backend_configurator::configured_cpuset() const
 //@ bind {"canonical_signature": "const std::set<unsigned int> &() const", "id": "clang:da38566cf600bdfa1de06498dd5c4fa1c53d9fa44184108f1adce05ffc57fe9d", "owner": {"column": 37, "file": "src/core/reactor_backend.cc", "line": 2420, "offset": 87737}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt asymmetric_uring_reactor_bac_configured_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures asymmetric_uring_reactor_bac_configured_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies nothing
 type_711d712055efdf66 contract_da38566cf600bdfa1de0(const type_c281fbf6143b189b& self);
@@ -3345,9 +3318,9 @@ type_711d712055efdf66 contract_da38566cf600bdfa1de0(const type_c281fbf6143b189b&
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &)", "id": "clang:dad5427efc2ca559156fe81de0bc28595151bca2afc1c134d4c4d4ff57eafc44", "owner": {"column": 13, "file": "src/core/reactor_backend.cc", "line": 1859, "offset": 64814}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt accept_completion_kernel_backend_configured(self, listenfd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures accept_completion_kernel_backend_configured(self, listenfd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies listenfd
@@ -3358,10 +3331,10 @@ void contract_dad5427efc2ca559156f(type_9fa1a0acd0bd94ff& self, type_705a4c6dc97
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt scheduler_fair_dispatch_216() -> bool
-//@ antt wait_and_process_op_effected(self) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires scheduler_fair_dispatch_216()
-//@ ensures wait_and_process_op_effected(self)
+//@ ensures epoll_ring_invariant(self)
 //@ throws false
 //@ modifies nothing
 void contract_dbbd211a3264ca38d103(const type_f473043fd9154546& self) noexcept;
@@ -3370,9 +3343,9 @@ void contract_dbbd211a3264ca38d103(const type_f473043fd9154546& self) noexcept;
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:dc4e1afea9303ae3320b485879d638c63bbc3aecdc84069830c33d9d1d63da36", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 439, "offset": 14792}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt aio_general_context_kernel_rings_closed(self) -> bool
+//@ antt backend_io_ring_closed(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures aio_general_context_kernel_rings_closed(self)
+//@ ensures backend_io_ring_closed(self)
 //@ throws false
 //@ modifies self
 void contract_dc4e1afea9303ae3320b(type_db67bd8515ab5117& self) noexcept;
@@ -3380,9 +3353,9 @@ void contract_dc4e1afea9303ae3320b(type_db67bd8515ab5117& self) noexcept;
 //@ target seastar::reactor_backend_uring_base::sendmsg_completion_base::to_write() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:dc59c2d51a12db13139a14f5c29581ac58e8c274394a0e56d20e14aab0483cb9", "owner": {"column": 16, "file": "src/core/reactor_backend.cc", "line": 1636, "offset": 56218}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sendmsg_completion_base_to_write_processed(self) -> integer
+//@ antt backend_completions_reaped(self) -> integer
 //@ requires true
-//@ ensures result == sendmsg_completion_base_to_write_processed(self)
+//@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
 //@ throws false
 //@ modifies nothing
@@ -3392,9 +3365,9 @@ type_1ccd4ff48d738a8a contract_dc59c2d51a12db13139a(const type_050c323a68af5134&
 //@ bind {"canonical_signature": "bool ()", "id": "clang:dcecd7f22d90dd9d1c38972c7aa775e0514a26421c80aea27c3c0c917c9c1f1b", "owner": {"column": 10, "file": "src/core/reactor_backend.cc", "line": 1652, "offset": 56617}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_base_do_flush_subm_progressed(self) -> bool
+//@ antt uring_cqes_pending(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures result == reactor_backend_uring_base_do_flush_subm_progressed(self)
+//@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_dcecd7f22d90dd9d1c38(type_e01c80310bf91c72& self);
@@ -3402,12 +3375,10 @@ bool contract_dcecd7f22d90dd9d1c38(type_e01c80310bf91c72& self);
 //@ target seastar::reactor_backend_uring_base::recurring_eventfd_or_timerfd_completion::complete_with(long)
 //@ bind {"canonical_signature": "void (long)", "id": "clang:dda084f746e7bf0a13bbcbb238a8c0b3193659ec38a4bf1aeb065c15e7a64e43", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 1466, "offset": 50367}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt kernel_signal_timer_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt recurring_eventfd_or_timerfd_complete_wi_dispatched(self, res) -> bool
-//@ requires kernel_signal_timer_syscall_219()
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures recurring_eventfd_or_timerfd_complete_wi_dispatched(self, res)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_dda084f746e7bf0a13bb(type_7a3fadd18ec7fbed& self, type_5d211299914f66d1 res);
@@ -3415,9 +3386,9 @@ void contract_dda084f746e7bf0a13bb(type_7a3fadd18ec7fbed& self, type_5d211299914
 //@ target seastar::reactor_backend_uring_base::promise_completion_base::set_exception(std::__exception_ptr::exception_ptr) noexcept
 //@ bind {"canonical_signature": "void (std::__exception_ptr::exception_ptr) noexcept", "id": "clang:e012ac8c6ec55fb7a548ac2517ab8247357a157f80767ee0b624db79f5653f42", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1521, "offset": 52439}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "promise_completion_base<T>", "kind": "ClassTemplate", "name": "promise_completion_base", "usr": "c:@N@seastar@S@reactor_backend_uring_base@ST>1#T@promise_completion_base"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt promise_completion_base_set_exception_applied(self, eptr) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures promise_completion_base_set_exception_applied(self, eptr)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_e012ac8c6ec55fb7a548(type_3e83b2bdc7332c32& self, type_57beb24ed10e6c79 eptr) noexcept;
@@ -3426,9 +3397,9 @@ void contract_e012ac8c6ec55fb7a548(type_3e83b2bdc7332c32& self, type_57beb24ed10
 //@ bind {"canonical_signature": "void (seastar::reactor &, seastar::file_desc &, seastar::file_desc &)", "id": "clang:e12f5d906b8ba4fd3c83a9c50005daea73b92e40de76ff46e42d2680f9fa8ef8", "owner": {"column": 21, "file": "src/core/reactor_backend.cc", "line": 522, "offset": 17208}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt preempt_io_context_kernel_backend_configured(self, r, task_quota) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures preempt_io_context_kernel_backend_configured(self, r, task_quota)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -3441,10 +3412,10 @@ void contract_e12f5d906b8ba4fd3c83(type_bae92c7bd4e1f8ed& self, type_9943f32293a
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_readable_or_writeabl_io_read_future(self, fd, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_readable_or_writeabl_io_read_future(self, fd, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3453,9 +3424,9 @@ type_985ccee9f848aaa0 contract_e15b122f2eed37335510(type_f3ab21023c883a82& self,
 //@ target seastar::reactor_backend_uring_base::readable(seastar::pollable_fd_state &)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::pollable_fd_state &)", "id": "clang:e32232b1be5b4eeda7c0cd00c43a89a1ad434f245a77245cb8d1dd3e26efc89c", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 1789, "offset": 61982}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_readable_io_read_future(self, fd, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_uring_base_readable_io_read_future(self, fd, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3469,13 +3440,13 @@ type_985ccee9f848aaa0 contract_e32232b1be5b4eeda7c0(type_e01c80310bf91c72& self,
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_wait_and_process_progressed(self, timeout, active_sigmask) -> bool
+//@ antt epoll_events_pending(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
 //@ requires cpu_memory_ordering_219()
 //@ requires scheduler_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures result == reactor_backend_epoll_wait_and_process_progressed(self, timeout, active_sigmask)
+//@ ensures result == epoll_events_pending(self)
 //@ throws true
 //@ modifies self
 bool contract_e76e37f53de642e82f98(type_c141f34497b5dd6c& self, int timeout, type_2435e48d667bb833 active_sigmask);
@@ -3484,9 +3455,9 @@ bool contract_e76e37f53de642e82f98(type_c141f34497b5dd6c& self, int timeout, typ
 //@ bind {"canonical_signature": "void (seastar::reactor &)", "id": "clang:e9996be769c4c593c9cd2eeee36eddb403d5ad97fe9187818e659fbaac2faf37", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 2477, "offset": 90185}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_asymmetric_u_kernel_backend_configured(self, r) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_asymmetric_u_kernel_backend_configured(self, r)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -3495,9 +3466,9 @@ void contract_e9996be769c4c593c9cd(type_34260b4775114673& self, type_9943f32293a
 //@ target seastar::reactor_backend_asymmetric_uring::accept::accept_completion::accept_completion(seastar::pollable_fd_state &)
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &)", "id": "clang:e9ad852e97d311d2a0c9e391385686b093286713953e98b8830fe063a665f870", "owner": {"column": 13, "file": "src/core/reactor_backend.cc", "line": 2488, "offset": 90671}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt accept_completion_kernel_backend_configured(self, listenfd) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures accept_completion_kernel_backend_configured(self, listenfd)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies listenfd
@@ -3508,10 +3479,10 @@ void contract_e9ad852e97d311d2a0c9(type_0c2d6e7c6e7f2ea2& self, type_705a4c6dc97
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_uring_connect_startup_future(self, fd, sa, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires kernel_io_uring_ffi_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_uring_connect_startup_future(self, fd, sa, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3522,11 +3493,11 @@ type_985ccee9f848aaa0 contract_e9bb236da7b7e0dcb48c(type_74256a2e938b0f3a& self,
 //@ bind {"canonical_signature": "bool (const seastar::internal::io_request &, seastar::io_completion *) const", "id": "clang:ea0094d6f7cddc9af86031cf2f425b8b3904b9d0705a412c093e127fad1cb253", "owner": {"column": 23, "file": "src/core/reactor_backend.cc", "line": 178, "offset": 5787}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt stop_op_satisfied(self, req, desc) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures result == stop_op_satisfied(self, req, desc)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
-//@ modifies nothing
+//@ modifies desc
 bool contract_ea0094d6f7cddc9af860(const type_40da33ceac6a7974& self, type_2ebd23fbeb1da012 req, type_8dc179796c4d031a desc);
 
 //@ target seastar::reactor_backend_epoll::start_tick()
@@ -3536,12 +3507,12 @@ bool contract_ea0094d6f7cddc9af860(const type_40da33ceac6a7974& self, type_2ebd2
 //@ antt kernel_futex_pthread_syscall_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_start_tick_applied(self) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires kernel_futex_pthread_syscall_219()
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_start_tick_applied(self)
+//@ ensures epoll_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_ea12eb43ccd2e78282b5(type_c141f34497b5dd6c& self);
@@ -3550,9 +3521,9 @@ void contract_ea12eb43ccd2e78282b5(type_c141f34497b5dd6c& self);
 //@ bind {"canonical_signature": "void (seastar::reactor &)", "id": "clang:eb59dabcdbc8ac38ec936b30123c06d4fcfd396ea9d489759110e14690889a87", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1834, "offset": 63687}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt reactor_backend_uring_kernel_backend_configured(self, r) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures reactor_backend_uring_kernel_backend_configured(self, r)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -3561,19 +3532,19 @@ void contract_eb59dabcdbc8ac38ec93(type_74256a2e938b0f3a& self, type_9943f32293a
 //@ target seastar::reactor_backend_uring_base::sendmsg_completion_base::msghdr()
 //@ bind {"canonical_signature": "msghdr *()", "id": "clang:ed4d9e311ab909dde8ae81d9827361e10d8137d64539bc615daa5ab142ba7ab7", "owner": {"column": 19, "file": "src/core/reactor_backend.cc", "line": 1633, "offset": 56157}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sendmsg_completion_base_msghdr_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
-//@ ensures sendmsg_completion_base_msghdr_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
-//@ modifies self
+//@ modifies nothing
 type_4e8880d88cdfe576 contract_ed4d9e311ab909dde8ae(type_050c323a68af5134& self);
 
 //@ target seastar::pollable_fd_state_completion::get_future()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:ee36c823871d8f95df78fd657b57c6a0443dfe1b6192aacd5dd1a42acf3ef42b", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 81, "offset": 2286}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt pollable_fd_state_completion_get_future_async_future(self, result) -> bool
+//@ antt backend_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures pollable_fd_state_completion_get_future_async_future(self, result)
+//@ ensures backend_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_ee36c823871d8f95df78(type_b1deba59bba096be& self);
@@ -3581,9 +3552,9 @@ type_985ccee9f848aaa0 contract_ee36c823871d8f95df78(type_b1deba59bba096be& self)
 //@ target seastar::reactor_backend_uring_base::writeable(seastar::pollable_fd_state &)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::pollable_fd_state &)", "id": "clang:ef52ac83844315e9c5440c34b672d4b7add5f93b823417d39bcdac7c89b9cadb", "owner": {"column": 22, "file": "src/core/reactor_backend.cc", "line": 1792, "offset": 62085}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_writeable_io_write_future(self, fd, result) -> bool
+//@ antt uring_io_future_armed(self, result) -> bool
 //@ requires true
-//@ ensures reactor_backend_uring_base_writeable_io_write_future(self, fd, result)
+//@ ensures uring_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3592,9 +3563,9 @@ type_985ccee9f848aaa0 contract_ef52ac83844315e9c544(type_e01c80310bf91c72& self,
 //@ target seastar::reactor_backend_uring_base::accept_completion_base::set_exception(std::__exception_ptr::exception_ptr) noexcept
 //@ bind {"canonical_signature": "void (std::__exception_ptr::exception_ptr) noexcept", "id": "clang:f042511f52362dc7e3acb162cb3fc42f95a3e05ad45978e9ea77599a9e7d6ff7", "owner": {"column": 14, "file": "src/core/reactor_backend.cc", "line": 1545, "offset": 53230}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt accept_completion_base_set_exception_applied(self, eptr) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures accept_completion_base_set_exception_applied(self, eptr)
+//@ ensures uring_ring_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_f042511f52362dc7e3ac(type_272d1998b0a80d30& self, type_57beb24ed10e6c79 eptr) noexcept;
@@ -3603,9 +3574,9 @@ void contract_f042511f52362dc7e3ac(type_272d1998b0a80d30& self, type_57beb24ed10
 //@ bind {"canonical_signature": "void (seastar::pollable_fd_state &, std::span<iovec>, unsigned long)", "id": "clang:f0a85ebb96251b11db41af2648bccef7f7bbf0fa20f939a74ba7a05d7c498a83", "owner": {"column": 13, "file": "src/core/reactor_backend.cc", "line": 1982, "offset": 70541}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_io_uring_ffi_219() -> bool
-//@ antt sendmsg_completion_kernel_backend_configured(self, fd, iovs) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires kernel_io_uring_ffi_219()
-//@ ensures sendmsg_completion_kernel_backend_configured(self, fd, iovs)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3616,10 +3587,10 @@ void contract_f0a85ebb96251b11db41(type_599ba623b81b6649& self, type_705a4c6dc97
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_connect_startup_future(self, fd, sa, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_connect_startup_future(self, fd, sa, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3631,10 +3602,10 @@ type_985ccee9f848aaa0 contract_f16bb22cfa2354a49493(type_f3ab21023c883a82& self,
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_writev_io_write_future(self, fd, iovs, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_writev_io_write_future(self, fd, iovs, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies fd
@@ -3645,10 +3616,10 @@ type_85e298c11cea490f contract_f19d129597f5440c6f9c(type_f3ab21023c883a82& self,
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_cancel_iocb_removed(self, iocb) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures aio_storage_context_cancel_iocb_removed(self, iocb)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 //@ modifies iocb
@@ -3659,10 +3630,10 @@ void contract_f4579802c8f12b45aa78(type_a6a687016202432f& self, type_8da86e314ae
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_aio_accept_io_read_future(self, listenfd, result) -> bool
+//@ antt aio_io_future_armed(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_aio_accept_io_read_future(self, listenfd, result)
+//@ ensures aio_io_future_armed(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies listenfd
@@ -3671,9 +3642,9 @@ type_3588fe0f5f31b768 contract_f491879cabebe921288d(type_f3ab21023c883a82& self,
 //@ target seastar::reactor_backend_uring_base::start_handling_signal()
 //@ bind {"canonical_signature": "void ()", "id": "clang:f4f62935cbe8d0e41593a3069669c5bf4f27c840f901cb9566bd1795fd2cc3df", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1824, "offset": 63266}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt reactor_backend_uring_base_start_handlin_dispatched(self) -> bool
+//@ antt uring_ring_invariant(self) -> bool
 //@ requires true
-//@ ensures reactor_backend_uring_base_start_handlin_dispatched(self)
+//@ ensures uring_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_f4f62935cbe8d0e41593(type_e01c80310bf91c72& self);
@@ -3682,13 +3653,9 @@ void contract_f4f62935cbe8d0e41593(type_e01c80310bf91c72& self);
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:f56097f28f63f2a88516773fd2410d9cd434f15be28aa6825f5986be890d9c32", "owner": {"column": 26, "file": "src/core/reactor_backend.cc", "line": 2561, "offset": 94410}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt detect_aio_poll_op_effected(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ requires kernel_signal_timer_syscall_219()
-//@ requires kernel_posix_io_syscall_219()
-//@ ensures detect_aio_poll_op_effected(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws false
 //@ modifies nothing
 void contract_f56097f28f63f2a88516(const type_a3ae739a1799e5c9& self) noexcept;
@@ -3696,9 +3663,9 @@ void contract_f56097f28f63f2a88516(const type_a3ae739a1799e5c9& self) noexcept;
 //@ target seastar::reactor_backend_uring_base::recvmsg_completion_base::recvmsg_completion_base(const std::vector<iovec> &)
 //@ bind {"canonical_signature": "void (const std::vector<iovec> &)", "id": "clang:f57c6c9d1aaefe4709fa46b84a7a7b8adb3b2dc3549d7beaf178483c440f359f", "owner": {"column": 18, "file": "src/core/reactor_backend.cc", "line": 1592, "offset": 54770}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt recvmsg_completion_base_kernel_backend_configured(self, iov) -> bool
+//@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
-//@ ensures recvmsg_completion_base_kernel_backend_configured(self, iov)
+//@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_f57c6c9d1aaefe4709fa(type_8fab3f424e9c797a& self, type_4487e7873c686e3d iov);
@@ -3708,10 +3675,10 @@ void contract_f57c6c9d1aaefe4709fa(type_8fab3f424e9c797a& self, type_4487e7873c6
 //@ status ready
 //@ antt kernel_epoll_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt reactor_backend_epoll_forget_effected(self, fd) -> bool
+//@ antt epoll_ring_invariant(self) -> bool
 //@ requires kernel_epoll_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures reactor_backend_epoll_forget_effected(self, fd)
+//@ ensures epoll_ring_invariant(self)
 //@ throws false
 //@ modifies self
 //@ modifies fd
@@ -3722,10 +3689,10 @@ void contract_f6afe9703ec1e2121e97(type_c141f34497b5dd6c& self, type_705a4c6dc97
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_handle_aio_error_quantity(self, iocb, ec) -> integer
+//@ antt backend_completions_reaped(self) -> integer
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures result == aio_storage_context_handle_aio_error_quantity(self, iocb, ec)
+//@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
 //@ throws true
 //@ modifies self
@@ -3736,9 +3703,9 @@ type_1ccd4ff48d738a8a contract_f7361fd8f498f2f1e21d(type_a6a687016202432f& self,
 //@ bind {"canonical_signature": "bool () const", "id": "clang:f843a2f7a44db687de50d41dec04c822da7e1c05403750beaf405da1f4b70b22", "owner": {"column": 25, "file": "src/core/reactor_backend.cc", "line": 187, "offset": 6138}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "47dae2ea16ac1c6fe15fa0c1dd5bf838951e5a47ad00e7acf69708a4c719a20d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "6ecaa2d5d8de62fbb219a2e74ccbb1ba23432e2e32f4a1fc74a595cb04afddb4"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt stop_op_satisfied(self) -> bool
+//@ antt aio_events_pending(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures result == stop_op_satisfied(self)
+//@ ensures result == aio_events_pending(self)
 //@ throws true
 //@ modifies nothing
 bool contract_f843a2f7a44db687de50(const type_7eff4aa923fec7be& self);
@@ -3748,10 +3715,10 @@ bool contract_f843a2f7a44db687de50(const type_7eff4aa923fec7be& self);
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt aio_storage_context_signal_retry_loop_dispatched(self) -> bool
+//@ antt aio_ring_invariant(self) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
-//@ ensures aio_storage_context_signal_retry_loop_dispatched(self)
+//@ ensures aio_ring_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_f8bc9f4665077950336c(type_a6a687016202432f& self);
@@ -3760,9 +3727,9 @@ void contract_f8bc9f4665077950336c(type_a6a687016202432f& self);
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb &()", "id": "clang:f9c3792067dafc49fddd16c3a11477919076083a729e7578e9d458224e915c7d", "owner": {"column": 33, "file": "src/core/reactor_backend.cc", "line": 197, "offset": 6392}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt iocb_pool_get_one_handle_ref(self, result) -> bool
+//@ antt backend_completion_bound(self, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures iocb_pool_get_one_handle_ref(self, result)
+//@ ensures backend_completion_bound(self, result)
 //@ throws true
 //@ modifies self
 type_e23dd0280e014936 contract_f9c3792067dafc49fddd(type_ee82ebc34f1233e3& self);
@@ -3770,9 +3737,9 @@ type_e23dd0280e014936 contract_f9c3792067dafc49fddd(type_ee82ebc34f1233e3& self)
 //@ target seastar::uring::compute_assignments(const std::vector<seastar::resource::cpu> &, const std::set<unsigned int> &)
 //@ bind {"canonical_signature": "std::shared_ptr<std::vector<seastar::uring::numa_assignment>> (const std::vector<seastar::resource::cpu> &, const std::set<unsigned int> &)", "id": "clang:ffc49cfc8ed6caed71f6ed3a353529a2cb664a9995c20821739fb66566436546", "owner": {"column": 47, "file": "src/core/reactor_backend.cc", "line": 2195, "offset": 78683}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "2ee28f4bc02c86a7a4354362c721b3e8c63de1cca89ec278c47b692e0d67f268"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt uring_compute_assignments_produced(allocations, networking_cores, result) -> bool
+//@ antt backend_selector_consistent(result) -> bool
 //@ requires true
-//@ ensures uring_compute_assignments_produced(allocations, networking_cores, result)
+//@ ensures backend_selector_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_2cef26a3e40cabd5 contract_ffc49cfc8ed6caed71f6(type_014e6699a024e458 allocations, type_711d712055efdf66 networking_cores);

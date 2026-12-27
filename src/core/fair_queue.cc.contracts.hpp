@@ -57,9 +57,9 @@ struct record_756439ed738accd59b90;
 //@ bind {"canonical_signature": "unsigned long (unsigned int) const noexcept", "id": "clang:051c7bd9fb9358f21780cb6251b21379c6670662a588d8b9a4011b7d08c912d1", "owner": {"column": 36, "file": "src/core/fair_queue.cc", "line": 194, "offset": 6341}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_accumulated_produced(self, cid, result) -> bool
+//@ antt fq_ticket_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_accumulated_produced(self, cid, result)
+//@ ensures fq_ticket_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_591656488850b456 contract_051c7bd9fb9358f21780(const type_1da6bcddc1cd87f6& self, type_dd1c590f8fd9b670 cid) noexcept;
@@ -68,9 +68,9 @@ type_591656488850b456 contract_051c7bd9fb9358f21780(const type_1da6bcddc1cd87f6&
 //@ bind {"canonical_signature": "void (const seastar::fair_queue::config &) noexcept", "id": "clang:0e04de12a946a3a4e06baa179f9ffc5b1a6d3dc334de18ccdb9b1f8231c92d4d", "owner": {"column": 34, "file": "src/core/fair_queue.cc", "line": 132, "offset": 4409}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt priority_entry_wakeup_dispatched(self, cfg) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures priority_entry_wakeup_dispatched(self, cfg)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_0e04de12a946a3a4e06b(type_ade671a39c22fe02& self, type_34594b2d404107b6 cfg) noexcept;
@@ -80,10 +80,10 @@ void contract_0e04de12a946a3a4e06b(type_ade671a39c22fe02& self, type_34594b2d404
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_notify_request_cancelled_removed(self, ent) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_notify_request_cancelled_removed(self, ent)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 //@ modifies ent
@@ -93,9 +93,9 @@ void contract_0ec736e51bf32b9a031d(type_1da6bcddc1cd87f6& self, type_ad822189aaf
 //@ bind {"canonical_signature": "unsigned long (unsigned int) const noexcept", "id": "clang:0fd53a477fcb259e2a8442790e0e5ea9c86dbc2a3777db3f3018ba35c5e38c1c", "owner": {"column": 36, "file": "src/core/fair_queue.cc", "line": 198, "offset": 6471}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_pure_accumulated_produced(self, cid, result) -> bool
+//@ antt fq_ticket_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_pure_accumulated_produced(self, cid, result)
+//@ ensures fq_ticket_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_591656488850b456 contract_0fd53a477fcb259e2a84(const type_1da6bcddc1cd87f6& self, type_dd1c590f8fd9b670 cid) noexcept;
@@ -105,10 +105,10 @@ type_591656488850b456 contract_0fd53a477fcb259e2a84(const type_1da6bcddc1cd87f6&
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_top_handle_ref(self, result) -> bool
+//@ antt fq_class_entry_bound(self, result) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_top_handle_ref(self, result)
+//@ ensures fq_class_entry_bound(self, result)
 //@ throws true
 //@ modifies self
 type_003e31761f6cee1e contract_1f7764028402f11b21f3(type_1da6bcddc1cd87f6& self);
@@ -118,10 +118,10 @@ type_003e31761f6cee1e contract_1f7764028402f11b21f3(type_1da6bcddc1cd87f6& self)
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt priority_class_data_top_handle_ref(self, result) -> bool
+//@ antt fq_class_entry_bound(self, result) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures priority_class_data_top_handle_ref(self, result)
+//@ ensures fq_class_entry_bound(self, result)
 //@ throws true
 //@ modifies self
 type_003e31761f6cee1e contract_2f8c2c86a36574674cae(type_5c2df3d171b1ec79& self);
@@ -129,9 +129,9 @@ type_003e31761f6cee1e contract_2f8c2c86a36574674cae(type_5c2df3d171b1ec79& self)
 //@ target seastar::operator<<(std::basic_ostream<char> &, seastar::fair_queue_ticket)
 //@ bind {"canonical_signature": "std::basic_ostream<char> &(std::basic_ostream<char> &, seastar::fair_queue_ticket)", "id": "clang:3464d2a04f6a08d9cd92b106531f057c05ed925048a11c93180c03facbaaf202", "owner": {"column": 15, "file": "src/core/fair_queue.cc", "line": 79, "offset": 2663}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt fair_queue_operator_handle_ref(os, t, result) -> bool
+//@ antt fq_class_entry_bound(result) -> bool
 //@ requires true
-//@ ensures fair_queue_operator_handle_ref(os, t, result)
+//@ ensures fq_class_entry_bound(result)
 //@ throws true
 //@ modifies os
 type_62ef9f4c47e26107 contract_3464d2a04f6a08d9cd92(type_62ef9f4c47e26107 os, type_ff050b6f349637e5 t);
@@ -141,10 +141,10 @@ type_62ef9f4c47e26107 contract_3464d2a04f6a08d9cd92(type_62ef9f4c47e26107 os, ty
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt priority_class_data_plug_satisfied(self) -> bool
+//@ antt fq_capacity_available(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures result == priority_class_data_plug_satisfied(self)
+//@ ensures result == fq_capacity_available(self)
 //@ throws false
 //@ modifies self
 bool contract_352985560eac0cb26861(type_5c2df3d171b1ec79& self) noexcept;
@@ -154,10 +154,10 @@ bool contract_352985560eac0cb26861(type_5c2df3d171b1ec79& self) noexcept;
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt fair_queue_ticket_diff_preserved(self, desc, result) -> bool
+//@ antt fq_ticket_consistent(self, result) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures fair_queue_ticket_diff_preserved(self, desc, result)
+//@ ensures fq_ticket_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_ff050b6f349637e5 contract_3b23e6bf2e5d1768022a(const type_f755ab4dd52b13b1& self, type_ff050b6f349637e5 desc) noexcept;
@@ -167,10 +167,10 @@ type_ff050b6f349637e5 contract_3b23e6bf2e5d1768022a(const type_f755ab4dd52b13b1&
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_ensure_priority_group_effected(self, index, shares) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_ensure_priority_group_effected(self, index, shares)
+//@ ensures fq_capacity_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_3cee2f421dd8ed4963ff(type_1da6bcddc1cd87f6& self, unsigned int index, type_b30614e938007035 shares);
@@ -192,10 +192,10 @@ void contract_405968c8be37fe815354(type_f755ab4dd52b13b1& self, type_b30614e9380
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_unplug_class_group_effected(self, group) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_unplug_class_group_effected(self, group)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_44a5878678e0fba9f35b(type_1da6bcddc1cd87f6& self, unsigned int group) noexcept;
@@ -205,10 +205,10 @@ void contract_44a5878678e0fba9f35b(type_1da6bcddc1cd87f6& self, unsigned int gro
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_pop_front_removed(self) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_pop_front_removed(self)
+//@ ensures fq_capacity_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_4dde338c4b28a9850cec(type_1da6bcddc1cd87f6& self);
@@ -218,10 +218,10 @@ void contract_4dde338c4b28a9850cec(type_1da6bcddc1cd87f6& self);
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_plug_class_group_effected(self, index) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_plug_class_group_effected(self, index)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_4de518db318e847e2250(type_1da6bcddc1cd87f6& self, unsigned int index) noexcept;
@@ -231,10 +231,10 @@ void contract_4de518db318e847e2250(type_1da6bcddc1cd87f6& self, unsigned int ind
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt priority_class_group_data_push_from_idle_enqueued(self, pc, cfg) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures priority_class_group_data_push_from_idle_enqueued(self, pc, cfg)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 //@ modifies pc
@@ -243,9 +243,9 @@ void contract_539736d5b6df7c8e3a1c(type_b1726e097e7d2a1e& self, type_f3858f876de
 //@ target seastar::fair_queue_ticket::operator==(const seastar::fair_queue_ticket &) const noexcept
 //@ bind {"canonical_signature": "bool (const seastar::fair_queue_ticket &) const noexcept", "id": "clang:606758cf1e7d9211871c344c376b556602084a701a9d929c5ba462e18c07d439", "owner": {"column": 25, "file": "src/core/fair_queue.cc", "line": 75, "offset": 2537}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt fair_queue_ticket_equal(self, o) -> bool
+//@ antt fair_queue_equal(self, o) -> bool
 //@ requires true
-//@ ensures result == fair_queue_ticket_equal(self, o)
+//@ ensures result == fair_queue_equal(self, o)
 //@ throws false
 //@ modifies nothing
 bool contract_606758cf1e7d9211871c(const type_f755ab4dd52b13b1& self, type_be44dcbec7c33bee o) noexcept;
@@ -255,10 +255,10 @@ bool contract_606758cf1e7d9211871c(const type_f755ab4dd52b13b1& self, type_be44d
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt fair_queue_ticket_normalize_produced(self, denominator, result) -> bool
+//@ antt fq_ticket_consistent(self, result) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures fair_queue_ticket_normalize_produced(self, denominator, result)
+//@ ensures fq_ticket_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 float contract_60b40a0de43bb0e3d0d2(const type_f755ab4dd52b13b1& self, type_ff050b6f349637e5 denominator) noexcept;
@@ -268,10 +268,10 @@ float contract_60b40a0de43bb0e3d0d2(const type_f755ab4dd52b13b1& self, type_ff05
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt priority_class_data_pop_front_snapshot(self, result) -> bool
+//@ antt fq_ticket_consistent(self, result) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures priority_class_data_pop_front_snapshot(self, result)
+//@ ensures fq_ticket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_6a1906c7c5dae561 contract_68a830c82b5bbf3b1ab7(type_5c2df3d171b1ec79& self);
@@ -279,9 +279,9 @@ type_6a1906c7c5dae561 contract_68a830c82b5bbf3b1ab7(type_5c2df3d171b1ec79& self)
 //@ target seastar::fair_queue::fair_queue(seastar::fair_queue::config)
 //@ bind {"canonical_signature": "void (seastar::fair_queue::config)", "id": "clang:69c8ad5e86db5360911bc0490eda75f154bd16595ec1859dcc46b112d3754148", "owner": {"column": 13, "file": "src/core/fair_queue.cc", "line": 120, "offset": 4181}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt fair_queue_capacity_zeroed(self, cfg) -> bool
+//@ antt fq_capacity_initialized(self) -> bool
 //@ requires true
-//@ ensures fair_queue_capacity_zeroed(self, cfg)
+//@ ensures fq_capacity_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_69c8ad5e86db5360911b(type_1da6bcddc1cd87f6& self, type_b79606fb3afea5bd cfg);
@@ -302,10 +302,10 @@ bool contract_71590a1b33c843a2f1bb(const type_f755ab4dd52b13b1& self) noexcept;
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_update_shares_for_class_applied(self, id, shares) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_update_shares_for_class_applied(self, id, shares)
+//@ ensures fq_capacity_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_77d781f9a367c994cea5(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd9b670 id, type_b30614e938007035 shares);
@@ -314,9 +314,9 @@ void contract_77d781f9a367c994cea5(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd
 //@ bind {"canonical_signature": "unsigned int (unsigned int) const noexcept", "id": "clang:7aa4e3ef1ffcda69f268b4e5ad8121c02ef65f3ab44b18320688ada97ff3143a", "owner": {"column": 22, "file": "src/core/fair_queue.cc", "line": 202, "offset": 6597}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_activations_quantity(self, cid) -> integer
+//@ antt fq_capacity_units(self) -> integer
 //@ requires on_owner_shard(self)
-//@ ensures result == fair_queue_activations_quantity(self, cid)
+//@ ensures result == fq_capacity_units(self)
 //@ ensures result >= 0
 //@ throws false
 //@ modifies nothing
@@ -325,9 +325,9 @@ unsigned int contract_7aa4e3ef1ffcda69f268(const type_1da6bcddc1cd87f6& self, ty
 //@ target seastar::fair_queue::class_compare::operator()(seastar::fair_queue::priority_entry *const &, seastar::fair_queue::priority_entry *const &) const noexcept
 //@ bind {"canonical_signature": "bool (seastar::fair_queue::priority_entry *const &, seastar::fair_queue::priority_entry *const &) const noexcept", "id": "clang:7dd76464ff1eec6db6a7014aa778b5baa056c5f9f0cbd21882f494ac60305c5a", "owner": {"column": 33, "file": "src/core/fair_queue.cc", "line": 116, "offset": 4025}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt class_compare_operator_satisfied(self, lhs, rhs) -> bool
+//@ antt fq_capacity_available(self) -> bool
 //@ requires true
-//@ ensures result == class_compare_operator_satisfied(self, lhs, rhs)
+//@ ensures result == fq_capacity_available(self)
 //@ throws false
 //@ modifies nothing
 bool contract_7dd76464ff1eec6db6a7(const type_5b11655ecbe79f40& self, type_ecd80e7c0f0c81fe lhs, type_ecd80e7c0f0c81fe rhs) noexcept;
@@ -337,10 +337,10 @@ bool contract_7dd76464ff1eec6db6a7(const type_5b11655ecbe79f40& self, type_ecd80
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt priority_class_group_data_pop_front_snapshot(self, result) -> bool
+//@ antt fq_ticket_consistent(self, result) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures priority_class_group_data_pop_front_snapshot(self, result)
+//@ ensures fq_ticket_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_6a1906c7c5dae561 contract_7e529482aac871d6a1c7(type_b1726e097e7d2a1e& self);
@@ -350,10 +350,10 @@ type_6a1906c7c5dae561 contract_7e529482aac871d6a1c7(type_b1726e097e7d2a1e& self)
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt priority_class_group_data_plug_satisfied(self) -> bool
+//@ antt fq_capacity_available(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures result == priority_class_group_data_plug_satisfied(self)
+//@ ensures result == fq_capacity_available(self)
 //@ throws false
 //@ modifies self
 bool contract_7e983cf4db45c4aa9218(type_b1726e097e7d2a1e& self) noexcept;
@@ -361,9 +361,9 @@ bool contract_7e983cf4db45c4aa9218(type_b1726e097e7d2a1e& self) noexcept;
 //@ target seastar::fair_queue::~fair_queue() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:803cbc73794bbe6d744208d0dce7ba39b753229fc7b480f0cb00cca1cb8c8a26", "owner": {"column": 13, "file": "src/core/fair_queue.cc", "line": 126, "offset": 4275}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5530c19392d75f5464465a69bc6b62fdca0c1774c7083be6b1170e4a6af7a18e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt fair_queue_capacity_entries_reclaimed(self) -> bool
+//@ antt fq_entries_reclaimed(self) -> bool
 //@ requires true
-//@ ensures fair_queue_capacity_entries_reclaimed(self)
+//@ ensures fq_entries_reclaimed(self)
 //@ throws false
 //@ modifies self
 void contract_803cbc73794bbe6d7442(type_1da6bcddc1cd87f6& self) noexcept;
@@ -373,10 +373,10 @@ void contract_803cbc73794bbe6d7442(type_1da6bcddc1cd87f6& self) noexcept;
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt fair_queue_ticket_sum_preserved(self, desc, result) -> bool
+//@ antt fq_ticket_consistent(self, result) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures fair_queue_ticket_sum_preserved(self, desc, result)
+//@ ensures fq_ticket_consistent(self, result)
 //@ throws false
 //@ modifies nothing
 type_ff050b6f349637e5 contract_8731019f0843b6c87a86(const type_f755ab4dd52b13b1& self, type_ff050b6f349637e5 desc) noexcept;
@@ -385,9 +385,9 @@ type_ff050b6f349637e5 contract_8731019f0843b6c87a86(const type_f755ab4dd52b13b1&
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:8f580e5310b148f027c07e3b0f6b8a50745428102b46854ca7c9e2465260eb2f", "owner": {"column": 34, "file": "src/core/fair_queue.cc", "line": 181, "offset": 6030}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "689f9517c7945d654972c96b05882ffa089ff3ea5d2e08a2cac2dcf243f03e72", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b5499085044619d243cc2957b5a080acf9a3adbb2688e1a66bf54ef1abe5f393"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt priority_entry_unplug_effected(self) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures priority_entry_unplug_effected(self)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_8f580e5310b148f027c0(type_ade671a39c22fe02& self) noexcept;
@@ -397,13 +397,12 @@ void contract_8f580e5310b148f027c0(type_ade671a39c22fe02& self) noexcept;
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
 //@ antt fq_class_registered(self, id) -> bool
-//@ antt fq_entry_unlinked(ent) -> bool
-//@ antt fq_entry_queued_in_class(self, id, ent) -> bool
+//@ antt fq_entry_linked(ent) -> bool
 //@ antt fq_queued_requests(self) -> integer
 //@ requires on_owner_shard(self)
 //@ requires fq_class_registered(self, id)
-//@ requires fq_entry_unlinked(ent)
-//@ ensures fq_entry_queued_in_class(self, id, ent)
+//@ requires !fq_entry_linked(ent)
+//@ ensures fq_entry_linked(ent)
 //@ ensures fq_queued_requests(self) == old(fq_queued_requests(self)) + 1
 //@ throws false
 //@ modifies self
@@ -413,9 +412,9 @@ void contract_918e483ccd14fb137040(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd
 //@ target seastar::fair_queue::priority_class_data::priority_class_data(unsigned int, seastar::fair_queue::priority_class_group_data *) noexcept
 //@ bind {"canonical_signature": "void (unsigned int, seastar::fair_queue::priority_class_group_data *) noexcept", "id": "clang:944e7173ffcb42730ca221cfb58e4f71f814fe60ed0044e69a85a38e95d8d888", "owner": {"column": 14, "file": "src/core/fair_queue.cc", "line": 97, "offset": 3287}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5530c19392d75f5464465a69bc6b62fdca0c1774c7083be6b1170e4a6af7a18e", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4b971294f29ed0b51021d7f6cc62f2b85ceb8847565fa7181582d1dd80498969"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt priority_class_data_capacity_zeroed(self, shares, p) -> bool
+//@ antt fq_capacity_initialized(self) -> bool
 //@ requires true
-//@ ensures priority_class_data_capacity_zeroed(self, shares, p)
+//@ ensures fq_capacity_initialized(self)
 //@ throws false
 //@ modifies self
 //@ modifies p
@@ -426,10 +425,10 @@ void contract_944e7173ffcb42730ca2(type_5c2df3d171b1ec79& self, type_b30614e9380
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt fair_queue_ticket_diff_preserved(self, desc, result) -> bool
+//@ antt fq_class_entry_bound(self, result) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures fair_queue_ticket_diff_preserved(self, desc, result)
+//@ ensures fq_class_entry_bound(self, result)
 //@ throws false
 //@ modifies self
 type_74e9a77b169b5814 contract_9888fcd8064b5e0c54c6(type_f755ab4dd52b13b1& self, type_ff050b6f349637e5 desc) noexcept;
@@ -439,10 +438,10 @@ type_74e9a77b169b5814 contract_9888fcd8064b5e0c54c6(type_f755ab4dd52b13b1& self,
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_plug_class_effected(self, cid) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_plug_class_effected(self, cid)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_9cec4366bf565ce08de5(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd9b670 cid) noexcept;
@@ -461,10 +460,10 @@ void contract_afc70e8f680eaab460af(type_5c2df3d171b1ec79& self, type_a848dc2d156
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_unregister_priority_class_enqueued(self, id) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_unregister_priority_class_enqueued(self, id)
+//@ ensures fq_capacity_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_b1eadeafebfe7bdaf0f2(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd9b670 id);
@@ -474,10 +473,10 @@ void contract_b1eadeafebfe7bdaf0f2(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt fair_queue_wrapping_difference_constructed(a, b, result) -> bool
+//@ antt fq_ticket_consistent(result) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures fair_queue_wrapping_difference_constructed(a, b, result)
+//@ ensures fq_ticket_consistent(result)
 //@ throws false
 //@ modifies nothing
 type_ff050b6f349637e5 contract_b735219085af6bb7c9c5(type_be44dcbec7c33bee a, type_be44dcbec7c33bee b) noexcept;
@@ -487,10 +486,10 @@ type_ff050b6f349637e5 contract_b735219085af6bb7c9c5(type_be44dcbec7c33bee a, typ
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt fair_queue_fair_dispatch_216() -> bool
-//@ antt fair_queue_ticket_sum_preserved(self, desc, result) -> bool
+//@ antt fq_class_entry_bound(self, result) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires fair_queue_fair_dispatch_216()
-//@ ensures fair_queue_ticket_sum_preserved(self, desc, result)
+//@ ensures fq_class_entry_bound(self, result)
 //@ throws false
 //@ modifies self
 type_74e9a77b169b5814 contract_c0ec1ae3909b10b8d320(type_f755ab4dd52b13b1& self, type_ff050b6f349637e5 desc) noexcept;
@@ -520,10 +519,10 @@ bool contract_cdca2f2ed4d8a2c0e7de(const type_f755ab4dd52b13b1& self) noexcept;
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt priority_class_group_data_top_handle_ref(self, result) -> bool
+//@ antt fq_class_entry_bound(self, result) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures priority_class_group_data_top_handle_ref(self, result)
+//@ ensures fq_class_entry_bound(self, result)
 //@ throws true
 //@ modifies self
 type_003e31761f6cee1e contract_d12e6f0488f540fbad7b(type_b1726e097e7d2a1e& self);
@@ -533,10 +532,10 @@ type_003e31761f6cee1e contract_d12e6f0488f540fbad7b(type_b1726e097e7d2a1e& self)
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_register_priority_class_enqueued(self, id, shares, group) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_register_priority_class_enqueued(self, id, shares, group)
+//@ ensures fq_capacity_invariant(self)
 //@ throws true
 //@ modifies self
 void contract_dc23f206bcf2fb8de796(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd9b670 id, type_b30614e938007035 shares, type_23b7e22d7f0ce529 group);
@@ -546,10 +545,10 @@ void contract_dc23f206bcf2fb8de796(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd
 //@ status ready
 //@ antt fair_queue_fair_dispatch_216() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt fair_queue_unplug_class_effected(self, cid) -> bool
+//@ antt fq_capacity_invariant(self) -> bool
 //@ requires fair_queue_fair_dispatch_216()
 //@ requires on_owner_shard(self)
-//@ ensures fair_queue_unplug_class_effected(self, cid)
+//@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
 void contract_e3b9a2bfab0f35f763de(type_1da6bcddc1cd87f6& self, type_dd1c590f8fd9b670 cid) noexcept;

@@ -501,6 +501,19 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
             "_value(",
             "_initialized_contract(",
             "_destroyed_resources_released(",
+            "_produced(",
+            "_effected(",
+            "_applied(",
+            "_handle_ref(",
+            "_quantity(",
+            "_snapshot(",
+            "_op_",
+            "_engine_state_ready(",
+            "_kernel_backend_configured(",
+            "_descriptor_registered(",
+            "_channel_configured(",
+            "_wheel_slot_unarmed(",
+            "_fiber_context_prepared(",
         )
         for rel in SCOPE_SIDECARS:
             path = ROOT / rel
@@ -589,6 +602,25 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
         sh_mr0 = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "seastar::sharded::map_reduce0(")
         self.assertIn("callback_contract_217_map(map)", sh_mr0["requires"])
         self.assertIn("callback_contract_217_reduce(reduce)", sh_mr0["requires"])
+
+        # Review Cycle 2 regressions: swapped lambda ensures false, sharded::local no on_owner_shard, foreign_ptr::check_shard, mutable ref modifies:
+        sh_864 = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "sharded.hh:864:47")
+        self.assertNotEqual(sh_864["ensures"], ["false"])
+        sh_669 = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "sharded.hh:669:38")
+        self.assertEqual(sh_669["ensures"], ["false"])
+        self.assertEqual(sh_669["throws"], ["true"])
+
+        for sh_loc in ("seastar::sharded::local() const noexcept", "seastar::sharded::local() noexcept", "seastar::sharded::local_shared() noexcept"):
+            cl = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", sh_loc)
+            self.assertNotIn("on_owner_shard(self)", cl["requires"], f"unexpected on_owner_shard on {sh_loc}")
+            self.assertIn("sharded_local_instance_exists(self)", cl["requires"])
+        fp_chk = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "seastar::foreign_ptr::check_shard()")
+        self.assertIn("on_owner_shard(self)", fp_chk["requires"])
+        self.assertIn("on_owner_shard(self)", fp_chk["ensures"])
+
+        aw_ctor = _target_clauses("include/seastar/core/thread.hh.contracts.hpp", "async_work<ReturnType, Func, Args...>(")
+        self.assertIn("as", aw_ctor["modifies"])
+        self.assertIn("f", aw_ctor["modifies"])
 
         # [[noreturn]], thread, timer, reactor, membarrier, backend regressions:
         no_sg = _target_clauses("src/core/reactor.cc.contracts.hpp", "no_such_scheduling_group(")

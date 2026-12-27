@@ -119,9 +119,9 @@ bool contract_08f509c0269dbeb26478(const type_3b9f09396f520326& self) noexcept;
 //@ target seastar::make_scheduling_group_key_config(type-parameter-0-1...)
 //@ bind {"canonical_signature": "seastar::scheduling_group_key_config (type-parameter-0-1...)", "id": "clang:13659125f4694b5be1cd9797d43f6f4435ab06e758570ba1dc6bb37a3a8b3f2b", "owner": {"column": 1, "file": "include/seastar/core/scheduling.hh", "line": 283, "offset": 11849}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/scheduling.hh", "line": 281, "offset": 11780}, "end": {"column": 21, "file": "include/seastar/core/scheduling.hh", "line": 281, "offset": 11790}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 23, "file": "include/seastar/core/scheduling.hh", "line": 281, "offset": 11792}, "end": {"column": 50, "file": "include/seastar/core/scheduling.hh", "line": 281, "offset": 11819}}, "kind": "TemplateTypeParameter", "name": "ConstructorArgs"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_make_scheduling_group_key_con_constructed(args, result) -> bool
+//@ antt scheduling_group_config_consistent(result) -> bool
 //@ requires true
-//@ ensures scheduling_make_scheduling_group_key_con_constructed(args, result)
+//@ ensures scheduling_group_config_consistent(result)
 //@ throws true
 //@ modifies args
 type_d1f17e921f7e143b contract_13659125f4694b5be1cd(type_9b7635f2196232e7 args);
@@ -160,9 +160,9 @@ bool contract_1be7e72feac70e0a45f2(const type_d42adfcd97de517f& self, type_6cb0c
 //@ target seastar::internal::scheduling_group_key_id(seastar::scheduling_group_key) noexcept
 //@ bind {"canonical_signature": "unsigned long (seastar::scheduling_group_key) noexcept", "id": "clang:1e1c5761978143f8cf9b0ea4a252b20be0abb1dbac7c0bfad56ad602cbe24429", "owner": {"column": 22, "file": "include/seastar/core/scheduling.hh", "line": 240, "offset": 9911}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_group_key_id_id_or_code(key) -> integer
+//@ antt scheduling_group_slot_index(key) -> integer
 //@ requires true
-//@ ensures result == scheduling_group_key_id_id_or_code(key)
+//@ ensures result == scheduling_group_slot_index(key)
 //@ ensures result >= 0
 //@ throws false
 //@ modifies nothing
@@ -193,9 +193,9 @@ bool contract_271b6ef2d32d516b49c3(const type_d42adfcd97de517f& self, type_6cb0c
 //@ target seastar::scheduling_group_key::scheduling_group_key(seastar::scheduling_group_key &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::scheduling_group_key &&) noexcept", "id": "clang:31ecf066467961c855016b26dcaf3994ed5112a287c169332fc29fd29eb77b13", "owner": {"column": 5, "file": "include/seastar/core/scheduling.hh", "line": 221, "offset": 9176}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_group_key_group_slot_bound(self, arg0) -> bool
+//@ antt scheduling_group_slot_initialized(self) -> bool
 //@ requires true
-//@ ensures scheduling_group_key_group_slot_bound(self, arg0)
+//@ ensures scheduling_group_slot_initialized(self)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
@@ -204,9 +204,9 @@ void contract_31ecf066467961c85501(type_1a54b25f689a8c04& self, type_ecb58ad15fa
 //@ target seastar::scheduling_group_key_config::scheduling_group_key_config()
 //@ bind {"canonical_signature": "void ()", "id": "clang:357a0ba9dc595ddb5b33e018affa8e5d11226ba4b8ad978f8d1f225c5c3657d5", "owner": {"column": 5, "file": "include/seastar/core/scheduling.hh", "line": 181, "offset": 7462}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_group_key_config_group_slot_bound(self) -> bool
+//@ antt scheduling_group_slot_initialized(self) -> bool
 //@ requires true
-//@ ensures scheduling_group_key_config_group_slot_bound(self)
+//@ ensures scheduling_group_slot_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_357a0ba9dc595ddb5b33(type_d3854f1a77de5219& self);
@@ -214,11 +214,11 @@ void contract_357a0ba9dc595ddb5b33(type_d3854f1a77de5219& self);
 //@ target seastar::make_scheduling_group_key_config::(lambda at include/seastar/core/scheduling.hh:287:24)::operator()(void *) const
 //@ bind {"canonical_signature": "auto (void *) const", "id": "clang:442d74126aa1fc9bfbf4ed69f66330c79550007e1f857e13560dc7338ebe6d7a", "owner": {"column": 24, "file": "include/seastar/core/scheduling.hh", "line": 287, "offset": 12052}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "make_scheduling_group_key_config(ConstructorArgs...)", "kind": "FunctionTemplate", "name": "make_scheduling_group_key_config", "usr": "c:@N@seastar@FT@>2#T#pTmake_scheduling_group_key_config#Pt0.1#$@N@seastar@S@scheduling_group_key_config#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt make_scheduling_group_key_co_op_produced(self, p, result) -> bool
+//@ antt scheduling_group_config_consistent(self, result) -> bool
 //@ requires true
-//@ ensures make_scheduling_group_key_co_op_produced(self, p, result)
+//@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 type_929260ad9b9ea9fe contract_442d74126aa1fc9bfbf4(const type_1ccc0beb709f1c32& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::scheduling_supergroup::is_root() const noexcept
@@ -245,9 +245,9 @@ type_d4ff23ae7cf91a39 contract_596bc733a8c01d0a039e() noexcept;
 //@ target seastar::internal::current_scheduling_group_ptr() noexcept
 //@ bind {"canonical_signature": "seastar::scheduling_group *() noexcept", "id": "clang:6ec2ef154d0fc5d1b7d90078278bc3eafdbb779fe7b3d4ae7f4010cfce80f90e", "owner": {"column": 1, "file": "include/seastar/core/scheduling.hh", "line": 467, "offset": 19758}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_current_scheduling_group_ptr_handle_ref(result) -> bool
+//@ antt scheduling_group_specific_bound(result) -> bool
 //@ requires true
-//@ ensures scheduling_current_scheduling_group_ptr_handle_ref(result)
+//@ ensures scheduling_group_specific_bound(result)
 //@ throws false
 //@ modifies nothing
 type_af9308d669e26926 contract_6ec2ef154d0fc5d1b7d9() noexcept;
@@ -275,9 +275,9 @@ void contract_78493ac94b8b3a3cc2d3(type_d42adfcd97de517f& self) noexcept;
 //@ target seastar::scheduling_group_key::scheduling_group_key(unsigned long) noexcept
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:7d59d85e852b4c904823440ef4d67d3cdcd8ecd310ee97f6ecbdfbf8030e74aa", "owner": {"column": 5, "file": "include/seastar/core/scheduling.hh", "line": 223, "offset": 9254}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_group_key_group_slot_bound(self, id) -> bool
+//@ antt scheduling_group_slot_initialized(self) -> bool
 //@ requires true
-//@ ensures scheduling_group_key_group_slot_bound(self, id)
+//@ ensures scheduling_group_slot_initialized(self)
 //@ throws false
 //@ modifies self
 void contract_7d59d85e852b4c904823(type_1a54b25f689a8c04& self, unsigned long id) noexcept;
@@ -296,11 +296,11 @@ unsigned int contract_7dace7710f0d2d3b94e8(type_d4ff23ae7cf91a39 sg) noexcept;
 //@ target seastar::make_scheduling_group_key_config::(lambda at include/seastar/core/scheduling.hh:294:23)::operator()(void *) const
 //@ bind {"canonical_signature": "auto (void *) const", "id": "clang:85e89a9bc57a4a351362823ca61b39ed13ab497283e5bd2d137bdfe549551b92", "owner": {"column": 23, "file": "include/seastar/core/scheduling.hh", "line": 294, "offset": 12365}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "make_scheduling_group_key_config(ConstructorArgs...)", "kind": "FunctionTemplate", "name": "make_scheduling_group_key_config", "usr": "c:@N@seastar@FT@>2#T#pTmake_scheduling_group_key_config#Pt0.1#$@N@seastar@S@scheduling_group_key_config#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt make_scheduling_group_key_co_op_produced(self, p, result) -> bool
+//@ antt scheduling_group_config_consistent(self, result) -> bool
 //@ requires true
-//@ ensures make_scheduling_group_key_co_op_produced(self, p, result)
+//@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 type_929260ad9b9ea9fe contract_85e89a9bc57a4a351362(const type_fe9afa4123618167& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::scheduling_group::active() const noexcept
@@ -330,9 +330,9 @@ type_f6921085750cc129 contract_9e7357ea472eea072268(type_3b9f09396f520326& self,
 //@ target std::hash::operator()(seastar::scheduling_group) const noexcept
 //@ bind {"canonical_signature": "unsigned long (seastar::scheduling_group) const noexcept", "id": "clang:a7c5f3241021849fcbe55541069b45008f4fb929a2d7c150f2c5fd4656978b40", "owner": {"column": 12, "file": "include/seastar/core/scheduling.hh", "line": 502, "offset": 20378}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt hash_operator_quantity(self, sg) -> integer
+//@ antt scheduling_group_slot_index(self) -> integer
 //@ requires true
-//@ ensures result == hash_operator_quantity(self, sg)
+//@ ensures result == scheduling_group_slot_index(self)
 //@ ensures result >= 0
 //@ throws false
 //@ modifies nothing
@@ -341,9 +341,9 @@ type_1ccd4ff48d738a8a contract_a7c5f3241021849fcbe5(const type_32550820fcd94d40&
 //@ target seastar::scheduling_group_key_config::scheduling_group_key_config(const std::type_info &)
 //@ bind {"canonical_signature": "void (const std::type_info &)", "id": "clang:b11d17e4010453b22d74533852382330e6e8b04e40ce192eb0e3b8311d3bd1b7", "owner": {"column": 5, "file": "include/seastar/core/scheduling.hh", "line": 192, "offset": 8011}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_group_key_config_group_slot_bound(self, type_info) -> bool
+//@ antt scheduling_group_slot_initialized(self) -> bool
 //@ requires true
-//@ ensures scheduling_group_key_config_group_slot_bound(self, type_info)
+//@ ensures scheduling_group_slot_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_b11d17e4010453b22d74(type_d3854f1a77de5219& self, type_df950e19c51dabc9 type_info);
@@ -351,19 +351,19 @@ void contract_b11d17e4010453b22d74(type_d3854f1a77de5219& self, type_df950e19c51
 //@ target seastar::make_scheduling_group_key_config::(lambda at include/seastar/core/scheduling.hh:290:23)::operator()(void *) const
 //@ bind {"canonical_signature": "auto (void *) const", "id": "clang:b5ac141a77b34c454c3862b3535b7477a0194b365e775cf183a8b60f8403ad0a", "owner": {"column": 23, "file": "include/seastar/core/scheduling.hh", "line": 290, "offset": 12232}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "make_scheduling_group_key_config(ConstructorArgs...)", "kind": "FunctionTemplate", "name": "make_scheduling_group_key_config", "usr": "c:@N@seastar@FT@>2#T#pTmake_scheduling_group_key_config#Pt0.1#$@N@seastar@S@scheduling_group_key_config#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt make_scheduling_group_key_co_op_produced(self, p, result) -> bool
+//@ antt scheduling_group_config_consistent(self, result) -> bool
 //@ requires true
-//@ ensures make_scheduling_group_key_co_op_produced(self, p, result)
+//@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies p
 type_929260ad9b9ea9fe contract_b5ac141a77b34c454c38(const type_6dcc13d778979e1f& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::internal::apply_constructor(void *, type-parameter-0-1, std::integer_sequence<unsigned long, value-parameter-0-2...>)
 //@ bind {"canonical_signature": "void (void *, type-parameter-0-1, std::integer_sequence<unsigned long, value-parameter-0-2...>)", "id": "clang:be69802ab2e0c68c7d73b2d95487f04c347a229bee5b78ea5036224a3848249f", "owner": {"column": 6, "file": "include/seastar/core/scheduling.hh", "line": 263, "offset": 10966}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/scheduling.hh", "line": 262, "offset": 10905}, "end": {"column": 34, "file": "include/seastar/core/scheduling.hh", "line": 262, "offset": 10929}}, "kind": "TemplateTypeParameter", "name": "ConstructorType"}, {"extent": {"begin": {"column": 36, "file": "include/seastar/core/scheduling.hh", "line": 262, "offset": 10931}, "end": {"column": 50, "file": "include/seastar/core/scheduling.hh", "line": 262, "offset": 10945}}, "kind": "TemplateTypeParameter", "name": "Tuple"}, {"extent": {"begin": {"column": 52, "file": "include/seastar/core/scheduling.hh", "line": 262, "offset": 10947}, "end": {"column": 64, "file": "include/seastar/core/scheduling.hh", "line": 262, "offset": 10959}}, "kind": "NonTypeTemplateParameter", "name": "Idx"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_apply_constructor_effected(pre_alocated_mem, args, arg2) -> bool
+//@ antt scheduling_group_table_valid(pre_alocated_mem) -> bool
 //@ requires true
-//@ ensures scheduling_apply_constructor_effected(pre_alocated_mem, args, arg2)
+//@ ensures scheduling_group_table_valid(pre_alocated_mem)
 //@ throws true
 //@ modifies pre_alocated_mem
 //@ modifies args
@@ -402,9 +402,9 @@ type_d4ff23ae7cf91a39 contract_d7719e24ea3499197398() noexcept;
 //@ target seastar::scheduling_group_key::scheduling_group_key(const seastar::scheduling_group_key &) noexcept
 //@ bind {"canonical_signature": "void (const seastar::scheduling_group_key &) noexcept", "id": "clang:e270393f7084352fa9fb28175af51a64950d747153b58d933dcde3c532f47261", "owner": {"column": 5, "file": "include/seastar/core/scheduling.hh", "line": 220, "offset": 9102}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5cb4d3dc3a0bfd8cfafc79d2f5649ba880b876048e043da893feeb467638c87b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt scheduling_group_key_group_slot_bound(self, arg0) -> bool
+//@ antt scheduling_group_slot_initialized(self) -> bool
 //@ requires true
-//@ ensures scheduling_group_key_group_slot_bound(self, arg0)
+//@ ensures scheduling_group_slot_initialized(self)
 //@ throws false
 //@ modifies self
 void contract_e270393f7084352fa9fb(type_1a54b25f689a8c04& self, type_53473949bf285909 arg0) noexcept;

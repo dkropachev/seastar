@@ -23,9 +23,9 @@ struct record_aa6a556d9449e5957531;
 //@ bind {"canonical_signature": "char *() const", "id": "clang:28db25ade3051af9ffe8f0fa538cda6ba203a33858bccbe267b6a3ea7ff36cf7", "owner": {"column": 37, "file": "src/core/systemwide_memory_barrier.cc", "line": 85, "offset": 2132}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d574854b1e464bbdbccff79cd79744f11069686978d2700919ef381b2068a01d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3254cd525e1ee9d03f605fe7d4750ac3ef2ecdb85f07dffab7ab9eae2f467447"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt systemwide_memory_barrier_op_handle_ref(self, result) -> bool
+//@ antt membarrier_page_bound(self, result) -> bool
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures systemwide_memory_barrier_op_handle_ref(self, result)
+//@ ensures membarrier_page_bound(self, result)
 //@ throws true
 //@ modifies nothing
 type_95b6dac1fe486b61 contract_28db25ade3051af9ffe8(const type_18b06e02d7bb92a0& self);
@@ -34,9 +34,9 @@ type_95b6dac1fe486b61 contract_28db25ade3051af9ffe8(const type_18b06e02d7bb92a0&
 //@ bind {"canonical_signature": "bool () const", "id": "clang:462bee5f5792699d96845310fee36814f696f94e0b67dfd35db72e49a3bdbe6d", "owner": {"column": 37, "file": "src/core/systemwide_memory_barrier.cc", "line": 48, "offset": 1267}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d574854b1e464bbdbccff79cd79744f11069686978d2700919ef381b2068a01d", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "3254cd525e1ee9d03f605fe7d4750ac3ef2ecdb85f07dffab7ab9eae2f467447"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_membarrier_syscall_219() -> bool
-//@ antt membarrier_op_satisfied(self) -> bool
+//@ antt native_membarrier_issued(self) -> bool
 //@ requires kernel_membarrier_syscall_219()
-//@ ensures result == membarrier_op_satisfied(self)
+//@ ensures result == native_membarrier_issued(self)
 //@ throws true
 //@ modifies nothing
 bool contract_462bee5f5792699d9684(const type_370ff33789329c41& self);

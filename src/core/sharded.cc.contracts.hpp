@@ -87,9 +87,9 @@ type_985ccee9f848aaa0 contract_19e44ad7d07c63a1ac60(unsigned int nr_shards, type
 //@ target seastar::internal::sharded_stop::(lambda at src/core/sharded.cc:59:21)::operator()::(lambda at src/core/sharded.cc:60:74)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:2b51f97a57ed71cce6e13ccef9cfcfb2082e7e99e31bdb340c656da39ddfdcd6", "owner": {"column": 74, "file": "src/core/sharded.cc", "line": 60, "offset": 2247}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_stop_op_async_future(self, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures sharded_stop_op_async_future(self, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_2b51f97a57ed71cce6e1(const type_67b4b6ab88f6ffb8& self);
@@ -112,9 +112,9 @@ type_985ccee9f848aaa0 contract_4b94a4e9d7cafab73c03(unsigned int nr_shards, type
 //@ target seastar::internal::sharded_stop::(lambda at src/core/sharded.cc:57:70)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:542118b598fac59f75d591ec651d5ec181da4b3cca7e38d4743d33eaedd81d2f", "owner": {"column": 70, "file": "src/core/sharded.cc", "line": 57, "offset": 2050}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_stop_op_async_future(self, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures sharded_stop_op_async_future(self, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_542118b598fac59f75d5(const type_c31b0836a73fb831& self);
@@ -122,9 +122,9 @@ type_985ccee9f848aaa0 contract_542118b598fac59f75d5(const type_c31b0836a73fb831&
 //@ target seastar::internal::sharded_on_all_shards::(lambda at src/core/sharded.cc:37:63)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "seastar::future<> (unsigned int) const", "id": "clang:5b7a7c052189ee2be40279c76a38547bedf7ec915c6bd27faa3db179bf518ba2", "owner": {"column": 63, "file": "src/core/sharded.cc", "line": 37, "offset": 1237}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_on_all_shards_op_produced(self, c, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sharded_on_all_shards_op_produced(self, c, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_d19efd4bf754ded4 contract_5b7a7c052189ee2be402(const type_ffd45a05023f2504& self, unsigned int c);
@@ -132,9 +132,9 @@ type_d19efd4bf754ded4 contract_5b7a7c052189ee2be402(const type_ffd45a05023f2504&
 //@ target seastar::internal::sharded_start::(lambda at src/core/sharded.cc:47:109)::operator()(std::__exception_ptr::exception_ptr) const
 //@ bind {"canonical_signature": "seastar::future<> (std::__exception_ptr::exception_ptr) const", "id": "clang:73da215df45b685c388e8601df098f4e9444bc44cafa86c62c781af9035ab6f3", "owner": {"column": 109, "file": "src/core/sharded.cc", "line": 47, "offset": 1620}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_start_op_async_future(self, e, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures sharded_start_op_async_future(self, e, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_73da215df45b685c388e(const type_956c40fbd69a9a2c& self, type_57beb24ed10e6c79 e);
@@ -142,19 +142,19 @@ type_359703216daf0222 contract_73da215df45b685c388e(const type_956c40fbd69a9a2c&
 //@ target seastar::internal::sharded_stop::(lambda at src/core/sharded.cc:59:21)::operator()(seastar::future<>) const
 //@ bind {"canonical_signature": "seastar::future<> (seastar::future<>) const", "id": "clang:770f8d79427360b124bc9c84f164346755b9e61e88bce424769f0bac58fadee8", "owner": {"column": 21, "file": "src/core/sharded.cc", "line": 59, "offset": 2120}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_stop_op_async_future(self, fut, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures sharded_stop_op_async_future(self, fut, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies fut
 type_06ac888f7d20997f contract_770f8d79427360b124bc(const type_aa192b625e0674ac& self, type_985ccee9f848aaa0 fut);
 
 //@ target seastar::internal::sharded_start::(lambda at src/core/sharded.cc:47:109)::operator()::(lambda at src/core/sharded.cc:48:32)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:a2e4fae919212a4e541276b83ced87a39252065a907dace94a81b8313b95d404", "owner": {"column": 32, "file": "src/core/sharded.cc", "line": 48, "offset": 1689}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_start_op_async_future(self, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures sharded_start_op_async_future(self, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies self
 type_06ac888f7d20997f contract_a2e4fae919212a4e5412(type_b81ba1a11ed22ee1& self);
@@ -183,9 +183,9 @@ type_985ccee9f848aaa0 contract_c13c72a5c76a9b53ec80(unsigned int nr_shards, type
 //@ target seastar::internal::sharded_stop::(lambda at src/core/sharded.cc:59:21)::operator()::(lambda at src/core/sharded.cc:62:20)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:c2cfb1f01bae4573b98f0693682d0942b51c1c5412fb8109c888806c8d3556fa", "owner": {"column": 20, "file": "src/core/sharded.cc", "line": 62, "offset": 2324}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_stop_op_async_future(self, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures sharded_stop_op_async_future(self, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies self
 type_70bd56c48eeca3c4 contract_c2cfb1f01bae4573b98f(type_2393184b3cb41a35& self);
@@ -193,9 +193,9 @@ type_70bd56c48eeca3c4 contract_c2cfb1f01bae4573b98f(type_2393184b3cb41a35& self)
 //@ target seastar::internal::sharded_on_all_shards::(lambda at src/core/sharded.cc:37:63)::operator()::(lambda at src/core/sharded.cc:38:43)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:db655800c61ac00496c47a257a5aa5c49ed50055e3a4a87b87de240f518de667", "owner": {"column": 43, "file": "src/core/sharded.cc", "line": 38, "offset": 1311}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "71092a2eaa9102f758906d5cf9e5e2c6e67b4e4d028c02e07208c897c6a4f4b0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "40f3b42a9290cd62da6b1a7f33fd95a9145e205da04e0642574bb3c954116f96"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_on_all_shards_op_async_future(self, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures sharded_on_all_shards_op_async_future(self, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_db655800c61ac00496c4(const type_637fd98a32f6cdb0& self);

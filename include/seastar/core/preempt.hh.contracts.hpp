@@ -12,10 +12,10 @@ struct record_50a01623c0e1bb125bd9;
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt scheduler_fair_dispatch_216() -> bool
-//@ antt preempt_scheduler_need_preempt_progressed() -> bool
+//@ antt preemption_flag_pending() -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires scheduler_fair_dispatch_216()
-//@ ensures result == preempt_scheduler_need_preempt_progressed()
+//@ ensures result == preemption_flag_pending()
 //@ throws true
 //@ modifies nothing
 bool contract_48fd35e9a3ff7a87e7a4();
@@ -35,9 +35,9 @@ bool contract_869998ce445ff0339471() noexcept;
 //@ bind {"canonical_signature": "const seastar::internal::preemption_monitor *&() noexcept", "id": "clang:bec8ab6b5851dcb5b99116c13e120d28327fb054938f23d1b54ee1ed60de154f", "owner": {"column": 35, "file": "include/seastar/core/preempt.hh", "line": 40, "offset": 1271}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1f4e58b4b42f482d4c093ad27abffebbe9d54b3920570a4104d58f2b0a081bcc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fad0c2d8a836c571971055a0ceff73f0d7a1d544260610db8e0ca7d0390b1568"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt preempt_get_need_preempt_var_handle_ref(result) -> bool
+//@ antt preemption_slot_bound(result) -> bool
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures preempt_get_need_preempt_var_handle_ref(result)
+//@ ensures preemption_slot_bound(result)
 //@ throws false
 //@ modifies nothing
 type_58b35b6b43d3ab1a contract_bec8ab6b5851dcb5b991() noexcept;
@@ -47,10 +47,10 @@ type_58b35b6b43d3ab1a contract_bec8ab6b5851dcb5b991() noexcept;
 //@ status ready
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt preempt_monitor_need_preempt_progressed() -> bool
+//@ antt preemption_flag_pending() -> bool
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures result == preempt_monitor_need_preempt_progressed()
+//@ ensures result == preemption_flag_pending()
 //@ throws false
 //@ modifies nothing
 bool contract_f7e6e08a2d585beeacb7() noexcept;

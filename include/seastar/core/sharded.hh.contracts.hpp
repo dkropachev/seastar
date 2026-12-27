@@ -333,11 +333,11 @@ struct record_94be2ef31760c6a3cdb3;
 //@ antt foreign_ptr_owner_shard(self) -> integer
 //@ antt foreign_ptr_owner_shard_other(other) -> integer
 //@ antt foreign_ptr_engaged_other(other) -> bool
-//@ antt foreign_ptr_prior_value_destroyed_on_old_owner(self) -> bool
+//@ antt foreign_ptr_destroyed_on_owner_shard(self) -> bool
 //@ requires !same_object(self, other)
 //@ ensures foreign_ptr_owner_shard(self) == old(foreign_ptr_owner_shard_other(other))
 //@ ensures !foreign_ptr_engaged_other(other)
-//@ ensures foreign_ptr_prior_value_destroyed_on_old_owner(self)
+//@ ensures foreign_ptr_destroyed_on_owner_shard(self)
 //@ throws true
 //@ modifies self
 //@ modifies other
@@ -346,9 +346,9 @@ type_42010b7dea5d740b contract_00269f224271a88a6b44(type_0618045f23cc2043& self,
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:438:13)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "auto (unsigned int) const", "id": "clang:0292d5c9f7dd8d9ddc3fe4702f2a816ce0b510d20d4ee0557ce524d56c15dda4", "owner": {"column": 13, "file": "include/seastar/core/sharded.hh", "line": 438, "offset": 19421}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce(Reducer &&, Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "map_reduce", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTmap_reduce#&&t1.0#&&t1.1#P&&t1.2#^seastar::reducer_traits<type-parameter-1-0, seastar::lw_shared_ptr<type-parameter-1-0>, void>:::future_type#1"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce_op_produced(self, c, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce_op_produced(self, c, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_0292d5c9f7dd8d9ddc3f(const type_45b56bafaa6e74a3& self, unsigned int c);
@@ -356,9 +356,9 @@ type_929260ad9b9ea9fe contract_0292d5c9f7dd8d9ddc3f(const type_45b56bafaa6e74a3&
 //@ target seastar::sharded::map_reduce0::(lambda at include/seastar/core/sharded.hh:483:28)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "auto (unsigned int) const", "id": "clang:04c0e6463e295a83cfca959105fdd7e9f7053fe4b48267c239df73faad17ead7", "owner": {"column": 28, "file": "include/seastar/core/sharded.hh", "line": 483, "offset": 21796}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce0(Mapper, Initial, Reduce)", "kind": "FunctionTemplate", "name": "map_reduce0", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap_reduce0#t1.0#t1.1#t1.2#>@N@seastar@ST>1#T@future1S1_#1"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce0_op_produced(self, c, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce0_op_produced(self, c, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_04c0e6463e295a83cfca(const type_02ab81f538782029& self, unsigned int c);
@@ -366,9 +366,10 @@ type_929260ad9b9ea9fe contract_04c0e6463e295a83cfca(const type_02ab81f538782029&
 //@ target seastar::peering_sharded_service::container() const noexcept
 //@ bind {"canonical_signature": "const seastar::sharded<type-parameter-0-0> &() const noexcept", "id": "clang:079c7bc4d8c8132e53121134b53af2277019de35390a28e84fc8b9093909dddc", "owner": {"column": 29, "file": "include/seastar/core/sharded.hh", "line": 176, "offset": 6448}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "peering_sharded_service<Service>", "kind": "ClassTemplate", "name": "peering_sharded_service", "usr": "c:@N@seastar@ST>1#T@peering_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt peering_sharded_service_container_handle_ref(self, result) -> bool
-//@ requires true
-//@ ensures peering_sharded_service_container_handle_ref(self, result)
+//@ antt peering_container_bound(self) -> bool
+//@ antt peering_container_matches(self, result) -> bool
+//@ requires peering_container_bound(self)
+//@ ensures peering_container_matches(self, result)
 //@ throws false
 //@ modifies nothing
 type_74f2391744f03251 contract_079c7bc4d8c8132e5312(const type_099b3e150dc92202& self) noexcept;
@@ -376,19 +377,19 @@ type_74f2391744f03251 contract_079c7bc4d8c8132e5312(const type_099b3e150dc92202&
 //@ target seastar::sharded::stop::(lambda at include/seastar/core/sharded.hh:731:9)::operator()(void *) const
 //@ bind {"canonical_signature": "auto (void *) const", "id": "clang:08568a19db96d0c7d8100eb2185f3a70ea2fed5d872b0987ab072bbb6ca9d8ec", "owner": {"column": 9, "file": "include/seastar/core/sharded.hh", "line": 731, "offset": 30246}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt stop_op_produced(self, arg0_self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures stop_op_produced(self, arg0_self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies arg0_self
 type_929260ad9b9ea9fe contract_08568a19db96d0c7d810(const type_1d3c9344d0bc1367& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::sharded::invoke_on_all::(lambda at include/seastar/core/sharded.hh:751:72)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:0a90cdbcac1777a72f6e44b6e7fdb14c11a3baf03483f3865939e2c97c74a48c", "owner": {"column": 72, "file": "include/seastar/core/sharded.hh", "line": 751, "offset": 30978}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt invoke_on_all_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures invoke_on_all_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_0a90cdbcac1777a72f6e(const type_f027f43205b19f29& self);
@@ -396,9 +397,9 @@ type_929260ad9b9ea9fe contract_0a90cdbcac1777a72f6e(const type_f027f43205b19f29&
 //@ target seastar::sharded::invoke_on::(lambda at include/seastar/core/sharded.hh:855:60)::operator()(type-parameter-0-0 &)
 //@ bind {"canonical_signature": "auto (type-parameter-0-0 &)", "id": "clang:0b3f928bdc74eb1af068b2d6c4d24a737abeda20fed4da7c1a59e1f144f1ef7f", "owner": {"column": 60, "file": "include/seastar/core/sharded.hh", "line": 855, "offset": 35349}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B2", "children": [], "kind": "TypeRef", "type": "type-parameter-1-2"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_same_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@futurize_t", "spelling": "futurize_t", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@invoke_result_t", "spelling": "invoke_result_t", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@sharded_unwrap_t", "spelling": "sharded_unwrap_t", "type": ""}, {"binding": "$B2", "children": [], "kind": "TypeRef", "type": "type-parameter-1-2"}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@ST>1#T@future", "spelling": "future", "type": ""}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@CT@unsigned_range", "spelling": "unsigned_range", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "invoke_on(R, smp_submit_to_options, Func, Args...)", "kind": "FunctionTemplate", "name": "invoke_on", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTinvoke_on#t1.0#$@N@seastar@S@smp_submit_to_options#t1.1#Pt1.2#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt invoke_on_op_produced(self, service, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures invoke_on_op_produced(self, service, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies service
@@ -407,9 +408,9 @@ type_929260ad9b9ea9fe contract_0b3f928bdc74eb1af068(type_d0074e57bb29e804& self,
 //@ target seastar::internal::sharded_call_stop::call(type-parameter-1-0 &)
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-1-0 &)", "id": "clang:0c748d8612ad44cd15fb86b576e9e98543f2a56ec6b43e3989fed2cc80accc45", "owner": {"column": 21, "file": "include/seastar/core/sharded.hh", "line": 695, "offset": 29319}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [{"constraints": [], "display_name": "sharded_call_stop<stop_exists>", "kind": "ClassTemplate", "name": "sharded_call_stop", "usr": "c:@N@seastar@N@internal@ST>1#Nb@sharded_call_stop"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/sharded.hh", "line": 694, "offset": 29281}, "end": {"column": 31, "file": "include/seastar/core/sharded.hh", "line": 694, "offset": 29297}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_call_stop_call_async_future(instance, result) -> bool
+//@ antt sharded_async_dispatched(result) -> bool
 //@ requires true
-//@ ensures sharded_call_stop_call_async_future(instance, result)
+//@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies instance
 type_985ccee9f848aaa0 contract_0c748d8612ad44cd15fb(type_3fcce8706bacfd4c instance);
@@ -417,9 +418,9 @@ type_985ccee9f848aaa0 contract_0c748d8612ad44cd15fb(type_3fcce8706bacfd4c instan
 //@ target seastar::sharded::check_local() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:0ec9e788d1a6fef7bee792254ccec1261efa8904998981e95981656b7bcc677f", "owner": {"column": 24, "file": "include/seastar/core/sharded.hh", "line": 912, "offset": 37580}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 911, "offset": 37539}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 911, "offset": 37555}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_check_local_effected(self) -> bool
+//@ antt sharded_instances_consistent(self) -> bool
 //@ requires true
-//@ ensures sharded_check_local_effected(self)
+//@ ensures sharded_instances_consistent(self)
 //@ throws true
 //@ modifies nothing
 void contract_0ec9e788d1a6fef7bee7(const type_df102ea150ef4e7e& self);
@@ -427,9 +428,8 @@ void contract_0ec9e788d1a6fef7bee7(const type_df102ea150ef4e7e& self);
 //@ target seastar::sharded::start_single::(lambda at include/seastar/core/sharded.hh:664:21)::operator()::(lambda at include/seastar/core/sharded.hh:669:38)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:104ce69a074985ffaee17a6076ea58e7dbe13b1ecbe7fa9246d6db83eaeb4447", "owner": {"column": 38, "file": "include/seastar/core/sharded.hh", "line": 669, "offset": 28593}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "start_single(Args &&...)", "kind": "FunctionTemplate", "name": "start_single", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>1#pTstart_single#P&&t1.0#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt start_single_op_produced(self, result) -> bool
 //@ requires true
-//@ ensures start_single_op_produced(self, result)
+//@ ensures false
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_104ce69a074985ffaee1(type_7120fef88012338c& self);
@@ -437,9 +437,9 @@ type_929260ad9b9ea9fe contract_104ce69a074985ffaee1(type_7120fef88012338c& self)
 //@ target seastar::sharded::invoke_on_all::(lambda at include/seastar/core/sharded.hh:776:72)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:10bb775cee746384544188c97363a80900204ae9dd7816efba4b48730bf0ef3d", "owner": {"column": 72, "file": "include/seastar/core/sharded.hh", "line": 776, "offset": 31861}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@sharded_unwrap_t", "spelling": "sharded_unwrap_t", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_same_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@futurize_t", "spelling": "futurize_t", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@invoke_result_t", "spelling": "invoke_result_t", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@sharded_unwrap_t", "spelling": "sharded_unwrap_t", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@ST>1#T@future", "spelling": "future", "type": ""}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "invoke_on_all(smp_submit_to_options, Func, Args...)", "kind": "FunctionTemplate", "name": "invoke_on_all", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>2#T#pTinvoke_on_all#$@N@seastar@S@smp_submit_to_options#t1.0#Pt1.1#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt invoke_on_all_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures invoke_on_all_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_10bb775cee7463845441(type_a352112913f2a518& self);
@@ -448,9 +448,9 @@ type_929260ad9b9ea9fe contract_10bb775cee7463845441(type_a352112913f2a518& self)
 //@ bind {"canonical_signature": "seastar::future<> (std::function<seastar::future<void> (type-parameter-0-0 &)>) noexcept", "id": "clang:122a1ceb4ae790a20ab5ba302d04f836609f4e511825e790dd618ebb1f120795", "owner": {"column": 19, "file": "include/seastar/core/sharded.hh", "line": 761, "offset": 31184}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 759, "offset": 31139}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 759, "offset": 31155}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt sharded_invoke_on_all_dispatched_future(self, func, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires callback_contract_217(func)
-//@ ensures sharded_invoke_on_all_dispatched_future(self, func, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies func
@@ -459,30 +459,29 @@ type_985ccee9f848aaa0 contract_122a1ceb4ae790a20ab5(type_df102ea150ef4e7e& self,
 //@ target seastar::peering_sharded_service::set_container(seastar::sharded<type-parameter-0-0> *) noexcept
 //@ bind {"canonical_signature": "void (seastar::sharded<type-parameter-0-0> *) noexcept", "id": "clang:14b42bc262e2cb7269fe1ea0aead7ef8acae8769cbf5a0ff5f403d25e6624bd4", "owner": {"column": 10, "file": "include/seastar/core/sharded.hh", "line": 169, "offset": 5962}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "peering_sharded_service<Service>", "kind": "ClassTemplate", "name": "peering_sharded_service", "usr": "c:@N@seastar@ST>1#T@peering_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt peering_sharded_service_set_container_applied(self, container) -> bool
+//@ antt peering_container_bound(self) -> bool
 //@ requires true
-//@ ensures peering_sharded_service_set_container_applied(self, container)
+//@ ensures peering_container_bound(self)
 //@ throws false
 //@ modifies self
-//@ modifies container
 void contract_14b42bc262e2cb7269fe(type_099b3e150dc92202& self, type_3bf09e3e5f870228 container) noexcept;
 
 //@ target seastar::sharded::start_single::(lambda at include/seastar/core/sharded.hh:660:30)::operator()::(lambda at include/seastar/core/sharded.hh:661:44)::operator()(type-parameter-1-0...) const
 //@ bind {"canonical_signature": "auto (type-parameter-1-0...) const", "id": "clang:159d5cc58597df535b90976b759b2500e359992d56d52b44deedc72372f3c807", "owner": {"column": 44, "file": "include/seastar/core/sharded.hh", "line": 661, "offset": 28271}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "start_single(Args &&...)", "kind": "FunctionTemplate", "name": "start_single", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>1#pTstart_single#P&&t1.0#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt start_single_op_produced(self, args, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures start_single_op_produced(self, args, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies args
 type_929260ad9b9ea9fe contract_159d5cc58597df535b90(const type_239437000385993c& self, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::foreign_ptr::destroy_on::(lambda at include/seastar/core/sharded.hh:962:44)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:1ef4832794668d03be4282e9f9042e760105a5259f6f4e1931580313811d3942", "owner": {"column": 44, "file": "include/seastar/core/sharded.hh", "line": 962, "offset": 39527}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_pointer_v", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "UnaryOperator", "type": "<dependent type>"}], "kind": "ParenExpr", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "foreign_ptr<PtrType>", "kind": "ClassTemplate", "name": "foreign_ptr", "usr": "c:@N@seastar@ST>1#T@foreign_ptr"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt destroy_on_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures destroy_on_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_1ef4832794668d03be42(type_6acbb096f287da83& self);
@@ -501,9 +500,9 @@ type_4ed7a73441647b5f contract_23d1ee31a5d13d456533(const type_0618045f23cc2043&
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:422:13)::operator()::(lambda at include/seastar/core/sharded.hh:423:42)::operator()::(lambda at include/seastar/core/sharded.hh:424:39)::operator()(type-parameter-1-2 &&...)
 //@ bind {"canonical_signature": "auto (type-parameter-1-2 &&...)", "id": "clang:269e1398975a7b0ba15bba83416f7be08598f0a57b52816fc55d4f3880de19b1", "owner": {"column": 39, "file": "include/seastar/core/sharded.hh", "line": 424, "offset": 18728}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce(Reducer &&, Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "map_reduce", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTmap_reduce#&&t1.0#&&t1.1#P&&t1.2#^seastar::reducer_traits<type-parameter-1-0, seastar::lw_shared_ptr<type-parameter-1-0>, void>:::future_type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce_op_produced(self, args, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce_op_produced(self, args, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies args
@@ -512,9 +511,9 @@ type_929260ad9b9ea9fe contract_269e1398975a7b0ba15b(type_6aa8b6bf7857e343& self,
 //@ target seastar::internal::unwrap_sharded_arg(seastar::sharded_parameter<type-parameter-0-0, type-parameter-0-1...>)
 //@ bind {"canonical_signature": "auto (seastar::sharded_parameter<type-parameter-0-0, type-parameter-0-1...>)", "id": "clang:27e6bb5859c8823a4e681336e93cc48e85180fd96bb353dc010f2068ab1a33ea", "owner": {"column": 1, "file": "include/seastar/core/sharded.hh", "line": 611, "offset": 26558}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 609, "offset": 26519}, "end": {"column": 24, "file": "include/seastar/core/sharded.hh", "line": 609, "offset": 26532}}, "kind": "TemplateTypeParameter", "name": "Func"}, {"extent": {"begin": {"column": 26, "file": "include/seastar/core/sharded.hh", "line": 609, "offset": 26534}, "end": {"column": 43, "file": "include/seastar/core/sharded.hh", "line": 609, "offset": 26551}}, "kind": "TemplateTypeParameter", "name": "Param"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_unwrap_sharded_arg_constructed(sp, result) -> bool
+//@ antt sharded_result_consistent(result) -> bool
 //@ requires true
-//@ ensures sharded_unwrap_sharded_arg_constructed(sp, result)
+//@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_27e6bb5859c8823a4e68(type_76cd2a954a684775 sp);
@@ -522,9 +521,9 @@ type_929260ad9b9ea9fe contract_27e6bb5859c8823a4e68(type_76cd2a954a684775 sp);
 //@ target seastar::sharded::map_reduce0::(lambda at include/seastar/core/sharded.hh:467:28)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "auto (unsigned int) const", "id": "clang:2afc0295b9790279bc440faba4e1e6789d076a69c154948435c29ab0b0be4240", "owner": {"column": 28, "file": "include/seastar/core/sharded.hh", "line": 467, "offset": 21071}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce0(Mapper, Initial, Reduce)", "kind": "FunctionTemplate", "name": "map_reduce0", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap_reduce0#t1.0#t1.1#t1.2#>@N@seastar@ST>1#T@future1S1_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce0_op_produced(self, c, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce0_op_produced(self, c, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_2afc0295b9790279bc44(const type_19dcf3efe5a91dcc& self, unsigned int c);
@@ -569,19 +568,20 @@ void contract_34c65bda2de0da1e6b58(type_0618045f23cc2043& self);
 //@ target seastar::peering_sharded_service::container() noexcept
 //@ bind {"canonical_signature": "seastar::sharded<type-parameter-0-0> &() noexcept", "id": "clang:351b2dce7028c06ccb6fcddd4fde5cf7979f82303e1bc166dcaabf9332ce25ca", "owner": {"column": 23, "file": "include/seastar/core/sharded.hh", "line": 175, "offset": 6375}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "peering_sharded_service<Service>", "kind": "ClassTemplate", "name": "peering_sharded_service", "usr": "c:@N@seastar@ST>1#T@peering_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt peering_sharded_service_container_handle_ref(self, result) -> bool
-//@ requires true
-//@ ensures peering_sharded_service_container_handle_ref(self, result)
+//@ antt peering_container_bound(self) -> bool
+//@ antt peering_container_matches(self, result) -> bool
+//@ requires peering_container_bound(self)
+//@ ensures peering_container_matches(self, result)
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_7cfbee554cf598a2 contract_351b2dce7028c06ccb6f(type_099b3e150dc92202& self) noexcept;
 
 //@ target seastar::no_sharded_instance_exception::no_sharded_instance_exception(seastar::basic_sstring<char, unsigned int, 15>)
 //@ bind {"canonical_signature": "void (seastar::basic_sstring<char, unsigned int, 15>)", "id": "clang:3a3fbc9831377fd141e9876610299903f7cd28ccb7b0aee7ba463e4e03344618", "owner": {"column": 14, "file": "include/seastar/core/sharded.hh", "line": 185, "offset": 6749}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt no_sharded_instance_exceptio_handle_bound(self, type_info) -> bool
+//@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
-//@ ensures no_sharded_instance_exceptio_handle_bound(self, type_info)
+//@ ensures sharded_instances_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_3a3fbc9831377fd141e9(type_b3b0127f4c4699e9& self, type_4f168b953a30da5c type_info);
@@ -589,20 +589,18 @@ void contract_3a3fbc9831377fd141e9(type_b3b0127f4c4699e9& self, type_4f168b953a3
 //@ target seastar::sharded::start_single::(lambda at include/seastar/core/sharded.hh:664:21)::operator()(seastar::future<>) const
 //@ bind {"canonical_signature": "auto (seastar::future<>) const", "id": "clang:3c03335df759664e2c268e0b95b952a27c0b65bef96b05591aaffc76e153d24f", "owner": {"column": 21, "file": "include/seastar/core/sharded.hh", "line": 664, "offset": 28433}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "start_single(Args &&...)", "kind": "FunctionTemplate", "name": "start_single", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>1#pTstart_single#P&&t1.0#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt start_single_op_produced(self, f, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures start_single_op_produced(self, f, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies f
 type_929260ad9b9ea9fe contract_3c03335df759664e2c26(const type_597df17cd5eca9be& self, type_985ccee9f848aaa0 f);
 
 //@ target seastar::sharded::local() const noexcept
 //@ bind {"canonical_signature": "const type-parameter-0-0 &() const noexcept", "id": "clang:3d7e9553c2b8af70ad482af9f29a6699430ab1f77f3baa8fa8d078f91a054899", "owner": {"column": 34, "file": "include/seastar/core/sharded.hh", "line": 888, "offset": 36859}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 887, "offset": 36808}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 887, "offset": 36824}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt sharded_local_instance_exists(self) -> bool
-//@ antt on_owner_shard(self) -> bool
 //@ antt local_service_owned_by_current_shard(self, result) -> bool
-//@ requires on_owner_shard(self)
 //@ requires sharded_local_instance_exists(self)
 //@ ensures local_service_owned_by_current_shard(self, result)
 //@ throws false
@@ -612,9 +610,9 @@ type_2ed1cc1f58cd2e96 contract_3d7e9553c2b8af70ad48(const type_df102ea150ef4e7e&
 //@ target seastar::sharded::invoke_on_others::(lambda at include/seastar/core/sharded.hh:807:35)::operator()(type-parameter-0-0 &)
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-0-0 &)", "id": "clang:432f56e7b009aee89d3c4eff6a915ff41b120a69ddc045e9319d7699444d8889", "owner": {"column": 35, "file": "include/seastar/core/sharded.hh", "line": 807, "offset": 33213}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_same_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@futurize_t", "spelling": "futurize_t", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@invoke_result_t", "spelling": "invoke_result_t", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@ST>1#T@future", "spelling": "future", "type": ""}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "invoke_on_others(smp_submit_to_options, Func, Args...)", "kind": "FunctionTemplate", "name": "invoke_on_others", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>2#T#pTinvoke_on_others#$@N@seastar@S@smp_submit_to_options#t1.0#Pt1.1#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt invoke_on_others_op_async_future(self, s, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures invoke_on_others_op_async_future(self, s, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies s
@@ -623,9 +621,9 @@ type_985ccee9f848aaa0 contract_432f56e7b009aee89d3c(type_5b07342215b403b8& self,
 //@ target seastar::sharded::invoke_on::(lambda at include/seastar/core/sharded.hh:833:40)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:44e59a8b4e7ba2f4dfc277ee1875476a4cf774898d2d36828566888fedaadf87", "owner": {"column": 40, "file": "include/seastar/core/sharded.hh", "line": 833, "offset": 34300}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [{"ast": {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, "kind": "expression"}], "display_name": "invoke_on(unsigned int, smp_submit_to_options, Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "invoke_on", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#pT#Tinvoke_on#i#$@N@seastar@S@smp_submit_to_options#&&t1.0#P&&t1.1#t1.2#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt invoke_on_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures invoke_on_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_44e59a8b4e7ba2f4dfc2(type_4cefba76115f3204& self);
@@ -647,9 +645,9 @@ type_985ccee9f848aaa0 contract_46f4aec5f00d7673beb1(type_df102ea150ef4e7e& self,
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:438:13)::operator()::(lambda at include/seastar/core/sharded.hh:439:42)::operator()::(lambda at include/seastar/core/sharded.hh:440:39)::operator()(type-parameter-1-2 &&...) const
 //@ bind {"canonical_signature": "auto (type-parameter-1-2 &&...) const", "id": "clang:47f189e954e71bd8c2a294b2b0a636d8eef013017137ffd82e8dd295fe8881db", "owner": {"column": 39, "file": "include/seastar/core/sharded.hh", "line": 440, "offset": 19633}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce(Reducer &&, Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "map_reduce", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTmap_reduce#&&t1.0#&&t1.1#P&&t1.2#^seastar::reducer_traits<type-parameter-1-0, seastar::lw_shared_ptr<type-parameter-1-0>, void>:::future_type#1"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce_op_produced(self, args, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce_op_produced(self, args, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies args
 type_929260ad9b9ea9fe contract_47f189e954e71bd8c2a2(const type_25a2abb794a0bf0c& self, type_7d8e6edaa97ceb7e args);
@@ -657,9 +655,9 @@ type_929260ad9b9ea9fe contract_47f189e954e71bd8c2a2(const type_25a2abb794a0bf0c&
 //@ target seastar::sharded::set_container(type-parameter-1-0 &) noexcept
 //@ bind {"canonical_signature": "void (type-parameter-1-0 &) noexcept", "id": "clang:48194efcdd91b9a4d1337bee74eb29ad6f899673067bc73df72f6fa8719c16f9", "owner": {"column": 10, "file": "include/seastar/core/sharded.hh", "line": 231, "offset": 8412}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/sharded.hh", "line": 229, "offset": 8326}, "end": {"column": 25, "file": "include/seastar/core/sharded.hh", "line": 229, "offset": 8336}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_set_container_applied(self, arg0) -> bool
+//@ antt sharded_instances_consistent(self) -> bool
 //@ requires true
-//@ ensures sharded_set_container_applied(self, arg0)
+//@ ensures sharded_instances_consistent(self)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
@@ -678,9 +676,9 @@ void contract_4af5b6a80757e2def2b2(type_0618045f23cc2043& self, type_8dac8f17434
 //@ target seastar::sharded::create_local_service(type-parameter-1-0 &&...)
 //@ bind {"canonical_signature": "seastar::shared_ptr<type-parameter-0-0> (type-parameter-1-0 &&...)", "id": "clang:4c95cd454ec8aa7d74224a7af050a8c9832cf6ddd73ce67edd360e18ea17a65a", "owner": {"column": 25, "file": "include/seastar/core/sharded.hh", "line": 535, "offset": 24175}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/sharded.hh", "line": 534, "offset": 24133}, "end": {"column": 31, "file": "include/seastar/core/sharded.hh", "line": 534, "offset": 24149}}, "kind": "TemplateTypeParameter", "name": "Args"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_create_local_service_constructed(self, args, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sharded_create_local_service_constructed(self, args, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies args
@@ -699,9 +697,9 @@ void contract_4d3ad809c2b566b0a551(type_0618045f23cc2043& self);
 //@ target seastar::internal::unwrap_sharded_arg(type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "type-parameter-0-0 &&(type-parameter-0-0 &&)", "id": "clang:4d9abc1405fbc1b7c64d62ed80994e1b2b703c5486ba7e01ed6e2acf3373f129", "owner": {"column": 1, "file": "include/seastar/core/sharded.hh", "line": 599, "offset": 26262}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 597, "offset": 26246}, "end": {"column": 21, "file": "include/seastar/core/sharded.hh", "line": 597, "offset": 26256}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_unwrap_sharded_arg_handle_ref(arg, result) -> bool
+//@ antt sharded_entry_bound(result) -> bool
 //@ requires true
-//@ ensures sharded_unwrap_sharded_arg_handle_ref(arg, result)
+//@ ensures sharded_entry_bound(result)
 //@ throws true
 //@ modifies arg
 type_dc1ed78c45d9add3 contract_4d9abc1405fbc1b7c64d(type_dc1ed78c45d9add3 arg);
@@ -719,19 +717,19 @@ void contract_514e865d30a6b3cbee24(type_df102ea150ef4e7e& self);
 //@ target seastar::sharded::stop::(lambda at include/seastar/core/sharded.hh:737:9)::operator()(void *) const
 //@ bind {"canonical_signature": "auto (void *) const", "id": "clang:5725872b057b3f77c45e86ce4f7af5e2698285d95aea5a73428dcc94f56c390e", "owner": {"column": 9, "file": "include/seastar/core/sharded.hh", "line": 737, "offset": 30484}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt stop_op_produced(self, arg0_self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures stop_op_produced(self, arg0_self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies arg0_self
 type_929260ad9b9ea9fe contract_5725872b057b3f77c45e(const type_68577423ad7e0819& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()::(lambda at include/seastar/core/sharded.hh:509:79)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "auto (unsigned int) const", "id": "clang:5b07b00e6bba12e07adbb28ae5e9263994bbb662a9046849fcca34f2f5917178", "owner": {"column": 79, "file": "include/seastar/core/sharded.hh", "line": 509, "offset": 23270}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map(Mapper)", "kind": "FunctionTemplate", "name": "map", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap#t1.0#>@N@seastar@ST>1#T@future1>@N@std@ST>2#T#T@vector2t1.2>@N@std@ST>1#T@allocator1S3_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_op_produced(self, c, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_op_produced(self, c, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_5b07b00e6bba12e07adb(const type_53e47bfda1e5ca40& self, unsigned int c);
@@ -777,9 +775,9 @@ void contract_606eb18421393c0ab68d(type_0618045f23cc2043& self, type_78f75217dbb
 //@ target seastar::internal::stop_sharded_instance(type-parameter-0-0 &)
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-0-0 &)", "id": "clang:60ed9dea76f56e5fd7b316d2e26e5b0fd64d717513428039ed46889509c4b338", "owner": {"column": 1, "file": "include/seastar/core/sharded.hh", "line": 712, "offset": 29645}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 710, "offset": 29618}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 710, "offset": 29634}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_stop_sharded_instance_teardown_future(instance, result) -> bool
+//@ antt sharded_async_dispatched(result) -> bool
 //@ requires true
-//@ ensures sharded_stop_sharded_instance_teardown_future(instance, result)
+//@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies instance
 type_985ccee9f848aaa0 contract_60ed9dea76f56e5fd7b3(type_3fcce8706bacfd4c instance);
@@ -789,10 +787,10 @@ type_985ccee9f848aaa0 contract_60ed9dea76f56e5fd7b3(type_3fcce8706bacfd4c instan
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt sharded_invoke_on_all_dispatched_future(self, options, func, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures sharded_invoke_on_all_dispatched_future(self, options, func, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies func
@@ -802,9 +800,9 @@ type_985ccee9f848aaa0 contract_63141cfaa4e5acc5c3fb(type_df102ea150ef4e7e& self,
 //@ bind {"canonical_signature": "auto (std::vector<type-parameter-1-2, std::allocator<type-parameter-1-2>> &, type-parameter-1-0 &)", "id": "clang:63f8da20aac15f8181b2f686a0a868ba0432bf2a2cb1640410c9dd442779ed97", "owner": {"column": 17, "file": "include/seastar/core/sharded.hh", "line": 507, "offset": 23084}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map(Mapper)", "kind": "FunctionTemplate", "name": "map", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap#t1.0#>@N@seastar@ST>1#T@future1>@N@std@ST>2#T#T@vector2t1.2>@N@std@ST>1#T@allocator1S3_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(mapper) -> bool
-//@ antt map_op_produced(self, vec, mapper, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires callback_contract_217(mapper)
-//@ ensures map_op_produced(self, vec, mapper, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies vec
@@ -825,9 +823,9 @@ void contract_6637990845cb49b6cc1b(type_df102ea150ef4e7e& self) noexcept;
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-1-0, type-parameter-1-1...) noexcept", "id": "clang:67b5603aca696252aea3f62d9282960b3c5cee82a57f97482950e02162bc4159", "owner": {"column": 19, "file": "include/seastar/core/sharded.hh", "line": 820, "offset": 33785}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 816, "offset": 33585}, "end": {"column": 24, "file": "include/seastar/core/sharded.hh", "line": 816, "offset": 33598}}, "kind": "TemplateTypeParameter", "name": "Func"}, {"extent": {"begin": {"column": 26, "file": "include/seastar/core/sharded.hh", "line": 816, "offset": 33600}, "end": {"column": 42, "file": "include/seastar/core/sharded.hh", "line": 816, "offset": 33616}}, "kind": "TemplateTypeParameter", "name": "Args"}, {"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 815, "offset": 33557}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 815, "offset": 33573}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt sharded_invoke_on_others_dispatched_future(self, func, args, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires callback_contract_217(func)
-//@ ensures sharded_invoke_on_others_dispatched_future(self, func, args, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies func
@@ -840,11 +838,11 @@ type_985ccee9f848aaa0 contract_67b5603aca696252aea3(type_df102ea150ef4e7e& self,
 //@ antt foreign_ptr_engaged(self) -> bool
 //@ antt current_thread_shard_id() -> integer
 //@ antt foreign_ptr_owner_shard(self) -> integer
-//@ antt foreign_ptr_prior_value_destroyed_on_old_owner(self) -> bool
+//@ antt foreign_ptr_destroyed_on_owner_shard(self) -> bool
 //@ requires true
 //@ ensures !foreign_ptr_engaged(self)
 //@ ensures foreign_ptr_owner_shard(self) == current_thread_shard_id()
-//@ ensures foreign_ptr_prior_value_destroyed_on_old_owner(self)
+//@ ensures foreign_ptr_destroyed_on_owner_shard(self)
 //@ throws true
 //@ modifies self
 void contract_67f1b6cfd8d37f9e9d32(type_0618045f23cc2043& self, type_8dac8f174340550b arg0);
@@ -852,9 +850,9 @@ void contract_67f1b6cfd8d37f9e9d32(type_0618045f23cc2043& self, type_8dac8f17434
 //@ target seastar::async_sharded_service::freed() noexcept
 //@ bind {"canonical_signature": "seastar::future<> () noexcept", "id": "clang:68ede1066c33b08622332f5895aa1d27debf9c5313f2ab204bcafaea2b5c5afe", "owner": {"column": 14, "file": "include/seastar/core/sharded.hh", "line": 152, "offset": 5423}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "async_sharded_service<T>", "kind": "ClassTemplate", "name": "async_sharded_service", "usr": "c:@N@seastar@ST>1#T@async_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt async_sharded_service_freed_async_future(self, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures async_sharded_service_freed_async_future(self, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 type_985ccee9f848aaa0 contract_68ede1066c33b0862233(type_80cb2d1a5d15c735& self) noexcept;
@@ -863,9 +861,9 @@ type_985ccee9f848aaa0 contract_68ede1066c33b0862233(type_80cb2d1a5d15c735& self)
 //@ bind {"canonical_signature": "void (type-parameter-0-0, type-parameter-0-1...)", "id": "clang:6fb686897bce7a8f165eac829f67a7731ab82c8e9a3298318646adabd46d9d7e", "owner": {"column": 14, "file": "include/seastar/core/sharded.hh", "line": 574, "offset": 25613}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded_parameter<Func, Params>", "kind": "ClassTemplate", "name": "sharded_parameter", "usr": "c:@N@seastar@ST>2#T#pT@sharded_parameter"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt sharded_parameter_handle_bound(self, func, params) -> bool
+//@ antt sharded_instances_initialized(self) -> bool
 //@ requires callback_contract_217(func)
-//@ ensures sharded_parameter_handle_bound(self, func, params)
+//@ ensures sharded_instances_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies func
@@ -875,9 +873,9 @@ void contract_6fb686897bce7a8f165e(type_73c568d0c230d832& self, type_ebf8a723598
 //@ bind {"canonical_signature": "seastar::future<std::vector<type-parameter-1-2, std::allocator<type-parameter-1-2>>> (type-parameter-1-0)", "id": "clang:7137406936934411aabd64e45e55b32aadee207b2b872ff3e8c0a7f4f4cad93f", "owner": {"column": 38, "file": "include/seastar/core/sharded.hh", "line": 505, "offset": 22977}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/sharded.hh", "line": 504, "offset": 22757}, "end": {"column": 30, "file": "include/seastar/core/sharded.hh", "line": 504, "offset": 22772}}, "kind": "TemplateTypeParameter", "name": "Mapper"}, {"extent": {"begin": {"column": 32, "file": "include/seastar/core/sharded.hh", "line": 504, "offset": 22774}, "end": {"column": 99, "file": "include/seastar/core/sharded.hh", "line": 504, "offset": 22841}}, "kind": "TemplateTypeParameter", "name": "Future"}, {"extent": {"begin": {"column": 101, "file": "include/seastar/core/sharded.hh", "line": 504, "offset": 22843}, "end": {"column": 196, "file": "include/seastar/core/sharded.hh", "line": 504, "offset": 22938}}, "kind": "TemplateTypeParameter", "name": "return_type"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(mapper) -> bool
-//@ antt sharded_map_dispatched_future(self, mapper, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires callback_contract_217(mapper)
-//@ ensures sharded_map_dispatched_future(self, mapper, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies mapper
@@ -886,9 +884,9 @@ type_bcd1439463333dc8 contract_7137406936934411aabd(type_df102ea150ef4e7e& self,
 //@ target seastar::sharded::set_container(type-parameter-1-0 &) noexcept
 //@ bind {"canonical_signature": "void (type-parameter-1-0 &) noexcept", "id": "clang:71f3bea73e381b14a32ffba1738d2ac464ff08c0c53b6a1548c4a74d462d05ee", "owner": {"column": 10, "file": "include/seastar/core/sharded.hh", "line": 225, "offset": 8231}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/sharded.hh", "line": 223, "offset": 8148}, "end": {"column": 25, "file": "include/seastar/core/sharded.hh", "line": 223, "offset": 8158}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_set_container_applied(self, service) -> bool
+//@ antt sharded_instances_consistent(self) -> bool
 //@ requires true
-//@ ensures sharded_set_container_applied(self, service)
+//@ ensures sharded_instances_consistent(self)
 //@ throws false
 //@ modifies self
 //@ modifies service
@@ -897,9 +895,9 @@ void contract_71f3bea73e381b14a32f(type_df102ea150ef4e7e& self, type_f6921085750
 //@ target seastar::sharded::get_local_service() const
 //@ bind {"canonical_signature": "seastar::shared_ptr<const type-parameter-0-0> () const", "id": "clang:7453007898001b730c0ed6b708e8e09c1dbd43395d854a4c619bb74bd8c01927", "owner": {"column": 31, "file": "include/seastar/core/sharded.hh", "line": 550, "offset": 24667}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_get_local_service_snapshot(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sharded_get_local_service_snapshot(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_71ed08227b32ed51 contract_7453007898001b730c0e(const type_df102ea150ef4e7e& self);
@@ -920,9 +918,9 @@ type_985ccee9f848aaa0 contract_776c381a30562655cee0(type_6db33a88b36bafbe p, uns
 //@ target seastar::internal::either_sharded_or_local::operator type-parameter-0-0 &()
 //@ bind {"canonical_signature": "type-parameter-0-0 &()", "id": "clang:7941a1063d543f4cc1505e15171a995ca9d206d92ad2d67cdb63bc50b3825694", "owner": {"column": 35, "file": "include/seastar/core/sharded.hh", "line": 619, "offset": 26822}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "either_sharded_or_local<Service>", "kind": "ClassTemplate", "name": "either_sharded_or_local", "usr": "c:@N@seastar@N@internal@ST>1#T@either_sharded_or_local"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 618, "offset": 26770}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 618, "offset": 26786}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt either_sharded_or_local_operator_type_pa_handle_ref(self, result) -> bool
+//@ antt sharded_entry_bound(self, result) -> bool
 //@ requires true
-//@ ensures either_sharded_or_local_operator_type_pa_handle_ref(self, result)
+//@ ensures sharded_entry_bound(self, result)
 //@ throws true
 //@ modifies self
 type_3fcce8706bacfd4c contract_7941a1063d543f4cc150(type_2795993b61ab72ab& self);
@@ -930,9 +928,9 @@ type_3fcce8706bacfd4c contract_7941a1063d543f4cc150(type_2795993b61ab72ab& self)
 //@ target seastar::internal::unwrap_sharded_arg(seastar::sharded_parameter<type-parameter-1-0, type-parameter-1-1...>)
 //@ bind {"canonical_signature": "auto (seastar::sharded_parameter<type-parameter-1-0, type-parameter-1-1...>)", "id": "clang:79d97b4ca2f61090ba0f881b1b32beb096f5a8c86778a3b8dd1311a85ddb3a37", "owner": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 582, "offset": 25957}, "ownership": "declaration", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 15, "file": "include/seastar/core/sharded.hh", "line": 581, "offset": 25895}, "end": {"column": 29, "file": "include/seastar/core/sharded.hh", "line": 581, "offset": 25909}}, "kind": "TemplateTypeParameter", "name": "Func_"}, {"extent": {"begin": {"column": 31, "file": "include/seastar/core/sharded.hh", "line": 581, "offset": 25911}, "end": {"column": 49, "file": "include/seastar/core/sharded.hh", "line": 581, "offset": 25929}}, "kind": "TemplateTypeParameter", "name": "Param_"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_unwrap_sharded_arg_constructed(sp, result) -> bool
+//@ antt sharded_result_consistent(result) -> bool
 //@ requires true
-//@ ensures sharded_unwrap_sharded_arg_constructed(sp, result)
+//@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_79d97b4ca2f61090ba0f(type_81ef1fbee21c39b0 sp);
@@ -951,10 +949,10 @@ type_7cfbee554cf598a2 contract_7aacbc93b69983031c8a(type_df102ea150ef4e7e& self,
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt sharded_invoke_on_all_dispatched_future(self, options, func, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures sharded_invoke_on_all_dispatched_future(self, options, func, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies func
@@ -966,10 +964,10 @@ type_985ccee9f848aaa0 contract_7b80d2a0c0eac124c76e(type_df102ea150ef4e7e& self,
 //@ status ready
 //@ antt callback_contract_217_r(r) -> bool
 //@ antt callback_contract_217_func(func) -> bool
-//@ antt sharded_map_reduce_produced(self, r, func, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires callback_contract_217_r(r)
 //@ requires callback_contract_217_func(func)
-//@ ensures sharded_map_reduce_produced(self, r, func, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies r
 //@ modifies func
@@ -990,11 +988,11 @@ type_cf851f11b66cc1c4 contract_80fac81ad1f2d7cd1c71(const type_0618045f23cc2043&
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()::(lambda at include/seastar/core/sharded.hh:509:79)::operator()::(lambda at include/seastar/core/sharded.hh:513:25)::operator()(type-parameter-2-0 &&) const
 //@ bind {"canonical_signature": "auto (type-parameter-2-0 &&) const", "id": "clang:83df77b81148f2f719b40a2aad8ce0521f994487713e5ffc8487a39f7f8667d4", "owner": {"column": 25, "file": "include/seastar/core/sharded.hh", "line": 513, "offset": 23485}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map(Mapper)", "kind": "FunctionTemplate", "name": "map", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap#t1.0#>@N@seastar@ST>1#T@future1>@N@std@ST>2#T#T@vector2t1.2>@N@std@ST>1#T@allocator1S3_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_op_produced(self, res, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_op_produced(self, res, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies res
 type_929260ad9b9ea9fe contract_83df77b81148f2f719b4(const type_f569af5f457f8c88& self, type_7ca62bf08eed9b77 res);
 
 //@ target seastar::sharded::sharded<Service>(const seastar::sharded<Service> &)
@@ -1020,9 +1018,9 @@ type_1cdf95bd12e993d5 contract_8af3a5d02674d2b29d83(const type_0618045f23cc2043&
 //@ target seastar::async_sharded_service::async_sharded_service<T>() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:8bce92a5b92f1b5b9cb7c01ebcf8920cf8c27c84b444e365a5dfbb61cbdc6c40", "owner": {"column": 5, "file": "include/seastar/core/sharded.hh", "line": 148, "offset": 5293}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "async_sharded_service<T>", "kind": "ClassTemplate", "name": "async_sharded_service", "usr": "c:@N@seastar@ST>1#T@async_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt async_sharded_service_handle_bound(self) -> bool
+//@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
-//@ ensures async_sharded_service_handle_bound(self)
+//@ ensures sharded_instances_initialized(self)
 //@ throws false
 //@ modifies self
 void contract_8bce92a5b92f1b5b9cb7(type_80cb2d1a5d15c735& self) noexcept;
@@ -1030,9 +1028,9 @@ void contract_8bce92a5b92f1b5b9cb7(type_80cb2d1a5d15c735& self) noexcept;
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:438:13)::operator()::(lambda at include/seastar/core/sharded.hh:439:42)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:8ce47def02bd7829f41ed34ceed3d324f3de0f0839fc67a9948673c0beded00e", "owner": {"column": 42, "file": "include/seastar/core/sharded.hh", "line": 439, "offset": 19570}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce(Reducer &&, Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "map_reduce", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTmap_reduce#&&t1.0#&&t1.1#P&&t1.2#^seastar::reducer_traits<type-parameter-1-0, seastar::lw_shared_ptr<type-parameter-1-0>, void>:::future_type#1"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_8ce47def02bd7829f41e(const type_f42b191d72db75ab& self);
@@ -1040,20 +1038,20 @@ type_929260ad9b9ea9fe contract_8ce47def02bd7829f41e(const type_f42b191d72db75ab&
 //@ target seastar::sharded::start::(lambda at include/seastar/core/sharded.hh:639:9)::operator()::(lambda at include/seastar/core/sharded.hh:640:62)::operator()(type-parameter-1-0...) const
 //@ bind {"canonical_signature": "auto (type-parameter-1-0...) const", "id": "clang:8da9b2bb1e82a837cd2cc96c9993b41d10b1e0686b6c7ebc13188659cc8df940", "owner": {"column": 62, "file": "include/seastar/core/sharded.hh", "line": 640, "offset": 27559}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "start(Args &&...)", "kind": "FunctionTemplate", "name": "start", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>1#pTstart#P&&t1.0#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt start_op_produced(self, args, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures start_op_produced(self, args, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies args
 type_929260ad9b9ea9fe contract_8da9b2bb1e82a837cd2c(const type_2a479c1667a8f0d5& self, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::foreign_ptr::check_shard() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:8e46e93c002da6498a2f8b32ddcbeed6961fbed876c2c3ffbe075f69423af68a", "owner": {"column": 10, "file": "include/seastar/core/sharded.hh", "line": 975, "offset": 39944}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_pointer_v", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "UnaryOperator", "type": "<dependent type>"}], "kind": "ParenExpr", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "foreign_ptr<PtrType>", "kind": "ClassTemplate", "name": "foreign_ptr", "usr": "c:@N@seastar@ST>1#T@foreign_ptr"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt foreign_ptr_check_shard_effected(self) -> bool
-//@ requires true
-//@ ensures foreign_ptr_check_shard_effected(self)
-//@ throws true
+//@ antt on_owner_shard(self) -> bool
+//@ requires on_owner_shard(self)
+//@ ensures on_owner_shard(self)
+//@ throws false
 //@ modifies nothing
 void contract_8e46e93c002da6498a2f(const type_0618045f23cc2043& self);
 
@@ -1071,9 +1069,9 @@ type_c5a0dbdf7bd74386 contract_9457da05c24cf049195f(const type_0618045f23cc2043&
 //@ target seastar::internal::unwrap_sharded_arg(std::reference_wrapper<seastar::sharded<type-parameter-0-0>>)
 //@ bind {"canonical_signature": "seastar::internal::either_sharded_or_local<type-parameter-0-0> (std::reference_wrapper<seastar::sharded<type-parameter-0-0>>)", "id": "clang:9a0a249450ecfa1c61563c114e3c7ab356ac1473edf0d73f0e0db5063090d15a", "owner": {"column": 1, "file": "include/seastar/core/sharded.hh", "line": 605, "offset": 26389}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 603, "offset": 26338}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 603, "offset": 26354}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_unwrap_sharded_arg_constructed(arg, result) -> bool
+//@ antt sharded_result_consistent(result) -> bool
 //@ requires true
-//@ ensures sharded_unwrap_sharded_arg_constructed(arg, result)
+//@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_b62ebf8f431dc960 contract_9a0a249450ecfa1c6156(type_b47a4f0c06de7e9f arg);
@@ -1097,10 +1095,10 @@ type_985ccee9f848aaa0 contract_9b1730474c4f013a8b5c(type_df102ea150ef4e7e& self,
 //@ status ready
 //@ antt callback_contract_217_r(r) -> bool
 //@ antt callback_contract_217_func(func) -> bool
-//@ antt sharded_map_reduce_produced(self, r, func, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires callback_contract_217_r(r)
 //@ requires callback_contract_217_func(func)
-//@ ensures sharded_map_reduce_produced(self, r, func, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies r
@@ -1111,9 +1109,9 @@ type_b819190b54fa1bb1 contract_9c561f216882804f1c75(type_df102ea150ef4e7e& self,
 //@ target seastar::sharded_parameter::evaluate() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:9c60ab24cd6da226c7253d0ab400006594717c21565fe3c772705454ee7c52c4", "owner": {"column": 36, "file": "include/seastar/core/sharded.hh", "line": 625, "offset": 26960}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded_parameter<Func, Params>", "kind": "ClassTemplate", "name": "sharded_parameter", "usr": "c:@N@seastar@ST>2#T#pT@sharded_parameter"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 623, "offset": 26886}, "end": {"column": 24, "file": "include/seastar/core/sharded.hh", "line": 623, "offset": 26899}}, "kind": "TemplateTypeParameter", "name": "Func"}, {"extent": {"begin": {"column": 26, "file": "include/seastar/core/sharded.hh", "line": 623, "offset": 26901}, "end": {"column": 43, "file": "include/seastar/core/sharded.hh", "line": 623, "offset": 26918}}, "kind": "TemplateTypeParameter", "name": "Param"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_parameter_evaluate_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sharded_parameter_evaluate_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_9c60ab24cd6da226c725(const type_73c568d0c230d832& self);
@@ -1121,9 +1119,9 @@ type_929260ad9b9ea9fe contract_9c60ab24cd6da226c725(const type_73c568d0c230d832&
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()::(lambda at include/seastar/core/sharded.hh:509:79)::operator()::(lambda at include/seastar/core/sharded.hh:510:42)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:9ce07b190c8a7f3c47ad9e3cf4881d3a9aab93a7f864b7749629884489fb6956", "owner": {"column": 42, "file": "include/seastar/core/sharded.hh", "line": 510, "offset": 23348}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map(Mapper)", "kind": "FunctionTemplate", "name": "map", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap#t1.0#>@N@seastar@ST>1#T@future1>@N@std@ST>2#T#T@vector2t1.2>@N@std@ST>1#T@allocator1S3_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_9ce07b190c8a7f3c47ad(const type_4c1fea456d12e011& self);
@@ -1131,9 +1129,9 @@ type_929260ad9b9ea9fe contract_9ce07b190c8a7f3c47ad(const type_4c1fea456d12e011&
 //@ target seastar::foreign_ptr::copy::(lambda at include/seastar/core/sharded.hh:1009:37)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:9f0072be546c409b9eb44847a01f3062ed7c11dcbf70e099f82dba6981e2276b", "owner": {"column": 37, "file": "include/seastar/core/sharded.hh", "line": 1009, "offset": 41485}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_pointer_v", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "UnaryOperator", "type": "<dependent type>"}], "kind": "ParenExpr", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "foreign_ptr<PtrType>", "kind": "ClassTemplate", "name": "foreign_ptr", "usr": "c:@N@seastar@ST>1#T@foreign_ptr"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt copy_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures copy_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_9f0072be546c409b9eb4(type_e77349117336decb& self);
@@ -1141,9 +1139,9 @@ type_929260ad9b9ea9fe contract_9f0072be546c409b9eb4(type_e77349117336decb& self)
 //@ target seastar::sharded::map_reduce0::(lambda at include/seastar/core/sharded.hh:483:28)::operator()::(lambda at include/seastar/core/sharded.hh:484:38)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:a0781d51fd4ac7335d1ec73248ce3635887c45ada220c3e012ef89f4455a1549", "owner": {"column": 38, "file": "include/seastar/core/sharded.hh", "line": 484, "offset": 21860}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce0(Mapper, Initial, Reduce)", "kind": "FunctionTemplate", "name": "map_reduce0", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap_reduce0#t1.0#t1.1#t1.2#>@N@seastar@ST>1#T@future1S1_#1"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce0_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce0_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_a0781d51fd4ac7335d1e(const type_fe398633f31524c3& self);
@@ -1153,14 +1151,14 @@ type_929260ad9b9ea9fe contract_a0781d51fd4ac7335d1e(const type_fe398633f31524c3&
 //@ status ready
 //@ antt sharded_instance_count(self) -> integer
 //@ antt smp_fair_poll_progress_216() -> bool
-//@ antt sharded_map_reduce0_aggregated(self, result) -> bool
+//@ antt sharded_map_reduced(self, result) -> bool
 //@ antt callback_contract_217_map(map) -> bool
 //@ antt callback_contract_217_reduce(reduce) -> bool
 //@ requires sharded_instance_count(self) > 0
 //@ requires smp_fair_poll_progress_216()
 //@ requires callback_contract_217_map(map)
 //@ requires callback_contract_217_reduce(reduce)
-//@ ensures sharded_map_reduce0_aggregated(self, result)
+//@ ensures sharded_map_reduced(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies map
@@ -1189,9 +1187,9 @@ type_645e0710ab362917 contract_a76fec5e8f525e45a642(type_099b3e150dc92202& self,
 //@ target seastar::no_sharded_instance_exception::no_sharded_instance_exception()
 //@ bind {"canonical_signature": "void ()", "id": "clang:a7711e8b15d92c7c885ca207d9e11eeaa5cf08e1ff51ea89a3d24f41eab83b50", "owner": {"column": 5, "file": "include/seastar/core/sharded.hh", "line": 184, "offset": 6659}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt no_sharded_instance_exceptio_handle_bound(self) -> bool
+//@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
-//@ ensures no_sharded_instance_exceptio_handle_bound(self)
+//@ ensures sharded_instances_initialized(self)
 //@ throws true
 //@ modifies self
 void contract_a7711e8b15d92c7c885c(type_b3b0127f4c4699e9& self);
@@ -1199,9 +1197,9 @@ void contract_a7711e8b15d92c7c885c(type_b3b0127f4c4699e9& self);
 //@ target seastar::make_foreign(type-parameter-0-0)
 //@ bind {"canonical_signature": "seastar::foreign_ptr<type-parameter-0-0> (type-parameter-0-0)", "id": "clang:ac5d135c19cc7b5db2a13d472376a60ffc1b01cc8318f4f56b4e23d3c1aba845", "owner": {"column": 16, "file": "include/seastar/core/sharded.hh", "line": 1086, "offset": 44439}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 1085, "offset": 44412}, "end": {"column": 21, "file": "include/seastar/core/sharded.hh", "line": 1085, "offset": 44422}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_make_foreign_constructed(ptr, result) -> bool
+//@ antt sharded_result_consistent(result) -> bool
 //@ requires true
-//@ ensures sharded_make_foreign_constructed(ptr, result)
+//@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
 type_2ea5c0a92b66ae0a contract_ac5d135c19cc7b5db2a1(type_e632b7095b0bf32c ptr);
@@ -1210,9 +1208,7 @@ type_2ea5c0a92b66ae0a contract_ac5d135c19cc7b5db2a1(type_e632b7095b0bf32c ptr);
 //@ bind {"canonical_signature": "seastar::shared_ptr<type-parameter-0-0> () noexcept", "id": "clang:ae193c92dced66a7118e1f38ff467b4bd5e060d776ef1057aae034d653282a34", "owner": {"column": 39, "file": "include/seastar/core/sharded.hh", "line": 900, "offset": 37216}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 899, "offset": 37160}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 899, "offset": 37176}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt sharded_local_instance_exists(self) -> bool
-//@ antt on_owner_shard(self) -> bool
 //@ antt local_service_owned_by_current_shard(self, result) -> bool
-//@ requires on_owner_shard(self)
 //@ requires sharded_local_instance_exists(self)
 //@ ensures local_service_owned_by_current_shard(self, result)
 //@ throws false
@@ -1222,9 +1218,11 @@ type_f0d3847c4f0207e9 contract_ae193c92dced66a7118e(type_df102ea150ef4e7e& self)
 //@ target seastar::foreign_ptr::~foreign_ptr<PtrType>()
 //@ bind {"canonical_signature": "void ()", "id": "clang:afdd056cda7d978c757cffe9ff25251ab2d15279eec38fe4e05d79ab876e2de3", "owner": {"column": 5, "file": "include/seastar/core/sharded.hh", "line": 1004, "offset": 41250}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_pointer_v", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "UnaryOperator", "type": "<dependent type>"}], "kind": "ParenExpr", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "foreign_ptr<PtrType>", "kind": "ClassTemplate", "name": "foreign_ptr", "usr": "c:@N@seastar@ST>1#T@foreign_ptr"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt foreign_ptr_released_to_owner_shard(self) -> bool
+//@ antt foreign_ptr_engaged(self) -> bool
+//@ antt foreign_ptr_destroyed_on_owner_shard(self) -> bool
 //@ requires true
-//@ ensures foreign_ptr_released_to_owner_shard(self)
+//@ ensures !foreign_ptr_engaged(self)
+//@ ensures foreign_ptr_destroyed_on_owner_shard(self)
 //@ throws false
 //@ modifies self
 void contract_afdd056cda7d978c757c(type_0618045f23cc2043& self);
@@ -1232,9 +1230,9 @@ void contract_afdd056cda7d978c757c(type_0618045f23cc2043& self);
 //@ target seastar::peering_sharded_service::peering_sharded_service<Service>() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:b03a56a42f00bad252c2b3e3dd394cd72b939d24cd1a8249420650d958453e2a", "owner": {"column": 5, "file": "include/seastar/core/sharded.hh", "line": 171, "offset": 6054}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "peering_sharded_service<Service>", "kind": "ClassTemplate", "name": "peering_sharded_service", "usr": "c:@N@seastar@ST>1#T@peering_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt peering_sharded_service_handle_bound(self) -> bool
+//@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
-//@ ensures peering_sharded_service_handle_bound(self)
+//@ ensures sharded_instances_initialized(self)
 //@ throws false
 //@ modifies self
 void contract_b03a56a42f00bad252c2(type_099b3e150dc92202& self) noexcept;
@@ -1242,9 +1240,9 @@ void contract_b03a56a42f00bad252c2(type_099b3e150dc92202& self) noexcept;
 //@ target seastar::sharded::map_reduce0::(lambda at include/seastar/core/sharded.hh:467:28)::operator()::(lambda at include/seastar/core/sharded.hh:468:38)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:b1bb5366f707e92c569138830eec882209043c40a347e48df67336caf9c0de0d", "owner": {"column": 38, "file": "include/seastar/core/sharded.hh", "line": 468, "offset": 21135}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce0(Mapper, Initial, Reduce)", "kind": "FunctionTemplate", "name": "map_reduce0", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap_reduce0#t1.0#t1.1#t1.2#>@N@seastar@ST>1#T@future1S1_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce0_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce0_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_b1bb5366f707e92c5691(const type_94155ca1e6aeb663& self);
@@ -1269,9 +1267,9 @@ type_985ccee9f848aaa0 contract_b29712851d3ebbfe9a53(type_df102ea150ef4e7e& self,
 //@ target seastar::sharded_parameter::evaluate::(lambda at include/seastar/core/sharded.hh:626:37)::operator()(const type-parameter-1-0 &...) const
 //@ bind {"canonical_signature": "auto (const type-parameter-1-0 &...) const", "id": "clang:b2d004e2cf4d4772a0b547493cfadc360826572206703a32153f6256f5d70ac3", "owner": {"column": 37, "file": "include/seastar/core/sharded.hh", "line": 626, "offset": 27015}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded_parameter<Func, Params>", "kind": "ClassTemplate", "name": "sharded_parameter", "usr": "c:@N@seastar@ST>2#T#pT@sharded_parameter"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt evaluate_op_produced(self, params, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures evaluate_op_produced(self, params, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_b2d004e2cf4d4772a0b5(const type_c62d0fe8bc6ff4ed& self, type_269acf18e72eb956 params);
@@ -1281,14 +1279,14 @@ type_929260ad9b9ea9fe contract_b2d004e2cf4d4772a0b5(const type_c62d0fe8bc6ff4ed&
 //@ status ready
 //@ antt sharded_instance_count(self) -> integer
 //@ antt smp_fair_poll_progress_216() -> bool
-//@ antt sharded_map_reduce0_aggregated(self, result) -> bool
+//@ antt sharded_map_reduced(self, result) -> bool
 //@ antt callback_contract_217_map(map) -> bool
 //@ antt callback_contract_217_reduce(reduce) -> bool
 //@ requires sharded_instance_count(self) > 0
 //@ requires smp_fair_poll_progress_216()
 //@ requires callback_contract_217_map(map)
 //@ requires callback_contract_217_reduce(reduce)
-//@ ensures sharded_map_reduce0_aggregated(self, result)
+//@ ensures sharded_map_reduced(self, result)
 //@ throws true
 //@ modifies map
 //@ modifies initial
@@ -1298,9 +1296,9 @@ type_07dbc3983e5cb44f contract_b413cb82a93a55932553(const type_df102ea150ef4e7e&
 //@ target seastar::async_sharded_service::~async_sharded_service<T>()
 //@ bind {"canonical_signature": "void ()", "id": "clang:b5d24e1fa7c6f58576fa37351d8f782601d376b81ba16ccda68fd4989cfc612f", "owner": {"column": 13, "file": "include/seastar/core/sharded.hh", "line": 149, "offset": 5349}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "async_sharded_service<T>", "kind": "ClassTemplate", "name": "async_sharded_service", "usr": "c:@N@seastar@ST>1#T@async_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt async_sharded_service_shard_handles_detached(self) -> bool
+//@ antt sharded_instances_reclaimed(self) -> bool
 //@ requires true
-//@ ensures async_sharded_service_shard_handles_detached(self)
+//@ ensures sharded_instances_reclaimed(self)
 //@ throws false
 //@ modifies self
 void contract_b5d24e1fa7c6f58576fa(type_80cb2d1a5d15c735& self);
@@ -1308,11 +1306,11 @@ void contract_b5d24e1fa7c6f58576fa(type_80cb2d1a5d15c735& self);
 //@ target seastar::sharded::start::(lambda at include/seastar/core/sharded.hh:645:15)::operator()(void *) const
 //@ bind {"canonical_signature": "auto (void *) const", "id": "clang:b6e179f05a45a3d0893185b5fb140d29c310f091fe8b05527f0281550bffc5e3", "owner": {"column": 15, "file": "include/seastar/core/sharded.hh", "line": 645, "offset": 27776}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "start(Args &&...)", "kind": "FunctionTemplate", "name": "start", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>1#pTstart#P&&t1.0#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt start_op_produced(self, arg0_self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures start_op_produced(self, arg0_self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies arg0_self
 type_929260ad9b9ea9fe contract_b6e179f05a45a3d08931(const type_0739c09de3db75c9& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::foreign_ptr::get_owner_shard() const noexcept
@@ -1349,9 +1347,9 @@ bool contract_bcddbcad1bfc7265c379(const type_df102ea150ef4e7e& self) noexcept;
 //@ target seastar::sharded::get_local_service()
 //@ bind {"canonical_signature": "seastar::shared_ptr<type-parameter-0-0> ()", "id": "clang:bd6805731b297cb5bf1005670975fb975b90171f6f3f9ba351e7cf61b0e6d801", "owner": {"column": 25, "file": "include/seastar/core/sharded.hh", "line": 545, "offset": 24533}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_get_local_service_snapshot(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures sharded_get_local_service_snapshot(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_f0d3847c4f0207e9 contract_bd6805731b297cb5bf10(type_df102ea150ef4e7e& self);
@@ -1373,11 +1371,11 @@ type_cf851f11b66cc1c4 contract_c0908adc37681beee811(const type_0618045f23cc2043&
 //@ antt current_thread_shard_id() -> integer
 //@ antt foreign_ptr_owner_shard(self) -> integer
 //@ antt foreign_ptr_wraps_payload(self, new_ptr) -> bool
-//@ antt foreign_ptr_prior_value_destroyed_on_old_owner(self) -> bool
+//@ antt foreign_ptr_destroyed_on_owner_shard(self) -> bool
 //@ requires true
 //@ ensures foreign_ptr_owner_shard(self) == current_thread_shard_id()
 //@ ensures foreign_ptr_wraps_payload(self, new_ptr)
-//@ ensures foreign_ptr_prior_value_destroyed_on_old_owner(self)
+//@ ensures foreign_ptr_destroyed_on_owner_shard(self)
 //@ throws true
 //@ modifies self
 //@ modifies new_ptr
@@ -1386,9 +1384,9 @@ void contract_c171c55a7fefaeb43552(type_0618045f23cc2043& self, type_6db33a88b36
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()::(lambda at include/seastar/core/sharded.hh:516:21)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:c66fe37405ee0569dd324a564ca2fe098e4f54738a441331c3d0f0467b67e494", "owner": {"column": 21, "file": "include/seastar/core/sharded.hh", "line": 516, "offset": 23595}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map(Mapper)", "kind": "FunctionTemplate", "name": "map", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#Tmap#t1.0#>@N@seastar@ST>1#T@future1>@N@std@ST>2#T#T@vector2t1.2>@N@std@ST>1#T@allocator1S3_#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_c66fe37405ee0569dd32(const type_c3aa082a66474299& self);
@@ -1410,10 +1408,10 @@ type_985ccee9f848aaa0 contract_c71e26bdb135c9293110(type_df102ea150ef4e7e& self)
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt sharded_invoke_on_others_dispatched_future(self, options, func, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures sharded_invoke_on_others_dispatched_future(self, options, func, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies func
@@ -1423,9 +1421,9 @@ type_985ccee9f848aaa0 contract_c762648f57d98f5c28eb(type_df102ea150ef4e7e& self,
 //@ target seastar::peering_sharded_service::peering_sharded_service<Service>(seastar::peering_sharded_service<Service> &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::peering_sharded_service<Service> &&) noexcept", "id": "clang:c84295a80a6614502718f0d146e98d121181682eed9a20608dfa9ed4a93e119a", "owner": {"column": 5, "file": "include/seastar/core/sharded.hh", "line": 172, "offset": 6104}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "peering_sharded_service<Service>", "kind": "ClassTemplate", "name": "peering_sharded_service", "usr": "c:@N@seastar@ST>1#T@peering_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt peering_sharded_service_handle_bound(self, arg0) -> bool
+//@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
-//@ ensures peering_sharded_service_handle_bound(self, arg0)
+//@ ensures sharded_instances_initialized(self)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
@@ -1446,9 +1444,7 @@ type_1cdf95bd12e993d5 contract_c9c345148c75210f360f(const type_0618045f23cc2043&
 //@ bind {"canonical_signature": "type-parameter-0-0 &() noexcept", "id": "clang:cba193f8975cd97151bd0f0e3b58eeb5c01359cfa57e22cd08a054b37c918203", "owner": {"column": 28, "file": "include/seastar/core/sharded.hh", "line": 894, "offset": 37035}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 893, "offset": 36990}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 893, "offset": 37006}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt sharded_local_instance_exists(self) -> bool
-//@ antt on_owner_shard(self) -> bool
 //@ antt local_service_owned_by_current_shard(self, result) -> bool
-//@ requires on_owner_shard(self)
 //@ requires sharded_local_instance_exists(self)
 //@ ensures local_service_owned_by_current_shard(self, result)
 //@ throws false
@@ -1477,9 +1473,9 @@ type_bcb56df4778d1be4 contract_d0d4e240eb4c5e4c2a09(type_df102ea150ef4e7e& self,
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:422:13)::operator()(unsigned int)
 //@ bind {"canonical_signature": "auto (unsigned int)", "id": "clang:d1a7099fd2c7f69b144c2143cb54ed4c29b0eea26fd8da3b3ad727241585086c", "owner": {"column": 13, "file": "include/seastar/core/sharded.hh", "line": 422, "offset": 18500}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce(Reducer &&, Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "map_reduce", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTmap_reduce#&&t1.0#&&t1.1#P&&t1.2#^seastar::reducer_traits<type-parameter-1-0, seastar::lw_shared_ptr<type-parameter-1-0>, void>:::future_type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce_op_produced(self, c, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce_op_produced(self, c, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_d1a7099fd2c7f69b144c(type_13b2ff0d4663f79e& self, unsigned int c);
@@ -1524,9 +1520,9 @@ type_985ccee9f848aaa0 contract_d9d6621d631c9edca1cc(type_df102ea150ef4e7e& self,
 //@ target seastar::internal::sharded_call_stop::call(type-parameter-0-0 &)
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-0-0 &)", "id": "clang:da8e725ff98f3e9813b2eca6eeb1d11e24cab5104ff542075e9fe2a8ed85075a", "owner": {"column": 35, "file": "include/seastar/core/sharded.hh", "line": 700, "offset": 29422}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 699, "offset": 29370}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 699, "offset": 29386}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_call_stop_call_async_future(instance, result) -> bool
+//@ antt sharded_async_dispatched(result) -> bool
 //@ requires true
-//@ ensures sharded_call_stop_call_async_future(instance, result)
+//@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies instance
 type_985ccee9f848aaa0 contract_da8e725ff98f3e9813b2(type_3fcce8706bacfd4c instance);
@@ -1534,9 +1530,9 @@ type_985ccee9f848aaa0 contract_da8e725ff98f3e9813b2(type_3fcce8706bacfd4c instan
 //@ target seastar::sharded::start::(lambda at include/seastar/core/sharded.hh:639:9)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:db4579e753e1dca53c8d92a192adee3324aabbd9f294dd4dc1e4f16262f32078", "owner": {"column": 9, "file": "include/seastar/core/sharded.hh", "line": 639, "offset": 27425}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "start(Args &&...)", "kind": "FunctionTemplate", "name": "start", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>1#pTstart#P&&t1.0#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt start_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures start_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_db4579e753e1dca53c8d(type_340844767a7691f0& self);
@@ -1544,11 +1540,11 @@ type_929260ad9b9ea9fe contract_db4579e753e1dca53c8d(type_340844767a7691f0& self)
 //@ target seastar::sharded::stop::(lambda at include/seastar/core/sharded.hh:724:9)::operator()(void *) const
 //@ bind {"canonical_signature": "auto (void *) const", "id": "clang:de76352dc08e2b9b77a0e5d38f0cda887c0f33b51f9ef8d198b93f28bf99ef7b", "owner": {"column": 9, "file": "include/seastar/core/sharded.hh", "line": 724, "offset": 29975}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt stop_op_produced(self, arg0_self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures stop_op_produced(self, arg0_self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
-//@ modifies nothing
+//@ modifies arg0_self
 type_929260ad9b9ea9fe contract_de76352dc08e2b9b77a0(const type_b79bbd6f326bb5cb& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::sharded::sharded<Service>(seastar::sharded<Service> &&)
@@ -1563,8 +1559,9 @@ void contract_e1a8ce79ae9601afdc5a(type_df102ea150ef4e7e& self, type_bbf9bf1cb18
 //@ target seastar::sharded::invoke_on::(lambda at include/seastar/core/sharded.hh:860:41)::operator()::(lambda at include/seastar/core/sharded.hh:864:47)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:e2a1a120e7b340a31c0c4ed98ebe1f969b9c7102c850cc6bfb24b7a2b9629e20", "owner": {"column": 47, "file": "include/seastar/core/sharded.hh", "line": 864, "offset": 36066}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B2", "children": [], "kind": "TypeRef", "type": "type-parameter-1-2"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_same_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@futurize_t", "spelling": "futurize_t", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@invoke_result_t", "spelling": "invoke_result_t", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@sharded_unwrap_t", "spelling": "sharded_unwrap_t", "type": ""}, {"binding": "$B2", "children": [], "kind": "TypeRef", "type": "type-parameter-1-2"}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@ST>1#T@future", "spelling": "future", "type": ""}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@CT@unsigned_range", "spelling": "unsigned_range", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "invoke_on(R, smp_submit_to_options, Func, Args...)", "kind": "FunctionTemplate", "name": "invoke_on", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTinvoke_on#t1.0#$@N@seastar@S@smp_submit_to_options#t1.1#Pt1.2#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt local_service_invoked_with_captured_func(self, result) -> bool
 //@ requires true
-//@ ensures false
+//@ ensures local_service_invoked_with_captured_func(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_e2a1a120e7b340a31c0c(const type_7033c07ca51c6905& self);
@@ -1591,9 +1588,9 @@ type_bcb56df4778d1be4 contract_e3db050ba90c5c754b73(type_df102ea150ef4e7e& self,
 //@ target seastar::sharded::invoke_on_all::(lambda at include/seastar/core/sharded.hh:776:72)::operator()::(lambda at include/seastar/core/sharded.hh:778:27)::operator()(type-parameter-1-1 &&...)
 //@ bind {"canonical_signature": "auto (type-parameter-1-1 &&...)", "id": "clang:e49774f291016a7f5f9da03aeb94f11fa5c9b49c4da2a7df8da35ee4e8a79ed7", "owner": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 778, "offset": 32019}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@sharded_unwrap_t", "spelling": "sharded_unwrap_t", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_same_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@futurize_t", "spelling": "futurize_t", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@invoke_result_t", "spelling": "invoke_result_t", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@sharded_unwrap_t", "spelling": "sharded_unwrap_t", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@ST>1#T@future", "spelling": "future", "type": ""}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "invoke_on_all(smp_submit_to_options, Func, Args...)", "kind": "FunctionTemplate", "name": "invoke_on_all", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>2#T#pTinvoke_on_all#$@N@seastar@S@smp_submit_to_options#t1.0#Pt1.1#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt invoke_on_all_op_produced(self, args, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures invoke_on_all_op_produced(self, args, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 //@ modifies args
@@ -1602,9 +1599,9 @@ type_929260ad9b9ea9fe contract_e49774f291016a7f5f9d(type_2edd2052b67cf9d3& self,
 //@ target seastar::internal::either_sharded_or_local::either_sharded_or_local<Service>(seastar::sharded<type-parameter-0-0> &)
 //@ bind {"canonical_signature": "void (seastar::sharded<type-parameter-0-0> &)", "id": "clang:e5a627d7a8eadb0fafa15e9236bff064ef3d4c768175c407bf8653c79f547ab2", "owner": {"column": 5, "file": "include/seastar/core/sharded.hh", "line": 97, "offset": 3862}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "either_sharded_or_local<Service>", "kind": "ClassTemplate", "name": "either_sharded_or_local", "usr": "c:@N@seastar@N@internal@ST>1#T@either_sharded_or_local"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt either_sharded_or_local_handle_bound(self, s) -> bool
+//@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
-//@ ensures either_sharded_or_local_handle_bound(self, s)
+//@ ensures sharded_instances_initialized(self)
 //@ throws true
 //@ modifies self
 //@ modifies s
@@ -1624,9 +1621,9 @@ void contract_e6e28b4238bac9bd260a(type_0618045f23cc2043& self, type_6db33a88b36
 //@ target seastar::internal::sharded_call_stop::call(type-parameter-0-0 &)
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-0-0 &)", "id": "clang:eb76e6385e9ed22649a3d16efb44c32666d7df5b314d877b4006f2122b5c0065", "owner": {"column": 36, "file": "include/seastar/core/sharded.hh", "line": 706, "offset": 29554}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 705, "offset": 29501}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 705, "offset": 29517}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_call_stop_call_async_future(arg0, result) -> bool
+//@ antt sharded_async_dispatched(result) -> bool
 //@ requires true
-//@ ensures sharded_call_stop_call_async_future(arg0, result)
+//@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies arg0
 type_985ccee9f848aaa0 contract_eb76e6385e9ed22649a3(type_3fcce8706bacfd4c arg0);
@@ -1634,9 +1631,9 @@ type_985ccee9f848aaa0 contract_eb76e6385e9ed22649a3(type_3fcce8706bacfd4c arg0);
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:422:13)::operator()::(lambda at include/seastar/core/sharded.hh:423:42)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:ec58f94af348eaf681a53cb9cb689cc385c0f9b78c1263757b84644279547d00", "owner": {"column": 42, "file": "include/seastar/core/sharded.hh", "line": 423, "offset": 18657}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "map_reduce(Reducer &&, Func &&, Args &&...)", "kind": "FunctionTemplate", "name": "map_reduce", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTmap_reduce#&&t1.0#&&t1.1#P&&t1.2#^seastar::reducer_traits<type-parameter-1-0, seastar::lw_shared_ptr<type-parameter-1-0>, void>:::future_type#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt map_reduce_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures map_reduce_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_ec58f94af348eaf681a5(type_23b5e2dbaa8c9f08& self);
@@ -1655,9 +1652,9 @@ type_387c7058f6e8c669 contract_f065b85b9ffac3f7e47e(const type_b3b0127f4c4699e9&
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-1-0, type-parameter-1-1...) noexcept", "id": "clang:f269513f96f1c1b86887c9783b6a2bbcfef09f8935856e82dff64a438a5dd287", "owner": {"column": 19, "file": "include/seastar/core/sharded.hh", "line": 792, "offset": 32622}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 788, "offset": 32366}, "end": {"column": 24, "file": "include/seastar/core/sharded.hh", "line": 788, "offset": 32379}}, "kind": "TemplateTypeParameter", "name": "Func"}, {"extent": {"begin": {"column": 26, "file": "include/seastar/core/sharded.hh", "line": 788, "offset": 32381}, "end": {"column": 42, "file": "include/seastar/core/sharded.hh", "line": 788, "offset": 32397}}, "kind": "TemplateTypeParameter", "name": "Args"}, {"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 787, "offset": 32338}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 787, "offset": 32354}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(func) -> bool
-//@ antt sharded_invoke_on_all_dispatched_future(self, func, args, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires callback_contract_217(func)
-//@ ensures sharded_invoke_on_all_dispatched_future(self, func, args, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 //@ modifies func
@@ -1667,19 +1664,19 @@ type_985ccee9f848aaa0 contract_f269513f96f1c1b86887(type_df102ea150ef4e7e& self,
 //@ target seastar::internal::either_sharded_or_local::operator seastar::sharded<type-parameter-0-0> &()
 //@ bind {"canonical_signature": "seastar::sharded<type-parameter-0-0> &()", "id": "clang:f2c5b0997e14b66976aac725d804c51966843f732d9fedb159620e266f8b094f", "owner": {"column": 35, "file": "include/seastar/core/sharded.hh", "line": 616, "offset": 26708}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "either_sharded_or_local<Service>", "kind": "ClassTemplate", "name": "either_sharded_or_local", "usr": "c:@N@seastar@N@internal@ST>1#T@either_sharded_or_local"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 615, "offset": 26656}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 615, "offset": 26672}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt operator_seastar_sharded_handle_ref(self, result) -> bool
+//@ antt sharded_entry_bound(self, result) -> bool
 //@ requires true
-//@ ensures operator_seastar_sharded_handle_ref(self, result)
+//@ ensures sharded_entry_bound(self, result)
 //@ throws true
-//@ modifies self
+//@ modifies nothing
 type_7cfbee554cf598a2 contract_f2c5b0997e14b66976aa(type_2795993b61ab72ab& self);
 
 //@ target seastar::sharded::entry::track_deletion() noexcept
 //@ bind {"canonical_signature": "seastar::future<> () noexcept", "id": "clang:f5053d3101089298e95ee2584351c9f67359ac1a998ef510d64de976bcfb6269", "owner": {"column": 18, "file": "include/seastar/core/sharded.hh", "line": 206, "offset": 7554}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt entry_track_deletion_async_future(self, result) -> bool
+//@ antt sharded_async_dispatched(self, result) -> bool
 //@ requires true
-//@ ensures entry_track_deletion_async_future(self, result)
+//@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
 type_985ccee9f848aaa0 contract_f5053d3101089298e95e(type_4215903dbe8a675c& self) noexcept;
@@ -1687,9 +1684,9 @@ type_985ccee9f848aaa0 contract_f5053d3101089298e95e(type_4215903dbe8a675c& self)
 //@ target seastar::sharded::start_single::(lambda at include/seastar/core/sharded.hh:660:30)::operator()()
 //@ bind {"canonical_signature": "auto ()", "id": "clang:f51cbc2eb8293b9a8c7a6f1e694a5141a0ba6f9bb394616368408dbf52ad098b", "owner": {"column": 30, "file": "include/seastar/core/sharded.hh", "line": 660, "offset": 28155}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [], "display_name": "start_single(Args &&...)", "kind": "FunctionTemplate", "name": "start_single", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>1#pTstart_single#P&&t1.0#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt start_single_op_produced(self, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures start_single_op_produced(self, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
 type_929260ad9b9ea9fe contract_f51cbc2eb8293b9a8c7a(type_eb9699f04fe7d569& self);
@@ -1707,9 +1704,9 @@ bool contract_fceed834d193fbdad75b(const type_0618045f23cc2043& self);
 //@ target seastar::sharded::invoke_on::(lambda at include/seastar/core/sharded.hh:860:41)::operator()(unsigned int) const
 //@ bind {"canonical_signature": "auto (unsigned int) const", "id": "clang:fdfeb249a1576e185c0792982b94a2f4f0df01e730b0c30b2d52cd92a220618c", "owner": {"column": 41, "file": "include/seastar/core/sharded.hh", "line": 860, "offset": 35753}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d995339ce00e6cdd9e820cadbe99d20a2c66f10d711f4bd9dc0673e9c33cbef6", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "sharded<Service>", "kind": "ClassTemplate", "name": "sharded", "usr": "c:@N@seastar@ST>1#T@sharded"}, {"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@CT@invocable", "spelling": "invocable", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"binding": "$B2", "children": [], "kind": "TypeRef", "type": "type-parameter-1-2"}], "kind": "ConceptSpecializationExpr", "type": "bool"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_same_v", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@futurize_t", "spelling": "futurize_t", "type": ""}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@invoke_result_t", "spelling": "invoke_result_t", "type": ""}, {"binding": "$B1", "children": [], "kind": "TypeRef", "type": "type-parameter-1-1"}, {"binding": "$C0.0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}, {"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@sharded_unwrap_t", "spelling": "sharded_unwrap_t", "type": ""}, {"binding": "$B2", "children": [], "kind": "TypeRef", "type": "type-parameter-1-2"}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@ST>1#T@future", "spelling": "future", "type": ""}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@seastar@N@internal", "spelling": "internal", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@CT@unsigned_range", "spelling": "unsigned_range", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-1-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "invoke_on(R, smp_submit_to_options, Func, Args...)", "kind": "FunctionTemplate", "name": "invoke_on", "usr": "c:@N@seastar@ST>1#T@sharded@FT@>3#T#T#pTinvoke_on#t1.0#$@N@seastar@S@smp_submit_to_options#t1.1#Pt1.2#$@N@seastar@S@future>#v#"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt invoke_on_op_produced(self, s, result) -> bool
+//@ antt sharded_result_consistent(self, result) -> bool
 //@ requires true
-//@ ensures invoke_on_op_produced(self, s, result)
+//@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_fdfeb249a1576e185c07(const type_25bcb3356cfa4062& self, unsigned int s);
