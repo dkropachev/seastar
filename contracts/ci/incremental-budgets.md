@@ -1,0 +1,199 @@
+# Seastar Incremental Verification, Independent Replay, and CI Budgets (`#186`)
+
+This document specifies the Seastar-side integration of `dkropachev/cpp-contracts#186`
+implemented in [incremental_proof.py](incremental_proof.py) and tested by
+[test_incremental_proof.py](test_incremental_proof.py).
+
+---
+
+## 1. Architecture
+
+`contracts/ci/incremental_proof.py` connects real Seastar headers, adjacent
+`.contracts.hpp` sidecars, declared build profiles (`c++23-dev`, `c++23-debug`,
+`c++23-release`, `c++26-dev`, `c++26-debug`, `c++26-release`), and the `#219`
+boundary registry directly to `cpp_contracts.incremental` (`PR #226`):
+
+- **Default Core Seastar Scope (7 headers, 559 contracted targets):**
+  - `include/seastar/core/gate.hh` + `gate.hh.contracts.hpp` (41 targets)
+  - `include/seastar/core/semaphore.hh` + `semaphore.hh.contracts.hpp` (64 targets)
+  - `include/seastar/core/condition-variable.hh` + `condition-variable.hh.contracts.hpp` (39 targets)
+  - `include/seastar/core/abort_source.hh` + `abort_source.hh.contracts.hpp` (22 targets)
+  - `include/seastar/core/future.hh` + `future.hh.contracts.hpp` (237 targets)
+  - `include/seastar/core/scheduling.hh` + `scheduling.hh.contracts.hpp` (33 targets)
+  - `include/seastar/core/sharded.hh` + `sharded.hh.contracts.hpp` (123 targets)
+- **Optional Companion Sources (+4 `.cc` files, 623 total contracted targets):**
+  - `src/core/semaphore.cc`, `src/core/condition-variable.cc`, `src/core/future.cc`,
+    `src/core/sharded.cc` and their adjacent `.contracts.hpp` sidecars.
+- **Versioned Proof Input Keys (`pik:v1:<sha256>`):**
+  Computed via `cpp_contracts.incremental.select_affected_contracts` /
+  `compute_proof_input_key`, binding:
+  - Per-target source header SHA-256 + owner location (`source_fingerprint`)
+  - Per-target sidecar contract block SHA-256 + type-level preamble SHA-256 (`contract_fingerprint`)
+  - Target signature/declaration + build profile (`ir_fingerprint`)
+  - Transitive `#include` and intra-header call dependencies (`dependency_fingerprint` and transitive `dependency_evidence`)
+  - Exact profile build configuration (`dialect`, `mode`, compiler flags, preprocessor defines, target triple, CPU)
+  - Pinned `#219` boundary registry digest (`contracts/boundaries/impossible-and-trusted.json`)
+  - Pinned toolkit digest (`environment/toolchain.lock.json` and `cpp_contracts/incremental/*.py`)
+  - Explicit `#216` progress/fairness premises and per-target `#219` external assumptions
+- **Immutable Checked-Evidence Store:**
+  Persisted outside both the source tree (safe on `:ro` mounts) and per-run output
+  directories using `store_checked_evidence` / `lookup_checked_evidence`, sealed
+  with `record_sha256` and embedded per-target replay records (`build_target_replay_record`).
+  Freshness re-extraction runs before any checked record is written to the store.
+
+---
+
+## 2. Conservative Widening Rules
+
+Incremental selection is strictly conservative (handled by
+`cpp_contracts.incremental.select_affected_contracts`):
+
+1. **Global Invalidation (Broaden to Full Profile):**
+   Triggered whenever any of the following occur:
+   - Missing, corrupt, wrong-schema, or symlinked previous `index.json`
+   - Any change to verification strategy, semantics, toolkit lock (`toolchain.lock.json`),
+     `cpp_contracts.incremental` verifier digest, `#219` boundary registry digest, or global
+     `#216` fairness/progress premises
+   - Any change to profile configuration (e.g., `c++23-dev` vs `c++23-release`, flags,
+     `-D`/`-U` defines, target triple, or CPU)
+   - Incomplete dependency closure (`closure_status == "incomplete"`, unknown callee, or
+     missing dependency edges in the current or previous graph)
+2. **Direct Target Invalidation:**
+   - Editing a single target's contract block in `*.contracts.hpp` directly invalidates
+     that target (`target_block_sha256` / `contract_fingerprint`).
+   - Editing type-level declarations/invariants in the sidecar preamble invalidates all
+     targets in that file (`sidecar_preamble_sha256`).
+   - Editing a Seastar `.hh` or `.cc` source file invalidates all targets owned by that file
+     (`source_file_sha256`).
+3. **Transitive Reverse-Dependency Widening:**
+   - **Intra-header widening:** targets referencing `self.<method>()` in contract clauses
+     (e.g., 12 `seastar::gate` methods referencing `self.is_closed()`) are transitively
+     re-selected when the referenced method changes.
+   - **Cross-header widening:** derived from the real Seastar `#include` DAG:
+     - `abort_source.hh` -> `semaphore.hh`, `condition-variable.hh`, `sharded.hh`
+     - `scheduling.hh` -> `future.hh` -> `gate.hh`, `semaphore.hh`, `condition-variable.hh`, `sharded.hh`
+     - `semaphore.hh` -> `condition-variable.hh`, `sharded.hh`
+     - Companion `.cc` files -> their respective `.hh` headers
+   - **Modular summary reuse is OFF by default (`allow_modular_summary_reuse=False`):**
+     affected callers are conservatively re-verified across callee changes unless an explicit
+     checked call-composition theorem receipt is provided and verified.
+   - **No silent axioms:** internal callees are never marked `used_as_axiom=True`.
+4. **Equivalence Guarantee:**
+   `run_seastar_incremental_check` validates bit-for-bit clean-vs-incremental equivalence
+   via `cpp_contracts.incremental.compare_clean_and_incremental` on BOTH the warm no-change
+   pass and the edited-target pass against a fresh clean run on the exact same tree.
+
+---
+
+## 3. Independent Two-Phase Replay Workflow
+
+Replay bundles are exported by `export_seastar_replay_bundle` and independently verified
+by `replay_seastar_bundle` (also exposed via `python3 contracts/ci/incremental_proof.py replay`):
+
+### Bundle Layout
+```text
+<bundle-dir>/
+├── seastar-manifest.json       # Sealed with manifest_sha256; pins all file, boundary, profile, & toolkit digests
+├── replay-bundle.json          # Sealed cpp_contracts.incremental verification-replay-bundle (bundle_sha256)
+└── artifacts/                  # Self-contained copy of pinned Seastar headers, sidecars, & #219 boundary registry
+```
+
+### Independent Verification Phases (Never Trusting Cached Verdicts)
+1. **Structural & Pinned Artifact Integrity (Fail-Closed):**
+   - Rejects any symlinked bundle directory, manifest, `replay-bundle.json`, or artifact file.
+   - Verifies `manifest_sha256`, `replay_bundle_file_sha256`, `replay_bundle_sha256`, and
+     every bundled source, sidecar, and `#219` boundary registry SHA-256.
+   - When `--source-root` is passed, re-hashes live Seastar `.hh`, `.contracts.hpp`, and
+     `contracts/boundaries/impossible-and-trusted.json` files to detect any live drift.
+   - When `--toolkit` is passed, verifies `toolchain.lock.json` and `cpp_contracts/incremental/*.py`
+     digests match the manifest.
+   - Enforces strict stage separation (`validate_stage_separation`), rejecting forged
+     `progress.discharged_by_safety=True` or `ready -> proved` conflation even if digests were re-signed.
+2. **Phase 1 — Source Correspondence (`verify_replay_bundle`):**
+   Re-extracts fresh inputs from the pinned artifacts (or live source tree) and checks profile
+   configurations, source/contract/IR/dependency fingerprints, `source_receipt`, dependency edges,
+   assumptions, and `#216` progress premises independently of proof receipts.
+3. **Phase 2 — Model & Proof Validity (`verify_replay_bundle`):**
+   Independently verifies theorem digests, kernel/MIR receipts, evidence-store integrity
+   (when `--evidence-store` is supplied), optional active `replay_checker` re-execution,
+   and coverage completeness. Incomplete coverage or `proof_scope="source-contracts"` never
+   produces a `"passed"` or `"proved"` whole-suite verdict.
+
+---
+
+## 4. Measured Cold / Warm / Incremental Telemetry and CI Budgets
+
+Measured inside the pinned toolchain container (`7702c5d1fda9`, `--network none`,
+`/source:ro`, `/toolkit:ro` against `dkropachev/cpp-contracts:main` `dcbce64`,
+profile `c++23-dev`, strategy `async`, `proof_scope="source-contracts"`, `max_workers=2`):
+
+| Scenario | Scope | Targets | Hits | Misses (Re-verified) | Hit Rate | Elapsed (ms) | Peak RSS (KiB) | Clean Equivalence |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Cold clean pass | 7 core headers | 559 | 0 | 559 | 0.00% | 348.288 | 39,804 | baseline |
+| Warm no-change pass | 7 core headers | 559 | 559 | 0 | 100.00% | 222.749 | 49,476 | `equivalent` |
+| Single-target edit (`gate::try_enter`) | 7 core headers | 559 | 558 | 1 | 99.82% | 227.469 | 59,756 | `equivalent` |
+| Intra-header widening (`gate::is_closed` edit) | 7 core headers | 559 | 546 | 13 | 97.67% | 216.300 | 59,716 | `equivalent` |
+| Cross-header widening (`abort_source.hh` edit) | 7 core headers | 559 | 311 | 248 | 55.64% | 265.579 | 67,140 | `equivalent` |
+| Cold clean pass (with 4 `.cc` companions) | 11 core files | 623 | 0 | 623 | 0.00% | 407.409 | 67,692 | baseline |
+| Warm no-change pass (with 4 `.cc` companions) | 11 core files | 623 | 623 | 0 | 100.00% | 268.794 | 68,716 | `equivalent` |
+| Single-target edit (with 4 `.cc` companions) | 11 core files | 623 | 622 | 1 | 99.84% | 268.583 | 68,716 | `equivalent` |
+
+### Default CI Budget Thresholds (`SeastarBudgetThresholds`)
+
+Enforced fail-closed by `evaluate_seastar_budgets`:
+
+| Metric | Default CI Limit | Failure Condition |
+| --- | ---: | --- |
+| `max_cold_elapsed_ms` | `15,000 ms` (15 s) | Cold clean pass exceeds wall-clock ceiling |
+| `max_warm_elapsed_ms` | `5,000 ms` (5 s) | Warm no-change pass exceeds wall-clock ceiling |
+| `max_incremental_elapsed_ms` | `8,000 ms` (8 s) | Single-sidecar incremental pass exceeds wall-clock ceiling |
+| `max_peak_memory_kib` | `1,500,000 KiB` (~1.43 GiB) | Peak RSS approaches container limit (12 GiB hard cap) |
+| `min_warm_cache_hit_rate` | `0.95` (95%) | Warm no-change cache reuse regresses (expected 100%) |
+| `min_incremental_cache_hit_rate` | `0.50` (50%) | Single-sidecar edit reuses fewer than half of unaffected targets |
+| `max_incremental_reverified_ratio` | `0.50` (50%) | Single-sidecar edit re-verifies more than half of suite |
+
+For future `proof_scope="full"` runs invoking Rattle/Bazel/AnTT kernels across large
+Seastar slices, callers should supply profile-specific `SeastarBudgetThresholds` matching
+the bounded container resource envelope (`2 CPUs`, `12 GiB RAM`, `max_workers=2`) while
+keeping `min_warm_cache_hit_rate >= 0.95` strict.
+
+---
+
+## 5. Explicit `#219` and `#216` Trust Boundaries
+
+### Strict Stage Separation (Non-Negotiable)
+- **Annotation readiness** (`ready` / `pending`) is strictly distinct from **proof outcome**
+  (`proved`, `conditional`, `violated`, `unproved`, `unsupported`, `tool-error`).
+- A `ready` sidecar in `proof_scope="source-contracts"` retains `outcome="unproved"` and
+  replay status `"incomplete"`. Promoting `ready` to `proved` without checked full-scope
+  kernel + MIR receipts is rejected fail-closed by both `validate_stage_separation` and
+  `cpp_contracts.incremental.verify_replay_bundle`.
+- A `pending` target can never claim `proved` or `conditional` under any scope.
+
+### `#219` Boundary Registry (`contracts/boundaries/impossible-and-trusted.json`)
+- Every incremental run and exported replay bundle pins the exact SHA-256 digest of
+  `contracts/boundaries/impossible-and-trusted.json`. Any edit to the registry triggers
+  global cache invalidation and fails stale replay bundles closed.
+- Target symbols matched against `#219` entries automatically carry their explicit
+  `required_assumptions` (for example:
+  - `seastar::gate::close` -> `environment/scheduler-and-resource-starvation`
+    (`os_and_shard_scheduler_fairness`, `resource_and_permit_release_liveness`)
+  - `seastar::with_gate*`, `seastar::with_semaphore*`, `seastar::abort_source::subscribe*`,
+    `seastar::sharded::invoke_on*`, `seastar::future::then*` ->
+    `environment/arbitrary-user-callbacks-and-functors`
+    (`caller_callback_safety_and_aliasing_contract`, `caller_callback_termination_contract`)).
+- Targets with non-empty external assumptions can at strongest reach `conditional`, NEVER
+  unconditional `proved`.
+
+### `#216` Conditional Progress Premises (`progress.discharged_by_safety == False`)
+- Safety verification NEVER discharges progress (`progress.discharged_by_safety` is
+  unconditionally `False` across reports, evidence-store records, replay manifests, and
+  replay verification reports).
+- All conditional progress statements remain explicitly bound to normalized `#216` premises:
+  - `scheduler:entry:cooperative-reactor-poll-fairness`
+  - `wakeup:entry:ready-continuation-dispatch-bounded`
+  - `timer:entry:monotonic-clock-advancement`
+  - `memory:entry:bounded-allocation-without-oom-abort`
+  - `io:entry:kernel-completion-queue-liveness`
+- Altering any progress premise changes `proof_input_key` and `theorem_digest`, invalidates
+  affected cache entries, and fails closed during replay verification.
