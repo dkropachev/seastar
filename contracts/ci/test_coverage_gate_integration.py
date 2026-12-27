@@ -1269,6 +1269,70 @@ class SeastarCoverageGateIntegrationTests(unittest.TestCase):
                     proof_reports=fx["replay_bundle"],
                 )
 
+            # 4. Conflicting or malformed source_revision across per-profile profile_reports MUST fail closed
+            conflict_rev_pr = copy.deepcopy(fx["profile_reports"])
+            conflict_rev_pr["c++23-dev"]["source_revision"] = "b" * 40
+            conflict_rev_pr["c++26-release"]["source_revision"] = "a" * 40
+            with self.assertRaisesRegex(GATE_INT.SeastarCoverageGateError, "disagree on source_revision"):
+                GATE_INT.run_seastar_coverage_gate(
+                    syn_root,
+                    profile_reports=conflict_rev_pr,
+                    proof_reports=fx["replay_bundle"],
+                )
+
+            for bad_rev in ("", "   ", 12345):
+                bad_rev_pr = copy.deepcopy(fx["profile_reports"])
+                bad_rev_pr["c++23-dev"]["source_revision"] = bad_rev
+                with self.assertRaisesRegex(GATE_INT.SeastarCoverageGateError, "source_revision must be a nonempty string"):
+                    GATE_INT.run_seastar_coverage_gate(
+                        syn_root,
+                        profile_reports=bad_rev_pr,
+                        proof_reports=fx["replay_bundle"],
+                    )
+
+            conflict_cov = copy.deepcopy(base_cov)
+            conflict_cov["profiles"][0]["source_revision"] = "b" * 40
+            with self.assertRaisesRegex(GATE_INT.SeastarCoverageGateError, "disagrees on source_revision"):
+                GATE_INT.run_seastar_coverage_gate(
+                    syn_root,
+                    profile_reports=conflict_cov,
+                    proof_reports=fx["replay_bundle"],
+                )
+
+            # 5. Non-dict bundle["source_mappings"] or source_mappings["profiles"] MUST raise SeastarCoverageGateError (not AttributeError)
+            bad_sm_bundle = copy.deepcopy(fx["replay_bundle"])
+            bad_sm_bundle["source_mappings"] = ["bad"]
+            with self.assertRaisesRegex(GATE_INT.SeastarCoverageGateError, "source_mappings must be an object"):
+                GATE_INT.run_seastar_coverage_gate(
+                    syn_root,
+                    profile_reports=fx["profile_reports"],
+                    proof_reports=bad_sm_bundle,
+                )
+
+            bad_profiles_bundle = copy.deepcopy(fx["replay_bundle"])
+            bad_profiles_bundle["source_mappings"]["profiles"] = ["bad"]
+            with self.assertRaisesRegex(GATE_INT.SeastarCoverageGateError, "source_mappings.profiles must be an object"):
+                GATE_INT.run_seastar_coverage_gate(
+                    syn_root,
+                    profile_reports=fx["profile_reports"],
+                    proof_reports=bad_profiles_bundle,
+                )
+
+            # CLI exit 2 on non-dict source_mappings
+            bad_sm_path = Path(tmp) / "bad-sm-bundle.json"
+            bad_sm_path.write_text(json.dumps(bad_sm_bundle), encoding="utf-8")
+            pr_path = Path(tmp) / "good-pr.json"
+            pr_path.write_text(json.dumps(fx["profile_reports"]), encoding="utf-8")
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                rc = GATE_INT.main([
+                    "--repo-root", str(syn_root),
+                    "--profile-reports", str(pr_path),
+                    "--proof-report", str(bad_sm_path),
+                ])
+            self.assertEqual(rc, GATE_INT.EXIT_TOOL_OR_INTEGRITY_ERROR)
+            self.assertIn("source_mappings must be an object", stderr.getvalue())
+
     def test_negative_unobserved_source_file_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             syn_root = _create_synthetic_seastar_repo(Path(tmp))

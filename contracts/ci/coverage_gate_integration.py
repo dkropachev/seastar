@@ -238,6 +238,16 @@ def _require_optional_bool(value: Any, label: str) -> bool | None:
     return value
 
 
+def _require_optional_nonempty_str(value: Any, label: str) -> str | None:
+    if value is None:
+        return None
+    if not _is_nonempty_str(value):
+        raise SeastarCoverageGateError(
+            f"{label} must be a nonempty string or null, got {type(value).__name__}: {value!r}"
+        )
+    return value.strip()
+
+
 def _reject_symlink_ancestors(path: Path, label: str) -> None:
     """Reject ``path`` if it or any ancestor directory component is a symlink."""
     if path.is_absolute():
@@ -1195,9 +1205,20 @@ def _validate_bundle_profile_configurations(
     configs_by_pid: dict[str, dict[str, Any]] = {}
 
     for b_idx, bundle in enumerate(bundles):
-        profiles = (bundle.get("source_mappings") or {}).get("profiles")
-        if not isinstance(profiles, dict):
+        sm = bundle.get("source_mappings")
+        if sm is None:
             continue
+        if not isinstance(sm, dict):
+            raise SeastarCoverageGateError(
+                f"{label}[{b_idx}]: source_mappings must be an object, got {type(sm).__name__}"
+            )
+        profiles = sm.get("profiles")
+        if profiles is None:
+            continue
+        if not isinstance(profiles, dict):
+            raise SeastarCoverageGateError(
+                f"{label}[{b_idx}]: source_mappings.profiles must be an object, got {type(profiles).__name__}"
+            )
         for pid, pinfo in sorted(profiles.items()):
             if not isinstance(pinfo, dict):
                 continue
@@ -1382,6 +1403,10 @@ def _reconcile_live_sidecar_targets(
     if manifest.get("kind") != "annotation-coverage":
         raise SeastarCoverageGateError("coverage manifest kind must be 'annotation-coverage'")
     _require_optional_bool(manifest.get("source_dirty"), "coverage_manifest.source_dirty")
+    top_rev = _require_optional_nonempty_str(
+        manifest.get("source_revision"), "coverage_manifest.source_revision"
+    )
+    seen_revs: list[str] = [top_rev] if top_rev is not None else []
 
     raw_profiles = manifest.get("profiles")
     if not isinstance(raw_profiles, list) or not raw_profiles:
@@ -1401,6 +1426,13 @@ def _reconcile_live_sidecar_targets(
         pid = prof["id"]
         if pid in seen_pids:
             raise SeastarCoverageGateError(f"duplicate profile id in coverage manifest: {pid!r}")
+        if "source_revision" in prof:
+            p_rev = _require_optional_nonempty_str(
+                prof.get("source_revision"),
+                f"coverage_manifest.profiles[{pid!r}].source_revision",
+            )
+            if p_rev is not None and p_rev not in seen_revs:
+                seen_revs.append(p_rev)
         if "function_count" in prof and prof["function_count"] is not None:
             _require_strict_int(
                 prof["function_count"],
@@ -1408,6 +1440,13 @@ def _reconcile_live_sidecar_targets(
                 minimum=0,
             )
         seen_pids[pid] = prof
+
+    if len(seen_revs) > 1:
+        raise SeastarCoverageGateError(
+            "coverage_manifest disagrees on source_revision across profiles: " + ", ".join(seen_revs)
+        )
+    if top_rev is None and len(seen_revs) == 1:
+        updated["source_revision"] = seen_revs[0]
 
     # Ensure all 6 Seastar declared profiles are explicitly present (never silently dropped)
     for pid in declared_profiles:
@@ -1655,7 +1694,7 @@ def _build_coverage_manifest_from_inputs(
 
     cov_profiles = []
     cov_functions = []
-    source_rev = default_revision
+    explicit_revs: list[str] = []
     source_dirty = False
     for pid in ordered_pids:
         spec = profile_specs.get(pid)
@@ -1668,8 +1707,13 @@ def _build_coverage_manifest_from_inputs(
                 "unobserved_source_files": [],
             })
             continue
-        if _is_nonempty_str(spec.get("source_revision")):
-            source_rev = spec["source_revision"]
+        if "source_revision" in spec:
+            spec_rev = _require_optional_nonempty_str(
+                spec.get("source_revision"),
+                f"profile_reports[{pid!r}].source_revision",
+            )
+            if spec_rev is not None and spec_rev not in explicit_revs:
+                explicit_revs.append(spec_rev)
         spec_dirty = _require_optional_bool(
             spec.get("source_dirty"),
             f"profile_reports[{pid!r}].source_dirty",
@@ -1754,6 +1798,12 @@ def _build_coverage_manifest_from_inputs(
             if unobs is not None:
                 p_row["unobserved_source_files"] = unobs
             cov_profiles.append(p_row)
+
+    if len(explicit_revs) > 1:
+        raise SeastarCoverageGateError(
+            "profile_reports disagree on source_revision across profiles: " + ", ".join(explicit_revs)
+        )
+    source_rev = explicit_revs[0] if explicit_revs else default_revision
 
     pending_count = sum(1 for f in cov_functions if f.get("annotation_status") == "pending")
     ready_count = len(cov_functions) - pending_count
