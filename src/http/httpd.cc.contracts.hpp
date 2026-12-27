@@ -384,7 +384,7 @@ type_dcd3d31da154d878 contract_06a2064cfe74248455d9(type_25a6b28c625afb38& self)
 //@ antt http_connection_linked_and_counted(self) -> bool
 //@ requires true
 //@ ensures http_connection_linked_and_counted(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_079476ac449d024ccdd0(type_27c6a33b51eaed56& self);
 
@@ -456,10 +456,10 @@ void contract_135bd006a21958d8aaa9(const type_dbf5331b36f00e6c& self, type_931c1
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, listener, tls, result) -> bool
+//@ antt http_accepted_connection_spawned(self, listener, tls, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, listener, tls, result)
+//@ ensures http_accepted_connection_spawned(self, listener, tls, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -489,9 +489,9 @@ type_359703216daf0222 contract_15991d14b4f4fc72d66b(const type_d733bbae9c8fbcf1&
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:1ad9fcffce6bc0a01da1e08608405651fa0da4e5eb10f9b98b195b6e4d0f586d", "owner": {"column": 22, "file": "src/http/httpd.cc", "line": 138, "offset": 5260}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_connection_io_loop_completed(self, result) -> bool
+//@ antt http_read_loop_eof_enqueued(self, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_connection_io_loop_completed(self, result)
+//@ ensures http_read_loop_eof_enqueued(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_1ad9fcffce6bc0a01da1(type_27c6a33b51eaed56& self);
@@ -524,9 +524,9 @@ type_040e9493f6a119df contract_1c890f57a84083f9e66b(const type_4f06c26a16e07472&
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:1d6cee6fa1b4c37d0e9b365fc1606068345c76bb23fc0b6800d177a69b921991", "owner": {"column": 22, "file": "src/http/httpd.cc", "line": 405, "offset": 18051}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_connection_io_loop_completed(self, result) -> bool
+//@ antt http_response_stream_flushed_and_closed(self, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_connection_io_loop_completed(self, result)
+//@ ensures http_response_stream_flushed_and_closed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_1d6cee6fa1b4c37d0e9b(type_27c6a33b51eaed56& self);
@@ -546,10 +546,10 @@ type_433ad827b46c52dd contract_1d823c19653abfa04145(const type_006cd4985f5d59c6&
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, listener, tls, result) -> bool
+//@ antt http_accept_loop_exited_on_gate_close(self, listener, tls, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, listener, tls, result)
+//@ ensures http_accept_loop_exited_on_gate_close(self, listener, tls, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -581,9 +581,9 @@ type_06ac888f7d20997f contract_22e5503b399187bffa04(const type_3c2611e838cbe2c9&
 //@ target seastar::httpd::http_server::stop()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:248ae0cf631e49187b513d950a14f86d91e464fa02506e283566f81ca756390c", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 713, "offset": 28618}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_server_lifecycle_op_completed(self, result) -> bool
+//@ antt http_server_listeners_and_conns_stopped(self, result) -> bool
 //@ requires true
-//@ ensures http_server_lifecycle_op_completed(self, result)
+//@ ensures http_server_listeners_and_conns_stopped(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_248ae0cf631e49187b51(type_006cd4985f5d59c6& self);
@@ -655,10 +655,10 @@ type_e59b0206fde02e54 contract_2ff88c67086b997f5565(const type_006cd4985f5d59c6&
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, listener, tls) -> bool
+//@ antt http_listener_accept_loop_launched(self, listener, tls) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, listener, tls)
+//@ ensures http_listener_accept_loop_launched(self, listener, tls)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -718,9 +718,9 @@ type_d79cd339fe479ce9 contract_3d1cc608b57d599fb205(const type_543593018dbaf118&
 //@ bind {"canonical_signature": "seastar::future<> (seastar::socket_address)", "id": "clang:3eb2999512f67962ef471a5e5d93d782a3524004020eae58e747ecaffae6f022", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 669, "offset": 26866}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, addr, result) -> bool
+//@ antt http_listener_bound_and_serving(self, addr, result) -> bool
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, addr, result)
+//@ ensures http_listener_bound_and_serving(self, addr, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_3eb2999512f67962ef47(type_006cd4985f5d59c6& self, type_040e9493f6a119df addr);
@@ -729,9 +729,9 @@ type_985ccee9f848aaa0 contract_3eb2999512f67962ef47(type_006cd4985f5d59c6& self,
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:3f3e4d80cbe4f7cc548feb5bbbcc233fc7b60fbb723fa616541ca61219ab6b10", "owner": {"column": 22, "file": "src/http/httpd.cc", "line": 89, "offset": 3381}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_connection_io_loop_completed(self, result) -> bool
+//@ antt http_single_reply_written_and_flushed(self, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_connection_io_loop_completed(self, result)
+//@ ensures http_single_reply_written_and_flushed(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_3f3e4d80cbe4f7cc548f(type_27c6a33b51eaed56& self);
@@ -781,9 +781,9 @@ type_433ad827b46c52dd contract_424f8289fbd1b118c9cf(const type_05998f9bab66c1fa&
 //@ bind {"canonical_signature": "seastar::future<> (seastar::socket_address, seastar::listen_options)", "id": "clang:447dcb65f8e3bccb0f6bfe487907817db22efcfc8da4b545b8508e5862380a22", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 658, "offset": 26534}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, addr, lo, result) -> bool
+//@ antt http_listener_bound_and_serving(self, addr, lo, result) -> bool
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, addr, lo, result)
+//@ ensures http_listener_bound_and_serving(self, addr, lo, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_447dcb65f8e3bccb0f6b(type_006cd4985f5d59c6& self, type_040e9493f6a119df addr, type_47127684de92f803 lo);
@@ -802,9 +802,9 @@ void contract_470a83095035919499ee(const type_372b271e3f70fce3& self, type_c7684
 //@ bind {"canonical_signature": "seastar::future<seastar::httpd::listener> (seastar::socket_address, seastar::listen_options, seastar::shared_ptr<seastar::tls::server_credentials>)", "id": "clang:482185e6ae8c2b95c4e6104b11ca1ac95aba41aeaacb6eb7a94b9d425a6e97ba", "owner": {"column": 31, "file": "src/http/httpd.cc", "line": 522, "offset": 21596}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, addr, lo, credentials, result) -> bool
+//@ antt http_listener_bound_unserved(self, addr, lo, credentials, result) -> bool
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, addr, lo, credentials, result)
+//@ ensures http_listener_bound_unserved(self, addr, lo, credentials, result)
 //@ throws true
 //@ modifies self
 type_51607bf02265ee31 contract_482185e6ae8c2b95c4e6(type_006cd4985f5d59c6& self, type_040e9493f6a119df addr, type_47127684de92f803 lo, type_ae828399e4c8cc43 credentials);
@@ -884,10 +884,10 @@ type_929260ad9b9ea9fe contract_5fcee8b71fff8c8f7a7c(const type_697263365e04c52a&
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, which, tls, result) -> bool
+//@ antt http_indexed_listener_accepting(self, which, tls, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, which, tls, result)
+//@ ensures http_indexed_listener_accepting(self, which, tls, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_653ea1ed3a6c06d258ab(type_006cd4985f5d59c6& self, int which, bool tls);
@@ -948,10 +948,10 @@ void contract_6910b178bf4a1ecd6728(type_543593018dbaf118& self, type_b3bf4c58a77
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, which, result) -> bool
+//@ antt http_indexed_listener_accepting(self, which, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, which, result)
+//@ ensures http_indexed_listener_accepting(self, which, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_6b8eaea385e7e227eb4f(type_006cd4985f5d59c6& self, int which);
@@ -960,9 +960,9 @@ type_985ccee9f848aaa0 contract_6b8eaea385e7e227eb4f(type_006cd4985f5d59c6& self,
 //@ bind {"canonical_signature": "seastar::future<> (seastar::socket_address, seastar::listen_options, seastar::shared_ptr<seastar::tls::server_credentials>)", "id": "clang:6bcbb9cf7456e93ea4a9100c6d10da6511900ca2c5c06d33614d65ca25d65af4", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 499, "offset": 20603}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, addr, lo, listener_credentials, result) -> bool
+//@ antt http_listener_bound_and_serving(self, addr, lo, listener_credentials, result) -> bool
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, addr, lo, listener_credentials, result)
+//@ ensures http_listener_bound_and_serving(self, addr, lo, listener_credentials, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_6bcbb9cf7456e93ea4a9(type_006cd4985f5d59c6& self, type_040e9493f6a119df addr, type_47127684de92f803 lo, type_ae828399e4c8cc43 listener_credentials);
@@ -971,9 +971,9 @@ type_985ccee9f848aaa0 contract_6bcbb9cf7456e93ea4a9(type_006cd4985f5d59c6& self,
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:6d212862ccf293c3ad037412fa94ad4daa7c39c8aadb27f734cf3e2f6ad4c9f1", "owner": {"column": 22, "file": "src/http/httpd.cc", "line": 331, "offset": 15294}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_connection_io_loop_completed(self, result) -> bool
+//@ antt http_read_and_respond_joined(self, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_connection_io_loop_completed(self, result)
+//@ ensures http_read_and_respond_joined(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_6d212862ccf293c3ad03(type_27c6a33b51eaed56& self);
@@ -1043,10 +1043,10 @@ type_985ccee9f848aaa0 contract_7ce7e5f970e4122b722f(const type_a6d8e0aced55fad7&
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, listener, result) -> bool
+//@ antt http_listener_accept_aborted_and_gate_closing(self, listener, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, listener, result)
+//@ ensures http_listener_accept_aborted_and_gate_closing(self, listener, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -1100,10 +1100,10 @@ type_dcd3d31da154d878 contract_80b47bc1aae6463e1996(type_27c6a33b51eaed56& self,
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, which, tls, result) -> bool
+//@ antt http_accept_loop_exited_on_gate_close(self, which, tls, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, which, tls, result)
+//@ ensures http_accept_loop_exited_on_gate_close(self, which, tls, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_839e41c5a388dcac6c08(type_006cd4985f5d59c6& self, int which, bool tls);
@@ -1145,9 +1145,9 @@ type_1ccd4ff48d738a8a contract_87c07d97497b25c7ea5c(const type_543593018dbaf118&
 //@ bind {"canonical_signature": "seastar::future<> (seastar::server_socket &&, bool)", "id": "clang:8813cc07f5886f2fc0be8e4bb4a0f2120d58f69dacf460fa1b819eea70b47275", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 675, "offset": 27002}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, ss, tls, result) -> bool
+//@ antt http_listener_bound_and_serving(self, ss, tls, result) -> bool
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, ss, tls, result)
+//@ ensures http_listener_bound_and_serving(self, ss, tls, result)
 //@ throws true
 //@ modifies self
 //@ modifies ss
@@ -1157,9 +1157,9 @@ type_985ccee9f848aaa0 contract_8813cc07f5886f2fc0be(type_006cd4985f5d59c6& self,
 //@ bind {"canonical_signature": "seastar::future<> (seastar::httpd::listener_entry &, seastar::abort_source &)", "id": "clang:8868af9b210976b8ccc1af8ed96cd7bb6fdb9b5e2145ae72f3f6cf26c9e95716", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 611, "offset": 24338}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_server_lifecycle_op_completed(self, listener, as, result) -> bool
+//@ antt http_listener_served_until_abort(self, listener, as, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_server_lifecycle_op_completed(self, listener, as, result)
+//@ ensures http_listener_served_until_abort(self, listener, as, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -1243,7 +1243,7 @@ type_4ebfa24c2f2766ce contract_9ad9e3afa8197737e328(type_040e9493f6a119df addr, 
 //@ antt socket_both_directions_shutdown(self) -> bool
 //@ requires true
 //@ ensures socket_both_directions_shutdown(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_9d8699880c969178bbbc(type_27c6a33b51eaed56& self);
 
@@ -1397,7 +1397,7 @@ type_4b9624e7d57c9844 contract_b7ac894d87b1b2525fd5(type_c67d62215151c4ac req, t
 //@ antt removed_promise_resolved_at_most_once(listener) -> bool
 //@ requires true
 //@ ensures listener.removal_reported == true && removed_promise_resolved_at_most_once(listener)
-//@ throws false
+//@ throws true
 //@ modifies listener
 void contract_b917d8020a443cc98fcd(type_006cd4985f5d59c6& self, type_0abf2a284d0304a4 listener);
 
@@ -1447,7 +1447,7 @@ type_9920d12308d4f88d contract_bfa571550f73e0f3fa1f(type_27c6a33b51eaed56& self)
 //@ antt idle_input_shutdown_if_not_reading(self) -> bool
 //@ requires true
 //@ ensures self._done == true && self._stop_reading == true && idle_input_shutdown_if_not_reading(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_c0358d3fc00ffaf5abd7(type_27c6a33b51eaed56& self);
 
@@ -1539,9 +1539,9 @@ void contract_dde1470b0a976863ff44(type_4f06c26a16e07472& self) noexcept;
 //@ bind {"canonical_signature": "seastar::future<> (seastar::socket_address, seastar::shared_ptr<seastar::tls::server_credentials>)", "id": "clang:de282f2b23a8fb6e1f7f1bf5edbe060d2f40e75a40f262e377034871ec0efed3", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 662, "offset": 26651}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, addr, listener_credentials, result) -> bool
+//@ antt http_listener_bound_and_serving(self, addr, listener_credentials, result) -> bool
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, addr, listener_credentials, result)
+//@ ensures http_listener_bound_and_serving(self, addr, listener_credentials, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_de282f2b23a8fb6e1f7f(type_006cd4985f5d59c6& self, type_040e9493f6a119df addr, type_ae828399e4c8cc43 listener_credentials);
@@ -1572,9 +1572,9 @@ type_985ccee9f848aaa0 contract_df7ca4a6a9eada310b9c(const type_b014be01024c475b&
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:e31bcd235b65b8819859f99eb69d66db664486e23721b2ad1a56d1e701b4b10b", "owner": {"column": 22, "file": "src/http/httpd.cc", "line": 75, "offset": 2958}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_connection_io_loop_completed(self, result) -> bool
+//@ antt http_reply_queue_drained(self, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_connection_io_loop_completed(self, result)
+//@ ensures http_reply_queue_drained(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_e31bcd235b65b8819859(type_27c6a33b51eaed56& self);
@@ -1593,9 +1593,9 @@ type_433ad827b46c52dd contract_e42fdfba7e4877b59bcd(const type_006cd4985f5d59c6&
 //@ bind {"canonical_signature": "seastar::future<> (seastar::httpd::listener_entry &, seastar::future<>)", "id": "clang:e60e109587334ac8b073f1586a8933905869e5abd63af173b447300a48b547a1", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 687, "offset": 27558}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_server_lifecycle_op_completed(self, listener, drained, result) -> bool
+//@ antt http_listener_connections_drained_with_deadline(self, listener, drained, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_server_lifecycle_op_completed(self, listener, drained, result)
+//@ ensures http_listener_connections_drained_with_deadline(self, listener, drained, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -1604,9 +1604,9 @@ type_985ccee9f848aaa0 contract_e60e109587334ac8b073(type_006cd4985f5d59c6& self,
 //@ target seastar::httpd::http_server::remove_listener(seastar::httpd::listener_entry &)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::httpd::listener_entry &)", "id": "clang:e784c09197a3229e2608ca3f4205b7a9b4e6fd9a973f44cdce7e649bc99aee35", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 630, "offset": 25222}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt http_server_lifecycle_op_completed(self, listener, result) -> bool
+//@ antt http_listener_drained_and_removed(self, listener, result) -> bool
 //@ requires true
-//@ ensures http_server_lifecycle_op_completed(self, listener, result)
+//@ ensures http_listener_drained_and_removed(self, listener, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -1685,9 +1685,9 @@ void contract_f4737a6634f0ee8c8925(type_006cd4985f5d59c6& self, bool b);
 //@ bind {"canonical_signature": "seastar::future<seastar::httpd::listener> (seastar::server_socket &&, bool)", "id": "clang:f4b7f5176f207b123b8fc7e104a82fe482c634c311e696f30aca3a8aa61e67e6", "owner": {"column": 31, "file": "src/http/httpd.cc", "line": 531, "offset": 21903}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt os_socket_syscall_219() -> bool
-//@ antt http_server_lifecycle_op_completed(self, ss, tls, result) -> bool
+//@ antt http_listener_bound_unserved(self, ss, tls, result) -> bool
 //@ requires os_socket_syscall_219()
-//@ ensures http_server_lifecycle_op_completed(self, ss, tls, result)
+//@ ensures http_listener_bound_unserved(self, ss, tls, result)
 //@ throws true
 //@ modifies self
 //@ modifies ss
@@ -1707,9 +1707,9 @@ void contract_f6e4f7ee8518552d1ce0(type_27c6a33b51eaed56& self) noexcept;
 //@ bind {"canonical_signature": "seastar::future<> (seastar::connected_socket, seastar::socket_address, bool, seastar::httpd::listener_entry &, seastar::gate::holder)", "id": "clang:f82c734913445361c5b572fc30f5c3fe9b57200ef7d7906b1cd55e5b30820701", "owner": {"column": 23, "file": "src/http/httpd.cc", "line": 827, "offset": 33680}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "611606a859917d7b068fe00a4f444277c43af44ae1ed1db459057fcd85819ca0", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "4d692a67efec48a94b49732ed8d97bd8135191d51cad2f8f71626b597293c39e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt http_server_lifecycle_op_completed(self, conn_fd, remote_address, tls, listener, listener_hold, result) -> bool
+//@ antt http_connection_prepared_and_processed(self, conn_fd, remote_address, tls, listener, listener_hold, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures http_server_lifecycle_op_completed(self, conn_fd, remote_address, tls, listener, listener_hold, result)
+//@ ensures http_connection_prepared_and_processed(self, conn_fd, remote_address, tls, listener, listener_hold, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -1731,7 +1731,7 @@ type_cf4bcefd9fd87c0a contract_fba0dcd9a785c99ec46a(const type_368f528301a0f79f&
 //@ antt draining_input_shutdown_after_request(self) -> bool
 //@ requires true
 //@ ensures self._reading_request == false && draining_input_shutdown_after_request(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_fd889af84caf62cfaea8(type_27c6a33b51eaed56& self);
 

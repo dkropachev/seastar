@@ -195,7 +195,7 @@ type_929260ad9b9ea9fe contract_5f170d0d50ea7b6f2298(const type_a0a3e1645a2a3ec6&
 //@ antt socket_input_shutdown(self) -> bool
 //@ requires true
 //@ ensures socket_input_shutdown(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_64df06386bcffa663d35(type_d7a79b8fed04c211& self);
 
@@ -216,7 +216,7 @@ type_985ccee9f848aaa0 contract_6761257fd8f8b884aeeb(type_d7a79b8fed04c211& self,
 //@ antt ws_socket_output_shutdown(self) -> bool
 //@ requires true
 //@ ensures ws_socket_output_shutdown(self)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_a6cc9a9464aa3ac6995b(const type_9b82f8508cc8bee1& self);
 

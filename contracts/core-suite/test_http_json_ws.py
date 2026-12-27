@@ -558,7 +558,18 @@ class HttpJsonWsSidecarReadinessAndSoundnessTests(unittest.TestCase):
         self.assertEqual(total_ready, 815)
 
     def test_no_boilerplate_no_dtor_or_noexcept_throws_no_ctor_self_requires(self):
-        forbidden = ("postcondition_holds", "state_well_formed", "result_well_formed", "_post(")
+        forbidden = (
+            "postcondition_holds",
+            "state_well_formed",
+            "result_well_formed",
+            "_post(",
+            "_returns(",
+            "_completed(",
+            "_holds(",
+            "_value(",
+            "_initialized_contract(",
+            "_destroyed_resources_released(",
+        )
         for path in self._scope_sidecars():
             rel = path.relative_to(ROOT).as_posix()
             for line in path.read_text(encoding="utf-8").splitlines():

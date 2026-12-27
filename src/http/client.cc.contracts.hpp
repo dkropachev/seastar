@@ -460,9 +460,9 @@ type_985ccee9f848aaa0 contract_21cb1e605ea1784690ea(const type_f5cc675a51b7da73&
 //@ bind {"canonical_signature": "seastar::future<seastar::shared_ptr<seastar::http::connection>> (seastar::abort_source *)", "id": "clang:25a41ec30770841aa9a6ce9c4e79d5de2af32f5232113d7fa64e4196dc524fd5", "owner": {"column": 40, "file": "src/http/client.cc", "line": 380, "offset": 14460}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "333a92d0defd1833ebe68a62451a18527a67333f16e65fabdbe7d63a52aa2e3b"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt client_pool_operation_completed(self, as, result) -> bool
+//@ antt http_new_connection_created_and_counted(self, as, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures client_pool_operation_completed(self, as, result)
+//@ ensures http_new_connection_created_and_counted(self, as, result)
 //@ throws true
 //@ modifies self
 type_294890593b132505 contract_25a41ec30770841aa9a6(type_9d79e0694831d4af& self, type_9f97d05fadee4575 as);
@@ -579,9 +579,9 @@ void contract_34322f4889f56d1d6fce(type_9d79e0694831d4af& self, type_040e9493f6a
 //@ bind {"canonical_signature": "seastar::future<seastar::shared_ptr<seastar::http::connection>> (seastar::abort_source *)", "id": "clang:38e344923ecc835635307388244bd3a31e5df2ab3e95c41b010b78b9a19b92f1", "owner": {"column": 40, "file": "src/http/client.cc", "line": 356, "offset": 13535}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "333a92d0defd1833ebe68a62451a18527a67333f16e65fabdbe7d63a52aa2e3b"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt client_pool_operation_completed(self, as, result) -> bool
+//@ antt http_pooled_or_new_connection_acquired(self, as, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures client_pool_operation_completed(self, as, result)
+//@ ensures http_pooled_or_new_connection_acquired(self, as, result)
 //@ throws true
 //@ modifies self
 type_294890593b132505 contract_38e344923ecc83563530(type_9d79e0694831d4af& self, type_9f97d05fadee4575 as);
@@ -857,7 +857,7 @@ bool contract_75cae54c13663a9d180f(type_a9836f0bffe08bf4 status);
 //@ status ready
 //@ requires true
 //@ ensures rep.left_content_length == 0
-//@ throws false
+//@ throws true
 //@ modifies self
 //@ modifies rep.left_content_length
 void contract_76a5914de778a98652fe(type_028466a2c65bc199& self, type_1afb8f346a1a40af rep);
@@ -919,9 +919,9 @@ void contract_8112dd5c65bba978b946(const type_fa1bab6eb834ef21& self);
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:8141dde9ac657210ab024a3e58f32d17ba543a1ee79cb0baf422b33c144bdd29", "owner": {"column": 18, "file": "src/http/client.cc", "line": 401, "offset": 15320}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "333a92d0defd1833ebe68a62451a18527a67333f16e65fabdbe7d63a52aa2e3b"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt client_pool_operation_completed(self, result) -> bool
+//@ antt http_pool_shrunk_to_max_connections(self, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures client_pool_operation_completed(self, result)
+//@ ensures http_pool_shrunk_to_max_connections(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_8141dde9ac657210ab02(type_9d79e0694831d4af& self);
@@ -1136,7 +1136,7 @@ type_c768435079fda568 contract_d1efc453ee0599323c71(type_b0da4494b1056e5e& self)
 //@ requires non_null_factory_and_strategy(f, retry_strategy)
 //@ ensures self._nr_connections == 0 && self._max_connections == max_connections && self._max_bytes_to_drain == max_bytes_to_drain
 //@ ensures http_client_pool_initialized(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 //@ modifies retry_strategy
 void contract_d414b26336dc3715d2cd(type_9d79e0694831d4af& self, type_9899e6c82e3964a8 f, unsigned int max_connections, type_1ccd4ff48d738a8a max_bytes_to_drain, type_0bfbd2c2beb96b0c retry_strategy);
@@ -1256,9 +1256,9 @@ type_985ccee9f848aaa0 contract_e50df337442e8be4209c(type_9d79e0694831d4af& self)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::shared_ptr<seastar::http::connection>)", "id": "clang:e6310b6dee2e68502fc828c3ab55dcd1b6d036f45e59a7b4d5c30894bd11e1a1", "owner": {"column": 18, "file": "src/http/client.cc", "line": 389, "offset": 14890}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "86744c80d55d2f99d9e2c72a734a6081e0de47edac03c2c15b02a904e743a3f8", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "333a92d0defd1833ebe68a62451a18527a67333f16e65fabdbe7d63a52aa2e3b"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt client_pool_operation_completed(self, con, result) -> bool
+//@ antt http_connection_repooled_or_closed(self, con, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures client_pool_operation_completed(self, con, result)
+//@ ensures http_connection_repooled_or_closed(self, con, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_e6310b6dee2e68502fc8(type_9d79e0694831d4af& self, type_a370386858377316 con);

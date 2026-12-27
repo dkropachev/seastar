@@ -98,10 +98,10 @@ struct record_59e40ddcdf5726d7fe32;
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
 //@ antt handler_contract_217(self) -> bool
-//@ antt ws_client_session_completed(self, result) -> bool
+//@ antt ws_client_session_joined(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires handler_contract_217(self)
-//@ ensures ws_client_session_completed(self, result)
+//@ ensures ws_client_session_joined(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_07b695bebc7dab571e6b(type_7d8aaa13096fa04d& self);
@@ -142,9 +142,9 @@ type_985ccee9f848aaa0 contract_2eec32d57eceb2071de9(type_b94e9ff196cbfad8& self)
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:7797a28668f3cea4a7861dd8264358e4ca9503c069efe39f3ec69a52de01867b", "owner": {"column": 9, "file": "src/websocket/client.cc", "line": 132, "offset": 4483}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "627fbe57de0f4c7bb9d7ac9ee9bc4ef32e1f67b2ed64db38bd604dc4d11554d2", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "476a7b52393717fcdeacafa1887ba338322ba5944a4c668406b9f4f4debd71a0"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "client_connection<text_frame>", "kind": "ClassTemplate", "name": "client_connection", "usr": "c:@N@seastar@N@experimental@N@websocket@ST>1#Nb@client_connection"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt handler_contract_217(self) -> bool
-//@ antt ws_client_handler_coro_completed(self, result) -> bool
+//@ antt ws_client_handler_coro_finished(self, result) -> bool
 //@ requires handler_contract_217(self)
-//@ ensures ws_client_handler_coro_completed(self, result)
+//@ ensures ws_client_handler_coro_finished(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_7797a28668f3cea4a786(const type_ccc9ab943c08dc9d& self);
@@ -300,11 +300,11 @@ type_985ccee9f848aaa0 contract_e8d2a3c5742aa5581438(const type_266e6d92ae150445&
 //@ antt peer_liveness_211(self) -> bool
 //@ antt ragel_http_parser_219(self) -> bool
 //@ antt crypto_provider_ffi_219() -> bool
-//@ antt ws_client_handshake_completed(self, result) -> bool
+//@ antt ws_client_101_handshake_exchanged(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires ragel_http_parser_219(self)
 //@ requires crypto_provider_ffi_219()
-//@ ensures ws_client_handshake_completed(self, result)
+//@ ensures ws_client_101_handshake_exchanged(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_f39911fdb2dadae613d1(type_7d8aaa13096fa04d& self);

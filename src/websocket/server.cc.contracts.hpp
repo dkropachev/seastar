@@ -151,11 +151,11 @@ type_985ccee9f848aaa0 contract_0490b2f78705e2b951a7(const type_d7a2bbade2927749&
 //@ antt peer_liveness_211(self) -> bool
 //@ antt handler_contract_217(self) -> bool
 //@ antt ragel_http_parser_219(self) -> bool
-//@ antt ws_server_session_completed(self, result) -> bool
+//@ antt ws_server_session_joined(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires handler_contract_217(self)
 //@ requires ragel_http_parser_219(self)
-//@ ensures ws_server_session_completed(self, result)
+//@ ensures ws_server_session_joined(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_1a87b6640e3616e706fb(type_dfa6a246da3eb2da& self);
@@ -166,7 +166,7 @@ type_985ccee9f848aaa0 contract_1a87b6640e3616e706fb(type_dfa6a246da3eb2da& self)
 //@ antt ws_shutdown_or_gate_error_logged(self) -> bool
 //@ requires true
 //@ ensures ws_shutdown_or_gate_error_logged(self)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 void contract_279bf0b0834f46fb842a(const type_182fdac01b0a5d5e& self);
 
@@ -235,9 +235,9 @@ bool contract_70b8e822b240a2db9090(type_ca6cf4cb38bce79f& self, type_ddaeb940570
 //@ bind {"canonical_signature": "seastar::future<seastar::bool_class<seastar::stop_iteration_tag>> (seastar::server_socket &)", "id": "clang:75aef485b83c65eecd29e62d5d61b4e867e2bc40e1435b588b8dd8091ffc2344", "owner": {"column": 32, "file": "src/websocket/server.cc", "line": 60, "offset": 1971}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "e0a693a7d6adeeb07b16a7109d559a2b604059bce17e75f7fa8959b539905dc5", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b9c4b970d71f815fd6012c2bafdb6d042b8df115a5159e4f539fdd96f0991a2c"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peer_liveness_211(self) -> bool
-//@ antt ws_accept_iteration_completed(self, listener, result) -> bool
+//@ antt ws_accept_iteration_dispatched(self, listener, result) -> bool
 //@ requires peer_liveness_211(self)
-//@ ensures ws_accept_iteration_completed(self, listener, result)
+//@ ensures ws_accept_iteration_dispatched(self, listener, result)
 //@ throws true
 //@ modifies self
 //@ modifies listener
@@ -319,11 +319,11 @@ void contract_a7393e907e3cb81f2f57(const type_9a72c5e4d5637da3& self, type_931c1
 //@ antt peer_liveness_211(self) -> bool
 //@ antt ragel_http_parser_219(self) -> bool
 //@ antt crypto_provider_ffi_219() -> bool
-//@ antt ws_server_101_handshake_completed(self, result) -> bool
+//@ antt ws_server_101_handshake_exchanged(self, result) -> bool
 //@ requires peer_liveness_211(self)
 //@ requires ragel_http_parser_219(self)
 //@ requires crypto_provider_ffi_219()
-//@ ensures ws_server_101_handshake_completed(self, result)
+//@ ensures ws_server_101_handshake_exchanged(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_ae94282f0df3f0794d71(type_dfa6a246da3eb2da& self);
@@ -354,7 +354,7 @@ type_985ccee9f848aaa0 contract_b9113655c6cc2257a94d(const type_4591e90788cfe27b&
 //@ antt ws_shutdown_or_gate_error_logged(self) -> bool
 //@ requires true
 //@ ensures ws_shutdown_or_gate_error_logged(self)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 void contract_be02e6e076d7120727eb(const type_468fd8cb55ff99eb& self, type_d685256372b2927f e);
 
@@ -461,7 +461,7 @@ type_985ccee9f848aaa0 contract_f52a3372649a44779ec9(const type_4fd69b00b36ec15a&
 //@ antt ws_accept_loop_scheduled(self, listener) -> bool
 //@ requires true
 //@ ensures ws_accept_loop_scheduled(self, listener)
-//@ throws false
+//@ throws true
 //@ modifies self
 //@ modifies listener
 void contract_f7749b000253c2671e9e(type_ca6cf4cb38bce79f& self, type_1a931f2b050f341c listener);

@@ -161,7 +161,7 @@ void contract_c84077aa8f5c9c9543fd(type_b9ee4b347f373b23& self, type_9f321209060
 //@ requires true
 //@ ensures self.tls == tls_ && self.index == index_ && self.removal_reported == false
 //@ ensures listener_entry_initialized(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_d70898941445b8bbab88(type_45ab333a24dfd9e0& self, type_4ebfa24c2f2766ce socket_, type_040e9493f6a119df addr_, bool tls_, type_1ccd4ff48d738a8a index_);
 

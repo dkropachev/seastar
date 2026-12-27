@@ -98,7 +98,7 @@ type_1afb8f346a1a40af contract_2f74d9fb70ea93c5c63f(type_b6c64d94729a14ed& self,
 //@ requires true
 //@ ensures self.content_length == 0 && self._skip_body == false
 //@ ensures reply_initialized_ok(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_475fd7b4108e4c63dcbf(type_b6c64d94729a14ed& self);
 

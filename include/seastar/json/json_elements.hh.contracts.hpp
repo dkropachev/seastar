@@ -588,7 +588,7 @@ void contract_cb0e8d7ad7b6f9ff5eba(type_1009065d9cc4e856& self, type_ef144b6552b
 //@ antt empty_json_string(result) -> bool
 //@ requires true
 //@ ensures empty_json_string(result)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 type_71fc1fac5cd5e6f9 contract_d2b3dcafdcaa0d5ea36a(const type_964317b1cba84149& self);
 

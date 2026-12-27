@@ -129,7 +129,7 @@ type_c768435079fda568 contract_11dc0c714fad3aaadf0d(type_2dab588fe1f7eac7& self)
 //@ antt chunked_source_initialized(self) -> bool
 //@ requires ragel_http_parser_219()
 //@ ensures chunked_source_initialized(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 //@ modifies remaining
 void contract_148695e869a2eb4c5dd5(type_3525bca7f24b1758& self, type_bc67a0e5974f87f0 inp, type_950589f64a847103 chunk_extensions, type_950589f64a847103 trailing_headers, type_d64f6c4a25754376 remaining);
@@ -269,7 +269,7 @@ type_43a9ca62cdc56dd4 contract_c6cebe070fbff219bd9e(type_169cfbefb0995a9b& self,
 //@ requires ragel_http_parser_219()
 //@ ensures self._current_chunk_bytes_read == 0 && self._end_of_request == false
 //@ ensures chunk_parser_state_valid(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 //@ modifies remaining
 void contract_dc708b788c3fb7a11edb(type_169cfbefb0995a9b& self, type_950589f64a847103 chunk_extensions, type_950589f64a847103 trailing_headers, type_d64f6c4a25754376 remaining);
@@ -292,7 +292,7 @@ type_5d82556cecb7d450 contract_e49e120d6bed924f5016(type_169cfbefb0995a9b& self)
 //@ antt chunked_source_initialized(self) -> bool
 //@ requires ragel_http_parser_219()
 //@ ensures chunked_source_initialized(self)
-//@ throws false
+//@ throws true
 //@ modifies self
 void contract_f7b1adda99cabb0c4412(type_3525bca7f24b1758& self, type_bc67a0e5974f87f0 inp, type_950589f64a847103 chunk_extensions, type_950589f64a847103 trailing_headers);
 }

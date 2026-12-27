@@ -300,7 +300,7 @@ type_985ccee9f848aaa0 contract_a9d4b4336f95162a0f40(type_e05e9506d09cc529& self,
 //@ antt rfc9112_keep_alive_decision(self) -> bool
 //@ requires true
 //@ ensures result == rfc9112_keep_alive_decision(self)
-//@ throws false
+//@ throws true
 //@ modifies nothing
 bool contract_aa776ee0d62ac6716c7e(const type_6ffdf1c69fab1900& self);
 
