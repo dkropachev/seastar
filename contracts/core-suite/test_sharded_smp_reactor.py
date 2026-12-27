@@ -495,12 +495,22 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
             "operation_succeeds",
             "valid_state",
             "effect_holds",
+            "_returns(",
+            "_completed(",
+            "_holds(",
+            "_value(",
+            "_initialized_contract(",
+            "_destroyed_resources_released(",
         )
         for rel in SCOPE_SIDECARS:
             path = ROOT / rel
             text = path.read_text(encoding="utf-8")
+            editable_text = "\n".join(
+                line for line in text.splitlines()
+                if line.startswith("//@") and not line.startswith(("//@ target ", "//@ bind ", "//@ type "))
+            )
             for marker in forbidden:
-                self.assertNotIn(marker, text, f"forbidden boilerplate {marker!r} in {rel}")
+                self.assertNotIn(marker, editable_text, f"forbidden boilerplate {marker!r} in {rel}")
             for block in parse_sidecar_blocks(path):
                 keys = {}
                 for ann in block["annotations"]:
@@ -513,16 +523,15 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
                 fname = target.split("(", 1)[0]
                 is_lambda = "(lambda at " in target
                 is_dtor = (not is_lambda) and fname.split("::")[-1].startswith("~")
-                noex = (
+                uncond_noex = (
                     bind.get("qualifiers", {}).get("exception_specification") in {1, 4, 9}
                     or block["declaration"].rstrip().endswith("noexcept;")
-                    or target.rstrip().endswith("noexcept")
                 )
-                if is_dtor or noex:
+                if is_dtor or uncond_noex:
                     self.assertNotIn(
                         "true",
                         keys.get("throws", []),
-                        f"dtor/noexcept must not declare throws true: {rel} {target}",
+                        f"dtor/unconditional-noexcept must not declare throws true: {rel} {target}",
                     )
                 parts = fname.split("::")
                 is_ctor = (
@@ -538,9 +547,94 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
                             f"constructor must not require uninitialized self: {rel} {target} -> {req}",
                         )
 
-        # Spot-check preserved scalar contract on max_scheduling_groups()
+        # Spot-check preserved scalar contract on max_scheduling_groups() and Review Cycle 1 soundness regressions:
+        def _target_clauses(rel, substr):
+            for block in parse_sidecar_blocks(ROOT / rel):
+                keys = {}
+                for ann in block["annotations"]:
+                    k, _, v = ann["text"].partition(" ")
+                    keys.setdefault(k, []).append(v)
+                if "target" in keys and substr in keys["target"][0]:
+                    return keys
+            self.fail(f"target {substr!r} not found in {rel}")
+
         sched_txt = (ROOT / "include/seastar/core/scheduling.hh.contracts.hpp").read_text(encoding="utf-8")
         self.assertIn("//@ ensures result == 16", sched_txt)
+
+        # foreign_ptr & sharded semantic regressions:
+        fp_assign = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "foreign_ptr::operator=(seastar::foreign_ptr<PtrType> &&)")
+        self.assertIn("!same_object(self, other)", fp_assign["requires"])
+        self.assertNotIn("on_owner_shard(self)", fp_assign["requires"])
+        for fp_non_owner in ("foreign_ptr::reset(std::nullptr_t)", "foreign_ptr::reset(type-parameter-0-0)", "foreign_ptr::copy()", "foreign_ptr::operator bool()"):
+            cl = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", fp_non_owner)
+            self.assertNotIn("on_owner_shard(self)", cl["requires"], f"unexpected on_owner_shard on {fp_non_owner}")
+        for fp_owner in ("foreign_ptr::unwrap_on_owner_shard()", "foreign_ptr::release()"):
+            cl = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", fp_owner)
+            self.assertIn("on_owner_shard(self)", cl["requires"])
+        for fp_deref in ("foreign_ptr::operator*()", "foreign_ptr::operator->()"):
+            cl = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", fp_deref)
+            self.assertIn("foreign_ptr_engaged(self)", cl["requires"])
+            self.assertEqual(cl["throws"], ["true"])
+
+        sh_start = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "seastar::sharded::start(")
+        self.assertIn("sharded_instance_count(self) == 0", sh_start["requires"])
+        self.assertIn("smp_fair_poll_progress_216()", sh_start["requires"])
+        self.assertNotIn("on_owner_shard(self)", sh_start["requires"])
+
+        sh_inv = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "seastar::sharded::invoke_on(unsigned int,")
+        self.assertIn("id < active_shard_count()", sh_inv["requires"])
+        self.assertIn("sharded_instance_count(self) > 0", sh_inv["requires"])
+        self.assertNotIn("on_owner_shard(self)", sh_inv["requires"])
+
+        sh_mr0 = _target_clauses("include/seastar/core/sharded.hh.contracts.hpp", "seastar::sharded::map_reduce0(")
+        self.assertIn("callback_contract_217_map(map)", sh_mr0["requires"])
+        self.assertIn("callback_contract_217_reduce(reduce)", sh_mr0["requires"])
+
+        # [[noreturn]], thread, timer, reactor, membarrier, backend regressions:
+        no_sg = _target_clauses("src/core/reactor.cc.contracts.hpp", "no_such_scheduling_group(")
+        self.assertEqual(no_sg["ensures"], ["false"])
+        self.assertEqual(no_sg["throws"], ["true"])
+
+        th_dtor = _target_clauses("include/seastar/core/thread.hh.contracts.hpp", "seastar::thread::~thread()")
+        self.assertIn("!thread_has_context(self) || thread_joined(self)", th_dtor["requires"])
+        th_my = _target_clauses("include/seastar/core/thread.hh.contracts.hpp", "seastar::thread::maybe_yield()")
+        self.assertIn("running_in_thread()", th_my["requires"])
+        th_ctor = _target_clauses("include/seastar/core/thread.hh.contracts.hpp", "seastar::thread::thread()")
+        self.assertEqual(th_ctor["throws"], ["false"])
+
+        tm_to = _target_clauses("include/seastar/core/timer.hh.contracts.hpp", "seastar::timer::get_timeout()")
+        self.assertIn("timer_is_armed(self)", tm_to["requires"])
+        self.assertNotIn("cooperative_reactor_deadline_212()", tm_to["requires"])
+
+        r_idle = _target_clauses("include/seastar/core/reactor.hh.contracts.hpp", "set_idle_cpu_handler(")
+        self.assertIn("callback_contract_217(handler)", r_idle["requires"])
+        r_run = _target_clauses("src/core/reactor.cc.contracts.hpp", "seastar::reactor::run() noexcept")
+        for req in ("scheduler_fair_dispatch_216()", "cooperative_reactor_deadline_212()", "kernel_signal_timer_syscall_219()", "kernel_posix_io_syscall_219()"):
+            self.assertIn(req, r_run["requires"])
+
+        mb_sys = _target_clauses("src/core/systemwide_memory_barrier.cc.contracts.hpp", "::systemwide_memory_barrier()")
+        self.assertIn("kernel_membarrier_syscall_219()", mb_sys["requires"])
+        self.assertIn("kernel_posix_io_syscall_219()", mb_sys["requires"])
+        mb_nat = _target_clauses("src/core/systemwide_memory_barrier.cc.contracts.hpp", "try_native_membarrier()")
+        self.assertIn("kernel_membarrier_syscall_219()", mb_nat["requires"])
+        self.assertNotIn("kernel_posix_io_syscall_219()", mb_nat["requires"])
+
+        rb_sig = _target_clauses("src/core/reactor_backend.hh.contracts.hpp", "signal_received(")
+        self.assertIn("kernel_signal_timer_syscall_219()", rb_sig["requires"])
+        rb_pool = _target_clauses("src/core/reactor_backend.hh.contracts.hpp", "reactor_backend_epoll::aio_thread_pool()")
+        self.assertEqual(rb_pool["requires"], ["true"])
+        fq_cap = _target_clauses("include/seastar/core/fair_queue.hh.contracts.hpp", "fair_queue_entry::capacity()")
+        self.assertEqual(fq_cap["requires"], ["true"])
+
+        for rel, sub in (
+            ("src/core/smp.cc.contracts.hpp", "memory_prefaulter::work("),
+            ("include/seastar/core/smp.hh.contracts.hpp", "seastar::smp::all_shards("),
+            ("include/seastar/core/smp.hh.contracts.hpp", "seastar::smp::shard_count("),
+            ("include/seastar/core/scheduling.hh.contracts.hpp", "scheduling_group_key::id("),
+            ("include/seastar/core/scheduling.hh.contracts.hpp", "scheduling_group::get_specific("),
+        ):
+            cl = _target_clauses(rel, sub)
+            self.assertNotIn("on_owner_shard(self)", cl["requires"], f"unexpected on_owner_shard on {sub}")
 
     def test_every_referenced_clang_id_resolves_to_real_sidecar_bind(self):
         real_ids = set()
@@ -791,10 +885,26 @@ class SchedulingFairQueueAndTimerDeadlineTests(unittest.TestCase):
     """Positive proofs and negative controls for scheduling groups, fair_queue, and cooperative timers."""
 
     def test_scheduling_group_bounds_and_fair_queue_capacity_invariants(self):
-        max_groups = 16
-        for sg_id in range(max_groups):
-            self.assertEqual(sg_id == 0, sg_id == 0)
-            self.assertLess(sg_id, max_groups)
+        class _CheckedSchedulingGroup:
+            MAX_GROUPS = 16
+
+            def __init__(self, sg_id=0):
+                if not (0 <= sg_id < self.MAX_GROUPS):
+                    raise ContractViolationError(f"scheduling_group id {sg_id} out of range [0, {self.MAX_GROUPS})")
+                self.id = sg_id
+
+            def is_main(self):
+                return self.id == 0
+
+        default_sg = _CheckedSchedulingGroup()
+        self.assertTrue(default_sg.is_main())
+        for sg_id in range(1, _CheckedSchedulingGroup.MAX_GROUPS):
+            sg = _CheckedSchedulingGroup(sg_id)
+            self.assertFalse(sg.is_main())
+            self.assertEqual(sg.id, sg_id)
+        for bad_id in (-1, 16, 100):
+            with self.assertRaisesRegex(ContractViolationError, "out of range"):
+                _CheckedSchedulingGroup(bad_id)
 
         fq = _CheckedFairQueue(max_weight=10, max_size=1024)
         fq.register_class(0)

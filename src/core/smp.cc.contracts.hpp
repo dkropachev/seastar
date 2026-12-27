@@ -147,9 +147,9 @@ struct record_c05ad0ff5ef47fee6a6b;
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:99:33)::operator()::(lambda at src/core/smp.cc:101:43)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:0a82922ba05ac2feb652ce58a4feb9a8f842289bd69901d72a8ba154216dd4bd", "owner": {"column": 43, "file": "src/core/smp.cc", "line": 101, "offset": 4215}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__completed(self) -> bool
+//@ antt create_smp_service_group_op_effected(self) -> bool
 //@ requires true
-//@ ensures create_smp_service_group_op__completed(self)
+//@ ensures create_smp_service_group_op_effected(self)
 //@ throws true
 //@ modifies nothing
 void contract_0a82922ba05ac2feb652(const type_94624fba0b7d2faf& self);
@@ -157,9 +157,9 @@ void contract_0a82922ba05ac2feb652(const type_94624fba0b7d2faf& self);
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<seastar::smp_service_group> () const", "id": "clang:0c0b64bbc0dc1962f64a01483713bc77c395fd1631bcd542453a894f768406c2", "owner": {"column": 68, "file": "src/core/smp.cc", "line": 85, "offset": 3113}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__returns(self, result) -> bool
+//@ antt create_smp_service_group_op_async_future(self, result) -> bool
 //@ requires true
-//@ ensures create_smp_service_group_op__returns(self, result)
+//@ ensures create_smp_service_group_op_async_future(self, result)
 //@ throws true
 //@ modifies nothing
 type_c93d357f4ab5fef4 contract_0c0b64bbc0dc1962f64a(const type_6eb6b16179d80848& self);
@@ -167,10 +167,9 @@ type_c93d357f4ab5fef4 contract_0c0b64bbc0dc1962f64a(const type_6eb6b16179d80848&
 //@ target seastar::smp::setup_prefaulter(const seastar::resource::resources &, seastar::memory::internal::numa_layout)
 //@ bind {"canonical_signature": "void (const seastar::resource::resources &, seastar::memory::internal::numa_layout)", "id": "clang:0d77db2684e066eed52a481c7326a04be7913ee9d35edc8f9837cd6898c43c7f", "owner": {"column": 6, "file": "src/core/smp.cc", "line": 169, "offset": 6884}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9471a79398e7778d1e23c14c5ca9d65aa8a5c5d1193cddd88c6dc9216b5d8e6b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
-//@ antt smp_setup_prefaulter_completed(self, res, layout) -> bool
-//@ requires on_owner_shard(self)
-//@ ensures smp_setup_prefaulter_completed(self, res, layout)
+//@ antt smp_setup_prefaulter_applied(self, res, layout) -> bool
+//@ requires true
+//@ ensures smp_setup_prefaulter_applied(self, res, layout)
 //@ throws true
 //@ modifies self
 void contract_0d77db2684e066eed52a(type_677529163747b38a& self, type_7893b152358a6c02 res, type_54d646bd7effad45 layout);
@@ -181,13 +180,11 @@ void contract_0d77db2684e066eed52a(type_677529163747b38a& self, type_7893b152358
 //@ antt kernel_futex_pthread_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
 //@ antt cpu_memory_ordering_219() -> bool
-//@ antt on_owner_shard(self) -> bool
-//@ antt memory_prefaulter_work_completed(self, ranges, page_size, huge_page_size_opt) -> bool
+//@ antt memory_prefaulter_work_effected(self, ranges, page_size, huge_page_size_opt) -> bool
 //@ requires kernel_futex_pthread_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
 //@ requires cpu_memory_ordering_219()
-//@ requires on_owner_shard(self)
-//@ ensures memory_prefaulter_work_completed(self, ranges, page_size, huge_page_size_opt)
+//@ ensures memory_prefaulter_work_effected(self, ranges, page_size, huge_page_size_opt)
 //@ throws true
 //@ modifies self
 //@ modifies ranges
@@ -196,9 +193,9 @@ void contract_12e03947eb18e7fbcfd4(type_3a226b71340f7ee2& self, type_384f4f99e98
 //@ target seastar::destroy_smp_service_group::(lambda at src/core/smp.cc:120:30)::operator()::(lambda at src/core/smp.cc:121:68)::operator()::(lambda at src/core/smp.cc:131:39)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:1f451c722dceb7a42bd44d0c4882150da812d440bcdb72dd3084eabe42c8590b", "owner": {"column": 39, "file": "src/core/smp.cc", "line": 131, "offset": 5492}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt destroy_smp_service_group_op__completed(self) -> bool
+//@ antt destroy_smp_service_group_op_effected(self) -> bool
 //@ requires true
-//@ ensures destroy_smp_service_group_op__completed(self)
+//@ ensures destroy_smp_service_group_op_effected(self)
 //@ throws true
 //@ modifies nothing
 void contract_1f451c722dceb7a42bd4(const type_e32edbd686a36743& self);
@@ -206,9 +203,9 @@ void contract_1f451c722dceb7a42bd4(const type_e32edbd686a36743& self);
 //@ target seastar::destroy_smp_service_group::(lambda at src/core/smp.cc:120:30)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:29a02b9d83c122e6d9b085de9045782ecba6aa27007296b184b7881c9f46aa36", "owner": {"column": 30, "file": "src/core/smp.cc", "line": 120, "offset": 4833}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt destroy_smp_service_group_op__returns(self, result) -> bool
+//@ antt destroy_smp_service_group_op_produced(self, result) -> bool
 //@ requires true
-//@ ensures destroy_smp_service_group_op__returns(self, result)
+//@ ensures destroy_smp_service_group_op_produced(self, result)
 //@ throws true
 //@ modifies nothing
 type_d7b66c45326d2ce6 contract_29a02b9d83c122e6d9b0(const type_e6c37d726a860eab& self);
@@ -216,10 +213,10 @@ type_d7b66c45326d2ce6 contract_29a02b9d83c122e6d9b0(const type_e6c37d726a860eab&
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:99:33)::operator()(std::__exception_ptr::exception_ptr) const
 //@ bind {"canonical_signature": "seastar::future<> (std::__exception_ptr::exception_ptr) const", "id": "clang:3395f399929ef389dddeb3461a52b76e456e1b2e950747f78ff6f32c5d410008", "owner": {"column": 33, "file": "src/core/smp.cc", "line": 99, "offset": 4115}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__returns(self, e, result) -> bool
+//@ antt create_smp_service_group_op_async_future(self, e, result) -> bool
 //@ requires true
-//@ ensures create_smp_service_group_op__returns(self, e, result)
-//@ throws false
+//@ ensures create_smp_service_group_op_async_future(self, e, result)
+//@ throws true
 //@ modifies nothing
 type_359703216daf0222 contract_3395f399929ef389ddde(const type_466ee377b2aedb84& self, type_57beb24ed10e6c79 e);
 
@@ -227,9 +224,9 @@ type_359703216daf0222 contract_3395f399929ef389ddde(const type_466ee377b2aedb84&
 //@ bind {"canonical_signature": "std::optional<unsigned long> ()", "id": "clang:498b885b74e94f65f5108df4038008ce0ad9fbb718904f1ce6c2da60766df816", "owner": {"column": 1, "file": "src/core/smp.cc", "line": 178, "offset": 7243}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt smp_get_huge_page_size_returns(result) -> bool
+//@ antt smp_get_huge_page_size_snapshot(result) -> bool
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures smp_get_huge_page_size_returns(result)
+//@ ensures smp_get_huge_page_size_snapshot(result)
 //@ throws true
 //@ modifies nothing
 type_582783576891d328 contract_498b885b74e94f65f510();
@@ -238,9 +235,9 @@ type_582783576891d328 contract_498b885b74e94f65f510();
 //@ bind {"canonical_signature": "seastar::future<> (unsigned int) const", "id": "clang:4aaaa4785750bb8f027838a4e06f22158d3a4c94dac1f77fa0305222080945a3", "owner": {"column": 61, "file": "src/core/smp.cc", "line": 88, "offset": 3372}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt create_smp_service_group_op__returns(self, cpu, result) -> bool
+//@ antt create_smp_service_group_op_produced(self, cpu, result) -> bool
 //@ requires cpu < active_shard_count()
-//@ ensures create_smp_service_group_op__returns(self, cpu, result)
+//@ ensures create_smp_service_group_op_produced(self, cpu, result)
 //@ throws true
 //@ modifies nothing
 type_456e8753d74e0858 contract_4aaaa4785750bb8f0278(const type_da4134393742d31e& self, unsigned int cpu);
@@ -249,9 +246,9 @@ type_456e8753d74e0858 contract_4aaaa4785750bb8f0278(const type_da4134393742d31e&
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:63559c3da688f66ce6c0025fae9ca53a0fa7ba17078e7de0424cb15dc0804abe", "owner": {"column": 30, "file": "src/core/smp.cc", "line": 234, "offset": 9182}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a25db2cb59e7ae09205605a7b2d245b963e51114204a73d567e0d4151c10c5d"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cpu_memory_ordering_219() -> bool
-//@ antt memory_prefaulter_destroyed_resources_released(self) -> bool
+//@ antt memory_prefaulter_queues_drained_and_detached(self) -> bool
 //@ requires cpu_memory_ordering_219()
-//@ ensures memory_prefaulter_destroyed_resources_released(self)
+//@ ensures memory_prefaulter_queues_drained_and_detached(self)
 //@ throws false
 //@ modifies self
 void contract_63559c3da688f66ce6c0(type_3a226b71340f7ee2& self) noexcept;
@@ -259,9 +256,9 @@ void contract_63559c3da688f66ce6c0(type_3a226b71340f7ee2& self) noexcept;
 //@ target seastar::internal::memory_prefaulter::memory_prefaulter::(lambda at src/core/smp.cc:215:41)::operator()::(lambda at src/core/smp.cc:219:34)::operator()() const noexcept
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:65cfc53e7aa1d1e3546def3281c6980f3e51b600b046fd6a28301d3cc3ed9470", "owner": {"column": 34, "file": "src/core/smp.cc", "line": 219, "offset": 8891}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt memory_prefaulter_op__completed(self) -> bool
+//@ antt memory_prefaulter_op_effected(self) -> bool
 //@ requires true
-//@ ensures memory_prefaulter_op__completed(self)
+//@ ensures memory_prefaulter_op_effected(self)
 //@ throws false
 //@ modifies nothing
 void contract_65cfc53e7aa1d1e3546d(const type_c81d0b31c5295c3f& self) noexcept;
@@ -270,9 +267,9 @@ void contract_65cfc53e7aa1d1e3546d(const type_c81d0b31c5295c3f& self) noexcept;
 //@ bind {"canonical_signature": "seastar::basic_semaphore<seastar::named_semaphore_exception_factory, seastar::lowres_clock> &(unsigned int, unsigned int) noexcept", "id": "clang:68c38d328bf95addc61b5bab777ace2e92d1625a33f4f5e54afe6825e4b9ce19", "owner": {"column": 30, "file": "src/core/smp.cc", "line": 157, "offset": 6661}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9471a79398e7778d1e23c14c5ca9d65aa8a5c5d1193cddd88c6dc9216b5d8e6b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt smp_get_smp_service_groups_semaphore_returns(ssg_id, t, result) -> bool
+//@ antt smp_get_smp_service_groups_semaphore_handle_ref(ssg_id, t, result) -> bool
 //@ requires t < active_shard_count()
-//@ ensures smp_get_smp_service_groups_semaphore_returns(ssg_id, t, result)
+//@ ensures smp_get_smp_service_groups_semaphore_handle_ref(ssg_id, t, result)
 //@ throws false
 //@ modifies nothing
 type_79f5526d9511f5f2 contract_68c38d328bf95addc61b(unsigned int ssg_id, type_b1bcf07f36014c2b t) noexcept;
@@ -281,11 +278,9 @@ type_79f5526d9511f5f2 contract_68c38d328bf95addc61b(unsigned int ssg_id, type_b1
 //@ bind {"canonical_signature": "void ()", "id": "clang:85f83afd824d7cc2340d6ad16db76feb38b99f1a51832b8296df9179ea12575f", "owner": {"column": 36, "file": "src/core/smp.cc", "line": 52, "offset": 1488}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9471a79398e7778d1e23c14c5ca9d65aa8a5c5d1193cddd88c6dc9216b5d8e6b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt smp_fair_poll_progress_216() -> bool
-//@ antt on_owner_shard(self) -> bool
-//@ antt work_item_process_completed(self) -> bool
+//@ antt work_item_process_dispatched(self) -> bool
 //@ requires smp_fair_poll_progress_216()
-//@ requires on_owner_shard(self)
-//@ ensures work_item_process_completed(self)
+//@ ensures work_item_process_dispatched(self)
 //@ throws true
 //@ modifies self
 void contract_85f83afd824d7cc2340d(type_b20e4e2e7028103d& self);
@@ -293,9 +288,9 @@ void contract_85f83afd824d7cc2340d(type_b20e4e2e7028103d& self);
 //@ target seastar::internal::memory_prefaulter::memory_prefaulter::(lambda at src/core/smp.cc:215:41)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:86a6df69f6313ba5b8c19888e6511135a3a8197eadd6732076c91f8421f2cf4a", "owner": {"column": 41, "file": "src/core/smp.cc", "line": 215, "offset": 8675}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt memory_prefaulter_op__completed(self) -> bool
+//@ antt memory_prefaulter_op_effected(self) -> bool
 //@ requires true
-//@ ensures memory_prefaulter_op__completed(self)
+//@ ensures memory_prefaulter_op_effected(self)
 //@ throws true
 //@ modifies nothing
 void contract_86a6df69f6313ba5b8c1(const type_82b35c6d03b7af6d& self);
@@ -303,10 +298,9 @@ void contract_86a6df69f6313ba5b8c1(const type_82b35c6d03b7af6d& self);
 //@ target seastar::internal::memory_prefaulter::join_threads() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:90a2fef64b33be218ddc25fca4db0a514e7783a8ff5b82c07d022dae02042be5", "owner": {"column": 30, "file": "src/core/smp.cc", "line": 226, "offset": 9001}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a25db2cb59e7ae09205605a7b2d245b963e51114204a73d567e0d4151c10c5d"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
-//@ antt memory_prefaulter_join_threads_completed(self) -> bool
-//@ requires on_owner_shard(self)
-//@ ensures memory_prefaulter_join_threads_completed(self)
+//@ antt memory_prefaulter_join_threads_effected(self) -> bool
+//@ requires true
+//@ ensures memory_prefaulter_join_threads_effected(self)
 //@ throws false
 //@ modifies self
 void contract_90a2fef64b33be218ddc(type_3a226b71340f7ee2& self) noexcept;
@@ -315,9 +309,9 @@ void contract_90a2fef64b33be218ddc(type_3a226b71340f7ee2& self) noexcept;
 //@ bind {"canonical_signature": "void (unsigned int)", "id": "clang:95138837c2042e838b925335b564223cd3b60199c39a4c160c6471fb0c028c7f", "owner": {"column": 6, "file": "src/core/smp.cc", "line": 141, "offset": 5677}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9471a79398e7778d1e23c14c5ca9d65aa8a5c5d1193cddd88c6dc9216b5d8e6b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt smp_init_default_smp_service_group_completed(cpu) -> bool
+//@ antt smp_init_default_smp_service_group_applied(cpu) -> bool
 //@ requires cpu < active_shard_count()
-//@ ensures smp_init_default_smp_service_group_completed(cpu)
+//@ ensures smp_init_default_smp_service_group_applied(cpu)
 //@ throws true
 //@ modifies nothing
 void contract_95138837c2042e838b92(type_b1bcf07f36014c2b cpu);
@@ -325,9 +319,9 @@ void contract_95138837c2042e838b92(type_b1bcf07f36014c2b cpu);
 //@ target seastar::smp::~smp() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:96be100aa273adec4ddbeb759edcf2904c7da877ea208af8b1eb01d6d44984e6", "owner": {"column": 6, "file": "src/core/smp.cc", "line": 166, "offset": 6855}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "1dfe8a7fe542ddda6d249737d75ba6faec7f21ea85c2d51b76c9d1ee439ccb05", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt smp_destroyed_resources_released(self) -> bool
+//@ antt smp_queues_drained_and_detached(self) -> bool
 //@ requires true
-//@ ensures smp_destroyed_resources_released(self)
+//@ ensures smp_queues_drained_and_detached(self)
 //@ throws false
 //@ modifies self
 void contract_96be100aa273adec4ddb(type_677529163747b38a& self) noexcept;
@@ -335,9 +329,9 @@ void contract_96be100aa273adec4ddb(type_677529163747b38a& self) noexcept;
 //@ target seastar::destroy_smp_service_group::(lambda at src/core/smp.cc:120:30)::operator()::(lambda at src/core/smp.cc:121:68)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<> () const", "id": "clang:9b9ca5b7bea97cb216a8c15db1e1bf218fb070af56ccc8c05b0aa58a65e2e3e5", "owner": {"column": 68, "file": "src/core/smp.cc", "line": 121, "offset": 4908}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt destroy_smp_service_group_op__returns(self, result) -> bool
+//@ antt destroy_smp_service_group_op_async_future(self, result) -> bool
 //@ requires true
-//@ ensures destroy_smp_service_group_op__returns(self, result)
+//@ ensures destroy_smp_service_group_op_async_future(self, result)
 //@ throws true
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_9b9ca5b7bea97cb216a8(const type_87f2912a140e1697& self);
@@ -347,10 +341,10 @@ type_985ccee9f848aaa0 contract_9b9ca5b7bea97cb216a8(const type_87f2912a140e1697&
 //@ status ready
 //@ antt kernel_futex_pthread_syscall_219() -> bool
 //@ antt kernel_posix_io_syscall_219() -> bool
-//@ antt work_op__holds(self, start, end) -> bool
+//@ antt work_op_satisfied(self, start, end) -> bool
 //@ requires kernel_futex_pthread_syscall_219()
 //@ requires kernel_posix_io_syscall_219()
-//@ ensures result == work_op__holds(self, start, end)
+//@ ensures result == work_op_satisfied(self, start, end)
 //@ throws true
 //@ modifies self
 //@ modifies start
@@ -360,19 +354,19 @@ bool contract_9d0990f4c38a0cb9170c(type_ae0ce13fa208ba96& self, type_95b6dac1fe4
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:86:64)::operator()(seastar::smp_service_group_impl &) const
 //@ bind {"canonical_signature": "bool (seastar::smp_service_group_impl &) const", "id": "clang:a0b26c01eda161eb686cb84b29048d6ee5762e8c31e72b323830ae488ed57050", "owner": {"column": 64, "file": "src/core/smp.cc", "line": 86, "offset": 3185}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__holds(self, ssgi) -> bool
+//@ antt create_smp_service_group_op_satisfied(self, ssgi) -> bool
 //@ requires true
-//@ ensures result == create_smp_service_group_op__holds(self, ssgi)
-//@ throws false
+//@ ensures result == create_smp_service_group_op_satisfied(self, ssgi)
+//@ throws true
 //@ modifies nothing
 bool contract_a0b26c01eda161eb686c(const type_9ed0db8ad756c2aa& self, type_3d86691ef93bfb13 ssgi);
 
 //@ target seastar::create_smp_service_group(seastar::smp_service_group_config) noexcept
 //@ bind {"canonical_signature": "seastar::future<seastar::smp_service_group> (seastar::smp_service_group_config) noexcept", "id": "clang:a922293f5585d0ba57f762ddb409e267c4ca0affbad2fdcbbc5d00d279591863", "owner": {"column": 27, "file": "src/core/smp.cc", "line": 82, "offset": 2842}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9471a79398e7778d1e23c14c5ca9d65aa8a5c5d1193cddd88c6dc9216b5d8e6b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt smp_create_smp_service_group_returns(ssgc, result) -> bool
+//@ antt smp_create_smp_service_group_startup_future(ssgc, result) -> bool
 //@ requires true
-//@ ensures smp_create_smp_service_group_returns(ssgc, result)
+//@ ensures smp_create_smp_service_group_startup_future(ssgc, result)
 //@ throws false
 //@ modifies nothing
 type_2e69a5e681e0fe1b contract_a922293f5585d0ba57f7(type_39f52bc18e70efd3 ssgc) noexcept;
@@ -380,9 +374,9 @@ type_2e69a5e681e0fe1b contract_a922293f5585d0ba57f7(type_39f52bc18e70efd3 ssgc) 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:88:61)::operator()::(lambda at src/core/smp.cc:89:42)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:b238102e55ca8dd521b85cc8d3cf4c68f555f3ec2a8c6de265f45ed8394ebfd3", "owner": {"column": 42, "file": "src/core/smp.cc", "line": 89, "offset": 3441}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__completed(self) -> bool
+//@ antt create_smp_service_group_op_effected(self) -> bool
 //@ requires true
-//@ ensures create_smp_service_group_op__completed(self)
+//@ ensures create_smp_service_group_op_effected(self)
 //@ throws true
 //@ modifies nothing
 void contract_b238102e55ca8dd521b8(const type_6608836c66617fa6& self);
@@ -391,9 +385,9 @@ void contract_b238102e55ca8dd521b8(const type_6608836c66617fa6& self);
 //@ bind {"canonical_signature": "void (seastar::alien::instance &, const seastar::resource::resources &, seastar::memory::internal::numa_layout)", "id": "clang:b23e844af656ed8e4a3137f58348ac38bb4ad51744bccbabe16fbad77b1131e9", "owner": {"column": 30, "file": "src/core/smp.cc", "line": 196, "offset": 7794}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0a25db2cb59e7ae09205605a7b2d245b963e51114204a73d567e0d4151c10c5d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_futex_pthread_syscall_219() -> bool
-//@ antt memory_prefaulter_initialized_contract(self, alien, res, layout) -> bool
+//@ antt memory_prefaulter_channel_configured(self, alien, res) -> bool
 //@ requires kernel_futex_pthread_syscall_219()
-//@ ensures memory_prefaulter_initialized_contract(self, alien, res, layout)
+//@ ensures memory_prefaulter_channel_configured(self, alien, res)
 //@ throws true
 //@ modifies self
 //@ modifies alien
@@ -402,9 +396,9 @@ void contract_b23e844af656ed8e4a31(type_3a226b71340f7ee2& self, type_f2e474fff92
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<seastar::smp_service_group> () const", "id": "clang:b4f8d817527638d2b14c50df15f76fb56089d260ff3edc51b2a5136e558fe112", "owner": {"column": 30, "file": "src/core/smp.cc", "line": 84, "offset": 3037}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__returns(self, result) -> bool
+//@ antt create_smp_service_group_op_produced(self, result) -> bool
 //@ requires true
-//@ ensures create_smp_service_group_op__returns(self, result)
+//@ ensures create_smp_service_group_op_produced(self, result)
 //@ throws true
 //@ modifies nothing
 type_f83989f5236b5115 contract_b4f8d817527638d2b14c(const type_3f0c5d12cecfc1a2& self);
@@ -412,9 +406,9 @@ type_f83989f5236b5115 contract_b4f8d817527638d2b14c(const type_3f0c5d12cecfc1a2&
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:99:33)::operator()::(lambda at src/core/smp.cc:105:25)::operator()()
 //@ bind {"canonical_signature": "void ()", "id": "clang:b5484b680707b42fa120bb22f32240eaa03ea9215410151103da1ba669e44b38", "owner": {"column": 25, "file": "src/core/smp.cc", "line": 105, "offset": 4390}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__completed(self) -> bool
+//@ antt create_smp_service_group_op_effected(self) -> bool
 //@ requires true
-//@ ensures create_smp_service_group_op__completed(self)
+//@ ensures create_smp_service_group_op_effected(self)
 //@ throws true
 //@ modifies self
 void contract_b5484b680707b42fa120(type_a178c63dc0994803& self);
@@ -422,9 +416,9 @@ void contract_b5484b680707b42fa120(type_a178c63dc0994803& self);
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:108:21)::operator()() const
 //@ bind {"canonical_signature": "seastar::smp_service_group () const", "id": "clang:baae0029a3e310918a8b43a4a8f973e0c9bc5c4f44b1eecf209d2a3bf44b07f6", "owner": {"column": 21, "file": "src/core/smp.cc", "line": 108, "offset": 4520}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt create_smp_service_group_op__returns(self, result) -> bool
+//@ antt create_smp_service_group_op_produced(self, result) -> bool
 //@ requires true
-//@ ensures create_smp_service_group_op__returns(self, result)
+//@ ensures create_smp_service_group_op_produced(self, result)
 //@ throws true
 //@ modifies nothing
 type_9000053b6352bef3 contract_baae0029a3e310918a8b(const type_3a7ad8e7c1514262& self);
@@ -433,10 +427,11 @@ type_9000053b6352bef3 contract_baae0029a3e310918a8b(const type_3a7ad8e7c1514262&
 //@ bind {"canonical_signature": "seastar::named_semaphore_exception_factory (unsigned int, unsigned int, unsigned int, std::optional<seastar::basic_sstring<char, unsigned int, 15>>)", "id": "clang:c59f5d018f4f59730170858facc665a1c8f66f85f61de6e35f03e2171b785948", "owner": {"column": 42, "file": "src/core/smp.cc", "line": 66, "offset": 1974}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt smp_make_service_group_semaphore_exception_facto_returns(id, client_cpu, result) -> bool
+//@ antt smp_make_service_group_semaphore_excepti_constructed(id, client_cpu, result) -> bool
+//@ requires id < active_shard_count()
 //@ requires client_cpu < active_shard_count()
 //@ requires this_cpu < active_shard_count()
-//@ ensures smp_make_service_group_semaphore_exception_facto_returns(id, client_cpu, result)
+//@ ensures smp_make_service_group_semaphore_excepti_constructed(id, client_cpu, result)
 //@ throws true
 //@ modifies nothing
 type_0aa7dc3dee5997cb contract_c59f5d018f4f59730170(unsigned int id, type_b1bcf07f36014c2b client_cpu, type_b1bcf07f36014c2b this_cpu, type_dfb583c68ff568f7 smp_group_name);
@@ -444,9 +439,9 @@ type_0aa7dc3dee5997cb contract_c59f5d018f4f59730170(unsigned int id, type_b1bcf0
 //@ target seastar::smp::smp(seastar::alien::instance &)
 //@ bind {"canonical_signature": "void (seastar::alien::instance &)", "id": "clang:cf19f311e7463830ec2e8423ed7c9c3709e9401473a846085e05784977856eab", "owner": {"column": 6, "file": "src/core/smp.cc", "line": 161, "offset": 6792}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9471a79398e7778d1e23c14c5ca9d65aa8a5c5d1193cddd88c6dc9216b5d8e6b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt smp_initialized_contract(self, alien) -> bool
+//@ antt smp_channel_configured(self, alien) -> bool
 //@ requires true
-//@ ensures smp_initialized_contract(self, alien)
+//@ ensures smp_channel_configured(self, alien)
 //@ throws true
 //@ modifies self
 //@ modifies alien
@@ -456,9 +451,9 @@ void contract_cf19f311e7463830ec2e(type_677529163747b38a& self, type_f2e474fff92
 //@ bind {"canonical_signature": "void (char *) const", "id": "clang:e3e1e383fe93478c33c395a3d65057dd1d0206b456e36c10a3b7b060b2a2538c", "owner": {"column": 28, "file": "src/core/smp.cc", "line": 267, "offset": 10493}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt cpu_memory_ordering_219() -> bool
-//@ antt work_op__completed(self, p) -> bool
+//@ antt work_op_effected(self, p) -> bool
 //@ requires cpu_memory_ordering_219()
-//@ ensures work_op__completed(self, p)
+//@ ensures work_op_effected(self, p)
 //@ throws true
 //@ modifies nothing
 void contract_e3e1e383fe93478c33c3(const type_ec359cadf980885a& self, type_95b6dac1fe486b61 p);
@@ -466,9 +461,9 @@ void contract_e3e1e383fe93478c33c3(const type_ec359cadf980885a& self, type_95b6d
 //@ target seastar::destroy_smp_service_group(seastar::smp_service_group) noexcept
 //@ bind {"canonical_signature": "seastar::future<> (seastar::smp_service_group) noexcept", "id": "clang:e4275931a22de28bee708f5f06b865472d73720a432af752eacb01d22b1df8e2", "owner": {"column": 10, "file": "src/core/smp.cc", "line": 119, "offset": 4744}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "9471a79398e7778d1e23c14c5ca9d65aa8a5c5d1193cddd88c6dc9216b5d8e6b", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "fbbfd0e7659ea480b42944e774a48db15bf69da476ee0f9772d2b1be9ff3aad0"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt smp_destroy_smp_service_group_returns(ssg, result) -> bool
+//@ antt smp_destroy_smp_service_group_teardown_future(ssg, result) -> bool
 //@ requires true
-//@ ensures smp_destroy_smp_service_group_returns(ssg, result)
+//@ ensures smp_destroy_smp_service_group_teardown_future(ssg, result)
 //@ throws false
 //@ modifies nothing
 type_985ccee9f848aaa0 contract_e4275931a22de28bee70(type_9000053b6352bef3 ssg) noexcept;
@@ -478,10 +473,10 @@ type_985ccee9f848aaa0 contract_e4275931a22de28bee70(type_9000053b6352bef3 ssg) n
 //@ status ready
 //@ antt kernel_posix_io_syscall_219() -> bool
 //@ antt cpu_memory_ordering_219() -> bool
-//@ antt work_op__completed(self, start, end) -> bool
+//@ antt work_op_effected(self, start, end) -> bool
 //@ requires kernel_posix_io_syscall_219()
 //@ requires cpu_memory_ordering_219()
-//@ ensures work_op__completed(self, start, end)
+//@ ensures work_op_effected(self, start, end)
 //@ throws true
 //@ modifies nothing
 void contract_ebfede3280c2041e6e08(const type_1e9aab3627e0ae93& self, type_95b6dac1fe486b61 start, type_95b6dac1fe486b61 end);

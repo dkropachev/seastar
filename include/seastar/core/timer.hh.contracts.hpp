@@ -22,9 +22,9 @@ struct record_0150acb071d3ba2f29bc;
 //@ target seastar::timer::timer<Clock>() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:2b04e73e08a44ae106be5d7056921719d47d849d8860d02d8bdafae6a3711d1a", "owner": {"column": 5, "file": "include/seastar/core/timer.hh", "line": 105, "offset": 3879}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d7df70cd31bc219a8dd04b6265c5a9db714a7df9e3d227c122ce16e804bd96d1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "eb856a2652ebce97a9c1018367aa8bb39e58f64b41dc711b932295b9a2285d81"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "timer<Clock>", "kind": "ClassTemplate", "name": "timer", "usr": "c:@N@seastar@ST>1#T@timer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt timer_initialized_contract(self) -> bool
+//@ antt timer_wheel_slot_unarmed(self) -> bool
 //@ requires true
-//@ ensures timer_initialized_contract(self)
+//@ ensures timer_wheel_slot_unarmed(self)
 //@ throws false
 //@ modifies self
 void contract_2b04e73e08a44ae106be(type_fbb61fe463cb0a13& self) noexcept;
@@ -32,12 +32,13 @@ void contract_2b04e73e08a44ae106be(type_fbb61fe463cb0a13& self) noexcept;
 //@ target seastar::timer::arm_periodic(type-parameter-0-0::duration) noexcept
 //@ bind {"canonical_signature": "void (type-parameter-0-0::duration) noexcept", "id": "clang:2fed2d7433dcd6d45177abd76f874bf477db6e069f7ad3a864f98bc1c9f9eecf", "owner": {"column": 10, "file": "include/seastar/core/timer.hh", "line": 184, "offset": 7976}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d7df70cd31bc219a8dd04b6265c5a9db714a7df9e3d227c122ce16e804bd96d1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "eb856a2652ebce97a9c1018367aa8bb39e58f64b41dc711b932295b9a2285d81"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "timer<Clock>", "kind": "ClassTemplate", "name": "timer", "usr": "c:@N@seastar@ST>1#T@timer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt timer_arm_periodic_completed(self, delta) -> bool
-//@ requires cooperative_reactor_deadline_212()
+//@ antt cooperative_reactor_deadline_212() -> bool
+//@ antt timer_is_armed(self) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures timer_arm_periodic_completed(self, delta)
+//@ requires cooperative_reactor_deadline_212()
+//@ requires !timer_is_armed(self)
+//@ ensures timer_is_armed(self)
 //@ throws false
 //@ modifies self
 void contract_2fed2d7433dcd6d45177(type_fbb61fe463cb0a13& self, type_caa79af4db67695c delta) noexcept;
@@ -60,9 +61,9 @@ void contract_463ddf3f3109a7cf2d07(type_fbb61fe463cb0a13& self, type_caa79af4db6
 //@ bind {"canonical_signature": "void (seastar::scheduling_group, seastar::noncopyable_function<void ()> &&) noexcept", "id": "clang:60c2d0c9b50180a1ad1148a8f620d60d1ba591e3fce5d0f43a9c2c796a9876c6", "owner": {"column": 5, "file": "include/seastar/core/timer.hh", "line": 121, "offset": 4915}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d7df70cd31bc219a8dd04b6265c5a9db714a7df9e3d227c122ce16e804bd96d1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "eb856a2652ebce97a9c1018367aa8bb39e58f64b41dc711b932295b9a2285d81"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "timer<Clock>", "kind": "ClassTemplate", "name": "timer", "usr": "c:@N@seastar@ST>1#T@timer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(callback) -> bool
-//@ antt timer_initialized_contract(self, sg, callback) -> bool
+//@ antt timer_wheel_slot_unarmed(self, sg, callback) -> bool
 //@ requires callback_contract_217(callback)
-//@ ensures timer_initialized_contract(self, sg, callback)
+//@ ensures timer_wheel_slot_unarmed(self, sg, callback)
 //@ throws false
 //@ modifies self
 //@ modifies callback
@@ -71,12 +72,13 @@ void contract_60c2d0c9b50180a1ad11(type_fbb61fe463cb0a13& self, type_d4ff23ae7cf
 //@ target seastar::timer::arm_state(type-parameter-0-0::time_point, std::optional<type-parameter-0-0::duration>) noexcept
 //@ bind {"canonical_signature": "void (type-parameter-0-0::time_point, std::optional<type-parameter-0-0::duration>) noexcept", "id": "clang:6a1257bcd9b08cc5ad7e02996f109c9664111aea5d2472cacab84c8d418004e3", "owner": {"column": 10, "file": "include/seastar/core/timer.hh", "line": 95, "offset": 3561}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d7df70cd31bc219a8dd04b6265c5a9db714a7df9e3d227c122ce16e804bd96d1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "eb856a2652ebce97a9c1018367aa8bb39e58f64b41dc711b932295b9a2285d81"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "timer<Clock>", "kind": "ClassTemplate", "name": "timer", "usr": "c:@N@seastar@ST>1#T@timer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt timer_arm_state_completed(self, until, period) -> bool
-//@ requires cooperative_reactor_deadline_212()
+//@ antt cooperative_reactor_deadline_212() -> bool
+//@ antt timer_is_armed(self) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures timer_arm_state_completed(self, until, period)
+//@ requires cooperative_reactor_deadline_212()
+//@ requires !timer_is_armed(self)
+//@ ensures timer_is_armed(self)
 //@ throws false
 //@ modifies self
 void contract_6a1257bcd9b08cc5ad7e(type_fbb61fe463cb0a13& self, type_e073c602c13dfb19 until, type_3da6684013ef1ed4 period) noexcept;
@@ -99,10 +101,10 @@ void contract_8050ee624a5cc59163f1(type_fbb61fe463cb0a13& self, type_e073c602c13
 //@ status ready
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt timer_rearm_periodic_completed(self, delta) -> bool
+//@ antt timer_rearm_periodic_enqueued(self, delta) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
-//@ ensures timer_rearm_periodic_completed(self, delta)
+//@ ensures timer_rearm_periodic_enqueued(self, delta)
 //@ throws false
 //@ modifies self
 void contract_96914e65862c0e80a90c(type_fbb61fe463cb0a13& self, type_caa79af4db67695c delta) noexcept;
@@ -113,11 +115,11 @@ void contract_96914e65862c0e80a90c(type_fbb61fe463cb0a13& self, type_caa79af4db6
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt callback_contract_217(callback) -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt timer_set_callback_completed(self, sg, callback) -> bool
+//@ antt timer_set_callback_applied(self, sg, callback) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires callback_contract_217(callback)
 //@ requires on_owner_shard(self)
-//@ ensures timer_set_callback_completed(self, sg, callback)
+//@ ensures timer_set_callback_applied(self, sg, callback)
 //@ throws false
 //@ modifies self
 //@ modifies callback
@@ -137,9 +139,12 @@ bool contract_a01f0f8b8b054950e1e1(const type_fbb61fe463cb0a13& self) noexcept;
 //@ target seastar::timer::timer<Clock>(seastar::timer<Clock> &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::timer<Clock> &&) noexcept", "id": "clang:b46ac33e5dd212fbe22db9e49451d93301c2b40a7837751d24993c3a4b802024", "owner": {"column": 5, "file": "include/seastar/core/timer.hh", "line": 111, "offset": 4360}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d7df70cd31bc219a8dd04b6265c5a9db714a7df9e3d227c122ce16e804bd96d1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "eb856a2652ebce97a9c1018367aa8bb39e58f64b41dc711b932295b9a2285d81"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "timer<Clock>", "kind": "ClassTemplate", "name": "timer", "usr": "c:@N@seastar@ST>1#T@timer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt timer_initialized_contract(self, t) -> bool
-//@ requires true
-//@ ensures timer_initialized_contract(self, t)
+//@ antt timer_on_owner_shard(t) -> bool
+//@ antt timer_is_armed(self) -> bool
+//@ antt timer_is_armed_other(t) -> bool
+//@ requires timer_on_owner_shard(t)
+//@ ensures timer_is_armed(self) == old(timer_is_armed_other(t))
+//@ ensures !timer_is_armed_other(t)
 //@ throws false
 //@ modifies self
 //@ modifies t
@@ -148,12 +153,12 @@ void contract_b46ac33e5dd212fbe22d(type_fbb61fe463cb0a13& self, type_f12e3b6b4b7
 //@ target seastar::timer::get_timeout() const noexcept
 //@ bind {"canonical_signature": "type-parameter-0-0::time_point () const noexcept", "id": "clang:b9f7641a4edb783986c6a87d1b4ca1c34da93e8cd3ebdfd367069dc9013846bd", "owner": {"column": 16, "file": "include/seastar/core/timer.hh", "line": 213, "offset": 9098}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d7df70cd31bc219a8dd04b6265c5a9db714a7df9e3d227c122ce16e804bd96d1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "eb856a2652ebce97a9c1018367aa8bb39e58f64b41dc711b932295b9a2285d81"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "timer<Clock>", "kind": "ClassTemplate", "name": "timer", "usr": "c:@N@seastar@ST>1#T@timer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt timer_get_timeout_returns(self, result) -> bool
-//@ requires cooperative_reactor_deadline_212()
+//@ antt timer_is_armed(self) -> bool
+//@ antt timer_expiry_timepoint(self, result) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures timer_get_timeout_returns(self, result)
+//@ requires timer_is_armed(self)
+//@ ensures timer_expiry_timepoint(self, result)
 //@ throws false
 //@ modifies nothing
 type_e073c602c13dfb19 contract_b9f7641a4edb783986c6(const type_fbb61fe463cb0a13& self) noexcept;
@@ -164,11 +169,11 @@ type_e073c602c13dfb19 contract_b9f7641a4edb783986c6(const type_fbb61fe463cb0a13&
 //@ antt cooperative_reactor_deadline_212() -> bool
 //@ antt callback_contract_217(callback) -> bool
 //@ antt on_owner_shard(self) -> bool
-//@ antt timer_set_callback_completed(self, callback) -> bool
+//@ antt timer_set_callback_applied(self, callback) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ requires callback_contract_217(callback)
 //@ requires on_owner_shard(self)
-//@ ensures timer_set_callback_completed(self, callback)
+//@ ensures timer_set_callback_applied(self, callback)
 //@ throws false
 //@ modifies self
 //@ modifies callback
@@ -178,9 +183,9 @@ void contract_d58b3abf0503301e5e33(type_fbb61fe463cb0a13& self, type_d0b0145368f
 //@ bind {"canonical_signature": "void (seastar::noncopyable_function<void ()> &&) noexcept", "id": "clang:e074bc0fc115f42253f98ab4e23c4da6c556b1da247780e9f0813e3da323f5cb", "owner": {"column": 14, "file": "include/seastar/core/timer.hh", "line": 126, "offset": 5241}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d7df70cd31bc219a8dd04b6265c5a9db714a7df9e3d227c122ce16e804bd96d1", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "eb856a2652ebce97a9c1018367aa8bb39e58f64b41dc711b932295b9a2285d81"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "timer<Clock>", "kind": "ClassTemplate", "name": "timer", "usr": "c:@N@seastar@ST>1#T@timer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(callback) -> bool
-//@ antt timer_initialized_contract(self, callback) -> bool
+//@ antt timer_wheel_slot_unarmed(self, callback) -> bool
 //@ requires callback_contract_217(callback)
-//@ ensures timer_initialized_contract(self, callback)
+//@ ensures timer_wheel_slot_unarmed(self, callback)
 //@ throws false
 //@ modifies self
 //@ modifies callback

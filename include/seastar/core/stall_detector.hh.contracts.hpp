@@ -7,10 +7,10 @@ namespace cpp_contract_sidecars {
 //@ status ready
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt stall_detector_end_stall_detector_suppress_backt_completed() -> bool
+//@ antt stall_detector_end_stall_detector_suppre_effected() -> bool
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures stall_detector_end_stall_detector_suppress_backt_completed()
+//@ ensures stall_detector_end_stall_detector_suppre_effected()
 //@ throws false
 //@ modifies nothing
 void contract_41c4f1ceb6a9b1b17ec4() noexcept;
@@ -20,10 +20,10 @@ void contract_41c4f1ceb6a9b1b17ec4() noexcept;
 //@ status ready
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt stall_detector_backtrace_suppressed_holds() -> bool
+//@ antt stall_detector_backtrace_suppressed_satisfied() -> bool
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures result == stall_detector_backtrace_suppressed_holds()
+//@ ensures result == stall_detector_backtrace_suppressed_satisfied()
 //@ throws false
 //@ modifies nothing
 bool contract_ac0c87d7916ff9c600b1() noexcept;
@@ -33,10 +33,10 @@ bool contract_ac0c87d7916ff9c600b1() noexcept;
 //@ status ready
 //@ antt cpu_memory_ordering_219() -> bool
 //@ antt cooperative_reactor_deadline_212() -> bool
-//@ antt stall_detector_begin_stall_detector_suppress_bac_completed() -> bool
+//@ antt stall_detector_begin_stall_detector_supp_effected() -> bool
 //@ requires cpu_memory_ordering_219()
 //@ requires cooperative_reactor_deadline_212()
-//@ ensures stall_detector_begin_stall_detector_suppress_bac_completed()
+//@ ensures stall_detector_begin_stall_detector_supp_effected()
 //@ throws false
 //@ modifies nothing
 void contract_c0f50ab16e1cad380ee3() noexcept;

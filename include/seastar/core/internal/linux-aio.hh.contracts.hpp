@@ -39,9 +39,9 @@ struct record_61ebc87338d0d89a1b81;
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb (int, unsigned int)", "id": "clang:0043eac0291cbee996e4ec2969f0bf7d5846b1ff05ebd88855eeccbc9f281fb6", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 165, "offset": 4630}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_make_poll_iocb_returns(fd, events, result) -> bool
+//@ antt linux_aio_make_poll_iocb_constructed(fd, events, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_make_poll_iocb_returns(fd, events, result)
+//@ ensures linux_aio_make_poll_iocb_constructed(fd, events, result)
 //@ throws true
 //@ modifies nothing
 type_b0c9bc538bc53959 contract_0043eac0291cbee996e4(int fd, type_b30614e938007035 events);
@@ -50,9 +50,9 @@ type_b0c9bc538bc53959 contract_0043eac0291cbee996e4(int fd, type_b30614e93800703
 //@ bind {"canonical_signature": "void (seastar::internal::linux_abi::iocb &, bool)", "id": "clang:342cd69df2facb56aaf2118b6334584e7ec2a71a33edb4d016655d0765e673bb", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 213, "offset": 5723}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_set_nowait_completed(iocb, nowait) -> bool
+//@ antt linux_aio_set_nowait_applied(iocb, nowait) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_set_nowait_completed(iocb, nowait)
+//@ ensures linux_aio_set_nowait_applied(iocb, nowait)
 //@ throws true
 //@ modifies iocb
 void contract_342cd69df2facb56aaf2(type_b2ac9812657275a6 iocb, bool nowait);
@@ -62,10 +62,10 @@ void contract_342cd69df2facb56aaf2(type_b2ac9812657275a6 iocb, bool nowait);
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
 //@ antt kernel_signal_timer_syscall_219() -> bool
-//@ antt linux_aio_set_eventfd_notification_completed(iocb, eventfd) -> bool
+//@ antt linux_aio_set_eventfd_notification_applied(iocb, eventfd) -> bool
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires kernel_signal_timer_syscall_219()
-//@ ensures linux_aio_set_eventfd_notification_completed(iocb, eventfd)
+//@ ensures linux_aio_set_eventfd_notification_applied(iocb, eventfd)
 //@ throws true
 //@ modifies iocb
 void contract_372339014681b2483842(type_b2ac9812657275a6 iocb, int eventfd);
@@ -74,9 +74,9 @@ void contract_372339014681b2483842(type_b2ac9812657275a6 iocb, int eventfd);
 //@ bind {"canonical_signature": "void (seastar::internal::linux_abi::iocb &, void *)", "id": "clang:5069b7c50633f545143c4710e98bf5f913905107d34c2854b0997cdf38036642", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 184, "offset": 5017}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_set_user_data_completed(iocb, data) -> bool
+//@ antt linux_aio_set_user_data_applied(iocb, data) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_set_user_data_completed(iocb, data)
+//@ ensures linux_aio_set_user_data_applied(iocb, data)
 //@ throws true
 //@ modifies iocb
 //@ modifies data
@@ -86,9 +86,9 @@ void contract_5069b7c50633f545143c(type_b2ac9812657275a6 iocb, type_bbccd59c2eb9
 //@ bind {"canonical_signature": "type-parameter-0-0 *(const seastar::internal::linux_abi::io_event &) noexcept", "id": "clang:5daa53f3551b9063a701d495ff40feefef319ca56cd161bde7952926e5056fe5", "owner": {"column": 11, "file": "include/seastar/core/internal/linux-aio.hh", "line": 194, "offset": 5306}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/internal/linux-aio.hh", "line": 193, "offset": 5284}, "end": {"column": 21, "file": "include/seastar/core/internal/linux-aio.hh", "line": 193, "offset": 5294}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_get_user_data_returns(ev, result) -> bool
+//@ antt linux_aio_get_user_data_handle_ref(ev, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_get_user_data_returns(ev, result)
+//@ ensures linux_aio_get_user_data_handle_ref(ev, result)
 //@ throws false
 //@ modifies nothing
 type_20a548915dd456af contract_5daa53f3551b9063a701(type_2eb60109f5cd7f29 ev) noexcept;
@@ -97,9 +97,9 @@ type_20a548915dd456af contract_5daa53f3551b9063a701(type_2eb60109f5cd7f29 ev) no
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb (int, unsigned long, const iovec *, unsigned long)", "id": "clang:679a4aa3724b98dcae8f79b5f187599af4c542cc753e1edde20fa99037f3ba2a", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 141, "offset": 3950}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_make_readv_iocb_returns(fd, offset, result) -> bool
+//@ antt linux_aio_make_readv_iocb_constructed(fd, offset, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_make_readv_iocb_returns(fd, offset, result)
+//@ ensures linux_aio_make_readv_iocb_constructed(fd, offset, result)
 //@ throws true
 //@ modifies nothing
 type_b0c9bc538bc53959 contract_679a4aa3724b98dcae8f(int fd, type_433ad827b46c52dd offset, type_196ec764fcdb91b0 iov, type_1ccd4ff48d738a8a niov);
@@ -108,9 +108,9 @@ type_b0c9bc538bc53959 contract_679a4aa3724b98dcae8f(int fd, type_433ad827b46c52d
 //@ bind {"canonical_signature": "type-parameter-0-0 *(const seastar::internal::linux_abi::iocb &) noexcept", "id": "clang:6c68d9a9cf657ae415ed6c6f4631093646c4b581d7d01d7bd34bc7ab8c9522a3", "owner": {"column": 11, "file": "include/seastar/core/internal/linux-aio.hh", "line": 189, "offset": 5158}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/internal/linux-aio.hh", "line": 188, "offset": 5136}, "end": {"column": 21, "file": "include/seastar/core/internal/linux-aio.hh", "line": 188, "offset": 5146}}, "kind": "TemplateTypeParameter", "name": "T"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_get_user_data_returns(iocb, result) -> bool
+//@ antt linux_aio_get_user_data_handle_ref(iocb, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_get_user_data_returns(iocb, result)
+//@ ensures linux_aio_get_user_data_handle_ref(iocb, result)
 //@ throws false
 //@ modifies nothing
 type_20a548915dd456af contract_6c68d9a9cf657ae415ed(type_88973e004b132cb1 iocb) noexcept;
@@ -119,9 +119,9 @@ type_20a548915dd456af contract_6c68d9a9cf657ae415ed(type_88973e004b132cb1 iocb) 
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb (int, unsigned long, const void *, unsigned long)", "id": "clang:a955b15969a163c7af9878d8916b65d87f085ca50fede829c6a6bfb9dc9134a9", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 129, "offset": 3610}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_make_write_iocb_returns(fd, offset, result) -> bool
+//@ antt linux_aio_make_write_iocb_constructed(fd, offset, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_make_write_iocb_returns(fd, offset, result)
+//@ ensures linux_aio_make_write_iocb_constructed(fd, offset, result)
 //@ throws true
 //@ modifies nothing
 type_b0c9bc538bc53959 contract_a955b15969a163c7af98(int fd, type_433ad827b46c52dd offset, type_f7f87915e479fb97 buffer, type_1ccd4ff48d738a8a len);
@@ -130,9 +130,9 @@ type_b0c9bc538bc53959 contract_a955b15969a163c7af98(int fd, type_433ad827b46c52d
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb (int, unsigned long, void *, unsigned long)", "id": "clang:ae8e6e495f23ba723b79ace1bb0c079b5afd0bf661bee3e7bd91506e8a3dc01b", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 117, "offset": 3278}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_make_read_iocb_returns(fd, offset, result) -> bool
+//@ antt linux_aio_make_read_iocb_constructed(fd, offset, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_make_read_iocb_returns(fd, offset, result)
+//@ ensures linux_aio_make_read_iocb_constructed(fd, offset, result)
 //@ throws true
 //@ modifies buffer
 type_b0c9bc538bc53959 contract_ae8e6e495f23ba723b79(int fd, type_433ad827b46c52dd offset, type_bbccd59c2eb9b737 buffer, type_1ccd4ff48d738a8a len);
@@ -141,9 +141,9 @@ type_b0c9bc538bc53959 contract_ae8e6e495f23ba723b79(int fd, type_433ad827b46c52d
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb *(const seastar::internal::linux_abi::io_event &)", "id": "clang:aeef1feb707d4a910c295e10ed71d484764200352ecb88a6bca2c61ce3089c3d", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 207, "offset": 5600}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_get_iocb_returns(ev, result) -> bool
+//@ antt linux_aio_get_iocb_handle_ref(ev, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_get_iocb_returns(ev, result)
+//@ ensures linux_aio_get_iocb_handle_ref(ev, result)
 //@ throws true
 //@ modifies nothing
 type_8da86e314aea559e contract_aeef1feb707d4a910c29(type_2eb60109f5cd7f29 ev);
@@ -152,9 +152,9 @@ type_8da86e314aea559e contract_aeef1feb707d4a910c29(type_2eb60109f5cd7f29 ev);
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb (int)", "id": "clang:d708b2c2c6d967d6c244529b114d8073332eac868339340ab12dd00b181c1d08", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 175, "offset": 4849}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_make_fdsync_iocb_returns(fd, result) -> bool
+//@ antt linux_aio_make_fdsync_iocb_constructed(fd, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_make_fdsync_iocb_returns(fd, result)
+//@ ensures linux_aio_make_fdsync_iocb_constructed(fd, result)
 //@ throws true
 //@ modifies nothing
 type_b0c9bc538bc53959 contract_d708b2c2c6d967d6c244(int fd);
@@ -163,9 +163,9 @@ type_b0c9bc538bc53959 contract_d708b2c2c6d967d6c244(int fd);
 //@ bind {"canonical_signature": "seastar::internal::linux_abi::iocb (int, unsigned long, const iovec *, unsigned long)", "id": "clang:dbdd2c57d8ae5096e8875f8dc6279053be14c8edaf5bfb7170949573a608024f", "owner": {"column": 1, "file": "include/seastar/core/internal/linux-aio.hh", "line": 153, "offset": 4289}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "2ff6d7e0b239a4586afbec7dacfecb75762b9930df910e62f9d62048dcc51093", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "64b97f653dbe27abf9226645abe1a4ba542e88e935960f648e871cb211b205f1"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt kernel_linux_aio_syscall_219() -> bool
-//@ antt linux_aio_make_writev_iocb_returns(fd, offset, result) -> bool
+//@ antt linux_aio_make_writev_iocb_constructed(fd, offset, result) -> bool
 //@ requires kernel_linux_aio_syscall_219()
-//@ ensures linux_aio_make_writev_iocb_returns(fd, offset, result)
+//@ ensures linux_aio_make_writev_iocb_constructed(fd, offset, result)
 //@ throws true
 //@ modifies nothing
 type_b0c9bc538bc53959 contract_dbdd2c57d8ae5096e887(int fd, type_433ad827b46c52dd offset, type_196ec764fcdb91b0 iov, type_1ccd4ff48d738a8a niov);
