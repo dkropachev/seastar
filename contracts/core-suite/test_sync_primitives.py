@@ -25,6 +25,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -320,11 +321,10 @@ class SemaphoreUnitsModel:
     def return_units(self, units: int) -> int:
         if units > self._n:
             raise ValueError("Cannot take more units than those protected by the semaphore")
-        if units > 0 and self._sem is None:
-            raise SyncContractViolation("returning units without bound semaphore")
+        if self._sem is None:
+            raise SyncContractViolation("returning units without bound semaphore dereferences null _sem")
         self._n -= units
-        if units > 0 and self._sem is not None:
-            self._sem.signal(units)
+        self._sem.signal(units)
         return self._n
 
     def return_all(self) -> None:
@@ -530,6 +530,52 @@ class SyncSidecarCompletenessTests(unittest.TestCase):
             )
         )
 
+    def test_all_referenced_clang_ids_resolve_to_real_sidecar_bindings(self):
+        real_ids: set[str] = set()
+        for sc_rel, _, _ in SYNC_SIDECARS:
+            for blk in blocks(SOURCE_ROOT / sc_rel):
+                for ann in blk["annotations"]:
+                    if ann["text"].startswith("bind "):
+                        payload = json.loads(ann["text"][len("bind "):])
+                        real_ids.add(payload["id"])
+
+        referenced = set(re.findall(r"clang:[0-9a-f]{64}", Path(__file__).read_text(encoding="utf-8")))
+        self.assertGreaterEqual(len(referenced), 6)
+        missing = sorted(referenced - real_ids)
+        self.assertEqual(missing, [], f"test references unlinked/fabricated clang IDs: {missing}")
+
+        # Negative control: a fabricated zero-padded ID must NOT match any real sidecar binding.
+        fabricated = "clang:" + "0" * 64
+        self.assertNotIn(fabricated, real_ids)
+
+    def test_each_191_target_id_matches_its_specific_sidecar(self):
+        expected_pairs = (
+            ("include/seastar/core/semaphore.hh.contracts.hpp",
+             "clang:b1ecd659aa0034862bba9cf55b92d55906870fbbbf7e0729fe69ef7b615d1800"),
+            ("include/seastar/core/condition-variable.hh.contracts.hpp",
+             "clang:1318ebf93e69124fde5bcec281a87705646dd44ed798bb2e159544347dd0a4b7"),
+            ("include/seastar/core/gate.hh.contracts.hpp",
+             "clang:d4579bb223c58cabb079963d464acecd156a454ba9f5d88d1c13e721f44126de"),
+            ("include/seastar/core/gate.hh.contracts.hpp",
+             "clang:3d1564379bec0de0cc5786ac9fdcc39444a50d8524442d8b15d2363dac229ba3"),
+            ("include/seastar/core/semaphore.hh.contracts.hpp",
+             "clang:83b6a8f7e90e8624cf5e4551f313ac1872b294f7ae14cf35db9a41213a387595"),
+            ("include/seastar/core/gate.hh.contracts.hpp",
+             "clang:6655f7f1c26bf9cbac82af8cc2e15b892c88d9de3d2e73c2e099629b8d79f7e9"),
+            ("include/seastar/core/gate.hh.contracts.hpp",
+             "clang:e0ce83f85a42cc18b68e15aeb526d245efe12dbf08f0d3745e1946183d6f4793"),
+        )
+        ids_by_sidecar: dict[str, set[str]] = {}
+        for sc_rel, cid in expected_pairs:
+            if sc_rel not in ids_by_sidecar:
+                ids_by_sidecar[sc_rel] = {
+                    json.loads(ann["text"][len("bind "):])["id"]
+                    for blk in blocks(SOURCE_ROOT / sc_rel)
+                    for ann in blk["annotations"]
+                    if ann["text"].startswith("bind ")
+                }
+            self.assertIn(cid, ids_by_sidecar[sc_rel], f"{cid} missing from {sc_rel}")
+
 
 # ---------------------------------------------------------------------------
 # Suite 2: Positive & fail-closed negative controls on sync primitive safety
@@ -656,6 +702,9 @@ class SyncPrimitiveSafetyControlTests(unittest.TestCase):
         self.assertEqual((u.count(), u_sub.count()), (5, 0))
         with self.assertRaisesRegex(SyncContractViolation, "mismatched semaphores"):
             u.adopt(SemaphoreUnitsModel(sem_max, 1))
+        # Negative 5: return_units(0) on default-constructed unbound semaphore_units dereferences null _sem -> fails closed!
+        with self.assertRaisesRegex(SyncContractViolation, "without bound semaphore"):
+            SemaphoreUnitsModel().return_units(0)
         u.return_all()
         self.assertEqual(sem.available_units(), 0)
 
@@ -1115,7 +1164,7 @@ class SyncPrimitivesCpp191LifetimeIRTests(unittest.TestCase):
             "cv_wakeup_vcall", "src/core/condition-variable.cc", 61
         )
         vcontract = build_virtual_contract(
-            target_id="clang:1318ebf93e69124fde5b116180f3710000000000000000000000000000000000",
+            target_id="clang:1318ebf93e69124fde5bcec281a87705646dd44ed798bb2e159544347dd0a4b7",
             target_usr="c:@N@seastar@S@condition_variable@S@waiter@F@signal#",
             source=src,
             preconditions=["on_owner_shard(self)", "waiter_unlinked(self)"],
@@ -1162,7 +1211,7 @@ class SyncPrimitivesCpp191LifetimeIRTests(unittest.TestCase):
             ("seastar::try_with_gate", "include/seastar/core/gate.hh", 392,
              "clang:3d1564379bec0de0cc5786ac9fdcc39444a50d8524442d8b15d2363dac229ba3"),
             ("seastar::with_semaphore", "include/seastar/core/semaphore.hh", 779,
-             "clang:83b6a8f7e90e8624cf5e53953d8c4d97c1e6e8a67f4570d7ba8c76bc2620f24b"),
+             "clang:83b6a8f7e90e8624cf5e4551f313ac1872b294f7ae14cf35db9a41213a387595"),
         ):
             with self.subTest(combinator=cb_name):
                 nb, sb, lb, rb, _, cb_src = self._make_builder(cb_name, relpath, line)

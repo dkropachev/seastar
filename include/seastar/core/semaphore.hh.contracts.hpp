@@ -626,7 +626,9 @@ type_ffae53cce9faeb4a contract_83b6a8f7e90e8624cf5e(type_83459cd1bc486308 sem, t
 //@ antt same_units_result(result, self) -> bool
 //@ antt units_count(self) -> integer
 //@ antt other_units_count(o) -> integer
+//@ antt units_has_sem(self) -> bool
 //@ requires on_owner_shard(self)
+//@ requires same_units(self, o) || units_count(self) == 0 || units_has_sem(self)
 //@ ensures same_units_result(result, self)
 //@ ensures same_units(self, o) ==> units_count(self) == old(units_count(self))
 //@ ensures !same_units(self, o) ==> (units_count(self) == old(other_units_count(o)) && other_units_count(o) == 0)
@@ -715,7 +717,9 @@ type_57beb24ed10e6c79 contract_ae986612e36599270d30(type_0cce51095c4fd430& self)
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
 //@ antt units_count(self) -> integer
+//@ antt units_has_sem(self) -> bool
 //@ requires on_owner_shard(self)
+//@ requires units_count(self) == 0 || units_has_sem(self)
 //@ ensures units_count(self) == 0
 //@ throws false
 //@ modifies self
@@ -762,7 +766,7 @@ type_1ccd4ff48d738a8a contract_b3447f6bcb5d9d0c4f40() noexcept;
 //@ antt units_count(self) -> integer
 //@ antt units_has_sem(self) -> bool
 //@ requires on_owner_shard(self)
-//@ requires units == 0 || units > units_count(self) || units_has_sem(self)
+//@ requires units > units_count(self) || units_has_sem(self)
 //@ ensures units <= old(units_count(self))
 //@ ensures units_count(self) == old(units_count(self)) - units
 //@ ensures result == units_count(self)
