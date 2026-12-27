@@ -84,106 +84,236 @@ struct record_18046e30a2dc34a8f572;
 
 //@ target seastar::tmp_dir::~tmp_dir() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:04c6a5124a67ba8d8a0a35761f1949097d927f8526dcb76fd885ab243f5a6629", "owner": {"column": 10, "file": "src/util/tmp_file.cc", "line": 133, "offset": 4011}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt state_well_formed(self) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures state_well_formed(self)
+//@ throws false
+//@ modifies self
 void contract_04c6a5124a67ba8d8a0a(type_3b6fbd04ce70ccac& self) noexcept;
 
 //@ target seastar::set_default_tmpdir(std::filesystem::path)
 //@ bind {"canonical_signature": "void (std::filesystem::path)", "id": "clang:113afecd683cbf5f144956a9a2a90af54a4a114c1af595d4c6039929c85a0d17", "owner": {"column": 6, "file": "src/util/tmp_file.cc", "line": 72, "offset": 2232}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(path) -> bool
+//@ antt state_well_formed(path) -> bool
+//@ requires os_tmpfile_syscall_219(path)
+//@ ensures state_well_formed(path)
+//@ throws true
+//@ modifies nothing
 void contract_113afecd683cbf5f1449(type_fbf3814759ad43c1 path);
 
 //@ target seastar::tmp_dir::remove() noexcept
 //@ bind {"canonical_signature": "seastar::future<> () noexcept", "id": "clang:1904390ccf17b9d2e4ff9b29ec31100e2d5cec60c025f83639077fcdaadf7d08", "owner": {"column": 19, "file": "src/util/tmp_file.cc", "line": 151, "offset": 4562}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws false
+//@ modifies self
 type_985ccee9f848aaa0 contract_1904390ccf17b9d2e4ff(type_3b6fbd04ce70ccac& self) noexcept;
 
 //@ target seastar::tmp_file::tmp_file(seastar::tmp_file &&) noexcept
 //@ bind {"canonical_signature": "void (seastar::tmp_file &&) noexcept", "id": "clang:27d3529425915bdfa911bd07bcbdc6ad14b751273d6c0fafceb13e78c1809325", "owner": {"column": 11, "file": "src/util/tmp_file.cc", "line": 76, "offset": 2324}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt state_well_formed(self) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures state_well_formed(self)
+//@ throws false
+//@ modifies self
+//@ modifies x
 void contract_27d3529425915bdfa911(type_617ad0a4dc878bf3& self, type_790fdf5cd40e5308 x) noexcept;
 
 //@ target seastar::tmp_file::close() noexcept
 //@ bind {"canonical_signature": "seastar::future<> () noexcept", "id": "clang:44df6e1528351c6c5ae25e6c639dfe37e30813842c13e3b9d7ee1d1269536a14", "owner": {"column": 20, "file": "src/util/tmp_file.cc", "line": 106, "offset": 3222}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws false
+//@ modifies self
 type_985ccee9f848aaa0 contract_44df6e1528351c6c5ae2(type_617ad0a4dc878bf3& self) noexcept;
 
 //@ target seastar::make_tmp_dir(std::filesystem::path, seastar::file_permissions) noexcept
 //@ bind {"canonical_signature": "seastar::future<seastar::tmp_dir> (std::filesystem::path, seastar::file_permissions) noexcept", "id": "clang:533b80702e63daed55dd5817169a1b331605ed4e6385011c539341411341b3b1", "owner": {"column": 17, "file": "src/util/tmp_file.cc", "line": 158, "offset": 4725}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(path_template) -> bool
+//@ antt postcondition_holds(path_template, result) -> bool
+//@ requires os_tmpfile_syscall_219(path_template)
+//@ ensures postcondition_holds(path_template, result)
+//@ throws false
+//@ modifies nothing
 type_7941775f4e12c2ec contract_533b80702e63daed55dd(type_4a3d975f48aa5d24 path_template, type_0745599af0ba85b2 create_permissions) noexcept;
 
 //@ target seastar::make_tmp_file(std::filesystem::path, seastar::open_flags, seastar::file_open_options) noexcept
 //@ bind {"canonical_signature": "seastar::future<seastar::tmp_file> (std::filesystem::path, seastar::open_flags, seastar::file_open_options) noexcept", "id": "clang:6391040d41052609e858f8b313db79e0fcc646a0b00b424b8059543d4752e4ca", "owner": {"column": 1, "file": "src/util/tmp_file.cc", "line": 125, "offset": 3598}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(path_template) -> bool
+//@ antt postcondition_holds(path_template, result) -> bool
+//@ requires os_tmpfile_syscall_219(path_template)
+//@ ensures postcondition_holds(path_template, result)
+//@ throws false
+//@ modifies nothing
 type_5409bac951fd8451 contract_6391040d41052609e858(type_fbf3814759ad43c1 path_template, type_7c58b2f811625ce3 oflags, type_29f0399a6ef9d0b8 options) noexcept;
 
 //@ target seastar::make_tmp_file::(lambda at src/util/tmp_file.cc:126:32)::operator()::(lambda at src/util/tmp_file.cc:127:82)::operator()() const
 //@ bind {"canonical_signature": "seastar::future<seastar::tmp_file> () const", "id": "clang:7c7668203e98e3d922833128729245487209b6629a7a6cc80bb3338e9fe05a3c", "owner": {"column": 82, "file": "src/util/tmp_file.cc", "line": 127, "offset": 3910}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws true
+//@ modifies nothing
 type_21e3ba3441618349 contract_7c7668203e98e3d92283(const type_9779cba4fab4fc26& self);
 
 //@ target seastar::make_tmp_file::(lambda at src/util/tmp_file.cc:126:32)::operator()(seastar::tmp_file &)
 //@ bind {"canonical_signature": "seastar::future<seastar::tmp_file> (seastar::tmp_file &)", "id": "clang:7f3eecc35ec8d343d90f11297ba81144b3e2928c827df34cce740985a1d9d86f", "owner": {"column": 32, "file": "src/util/tmp_file.cc", "line": 126, "offset": 3724}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws true
+//@ modifies self
+//@ modifies t
 type_ae4c7f1e8e54caf9 contract_7f3eecc35ec8d343d90f(type_fce38057c296cc1a& self, type_12a4e49048887ee4 t);
 
 //@ target seastar::tmp_file::open::(lambda at src/util/tmp_file.cc:98:74)::operator()(seastar::file)
 //@ bind {"canonical_signature": "seastar::future<> (seastar::file)", "id": "clang:8ecd7f092f9c9f460493307139ca142ae1fbdc6b06fc20971185fad3f58fd99a", "owner": {"column": 74, "file": "src/util/tmp_file.cc", "line": 98, "offset": 3016}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt callback_contract_217(f) -> bool
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires callback_contract_217(f)
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws true
+//@ modifies self
 type_06ac888f7d20997f contract_8ecd7f092f9c9f460493(type_29c20374073833f6& self, type_3b9c358f36f0a31b f);
 
 //@ target seastar::tmp_dir::create(std::filesystem::path, seastar::file_permissions) noexcept
 //@ bind {"canonical_signature": "seastar::future<> (std::filesystem::path, seastar::file_permissions) noexcept", "id": "clang:9194b3953a9e6391e97c4cc6a1e51103cf34cc625a0423183c219c49930e9b63", "owner": {"column": 19, "file": "src/util/tmp_file.cc", "line": 137, "offset": 4078}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws false
+//@ modifies self
 type_985ccee9f848aaa0 contract_9194b3953a9e6391e97c(type_3b6fbd04ce70ccac& self, type_fbf3814759ad43c1 path_template, type_0745599af0ba85b2 create_permissions) noexcept;
 
 //@ target seastar::tmp_dir::create::(lambda at src/util/tmp_file.cc:145:68)::operator()()
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:b87c5948729965c19f9c38ad8ee0cac64e1f50f81dc7513fbda9d9e08ca95fb2", "owner": {"column": 68, "file": "src/util/tmp_file.cc", "line": 145, "offset": 4418}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws true
+//@ modifies self
 type_06ac888f7d20997f contract_b87c5948729965c19f9c(type_7fc5eaf9290f74f6& self);
 
 //@ target seastar::generate_tmp_name(const std::filesystem::path &)
 //@ bind {"canonical_signature": "std::filesystem::path (const std::filesystem::path &)", "id": "clang:c68171e9aa0e79934dd6789ab70f6bc69ee19ed48ac39f94d3e29dc3cd049140", "owner": {"column": 1, "file": "src/util/tmp_file.cc", "line": 38, "offset": 1108}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(path_template) -> bool
+//@ antt postcondition_holds(path_template, result) -> bool
+//@ requires os_tmpfile_syscall_219(path_template)
+//@ ensures postcondition_holds(path_template, result)
+//@ throws true
+//@ modifies nothing
 type_fbf3814759ad43c1 contract_c68171e9aa0e79934dd6(type_2ea73dd0f1c798ca path_template);
 
 //@ target seastar::tmp_file::~tmp_file() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:c711499dcf7bd2fd6d16621f6fb88b6939281ff6db916d5fe42d652922cca813", "owner": {"column": 11, "file": "src/util/tmp_file.cc", "line": 83, "offset": 2472}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt state_well_formed(self) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures state_well_formed(self)
+//@ throws false
+//@ modifies self
 void contract_c711499dcf7bd2fd6d16(type_617ad0a4dc878bf3& self) noexcept;
 
 //@ target seastar::tmp_file::close::(lambda at src/util/tmp_file.cc:110:31)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:cadade7e30ae934ac633afd89c1dacf6c0b97d72feefd6b5886f6fa512222723", "owner": {"column": 31, "file": "src/util/tmp_file.cc", "line": 110, "offset": 3337}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt state_well_formed(self) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures state_well_formed(self)
+//@ throws true
+//@ modifies nothing
 void contract_cadade7e30ae934ac633(const type_84a5960445bcbd1f& self);
 
 //@ target seastar::tmp_file::remove() noexcept
 //@ bind {"canonical_signature": "seastar::future<> () noexcept", "id": "clang:cbb94b666f2eacb785ce553394158cb06f79ba9f788e117e218137fbcd311e6b", "owner": {"column": 20, "file": "src/util/tmp_file.cc", "line": 115, "offset": 3402}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws false
+//@ modifies self
 type_985ccee9f848aaa0 contract_cbb94b666f2eacb785ce(type_617ad0a4dc878bf3& self) noexcept;
 
 //@ target seastar::tmp_file::remove::(lambda at src/util/tmp_file.cc:119:50)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:d39bef4c9a08c0617e46e37f04fa1c87143b1f44d827260720654c00480c075e", "owner": {"column": 50, "file": "src/util/tmp_file.cc", "line": 119, "offset": 3538}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt state_well_formed(self) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures state_well_formed(self)
+//@ throws true
+//@ modifies nothing
 void contract_d39bef4c9a08c0617e46(const type_526c205f7d4a6604& self);
 
 //@ target seastar::tmp_file::open(std::filesystem::path, seastar::open_flags, seastar::file_open_options) noexcept
 //@ bind {"canonical_signature": "seastar::future<> (std::filesystem::path, seastar::open_flags, seastar::file_open_options) noexcept", "id": "clang:dfd4dab701ad86c29a736857bbf825493c2638158694cbf9127847cb40332837", "owner": {"column": 20, "file": "src/util/tmp_file.cc", "line": 88, "offset": 2573}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws false
+//@ modifies self
 type_985ccee9f848aaa0 contract_dfd4dab701ad86c29a73(type_617ad0a4dc878bf3& self, type_fbf3814759ad43c1 path_template, type_7c58b2f811625ce3 oflags, type_29f0399a6ef9d0b8 options) noexcept;
 
 //@ target seastar::default_tmpdir()
 //@ bind {"canonical_signature": "const std::filesystem::path &()", "id": "clang:e5e49fabea7a2e3951a4357e2c62086860f7bc3196554bf4bc095ec87afde26a", "owner": {"column": 17, "file": "src/util/tmp_file.cc", "line": 64, "offset": 2032}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "0e763e91abd08b2750a174ae9f6682bbe7eff8cfb974162576e49bca70ac3063"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(result) -> bool
+//@ requires true
+//@ ensures os_tmpfile_syscall_219(result)
+//@ throws true
+//@ modifies nothing
 type_2ea73dd0f1c798ca contract_e5e49fabea7a2e3951a4();
 
 //@ target seastar::make_tmp_dir::(lambda at src/util/tmp_file.cc:159:31)::operator()::(lambda at src/util/tmp_file.cc:160:76)::operator()()
 //@ bind {"canonical_signature": "seastar::future<seastar::tmp_dir> ()", "id": "clang:f4943350da57b731d86494a21854f2cd989a854e6c14eeec9315e5e47563bebe", "owner": {"column": 76, "file": "src/util/tmp_file.cc", "line": 160, "offset": 5014}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws true
+//@ modifies self
 type_1788593cc4984e17 contract_f4943350da57b731d864(type_30b0c2227759bbb0& self);
 
 //@ target seastar::make_tmp_dir::(lambda at src/util/tmp_file.cc:159:31)::operator()(seastar::tmp_dir &)
 //@ bind {"canonical_signature": "seastar::future<seastar::tmp_dir> (seastar::tmp_dir &)", "id": "clang:fd22e19d273c5a7926b32586ef9ccb502e6d2890affba871f33726acf45af5aa", "owner": {"column": 31, "file": "src/util/tmp_file.cc", "line": 159, "offset": 4853}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "d4d518530f25c515e5dc2cf6d732b64329d60be26beba74aa422cc0c3127a640", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "9ee054af14edf3da45d5acb99e375267f93d5bd90a1533f3b8f72880e97699c2"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt os_tmpfile_syscall_219(self) -> bool
+//@ antt postcondition_holds(self, result) -> bool
+//@ requires os_tmpfile_syscall_219(self)
+//@ ensures postcondition_holds(self, result)
+//@ throws true
+//@ modifies self
+//@ modifies t
 type_26edbc335927107c contract_fd22e19d273c5a7926b3(type_0d7eaeff68586dcb& self, type_092a03454f45a59b t);
 }
