@@ -24,9 +24,16 @@ Non-negotiable invariants enforced fail-closed:
     (``progress.discharged_by_safety`` is always ``False``).
   - Cataloged ``#219`` boundaries can NEVER be silently dropped, weakened, or
     promoted to unconditional ``proved``.
+  - Every live sidecar target (both ``ready`` and ``pending``) is reconciled
+    against every examined profile; omitted live sidecar targets fail closed.
+  - All 6 declared Seastar profiles are always tracked with distinct,
+    slot-consistent configurations; partial-profile runs NEVER report
+    ``whole_project_complete=True`` or exit ``0``.
   - Any ``pending`` sidecar target, missing declared profile, unobserved
     in-scope source file, tampered/stale bundle, clean-vs-incremental
-    disagreement, or symlinked input fails closed with explicit exit codes:
+    disagreement, cross-profile configuration collision, or symlinked input
+    (including symlinked ancestor directories) fails closed with explicit exit
+    codes:
       0 -> complete gate passed (``conditional`` while ``#219`` boundaries are active)
       1 -> policy / completeness / proof / boundary failure
       2 -> tool / integrity / symlink / tampered-input error
@@ -50,6 +57,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONTRACTS_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_BOUNDARY_REGISTRY_REL = Path("contracts/boundaries/impossible-and-trusted.json")
+DEFAULT_CANONICAL_BOUNDARY_REGISTRY = REPO_ROOT / DEFAULT_BOUNDARY_REGISTRY_REL
 DEFAULT_INITIAL_BACKLOG_REL = Path("contracts/coverage/initial-backlog.json")
 DEFAULT_CONTEXTS_AUDIT_REL = Path("contracts/ci/contexts.json")
 DEFAULT_BOUNDARY_POLICY_PATH = CONTRACTS_DIR / "boundaries" / "policy.py"
@@ -62,6 +70,15 @@ DECLARED_PROFILES: tuple[str, ...] = (
     "c++26-debug",
     "c++26-release",
 )
+
+SEASTAR_PROFILE_SPECS: dict[str, tuple[str, str]] = {
+    "c++23-dev": ("c++23", "dev"),
+    "c++23-debug": ("c++23", "debug"),
+    "c++23-release": ("c++23", "release"),
+    "c++26-dev": ("c++26", "dev"),
+    "c++26-debug": ("c++26", "debug"),
+    "c++26-release": ("c++26", "release"),
+}
 
 INCLUDED_ROOTS: tuple[str, ...] = ("include", "src")
 EXCLUDED_PREFIXES: tuple[str, ...] = ("include/seastar/testing", "src/testing")
@@ -106,6 +123,54 @@ REQUIRED_SEASTAR_BOUNDARY_IDS: frozenset[str] = frozenset({
     "unexamined/optional-build-modes-and-features",
 })
 
+_REGISTRY_TOP_LEVEL_KEYS = frozenset({
+    "schema_version",
+    "kind",
+    "repository",
+    "scope",
+    "verdict_vocabulary",
+    "categories",
+    "entries",
+})
+
+_REGISTRY_ENTRY_KEYS = frozenset({
+    "id",
+    "category",
+    "title",
+    "boundary_kind",
+    "sources",
+    "target_patterns",
+    "rationale",
+    "strongest_achievable_guarantee",
+    "issues",
+    "required_assumptions",
+    "allowed_verdicts",
+    "forbidden_verdicts",
+    "progress_policy",
+})
+
+_REGISTRY_ASSUMPTION_KEYS = frozenset({
+    "id",
+    "category",
+    "description",
+    "discharge_path",
+})
+
+_REGISTRY_PROGRESS_POLICY_KEYS = frozenset({
+    "discharged_by_safety",
+    "requires_separate_progress_premises",
+    "note",
+})
+
+_ALLOWED_BOUNDARY_VERDICTS = frozenset({"conditional", "unsupported", "unexamined"})
+_BOUNDARY_KINDS = frozenset({
+    "external-trusted-component",
+    "impossible-unconditional-guarantee",
+    "unverified-toolchain",
+    "generated-code-boundary",
+    "unexamined-configuration-dimension",
+})
+
 ANNOTATION_STATUSES = frozenset({"ready", "pending"})
 
 EXIT_PASS = 0
@@ -114,6 +179,7 @@ EXIT_TOOL_OR_INTEGRITY_ERROR = 2
 
 _ANNOTATION_LINE_RE = re.compile(r"\s*//@(.*)")
 _HEX64_RE = re.compile(r"[0-9a-f]{64}")
+_STD_FLAG_RE = re.compile(r"^-std=(?:c|gnu)\+\+(23|26|20|17|14|11|2a|2b|2c)$", re.IGNORECASE)
 
 try:
     from cpp_contracts import coverage_gate as _TOOLKIT_COVERAGE_GATE
@@ -141,10 +207,69 @@ def _is_nonempty_str(value: Any) -> bool:
     return type(value) is str and bool(value.strip())
 
 
+def _is_hex64(value: Any) -> bool:
+    return type(value) is str and _HEX64_RE.fullmatch(value) is not None
+
+
+def _is_normalized_relpath(value: Any) -> bool:
+    if not _is_nonempty_str(value):
+        return False
+    if "\x00" in value or "\\" in value or value.startswith("/") or value.endswith("/"):
+        return False
+    path = Path(value)
+    if path.is_absolute() or ".." in path.parts or path.as_posix() != value:
+        return False
+    return True
+
+
+def _require_strict_int(value: Any, label: str, *, minimum: int | None = None) -> int:
+    if type(value) is not int:
+        raise SeastarCoverageGateError(f"{label} must be an integer, got {type(value).__name__}: {value!r}")
+    if minimum is not None and value < minimum:
+        raise SeastarCoverageGateError(f"{label} must be >= {minimum}, got {value!r}")
+    return value
+
+
+def _require_optional_bool(value: Any, label: str) -> bool | None:
+    if value is None:
+        return None
+    if type(value) is not bool:
+        raise SeastarCoverageGateError(f"{label} must be boolean or null, got {type(value).__name__}: {value!r}")
+    return value
+
+
+def _reject_symlink_ancestors(path: Path, label: str) -> None:
+    """Reject ``path`` if it or any ancestor directory component is a symlink."""
+    if path.is_absolute():
+        current = Path(path.anchor)
+        parts = path.parts[1:]
+    else:
+        cwd = Path.cwd()
+        current = Path(cwd.anchor)
+        for part in cwd.parts[1:]:
+            current = current / part
+            if current.is_symlink():
+                raise SeastarCoverageGateError(
+                    f"refusing symlinked ancestor in working directory for {label}: {current}"
+                )
+        parts = path.parts
+
+    for part in parts:
+        if part in ("", "."):
+            continue
+        if part == "..":
+            current = current.parent
+            continue
+        current = current / part
+        if current.is_symlink():
+            raise SeastarCoverageGateError(
+                f"refusing symlinked {label} or ancestor directory: {current}"
+            )
+
+
 def _reject_symlink_chain(root: Path, relative: Path, label: str) -> Path:
     """Verify ``root`` and every path segment under ``root`` down to ``relative`` are non-symlinks."""
-    if root.is_symlink():
-        raise SeastarCoverageGateError(f"refusing symlinked repository root: {root}")
+    _reject_symlink_ancestors(root, "repository root")
     current = root
     for part in relative.parts:
         if part in ("", "."):
@@ -165,35 +290,24 @@ def _load_regular_json(
     *,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Load a dict directly or from a non-symlink regular JSON file."""
+    """Load a dict directly or from a non-symlink regular JSON file (rejecting symlinked ancestors)."""
     if isinstance(source, dict):
         return source
     if not isinstance(source, (str, Path)):
         raise SeastarCoverageGateError(f"{label} must be a JSON object or file path")
     raw_path = Path(source)
-    if raw_path.is_symlink():
-        raise SeastarCoverageGateError(f"refusing symlinked {label}: {raw_path}")
-    if repo_root is not None:
-        resolved_root = Path(repo_root).resolve()
-        if not raw_path.is_absolute():
-            candidate = _reject_symlink_chain(Path(repo_root), raw_path, label)
-        else:
-            candidate = raw_path
+    if repo_root is not None and not raw_path.is_absolute():
+        candidate = _reject_symlink_chain(Path(repo_root), raw_path, label)
+    else:
+        _reject_symlink_ancestors(raw_path, label)
+        candidate = raw_path
+        if repo_root is not None:
             try:
                 rel = candidate.relative_to(Path(repo_root))
             except ValueError:
                 rel = None
             if rel is not None:
                 _reject_symlink_chain(Path(repo_root), rel, label)
-            else:
-                try:
-                    rel_resolved = candidate.relative_to(resolved_root)
-                except ValueError:
-                    rel_resolved = None
-                if rel_resolved is not None:
-                    _reject_symlink_chain(resolved_root, rel_resolved, label)
-    else:
-        candidate = raw_path
 
     if candidate.is_symlink():
         raise SeastarCoverageGateError(f"refusing symlinked {label}: {candidate}")
@@ -209,17 +323,16 @@ def _load_regular_json(
 
 
 def _write_atomic_text(path: Path | str, content: str) -> Path:
-    """Atomically write a report file, refusing symlink targets."""
-    if _TOOLKIT_COVERAGE_GATE is not None:
-        try:
-            return _TOOLKIT_COVERAGE_GATE.write_atomic_text(path, content)
-        except _TOOLKIT_COVERAGE_GATE.CoverageGateError as exc:
-            raise SeastarCoverageGateError(str(exc)) from exc
+    """Atomically write a report file, refusing symlink targets and symlinked ancestor directories."""
     target = Path(path)
-    if target.is_symlink():
-        raise SeastarCoverageGateError(f"refusing to write through symlink: {target}")
+    _reject_symlink_ancestors(target, "report output path")
     if target.exists() and target.is_dir():
         raise SeastarCoverageGateError(f"report output path is a directory: {target}")
+    if _TOOLKIT_COVERAGE_GATE is not None:
+        try:
+            return _TOOLKIT_COVERAGE_GATE.write_atomic_text(target, content)
+        except _TOOLKIT_COVERAGE_GATE.CoverageGateError as exc:
+            raise SeastarCoverageGateError(str(exc)) from exc
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.parent / f".{target.name}.tmp.{os.getpid()}"
     if tmp.is_symlink():
@@ -235,8 +348,9 @@ def _load_boundary_policy_module():
     if cached is not None:
         return cached
     policy_path = DEFAULT_BOUNDARY_POLICY_PATH
-    if policy_path.is_symlink() or not policy_path.is_file():
-        raise SeastarCoverageGateError(f"missing or symlinked boundary policy module: {policy_path}")
+    _reject_symlink_ancestors(policy_path, "boundary policy module")
+    if not policy_path.is_file():
+        raise SeastarCoverageGateError(f"missing boundary policy module: {policy_path}")
     spec = importlib.util.spec_from_file_location("seastar_boundary_policy", policy_path)
     if spec is None or spec.loader is None:
         raise SeastarCoverageGateError(f"failed to load boundary policy module: {policy_path}")
@@ -317,17 +431,21 @@ def collect_seastar_sidecar_inventory(
 ) -> dict[str, Any]:
     """Scan live ``include/`` and ``src/`` ``*.contracts.hpp`` sidecars fail-closed.
 
-    Rejects any symlinked directory, symlinked sidecar file, symlinked adjacent
-    source file, malformed ``//@ bind`` JSON, missing adjacent source file, or
-    illegal annotation status (e.g. conflating ``proved`` with annotation
-    readiness).
+    Rejects:
+      - symlinked ``repo_root``, directories, sidecar files, or adjacent sources,
+      - missing adjacent source files,
+      - orphan ``//@ status`` or ``//@ bind`` outside ``//@ target`` blocks
+        (including on ``//@ type`` blocks),
+      - missing or malformed ``//@ bind`` JSON on any target,
+      - ``owner.file`` traversal or mismatch against the adjacent source path,
+      - non-integer / boolean / non-positive ``owner.line``, and
+      - illegal annotation status (e.g. conflating ``proved`` with readiness).
 
     Reports exact ``ready``, ``pending``, and ``proved`` (always ``0``) counts
     and a per-subsystem breakdown.
     """
     raw_root = Path(repo_root)
-    if raw_root.is_symlink():
-        raise SeastarCoverageGateError(f"refusing symlinked repo_root: {raw_root}")
+    _reject_symlink_ancestors(raw_root, "repo_root")
     if not raw_root.is_dir():
         raise SeastarCoverageGateError(f"repo_root does not exist as a directory: {raw_root}")
     resolved_root = raw_root.resolve(strict=True)
@@ -426,11 +544,27 @@ def collect_seastar_sidecar_inventory(
                 anns.setdefault(key, []).append((value.strip(), ann["line"]))
 
             if "type" in anns and "target" not in anns:
+                if "status" in anns:
+                    raise SeastarCoverageGateError(
+                        f"sidecar {rel_posix}:{block['line']}: //@ status is forbidden on //@ type blocks"
+                    )
+                if "bind" in anns:
+                    raise SeastarCoverageGateError(
+                        f"sidecar {rel_posix}:{block['line']}: //@ bind is forbidden on //@ type blocks"
+                    )
                 type_block_count += 1
                 sub_row["type_blocks"] += 1
                 continue
 
             if "target" not in anns:
+                if "status" in anns:
+                    raise SeastarCoverageGateError(
+                        f"sidecar {rel_posix}:{block['line']}: orphan //@ status outside a //@ target block"
+                    )
+                if "bind" in anns:
+                    raise SeastarCoverageGateError(
+                        f"sidecar {rel_posix}:{block['line']}: orphan //@ bind outside a //@ target block"
+                    )
                 continue
 
             if len(anns["target"]) != 1:
@@ -453,52 +587,77 @@ def collect_seastar_sidecar_inventory(
                     f"{status_val!r} (must be 'ready' or 'pending'; proof outcomes are strictly separate)"
                 )
 
-            target_id = None
-            source_info: dict[str, Any] = {"file": orig_rel, "line": block["line"]}
+            bind_entries = anns.get("bind", [])
+            if len(bind_entries) != 1:
+                raise SeastarCoverageGateError(
+                    f"sidecar {rel_posix}:{block['line']} target {selector!r} requires exactly one //@ bind block"
+                )
+            try:
+                bind_payload = json.loads(bind_entries[0][0])
+            except json.JSONDecodeError as exc:
+                raise SeastarCoverageGateError(
+                    f"sidecar {rel_posix}:{block['line']} target {selector!r} has malformed //@ bind JSON: {exc}"
+                ) from exc
+            if not isinstance(bind_payload, dict) or not _is_nonempty_str(bind_payload.get("id")):
+                raise SeastarCoverageGateError(
+                    f"sidecar {rel_posix}:{block['line']} target {selector!r} //@ bind requires nonempty string 'id'"
+                )
+            target_id = bind_payload["id"]
+
+            owner = bind_payload.get("owner")
+            if not isinstance(owner, dict):
+                raise SeastarCoverageGateError(
+                    f"sidecar {rel_posix}:{block['line']} target {selector!r} //@ bind requires an 'owner' object"
+                )
+            owner_file = owner.get("file")
+            if not _is_normalized_relpath(owner_file):
+                raise SeastarCoverageGateError(
+                    f"sidecar {rel_posix}:{block['line']} target {selector!r} has invalid owner.file: {owner_file!r}"
+                )
+            if owner_file != orig_rel:
+                raise SeastarCoverageGateError(
+                    f"sidecar {rel_posix}:{block['line']} target {selector!r} owner.file {owner_file!r} "
+                    f"does not match adjacent source {orig_rel!r}"
+                )
+            if "line" in owner and owner["line"] is not None:
+                owner_line = _require_strict_int(
+                    owner["line"],
+                    f"sidecar {rel_posix}:{block['line']} owner.line",
+                    minimum=1,
+                )
+            else:
+                owner_line = block["line"]
+
+            source_info: dict[str, Any] = {
+                "file": owner_file,
+                "line": owner_line,
+            }
+            if "column" in owner and owner["column"] is not None:
+                source_info["column"] = _require_strict_int(
+                    owner["column"],
+                    f"sidecar {rel_posix}:{block['line']} owner.column",
+                    minimum=0,
+                )
+            if "offset" in owner and owner["offset"] is not None:
+                source_info["offset"] = _require_strict_int(
+                    owner["offset"],
+                    f"sidecar {rel_posix}:{block['line']} owner.offset",
+                    minimum=0,
+                )
+
             target_profiles: dict[str, dict[str, Any]] = {}
             source_fp = None
             dep_fp = None
-
-            if "bind" in anns:
-                if len(anns["bind"]) != 1:
-                    raise SeastarCoverageGateError(
-                        f"sidecar {rel_posix}:{block['line']} target {selector!r} has multiple //@ bind blocks"
-                    )
-                try:
-                    bind_payload = json.loads(anns["bind"][0][0])
-                except json.JSONDecodeError as exc:
-                    raise SeastarCoverageGateError(
-                        f"sidecar {rel_posix}:{block['line']} target {selector!r} has malformed //@ bind JSON: {exc}"
-                    ) from exc
-                if not isinstance(bind_payload, dict) or not _is_nonempty_str(bind_payload.get("id")):
-                    raise SeastarCoverageGateError(
-                        f"sidecar {rel_posix}:{block['line']} target {selector!r} //@ bind requires string 'id'"
-                    )
-                target_id = bind_payload["id"]
-                owner = bind_payload.get("owner")
-                if isinstance(owner, dict) and _is_nonempty_str(owner.get("file")):
-                    source_info = {
-                        "file": owner["file"],
-                        "line": int(owner.get("line") or block["line"]),
-                    }
-                    if "column" in owner:
-                        source_info["column"] = owner["column"]
-                    if "offset" in owner:
-                        source_info["offset"] = owner["offset"]
-                raw_profiles = bind_payload.get("profiles")
-                if isinstance(raw_profiles, dict):
-                    for pid, pmeta in raw_profiles.items():
-                        if _is_nonempty_str(pid) and isinstance(pmeta, dict):
-                            target_profiles[pid] = pmeta
-                            bound_profiles.add(pid)
-                    if target_profiles:
-                        first_meta = target_profiles[sorted(target_profiles)[0]]
-                        source_fp = first_meta.get("source_fingerprint")
-                        dep_fp = first_meta.get("dependency_fingerprint")
-            else:
-                target_id = "sidecar:" + _canonical_digest(
-                    {"file": orig_rel, "selector": selector, "line": block["line"]}
-                )
+            raw_profiles = bind_payload.get("profiles")
+            if isinstance(raw_profiles, dict):
+                for pid, pmeta in raw_profiles.items():
+                    if _is_nonempty_str(pid) and isinstance(pmeta, dict):
+                        target_profiles[pid] = pmeta
+                        bound_profiles.add(pid)
+                if target_profiles:
+                    first_meta = target_profiles[sorted(target_profiles)[0]]
+                    source_fp = first_meta.get("source_fingerprint")
+                    dep_fp = first_meta.get("dependency_fingerprint")
 
             file_target_count += 1
             sub_row["total_targets"] += 1
@@ -513,7 +672,7 @@ def collect_seastar_sidecar_inventory(
                     "source_file": orig_rel,
                     "target": selector,
                     "target_id": target_id,
-                    "line": block["line"],
+                    "line": owner_line,
                     "subsystem": subsystem,
                 })
 
@@ -558,6 +717,203 @@ def collect_seastar_sidecar_inventory(
     }
 
 
+def _validate_registry_structure_strict(loaded: dict[str, Any]) -> None:
+    """Strictly validate boundary registry schema and reject unexpected/weakening keys regardless of ``validate_paths``."""
+    if set(loaded.keys()) != _REGISTRY_TOP_LEVEL_KEYS:
+        missing = sorted(_REGISTRY_TOP_LEVEL_KEYS - set(loaded.keys()))
+        extra = sorted(set(loaded.keys()) - _REGISTRY_TOP_LEVEL_KEYS)
+        raise SeastarCoverageGateError(
+            f"boundary registry has unexpected top-level keys (missing={missing}, extra={extra})"
+        )
+    if _require_strict_int(loaded.get("schema_version"), "boundary_registry.schema_version") != 1:
+        raise SeastarCoverageGateError("boundary registry schema_version must be integer 1")
+    if loaded.get("kind") != "seastar-boundary-registry":
+        raise SeastarCoverageGateError(f"boundary registry kind must be 'seastar-boundary-registry', got {loaded.get('kind')!r}")
+
+    entries = loaded.get("entries")
+    if not isinstance(entries, list) or not entries:
+        raise SeastarCoverageGateError("boundary registry requires a nonempty entries list")
+
+    seen_ids: set[str] = set()
+    for idx, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise SeastarCoverageGateError(f"boundary registry entries[{idx}] must be an object")
+        eid = entry.get("id")
+        if not _is_nonempty_str(eid):
+            raise SeastarCoverageGateError(f"boundary registry entries[{idx}].id must be a nonempty string")
+        if eid in seen_ids:
+            raise SeastarCoverageGateError(f"duplicate boundary registry entry id: {eid!r}")
+        seen_ids.add(eid)
+
+        if set(entry.keys()) != _REGISTRY_ENTRY_KEYS:
+            missing = sorted(_REGISTRY_ENTRY_KEYS - set(entry.keys()))
+            extra = sorted(set(entry.keys()) - _REGISTRY_ENTRY_KEYS)
+            raise SeastarCoverageGateError(
+                f"boundary {eid!r} has invalid or weakening keys (missing={missing}, extra={extra})"
+            )
+
+        bkind = entry.get("boundary_kind")
+        if bkind not in _BOUNDARY_KINDS:
+            raise SeastarCoverageGateError(f"boundary {eid!r} has invalid boundary_kind: {bkind!r}")
+
+        sources = entry.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise SeastarCoverageGateError(f"boundary {eid!r} requires nonempty sources")
+        for s_idx, src in enumerate(sources):
+            if not isinstance(src, dict):
+                raise SeastarCoverageGateError(f"boundary {eid!r} sources[{s_idx}] must be an object")
+            gen = src.get("generated")
+            if type(gen) is not bool:
+                raise SeastarCoverageGateError(f"boundary {eid!r} sources[{s_idx}].generated must be bool")
+            expected_src_keys = (
+                {"path", "generated", "generator", "generator_source", "scope"}
+                if gen
+                else {"path", "generated", "scope"}
+            )
+            if set(src.keys()) != expected_src_keys:
+                raise SeastarCoverageGateError(
+                    f"boundary {eid!r} sources[{s_idx}] has invalid keys: {sorted(src.keys())}"
+                )
+            if not _is_normalized_relpath(src.get("path")):
+                raise SeastarCoverageGateError(
+                    f"boundary {eid!r} sources[{s_idx}].path must be normalized relative path: {src.get('path')!r}"
+                )
+
+        patterns = entry.get("target_patterns")
+        if not isinstance(patterns, list) or not patterns or not all(_is_nonempty_str(p) for p in patterns):
+            raise SeastarCoverageGateError(f"boundary {eid!r} requires nonempty target_patterns")
+
+        assumptions = entry.get("required_assumptions")
+        if not isinstance(assumptions, list) or not assumptions:
+            raise SeastarCoverageGateError(f"boundary {eid!r} requires nonempty required_assumptions")
+        for a_idx, a in enumerate(assumptions):
+            if not isinstance(a, dict) or set(a.keys()) != _REGISTRY_ASSUMPTION_KEYS:
+                raise SeastarCoverageGateError(
+                    f"boundary {eid!r} required_assumptions[{a_idx}] has invalid or weakening keys"
+                )
+            if not all(_is_nonempty_str(a.get(k)) for k in _REGISTRY_ASSUMPTION_KEYS):
+                raise SeastarCoverageGateError(
+                    f"boundary {eid!r} required_assumptions[{a_idx}] fields must be nonempty strings"
+                )
+
+        allowed = entry.get("allowed_verdicts")
+        forbidden = entry.get("forbidden_verdicts")
+        if (
+            not isinstance(allowed, list)
+            or not allowed
+            or len(set(allowed)) != len(allowed)
+            or not set(allowed) <= _ALLOWED_BOUNDARY_VERDICTS
+        ):
+            raise SeastarCoverageGateError(
+                f"boundary {eid!r} allowed_verdicts contains disallowed verdicts: {allowed!r}"
+            )
+        if "unexamined" in allowed and bkind != "unexamined-configuration-dimension":
+            raise SeastarCoverageGateError(f"boundary {eid!r} allows 'unexamined' on non-dimension boundary")
+        if not isinstance(forbidden, list) or "proved" not in forbidden:
+            raise SeastarCoverageGateError(f"boundary {eid!r} must explicitly forbid 'proved'")
+        if set(allowed) & set(forbidden):
+            raise SeastarCoverageGateError(f"boundary {eid!r} allowed_verdicts and forbidden_verdicts overlap")
+
+        pp = entry.get("progress_policy")
+        if not isinstance(pp, dict) or set(pp.keys()) != _REGISTRY_PROGRESS_POLICY_KEYS:
+            raise SeastarCoverageGateError(f"boundary {eid!r} progress_policy has invalid or weakening keys")
+        if pp.get("discharged_by_safety") is not False:
+            raise SeastarCoverageGateError(
+                f"boundary {eid!r} must set progress_policy.discharged_by_safety to exact false"
+            )
+        if type(pp.get("requires_separate_progress_premises")) is not bool:
+            raise SeastarCoverageGateError(
+                f"boundary {eid!r} progress_policy.requires_separate_progress_premises must be bool"
+            )
+        if not _is_nonempty_str(pp.get("note")):
+            raise SeastarCoverageGateError(f"boundary {eid!r} progress_policy.note must be nonempty")
+
+
+def _load_committed_canonical_registry() -> dict[str, Any]:
+    """Load Seastar's committed canonical ``contracts/boundaries/impossible-and-trusted.json``."""
+    return _load_regular_json(
+        DEFAULT_CANONICAL_BOUNDARY_REGISTRY,
+        "canonical boundary_registry",
+        repo_root=REPO_ROOT,
+    )
+
+
+def _enforce_canonical_boundary_entries(loaded: dict[str, Any]) -> None:
+    """Verify every canonical ``#219`` entry is retained without dropping or weakening any field."""
+    canonical = _load_committed_canonical_registry()
+    cand_by_id = {e["id"]: e for e in loaded["entries"]}
+    canon_by_id = {e["id"]: e for e in canonical["entries"]}
+
+    missing_ids = sorted((REQUIRED_SEASTAR_BOUNDARY_IDS | set(canon_by_id)) - set(cand_by_id))
+    if missing_ids:
+        raise SeastarCoverageGateError(
+            "Seastar #219 boundary registry dropped required canonical boundary entries: "
+            + ", ".join(missing_ids)
+        )
+
+    for eid, canon in sorted(canon_by_id.items()):
+        cand = cand_by_id[eid]
+        if cand["category"] != canon["category"]:
+            raise SeastarCoverageGateError(
+                f"canonical boundary {eid!r} weakened category: {cand['category']!r} != {canon['category']!r}"
+            )
+        if cand["boundary_kind"] != canon["boundary_kind"]:
+            raise SeastarCoverageGateError(
+                f"canonical boundary {eid!r} weakened boundary_kind: {cand['boundary_kind']!r} != {canon['boundary_kind']!r}"
+            )
+
+        cand_sources = {_canonical_digest(s) for s in cand["sources"]}
+        for c_src in canon["sources"]:
+            if _canonical_digest(c_src) not in cand_sources:
+                raise SeastarCoverageGateError(
+                    f"canonical boundary {eid!r} dropped or weakened source descriptor: {c_src['path']!r} "
+                    f"(scope={c_src['scope']!r})"
+                )
+
+        missing_patterns = sorted(set(canon["target_patterns"]) - set(cand["target_patterns"]))
+        if missing_patterns:
+            raise SeastarCoverageGateError(
+                f"canonical boundary {eid!r} dropped target_patterns: {missing_patterns}"
+            )
+
+        cand_assump_by_id = {a["id"]: a for a in cand["required_assumptions"]}
+        for c_assump in canon["required_assumptions"]:
+            aid = c_assump["id"]
+            reported_a = cand_assump_by_id.get(aid)
+            if reported_a is None:
+                raise SeastarCoverageGateError(
+                    f"canonical boundary {eid!r} dropped required_assumption: {aid!r}"
+                )
+            if reported_a["category"] != c_assump["category"]:
+                raise SeastarCoverageGateError(
+                    f"canonical boundary {eid!r} weakened assumption {aid!r} category: "
+                    f"{reported_a['category']!r} != {c_assump['category']!r}"
+                )
+
+        expanded_allowed = sorted(set(cand["allowed_verdicts"]) - set(canon["allowed_verdicts"]))
+        if expanded_allowed:
+            raise SeastarCoverageGateError(
+                f"canonical boundary {eid!r} weakened allowed_verdicts by adding: {expanded_allowed}"
+            )
+
+        missing_forbidden = sorted(set(canon["forbidden_verdicts"]) - set(cand["forbidden_verdicts"]))
+        if missing_forbidden:
+            raise SeastarCoverageGateError(
+                f"canonical boundary {eid!r} weakened forbidden_verdicts by dropping: {missing_forbidden}"
+            )
+
+        c_pp = canon["progress_policy"]
+        r_pp = cand["progress_policy"]
+        if r_pp["discharged_by_safety"] is not False:
+            raise SeastarCoverageGateError(
+                f"canonical boundary {eid!r} must keep progress_policy.discharged_by_safety=false"
+            )
+        if c_pp["requires_separate_progress_premises"] and not r_pp["requires_separate_progress_premises"]:
+            raise SeastarCoverageGateError(
+                f"canonical boundary {eid!r} weakened progress_policy.requires_separate_progress_premises to false"
+            )
+
+
 def load_seastar_boundary_registry(
     repo_root: Path | str = REPO_ROOT,
     registry: dict[str, Any] | Path | str | None = None,
@@ -567,13 +923,15 @@ def load_seastar_boundary_registry(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Load and fail-closed validate Seastar's ``#219`` boundary registry.
 
-    Validates against Seastar's ``contracts/boundaries/policy.py``, the
-    required canonical Seastar boundary IDs, and (when available)
-    ``cpp_contracts.coverage_gate.validate_boundary_registry``.
+    Validates strict schema/key discipline (rejecting unexpected/weakening keys
+    regardless of ``validate_paths``), Seastar's ``contracts/boundaries/policy.py``,
+    all canonical ``#219`` entries against the committed registry, and (when
+    available) ``cpp_contracts.coverage_gate.validate_boundary_registry``.
     """
     raw_root = Path(repo_root)
-    if raw_root.is_symlink() or not raw_root.is_dir():
-        raise SeastarCoverageGateError(f"invalid or symlinked repo_root: {raw_root}")
+    _reject_symlink_ancestors(raw_root, "repo_root")
+    if not raw_root.is_dir():
+        raise SeastarCoverageGateError(f"invalid repo_root: {raw_root}")
 
     if registry is None:
         reg_source: Any = raw_root / DEFAULT_BOUNDARY_REGISTRY_REL
@@ -581,6 +939,9 @@ def load_seastar_boundary_registry(
         reg_source = registry
 
     loaded = _load_regular_json(reg_source, "boundary_registry", repo_root=raw_root)
+
+    # Always enforce strict key/schema discipline (rejects weakening flags even with validate_paths=False)
+    _validate_registry_structure_strict(loaded)
 
     if validate_paths:
         policy = _load_boundary_policy_module()
@@ -604,37 +965,7 @@ def load_seastar_boundary_registry(
         toolkit_summary = None
 
     if require_canonical_entries:
-        entries = loaded.get("entries")
-        if not isinstance(entries, list):
-            raise SeastarCoverageGateError("boundary registry entries must be a list")
-        present_ids = {
-            e.get("id") for e in entries if isinstance(e, dict) and _is_nonempty_str(e.get("id"))
-        }
-        missing_ids = sorted(REQUIRED_SEASTAR_BOUNDARY_IDS - present_ids)
-        if missing_ids:
-            raise SeastarCoverageGateError(
-                "Seastar #219 boundary registry dropped required canonical boundary entries: "
-                + ", ".join(missing_ids)
-            )
-        for entry in entries:
-            if not isinstance(entry, dict):
-                raise SeastarCoverageGateError("boundary registry entry must be an object")
-            eid = entry.get("id")
-            allowed = entry.get("allowed_verdicts")
-            forbidden = entry.get("forbidden_verdicts")
-            pp = entry.get("progress_policy")
-            if not isinstance(allowed, list) or "proved" in allowed:
-                raise SeastarCoverageGateError(
-                    f"boundary {eid!r} cannot allow unconditional 'proved'"
-                )
-            if not isinstance(forbidden, list) or "proved" not in forbidden:
-                raise SeastarCoverageGateError(
-                    f"boundary {eid!r} must explicitly forbid 'proved'"
-                )
-            if not isinstance(pp, dict) or pp.get("discharged_by_safety") is not False:
-                raise SeastarCoverageGateError(
-                    f"boundary {eid!r} must set progress_policy.discharged_by_safety to exact false"
-                )
+        _enforce_canonical_boundary_entries(loaded)
 
     summary = {
         "kind": loaded.get("kind"),
@@ -715,17 +1046,19 @@ def load_seastar_backlog_summary(
 ) -> dict[str, Any] | None:
     """Load Seastar's ``contracts/coverage/initial-backlog.json`` metadata safely (rejecting symlinks)."""
     raw_root = Path(repo_root)
-    if raw_root.is_symlink() or not raw_root.is_dir():
-        raise SeastarCoverageGateError(f"invalid or symlinked repo_root: {raw_root}")
+    _reject_symlink_ancestors(raw_root, "repo_root")
+    if not raw_root.is_dir():
+        raise SeastarCoverageGateError(f"invalid repo_root: {raw_root}")
 
     path = Path(backlog_path) if backlog_path is not None else (raw_root / DEFAULT_INITIAL_BACKLOG_REL)
     if backlog_path is None and not path.exists() and not path.is_symlink():
         return None
 
     data = _load_regular_json(path, "initial_backlog", repo_root=raw_root)
-    if data.get("schema_version") != 1 or data.get("kind") != "annotation-baseline":
+    if _require_strict_int(data.get("schema_version"), "initial_backlog.schema_version") != 1 or data.get("kind") != "annotation-baseline":
         raise SeastarCoverageGateError("initial-backlog.json must be schema_version=1 kind='annotation-baseline'")
 
+    source_dirty = _require_optional_bool(data.get("source_dirty"), "initial_backlog.source_dirty")
     declared = list(data.get("declared_profiles") or ())
     if declared != list(DECLARED_PROFILES):
         raise SeastarCoverageGateError(
@@ -738,7 +1071,7 @@ def load_seastar_backlog_summary(
         "path": str(path),
         "baseline_fingerprint": data.get("baseline_fingerprint"),
         "source_revision": data.get("source_revision"),
-        "source_dirty": data.get("source_dirty"),
+        "source_dirty": source_dirty,
         "declared_profiles": declared,
         "examined_profiles": examined,
         "unexamined_profiles": unexamined,
@@ -771,21 +1104,219 @@ def _git_head_revision(repo_root: Path) -> str | None:
     return out if re.fullmatch(r"[0-9a-f]{40}", out) else None
 
 
+def _normalize_dialect(raw: str) -> str:
+    low = raw.strip().lower()
+    if low.startswith("gnu++"):
+        return "c++" + low[len("gnu++"):]
+    return low
+
+
+def _validate_single_profile_config(
+    pid: str,
+    cfg: dict[str, Any] | None,
+    cfg_fp: str | None,
+    *,
+    label: str,
+    require_config: bool,
+) -> str | None:
+    """Validate that a Seastar profile's configuration matches its declared slot."""
+    if cfg is not None and not isinstance(cfg, dict):
+        raise SeastarCoverageGateError(f"{label} ({pid}): configuration must be an object")
+    if cfg_fp is not None and not _is_hex64(cfg_fp):
+        raise SeastarCoverageGateError(f"{label} ({pid}): configuration_fingerprint must be hex64")
+
+    if cfg is not None:
+        computed_fp = _canonical_digest(cfg)
+        if cfg_fp is not None and cfg_fp != computed_fp:
+            raise SeastarCoverageGateError(
+                f"{label} ({pid}): configuration_fingerprint {cfg_fp!r} disagrees with configuration digest {computed_fp!r}"
+            )
+        effective_fp = computed_fp
+    else:
+        effective_fp = cfg_fp
+
+    if require_config and effective_fp is None:
+        raise SeastarCoverageGateError(
+            f"{label} ({pid}): checked Seastar profile must provide a configuration or configuration_fingerprint"
+        )
+
+    if pid not in SEASTAR_PROFILE_SPECS or cfg is None:
+        return effective_fp
+
+    exp_dialect, exp_mode = SEASTAR_PROFILE_SPECS[pid]
+    if not cfg:
+        raise SeastarCoverageGateError(
+            f"{label} ({pid}): configuration object must not be empty"
+        )
+
+    for id_key in ("profile_id", "id"):
+        if id_key in cfg and cfg[id_key] is not None:
+            if not _is_nonempty_str(cfg[id_key]) or cfg[id_key].strip() != pid:
+                raise SeastarCoverageGateError(
+                    f"{label} ({pid}): configuration {id_key}={cfg[id_key]!r} disagrees with declared profile {pid!r}"
+                )
+
+    for d_key in ("dialect", "std", "cxx_standard", "cpp_standard", "standard"):
+        if d_key in cfg and cfg[d_key] is not None:
+            if not _is_nonempty_str(cfg[d_key]) or _normalize_dialect(cfg[d_key]) != exp_dialect:
+                raise SeastarCoverageGateError(
+                    f"{label} ({pid}): configuration {d_key}={cfg[d_key]!r} disagrees with expected dialect {exp_dialect!r}"
+                )
+
+    for m_key in ("mode", "build_mode", "build_type", "cmake_build_type"):
+        if m_key in cfg and cfg[m_key] is not None:
+            if not _is_nonempty_str(cfg[m_key]) or cfg[m_key].strip().lower() != exp_mode:
+                raise SeastarCoverageGateError(
+                    f"{label} ({pid}): configuration {m_key}={cfg[m_key]!r} disagrees with expected build mode {exp_mode!r}"
+                )
+
+    for f_key in ("flags", "arguments", "compile_flags"):
+        raw_flags = cfg.get(f_key)
+        if isinstance(raw_flags, list):
+            for flag in raw_flags:
+                if type(flag) is not str:
+                    continue
+                m = _STD_FLAG_RE.fullmatch(flag.strip())
+                if m is not None and f"c++{m.group(1)}" != exp_dialect:
+                    raise SeastarCoverageGateError(
+                        f"{label} ({pid}): compiler flag {flag!r} disagrees with expected dialect {exp_dialect!r}"
+                    )
+
+    return effective_fp
+
+
+def _validate_bundle_profile_configurations(
+    bundles: list[dict[str, Any]],
+    *,
+    label: str,
+) -> dict[str, dict[str, Any]]:
+    """Validate per-profile configs across bundles and reject duplicate fingerprints across distinct profiles."""
+    seen_fps: dict[str, str] = {}  # fingerprint -> first profile_id
+    configs_by_pid: dict[str, dict[str, Any]] = {}
+
+    for b_idx, bundle in enumerate(bundles):
+        profiles = (bundle.get("source_mappings") or {}).get("profiles")
+        if not isinstance(profiles, dict):
+            continue
+        for pid, pinfo in sorted(profiles.items()):
+            if not isinstance(pinfo, dict):
+                continue
+            status = pinfo.get("status")
+            is_checked = status in {"checked", "extracted"}
+            cfg = pinfo.get("configuration")
+            cfg_fp = pinfo.get("configuration_fingerprint")
+            if not is_checked and cfg is None and cfg_fp is None:
+                continue
+            effective_fp = _validate_single_profile_config(
+                pid,
+                cfg,
+                cfg_fp,
+                label=f"{label}[{b_idx}]",
+                require_config=is_checked and pid in SEASTAR_PROFILE_SPECS,
+            )
+            if effective_fp is not None:
+                prior = seen_fps.get(effective_fp)
+                if prior is not None and prior != pid:
+                    raise SeastarCoverageGateError(
+                        f"{label}[{b_idx}]: distinct Seastar profiles {prior!r} and {pid!r} "
+                        f"share identical configuration_fingerprint {effective_fp!r} (cross-profile self-certification rejected)"
+                    )
+                seen_fps[effective_fp] = pid
+            if isinstance(cfg, dict) and pid not in configs_by_pid:
+                configs_by_pid[pid] = cfg
+
+    return configs_by_pid
+
+
+def _validate_seastar_profile_matrix(
+    matrix: dict[str, Any],
+    *,
+    require_all_profiles: bool,
+) -> None:
+    """Ensure a profile-matrix covers all 6 Seastar profiles with distinct, slot-valid configs."""
+    if not isinstance(matrix, dict):
+        raise SeastarCoverageGateError("profile_matrix must be a JSON object")
+    if _require_strict_int(matrix.get("schema_version"), "profile_matrix.schema_version") != 1:
+        raise SeastarCoverageGateError("profile_matrix requires integer schema_version == 1")
+
+    if matrix.get("kind") == "profile-matrix":
+        raw_profiles = matrix.get("profiles")
+        if not isinstance(raw_profiles, list) or not raw_profiles:
+            raise SeastarCoverageGateError("profile_matrix requires a nonempty profiles list")
+        by_id: dict[str, dict[str, Any]] = {}
+        seen_fps: dict[str, str] = {}
+        for idx, item in enumerate(raw_profiles):
+            if not isinstance(item, dict) or not _is_nonempty_str(item.get("id")):
+                raise SeastarCoverageGateError(f"profile_matrix.profiles[{idx}] requires nonempty string id")
+            pid = item["id"].strip()
+            if pid in by_id:
+                raise SeastarCoverageGateError(f"duplicate profile id in profile_matrix: {pid!r}")
+            req = item.get("required", True)
+            if type(req) is not bool:
+                raise SeastarCoverageGateError(f"profile_matrix profile {pid!r} required flag must be bool")
+            effective_fp = _validate_single_profile_config(
+                pid,
+                item.get("configuration"),
+                item.get("configuration_fingerprint"),
+                label="profile_matrix",
+                require_config=False,
+            )
+            if effective_fp is not None:
+                prior = seen_fps.get(effective_fp)
+                if prior is not None and prior != pid:
+                    raise SeastarCoverageGateError(
+                        f"profile_matrix: distinct profiles {prior!r} and {pid!r} share identical "
+                        f"configuration_fingerprint {effective_fp!r}"
+                    )
+                seen_fps[effective_fp] = pid
+            by_id[pid] = item
+
+        missing = [pid for pid in DECLARED_PROFILES if pid not in by_id]
+        if missing:
+            raise SeastarCoverageGateError(
+                "profile_matrix omits required Seastar declared profiles: " + ", ".join(missing)
+            )
+        if require_all_profiles:
+            non_required = [pid for pid in DECLARED_PROFILES if by_id[pid].get("required", True) is not True]
+            if non_required:
+                raise SeastarCoverageGateError(
+                    "profile_matrix cannot mark Seastar declared profiles required=False when "
+                    "require_all_profiles=True: " + ", ".join(non_required)
+                )
+    elif "dialects" in matrix and "modes" in matrix:
+        dialects = matrix.get("dialects")
+        modes = matrix.get("modes")
+        if not isinstance(dialects, list) or not isinstance(modes, dict):
+            raise SeastarCoverageGateError("profiles.json requires dialects list and modes mapping")
+        expanded = {f"{d}-{m}" for d in dialects for m in modes}
+        missing = [pid for pid in DECLARED_PROFILES if pid not in expanded]
+        if missing:
+            raise SeastarCoverageGateError(
+                "profile_matrix omits required Seastar declared profiles: " + ", ".join(missing)
+            )
+    else:
+        raise SeastarCoverageGateError(
+            "profile_matrix must be kind='profile-matrix' or a dialects/modes profiles.json manifest"
+        )
+
+
 def build_seastar_profile_matrix(
     *,
     declared_profiles: tuple[str, ...] | list[str] = DECLARED_PROFILES,
     source_revision: str | None = None,
     unexamined_dimensions: tuple[str, ...] | list[str] = DEFAULT_UNEXAMINED_DIMENSIONS,
     profile_configs: dict[str, dict[str, Any]] | None = None,
+    required_profiles: set[str] | frozenset[str] | None = None,
 ) -> dict[str, Any]:
-    """Build a schema-1 ``profile-matrix`` manifest for Seastar's declared Linux x86-64 profiles."""
+    """Build a schema-1 ``profile-matrix`` manifest covering all 6 declared Seastar profiles."""
     cfg_map = profile_configs or {}
     profiles: list[dict[str, Any]] = []
     for pid in declared_profiles:
         cfg = cfg_map.get(pid)
+        is_required = True if required_profiles is None else (pid in required_profiles)
         row: dict[str, Any] = {
             "id": pid,
-            "required": True,
+            "required": is_required,
             "replay_command": f"python3 -m cpp_contracts replay --bundle build/ci/{pid}/replay-bundle.json",
         }
         if isinstance(cfg, dict):
@@ -823,54 +1354,154 @@ def _normalize_input_sequence(
     raise SeastarCoverageGateError(f"{label} must be a dict, path, or sequence thereof")
 
 
-def _extract_profile_configs_from_bundles(bundles: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    configs: dict[str, dict[str, Any]] = {}
-    for bundle in bundles:
-        profiles = (bundle.get("source_mappings") or {}).get("profiles")
-        if not isinstance(profiles, dict):
-            continue
-        for pid, pinfo in profiles.items():
-            if not isinstance(pinfo, dict):
-                continue
-            cfg = pinfo.get("configuration")
-            if isinstance(cfg, dict) and pid not in configs:
-                configs[pid] = cfg
-    return configs
-
-
-def _overlay_live_pending_sidecars(
+def _reconcile_live_sidecar_targets(
     manifest: dict[str, Any],
     sidecar_inventory: dict[str, Any],
+    *,
+    declared_profiles: tuple[str, ...] = DECLARED_PROFILES,
 ) -> dict[str, Any]:
-    """Ensure any live ``pending`` sidecar target under ``include/`` or ``src/`` blocks completeness."""
-    pending_list = sidecar_inventory.get("pending_targets") or []
-    if not pending_list:
-        return manifest
+    """Reconcile ALL live sidecar targets (``ready`` AND ``pending``) and all 6 profiles into ``manifest``.
+
+    Fail-closed invariants:
+      - Strict integer ``schema_version == 1`` and strict ``function_count`` integers.
+      - Strict boolean-or-null ``source_dirty``.
+      - Explicit ``annotation_status in {"ready", "pending"}`` on every function row
+        (never defaults to ``"ready"``).
+      - All 6 Seastar ``declared_profiles`` are explicitly represented (omitted
+        profiles are appended as ``unexamined``).
+      - Every live sidecar target under ``include/`` and ``src/`` (whether
+        ``ready`` or ``pending``) is reconciled against every examined profile so
+        omitting a live sidecar target from ``profile_reports`` or proofs fails
+        closed with ``unchecked-covered-target`` (and ``pending-annotations`` for
+        any pending sidecar).
+    """
+    if not isinstance(manifest, dict):
+        raise SeastarCoverageGateError("coverage manifest must be a JSON object")
+    if _require_strict_int(manifest.get("schema_version"), "coverage_manifest.schema_version") != 1:
+        raise SeastarCoverageGateError("coverage manifest requires integer schema_version == 1")
+    if manifest.get("kind") != "annotation-coverage":
+        raise SeastarCoverageGateError("coverage manifest kind must be 'annotation-coverage'")
+    _require_optional_bool(manifest.get("source_dirty"), "coverage_manifest.source_dirty")
+
+    raw_profiles = manifest.get("profiles")
+    if not isinstance(raw_profiles, list) or not raw_profiles:
+        raise SeastarCoverageGateError("coverage manifest requires nonempty profiles list")
+    raw_functions = manifest.get("functions")
+    if not isinstance(raw_functions, list):
+        raise SeastarCoverageGateError("coverage manifest requires a functions list")
 
     updated = copy.deepcopy(manifest)
-    functions = updated.setdefault("functions", [])
-    profiles = updated.setdefault("profiles", [])
+    profiles: list[dict[str, Any]] = updated["profiles"]
+    functions: list[dict[str, Any]] = updated["functions"]
+
+    seen_pids: dict[str, dict[str, Any]] = {}
+    for idx, prof in enumerate(profiles):
+        if not isinstance(prof, dict) or not _is_nonempty_str(prof.get("id")):
+            raise SeastarCoverageGateError(f"coverage_manifest.profiles[{idx}] requires nonempty string id")
+        pid = prof["id"]
+        if pid in seen_pids:
+            raise SeastarCoverageGateError(f"duplicate profile id in coverage manifest: {pid!r}")
+        if "function_count" in prof and prof["function_count"] is not None:
+            _require_strict_int(
+                prof["function_count"],
+                f"coverage_manifest.profiles[{pid!r}].function_count",
+                minimum=0,
+            )
+        seen_pids[pid] = prof
+
+    # Ensure all 6 Seastar declared profiles are explicitly present (never silently dropped)
+    for pid in declared_profiles:
+        if pid not in seen_pids:
+            row = {
+                "id": pid,
+                "status": "unexamined",
+                "reason": "omitted from annotation-coverage manifest",
+                "function_count": 0,
+                "unobserved_source_files": [],
+            }
+            profiles.append(row)
+            seen_pids[pid] = row
+
+    # Validate every existing function row strictly (no silent default to "ready")
+    existing_by_pt: dict[tuple[str, str], dict[str, Any]] = {}
+    orig_count_by_pid: dict[str, int] = {pid: 0 for pid in seen_pids}
+    for idx, fn in enumerate(functions):
+        if not isinstance(fn, dict):
+            raise SeastarCoverageGateError(f"coverage_manifest.functions[{idx}] must be an object")
+        pid = fn.get("profile_id")
+        tid = fn.get("target_id")
+        if pid not in seen_pids or not _is_nonempty_str(tid):
+            raise SeastarCoverageGateError(
+                f"coverage_manifest.functions[{idx}] has invalid profile_id/target_id: {pid!r}/{tid!r}"
+            )
+        if "annotation_status" not in fn or fn["annotation_status"] not in ANNOTATION_STATUSES:
+            raise SeastarCoverageGateError(
+                f"coverage_manifest.functions[{idx}] ({pid}/{tid}) requires explicit "
+                f"annotation_status in {sorted(ANNOTATION_STATUSES)}, got {fn.get('annotation_status')!r}"
+            )
+        if fn.get("proof_status", "unproved") != "unproved":
+            raise SeastarCoverageGateError(
+                f"coverage_manifest.functions[{idx}] ({pid}/{tid}) cannot claim proof_status={fn.get('proof_status')!r}"
+            )
+        key = (pid, tid)
+        if key in existing_by_pt:
+            raise SeastarCoverageGateError(f"duplicate function entry ({pid!r}, {tid!r}) in coverage manifest")
+        existing_by_pt[key] = fn
+        orig_count_by_pid[pid] = orig_count_by_pid.get(pid, 0) + 1
+
+    # Verify caller-declared function_count matched caller-supplied rows before reconciliation
+    for pid, prof in seen_pids.items():
+        decl_cnt = prof.get("function_count")
+        if decl_cnt is not None and decl_cnt != orig_count_by_pid.get(pid, 0):
+            raise SeastarCoverageGateError(
+                f"coverage_manifest profile {pid!r} function_count ({decl_cnt}) "
+                f"differs from actual function rows ({orig_count_by_pid.get(pid, 0)})"
+            )
+
     examined_pids = [p["id"] for p in profiles if p.get("status") == "inventoried"]
-    target_pids = examined_pids or ([profiles[0]["id"]] if profiles else ["c++23-dev"])
+    unexamined_pids = [p["id"] for p in profiles if p.get("status") != "inventoried"]
+    reconcile_pids = examined_pids
 
-    existing_by_pt: dict[tuple[str, str], dict[str, Any]] = {
-        (fn.get("profile_id"), fn.get("target_id")): fn
-        for fn in functions
-        if isinstance(fn, dict)
-    }
-
+    live_targets = sidecar_inventory.get("targets") or []
     added_per_profile: dict[str, int] = {}
-    for ptarget in pending_list:
-        tid = ptarget["target_id"]
-        for pid in target_pids:
-            key = (pid, tid)
-            if key in existing_by_pt:
-                existing_by_pt[key]["annotation_status"] = "pending"
-                existing_by_pt[key]["completion"] = "required"
-                existing_by_pt[key]["proof_status"] = "unproved"
-            else:
+
+    if reconcile_pids:
+        for live_t in live_targets:
+            tid = live_t["target_id"]
+            live_status = live_t["annotation_status"]
+            for pid in reconcile_pids:
+                key = (pid, tid)
+                if key in existing_by_pt:
+                    if live_status == "pending":
+                        existing_by_pt[key]["annotation_status"] = "pending"
+                        existing_by_pt[key]["completion"] = "required"
+                        existing_by_pt[key]["proof_status"] = "unproved"
+                else:
+                    p_fp = (live_t.get("profile_fingerprints") or {}).get(pid) or {}
+                    row = {
+                        "profile_id": pid,
+                        "target_id": tid,
+                        "name": live_t["qualified_name"],
+                        "source": live_t["source"],
+                        "classification": "definition",
+                        "annotation_status": live_status,
+                        "completion": "required" if live_status == "pending" else "complete",
+                        "proof_status": "unproved",
+                        "source_fingerprint": p_fp.get("source_fingerprint") or live_t.get("source_fingerprint"),
+                        "dependency_fingerprint": p_fp.get("dependency_fingerprint") or live_t.get("dependency_fingerprint"),
+                    }
+                    functions.append(row)
+                    existing_by_pt[key] = row
+                    added_per_profile[pid] = added_per_profile.get(pid, 0) + 1
+    elif sidecar_inventory.get("pending", 0) > 0:
+        # Even when zero profiles were examined, surface live pending sidecars explicitly
+        fallback_pid = profiles[0]["id"]
+        for ptarget in sidecar_inventory["pending_targets"]:
+            tid = ptarget["target_id"]
+            key = (fallback_pid, tid)
+            if key not in existing_by_pt:
                 row = {
-                    "profile_id": pid,
+                    "profile_id": fallback_pid,
                     "target_id": tid,
                     "name": _qualified_name_from_selector(ptarget["target"]),
                     "source": {"file": ptarget["source_file"], "line": ptarget["line"]},
@@ -881,19 +1512,26 @@ def _overlay_live_pending_sidecars(
                 }
                 functions.append(row)
                 existing_by_pt[key] = row
-                added_per_profile[pid] = added_per_profile.get(pid, 0) + 1
+                added_per_profile[fallback_pid] = added_per_profile.get(fallback_pid, 0) + 1
 
     for prof in profiles:
         pid = prof["id"]
-        if pid in added_per_profile and isinstance(prof.get("function_count"), int):
-            prof["function_count"] += added_per_profile[pid]
+        if pid in added_per_profile:
+            prof["function_count"] = orig_count_by_pid.get(pid, 0) + added_per_profile[pid]
 
     pending_total = sum(1 for fn in functions if fn.get("annotation_status") == "pending")
     ready_total = len(functions) - pending_total
-    updated["status"] = "failed"
-    updated["annotation_completeness"] = "incomplete"
+
+    updated["declared_profiles"] = [p["id"] for p in profiles]
+    updated["examined_profiles"] = examined_pids
+    updated["unexamined_profiles"] = unexamined_pids
     updated["proof_status"] = "unproved"
     updated["counts"] = {"backlog": 0, "complete": ready_total, "required": pending_total}
+    if pending_total > 0:
+        updated["status"] = "failed"
+        updated["annotation_completeness"] = "incomplete"
+    if unexamined_pids:
+        updated["whole_library_status"] = "unexamined; missing declared profiles"
     return updated
 
 
@@ -981,7 +1619,11 @@ def _build_coverage_manifest_from_inputs(
     )
 
     if isinstance(loaded_pr, dict) and loaded_pr.get("kind") == "annotation-coverage":
-        return _overlay_live_pending_sidecars(loaded_pr, sidecar_inventory)
+        return _reconcile_live_sidecar_targets(
+            loaded_pr,
+            sidecar_inventory,
+            declared_profiles=declared_profiles,
+        )
 
     # Otherwise accept a mapping {profile_id: spec} or a list of profile specs
     if isinstance(loaded_pr, dict):
@@ -1028,8 +1670,13 @@ def _build_coverage_manifest_from_inputs(
             continue
         if _is_nonempty_str(spec.get("source_revision")):
             source_rev = spec["source_revision"]
-        if spec.get("source_dirty") is True:
+        spec_dirty = _require_optional_bool(
+            spec.get("source_dirty"),
+            f"profile_reports[{pid!r}].source_dirty",
+        )
+        if spec_dirty is True:
             source_dirty = True
+
         p_status = spec.get("status", "inventoried")
         has_unobs = "unobserved_source_files" in spec
         if has_unobs:
@@ -1040,12 +1687,12 @@ def _build_coverage_manifest_from_inputs(
             unobs: list[str] | None = list(spec["unobserved_source_files"])
         else:
             unobs = None
+
         raw_fns = spec.get("functions")
         if raw_fns is None:
             raw_fns = spec.get("targets")
         if p_status == "inventoried":
             if raw_fns is None:
-                # Default to live sidecar targets when the caller omitted explicit function rows
                 fn_rows = [
                     {
                         "profile_id": pid,
@@ -1065,15 +1712,25 @@ def _build_coverage_manifest_from_inputs(
                 if not isinstance(raw_fns, list):
                     raise SeastarCoverageGateError(f"profile_reports[{pid!r}].functions must be a list")
                 fn_rows = []
-                for fn in raw_fns:
+                for idx, fn in enumerate(raw_fns):
                     if not isinstance(fn, dict):
-                        raise SeastarCoverageGateError(f"profile_reports[{pid!r}] function entry must be an object")
+                        raise SeastarCoverageGateError(
+                            f"profile_reports[{pid!r}].functions[{idx}] must be an object"
+                        )
                     row = copy.deepcopy(fn)
                     row.setdefault("profile_id", pid)
                     row.setdefault("classification", "definition")
-                    row.setdefault("proof_status", "unproved")
-                    ann = row.get("annotation_status", "ready")
-                    row["annotation_status"] = ann
+                    if row.get("proof_status", "unproved") != "unproved":
+                        raise SeastarCoverageGateError(
+                            f"profile_reports[{pid!r}].functions[{idx}] cannot claim proof_status={row.get('proof_status')!r}"
+                        )
+                    row["proof_status"] = "unproved"
+                    if "annotation_status" not in row or row["annotation_status"] not in ANNOTATION_STATUSES:
+                        raise SeastarCoverageGateError(
+                            f"profile_reports[{pid!r}].functions[{idx}] requires explicit "
+                            f"annotation_status in {sorted(ANNOTATION_STATUSES)}, got {row.get('annotation_status')!r}"
+                        )
+                    ann = row["annotation_status"]
                     row.setdefault("completion", "required" if ann == "pending" else "complete")
                     fn_rows.append(row)
             cov_functions.extend(fn_rows)
@@ -1123,7 +1780,11 @@ def _build_coverage_manifest_from_inputs(
         "functions": cov_functions,
         "diagnostics": [],
     }
-    return _overlay_live_pending_sidecars(manifest, sidecar_inventory)
+    return _reconcile_live_sidecar_targets(
+        manifest,
+        sidecar_inventory,
+        declared_profiles=declared_profiles,
+    )
 
 
 def render_seastar_markdown_report(
@@ -1142,7 +1803,7 @@ def render_seastar_markdown_report(
         "# Seastar Complete-Coverage CI Gate Summary",
         "",
         "Annotation readiness (`ready`/`pending`) is strictly separate from proof outcomes; "
-        "`9,010` ready sidecar contracts with `unproved` proof status NEVER establish whole-library `proved`.",
+        "ready sidecar contracts with `unproved` proof status NEVER establish whole-library `proved`.",
         "",
         "| Seastar Dimension | Value |",
         "| --- | --- |",
@@ -1230,7 +1891,8 @@ def run_seastar_coverage_gate(
     Returns a dictionary containing the machine-readable ``gate_report``,
     ``report_overview`` (validated via ``cpp_contracts.reports.overview``),
     live ``annotation_readiness``, ``boundary_registry`` metadata,
-    ``markdown_report``, ``text_report``, and exact fail-closed ``exit_code``.
+    ``boundary_policy_audit``, ``markdown_report``, ``text_report``, and exact
+    fail-closed ``exit_code``.
     """
     if not HAS_COVERAGE_GATE or _TOOLKIT_COVERAGE_GATE is None or _TOOLKIT_REPORTS is None:
         raise SeastarCoverageGateError(
@@ -1239,13 +1901,12 @@ def run_seastar_coverage_gate(
         )
 
     raw_root = Path(repo_root)
-    if raw_root.is_symlink() or not raw_root.is_dir():
-        raise SeastarCoverageGateError(f"invalid or symlinked repo_root: {raw_root}")
+    _reject_symlink_ancestors(raw_root, "repo_root")
+    if not raw_root.is_dir():
+        raise SeastarCoverageGateError(f"invalid repo_root: {raw_root}")
 
     if evidence_store is not None:
-        raw_store = Path(evidence_store)
-        if raw_store.is_symlink():
-            raise SeastarCoverageGateError(f"refusing symlinked evidence_store: {raw_store}")
+        _reject_symlink_ancestors(Path(evidence_store), "evidence_store")
 
     # 1. Scan live Seastar sidecars under include/ and src/ (symlink-safe, fail-closed)
     sidecar_inventory = collect_seastar_sidecar_inventory(raw_root)
@@ -1278,6 +1939,10 @@ def run_seastar_coverage_gate(
         clean_reference_bundle, "clean_reference_bundle", repo_root=raw_root
     )
 
+    # Validate per-profile configurations across bundles (blocks cross-profile self-certification!)
+    bundle_configs = _validate_bundle_profile_configurations(replay_bundles, label="replay_bundles")
+    _validate_bundle_profile_configurations(clean_replay_bundles, label="clean_replay_bundles")
+
     # Determine a consistent default revision only when inputs don't supply one
     inferred_rev = None
     for bundle in replay_bundles + clean_replay_bundles:
@@ -1297,7 +1962,7 @@ def run_seastar_coverage_gate(
     if inferred_rev is None:
         inferred_rev = _git_head_revision(raw_root)
 
-    # 5. Build coverage manifest combining live sidecars and caller profile_reports
+    # 5. Build coverage manifest reconciling ALL live sidecar targets and all 6 declared profiles
     coverage_manifest = _build_coverage_manifest_from_inputs(
         sidecar_inventory=sidecar_inventory,
         profile_reports=profile_reports,
@@ -1307,23 +1972,22 @@ def run_seastar_coverage_gate(
         repo_root=raw_root,
     )
 
-    # 6. Build or load profile matrix
+    # 6. Build or load profile matrix (ALWAYS includes all 6 declared Seastar profiles!)
     if profile_matrix is not None:
         loaded_matrix = _load_regular_json(profile_matrix, "profile_matrix", repo_root=raw_root)
+        _validate_seastar_profile_matrix(loaded_matrix, require_all_profiles=require_all_profiles)
     else:
-        bundle_configs = _extract_profile_configs_from_bundles(replay_bundles)
-        if require_all_profiles:
-            matrix_profiles = DECLARED_PROFILES
-        else:
-            matrix_profiles = tuple(
-                p["id"] for p in coverage_manifest["profiles"] if p.get("status") == "inventoried"
-            ) or DECLARED_PROFILES
+        examined_set = {
+            p["id"] for p in coverage_manifest["profiles"] if p.get("status") == "inventoried"
+        }
         loaded_matrix = build_seastar_profile_matrix(
-            declared_profiles=matrix_profiles,
+            declared_profiles=DECLARED_PROFILES,
             source_revision=coverage_manifest.get("source_revision") or inferred_rev,
             unexamined_dimensions=DEFAULT_UNEXAMINED_DIMENSIONS,
             profile_configs=bundle_configs,
+            required_profiles=None if require_all_profiles else examined_set,
         )
+        _validate_seastar_profile_matrix(loaded_matrix, require_all_profiles=require_all_profiles)
 
     # 7. Load or assemble boundary report
     if boundary_report is not None:
@@ -1379,6 +2043,15 @@ def run_seastar_coverage_gate(
         raise SeastarCoverageGateError(
             "Seastar #219 boundary policy audit failed while gate_report exited 0: "
             + "; ".join(v["message"] for v in boundary_policy_audit.get("violations", ())[:5])
+        )
+
+    # Belt-and-suspenders: partial-profile runs can NEVER report whole_project_complete or exit 0
+    if (
+        gate_report["scope"]["unexamined_profiles"]
+        and (gate_report["scope"]["whole_project_complete"] or gate_report["exit_code"] == EXIT_PASS)
+    ):
+        raise SeastarCoverageGateError(
+            "invariant violation: partial-profile run with unexamined_profiles cannot report whole_project_complete or exit 0"
         )
 
     markdown_report = render_seastar_markdown_report(
@@ -1499,7 +2172,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--allow-partial-profiles",
         action="store_true",
-        help="Scope profile matrix to inventoried profiles instead of all 6 declared profiles",
+        help="Permit profile_matrix entries with required=False while keeping all 6 Seastar profiles tracked (never exits 0 or claims whole_project_complete with unexamined profiles)",
     )
     parser.add_argument(
         "--allow-dirty",

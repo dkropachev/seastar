@@ -25,28 +25,45 @@ The gate enforces four strict verification-integrity invariants:
      `overall_verdict="unproved"`, `exit_code=1`) and NEVER claims whole-library
      `proved`.
 
-2. **6-Profile Completeness Criteria**:
+2. **6-Profile Completeness Criteria & Cross-Profile Configuration Integrity**:
    - Seastar declares 6 Linux x86-64 Clang profiles:
      - `c++23-dev`, `c++23-debug`, `c++23-release`
      - `c++26-dev`, `c++26-debug`, `c++26-release`
    - Whole-library completeness (`require_all_profiles=True`, the default)
      requires ALL 6 profiles to be both inventoried (`unexamined_profiles == []`)
      and verified via independently replayed full-scope proof bundles, with:
+     - ALL live sidecar targets (`ready` AND `pending`) under `include/` and
+       `src/` reconciled against every examined profile (omitting any live
+       sidecar target from `profile_reports` or proofs fails closed with
+       `unchecked-covered-target`),
      - `pending == 0` across all `include/` and `src/` sidecars,
      - `unobserved_source_files == []` across all 6 profiles,
+     - distinct, slot-consistent per-profile configurations across all 6
+       profiles (duplicate `configuration_fingerprint` across distinct profiles
+       or mismatched `profile_id` / C++ dialect / build mode fails closed),
      - zero unchecked reachable internal helpers and zero internal callees used
        as silent axioms, and
      - verified clean-vs-incremental equivalence whenever incremental proof
        reuse is present or `--require-clean-equivalence` is set.
+   - All 6 declared profiles are always tracked even under
+     `--allow-partial-profiles` (`require_all_profiles=False`): partial-profile
+     runs keep omitted profiles in `unexamined_profiles` and NEVER report
+     `whole_project_complete=True` or exit `0`.
    - `contracts/coverage/initial-backlog.json` currently records `c++23-dev` as
      examined and the remaining 5 profiles as `unexamined`.
 
 3. **`#219` Boundary Registry Enforcement**:
    - The gate validates Seastar's versioned `#219` boundary registry
      (`contracts/boundaries/impossible-and-trusted.json`, currently **27
-     entries across 5 categories**) against both:
+     entries across 5 categories**) against:
+     - strict top-level/entry/assumption/progress key sets (rejecting unexpected
+       keys and weakening flags such as `enforced=False` / `weakened=True` even
+       when path validation is disabled),
      - Seastar's own `contracts/boundaries/policy.py`,
-     - the canonical 27-entry Seastar boundary ID set, and
+     - Seastar's committed canonical `#219` registry (preventing any canonical
+       entry from dropping/weakening `sources`, `target_patterns`,
+       `required_assumptions`, `boundary_kind`, `allowed_verdicts`,
+       `forbidden_verdicts`, or `progress_policy`), and
      - `cpp_contracts.coverage_gate.validate_boundary_registry(..., validate_paths=True)`.
    - Unexamined configuration dimensions outside the 6 Linux x86-64 Clang
      profiles (`config:arch:arm64`, `config:arch:aarch64`,
@@ -67,10 +84,18 @@ The gate enforces four strict verification-integrity invariants:
    - Any boundary report, verification report, or replay bundle claiming
      `progress.discharged_by_safety=True` fails closed immediately.
 
-5. **Symlink & Integrity Hardening**:
+5. **Symlink, Sidecar & Schema Integrity Hardening**:
    - Sidecar traversal (`include/`, `src/`), boundary registry loading, backlog
      loading, profile/proof inputs, evidence store paths, and atomic report
-     outputs all refuse symlinks fail-closed (`exit_code=2`).
+     outputs all refuse symlinks AND symlinked ancestor directories fail-closed
+     (`exit_code=2`).
+   - Every sidecar target requires an explicit `//@ bind` with normalized
+     `owner.file` matching its adjacent source file and strict integer
+     `owner.line >= 1`; orphan `//@ status` / `//@ bind` outside `//@ target`
+     blocks (including on `//@ type` blocks) fail closed.
+   - Strict integer (`type(v) is int`, rejecting `bool`) and explicit
+     `annotation_status` / boolean `source_dirty` checks prevent fail-open
+     defaults or type-coercion bypasses.
    - Tampered replay bundles (broken `bundle_sha256`), stale proof evidence
      (drifted `source_fingerprint` / `dependency_fingerprint`), forged "clean"
      reference bundles (`reused=True`), unreplayed raw verification reports, and
