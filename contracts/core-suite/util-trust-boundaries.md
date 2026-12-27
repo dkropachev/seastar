@@ -12,8 +12,8 @@ Annotation readiness (`//@ status ready`) is **strictly separate** from verifica
 
 - `include/seastar/core/abort_source.hh.contracts.hpp`: 22/22 `ready` (0 `pending`)
 - `include/seastar/core/bitset-iter.hh.contracts.hpp`: 24/24 `ready` (0 `pending`)
-- `include/seastar/util/**/*.contracts.hpp` + `src/util/**/*.contracts.hpp` (50 sidecars): 688/688 `ready` (0 `pending`)
-- **Total**: 734/734 `ready`, **0 `pending`**, with `proof_status` remaining strictly `unproved` until
+- `include/seastar/util/**/*.contracts.hpp` + `src/util/**/*.contracts.hpp` (51 sidecars, including `memory-data-sink.hh`): 694/694 `ready` (0 `pending`)
+- **Total**: 740/740 `ready`, **0 `pending`**, with `proof_status` remaining strictly `unproved` until
   independent source-to-IR and backend proof checks discharge each obligation under its explicit
   assumptions.
 - Safety never implies liveness or progress (`progress.discharged_by_safety == False`).
@@ -49,6 +49,8 @@ specifications retain explicit `#217` callback assumptions (`callback_contract_2
   or custom callback) while explicitly respecting `scoped_critical_alloc_section` suppression.
 - `util/noncopyable_function.hh`: indirect heap allocation when `sizeof(Func) > 32` or non-nothrow
   move may fail under `#218`.
+- `util/memory-data-sink.hh` (`basic_memory_data_sink::put`, `append_buffers`): appending moved
+  `temporary_buffer<char>` chunks to the backing container may allocate and throw under `#218`.
 - `util/defer.hh`, `util/closeable.hh`, `util/tmp_file.hh`: local destructor and unwind cleanup
   guarantees hold under `no_abrupt_termination_before_cleanup` (free of `SIGKILL`, `std::abort`,
   or power loss prior to cleanup completion).

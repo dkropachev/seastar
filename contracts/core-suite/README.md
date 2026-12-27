@@ -5,23 +5,27 @@ Clang-inventoried adjacent sidecars (`gate.hh.contracts.hpp`,
 `semaphore.hh.contracts.hpp` + `semaphore.cc.contracts.hpp`,
 `condition-variable.hh.contracts.hpp` + `condition-variable.cc.contracts.hpp`,
 `abort_source.hh.contracts.hpp`, `future.hh.contracts.hpp` +
-`future.cc.contracts.hpp` + `when_all.hh.contracts.hpp`,
+`future.cc.contracts.hpp` + `when_all.hh.contracts.hpp` +
+`when_any.hh.contracts.hpp`,
 `defer.hh.contracts.hpp` + `deferred.cc.contracts.hpp`,
 `coroutine.hh.contracts.hpp` +
-`coroutine/{all,as_future,exception,generator,switch_to}.hh.contracts.hpp`,
+`coroutine/{all,as_future,exception,generator,maybe_yield,parallel_for_each,switch_to,try_future}.hh.contracts.hpp`,
 and `sharded.hh.contracts.hpp` + `smp.hh.contracts.hpp`) via
 `suite_alignment.py`, and adds actual-source integration probes, sync primitive
 regression checks (`test_sync_primitives.py`), util/abort/defer regression
 checks (`test_abort_defer_util.py`), future/promise/coroutine regression checks
-(`test_future_coroutine.py`), sharding/SMP/scheduling/reactor regression checks
-(`test_sharded_smp_reactor.py`), and partial cleanup checks.
+(`test_future_coroutine.py`), newly observed header regression checks
+(`test_newly_observed_headers.py`), sharding/SMP/scheduling/reactor regression
+checks (`test_sharded_smp_reactor.py`), and partial cleanup checks.
 All 170 synchronization-primitive targets (`gate.hh`: 41, `semaphore.hh`: 64,
 `semaphore.cc`: 15, `condition-variable.hh`: 39, `condition-variable.cc`: 11),
-all 734 abort/defer/bitset/util targets, all 479 future/promise/coroutine
-targets (`future.hh`: 237, `future.cc`: 27, `when_all.hh`: 48, `coroutine.hh`:
-50, `coroutine/all.hh`: 13, `coroutine/as_future.hh`: 8,
-`coroutine/exception.hh`: 12, `coroutine/generator.hh`: 76,
-`coroutine/switch_to.hh`: 8), and all 1,652 targets across the 46 `#198`
+all 740 abort/defer/bitset/util targets (including `util/memory-data-sink.hh`: 6),
+all 516 future/promise/coroutine targets (`future.hh`: 237, `future.cc`: 27,
+`when_all.hh`: 48, `when_any.hh`: 10, `coroutine.hh`: 50, `coroutine/all.hh`: 13,
+`coroutine/as_future.hh`: 8, `coroutine/exception.hh`: 12,
+`coroutine/generator.hh`: 76, `coroutine/maybe_yield.hh`: 4,
+`coroutine/parallel_for_each.hh`: 12, `coroutine/switch_to.hh`: 8,
+`coroutine/try_future.hh`: 11), and all 1,652 targets across the 46 `#198`
 sharding/SMP/scheduling/reactor/fair_queue/execution_stage/alien/timer/signal/task/loop/preempt/thread/membarrier
 sidecars (`sharded.hh`: 123, `smp.hh`: 50, `scheduling.hh`: 33,
 `src/core/reactor.cc`: 591, `src/core/reactor_backend.cc`: 268, etc.; see
