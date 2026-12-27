@@ -61,98 +61,226 @@ struct record_0fb642cd259fdbf7513c;
 struct record_173bb07c0d6d003bccce;
 
 //@ type {"cpp": "seastar::internal::crypto::openssl_crypto_provider", "id": "16df944457ae9f25c29484d906a3f416719a6cd5070b6089d24689608f66c3ef", "location": {"column": 7, "file": "src/core/crypto_openssl.cc", "line": 52, "offset": 1933}}
+//@ antt openssl_provider_state_valid(self) -> bool
+//@ invariant openssl_provider_state_valid(self)
+//@ ghost owns(self)
 struct record_16df944457ae9f25c294;
 
 //@ type {"cpp": "seastar::internal::crypto::openssl_tls_backend", "id": "07e74f53a0c1d3664a7e01d5d4cabbfa9f5b2cea94d2fd0ffdef68007bf0b036", "location": {"column": 7, "file": "src/core/crypto_openssl.cc", "line": 36, "offset": 1117}}
+//@ antt openssl_provider_state_valid(self) -> bool
+//@ invariant openssl_provider_state_valid(self)
+//@ ghost owns(self)
 struct record_07e74f53a0c1d3664a7e;
 
 //@ target seastar::internal::crypto::openssl_tls_backend::make_dh_params(seastar::tls::dh_params::level)
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::tls::dh_params_impl> (seastar::tls::dh_params::level)", "id": "clang:091d51f34bf139708ae56c7aa7129470b1d292b5cceaf2d63a194245a4b2fcd6", "owner": {"column": 59, "file": "src/core/crypto_openssl.cc", "line": 167, "offset": 5930}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_851894555eeaf60d contract_091d51f34bf139708ae5(type_76d062fa0ff794d2& self, type_673a4ab525fc0b4a lvl);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::base64_encode(std::basic_string_view<char>)
 //@ bind {"canonical_signature": "seastar::basic_sstring<char, unsigned int, 15> (std::basic_string_view<char>)", "id": "clang:136fd825318583d3b2ca2e3ddb9663b76cf36f7e023657f7a1668c6d1fadd5ef", "owner": {"column": 34, "file": "src/core/crypto_openssl.cc", "line": 80, "offset": 3003}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_4f168b953a30da5c contract_136fd825318583d3b2ca(type_2a8bc21b848452ea& self, type_944a8c1d9b091ec2 input);
 
 //@ target seastar::internal::crypto::(anonymous)::openssl_md5_update(unsigned char *, const void *, unsigned long)
 //@ bind {"canonical_signature": "void (unsigned char *, const void *, unsigned long)", "id": "clang:2dd2d6be51f6173442279f15163fc49cfa8225ef2a429d009546527575093033", "owner": {"column": 6, "file": "src/core/crypto_openssl.cc", "line": 94, "offset": 3570}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(ctx) -> bool
+//@ requires openssl_ffi_219()
+//@ ensures openssl_crypto_consistent(ctx)
+//@ throws true
+//@ modifies ctx
 void contract_2dd2d6be51f617344227(type_5f45110fdc3bfd6c ctx, type_f7f87915e479fb97 data, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::generate_session_ticket_key()
 //@ bind {"canonical_signature": "std::vector<unsigned char> ()", "id": "clang:2fd53c1361f6a61da65aacb3759d12a63109f6b926ac24c20117ca7307f13fe8", "owner": {"column": 43, "file": "src/core/crypto_openssl.cc", "line": 159, "offset": 5647}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_ba164e54fc50c7f6 contract_2fd53c1361f6a61da65a(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::(anonymous)::openssl_md5_destroy(unsigned char *)
 //@ bind {"canonical_signature": "void (unsigned char *)", "id": "clang:3eb1298566bf4fd8c8640482c539c904391347d68ffdab3f447af805543d726f", "owner": {"column": 6, "file": "src/core/crypto_openssl.cc", "line": 117, "offset": 4331}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(ctx) -> bool
+//@ requires openssl_ffi_219()
+//@ ensures openssl_crypto_consistent(ctx)
+//@ throws true
+//@ modifies ctx
 void contract_3eb1298566bf4fd8c864(type_5f45110fdc3bfd6c ctx);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::error_category()
 //@ bind {"canonical_signature": "const std::error_category &()", "id": "clang:46cb025eacb512a3a067d4b42d044df2ae00256d97893c2718860694757715c4", "owner": {"column": 49, "file": "src/core/crypto_openssl.cc", "line": 155, "offset": 5540}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_2bfab4b64deb2dda contract_46cb025eacb512a3a067(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::make_session(seastar::tls::session_type, seastar::shared_ptr<seastar::tls::certificate_credentials>, std::unique_ptr<seastar::net::connected_socket_impl>, const seastar::tls::tls_options &)
 //@ bind {"canonical_signature": "seastar::shared_ptr<seastar::tls::session_impl> (seastar::tls::session_type, seastar::shared_ptr<seastar::tls::certificate_credentials>, std::unique_ptr<seastar::net::connected_socket_impl>, const seastar::tls::tls_options &)", "id": "clang:5854f23721882ff194cbd8b580c88057fa42ad3900a19cde89b1a1a84177702f", "owner": {"column": 52, "file": "src/core/crypto_openssl.cc", "line": 147, "offset": 5197}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_b53f6d2e3345f23c contract_5854f23721882ff194cb(type_76d062fa0ff794d2& self, type_4480348a7fea0a3c type, type_304aad0170910911 creds, type_f46ea04e7aad3113 sock, type_b7ad62328bdebf01 options);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::make_credentials_impl()
 //@ bind {"canonical_signature": "seastar::shared_ptr<seastar::tls::credentials_impl> ()", "id": "clang:6dd99d177b26654053e1f968f1ce0f1654ccb8169b66e1ab8cad6bdc709c6e58", "owner": {"column": 56, "file": "src/core/crypto_openssl.cc", "line": 163, "offset": 5793}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_7240cadab332512a contract_6dd99d177b26654053e1(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::get_tls_backend()
 //@ bind {"canonical_signature": "seastar::internal::crypto::tls_backend &()", "id": "clang:805f1c440d9c4756f257bdf4718f9c6887bbca7e6e2574f90b2a38a26c5dcc1f", "owner": {"column": 39, "file": "src/core/crypto_openssl.cc", "line": 179, "offset": 6322}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws false
+//@ modifies self
 type_ad5f4f8c7cc4a698 contract_805f1c440d9c4756f257(type_2a8bc21b848452ea& self);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::make_dh_params(const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::tls::dh_params_impl> (const std::basic_string_view<char> &, seastar::tls::x509_crt_format)", "id": "clang:8437175db7b6f9faa5888d190d23dbe2adcfee60c4a6735f0587cf0176a8f746", "owner": {"column": 59, "file": "src/core/crypto_openssl.cc", "line": 171, "offset": 6081}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_851894555eeaf60d contract_8437175db7b6f9faa588(type_76d062fa0ff794d2& self, type_891df10b5a3c62b6 b, type_a85475eabb25bc3a fmt);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::sha1_hash(std::basic_string_view<char>)
 //@ bind {"canonical_signature": "seastar::basic_sstring<char, unsigned int, 15> (std::basic_string_view<char>)", "id": "clang:85888211baf8c9bfec45fcadd132d62e5cd5831136573096656ccab6655d00c5", "owner": {"column": 34, "file": "src/core/crypto_openssl.cc", "line": 62, "offset": 2286}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_4f168b953a30da5c contract_85888211baf8c9bfec45(type_2a8bc21b848452ea& self, type_944a8c1d9b091ec2 input);
 
 //@ target seastar::internal::crypto::create_openssl_provider()
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::internal::crypto::crypto_provider> ()", "id": "clang:ac518e06361b9fc07701e183d60349ff5cfc080c1d424bf189c91d944e457a0e", "owner": {"column": 34, "file": "src/core/crypto_openssl.cc", "line": 183, "offset": 6403}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "5322bcfad1bbb3535bda4678199b61583e01891dd7fbf33a8cecfb6b372aa4cf", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "1b4dd1e1981b78834fbfeba61faf324950517e81c143442b156c0598d8967acd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(result) -> bool
+//@ requires openssl_ffi_219()
+//@ ensures openssl_crypto_consistent(result)
+//@ throws true
+//@ modifies nothing
 type_b924d86cbe3e26d0 contract_ac518e06361b9fc07701();
 
 //@ target seastar::internal::crypto::openssl_tls_backend::name() const
 //@ bind {"canonical_signature": "const char *() const", "id": "clang:d2c63c20f1bd64c6b03095c5ebd746f50a35926dbba91a48f13db52ce594e5fa", "owner": {"column": 17, "file": "src/core/crypto_openssl.cc", "line": 49, "offset": 1879}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies nothing
 type_387c7058f6e8c669 contract_d2c63c20f1bd64c6b030(const type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::sha1_hash::(lambda at src/core/crypto_openssl.cc:67:34)::operator()() const noexcept
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:dd5b29df9d6ee952f380b58d72f609ded1a5124d10645155c8a72ee97b57482d", "owner": {"column": 34, "file": "src/core/crypto_openssl.cc", "line": 67, "offset": 2520}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_provider_state_valid(self) -> bool
+//@ antt openssl_ffi_219() -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self)
+//@ throws false
+//@ modifies nothing
 void contract_dd5b29df9d6ee952f380(const type_29b05014180d6216& self) noexcept;
 
 //@ target seastar::internal::crypto::(anonymous)::openssl_md5_finalize(unsigned char *)
 //@ bind {"canonical_signature": "seastar::internal::crypto::md5_hash (unsigned char *)", "id": "clang:dd698c1e4eab03fa90ea9047c1590c4ad7c6886809692068235eb73eae78e597", "owner": {"column": 10, "file": "src/core/crypto_openssl.cc", "line": 102, "offset": 3852}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(ctx, result) -> bool
+//@ requires openssl_ffi_219()
+//@ ensures openssl_crypto_consistent(ctx, result)
+//@ throws true
+//@ modifies ctx
 type_3a304044a074f303 contract_dd698c1e4eab03fa90ea(type_5f45110fdc3bfd6c ctx);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::make_md5_hasher()
 //@ bind {"canonical_signature": "seastar::internal::crypto::md5_hasher ()", "id": "clang:ea0ec16f075ca9901e72bec0cedd68248c6b39b85405d1a07e1cedf844cfce26", "owner": {"column": 37, "file": "src/core/crypto_openssl.cc", "line": 133, "offset": 4715}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies self
 type_2741dc601ba60ee3 contract_ea0ec16f075ca9901e72(type_2a8bc21b848452ea& self);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::init_error_codes()
 //@ bind {"canonical_signature": "void ()", "id": "clang:eb6cf08da5d282b3916651eb927850ab36e533a674d2ed7b0ddf9a4cc477750e", "owner": {"column": 27, "file": "src/core/crypto_openssl.cc", "line": 175, "offset": 6222}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_ffi_219() -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self)
+//@ throws true
+//@ modifies self
 void contract_eb6cf08da5d282b39166(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::base64_encode::(lambda at src/core/crypto_openssl.cc:81:34)::operator()(unsigned long) const
 //@ bind {"canonical_signature": "unsigned long (unsigned long) const", "id": "clang:f694d6b8e7efe3637121a16a06bcc7800cb3340a7d1e71498544f4198506c9b5", "owner": {"column": 34, "file": "src/core/crypto_openssl.cc", "line": 81, "offset": 3076}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "171370eb82bf631b481cad4d9acd5ded5ddfa678e5f76de1c02700357dd837ec", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
-//@ status pending
+//@ status ready
+//@ antt openssl_provider_state_valid(self) -> bool
+//@ antt openssl_ffi_219() -> bool
+//@ antt openssl_crypto_consistent(self, result) -> bool
+//@ requires openssl_provider_state_valid(self)
+//@ requires openssl_ffi_219()
+//@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ throws true
+//@ modifies nothing
 type_1ccd4ff48d738a8a contract_f694d6b8e7efe3637121(const type_c9456950d1d31450& self, type_1ccd4ff48d738a8a input_size);
 }
