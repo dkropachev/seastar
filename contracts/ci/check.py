@@ -16,7 +16,7 @@ import sys
 import uuid
 
 
-TOOLKIT = "03822ec6872618f244806b88184c9f46fc8e2842"
+TOOLKIT = "4a7a1a43e2a14cebafc79fe1a5125f837fb59b08"
 IMAGE = "ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e"
 CONFIG = "sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d"
 BASELINE = "contracts/coverage/initial-backlog.json"
@@ -674,10 +674,10 @@ def execute(source, toolkit, output):
         "--output-directory",
         output / "check",
     ]
+    command += ["--durable"]
     if len(databases) == 1:
         identifier, database = next(iter(databases.items()))
         command += [
-            "--durable",
             "--profile",
             identifier,
             "--compilation-database",

@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: 03822ec6872618f244806b88184c9f46fc8e2842
+          ref: 4a7a1a43e2a14cebafc79fe1a5125f837fb59b08
           path: toolkit
           persist-credentials: false
       - name: Run all bounded Seastar contract test suites
