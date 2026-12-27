@@ -527,8 +527,8 @@ class SidecarReadinessAndBoundaryTests(unittest.TestCase):
             r for rel, (r, _) in counts.items()
             if rel.startswith(("include/seastar/util/", "src/util/"))
         )
-        self.assertEqual(util_ready, 688)
-        self.assertEqual(total_ready, 734)
+        self.assertEqual(util_ready, 694)
+        self.assertEqual(total_ready, 740)
 
     def test_no_boilerplate_placeholders_no_dtor_throws_no_ctor_self_requires(self):
         forbidden = ("postcondition_holds", "state_well_formed", "result_well_formed", "_post(")
