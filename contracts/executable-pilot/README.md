@@ -1,13 +1,147 @@
-# Executable pilot development
+# Seastar `gate` Executable-Level Pilot (`dkropachev/cpp-contracts#18`)
+
+## Axiom-clean 4-stage Seastar `gate` executable pilot (`gate_pilot.py`)
+
+`gate_pilot.py` delivers the end-to-end 4-stage axiom-clean Seastar `gate`
+executable pilot connecting the actual Seastar header
+[`include/seastar/core/gate.hh`](../../include/seastar/core/gate.hh), its
+adjacent contract sidecar
+[`include/seastar/core/gate.hh.contracts.hpp`](../../include/seastar/core/gate.hh.contracts.hpp),
+tracked Seastar `gate` AnTT/MIR models, and the `#219` boundary registry
+[`contracts/boundaries/impossible-and-trusted.json`](../boundaries/impossible-and-trusted.json)
+to `cpp_contracts.executable` (`constructive_logic`, `codegen`, `composition`,
+and `pilot.evidence_chain`):
+
+1. **Stage 1 (Source & contract):** Captures real SHA-256 digests of
+   `include/seastar/core/gate.hh` and `include/seastar/core/gate.hh.contracts.hpp`,
+   Seastar git `source_revision` and `source_dirty` state, verified `ready`
+   contract anchors for `seastar::gate` (`get_count`, `is_closed`, `try_enter`,
+   `leave`, `close`) and `seastar::gate::holder`, keeping annotation readiness
+   strictly separate from proof verdicts and asserting
+   `progress.discharged_by_safety == False`.
+2. **Stage 2 (IR/MIR lowering & stateful gate model):** Emits real LLVM IR
+   (`clang++ -S -emit-llvm`) and captures the real C++ header dependency
+   closure (`-MD -MF`) for `gate-harness.cc` against real `gate.hh`, pins
+   SHA-256 digests of all 12 tracked Seastar `gate` AnTT/MIR/harness artifacts
+   (`GateMethods.antt`, `GateMachine.antt`, `GateDrain.rt`,
+   `GateDrainMir.antt`, `GateDrain.antt`, `GateClose.antt`, `GateRelease.antt`,
+   `GateCapacity.antt`, `GateIncrement.antt`, `Observe.antt`, `Accounting.antt`,
+   `gate-harness.cc`), produces a real `#15` `preservation_summary`, and builds
+   the axiom-clean constructive `seplogic` overlay (`seplogic.Ra.IProd`,
+   `seplogic.Ra.Constructions.Opt`, `seplogic.Ra.Share.Defs.PosShare`) via
+   `cpp_contracts.executable.constructive_logic`.
+3. **Stage 3 (Checked `dev` & `o3` Clang build + dual-kernel AnTT):** Elaborates
+   and dual-kernel checks the profile-bound `SeastarGatePilot` constructive
+   AnTT proof closure using real `antt check` and `antt-core --kernel both`
+   with **ZERO `--allow-axioms`** and **ZERO `--allow-holes`**, asserting
+   `"kernel: new"`, `"kernel: proved"`, `"axioms: none"` on every root,
+   `"0 with holes"`, and terminal `"passed"` (exit 0). Compiles and links real
+   `gate-harness.cc` against `include/seastar/core/gate.hh` for both `dev`
+   (`c++23-dev`, `-O0`) and `o3` (`c++23-o3`, `-O3`) profiles under the
+   explicit `#219` `compiler/ordinary-clang-seastar-executable` boundary
+   (`codegen_representation = "clang-cpp23-explicit-boundary"`,
+   `rattle_verdict_bridge_present = False`, `codegen_bridge = None`) — never
+   misrepresenting `clang++` as a Rattle `RattleVerdict` proved whole-program
+   compiler.
+4. **Stage 4 (ABI/linking/runtime composition & executable artifact):**
+   Inspects the real compiled x86-64 ELF binary (`inspect_elf_boundaries`),
+   runs a live process observation (`exit_code == 0`, ELF SHA-256 verified
+   before and after execution), records exact `environment/toolchain.lock.json`,
+   compiler/AnTT binary, build-input, and link-input digests, classifies the
+   explicit out-of-header Seastar runtime hooks (`gate-runtime-hooks.o`) as
+   `TrustedExternalDeclaration` in `#17` `assess_abi_linking_boundaries` (never
+   as proved internal functions), validates `#219` boundary honesty via
+   [`contracts/boundaries/policy.py`](../boundaries/policy.py), and composes
+   the 4-stage `cpp_contracts.executable.pilot.evidence_chain`.
+
+The resulting verdict is explicitly **`conditional`** (`unconditional_proved = False`,
+`progress.outcome = "unproved"`, `progress.discharged_by_safety = False`),
+never unconditional `proved`.
+
+### Running the pilot and full test suite inside pinned `7702c5d1fda9`
+
+Run the live 4-stage pilot for both `dev` and `o3` profiles offline inside the
+pinned container image `7702c5d1fda9`:
+
+```sh
+podman run --rm --network none --userns=keep-id \
+  -e PYTHONPATH=/toolkit -e CPP_CONTRACTS_TOOLKIT=/toolkit -e PYTHONDONTWRITEBYTECODE=1 \
+  -v /extra/dkropachev/cpp-contracts:/toolkit:ro \
+  -v "$(pwd):/source:rw" -w /source 7702c5d1fda9 \
+  python3 -B contracts/executable-pilot/gate_pilot.py --output /tmp/gate-pilot-dev --profile dev
+
+podman run --rm --network none --userns=keep-id \
+  -e PYTHONPATH=/toolkit -e CPP_CONTRACTS_TOOLKIT=/toolkit -e PYTHONDONTWRITEBYTECODE=1 \
+  -v /extra/dkropachev/cpp-contracts:/toolkit:ro \
+  -v "$(pwd):/source:rw" -w /source 7702c5d1fda9 \
+  python3 -B contracts/executable-pilot/gate_pilot.py --output /tmp/gate-pilot-o3 --profile o3
+```
+
+Run the full `contracts/executable-pilot` test suite (including live `dev` and
+`o3` dual-kernel verification, all 10 invalidation axes, and all negative
+controls, with **0 skips**):
+
+```sh
+podman run --rm --network none --userns=keep-id \
+  -e PYTHONPATH=/toolkit -e CPP_CONTRACTS_TOOLKIT=/toolkit -e PYTHONDONTWRITEBYTECODE=1 \
+  -v /extra/dkropachev/cpp-contracts:/toolkit:ro \
+  -v "$(pwd):/source:rw" -w /source 7702c5d1fda9 \
+  python3 -B -m unittest discover -s contracts/executable-pilot -p 'test_*.py' -v
+```
+
+### 10-axis fail-closed invalidation matrix
+
+`verify_seastar_gate_pilot_evidence(evidence, *, repo_root, expected_elf_path=...)`
+fails closed and deterministically attributes invalidation across all 10 axes
+(verified live in `test_gate_pilot_complete.py`):
+
+| # | Axis | Checked artifact / binding |
+|---|---|---|
+| 1 | `source` | Live SHA-256 of `include/seastar/core/gate.hh` and Stage 1 source binding |
+| 2 | `contract` | Live SHA-256 of `include/seastar/core/gate.hh.contracts.hpp` and sidecar target anchors |
+| 3 | `dependency` | Live SHA-256 closure of all headers emitted by `clang++ -MD -MF` (`gate.hh`, `future.hh`, Boost, libstdc++) |
+| 4 | `profile` | Profile consistency (`dev` <-> `o3`, `-O0` <-> `-O3`, `BackendConfig`, and dual-kernel `SeastarGatePilot.profile_tag_matches` theorem) |
+| 5 | `model` | Live SHA-256 of all 12 tracked `SEASTAR_GATE_MODEL_FILES`, generated `SeastarGatePilot/src/Lib.antt`, and constructive `seplogic` overlay `.oantt` artifacts |
+| 6 | `toolchain` | Live SHA-256 of `environment/toolchain.lock.json` and pinned `clang++`, `antt`, and `antt-core` binaries |
+| 7 | `build_inputs` | Exact compiler flags, defines, include directories, `gate-harness.cc`, and `gate-runtime-hooks.cc` digests |
+| 8 | `link_inputs` | Exact linker flags, PIE/noexecstack/RELRO/NOW policy, and live linked `.o` object digests |
+| 9 | `elf_digest` | Cross-stage ELF SHA-256 consistency (Stage 3, Stage 4, process observation, `pilot_chain`, and replaced ELF detection) |
+| 10 | `elf_bytes` | Live on-disk ELF magic, header boundaries (`inspect_elf_boundaries`), byte size, and SHA-256 (detects any single-bit/single-byte flip on disk) |
+
+In addition, `verify_seastar_gate_pilot_evidence` rejects forged fingerprints,
+broken 4-stage cryptographic continuity, `outcome="proved"` /
+`unconditional_proved=True`, `progress.discharged_by_safety=True`, non-zero
+holes, single-kernel replay, forbidden `--allow-axioms`/`--allow-holes` flags,
+cross-profile receipt replay, and dropped or promoted `#219` boundary
+assumptions.
+
+### Explicit `#219` / `#216` / `#218` trust boundaries and progress separation
+
+- **`#219` (Impossible and trusted boundaries):** Every cataloged entry in
+  [`contracts/boundaries/impossible-and-trusted.json`](../boundaries/impossible-and-trusted.json)
+  is checked by `contracts/boundaries/policy.py`. `compiler/ordinary-clang-seastar-executable`
+  remains explicitly `unsupported`, `unexamined/optional-build-modes-and-features`
+  remains `unexamined`, and external FFI/runtime/kernel boundaries (`glibc`/`libstdc++`,
+  Linux x86-64 syscalls/loader, unwinder hooks, and the 7 out-of-header Seastar
+  runtime hooks in `gate-runtime-hooks.o`) remain explicitly `conditional` with
+  required assumptions — never silently promoted to unconditional `proved`.
+- **`#216` (Optimization & codegen):** Checked `dev` (`-O0`) and `o3` (`-O3`)
+  builds bind distinct ELF binaries with `fallback=False`; full Clang backend
+  translation correctness for ordinary C++ Seastar executables stays an explicit
+  compiler-translation assumption.
+- **`#218` (Progress & liveness separation):** Safety proofs never discharge
+  progress (`progress.outcome == "unproved"`, `progress.discharged_by_safety == False`).
+  `seastar::gate::close()` drain completion depends on separate caller,
+  scheduler fairness, wakeup delivery, and non-starvation premises.
+
+---
+
+## Component & configured-method experiments
 
 [Five configured gate methods](gate-methods.md) have conditional component
 equations, negative tests, native lifecycle coverage and checks against
 generated Rattle MIR. The [combined command](gate-methods.md#running-all-five-components-together)
 checks that all five use the same checkout, program inputs and toolchain.
-
-This experiment remains **unproved**. The current scheduling integration probe
-is a prerequisite, not the representative stateful gate pilot required by issue
-18. No executable has a checked source-to-process assurance chain yet.
 
 `components.py` reuses the core-suite's tracked preparation recipe and original
 adjacent scheduling contract. It invokes shared fresh source-contract and
