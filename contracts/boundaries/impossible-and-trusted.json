@@ -236,6 +236,11 @@
           "scope": "symbol-scoped"
         },
         {
+          "path": "include/seastar/core/coroutine.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
           "path": "include/seastar/core/future.hh",
           "generated": false,
           "scope": "symbol-scoped"
@@ -252,6 +257,16 @@
         },
         {
           "path": "include/seastar/core/sharded.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
+          "path": "include/seastar/core/when_all.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
+          "path": "include/seastar/coroutine/all.hh",
           "generated": false,
           "scope": "symbol-scoped"
         },
@@ -293,6 +308,11 @@
       ],
       "target_patterns": [
         "seastar::future::then*",
+        "seastar::future::handle_exception*",
+        "seastar::future::finally*",
+        "seastar::futurize_invoke*",
+        "seastar::coroutine::all::*",
+        "seastar::coroutine::lambda::*",
         "seastar::with_gate*",
         "seastar::try_with_gate*",
         "seastar::with_semaphore*",
@@ -512,7 +532,17 @@
           "scope": "symbol-scoped"
         },
         {
+          "path": "include/seastar/core/coroutine.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
           "path": "include/seastar/core/fair_queue.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
+          "path": "include/seastar/core/future.hh",
           "generated": false,
           "scope": "symbol-scoped"
         },
@@ -523,6 +553,16 @@
         },
         {
           "path": "include/seastar/core/semaphore.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
+          "path": "include/seastar/core/when_all.hh",
+          "generated": false,
+          "scope": "symbol-scoped"
+        },
+        {
+          "path": "include/seastar/coroutine/switch_to.hh",
           "generated": false,
           "scope": "symbol-scoped"
         },
@@ -551,6 +591,10 @@
         "seastar::gate::close",
         "seastar::basic_semaphore::wait*",
         "seastar::condition_variable::wait*",
+        "seastar::future::wait",
+        "seastar::when_all*",
+        "seastar::internal::awaiter::await_suspend*",
+        "seastar::coroutine::switch_to::await_suspend*",
         "seastar::fair_queue::*",
         "seastar::smp::submit_to",
         "seastar::reactor::run_tasks"

@@ -4,14 +4,21 @@ This branch anchors all seven core Seastar semantic areas to their real
 Clang-inventoried adjacent sidecars (`gate.hh.contracts.hpp`,
 `semaphore.hh.contracts.hpp` + `semaphore.cc.contracts.hpp`,
 `condition-variable.hh.contracts.hpp` + `condition-variable.cc.contracts.hpp`,
-`abort_source.hh.contracts.hpp`, `future.hh.contracts.hpp`,
+`abort_source.hh.contracts.hpp`, `future.hh.contracts.hpp` +
+`future.cc.contracts.hpp` + `when_all.hh.contracts.hpp`,
 `defer.hh.contracts.hpp` + `deferred.cc.contracts.hpp`,
-`coroutine.hh.contracts.hpp`, and `sharded.hh.contracts.hpp` +
-`smp.hh.contracts.hpp`) via `suite_alignment.py`,
-and adds actual-source integration probes, sync primitive regression checks
-(`test_sync_primitives.py`), and partial cleanup checks. All 170 targets across
-`gate.hh` (41), `semaphore.hh` (64), `semaphore.cc` (15),
-`condition-variable.hh` (39), and `condition-variable.cc` (11) now carry
+`coroutine.hh.contracts.hpp` +
+`coroutine/{all,as_future,exception,generator,switch_to}.hh.contracts.hpp`,
+and `sharded.hh.contracts.hpp` + `smp.hh.contracts.hpp`) via
+`suite_alignment.py`, and adds actual-source integration probes, sync primitive
+regression checks (`test_sync_primitives.py`), future/promise/coroutine
+regression checks (`test_future_coroutine.py`), and partial cleanup checks.
+All 170 synchronization-primitive targets (`gate.hh`: 41, `semaphore.hh`: 64,
+`semaphore.cc`: 15, `condition-variable.hh`: 39, `condition-variable.cc`: 11)
+and all 479 future/promise/coroutine targets (`future.hh`: 237, `future.cc`:
+27, `when_all.hh`: 48, `coroutine.hh`: 50, `coroutine/all.hh`: 13,
+`coroutine/as_future.hh`: 8, `coroutine/exception.hh`: 12,
+`coroutine/generator.hh`: 76, `coroutine/switch_to.hh`: 8) now carry
 `status ready` contracts (`0` pending), with explicit `#216` conditional
 progress boundaries and `#217` callback assumptions. Annotation readiness is
 never conflated with proof: aggregate status stays explicitly `unproved` with

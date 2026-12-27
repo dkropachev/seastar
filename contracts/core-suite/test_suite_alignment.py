@@ -201,8 +201,20 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
         self.assertEqual(areas["cancellation"]["sidecar"]["proof_status"], "unproved")
 
         self.assertIn("include/seastar/core/future.hh", areas["future-completion"]["headers"])
+        self.assertIn("src/core/future.cc", areas["future-completion"]["headers"])
+        self.assertIn("include/seastar/core/when_all.hh", areas["future-completion"]["headers"])
         self.assertEqual(areas["future-completion"]["sidecar"]["target_count"], 237)
+        self.assertEqual(areas["future-completion"]["sidecar"]["ready_count"], 237)
+        self.assertEqual(areas["future-completion"]["sidecar"]["pending_count"], 0)
         self.assertEqual(areas["future-completion"]["sidecar"]["proof_status"], "unproved")
+        extra_future = {item["file"]: item for item in areas["future-completion"]["additional_sidecars"]}
+        self.assertEqual(
+            {k: (v["target_count"], v["ready_count"], v["pending_count"], v["proof_status"]) for k, v in extra_future.items()},
+            {
+                "src/core/future.cc.contracts.hpp": (27, 27, 0, "unproved"),
+                "include/seastar/core/when_all.hh.contracts.hpp": (48, 48, 0, "unproved"),
+            },
+        )
 
         self.assertIn("include/seastar/util/defer.hh", areas["cleanup"]["headers"])
         self.assertEqual(areas["cleanup"]["sidecar"]["ready_count"], 4)
@@ -212,7 +224,20 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
 
         self.assertIn("include/seastar/core/coroutine.hh", areas["coroutine-lifetimes"]["headers"])
         self.assertEqual(areas["coroutine-lifetimes"]["sidecar"]["target_count"], 50)
+        self.assertEqual(areas["coroutine-lifetimes"]["sidecar"]["ready_count"], 50)
+        self.assertEqual(areas["coroutine-lifetimes"]["sidecar"]["pending_count"], 0)
         self.assertEqual(areas["coroutine-lifetimes"]["sidecar"]["proof_status"], "unproved")
+        extra_coro = {item["file"]: item for item in areas["coroutine-lifetimes"]["additional_sidecars"]}
+        self.assertEqual(
+            {k: (v["target_count"], v["ready_count"], v["pending_count"], v["proof_status"]) for k, v in extra_coro.items()},
+            {
+                "include/seastar/coroutine/all.hh.contracts.hpp": (13, 13, 0, "unproved"),
+                "include/seastar/coroutine/as_future.hh.contracts.hpp": (8, 8, 0, "unproved"),
+                "include/seastar/coroutine/exception.hh.contracts.hpp": (12, 12, 0, "unproved"),
+                "include/seastar/coroutine/generator.hh.contracts.hpp": (76, 76, 0, "unproved"),
+                "include/seastar/coroutine/switch_to.hh.contracts.hpp": (8, 8, 0, "unproved"),
+            },
+        )
 
         self.assertIn("include/seastar/core/sharded.hh", areas["shard-ownership"]["headers"])
         self.assertIn("include/seastar/core/smp.hh", areas["shard-ownership"]["headers"])
