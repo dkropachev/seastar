@@ -123,7 +123,7 @@ contracts --root . --container never lint --format json
 contracts --root . --container never gate --format json
 ```
 
-### Run Complete 6-Profile Dual-Kernel Verification, Replay Bundles & Gate (`exit 0`)
+### Check source verification and replay across six profiles
 
 Inside the pinned dual-kernel AnTT toolchain container (`contracts.toml [toolchain].image`):
 
@@ -132,18 +132,21 @@ contracts --root . --container never seastar verify \
   --output build/seastar-verify --workers 4 --json
 ```
 
-This runs zero-error hygiene lint (323 sidecars / 9,069 targets), 7-area core
-suite + 8 verification domains via real dual-kernel AnTT (`antt check` +
-`antt-core --kernel both`, zero axioms/holes), clean and warm incremental replay
-bundles across all 6 profiles (`53,736` entries, 100% warm hit rate, 0
-equivalence mismatches), and `contracts gate` (`exit_code == 0`,
-`status == "passed"`, `whole_project_complete == true`,
-`overall_verdict == "conditional"`, `unconditional_proved == false`,
-`progress.discharged_by_safety == false`).
+The current source report has zero lint errors and agreement between the
+clean and warm runs. All 53,736 full-scope targets remain unproved. The
+gate also reports 10,942 boundary verdicts outside the allowed set and a
+warm-cache budget failure. Inspect `.gate_report.blockers`. The command
+exits 1 with `whole_project_complete == false`. Run the matrix separately
+even when this happens.
 
-### Run Complete 6-Profile 5-Stage M2 Executable Matrix (`align` + `gate` × 6 Profiles)
+### Check the six-profile executable pilots
 
 ```sh
 contracts --root . --container never seastar matrix \
   --output build/seastar-matrix --json
 ```
+
+The matrix exits 1 with `overall_verdict == "incomplete"`. Inspect each
+alignment cell's `align_return_bits` field for its conditional arithmetic
+claim and assumptions. The pilot checks leave the whole executable
+unproved. A complete verdict also requires independent incremental replay.

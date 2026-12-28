@@ -7,18 +7,19 @@ enforcement are implemented natively in Rust via `contracts-incremental` and
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
-### Measured Native Rust 6-Profile Whole-Library Results (53,736 entries)
-- **Scope:** All 323 adjacent sidecars (`310` with target blocks), `9,069` ready
-  targets × `6` declared Linux x86-64 profiles = **`53,736`** profile-target
-  entries (`0` pending, `0` lint errors, `27` `#219` boundaries enforced).
-- **Cold / clean pass:** `29.9s` (`53,736` misses, budget `600s`)
-- **Warm / incremental pass:** `26.7s` (`53,736` hits / `0` misses, `100.0%`
-  warm cache hit rate vs `85%` minimum, budget `60s`)
-- **Peak memory:** `< 4.0 GiB` (within `4,194,304 KiB` budget)
-- **Phase 1 & Phase 2 replay equivalence:** `equivalent == true`, `0` mismatches,
-  `contracts gate` `exit_code == 0`, `whole_project_complete == true`,
-  `overall_verdict == "conditional"`, `unconditional_proved == false`,
-  `progress.discharged_by_safety == false`.
+## Six-profile replay
+
+The clean and warm passes evaluate the same 53,736 profile targets. Profile
+scopes vary, so the 9,069 ready blocks do not each appear six times. The
+previous cache numbers reflected reuse of domain examples. Those examples
+cannot establish behavior of a production function.
+
+Both passes currently report 53,736 misses and zero hits. Their verdicts
+agree, but the gate fails. The warm pass must meet the 85% minimum configured
+in `contracts.toml`. The 25% cap on reverified targets applies to a separate
+changed-input experiment. Inspect `.gate_report.budget.checks` for measured
+elapsed time, memory, hit rate and limits. The overall result remains
+`unproved` and the command exits 1.
 
 ```sh
 contracts --root . seastar verify --output build/seastar-verify --workers 4 --json
