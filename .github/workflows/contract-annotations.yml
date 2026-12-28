@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: b34885e # pin updated after Wave 6+7 merge
+          ref: d2f7eb00888ba83ca23bdfe90bab3c712ce74635
           path: toolkit
           persist-credentials: false
       - name: Build native Rust contracts and xtask binaries
@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$GATE_OUTPUT"
-          toolkit/rust/target/release/xtask proof-resources host --output "$GATE_OUTPUT/host-resources.json"
+          toolkit/rust/target/release/xtask proof-resources host --min-disk-gib 10 --output "$GATE_OUTPUT/host-resources.json"
           timeout --kill-after=30s 1200s docker pull "$CONTRACT_IMAGE"
           test "$(timeout --kill-after=5s 20s docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = "$CONTRACT_IMAGE_ID"
       - name: Run native Rust PR CI and coverage gate checks

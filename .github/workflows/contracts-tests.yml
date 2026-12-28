@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: b34885e # pin updated after Wave 6+7 merge
+          ref: d2f7eb00888ba83ca23bdfe90bab3c712ce74635
           path: toolkit
           persist-credentials: false
       - name: Verify zero Python files remain under source/contracts
