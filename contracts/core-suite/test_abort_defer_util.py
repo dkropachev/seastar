@@ -12,23 +12,18 @@ from cpp_contracts.contracts.sidecars import blocks as parse_sidecar_blocks
 from cpp_contracts.inventory.extract import digest as ir_digest
 import suite_alignment as alignment
 
-try:
-    from cpp_contracts.lifetime import (
-        current_implementation as ir_current_implementation,
-        dispatch as lifetime_dispatch,
-        execute as lifetime_execute,
-        unwinding as lifetime_unwinding,
-    )
-    from cpp_contracts.lifetime.schema import (
-        IRError as LifetimeIRError,
-        SCHEMA_VERSION as IR_SCHEMA_VERSION,
-        SEMANTICS as IR_SEMANTICS,
-        validate as validate_lifetime_ir,
-    )
-
-    HAS_LIFETIME_191 = True
-except ImportError:  # Older pinned toolkit (03822ec) before #191 landed
-    HAS_LIFETIME_191 = False
+from cpp_contracts.lifetime import (
+    current_implementation as ir_current_implementation,
+    dispatch as lifetime_dispatch,
+    execute as lifetime_execute,
+    unwinding as lifetime_unwinding,
+)
+from cpp_contracts.lifetime.schema import (
+    IRError as LifetimeIRError,
+    SCHEMA_VERSION as IR_SCHEMA_VERSION,
+    SEMANTICS as IR_SEMANTICS,
+    validate as validate_lifetime_ir,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -527,8 +522,8 @@ class SidecarReadinessAndBoundaryTests(unittest.TestCase):
             r for rel, (r, _) in counts.items()
             if rel.startswith(("include/seastar/util/", "src/util/"))
         )
-        self.assertEqual(util_ready, 694)
-        self.assertEqual(total_ready, 740)
+        self.assertEqual(util_ready, 696)
+        self.assertEqual(total_ready, 742)
 
     def test_no_boilerplate_placeholders_no_dtor_throws_no_ctor_self_requires(self):
         forbidden = ("postcondition_holds", "state_well_formed", "result_well_formed", "_post(")
@@ -988,7 +983,6 @@ class UtilPrimitivesVerificationTests(unittest.TestCase):
             )
 
 
-@unittest.skipUnless(HAS_LIFETIME_191, "requires cpp-contracts #191 lifetime IR modules")
 class LifetimeIR191IntegrationTests(unittest.TestCase):
     """Real #191 lifetime IR execution, unwinding, and #217 dispatch checks for abort_source/defer/noncopyable_function."""
 

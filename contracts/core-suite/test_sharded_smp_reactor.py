@@ -13,23 +13,18 @@ from cpp_contracts.contracts.sidecars import blocks as parse_sidecar_blocks
 from cpp_contracts.inventory.extract import digest as ir_digest
 import suite_alignment as alignment
 
-try:
-    from cpp_contracts.lifetime import (
-        current_implementation as ir_current_implementation,
-        dispatch as lifetime_dispatch,
-        execute as lifetime_execute,
-        unwinding as lifetime_unwinding,
-    )
-    from cpp_contracts.lifetime.schema import (
-        IRError as LifetimeIRError,
-        SCHEMA_VERSION as IR_SCHEMA_VERSION,
-        SEMANTICS as IR_SEMANTICS,
-        validate as validate_lifetime_ir,
-    )
-
-    HAS_LIFETIME_191 = True
-except ImportError:  # Older pinned toolkit (03822ec) before #191 landed
-    HAS_LIFETIME_191 = False
+from cpp_contracts.lifetime import (
+    current_implementation as ir_current_implementation,
+    dispatch as lifetime_dispatch,
+    execute as lifetime_execute,
+    unwinding as lifetime_unwinding,
+)
+from cpp_contracts.lifetime.schema import (
+    IRError as LifetimeIRError,
+    SCHEMA_VERSION as IR_SCHEMA_VERSION,
+    SEMANTICS as IR_SEMANTICS,
+    validate as validate_lifetime_ir,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -455,7 +450,7 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
             total_pending += p
 
         self.assertEqual(total_pending, 0, f"pending targets remain: { {k: v for k, v in counts.items() if v[1]} }")
-        self.assertEqual(total_ready, 1652)
+        self.assertEqual(total_ready, 1663)
         expected_key = {
             "include/seastar/core/sharded.hh.contracts.hpp": (123, 0),
             "include/seastar/core/shard_id.hh.contracts.hpp": (2, 0),
@@ -465,7 +460,7 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
             "include/seastar/core/scheduling.hh.contracts.hpp": (33, 0),
             "include/seastar/core/scheduling_specific.hh.contracts.hpp": (20, 0),
             "include/seastar/core/reactor.hh.contracts.hpp": (41, 0),
-            "src/core/reactor.cc.contracts.hpp": (591, 0),
+            "src/core/reactor.cc.contracts.hpp": (595, 0),
             "src/core/reactor_backend.hh.contracts.hpp": (49, 0),
             "src/core/reactor_backend.cc.contracts.hpp": (268, 0),
             "include/seastar/core/fair_queue.hh.contracts.hpp": (23, 0),
@@ -480,7 +475,7 @@ class SidecarReadinessAndSoundnessTests(unittest.TestCase):
             "include/seastar/core/task.hh.contracts.hpp": (10, 0),
             "include/seastar/core/loop.hh.contracts.hpp": (46, 0),
             "include/seastar/core/thread.hh.contracts.hpp": (22, 0),
-            "src/core/thread.cc.contracts.hpp": (26, 0),
+            "src/core/thread.cc.contracts.hpp": (33, 0),
             "src/core/systemwide_memory_barrier.cc.contracts.hpp": (7, 0),
         }
         for rel, exp in expected_key.items():
@@ -997,7 +992,6 @@ class SchedulingFairQueueAndTimerDeadlineTests(unittest.TestCase):
             ts.expire_up_to(10)
 
 
-@unittest.skipUnless(HAS_LIFETIME_191, "requires cpp-contracts #191 lifetime IR modules")
 class LifetimeIR191ShardedReactorTests(unittest.TestCase):
     """Real #191 dispatch, intrusive-list, and unwinding IR checks anchored to real #198 clang IDs."""
 

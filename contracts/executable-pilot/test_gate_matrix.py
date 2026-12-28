@@ -21,14 +21,14 @@ class MatrixTests(unittest.TestCase):
         entries, committed = {}, b""
         for name, pair in matrix.DEBUG_OWNERS.items():
             old, new = (dict(file=matrix.HEADER, line=n, column=c, offset=o) for n, c, o in pair)
-            entries[name] = {"entry": dict(owner=new, qualified_name=name)}
+            entries[name] = {"variants": [{"entry": dict(owner=new, qualified_name=name)}]}
             committed += PREFIX + json.dumps(dict(id=name, owner=old)).encode() + b"\n//@ status pending\n"
         with patch.object(matrix, "entries_by_id", return_value=entries):
             refreshed = matrix.debug_owners(committed, {})
             self.assertEqual(refreshed.count(b"//@ status pending"), 4)
             with self.assertRaisesRegex(ValueError, "missing Debug"):
                 matrix.debug_owners(b"", {})
-            entries[name]["entry"]["owner"]["offset"] += 1
+            entries[name]["variants"][0]["entry"]["owner"]["offset"] += 1
             with self.assertRaisesRegex(ValueError, "different Debug"):
                 matrix.debug_owners(committed, {})
 

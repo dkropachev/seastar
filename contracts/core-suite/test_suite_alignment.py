@@ -173,8 +173,8 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
         areas = result["areas"]
         self.assertEqual(set(areas), set(CORE_SEASTAR_AREAS))
         self.assertIn("include/seastar/core/gate.hh", areas["gate-closure-accounting"]["headers"])
-        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["target_count"], 41)
-        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["ready_count"], 41)
+        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["target_count"], 45)
+        self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["ready_count"], 45)
         self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["pending_count"], 0)
         self.assertEqual(areas["gate-closure-accounting"]["sidecar"]["proof_status"], "unproved")
 
@@ -203,15 +203,15 @@ class CoreSuiteAlignmentTests(unittest.TestCase):
         self.assertIn("include/seastar/core/future.hh", areas["future-completion"]["headers"])
         self.assertIn("src/core/future.cc", areas["future-completion"]["headers"])
         self.assertIn("include/seastar/core/when_all.hh", areas["future-completion"]["headers"])
-        self.assertEqual(areas["future-completion"]["sidecar"]["target_count"], 237)
-        self.assertEqual(areas["future-completion"]["sidecar"]["ready_count"], 237)
+        self.assertEqual(areas["future-completion"]["sidecar"]["target_count"], 238)
+        self.assertEqual(areas["future-completion"]["sidecar"]["ready_count"], 238)
         self.assertEqual(areas["future-completion"]["sidecar"]["pending_count"], 0)
         self.assertEqual(areas["future-completion"]["sidecar"]["proof_status"], "unproved")
         extra_future = {item["file"]: item for item in areas["future-completion"]["additional_sidecars"]}
         self.assertEqual(
             {k: (v["target_count"], v["ready_count"], v["pending_count"], v["proof_status"]) for k, v in extra_future.items()},
             {
-                "src/core/future.cc.contracts.hpp": (27, 27, 0, "unproved"),
+                "src/core/future.cc.contracts.hpp": (28, 28, 0, "unproved"),
                 "include/seastar/core/when_all.hh.contracts.hpp": (48, 48, 0, "unproved"),
             },
         )

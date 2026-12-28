@@ -41,7 +41,9 @@ def debug_owners(committed, report):
     for line in committed.splitlines(keepends=True):
         if line.startswith(gate_revision.PREFIX):
             binding = json.loads(line[len(gate_revision.PREFIX):])
-            entry = entries[binding["id"]]["entry"]
+            variants = entries[binding["id"]]["variants"]
+            require(len(variants) == 1, "ambiguous Debug helper definition")
+            entry = variants[0]["entry"]
             name = entry["qualified_name"]
             if name in DEBUG_OWNERS:
                 old, new = (dict(file=HEADER, line=n, column=c, offset=o) for n, c, o in DEBUG_OWNERS[name])

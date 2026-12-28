@@ -699,7 +699,7 @@ def parse_seastar_sidecar(source_root: Path | str, source_relpath: str) -> dict[
     raw_blocks = [chunk.strip() for chunk in sc_text.split("\n\n") if chunk.strip()]
     preamble_chunks: list[str] = []
     targets: list[dict[str, Any]] = []
-    seen_target_ids: set[str] = set()
+    seen_profiles_by_tid: dict[str, set[str] | None] = {}
 
     for block in raw_blocks:
         lines = block.splitlines()
@@ -751,9 +751,19 @@ def parse_seastar_sidecar(source_root: Path | str, source_relpath: str) -> dict[
                 f"{sidecar_relpath}: target {target_name!r} has invalid //@ status {status!r}"
             )
         tid = bind_payload["id"]
-        if tid in seen_target_ids:
-            raise SeastarIncrementalError(f"{sidecar_relpath}: duplicate target_id {tid!r}")
-        seen_target_ids.add(tid)
+        raw_bind_profiles = bind_payload.get("profiles")
+        cur_profiles = (
+            {str(k) for k in raw_bind_profiles.keys() if isinstance(k, str) and k}
+            if isinstance(raw_bind_profiles, dict) and raw_bind_profiles
+            else None
+        )
+        if tid in seen_profiles_by_tid:
+            prev_profiles = seen_profiles_by_tid[tid]
+            if prev_profiles is None or cur_profiles is None or (prev_profiles & cur_profiles):
+                raise SeastarIncrementalError(f"{sidecar_relpath}: duplicate target_id {tid!r}")
+            prev_profiles.update(cur_profiles)
+        else:
+            seen_profiles_by_tid[tid] = set(cur_profiles) if cur_profiles is not None else None
 
         owner = bind_payload.get("owner") if isinstance(bind_payload.get("owner"), dict) else {}
         if owner.get("file") and owner.get("file") != source_relpath:
@@ -767,6 +777,7 @@ def parse_seastar_sidecar(source_root: Path | str, source_relpath: str) -> dict[
             "qualified_name": target_name,
             "status": status,
             "bind": bind_payload,
+            "profiles": sorted(cur_profiles) if cur_profiles is not None else [],
             "clauses": clauses,
             "declaration": " ".join(decl_lines),
             "block_sha256": block_sha,
@@ -1207,9 +1218,17 @@ def extract_seastar_incremental_bundle(
     for relpath in effective_sources:
         parsed = parse_seastar_sidecar(root, relpath)
         parsed_files[relpath] = parsed
-        tlist = list(parsed["targets"])
         if max_targets_per_file is not None:
-            tlist = tlist[:max_targets_per_file]
+            allowed_tids: list[str] = []
+            for t in parsed["targets"]:
+                if t["target_id"] not in allowed_tids:
+                    allowed_tids.append(t["target_id"])
+                if len(allowed_tids) >= max_targets_per_file:
+                    break
+            allowed_set = set(allowed_tids)
+            tlist = [t for t in parsed["targets"] if t["target_id"] in allowed_set]
+        else:
+            tlist = list(parsed["targets"])
         selected_targets_by_file[relpath] = tlist
         sel_incs, all_incs = _trace_all_transitive_includes(
             root, relpath, selected_sources_set, transitive_header_cache
@@ -1280,6 +1299,9 @@ def extract_seastar_incremental_bundle(
             })
 
             for target in selected_targets_by_file[relpath]:
+                t_profiles = target.get("profiles") or []
+                if t_profiles and pid not in t_profiles:
+                    continue
                 tid = target["target_id"]
                 qname = target["qualified_name"]
                 deps, closure_ok = deps_by_target[tid]
