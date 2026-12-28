@@ -170,7 +170,7 @@ podman run --rm --network none --userns=keep-id \
   -e PYTHONPATH=/toolkit \
   -e CPP_CONTRACTS_TOOLKIT=/toolkit \
   -e PYTHONDONTWRITEBYTECODE=1 \
-  -v /extra/dkropachev/cpp-contracts:/toolkit:ro \
+  -v /path/to/cpp-contracts:/toolkit:ro \
   -v "$(pwd):/source:ro" \
   -w /source \
   7702c5d1fda9 \
@@ -180,5 +180,5 @@ podman run --rm --network none --userns=keep-id \
 Run all 6 Seastar contract test suites against the pinned toolkit checkout:
 
 ```sh
-python3 contracts/run_tests.py --toolkit /extra/dkropachev/cpp-contracts
+python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts
 ```

@@ -1755,8 +1755,13 @@ def _build_coverage_manifest_from_inputs(
             raw_fns = spec.get("targets")
         if p_status == "inventoried":
             if raw_fns is None:
-                fn_rows = [
-                    {
+                fn_rows = []
+                for t in sidecar_inventory["targets"]:
+                    pf_map = t.get("profile_fingerprints") or {}
+                    if pf_map and pid not in pf_map:
+                        continue
+                    p_fp = pf_map.get(pid) or {}
+                    fn_rows.append({
                         "profile_id": pid,
                         "target_id": t["target_id"],
                         "name": t["qualified_name"],
@@ -1765,11 +1770,9 @@ def _build_coverage_manifest_from_inputs(
                         "annotation_status": t["annotation_status"],
                         "completion": "required" if t["annotation_status"] == "pending" else "complete",
                         "proof_status": "unproved",
-                        "source_fingerprint": t.get("source_fingerprint"),
-                        "dependency_fingerprint": t.get("dependency_fingerprint"),
-                    }
-                    for t in sidecar_inventory["targets"]
-                ]
+                        "source_fingerprint": p_fp.get("source_fingerprint") or t.get("source_fingerprint"),
+                        "dependency_fingerprint": p_fp.get("dependency_fingerprint") or t.get("dependency_fingerprint"),
+                    })
             else:
                 if not isinstance(raw_fns, list):
                     raise SeastarCoverageGateError(f"profile_reports[{pid!r}].functions must be a list")

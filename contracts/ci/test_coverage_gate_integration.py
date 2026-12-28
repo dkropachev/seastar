@@ -1836,6 +1836,29 @@ class SeastarCoverageGateIntegrationTests(unittest.TestCase):
                 expected_line = 326 if pid.endswith("-debug") else 83
                 self.assertEqual(fn["source"]["line"], expected_line)
 
+            # Also verify profile_reports with raw_fns=None filters per-profile variants and fingerprints
+            manifest_pr = GATE_INT._build_coverage_manifest_from_inputs(
+                sidecar_inventory=inv,
+                profile_reports={
+                    pid: {"status": "inventoried", "unobserved_source_files": []}
+                    for pid in GATE_INT.DECLARED_PROFILES
+                },
+                backlog_summary=None,
+                declared_profiles=GATE_INT.DECLARED_PROFILES,
+                default_revision="a" * 40,
+                repo_root=disjoint_root,
+            )
+            self.assertEqual([p["function_count"] for p in manifest_pr["profiles"]], [1] * 6)
+            self.assertEqual(len(manifest_pr["functions"]), 6)
+            by_pid_pr = {fn["profile_id"]: fn for fn in manifest_pr["functions"]}
+            self.assertEqual(set(by_pid_pr), set(GATE_INT.DECLARED_PROFILES))
+            for pid, fn in by_pid_pr.items():
+                is_dbg = pid.endswith("-debug")
+                self.assertEqual(fn["source"]["line"], 326 if is_dbg else 83)
+                prefix = "dbg" if is_dbg else "nd"
+                self.assertEqual(fn["source_fingerprint"], _hex64(f"{prefix}-src:{pid}"))
+                self.assertEqual(fn["dependency_fingerprint"], _hex64(f"{prefix}-dep:{pid}"))
+
             overlap_root = Path(tmp) / "overlap"
             _write_variant_repo(overlap_root, overlap=True)
             with self.assertRaisesRegex(
