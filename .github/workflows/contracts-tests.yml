@@ -49,46 +49,46 @@ jobs:
           OUT_DIR="$PWD/source/build/contracts-tests"
           mkdir -p "$OUT_DIR"
 
-          "$CONTRACTS" --root source --container never doctor
-          "$CONTRACTS" --root source --container never boundaries validate --format json \
+          "$CONTRACTS" --root "$PWD/source" --container never doctor
+          "$CONTRACTS" --root "$PWD/source" --container never boundaries validate --format json \
             | tee "$OUT_DIR/boundaries.json"
           jq -e '.status == "passed" and .entry_count == 27 and .category_count == 5 and .kind == "seastar-boundary-registry"' \
             "$OUT_DIR/boundaries.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never seastar verify-assets --json \
+          "$CONTRACTS" --root "$PWD/source" --container never seastar verify-assets --json \
             > "$OUT_DIR/seastar-assets.json"
           jq -e '.status == "passed" and .antt_count == 28 and .model_total == 29 and .harness_count == 7 and .constructive_audit_passed == true' \
             "$OUT_DIR/seastar-assets.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never seastar suite --json \
+          "$CONTRACTS" --root "$PWD/source" --container never seastar suite --json \
             > "$OUT_DIR/seastar-suite.json"
           jq -e '.status == "unproved" and .full_suite_acceptance == false and .progress.discharged_by_safety == false and (.required_areas | length) == 7 and (.areas | length) == 7' \
             "$OUT_DIR/seastar-suite.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never seastar coverage --json \
+          "$CONTRACTS" --root "$PWD/source" --container never seastar coverage --json \
             > "$OUT_DIR/seastar-coverage.json"
           jq -e '.passed == true and .proof_status == "unproved" and (.declared_profiles | length) == 6 and (.known_unlisted_headers | length) == 5' \
             "$OUT_DIR/seastar-coverage.json" >/dev/null
 
           for pilot in align gate; do
-            "$CONTRACTS" --root source --container never seastar pilot anchors --name "$pilot" --json \
+            "$CONTRACTS" --root "$PWD/source" --container never seastar pilot anchors --name "$pilot" --json \
               > "$OUT_DIR/seastar-pilot-${pilot}-anchors.json"
             jq -e '.proof_status == "unproved" and .progress_discharged_by_safety == false and .compiler_boundary_enforced == true' \
               "$OUT_DIR/seastar-pilot-${pilot}-anchors.json" >/dev/null
           done
 
-          "$CONTRACTS" --root source --container never backlog --format json --fail-on-pending \
+          "$CONTRACTS" --root "$PWD/source" --container never backlog --format json --fail-on-pending \
             > "$OUT_DIR/backlog.json"
           jq -e '.sidecar_files == 323 and .ready == 9069 and .pending == 0 and .proved == 0 and .proof_status == "unproved"' \
             "$OUT_DIR/backlog.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never lint --format json \
+          "$CONTRACTS" --root "$PWD/source" --container never lint --format json \
             > "$OUT_DIR/lint.json"
           jq -e '.status == "passed" and .files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and .error_count == 0' \
             "$OUT_DIR/lint.json" >/dev/null
 
           gate_exit=0
-          "$CONTRACTS" --root source --container never gate --format json \
+          "$CONTRACTS" --root "$PWD/source" --container never gate --format json \
             > "$OUT_DIR/gate.json" || gate_exit=$?
           test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
           jq -e --argjson exit "$gate_exit" \

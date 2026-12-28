@@ -54,26 +54,26 @@ jobs:
           CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
           BASE_REF="origin/${GITHUB_BASE_REF:-experiments/cpp-contracts}"
 
-          "$CONTRACTS" --root source --container never boundaries validate --format json \
+          "$CONTRACTS" --root "$PWD/source" --container never boundaries validate --format json \
             > "$GATE_OUTPUT/boundaries-validate.json"
           jq -e '.status == "passed" and .entry_count == 27' "$GATE_OUTPUT/boundaries-validate.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never seastar verify-assets --json \
+          "$CONTRACTS" --root "$PWD/source" --container never seastar verify-assets --json \
             > "$GATE_OUTPUT/seastar-assets.json"
           jq -e '.status == "passed" and .antt_count == 28 and .constructive_audit_passed == true' \
             "$GATE_OUTPUT/seastar-assets.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never seastar suite --json \
+          "$CONTRACTS" --root "$PWD/source" --container never seastar suite --json \
             > "$GATE_OUTPUT/seastar-suite.json"
           jq -e '.status == "unproved" and .progress.discharged_by_safety == false and (.areas | length) == 7' \
             "$GATE_OUTPUT/seastar-suite.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never seastar coverage --json \
+          "$CONTRACTS" --root "$PWD/source" --container never seastar coverage --json \
             > "$GATE_OUTPUT/seastar-coverage.json"
           jq -e '.passed == true and .proof_status == "unproved" and (.declared_profiles | length) == 6 and (.known_unlisted_headers | length) == 5' \
             "$GATE_OUTPUT/seastar-coverage.json" >/dev/null
 
-          "$CONTRACTS" --root source --container never ci \
+          "$CONTRACTS" --root "$PWD/source" --container never ci \
             --base "$BASE_REF" \
             --fail-on-pending \
             --sarif "$GATE_OUTPUT/pr-ci.sarif" \
@@ -82,7 +82,7 @@ jobs:
           jq -e '.status == "passed" and .progress.discharged_by_safety == false' "$GATE_OUTPUT/pr-ci.json" >/dev/null
 
           gate_exit=0
-          "$CONTRACTS" --root source --container never gate --format json \
+          "$CONTRACTS" --root "$PWD/source" --container never gate --format json \
             > "$GATE_OUTPUT/gate.json" || gate_exit=$?
           test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
           jq -e --argjson exit "$gate_exit" \
