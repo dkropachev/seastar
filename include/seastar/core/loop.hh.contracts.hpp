@@ -152,10 +152,10 @@ type_929260ad9b9ea9fe contract_05e57975e76aa142d454(const type_d0c99f3fcb8283d0&
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt parallel_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures loop_future_scheduled(result)
+//@ ensures parallel_range_dispatched(result)
 //@ throws false
 //@ modifies begin
 //@ modifies func
@@ -166,10 +166,10 @@ type_985ccee9f848aaa0 contract_0c4008216787a32719f4(type_b0b0485265ee5e78 begin,
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(action) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt sequential_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(action)
-//@ ensures loop_future_scheduled(result)
+//@ ensures sequential_range_dispatched(result)
 //@ throws false
 //@ modifies begin
 //@ modifies action
@@ -179,9 +179,9 @@ type_985ccee9f848aaa0 contract_0f02ec788b306f1bbf12(type_b0b0485265ee5e78 begin,
 //@ bind {"canonical_signature": "seastar::future<> (type-parameter-0-0) noexcept", "id": "clang:1328dbbfdb85e1ec7fbf45de667305ac64ab226e5c9a7a95abbed15befe1b7fb", "owner": {"column": 10, "file": "include/seastar/core/loop.hh", "line": 382, "offset": 13938}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "e31e4e8b28c65163e5842471228e513a2faf5d47e6e7942c4aa81bf50a8b0174", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-dev": {"dependency_fingerprint": "fcdae700770331a2e38cb4795b4eb4a3bb9e393974d05f622fa3fb541a4f224d", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-release": {"dependency_fingerprint": "58823871657473d3ec53870748694a8282dda99738acdcefaf84d09f87de4fa6", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-debug": {"dependency_fingerprint": "114f778614c4c7c296e90a436ec785ae71c1f5f8a61fa523a7eef27d0df75fe7", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-dev": {"dependency_fingerprint": "eadf8fc106b77082f752aa4baf44f0870d540b39d6ea1c6fb7d3894ba3920fa6", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-release": {"dependency_fingerprint": "bd3e75a415d2e9f228608baf974fb068b5bbd45323dc8180216e7252c1f91112", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/core/loop.hh", "line": 379, "offset": 13846}, "end": {"column": 30, "file": "include/seastar/core/loop.hh", "line": 379, "offset": 13866}}, "kind": "TemplateTypeParameter", "name": "AsyncAction"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt callback_contract_217(action) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt unbounded_repeat_dispatched(result) -> bool
 //@ requires callback_contract_217(action)
-//@ ensures loop_future_scheduled(result)
+//@ ensures unbounded_repeat_dispatched(result)
 //@ throws false
 //@ modifies action
 type_985ccee9f848aaa0 contract_1328dbbfdb85e1ec7fbf(type_97fe63f3d96e21ee action) noexcept;
@@ -256,9 +256,9 @@ type_1ccd4ff48d738a8a contract_423097073d7d8ee8e799(type_b0b0485265ee5e78 begin,
 //@ bind {"canonical_signature": "seastar::future<type-parameter-0-1> ()", "id": "clang:43b96a52b95975ef9a9f4466496e55ddbce21d00d94ba5af8d26b9965666d46c", "owner": {"column": 15, "file": "include/seastar/core/loop.hh", "line": 180, "offset": 6310}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "e31e4e8b28c65163e5842471228e513a2faf5d47e6e7942c4aa81bf50a8b0174", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-dev": {"dependency_fingerprint": "fcdae700770331a2e38cb4795b4eb4a3bb9e393974d05f622fa3fb541a4f224d", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-release": {"dependency_fingerprint": "58823871657473d3ec53870748694a8282dda99738acdcefaf84d09f87de4fa6", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-debug": {"dependency_fingerprint": "114f778614c4c7c296e90a436ec785ae71c1f5f8a61fa523a7eef27d0df75fe7", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-dev": {"dependency_fingerprint": "eadf8fc106b77082f752aa4baf44f0870d540b39d6ea1c6fb7d3894ba3920fa6", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-release": {"dependency_fingerprint": "bd3e75a415d2e9f228608baf974fb068b5bbd45323dc8180216e7252c1f91112", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "repeat_until_value_state<AsyncAction, T>", "kind": "ClassTemplate", "name": "repeat_until_value_state", "usr": "c:@N@seastar@N@internal@ST>2#T#T@repeat_until_value_state"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
-//@ antt loop_future_scheduled(self, result) -> bool
+//@ antt repeat_until_value_promise_bound(self, result) -> bool
 //@ requires scheduler_fair_dispatch_216()
-//@ ensures loop_future_scheduled(self, result)
+//@ ensures repeat_until_value_promise_bound(self, result)
 //@ throws true
 //@ modifies self
 type_a7666b1bde793549 contract_43b96a52b95975ef9a9f(type_9b21c78fd45b632d& self);
@@ -287,9 +287,9 @@ void contract_5a2e85fdb518ad6364e6(type_e38e98eea7870db9& self) noexcept;
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:605e6b637a83c44a09261d11fe91d3a6cdcfd01855ddf4ba6373dc6cdcfb0b23", "owner": {"column": 14, "file": "include/seastar/core/loop.hh", "line": 59, "offset": 1768}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "e31e4e8b28c65163e5842471228e513a2faf5d47e6e7942c4aa81bf50a8b0174", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-dev": {"dependency_fingerprint": "fcdae700770331a2e38cb4795b4eb4a3bb9e393974d05f622fa3fb541a4f224d", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-release": {"dependency_fingerprint": "58823871657473d3ec53870748694a8282dda99738acdcefaf84d09f87de4fa6", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-debug": {"dependency_fingerprint": "114f778614c4c7c296e90a436ec785ae71c1f5f8a61fa523a7eef27d0df75fe7", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-dev": {"dependency_fingerprint": "eadf8fc106b77082f752aa4baf44f0870d540b39d6ea1c6fb7d3894ba3920fa6", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-release": {"dependency_fingerprint": "bd3e75a415d2e9f228608baf974fb068b5bbd45323dc8180216e7252c1f91112", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "repeater<AsyncAction>", "kind": "ClassTemplate", "name": "repeater", "usr": "c:@N@seastar@N@internal@ST>1#T@repeater"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
-//@ antt loop_future_scheduled(self, result) -> bool
+//@ antt repeater_promise_bound(self, result) -> bool
 //@ requires scheduler_fair_dispatch_216()
-//@ ensures loop_future_scheduled(self, result)
+//@ ensures repeater_promise_bound(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_605e6b637a83c44a0926(type_e38e98eea7870db9& self);
@@ -310,9 +310,9 @@ void contract_645cd5fd6091c73a5229(type_9b21c78fd45b632d& self, type_97fe63f3d96
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:650ef3149ab2e47417190cca2baf879794746b0dcc8ac40c3f3defd9595af44e", "owner": {"column": 14, "file": "include/seastar/core/loop.hh", "line": 292, "offset": 10556}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "e31e4e8b28c65163e5842471228e513a2faf5d47e6e7942c4aa81bf50a8b0174", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-dev": {"dependency_fingerprint": "fcdae700770331a2e38cb4795b4eb4a3bb9e393974d05f622fa3fb541a4f224d", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-release": {"dependency_fingerprint": "58823871657473d3ec53870748694a8282dda99738acdcefaf84d09f87de4fa6", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-debug": {"dependency_fingerprint": "114f778614c4c7c296e90a436ec785ae71c1f5f8a61fa523a7eef27d0df75fe7", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-dev": {"dependency_fingerprint": "eadf8fc106b77082f752aa4baf44f0870d540b39d6ea1c6fb7d3894ba3920fa6", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-release": {"dependency_fingerprint": "bd3e75a415d2e9f228608baf974fb068b5bbd45323dc8180216e7252c1f91112", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_until_state<StopCondition, AsyncAction>", "kind": "ClassTemplate", "name": "do_until_state", "usr": "c:@N@seastar@N@internal@ST>2#T#T@do_until_state"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
-//@ antt loop_future_scheduled(self, result) -> bool
+//@ antt do_until_promise_bound(self, result) -> bool
 //@ requires scheduler_fair_dispatch_216()
-//@ ensures loop_future_scheduled(self, result)
+//@ ensures do_until_promise_bound(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_650ef3149ab2e4741719(type_35728a6b3fbb2ee3& self);
@@ -370,10 +370,10 @@ type_929260ad9b9ea9fe contract_7f4d0d6f7fbf10e07f1a(const type_4fb201091bd70d93&
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(action) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt sequential_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(action)
-//@ ensures loop_future_scheduled(result)
+//@ ensures sequential_range_dispatched(result)
 //@ throws true
 //@ modifies begin
 //@ modifies action
@@ -384,10 +384,10 @@ type_985ccee9f848aaa0 contract_8066c54efee2e89d5261(type_b0b0485265ee5e78 begin,
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt bounded_concurrent_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures loop_future_scheduled(result)
+//@ ensures bounded_concurrent_range_dispatched(result)
 //@ throws false
 //@ modifies begin
 //@ modifies func
@@ -412,9 +412,9 @@ void contract_860b3221171a4da6a5f6(type_35728a6b3fbb2ee3& self, type_8c80e4413a9
 //@ bind {"canonical_signature": "seastar::future<> ()", "id": "clang:8b156464a31de19967a156ad7036b19ce9421c07c00273c82656182f8af30d4f", "owner": {"column": 14, "file": "include/seastar/core/loop.hh", "line": 427, "offset": 15419}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "e31e4e8b28c65163e5842471228e513a2faf5d47e6e7942c4aa81bf50a8b0174", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-dev": {"dependency_fingerprint": "fcdae700770331a2e38cb4795b4eb4a3bb9e393974d05f622fa3fb541a4f224d", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++23-release": {"dependency_fingerprint": "58823871657473d3ec53870748694a8282dda99738acdcefaf84d09f87de4fa6", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-debug": {"dependency_fingerprint": "114f778614c4c7c296e90a436ec785ae71c1f5f8a61fa523a7eef27d0df75fe7", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-dev": {"dependency_fingerprint": "eadf8fc106b77082f752aa4baf44f0870d540b39d6ea1c6fb7d3894ba3920fa6", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}, "c++26-release": {"dependency_fingerprint": "bd3e75a415d2e9f228608baf974fb068b5bbd45323dc8180216e7252c1f91112", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c77dfbd2f3c76d94d8625c2c0aafb40c179ddbcb43a266abc8506483422b4869"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "do_for_each_state<Iterator, Sentinel, AsyncAction>", "kind": "ClassTemplate", "name": "do_for_each_state", "usr": "c:@N@seastar@N@internal@ST>3#T#T#T@do_for_each_state"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
-//@ antt loop_future_scheduled(self, result) -> bool
+//@ antt do_for_each_promise_bound(self, result) -> bool
 //@ requires scheduler_fair_dispatch_216()
-//@ ensures loop_future_scheduled(self, result)
+//@ ensures do_for_each_promise_bound(self, result)
 //@ throws true
 //@ modifies self
 type_985ccee9f848aaa0 contract_8b156464a31de19967a1(type_8e01b1c8d5455484& self);
@@ -447,10 +447,10 @@ void contract_908632f5c67cc331c35c(type_9b21c78fd45b632d& self, type_697e63383cd
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt bounded_concurrent_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures loop_future_scheduled(result)
+//@ ensures bounded_concurrent_range_dispatched(result)
 //@ throws false
 //@ modifies range
 //@ modifies func
@@ -462,11 +462,11 @@ type_985ccee9f848aaa0 contract_9801e8afde6417e6d3ea(type_c2933827f012bbf9 range,
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217_stop_cond(stop_cond) -> bool
 //@ antt callback_contract_217_action(action) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt conditional_loop_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217_stop_cond(stop_cond)
 //@ requires callback_contract_217_action(action)
-//@ ensures loop_future_scheduled(result)
+//@ ensures conditional_loop_dispatched(result)
 //@ throws false
 //@ modifies stop_cond
 //@ modifies action
@@ -508,10 +508,10 @@ type_554dd0f36047a30b contract_ac10e8295c69126fcce1(type_35728a6b3fbb2ee3& self)
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt parallel_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures loop_future_scheduled(result)
+//@ ensures parallel_range_dispatched(result)
 //@ throws true
 //@ modifies range
 //@ modifies func
@@ -566,10 +566,10 @@ type_929260ad9b9ea9fe contract_c467e0d9267ae3758a1b(type_729ae03d2206dadc& self)
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(action) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt repeat_loop_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(action)
-//@ ensures loop_future_scheduled(result)
+//@ ensures repeat_loop_dispatched(result)
 //@ throws false
 //@ modifies action
 type_985ccee9f848aaa0 contract_d457e9e031e263727e13(type_fdd55a469517f1e2 action) noexcept;
@@ -611,10 +611,10 @@ type_929260ad9b9ea9fe contract_eded9db25eb056d67028(type_08af6c6ec453bfae& self)
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(func) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt parallel_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(func)
-//@ ensures loop_future_scheduled(result)
+//@ ensures parallel_range_dispatched(result)
 //@ throws false
 //@ modifies range
 //@ modifies func
@@ -647,10 +647,10 @@ type_929260ad9b9ea9fe contract_f1c7666490b9927244ab(const type_a4e80301870931f5&
 //@ status ready
 //@ antt scheduler_fair_dispatch_216() -> bool
 //@ antt callback_contract_217(action) -> bool
-//@ antt loop_future_scheduled(result) -> bool
+//@ antt sequential_range_dispatched(result) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ requires callback_contract_217(action)
-//@ ensures loop_future_scheduled(result)
+//@ ensures sequential_range_dispatched(result)
 //@ throws false
 //@ modifies c
 //@ modifies action

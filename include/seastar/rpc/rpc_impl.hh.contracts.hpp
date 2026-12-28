@@ -435,8 +435,9 @@ type_929260ad9b9ea9fe contract_0fae41b71d2d6fd3c224(type_b99acc9cfa4218ce arg0, 
 //@ target seastar::rpc::internal::request_handler::~request_handler()
 //@ bind {"canonical_signature": "void ()", "id": "clang:121847e85a5d6e7352c1093f71d3cccce9b056620f8a0222e6d795ffa93f6026", "owner": {"column": 5, "file": "include/seastar/rpc/rpc_impl.hh", "line": 634, "offset": 24472}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "66b38fce5be101f0e697caa086be63b344b7597fd8cec122b691b288d2b839ac", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "335decaa78ffe04c5b8b7e2bee55a48799846aed72b04d21f2919d8332dbd8ed"}, "c++23-dev": {"dependency_fingerprint": "f5835aac559fd6d58b301528f3779c40e556b558d89da41d16998831da781b99", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "335decaa78ffe04c5b8b7e2bee55a48799846aed72b04d21f2919d8332dbd8ed"}, "c++23-release": {"dependency_fingerprint": "0665b8f990e39adaf4fb3fd0253dc330f85006206e33aedcabc815dcee908d17", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "335decaa78ffe04c5b8b7e2bee55a48799846aed72b04d21f2919d8332dbd8ed"}, "c++26-debug": {"dependency_fingerprint": "6fd0df23890e00d0c287bf48e410887541b1fb226169f42fca32a239695894d8", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "335decaa78ffe04c5b8b7e2bee55a48799846aed72b04d21f2919d8332dbd8ed"}, "c++26-dev": {"dependency_fingerprint": "9471c63080ded181348dae778612e76b59f7ffddb1887e6f3700c73639acc1a3", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "335decaa78ffe04c5b8b7e2bee55a48799846aed72b04d21f2919d8332dbd8ed"}, "c++26-release": {"dependency_fingerprint": "5de737d3b620fac1875e1e7e4b7e0ec2ad51812d567a8050c2f2ed51d901a391", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "335decaa78ffe04c5b8b7e2bee55a48799846aed72b04d21f2919d8332dbd8ed"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt request_handler_base_destroyed(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures request_handler_base_destroyed(self)
 //@ throws false
 //@ modifies self
 void contract_121847e85a5d6e7352c1(type_7542ed3948264f84& self);
@@ -1129,7 +1130,7 @@ type_929260ad9b9ea9fe contract_9d2f6dfb10150ba7bcbf(type_de53b1689f8ec7b3& self,
 //@ status ready
 //@ antt con_sink_closed(self) -> bool
 //@ requires con_sink_closed(self)
-//@ ensures true
+//@ ensures con_sink_closed(self)
 //@ throws false
 //@ modifies self
 void contract_9e25ca87e311b386a7c2(type_187d43751ec4c99d& self);

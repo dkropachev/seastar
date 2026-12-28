@@ -38,7 +38,7 @@ type_9beb8cdc7fb473f9 contract_4cba7526ecc91f3444a2(type_73b2543ef20e4b18 info);
 //@ antt build_id_cstr_returned(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
 //@ ensures build_id_cstr_returned(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_8397205721305abe41c7(const type_fbe0145e7a88fe49& self);
 
