@@ -17,18 +17,25 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   pulls the pinned immutable toolchain image
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
-  - **`contracts seastar verify`**: full 6-profile verification across all `323`
-    sidecars / `9,069` targets (`53,736` entries), `14/14` 7-area core-suite
-    cases + `8/8` verification domains via real dual-kernel AnTT (`antt check` +
-    `antt-core --kernel both`, zero axioms/holes), clean & warm two-phase replay
-    bundles (`100%` warm hit rate, `0` equivalence mismatches), and
-    `contracts gate` (`exit_code == 0`, `whole_project_complete == true`,
-    `overall_verdict == "conditional"`, `unconditional_proved == false`,
-    `progress.discharged_by_safety == false`).
-  - **`contracts seastar matrix`**: all `12` real 4-stage executable pilots
-    (`align` + `gate` × all `6` profiles) with hardened PIE linking, 10-axis
-    receipt verification, and `ExecutableMatrix.antt` dual-kernel replay
-    (`overall_verdict == "complete-conditional"`).
+  - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
+    Its 53,736 profile targets remain unproved. The two replay bundles agree.
+    Warm proof reuse is zero, below the configured 85% minimum. The report
+    separates the examples, the five gate method checks per profile and
+    the compiler checks for the deleted exception overload. Inspect
+    `subsystem_coverage` for all 48 profile and subsystem combinations.
+  - `contracts seastar matrix` runs 12 pilots. Each alignment build includes
+    a conditional return-value proof for two unsigned 64-bit functions.
+    Both symbol bodies must match the reviewed object bytes in the linked
+    image. Loading and independent matrix replay remain incomplete.
+
+Both commands currently exit 1. The workflow retains their exit codes, JSON
+and replay artifacts. On push and pull requests, `check-coverage.jq` checks
+the reviewed incomplete baseline. A green regression check gives no
+whole-library assurance. A changed verdict, tool error, missing profile,
+additional budget failure or missing control requires investigation.
+A manual workflow run requires both commands to succeed and both coverage
+reports to establish completion. Inspect the commands directly in the
+pinned image using [the coverage instructions](coverage-gate.md).
 
 Both workflows run strictly on `dkropachev/seastar` (`experiments/cpp-contracts`)
 and never touch `scylladb/seastar` (read-only upstream).

@@ -13,6 +13,7 @@ permissions:
 jobs:
   annotation-policy:
     if: github.repository == 'dkropachev/seastar' && (github.event_name != 'pull_request' || github.event.pull_request.base.repo.full_name == 'dkropachev/seastar')
+    name: Contract regression checks (coverage incomplete)
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
@@ -87,7 +88,7 @@ jobs:
           jq -e --argjson exit "$gate_exit" \
             '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$GATE_OUTPUT/gate.json" >/dev/null
-      - name: Run full 6-profile verification, incremental replay gate (#186/#189), and 6-profile M2 executable matrix (#18/#210) in pinned container
+      - name: Collect source and executable verdicts independently
         run: |
           set -euo pipefail
           mkdir -p "$GATE_OUTPUT/full-verify" "$GATE_OUTPUT/m2-matrix"
@@ -98,22 +99,51 @@ jobs:
             -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
             -v "$PWD/$GATE_OUTPUT/full-verify:/out-verify:rw" \
             -v "$PWD/$GATE_OUTPUT/m2-matrix:/out-matrix:rw" \
+            -e SEASTAR_REV="$SEASTAR_REV" \
             -e HOME=/out-verify \
             -e ANTT_BIN=/usr/local/bin/antt \
             -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
             -e ANTT_ROOT=/opt/rattle/antt \
             "$CONTRACT_IMAGE" bash -euo pipefail -c '
-              /usr/local/bin/contracts --root /source --container never \
-                seastar verify --output /out-verify --workers 4 --source-revision "'"$SEASTAR_REV"'" --json \
-                > /out-verify/verify-summary.json
-              /usr/local/bin/contracts --root /source --container never \
-                seastar matrix --output /out-matrix --json \
-                > /out-matrix/matrix-summary.json
+              verify_exit=0
+              matrix_exit=0
+              contracts --root /source --container never seastar verify \
+                --output /out-verify --workers 4 --source-revision "$SEASTAR_REV" --json \
+                > /out-verify/verify-summary.json || verify_exit=$?
+              printf "%s\n" "$verify_exit" > /out-verify/exit-code
+              contracts --root /source --container never seastar matrix \
+                --output /out-matrix --json > /out-matrix/matrix-summary.json || matrix_exit=$?
+              printf "%s\n" "$matrix_exit" > /out-matrix/exit-code
             '
-          jq -e '.overall_verdict == "conditional" and .unconditional_proved == false and .whole_project_complete == true and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0 and .core_suite_report.passed == true and (.verified_domains | length) == 8 and .clean_cache_misses == 53736 and .warm_cache_hits == 53736 and .warm_cache_misses == 0 and .equivalence.equivalent == true and .gate_report.exit_code == 0 and .gate_report.status == "passed" and (.gate_report.blockers | length) == 0 and .progress.discharged_by_safety == false' \
-            "$GATE_OUTPUT/full-verify/verify-summary.json" >/dev/null
-          jq -e '.overall_verdict == "complete-conditional" and .unconditional_proved == false and (.declared_profiles | length) == 6 and (.pilot_runs | length) == 12 and (.pilot_runs | all(.is_pie and .dual_kernel_passed and .ten_axis_reverify_valid and .executable_outcome == "conditional" and .unconditional_proved == false)) and .matrix_evidence.antt_receipt.verdict == "passed" and .matrix_evidence.antt_receipt.allow_axioms_used == false and .matrix_evidence.antt_receipt.allow_holes_used == false and .matrix_evidence.antt_receipt.dual_kernel.terminal_passed == true and .progress.discharged_by_safety == false' \
-            "$GATE_OUTPUT/m2-matrix/matrix-summary.json" >/dev/null
+          verify_exit=$(cat "$GATE_OUTPUT/full-verify/exit-code")
+          matrix_exit=$(cat "$GATE_OUTPUT/m2-matrix/exit-code")
+          echo "Source verification exit $verify_exit. Executable matrix exit $matrix_exit." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$verify_exit" != 0 || "$matrix_exit" != 0 ]]; then
+            echo "::warning::Whole-library verification is incomplete. See both coverage reports."
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$verify_exit" = 0
+            test "$matrix_exit" = 0
+            jq -e '.whole_project_complete == true and .gate_report.exit_code == 0
+              and .gate_report.blockers == [] and .equivalence.equivalent == true
+              and .overall_verdict == "conditional" and .unconditional_proved == false
+              and .progress.discharged_by_safety == false' "$GATE_OUTPUT/full-verify/verify-summary.json"
+            jq -e '.overall_verdict == "complete-conditional" and .matrix_report.clean_equals_incremental == true
+              and .unconditional_proved == false and .progress.discharged_by_safety == false' \
+              "$GATE_OUTPUT/m2-matrix/matrix-summary.json"
+          else
+            test "$verify_exit" = 1
+            test "$matrix_exit" = 1
+            jq -ne --arg revision "$SEASTAR_REV" \
+              --slurpfile verify "$GATE_OUTPUT/full-verify/verify-summary.json" \
+              --slurpfile matrix "$GATE_OUTPUT/m2-matrix/matrix-summary.json" \
+              -f source/contracts/ci/check-coverage.jq
+            {
+              echo '### Whole-library verification remains incomplete'
+              echo '53,736 unproved profile targets. Zero warm hits against the required 85%.'
+              echo 'The 12 pilot receipts do not establish full executable preservation.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Retain current contract CI records, including failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
