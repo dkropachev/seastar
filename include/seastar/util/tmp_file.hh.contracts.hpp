@@ -95,7 +95,7 @@ struct record_f47f6635b593c9bd765a;
 //@ antt tmp_path_presence_queried(self, result) -> bool
 //@ requires os_tmpfile_syscall_219(self)
 //@ ensures tmp_path_presence_queried(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 bool contract_09d6414411a48137fc5b(const type_3b6fbd04ce70ccac& self);
 
@@ -107,7 +107,7 @@ bool contract_09d6414411a48137fc5b(const type_3b6fbd04ce70ccac& self);
 //@ antt tmp_path_presence_queried(self, result) -> bool
 //@ requires os_tmpfile_syscall_219(self)
 //@ ensures tmp_path_presence_queried(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 bool contract_1387cf3957257af72ca2(const type_617ad0a4dc878bf3& self);
 
@@ -184,7 +184,7 @@ type_929260ad9b9ea9fe contract_45b770ed3aadf5df158a(type_590cf75de0d86963& self)
 //@ antt tmp_path_returned(self, result) -> bool
 //@ requires os_tmpfile_syscall_219(self)
 //@ ensures tmp_path_returned(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 type_22a6ccb915dbb614 contract_4884237f324d39bc2ab7(const type_3b6fbd04ce70ccac& self);
 
@@ -347,7 +347,7 @@ type_985ccee9f848aaa0 contract_c8c8ce5d42b9d7063674(type_4a3d975f48aa5d24 path_t
 //@ antt tmp_path_returned(self, result) -> bool
 //@ requires os_tmpfile_syscall_219(self)
 //@ ensures tmp_path_returned(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 type_22a6ccb915dbb614 contract_cef5887f5e20777651cb(const type_617ad0a4dc878bf3& self);
 

@@ -55,7 +55,7 @@ type_05d90d639ce2e00b contract_d323c8b600a0eff2653c(type_5a60d458694087d7& self,
 //@ antt array_map_entry_returned(self, result) -> bool
 //@ requires key_in_bounds(self, key)
 //@ ensures array_map_entry_returned(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 type_76bac9871fdda82c contract_ed43b7f08297da415f49(const type_5a60d458694087d7& self, type_1ccd4ff48d738a8a key);
 }

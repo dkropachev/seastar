@@ -2638,8 +2638,9 @@ type_49d4843163a72a45 contract_244823ce0fcb784b9744();
 //@ target seastar::memory::reclaimer::reclaimer(std::function<seastar::memory::reclaiming_result ()>, seastar::memory::reclaimer_scope)
 //@ bind {"canonical_signature": "void (std::function<seastar::memory::reclaiming_result ()>, seastar::memory::reclaimer_scope)", "id": "clang:2fbb039cb5a3732c7370133457376e38146e3ba62eb555deae00b8edaae7fa5e", "owner": {"column": 12, "file": "src/core/memory.cc", "line": 2812, "offset": 93965}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_reclaimer_unregistered(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_reclaimer_unregistered(self)
 //@ throws false
 //@ modifies self
 void contract_2fbb039cb5a3732c7370(type_5dbde2e3be880d49& self, type_8d741e16e84b9087 reclaim, type_7068adf488d8bf84 arg1);
@@ -2647,8 +2648,9 @@ void contract_2fbb039cb5a3732c7370(type_5dbde2e3be880d49& self, type_8d741e16e84
 //@ target seastar::memory::reclaimer::~reclaimer() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:42c08680d689d073fca974199aca0e386626316b29775e28caf44f2de93bcb4b", "owner": {"column": 12, "file": "src/core/memory.cc", "line": 2818, "offset": 94148}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "039f8652babb73a3a247c152e303210e9ed6773387ab52f6d888e67aa42fe2fd", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "5b368c609903fd6f751209b5b337afe998fca6d676a6bfe0a379a90cb74426ac", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_reclaimer_destroyed(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_reclaimer_destroyed(self)
 //@ throws false
 //@ modifies nothing
 void contract_42c08680d689d073fca9(type_5dbde2e3be880d49& self) noexcept;
@@ -2656,8 +2658,9 @@ void contract_42c08680d689d073fca9(type_5dbde2e3be880d49& self) noexcept;
 //@ target seastar::memory::reclaimer::reclaimer(std::function<seastar::memory::reclaiming_result (seastar::memory::reclaimer::request)>, seastar::memory::reclaimer_scope)
 //@ bind {"canonical_signature": "void (std::function<seastar::memory::reclaiming_result (seastar::memory::reclaimer::request)>, seastar::memory::reclaimer_scope)", "id": "clang:45b3ffa10a956796110337c6cf861b23090fd043871e76d6a24e15d3de3d9a02", "owner": {"column": 12, "file": "src/core/memory.cc", "line": 2815, "offset": 94053}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_reclaimer_unregistered(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_reclaimer_unregistered(self)
 //@ throws false
 //@ modifies self
 void contract_45b3ffa10a9567961103(type_5dbde2e3be880d49& self, type_b375c3f26f342fb2 reclaim, type_7068adf488d8bf84 arg1);
@@ -2676,8 +2679,9 @@ void contract_4703e29bf27f92ca4ed5(type_bbccd59c2eb9b737 ptr, type_1ccd4ff48d738
 //@ target seastar::memory::configure_minimal()
 //@ bind {"canonical_signature": "void ()", "id": "clang:53da0e90e8bdf06d4f8a5db8648d9c086574ec9c0e55bb94cf598187f6975a06", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2831, "offset": 94433}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_configure_noop() -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_configure_noop()
 //@ throws false
 //@ modifies nothing
 void contract_53da0e90e8bdf06d4f8a();
@@ -2704,8 +2708,9 @@ type_d8446b04234ae5b1 contract_71f47f9b40e88d722898();
 //@ target seastar::memory::set_reclaim_hook(std::function<void (std::function<void ()>)>)
 //@ bind {"canonical_signature": "void (std::function<void (std::function<void ()>)>)", "id": "clang:737c1dda7b90a8b8cadea8f64b6b479f2ff68ce967f0c89f39156d136c6b0397", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2821, "offset": 94171}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_reclaim_hook_ignored(hook) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_reclaim_hook_ignored(hook)
 //@ throws false
 //@ modifies nothing
 void contract_737c1dda7b90a8b8cade(type_f3e2652d9594a52f hook);
@@ -2723,8 +2728,9 @@ type_260eadc708aa7dcf contract_78826db4d8eb9c23c160(type_0c48795498f59ade m, boo
 //@ target seastar::memory::set_dump_memory_diagnostics_on_alloc_failure_kind(std::basic_string_view<char>)
 //@ bind {"canonical_signature": "void (std::basic_string_view<char>)", "id": "clang:7bff50633fe207b2288988f2e4f60a9dff87edc612390303dd47406f314da61a", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2876, "offset": 95419}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b71973f0a2cd9a88f0d8522a80a5e95383b2de6d53b5cf8e06c58b5e83343cd9", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "d6c3147cf40cd4a89f1c80bf8156840d0c03b22f24d99ac3eb5a3e3e8290e575"}, "c++26-debug": {"dependency_fingerprint": "8a3707e3f0f02adb29c607477c8127e02b68f3825bac371e0f84b404ff9becf2", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "d6c3147cf40cd4a89f1c80bf8156840d0c03b22f24d99ac3eb5a3e3e8290e575"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_diagnostics_kind_ignored(arg0) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_diagnostics_kind_ignored(arg0)
 //@ throws false
 //@ modifies nothing
 void contract_7bff50633fe207b22889(type_944a8c1d9b091ec2 arg0);
@@ -2742,8 +2748,9 @@ type_157407b12409972e contract_7e9cca2d8d0453a35589();
 //@ target seastar::memory::scoped_heap_profiling::~scoped_heap_profiling() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:81b9c2d354664157e0b90d151f55209a1b9181a4c4a8b24f279901ca61924a2e", "owner": {"column": 24, "file": "src/core/memory.cc", "line": 2799, "offset": 93681}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "74ce6fc86f139bb68919a9a12a80538e753eee31f7c4b3147ffbe7d907ce040d", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "9d84ed2588d59e468a184b9bccd418449fc90e937a86f03109b69f0512d31b1c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_profiling_scope_ended(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_profiling_scope_ended(self)
 //@ throws false
 //@ modifies nothing
 void contract_81b9c2d354664157e0b9(type_39c04e089d9ed77e& self) noexcept;
@@ -2760,8 +2767,9 @@ type_1ccd4ff48d738a8a contract_837614618c105d82bb30(type_1ccd4ff48d738a8a total_
 //@ target seastar::memory::internal::global_setup(unsigned int)
 //@ bind {"canonical_signature": "void (unsigned int)", "id": "clang:88ac06a664295b72e211405c5926c028ade04604a2fcbd49505fd77dcae2b46b", "owner": {"column": 11, "file": "src/core/memory.cc", "line": 2895, "offset": 95975}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_global_setup_noop(nr_shards) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_global_setup_noop(nr_shards)
 //@ throws false
 //@ modifies nothing
 void contract_88ac06a664295b72e211(unsigned int nr_shards);
@@ -2769,8 +2777,9 @@ void contract_88ac06a664295b72e211(unsigned int nr_shards);
 //@ target seastar::memory::set_large_allocation_warning_threshold(unsigned long)
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:9303491dc808bd5ae6a7b7c8eae0de1d2a146685631088c05867214f2862d1a5", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2858, "offset": 94928}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_warning_threshold_ignored(arg0) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_warning_threshold_ignored(arg0)
 //@ throws false
 //@ modifies nothing
 void contract_9303491dc808bd5ae6a7(type_1ccd4ff48d738a8a arg0);
@@ -2778,8 +2787,9 @@ void contract_9303491dc808bd5ae6a7(type_1ccd4ff48d738a8a arg0);
 //@ target seastar::memory::set_additional_diagnostics_producer(seastar::noncopyable_function<void (seastar::noncopyable_function<void (std::basic_string_view<char>)>)>)
 //@ bind {"canonical_signature": "void (seastar::noncopyable_function<void (seastar::noncopyable_function<void (std::basic_string_view<char>)>)>)", "id": "clang:98568ceb648de3b6bc9446519a4d91f136feb7a3af0eea40333cb90938d7930f", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2880, "offset": 95549}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b71973f0a2cd9a88f0d8522a80a5e95383b2de6d53b5cf8e06c58b5e83343cd9", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "d6c3147cf40cd4a89f1c80bf8156840d0c03b22f24d99ac3eb5a3e3e8290e575"}, "c++26-debug": {"dependency_fingerprint": "8a3707e3f0f02adb29c607477c8127e02b68f3825bac371e0f84b404ff9becf2", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "d6c3147cf40cd4a89f1c80bf8156840d0c03b22f24d99ac3eb5a3e3e8290e575"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_diagnostics_producer_ignored(arg0) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_diagnostics_producer_ignored(arg0)
 //@ throws false
 //@ modifies nothing
 void contract_98568ceb648de3b6bc94(type_7ae9036243bb5aa4 arg0);
@@ -2797,8 +2807,9 @@ void contract_9e8a57ee51c72f321dd1(type_39c04e089d9ed77e& self, type_1ccd4ff48d7
 //@ target seastar::memory::disable_backtrace_temporarily::disable_backtrace_temporarily()
 //@ bind {"canonical_signature": "void ()", "id": "clang:a3f50d5b119ab54441062b628a5b931daae0c4737d4c485d0cd9b7fe16dc291b", "owner": {"column": 32, "file": "src/core/memory.cc", "line": 2775, "offset": 93066}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_sampling_guard_constructed(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_sampling_guard_constructed(self)
 //@ throws false
 //@ modifies self
 void contract_a3f50d5b119ab5444106(type_9678fb6f090cddb2& self);
@@ -2806,8 +2817,9 @@ void contract_a3f50d5b119ab5444106(type_9678fb6f090cddb2& self);
 //@ target seastar::memory::set_dump_memory_diagnostics_on_alloc_failure_kind(seastar::memory::alloc_failure_kind)
 //@ bind {"canonical_signature": "void (seastar::memory::alloc_failure_kind)", "id": "clang:b1d75359c31687b25840718d3e9f668e698d1995448ae0a0ca8eb9eaf32c5612", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2872, "offset": 95287}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b71973f0a2cd9a88f0d8522a80a5e95383b2de6d53b5cf8e06c58b5e83343cd9", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "d6c3147cf40cd4a89f1c80bf8156840d0c03b22f24d99ac3eb5a3e3e8290e575"}, "c++26-debug": {"dependency_fingerprint": "8a3707e3f0f02adb29c607477c8127e02b68f3825bac371e0f84b404ff9becf2", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "d6c3147cf40cd4a89f1c80bf8156840d0c03b22f24d99ac3eb5a3e3e8290e575"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_diagnostics_kind_ignored(arg0) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_diagnostics_kind_ignored(arg0)
 //@ throws false
 //@ modifies nothing
 void contract_b1d75359c31687b25840(type_ddfd967dbc95b261 arg0);
@@ -2842,8 +2854,9 @@ bool contract_db9114589930fc5628b1();
 //@ target seastar::memory::set_min_free_pages(unsigned long)
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:ed6e1748c8e2eb07a614e83b93720d568d109491f0225a62870a895b42ec7a28", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2854, "offset": 94822}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_min_free_pages_ignored(pages) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_min_free_pages_ignored(pages)
 //@ throws false
 //@ modifies nothing
 void contract_ed6e1748c8e2eb07a614(type_1ccd4ff48d738a8a pages);
@@ -2880,8 +2893,9 @@ void contract_f500041612067bdede83(bool enabled);
 //@ target seastar::memory::disable_large_allocation_warning()
 //@ bind {"canonical_signature": "void ()", "id": "clang:f663aebe82bf1d7dbccb675bd0ea2db2d096358f78e0b6659094e81df38ff554", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2867, "offset": 95189}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt default_allocator_large_alloc_warning_noop() -> bool
 //@ requires true
-//@ ensures true
+//@ ensures default_allocator_large_alloc_warning_noop()
 //@ throws false
 //@ modifies nothing
 void contract_f663aebe82bf1d7dbccb();

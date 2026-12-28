@@ -65,9 +65,9 @@ void contract_636a9270c9a50672ad7c(type_b7a56c61657d4e5c& self, type_433ad827b46
 //@ target sampler::maybe_sample(unsigned long)
 //@ bind {"canonical_signature": "bool (unsigned long)", "id": "clang:6cf5f8d187480a5b6b523dd2c91e4e02b953d6ea9ecd19f8d434fe7c336a5a05", "owner": {"column": 10, "file": "include/seastar/util/sampler.hh", "line": 74, "offset": 3303}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "f9eb234a1db1389da6e80ae48d0379c85a17d3620cddbf2d6e81cc2c392af373"}, "c++23-dev": {"dependency_fingerprint": "901b57ab53c3eef86ef005f5bb81eb8af64717a52547ed864d04314c329c569e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "f9eb234a1db1389da6e80ae48d0379c85a17d3620cddbf2d6e81cc2c392af373"}, "c++23-release": {"dependency_fingerprint": "4a8a5f7001f03ee865bf85ec651e4829a91ed7ffa482d3fcb1d4ee7f02b7e3c0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "f9eb234a1db1389da6e80ae48d0379c85a17d3620cddbf2d6e81cc2c392af373"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "f9eb234a1db1389da6e80ae48d0379c85a17d3620cddbf2d6e81cc2c392af373"}, "c++26-dev": {"dependency_fingerprint": "2615a2cba6894dcc267e330b000bb0b4cfa6dec627bfbd83ab1f97bf4def415c", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "f9eb234a1db1389da6e80ae48d0379c85a17d3620cddbf2d6e81cc2c392af373"}, "c++26-release": {"dependency_fingerprint": "86e0b8d498ce473dcd3840ac64256c405dee2e2775dc1753e8e5e700c61e8701", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "f9eb234a1db1389da6e80ae48d0379c85a17d3620cddbf2d6e81cc2c392af373"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sample_decision_updated(self, result) -> bool
+//@ antt sample_countdown_decremented(self, alloc_size, result) -> bool
 //@ requires true
-//@ ensures sample_decision_updated(self, result)
+//@ ensures sample_countdown_decremented(self, alloc_size, result)
 //@ throws true
 //@ modifies self
 bool contract_6cf5f8d187480a5b6b52(type_b7a56c61657d4e5c& self, type_1ccd4ff48d738a8a alloc_size);
@@ -100,7 +100,7 @@ void contract_93214c5875a422c4fe7f(type_4918d949d8d13064& self, type_51899cf0313
 //@ antt estimated_sample_size_returned(self, result) -> bool
 //@ requires true
 //@ ensures estimated_sample_size_returned(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_961bddd96e7beb5841f9(const type_b7a56c61657d4e5c& self, type_1ccd4ff48d738a8a allocation_size);
 

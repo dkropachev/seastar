@@ -127,7 +127,7 @@ type_985ccee9f848aaa0 contract_0c2bf804e4dfa655e2d0(type_0d947bc1096bd65c& self)
 //@ requires on_owner_shard(self)
 //@ requires self._count == 0
 //@ requires no_active_holders(self)
-//@ ensures true
+//@ ensures self._count == 0 && no_active_holders(self)
 //@ throws false
 //@ modifies self._count
 //@ modifies self._stopped
@@ -188,8 +188,9 @@ void contract_238ada191bf18bd37277(type_0d947bc1096bd65c& self) noexcept;
 //@ target seastar::internal::invoke_func_with_gate::(lambda at include/seastar/core/gate.hh:358:62)::operator()() const
 //@ bind {"canonical_signature": "auto () const", "id": "clang:2533aa5aac2d7cccef3290d872dd268a6f901749918404dd77007b7d73c8c742", "owner": {"column": 62, "file": "include/seastar/core/gate.hh", "line": 358, "offset": 12496}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "71ca5dfe4b4765cd9b5955f618af670e8ca359ad5185b0c18dc2c46fc0138d89", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}, "c++23-dev": {"dependency_fingerprint": "f1d476a5c0cb40010d418fb1e47b6ef4e9d27630b3a11967d65546b79f52ac48", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}, "c++23-release": {"dependency_fingerprint": "450f84a1a8f06ac5b8736c00e8b7f229ad60b81a505c364d01c0eccda7a55519", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}, "c++26-debug": {"dependency_fingerprint": "523ae4a047b53e8c2aa4f379abc5165788a788810f8a4f11ccb947804906a6fe", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}, "c++26-dev": {"dependency_fingerprint": "0700b814400e4da2bfb66ef73c4a08d8fb3539a13c7e0456f1e76584ac46031e", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}, "c++26-release": {"dependency_fingerprint": "e8e7f89e426f7ab6296df186ac41bd86397fe3e3d9853fb99c83236847a6ab5e", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "fb5db7cd79cd13f591f7f70e67569caabf6b5248d26f113aa42bbb34f0a559ad"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "invoke_func_with_gate(gate::holder &&, Func &&)", "kind": "FunctionTemplate", "name": "invoke_func_with_gate", "usr": "c:@N@seastar@N@internal@FT@>1#Tinvoke_func_with_gate#&&$@N@seastar@S@gate@S@holder#&&t0.0# #"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt gate_holder_kept_until_finally(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures gate_holder_kept_until_finally(self)
 //@ throws false
 //@ modifies nothing
 type_929260ad9b9ea9fe contract_2533aa5aac2d7cccef32(const type_6a8276f77fd52c8c& self);

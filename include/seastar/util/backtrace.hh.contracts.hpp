@@ -110,7 +110,7 @@ type_1ccd4ff48d738a8a contract_0c4e2f4f7dfed39296e5(const type_11e3c407e58dc6a5&
 //@ antt traces_equal(self, result) -> bool
 //@ requires linker_unwinder_abi_219(self)
 //@ ensures traces_equal(self, result)
-//@ throws true
+//@ throws false
 //@ modifies nothing
 bool contract_13528a37d549a4d3fc3a(const type_8869646aa908fd96& self, type_fcbe27e9b6bb57d9 other);
 

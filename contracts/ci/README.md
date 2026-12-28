@@ -1,23 +1,41 @@
-# PR annotation policy
+# Seastar Contracts CI Workflows (`#13`, `#186`, `#189`, `#210`)
 
-This workflow checks current source annotations against the reviewed backlog in
-the PR base (`contracts/coverage/initial-backlog.json` and
-`contracts/ci/contexts.json`). All six declared Linux x86-64 profiles
-(`c++23`/`c++26` × `dev`/`debug`/`release`) are inventoried with zero unobserved
-headers and verified against pinned tooling
-`dkropachev/cpp-contracts@4a7a1a43e2a14cebafc79fe1a5125f837fb59b08`; optional
-build dimensions (DPDK, non-Linux, non-x86-64) remain explicitly `unexamined`,
-and annotation policy passing remains strictly separate from proof
-(`proof_status: unproved`).
+Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
+`contracts/verifier.rev` (`dkropachev/cpp-contracts`) with **zero Python** under
+`contracts/`:
 
-The workflow targets PRs into `experiments/cpp-contracts` in this fork only.
-It does not run on `scylladb/seastar`, dispatch a workflow, bootstrap a backlog,
-change package visibility or modify token scopes. Permissions are contents-read;
-checkout credentials are not persisted. No host Docker socket or home directory
-is mounted inside the container. Original source is writable for generated
-build inputs; the independently pinned tooling checkout is read-only.
+- **`.github/workflows/contracts-tests.yml`** (fast host lane): builds the
+  native Rust `contracts` CLI from `contracts/verifier.rev` and enforces:
+  - zero Python under `contracts/` and zero duplicated `toolchain.lock.json`
+  - `contracts doctor`, `contracts boundaries validate` (`27` canonical `#219` entries)
+  - `contracts seastar verify-assets` (`28` `.antt` + `1` `.rt` + `7` harnesses, constructive audit clean)
+  - `contracts seastar suite` (`7` core areas aligned) and `contracts seastar coverage` (`6` profiles, `5` known unlisted headers)
+  - `contracts backlog --fail-on-pending` (`323` sidecars, `9,069` ready, `0` pending)
+  - `contracts lint` (**strict `error_count == 0`** across all `323` sidecars / `9,069` targets)
+  - `contracts gate` structural & `#219` boundary check
+- **`.github/workflows/contract-annotations.yml`** (full dual-kernel AnTT container lane):
+  pulls the pinned immutable toolchain image
+  (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
+  runs `contracts ci`, and executes inside the container (`--network none`):
+  - **`contracts seastar verify`**: full 6-profile verification across all `323`
+    sidecars / `9,069` targets (`53,736` entries), `14/14` 7-area core-suite
+    cases + `8/8` verification domains via real dual-kernel AnTT (`antt check` +
+    `antt-core --kernel both`, zero axioms/holes), clean & warm two-phase replay
+    bundles (`100%` warm hit rate, `0` equivalence mismatches), and
+    `contracts gate` (`exit_code == 0`, `whole_project_complete == true`,
+    `overall_verdict == "conditional"`, `unconditional_proved == false`,
+    `progress.discharged_by_safety == false`).
+  - **`contracts seastar matrix`**: all `12` real 4-stage executable pilots
+    (`align` + `gate` × all `6` profiles) with hardened PIE linking, 10-axis
+    receipt verification, and `ExecutableMatrix.antt` dual-kernel replay
+    (`overall_verdict == "complete-conditional"`).
 
-## Trusted base policy and context audit
+Both workflows run strictly on `dkropachev/seastar` (`experiments/cpp-contracts`)
+and never touch `scylladb/seastar` (read-only upstream).
+
+---
+
+## Historical Pre-Migration Trusted-Base Design Notes
 
 The trusted PR base contains both required schema-1 files:
 

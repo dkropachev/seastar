@@ -8016,8 +8016,9 @@ void contract_3c1a337a62989299c81e(type_7393c2064a2fd353 t, type_b2cc542cb0ee252
 //@ target seastar::install_oneshot_signal_handler()
 //@ bind {"canonical_signature": "void ()", "id": "clang:d30d2ed70577dacf674caeb7bd83ef7b64382f2a32b264fdda7948e66e20c5f5", "owner": {"column": 6, "file": "src/core/reactor.cc", "line": 4354, "offset": 159981}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "1e51b0cdd5c0bb6d17eadfb4f6145e62276dd1424b70e0b5fe4f201027860dc2", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "99b93ee024a09c4cafecc6a22ea02d4080a944e979af8f865f98600a2fe67a5a"}, "c++26-debug": {"dependency_fingerprint": "62d0ed75d0e6471df4ca7291f30bc96c19fd5560c1fdca06f056eb2792da6896", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "99b93ee024a09c4cafecc6a22ea02d4080a944e979af8f865f98600a2fe67a5a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt asan_sigsegv_handler_skipped() -> bool
 //@ requires true
-//@ ensures true
+//@ ensures asan_sigsegv_handler_skipped()
 //@ throws false
 //@ modifies nothing
 void contract_d30d2ed70577dacf674c();
@@ -8025,8 +8026,9 @@ void contract_d30d2ed70577dacf674c();
 //@ target seastar::install_signal_handler_stack::nothing::~nothing() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:ddabd4fb306a66e3580958d7fdb9087ebe9febd32ce4f8ea2eb13171cb0f0bf9", "owner": {"column": 22, "file": "src/core/reactor.cc", "line": 941, "offset": 30521}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "1e51b0cdd5c0bb6d17eadfb4f6145e62276dd1424b70e0b5fe4f201027860dc2", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "99b93ee024a09c4cafecc6a22ea02d4080a944e979af8f865f98600a2fe67a5a"}, "c++26-debug": {"dependency_fingerprint": "62d0ed75d0e6471df4ca7291f30bc96c19fd5560c1fdca06f056eb2792da6896", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "99b93ee024a09c4cafecc6a22ea02d4080a944e979af8f865f98600a2fe67a5a"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt asan_noop_signal_stack_guard_destroyed(self) -> bool
 //@ requires true
-//@ ensures true
+//@ ensures asan_noop_signal_stack_guard_destroyed(self)
 //@ throws false
 //@ modifies nothing
 void contract_ddabd4fb306a66e35809(type_74e5c873b605485f& self) noexcept;

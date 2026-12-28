@@ -57,7 +57,7 @@ jobs:
 
           "$CONTRACTS" --root source --container never seastar verify-assets --json \
             > "$OUT_DIR/seastar-assets.json"
-          jq -e '.status == "passed" and .antt_count == 28 and .model_total == 29 and .harness_count == 6 and .constructive_audit_passed == true' \
+          jq -e '.status == "passed" and .antt_count == 28 and .model_total == 29 and .harness_count == 7 and .constructive_audit_passed == true' \
             "$OUT_DIR/seastar-assets.json" >/dev/null
 
           "$CONTRACTS" --root source --container never seastar suite --json \
@@ -82,12 +82,9 @@ jobs:
           jq -e '.sidecar_files == 323 and .ready == 9069 and .pending == 0 and .proved == 0 and .proof_status == "unproved"' \
             "$OUT_DIR/backlog.json" >/dev/null
 
-          lint_exit=0
           "$CONTRACTS" --root source --container never lint --format json \
-            > "$OUT_DIR/lint.json" || lint_exit=$?
-          test "$lint_exit" -eq 0 -o "$lint_exit" -eq 1
-          jq -e --argjson exit "$lint_exit" \
-            '.files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and .error_count <= 199 and (if $exit == 0 then .error_count == 0 else .error_count > 0 end) and ([.diagnostics[] | select(.rule_id | startswith("parse/") or startswith("binding/"))] | length) == 0 and ([.diagnostics[] | select(.severity == "error" and (.rule_id != "hygiene/boilerplate-predicate" and .rule_id != "hygiene/pure-contradiction" and .rule_id != "hygiene/trivial-ensures-true"))] | length) == 0' \
+            > "$OUT_DIR/lint.json"
+          jq -e '.status == "passed" and .files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and .error_count == 0' \
             "$OUT_DIR/lint.json" >/dev/null
 
           gate_exit=0

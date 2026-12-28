@@ -1,10 +1,9 @@
 # Seastar Impossible and Externally Trusted Verification Boundaries
 
-This directory maintains the versioned, machine-readable boundary registry
-([`impossible-and-trusted.json`](impossible-and-trusted.json)) and fail-closed
-policy validator ([`policy.py`](policy.py)) for Seastar contract verification
-(`dkropachev/cpp-contracts#219`, cross-referencing `#211`, `#212`, `#216`,
-`#217`, `#218`, `#189`, and `#18`).
+This directory documents the versioned, machine-readable boundary registry
+([`../boundaries.toml`](../boundaries.toml)) validated fail-closed by the
+native Rust `contracts boundaries` CLI (`dkropachev/cpp-contracts#219`,
+cross-referencing `#211`, `#212`, `#216`, `#217`, `#218`, `#189`, and `#18`).
 
 ## Purpose and Invariants
 
@@ -78,30 +77,24 @@ Each entry records:
 - `progress_policy`: Explicit `discharged_by_safety: false`,
   `requires_separate_progress_premises`, and `note`.
 
-## Usage
+## Usage (Native Rust `contracts` CLI)
 
-Validate the tracked registry schema and on-disk paths:
+Validate the tracked `contracts/boundaries.toml` registry schema and on-disk paths:
 
 ```sh
-python3 contracts/boundaries/policy.py validate
+contracts --root . --container never boundaries validate --format json
 ```
 
-Generate a compliant report skeleton (`--conditional` populates required
-assumptions and progress separation where `conditional` is allowed):
+Audit a verification report fail-closed against the 27 canonical boundaries:
 
 ```sh
-python3 contracts/boundaries/policy.py template --conditional > /tmp/report.json
+contracts --root . --container never boundaries check --report /tmp/report.json
 ```
 
-Enforce the registry fail-closed against a verification report:
+Run the full 6-profile Seastar verification, incremental replay equivalence, and
+complete-coverage gate inside the pinned toolchain container:
 
 ```sh
-python3 contracts/boundaries/policy.py check --report /tmp/report.json
-```
-
-Run the boundary test suite directly or via the unified Seastar contract runner:
-
-```sh
-python3 -m unittest discover -s contracts/boundaries -p 'test_*.py' -v
-python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts -v
+contracts --root . seastar verify --output build/seastar-verify --json
+contracts --root . seastar matrix --output build/seastar-matrix --json
 ```
