@@ -22,10 +22,16 @@ jobs:
           path: source
           fetch-depth: 0
           persist-credentials: false
+      - name: Read pinned cpp-contracts verifier revision
+        id: verifier
+        run: |
+          rev=$(tr -d '[:space:]' < source/contracts/verifier.rev)
+          test "${#rev}" -eq 40
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: d2f7eb00888ba83ca23bdfe90bab3c712ce74635
+          ref: ${{ steps.verifier.outputs.rev }}
           path: toolkit
           persist-credentials: false
       - name: Build native Rust contracts and xtask binaries
@@ -38,7 +44,7 @@ jobs:
           toolkit/rust/target/release/xtask proof-resources host --min-disk-gib 10 --output "$GATE_OUTPUT/host-resources.json"
           timeout --kill-after=30s 1200s docker pull "$CONTRACT_IMAGE"
           test "$(timeout --kill-after=5s 20s docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = "$CONTRACT_IMAGE_ID"
-      - name: Run native Rust PR CI and coverage gate checks
+      - name: Run native Rust PR CI, Seastar suite/coverage, and coverage gate checks
         run: |
           set -euo pipefail
           CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
@@ -47,6 +53,21 @@ jobs:
           "$CONTRACTS" --root source --container never boundaries validate --format json \
             > "$GATE_OUTPUT/boundaries-validate.json"
           jq -e '.status == "passed" and .entry_count == 27' "$GATE_OUTPUT/boundaries-validate.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar verify-assets --json \
+            > "$GATE_OUTPUT/seastar-assets.json"
+          jq -e '.status == "passed" and .antt_count == 28 and .constructive_audit_passed == true' \
+            "$GATE_OUTPUT/seastar-assets.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar suite --json \
+            > "$GATE_OUTPUT/seastar-suite.json"
+          jq -e '.status == "unproved" and .progress.discharged_by_safety == false and (.areas | length) == 7' \
+            "$GATE_OUTPUT/seastar-suite.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar coverage --json \
+            > "$GATE_OUTPUT/seastar-coverage.json"
+          jq -e '.passed == true and .proof_status == "unproved" and (.declared_profiles | length) == 6 and (.known_unlisted_headers | length) == 5' \
+            "$GATE_OUTPUT/seastar-coverage.json" >/dev/null
 
           "$CONTRACTS" --root source --container never ci \
             --base "$BASE_REF" \
@@ -63,7 +84,7 @@ jobs:
           jq -e --argjson exit "$gate_exit" \
             '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$GATE_OUTPUT/gate.json" >/dev/null
-      - name: Run axiom-clean 4-stage executable pilot and 10-axis receipt verification in pinned container
+      - name: Run axiom-clean 4-stage Seastar executable pilot and 10-axis receipt verification in pinned container
         run: |
           set -euo pipefail
           mkdir -p "$GATE_OUTPUT/pilot"
@@ -78,12 +99,15 @@ jobs:
             -e ANTT_ROOT=/opt/rattle/antt \
             "$CONTRACT_IMAGE" bash -euo pipefail -c '
               for prof in c++23-dev c++23-release c++26-dev c++26-release; do
-                /usr/local/bin/contracts --root /source --output /out --container never \
-                  exec pilot --name align --profile "$prof" --json > "/out/pilot-${prof}.json"
                 /usr/local/bin/contracts --root /source --container never \
-                  exec verify --receipt "/out/align_${prof}_receipt.json" --expected-profile "$prof" --json \
-                  > "/out/verify-${prof}.json"
+                  seastar pilot run --name align --profile "$prof" --output /out --json > "/out/pilot-${prof}.json"
+                /usr/local/bin/contracts --root /source --container never \
+                  seastar pilot verify --receipt "/out/align_${prof}_receipt.json" \
+                  --workspace "/out/pilot-workspace-align-${prof}" \
+                  --name align --profile "$prof" --json > "/out/verify-${prof}.json"
               done
+              /usr/local/bin/contracts --root /source --container never \
+                seastar pilot anchors --name gate --json > "/out/gate-anchors.json"
             '
           for prof in c++23-dev c++23-release c++26-dev c++26-release; do
             jq -e '.executable_outcome == "conditional" and .unconditional_proved == false and .progress.discharged_by_safety == false and .stage4_concurrency.antt_receipt.verdict == "passed" and .stage4_concurrency.antt_receipt.allow_axioms_used == false and .stage4_concurrency.antt_receipt.allow_holes_used == false and .stage4_concurrency.antt_receipt.dual_kernel.terminal_passed == true and .stage4_concurrency.antt_receipt.dual_kernel.saw_kernel_new == true and .stage4_concurrency.antt_receipt.dual_kernel.saw_kernel_proved == true' \
@@ -91,6 +115,8 @@ jobs:
             jq -e '.valid == true and (.invalidated_axes | length) == 0' \
               "$GATE_OUTPUT/pilot/verify-${prof}.json" >/dev/null
           done
+          jq -e '.proof_status == "unproved" and .progress_discharged_by_safety == false and .compiler_boundary_enforced == true and (.verified_anchors | length) == 5' \
+            "$GATE_OUTPUT/pilot/gate-anchors.json" >/dev/null
       - name: Retain current contract CI records, including failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

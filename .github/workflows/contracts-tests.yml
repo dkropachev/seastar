@@ -20,21 +20,29 @@ jobs:
           path: source
           fetch-depth: 0
           persist-credentials: false
+      - name: Read pinned cpp-contracts verifier revision
+        id: verifier
+        run: |
+          rev=$(tr -d '[:space:]' < source/contracts/verifier.rev)
+          test "${#rev}" -eq 40
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: d2f7eb00888ba83ca23bdfe90bab3c712ce74635
+          ref: ${{ steps.verifier.outputs.rev }}
           path: toolkit
           persist-credentials: false
-      - name: Verify zero Python files remain under source/contracts
+      - name: Verify thinned overlay (zero Python, zero duplicated toolchain.lock.json)
         run: |
           py_count=$(find source/contracts -name '*.py' | wc -l)
           echo "Python files under source/contracts: $py_count"
           test "$py_count" -eq 0
+          test ! -e source/contracts/toolchain.lock.json
+          test -f source/contracts/verifier.rev
       - name: Build native Rust contracts CLI
         run: |
           cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --locked
-      - name: Run native Rust doctor, boundaries, backlog, lint, and gate checks
+      - name: Run native Rust doctor, boundaries, backlog, lint, gate, and seastar checks
         run: |
           set -euo pipefail
           CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
@@ -46,6 +54,28 @@ jobs:
             | tee "$OUT_DIR/boundaries.json"
           jq -e '.status == "passed" and .entry_count == 27 and .category_count == 5 and .kind == "seastar-boundary-registry"' \
             "$OUT_DIR/boundaries.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar verify-assets --json \
+            > "$OUT_DIR/seastar-assets.json"
+          jq -e '.status == "passed" and .antt_count == 28 and .model_total == 29 and .harness_count == 6 and .constructive_audit_passed == true' \
+            "$OUT_DIR/seastar-assets.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar suite --json \
+            > "$OUT_DIR/seastar-suite.json"
+          jq -e '.status == "unproved" and .full_suite_acceptance == false and .progress.discharged_by_safety == false and (.required_areas | length) == 7 and (.areas | length) == 7' \
+            "$OUT_DIR/seastar-suite.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar coverage --json \
+            > "$OUT_DIR/seastar-coverage.json"
+          jq -e '.passed == true and .proof_status == "unproved" and (.declared_profiles | length) == 6 and (.known_unlisted_headers | length) == 5' \
+            "$OUT_DIR/seastar-coverage.json" >/dev/null
+
+          for pilot in align gate; do
+            "$CONTRACTS" --root source --container never seastar pilot anchors --name "$pilot" --json \
+              > "$OUT_DIR/seastar-pilot-${pilot}-anchors.json"
+            jq -e '.proof_status == "unproved" and .progress_discharged_by_safety == false and .compiler_boundary_enforced == true' \
+              "$OUT_DIR/seastar-pilot-${pilot}-anchors.json" >/dev/null
+          done
 
           "$CONTRACTS" --root source --container never backlog --format json --fail-on-pending \
             > "$OUT_DIR/backlog.json"
