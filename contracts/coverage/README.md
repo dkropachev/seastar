@@ -1,14 +1,39 @@
-# Whole-library annotation coverage integration
+# Whole-library 6-profile verification & annotation coverage
 
 This experiment descends from synchronized Seastar
 `ae7e346cdbf94d3419bd960a61cb07619673160f`. All six declared Linux x86-64
 profiles (`c++23-dev`, `c++23-debug`, `c++23-release`, `c++26-dev`,
-`c++26-debug`, `c++26-release`) are inventoried with zero unobserved
-first-party headers (`unobserved_source_files == []`, `unexamined_profiles == []`)
-and zero pending annotations across `323` adjacent `*.contracts.hpp` sidecars.
-Unexamined optional build dimensions (DPDK, non-Linux, non-x86-64, and other
-optional configurations) remain explicitly unexamined, and no whole-library proof
-result is claimed (`proof_status: unproved`).
+`c++26-debug`, `c++26-release`) are verified with zero unobserved first-party
+headers (`unobserved_source_files == []`, `unexamined_profiles == []`), zero
+pending annotations, and zero hygiene lint errors across all `323` adjacent
+`*.contracts.hpp` sidecars (`9,069` ready targets / `53,736` expanded
+profile-target entries).
+
+Verification is orchestrated by the native Rust `contracts` CLI pinned in
+`contracts/verifier.rev` (`dkropachev/cpp-contracts`):
+
+```sh
+# Fast host checks (zero Python, zero container required):
+contracts --root . --container never backlog --fail-on-pending --format json
+contracts --root . --container never lint --format json
+contracts --root . --container never boundaries validate --format json
+contracts --root . --container never seastar verify-assets --json
+contracts --root . --container never seastar coverage --json
+contracts --root . --container never seastar suite --json
+
+# Full 6-profile dual-kernel AnTT verification, replay bundles & complete-coverage gate:
+contracts --root . seastar verify --output build/seastar-verify --workers 4 --json
+
+# Full 6-profile 5-stage M2 executable matrix (`align` + `gate` × 6 profiles):
+contracts --root . seastar matrix --output build/seastar-matrix --json
+```
+
+Unexamined optional build dimensions (DPDK, non-Linux, non-x86-64, GCC,
+Sanitize/Fuzz) remain explicitly cataloged as `unexamined` in
+`contracts/boundaries.toml`. Because active `#219` boundaries govern external
+FFI libraries, kernel syscalls, and unverified optimizing compiler passes, the
+strongest honest passing whole-library verdict is `conditional`
+(`unconditional_proved == false`, `progress.discharged_by_safety == false`).
 
 Use the pinned image:
 
@@ -90,7 +115,8 @@ committed at `contracts/coverage/initial-backlog.json` (fingerprint
 `8dd823b484d322f5a002d590d840d894d3a45f17e24f24f0efb378ae3dcc4f81`) alongside
 the 6-profile `contracts/ci/contexts.json`.
 
-Generated reports stay under `build`; Seastar sidecars and the reviewed backlog
-belong in this fork, while reusable policy tooling lives in `cpp-contracts`.
-Run `python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts -v` to
-validate the recipe tests and live baseline/context invariants.
+Generated reports stay under `build`; Seastar sidecars and `contracts.toml` /
+`contracts/boundaries.toml` belong in this fork (`dkropachev/seastar`), while
+reusable verifier crates (`contracts-seastar`, `contracts-cli`, etc.) live in
+`dkropachev/cpp-contracts`. The upstream `scylladb/seastar` repository remains
+strictly read-only.

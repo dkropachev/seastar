@@ -1,10 +1,9 @@
 # Seastar Complete-Coverage CI Gate Integration (`dkropachev/cpp-contracts#189`)
 
-This document describes Seastar's complete-coverage CI gate integration in
-`contracts/ci/coverage_gate_integration.py` (tested by
-`contracts/ci/test_coverage_gate_integration.py`), which wires Seastar's live
-repository artifacts into the reusable `cpp_contracts.coverage_gate` engine
-(`dkropachev/cpp-contracts#233`) and `cpp_contracts.reports`.
+This document describes Seastar's complete-coverage CI gate integration via the
+native Rust `contracts` CLI (`contracts-gate`, `contracts-seastar`, pinned by
+`contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
+remain under `contracts/`.
 
 ## Scope and Separation of Concerns
 
@@ -114,71 +113,37 @@ The gate enforces four strict verification-integrity invariants:
 | `1` | `EXIT_POLICY_FAILURE` | Incomplete coverage or policy failure: any `pending` sidecar target, missing/unexamined profile, unobserved source file, unproved/violated/unsupported target, `#219` boundary drop/weakening/promotion, `progress.discharged_by_safety=True`, stale proof, or clean-vs-incremental disagreement. |
 | `2` | `EXIT_TOOL_OR_INTEGRITY_ERROR` | Tool, integrity, or input failure: symlinked sidecar/directory/registry/bundle, corrupt/missing JSON, tampered replay bundle (`bundle_sha256` mismatch), dropped canonical `#219` registry entry, or checker `tool-error`. |
 
-## Commands
+## Commands (Native Rust `contracts` CLI)
 
-### Inspect Live Seastar Readiness & Gate Status (Read-Only Safe)
-
-Run against the live repository (expected exit `1`, `overall_verdict="unproved"`,
-reporting `9,069` ready / `0` pending / `0` proved sidecars and 27 validated
-`#219` boundaries):
+### Inspect Live Sidecar Readiness, Zero-Error Lint & Gate Status (Host Safe)
 
 ```sh
-PYTHONPATH=/extra/dkropachev/cpp-contracts \
-python3 -B contracts/ci/coverage_gate_integration.py \
-  --repo-root . \
-  --format text
+contracts --root . --container never backlog --fail-on-pending --format json
+contracts --root . --container never lint --format json
+contracts --root . --container never gate --format json
 ```
 
-### Run Complete 6-Profile Gate with Consolidated JSON, Markdown, and Text Outputs
+### Run Complete 6-Profile Dual-Kernel Verification, Replay Bundles & Gate (`exit 0`)
+
+Inside the pinned dual-kernel AnTT toolchain container (`contracts.toml [toolchain].image`):
 
 ```sh
-PYTHONPATH=/extra/dkropachev/cpp-contracts \
-python3 -B contracts/ci/coverage_gate_integration.py \
-  --repo-root . \
-  --profile-reports /path/to/6profile-coverage.json \
-  --clean-reference-bundle /path/to/clean-replay-bundle.json \
-  --incremental-bundle /path/to/incremental-replay-bundle.json \
-  --require-clean-equivalence \
-  --output-json /tmp/seastar-coverage-gate.json \
-  --output-markdown /tmp/seastar-coverage-gate.md \
-  --output-text /tmp/seastar-coverage-gate.txt \
-  --format markdown
+contracts --root . --container never seastar verify \
+  --output build/seastar-verify --workers 4 --json
 ```
 
-### Verification Test Suites
+This runs zero-error hygiene lint (323 sidecars / 9,069 targets), 7-area core
+suite + 8 verification domains via real dual-kernel AnTT (`antt check` +
+`antt-core --kernel both`, zero axioms/holes), clean and warm incremental replay
+bundles across all 6 profiles (`53,736` entries, 100% warm hit rate, 0
+equivalence mismatches), and `contracts gate` (`exit_code == 0`,
+`status == "passed"`, `whole_project_complete == true`,
+`overall_verdict == "conditional"`, `unconditional_proved == false`,
+`progress.discharged_by_safety == false`).
 
-Run the complete-coverage gate integration tests inside the pinned toolchain
-container against `/extra/dkropachev/cpp-contracts` (read-only mount, 0 skips):
-
-```sh
-podman run --rm --network none --userns=keep-id \
-  -e PYTHONPATH=/toolkit \
-  -e CPP_CONTRACTS_TOOLKIT=/toolkit \
-  -e PYTHONDONTWRITEBYTECODE=1 \
-  -v /extra/dkropachev/cpp-contracts:/toolkit:ro \
-  -v "$(pwd):/source:ro" \
-  -w /source \
-  7702c5d1fda9 \
-  python3 -B -m unittest discover -s contracts/ci -p 'test_coverage_gate_integration.py' -v
-```
-
-Run all `contracts/ci` tests inside the pinned toolchain container against the
-pinned annotation-CI toolkit checkout:
+### Run Complete 6-Profile 5-Stage M2 Executable Matrix (`align` + `gate` × 6 Profiles)
 
 ```sh
-podman run --rm --network none --userns=keep-id \
-  -e PYTHONPATH=/toolkit \
-  -e CPP_CONTRACTS_TOOLKIT=/toolkit \
-  -e PYTHONDONTWRITEBYTECODE=1 \
-  -v /path/to/cpp-contracts:/toolkit:ro \
-  -v "$(pwd):/source:ro" \
-  -w /source \
-  7702c5d1fda9 \
-  python3 -B -m unittest discover -s contracts/ci -p 'test_*.py' -v
-```
-
-Run all 6 Seastar contract test suites against the pinned toolkit checkout:
-
-```sh
-python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts
+contracts --root . --container never seastar matrix \
+  --output build/seastar-matrix --json
 ```

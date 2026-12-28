@@ -30,39 +30,21 @@ explicitly in the typed predicate AST. Every caller must establish the bound
 when open. The configured check verifies the 64-bit unsigned width. This experiment does not prove `try_enter`,
 shard ownership or any other property.
 
-The original standalone acceptance command predates the configured binding migration.
-For the current configured replay use the linked instructions above. The historical command was
+The current verification entrypoints use the native Rust `contracts` CLI
+pinned by `contracts/verifier.rev` (`dkropachev/cpp-contracts`):
 
 ```sh
-LIBCLANG_LIBRARY=/usr/local/lib64/libclang.so \
-  python3 contracts/sidecars/check.py --toolkit /path/to/cpp-contracts
+contracts --root . --container never lint --format json
+contracts --root . --container never backlog --fail-on-pending --format json
+contracts --root . --container never seastar suite --json
+contracts --root . seastar verify --output build/seastar-verify --json
+contracts --root . seastar matrix --output build/seastar-matrix --json
 ```
 
-`--environment /path/to/environment` can select the exact same pinned lock and
-profile files from a separate checkout. The script reads the baseline header
-through Git, inventories real Clang ASTs, reparses dependency bytes, lints all
-adjacent comments, checks every parent requires/ensures/throws/modifies clause
-and the typed mathematical arithmetic/ternary
-and compiles the declaration-only sidecar. Reports and compile commands are
-generated under `build/contracts-sidecars/`; none are committed. Once arguments
-are parsed, each check removes previous success evidence before resolving or
-importing toolkit/environment inputs. A failed or interrupted check supplies
-no current successful acceptance report. Exit 1 reports contract/compiler
-failure and exit 2 reports an input/tool error.
-
-Run the startup-failure and exact parent-clause regressions with the toolkit on
-the Python import path:
-
-```sh
-PYTHONPATH=/path/to/cpp-contracts \
-  python3 -m unittest discover -s contracts/sidecars -p test_check.py -v
-```
-
-The negative cases preserve real annotations while changing each boundary
-clause independently, including reversed count-ternary branches. They also
-exercise missing toolkit/environment paths and missing modules in a temporary
-copy of the driver, checking exit 2, absence of a traceback and removal of all
-previous success reports. They do not replace the real six-profile AST check.
+All 41 canonical functions in `include/seastar/core/gate.hh` (and all 9,069
+targets across all 323 Seastar sidecars) have `ready` annotations with zero
+pending targets and zero hygiene lint errors, verified across all 6 declared
+Linux x86-64 profiles (`c++23`/`c++26` × `dev`/`debug`/`release`).
 
 Bindings conservatively fingerprint exact compile contexts and their dependency
 closures. A relocated checkout, different include/compiler inputs, changed
