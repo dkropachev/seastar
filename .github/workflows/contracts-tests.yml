@@ -1,0 +1,103 @@
+name: Contracts unit and policy tests
+
+on:
+  push:
+    branches: [experiments/cpp-contracts]
+  pull_request:
+    branches: [master, experiments/cpp-contracts]
+
+permissions:
+  contents: read
+
+jobs:
+  contracts-tests:
+    if: github.repository == 'dkropachev/seastar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read pinned cpp-contracts verifier revision
+        id: verifier
+        run: |
+          rev=$(tr -d '[:space:]' < source/contracts/verifier.rev)
+          test "${#rev}" -eq 40
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dkropachev/cpp-contracts
+          ref: ${{ steps.verifier.outputs.rev }}
+          path: toolkit
+          persist-credentials: false
+      - name: Verify thinned overlay (zero Python, zero duplicated toolchain.lock.json)
+        run: |
+          py_count=$(find source/contracts -name '*.py' | wc -l)
+          echo "Python files under source/contracts: $py_count"
+          test "$py_count" -eq 0
+          test ! -e source/contracts/toolchain.lock.json
+          test -f source/contracts/verifier.rev
+      - name: Build native Rust contracts CLI
+        run: |
+          cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --locked
+      - name: Run native Rust doctor, boundaries, backlog, lint, gate, and seastar checks
+        run: |
+          set -euo pipefail
+          CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
+          OUT_DIR="$PWD/source/build/contracts-tests"
+          mkdir -p "$OUT_DIR"
+
+          "$CONTRACTS" --root source --container never doctor
+          "$CONTRACTS" --root source --container never boundaries validate --format json \
+            | tee "$OUT_DIR/boundaries.json"
+          jq -e '.status == "passed" and .entry_count == 27 and .category_count == 5 and .kind == "seastar-boundary-registry"' \
+            "$OUT_DIR/boundaries.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar verify-assets --json \
+            > "$OUT_DIR/seastar-assets.json"
+          jq -e '.status == "passed" and .antt_count == 28 and .model_total == 29 and .harness_count == 7 and .constructive_audit_passed == true' \
+            "$OUT_DIR/seastar-assets.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar suite --json \
+            > "$OUT_DIR/seastar-suite.json"
+          jq -e '.status == "unproved" and .full_suite_acceptance == false and .progress.discharged_by_safety == false and (.required_areas | length) == 7 and (.areas | length) == 7' \
+            "$OUT_DIR/seastar-suite.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar coverage --json \
+            > "$OUT_DIR/seastar-coverage.json"
+          jq -e '.passed == true and .proof_status == "unproved" and (.declared_profiles | length) == 6 and (.known_unlisted_headers | length) == 5' \
+            "$OUT_DIR/seastar-coverage.json" >/dev/null
+
+          for pilot in align gate; do
+            "$CONTRACTS" --root source --container never seastar pilot anchors --name "$pilot" --json \
+              > "$OUT_DIR/seastar-pilot-${pilot}-anchors.json"
+            jq -e '.proof_status == "unproved" and .progress_discharged_by_safety == false and .compiler_boundary_enforced == true' \
+              "$OUT_DIR/seastar-pilot-${pilot}-anchors.json" >/dev/null
+          done
+
+          "$CONTRACTS" --root source --container never backlog --format json --fail-on-pending \
+            > "$OUT_DIR/backlog.json"
+          jq -e '.sidecar_files == 323 and .ready == 9069 and .pending == 0 and .proved == 0 and .proof_status == "unproved"' \
+            "$OUT_DIR/backlog.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never lint --format json \
+            > "$OUT_DIR/lint.json"
+          jq -e '.status == "passed" and .files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and .error_count == 0' \
+            "$OUT_DIR/lint.json" >/dev/null
+
+          gate_exit=0
+          "$CONTRACTS" --root source --container never gate --format json \
+            > "$OUT_DIR/gate.json" || gate_exit=$?
+          test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
+          jq -e --argjson exit "$gate_exit" \
+            '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+            "$OUT_DIR/gate.json" >/dev/null
+      - name: Verify clean whitespace in contract changes
+        run: |
+          if git -C source rev-parse --verify origin/master >/dev/null 2>&1; then
+            git -C source diff --check origin/master..HEAD
+          else
+            git -C source diff --check HEAD~1..HEAD
+          fi

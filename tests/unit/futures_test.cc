@@ -24,6 +24,7 @@
 #include <expected>
 #include <forward_list>
 #include <iterator>
+#include <memory>
 #include <ranges>
 #include <stdexcept>
 #include <string>
@@ -74,6 +75,38 @@ static_assert(std::is_nothrow_copy_constructible_v<shared_future<>>);
 static_assert(std::is_nothrow_move_constructible_v<shared_future<>>);
 
 static_assert(std::is_nothrow_move_constructible_v<shared_promise<>>);
+
+SEASTAR_TEST_CASE(test_promise_state_rebinding) {
+    promise<int> original;
+    auto moved = std::move(original);
+    auto handle = moved.get_future();
+    auto destination = std::move(handle);
+    BOOST_REQUIRE(!destination.available());
+    moved.set_value(17);
+    BOOST_REQUIRE(destination.available());
+    BOOST_REQUIRE_EQUAL(destination.get(), 17);
+
+    promise<int> ready;
+    ready.set_value(23);
+    auto transferred = std::move(ready);
+    BOOST_REQUIRE_EQUAL(transferred.get_future().get(), 23);
+    return make_ready_future<>();
+}
+
+SEASTAR_TEST_CASE(test_promise_move_assignment_releases_local_result) {
+    promise<std::shared_ptr<int>> destination;
+    auto old = std::make_shared<int>(7);
+    std::weak_ptr<int> observer = old;
+    destination.set_value(std::move(old));
+    BOOST_REQUIRE(!observer.expired());
+
+    promise<std::shared_ptr<int>> source;
+    source.set_value(std::make_shared<int>(11));
+    destination = std::move(source);
+    BOOST_REQUIRE(observer.expired());
+    BOOST_REQUIRE_EQUAL(*destination.get_future().get(), 11);
+    return make_ready_future<>();
+}
 
 #if defined(__clang__) || (defined(__GNUC__) && __GNUC__ >= 13)
 #pragma GCC diagnostic push

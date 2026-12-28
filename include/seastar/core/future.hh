@@ -676,57 +676,63 @@ struct future_state :  public future_state_base, private internal::uninitialized
     }
     template<typename U>
     requires std::is_convertible_v<U&&, T>
-    future_state(set_ready_future_marker, U&& v) noexcept : future_state_base(state::result) {
-        try {
-            this->uninitialized_set(std::forward<U>(v));
-        } catch (...) {
-            new (this) future_state(current_exception_future_marker());
-        }
+    future_state(set_ready_future_marker, U&& v) noexcept {
+        set(std::forward<U>(v));
     }
     template <typename Tup>
-    future_state(set_from_tuple_ready_future_marker, Tup&& v) noexcept : future_state_base(state::result) {
-        try {
-            this->uninitialized_set_from_tuple(std::forward<Tup>(v));
-        } catch (...) {
-            new (this) future_state(current_exception_future_marker());
-        }
+    future_state(set_from_tuple_ready_future_marker, Tup&& v) noexcept {
+        set_from_tuple(std::forward<Tup>(v));
     }
     template <typename... A>
-    future_state(emplace_ready_future_marker, A&&... a) noexcept : future_state_base(state::result) {
-        try {
-            this->uninitialized_emplace(std::forward<A>(a)...);
-        } catch (...) {
-            new (this) future_state(current_exception_future_marker());
-        }
+    future_state(emplace_ready_future_marker, A&&... a) noexcept {
+        emplace(std::forward<A>(a)...);
     }
     template <typename... A>
-    future_state(loose_type_conversion_ready_future_marker, A&&... a) noexcept : future_state_base(state::result) {
-        try {
-            this->uninitialized_set_loose_type_conversion(std::forward<A>(a)...);
-        } catch (...) {
-            new (this) future_state(current_exception_future_marker());
-        }
+    future_state(loose_type_conversion_ready_future_marker, A&&... a) noexcept {
+        set_loose_type_conversion(std::forward<A>(a)...);
     }
+    // The promise can retain a future_state_base* throughout fulfillment.
+    // Initialize only the payload so that the base subobject stays alive.
     template<typename U>
     requires std::is_convertible_v<U&&, T>
-    void set(U&& v) {
+    void set(U&& v) noexcept {
         assert(_u.st == state::future);
-        new (this) future_state(set_ready_future_marker(), std::forward<U>(v));
+        try {
+            this->uninitialized_set(std::forward<U>(v));
+            _u.st = state::result;
+        } catch (...) {
+            set_exception(std::current_exception());
+        }
     }
     template <typename Tup>
     void set_from_tuple(Tup&& tup) noexcept {
         assert(_u.st == state::future);
-        new (this) future_state(set_from_tuple_ready_future_marker(), std::forward<Tup>(tup));
+        try {
+            this->uninitialized_set_from_tuple(std::forward<Tup>(tup));
+            _u.st = state::result;
+        } catch (...) {
+            set_exception(std::current_exception());
+        }
     }
     template <typename... A>
     void emplace(A&&... a) noexcept {
         assert(_u.st == state::future);
-        new (this) future_state(emplace_ready_future_marker(), std::forward<A>(a)...);
+        try {
+            this->uninitialized_emplace(std::forward<A>(a)...);
+            _u.st = state::result;
+        } catch (...) {
+            set_exception(std::current_exception());
+        }
     }
     template <typename... A>
     void set_loose_type_conversion(A&&... a) noexcept {
         assert(_u.st == state::future);
-        new (this) future_state(loose_type_conversion_ready_future_marker(), std::forward<A>(a)...);
+        try {
+            this->uninitialized_set_loose_type_conversion(std::forward<A>(a)...);
+            _u.st = state::result;
+        } catch (...) {
+            set_exception(std::current_exception());
+        }
     }
     future_state(exception_future_marker, std::exception_ptr&& ex) noexcept : future_state_base(std::move(ex)) { }
     future_state(exception_future_marker, future_state_base&& state) noexcept : future_state_base(std::move(state)) { }
@@ -985,7 +991,7 @@ protected:
     }
     static constexpr bool copy_noexcept = future_state::copy_noexcept;
 public:
-    promise_base_with_type(future_state_base* state) noexcept : promise_base(state) { }
+    promise_base_with_type() noexcept : promise_base(nullptr) { }
     promise_base_with_type(future<T>* future) noexcept : promise_base(future, &future->_state) { }
     promise_base_with_type(promise_base_with_type&& x) noexcept = default;
     promise_base_with_type(const promise_base_with_type&) = delete;
@@ -998,7 +1004,7 @@ public:
         // destroyed without producing a continuation.
         if (ptr) {
             assert(ptr->_u.st == future_state_base::state::future);
-            new (ptr) future_state(std::move(state));
+            *ptr = std::move(state);
             make_ready<urgent::yes>();
         }
     }
@@ -1080,7 +1086,10 @@ public:
     /// \brief Constructs an empty \c promise.
     ///
     /// Creates promise with no associated future yet (see get_future()).
-    promise() noexcept : internal::promise_base_with_type<T>(&_local_state) {}
+    promise() noexcept : internal::promise_base_with_type<T>() {
+        // The upcast needs the base subobject of a constructed state.
+        this->_state = &_local_state;
+    }
 
     /// \brief Moves a \c promise object.
     void move_it(promise&& x) noexcept;
@@ -1325,7 +1334,8 @@ class future_base {
 protected:
     promise_base* _promise;
     future_base() noexcept : _promise(nullptr) {}
-    future_base(promise_base* promise, future_state_base* state) noexcept : _promise(promise) {
+    void bind_promise(promise_base* promise, future_state_base* state) noexcept {
+        _promise = promise;
         _promise->_future = this;
         _promise->_state = state;
     }
@@ -1337,10 +1347,6 @@ protected:
             p->_future = this;
             p->_state = state;
         }
-    }
-
-    future_base(future_base&& x, future_state_base* state) noexcept {
-        move_it(std::move(x), state);
     }
 
     void clear() noexcept {
@@ -1491,7 +1497,9 @@ private:
     // future_state.
     future(future_for_get_promise_marker) noexcept { }
 
-    future(promise<T>* pr) noexcept : future_base(pr, &_state), _state(std::move(pr->_local_state)) { }
+    future(promise<T>* pr) noexcept : _state(std::move(pr->_local_state)) {
+        bind_promise(pr, &_state);
+    }
 
     template <typename... A>
     future(loose_type_conversion_ready_future_marker m, A&&... a) noexcept : _state(m, std::forward<A>(a)...) { }
@@ -1571,7 +1579,9 @@ public:
     using promise_type = promise<T>;
     /// \brief Moves the future into a new object.
     [[gnu::always_inline]]
-    future(future&& x) noexcept : future_base(std::move(x), &_state), _state(std::move(x._state)) { }
+    future(future&& x) noexcept : _state(std::move(x._state)) {
+        move_it(std::move(x), &_state);
+    }
     future(const future&) = delete;
     future& operator=(future&& x) noexcept {
         clear();
@@ -2187,8 +2197,8 @@ template <typename T>
 inline
 void promise<T>::move_it(promise&& x) noexcept {
     if (this->_state == &x._local_state) {
+        _local_state = std::move(x._local_state);
         this->_state = &_local_state;
-        new (&_local_state) future_state(std::move(x._local_state));
     }
 }
 

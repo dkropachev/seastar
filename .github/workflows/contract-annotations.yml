@@ -1,0 +1,125 @@
+name: Source annotation policy
+
+on:
+  push:
+    branches: [experiments/cpp-contracts]
+  pull_request:
+    branches: [experiments/cpp-contracts]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  annotation-policy:
+    if: github.repository == 'dkropachev/seastar' && (github.event_name != 'pull_request' || github.event.pull_request.base.repo.full_name == 'dkropachev/seastar')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      CONTRACT_IMAGE: ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e
+      CONTRACT_IMAGE_ID: sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d
+      GATE_OUTPUT: source/build/contract-ci/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read pinned cpp-contracts verifier revision
+        id: verifier
+        run: |
+          rev=$(tr -d '[:space:]' < source/contracts/verifier.rev)
+          test "${#rev}" -eq 40
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dkropachev/cpp-contracts
+          ref: ${{ steps.verifier.outputs.rev }}
+          path: toolkit
+          persist-credentials: false
+      - name: Build native Rust contracts and xtask binaries
+        run: |
+          cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --bin xtask --locked
+      - name: Require accepted host resources and immutable pinned toolchain image
+        run: |
+          set -euo pipefail
+          mkdir -p "$GATE_OUTPUT"
+          toolkit/rust/target/release/xtask proof-resources host --min-disk-gib 10 --output "$GATE_OUTPUT/host-resources.json"
+          timeout --kill-after=30s 1200s docker pull "$CONTRACT_IMAGE"
+          test "$(timeout --kill-after=5s 20s docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = "$CONTRACT_IMAGE_ID"
+      - name: Run native Rust PR CI, Seastar suite/coverage, and coverage gate checks
+        run: |
+          set -euo pipefail
+          CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
+          BASE_REF="origin/${GITHUB_BASE_REF:-experiments/cpp-contracts}"
+
+          "$CONTRACTS" --root source --container never boundaries validate --format json \
+            > "$GATE_OUTPUT/boundaries-validate.json"
+          jq -e '.status == "passed" and .entry_count == 27' "$GATE_OUTPUT/boundaries-validate.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar verify-assets --json \
+            > "$GATE_OUTPUT/seastar-assets.json"
+          jq -e '.status == "passed" and .antt_count == 28 and .constructive_audit_passed == true' \
+            "$GATE_OUTPUT/seastar-assets.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar suite --json \
+            > "$GATE_OUTPUT/seastar-suite.json"
+          jq -e '.status == "unproved" and .progress.discharged_by_safety == false and (.areas | length) == 7' \
+            "$GATE_OUTPUT/seastar-suite.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never seastar coverage --json \
+            > "$GATE_OUTPUT/seastar-coverage.json"
+          jq -e '.passed == true and .proof_status == "unproved" and (.declared_profiles | length) == 6 and (.known_unlisted_headers | length) == 5' \
+            "$GATE_OUTPUT/seastar-coverage.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never ci \
+            --base "$BASE_REF" \
+            --fail-on-pending \
+            --sarif "$GATE_OUTPUT/pr-ci.sarif" \
+            --format json \
+            > "$GATE_OUTPUT/pr-ci.json"
+          jq -e '.status == "passed" and .progress.discharged_by_safety == false' "$GATE_OUTPUT/pr-ci.json" >/dev/null
+
+          gate_exit=0
+          "$CONTRACTS" --root source --container never gate --format json \
+            > "$GATE_OUTPUT/gate.json" || gate_exit=$?
+          test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
+          jq -e --argjson exit "$gate_exit" \
+            '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+            "$GATE_OUTPUT/gate.json" >/dev/null
+      - name: Run full 6-profile verification, incremental replay gate (#186/#189), and 6-profile M2 executable matrix (#18/#210) in pinned container
+        run: |
+          set -euo pipefail
+          mkdir -p "$GATE_OUTPUT/full-verify" "$GATE_OUTPUT/m2-matrix"
+          SEASTAR_REV=$(git -C source rev-parse HEAD)
+          timeout --kill-after=30s 3600s docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/source:/source:ro" \
+            -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
+            -v "$PWD/$GATE_OUTPUT/full-verify:/out-verify:rw" \
+            -v "$PWD/$GATE_OUTPUT/m2-matrix:/out-matrix:rw" \
+            -e HOME=/out-verify \
+            -e ANTT_BIN=/usr/local/bin/antt \
+            -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
+            -e ANTT_ROOT=/opt/rattle/antt \
+            "$CONTRACT_IMAGE" bash -euo pipefail -c '
+              /usr/local/bin/contracts --root /source --container never \
+                seastar verify --output /out-verify --workers 4 --source-revision "'"$SEASTAR_REV"'" --json \
+                > /out-verify/verify-summary.json
+              /usr/local/bin/contracts --root /source --container never \
+                seastar matrix --output /out-matrix --json \
+                > /out-matrix/matrix-summary.json
+            '
+          jq -e '.overall_verdict == "conditional" and .unconditional_proved == false and .whole_project_complete == true and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0 and .core_suite_report.passed == true and (.verified_domains | length) == 8 and .clean_cache_misses == 53736 and .warm_cache_hits == 53736 and .warm_cache_misses == 0 and .equivalence.equivalent == true and .gate_report.exit_code == 0 and .gate_report.status == "passed" and (.gate_report.blockers | length) == 0 and .progress.discharged_by_safety == false' \
+            "$GATE_OUTPUT/full-verify/verify-summary.json" >/dev/null
+          jq -e '.overall_verdict == "complete-conditional" and .unconditional_proved == false and (.declared_profiles | length) == 6 and (.pilot_runs | length) == 12 and (.pilot_runs | all(.is_pie and .dual_kernel_passed and .ten_axis_reverify_valid and .executable_outcome == "conditional" and .unconditional_proved == false)) and .matrix_evidence.antt_receipt.verdict == "passed" and .matrix_evidence.antt_receipt.allow_axioms_used == false and .matrix_evidence.antt_receipt.allow_holes_used == false and .matrix_evidence.antt_receipt.dual_kernel.terminal_passed == true and .progress.discharged_by_safety == false' \
+            "$GATE_OUTPUT/m2-matrix/matrix-summary.json" >/dev/null
+      - name: Retain current contract CI records, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: annotation-policy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.GATE_OUTPUT }}
+          retention-days: 14
+          if-no-files-found: warn
