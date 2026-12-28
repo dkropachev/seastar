@@ -1,0 +1,77 @@
+schema_version = 1
+
+[project]
+name = "seastar"
+language = "cpp"
+upstream_readonly = "scylladb/seastar"
+source_roots = ["include", "src"]
+exclude_prefixes = ["build", "third_party", "contracts/core-suite/fixtures"]
+
+[toolchain]
+# Pinned immutable image ID: sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d
+image = "ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e"
+lock_file = "contracts/toolchain.lock.json"
+antt_kernel = "both"
+allow_axioms = false
+allow_holes = false
+
+[boundaries]
+registry = "contracts/boundaries.toml"
+require_canonical = true
+
+[profiles."c++23-dev"]
+std = "c++23"
+mode = "dev"
+compile_commands = "build/coverage/c++23-dev/compile_commands.json"
+target_triple = "x86_64-unknown-linux-gnu"
+
+[profiles."c++23-debug"]
+std = "c++23"
+mode = "debug"
+compile_commands = "build/coverage/c++23-debug/compile_commands.json"
+target_triple = "x86_64-unknown-linux-gnu"
+
+[profiles."c++23-release"]
+std = "c++23"
+mode = "release"
+compile_commands = "build/coverage/c++23-release/compile_commands.json"
+target_triple = "x86_64-unknown-linux-gnu"
+
+[profiles."c++26-dev"]
+std = "c++26"
+mode = "dev"
+compile_commands = "build/coverage/c++26-dev/compile_commands.json"
+target_triple = "x86_64-unknown-linux-gnu"
+
+[profiles."c++26-debug"]
+std = "c++26"
+mode = "debug"
+compile_commands = "build/coverage/c++26-debug/compile_commands.json"
+target_triple = "x86_64-unknown-linux-gnu"
+
+[profiles."c++26-release"]
+std = "c++26"
+mode = "release"
+compile_commands = "build/coverage/c++26-release/compile_commands.json"
+target_triple = "x86_64-unknown-linux-gnu"
+
+[budgets]
+max_cold_elapsed_ms = 600000
+max_warm_elapsed_ms = 60000
+min_warm_cache_hit_rate = 0.85
+max_incremental_reverified_ratio = 0.25
+max_peak_memory_kib = 4194304
+
+[exec.pilots.align]
+header = "include/seastar/core/align.hh"
+sidecar = "include/seastar/core/align.hh.contracts.hpp"
+harness = "contracts/executable-pilot/align-harness.cc"
+models_dir = "contracts/executable-pilot"
+profiles = ["c++23-dev", "c++23-release", "c++26-dev", "c++26-release"]
+
+[exec.pilots.gate]
+header = "include/seastar/core/gate.hh"
+sidecar = "include/seastar/core/gate.hh.contracts.hpp"
+harness = "contracts/executable-pilot/gate-harness.cc"
+models_dir = "contracts/executable-pilot"
+profiles = ["c++23-dev", "c++23-release", "c++26-dev", "c++26-release"]

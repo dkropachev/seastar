@@ -14,8 +14,8 @@ jobs:
     timeout-minutes: 330
     env:
       CONTRACT_IMAGE: ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e
+      CONTRACT_IMAGE_ID: sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d
       GATE_OUTPUT: source/build/contract-ci/${{ github.run_id }}-${{ github.run_attempt }}
-      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,57 +25,74 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: 4a7a1a43e2a14cebafc79fe1a5125f837fb59b08
+          ref: b34885e # pin updated after Wave 6+7 merge
           path: toolkit
           persist-credentials: false
-      - name: Require the trusted base backlog and complete context audit
+      - name: Build native Rust contracts and xtask binaries
         run: |
-          # Fail before configuration if the reviewed baseline/audit is absent.
-          python3 source/contracts/ci/check.py prepare \
-            --source source --toolkit toolkit --event "$GITHUB_EVENT_PATH" \
-            --output "$GATE_OUTPUT"
-      - name: Require accepted resources and immutable public image
+          cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --bin xtask --locked
+      - name: Require accepted host resources and immutable pinned toolchain image
         run: |
-          python3 toolkit/scripts/proof_resources.py host --output "$GATE_OUTPUT/host-resources.json"
+          set -euo pipefail
+          mkdir -p "$GATE_OUTPUT"
+          toolkit/rust/target/release/xtask proof-resources host --output "$GATE_OUTPUT/host-resources.json"
           timeout --kill-after=30s 1200s docker pull "$CONTRACT_IMAGE"
-          test "$(timeout --kill-after=5s 20s docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = \
-            'sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d'
-      - name: Check actual library and header contexts against the PR base
+          test "$(timeout --kill-after=5s 20s docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = "$CONTRACT_IMAGE_ID"
+      - name: Run native Rust PR CI and coverage gate checks
         run: |
-          timeout --kill-after=10s 150s python3 source/contracts/ci/check.py create \
-            --source source --toolkit toolkit --output "$GATE_OUTPUT"
-          cid=$(cat "$GATE_OUTPUT/container.id")
-          python3 source/contracts/ci/check.py watch --source source --toolkit toolkit --output "$GATE_OUTPUT" &
-          watcher=$!
-          stop_watch() {
-            kill -TERM "$watcher" 2>/dev/null || true
-            watch_code=0
-            wait "$watcher" || watch_code=$?
-            printf '{"exit_code":%s}\n' "$watch_code" > "$GATE_OUTPUT/watch-exit.json"
-          }
-          trap stop_watch EXIT
-          timeout --kill-after=30s 18000s docker start --attach "$cid" \
-            > "$GATE_OUTPUT/container.log" 2>&1
-          stop_watch
-          trap - EXIT
-          python3 source/contracts/ci/check.py finish --source source --output "$GATE_OUTPUT"
-      - name: Recover only this owned annotation container
-        if: always()
+          set -euo pipefail
+          CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
+          BASE_REF="origin/${GITHUB_BASE_REF:-experiments/cpp-contracts}"
+
+          "$CONTRACTS" --root source --container never boundaries validate --format json \
+            > "$GATE_OUTPUT/boundaries-validate.json"
+          jq -e '.status == "passed" and .entry_count == 27' "$GATE_OUTPUT/boundaries-validate.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never ci \
+            --base "$BASE_REF" \
+            --sarif "$GATE_OUTPUT/pr-ci.sarif" \
+            --format json \
+            > "$GATE_OUTPUT/pr-ci.json"
+          jq -e '.status == "passed" and .progress.discharged_by_safety == false' "$GATE_OUTPUT/pr-ci.json" >/dev/null
+
+          gate_exit=0
+          "$CONTRACTS" --root source --container never gate --format json \
+            > "$GATE_OUTPUT/gate.json" || gate_exit=$?
+          test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
+          jq -e '.boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.pending == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+            "$GATE_OUTPUT/gate.json" >/dev/null
+      - name: Run axiom-clean 4-stage executable pilot and 10-axis receipt verification in pinned container
         run: |
-          if [[ -f "$GATE_OUTPUT/plan.json" ]]; then
-            timeout --kill-after=10s 120s python3 source/contracts/ci/check.py recover \
-              --source source --output "$GATE_OUTPUT"
-          fi
-      - name: Retain current annotation records, including failures
+          set -euo pipefail
+          mkdir -p "$GATE_OUTPUT/pilot"
+          timeout --kill-after=30s 3600s docker run --rm --network none \
+            -v "$PWD/source:/source:ro" \
+            -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
+            -v "$PWD/$GATE_OUTPUT/pilot:/out:rw" \
+            -e ANTT_BIN=/usr/local/bin/antt \
+            -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
+            -e ANTT_ROOT=/opt/rattle/antt \
+            "$CONTRACT_IMAGE" bash -euo pipefail -c '
+              for prof in c++23-dev c++23-release; do
+                /usr/local/bin/contracts --root /source --output /out --container never \
+                  exec pilot --name align --profile "$prof" --json > "/out/pilot-${prof}.json"
+                /usr/local/bin/contracts --root /source --container never \
+                  exec verify --receipt "/out/align_${prof}_receipt.json" --expected-profile "$prof" --json \
+                  > "/out/verify-${prof}.json"
+              done
+            '
+          for prof in c++23-dev c++23-release; do
+            jq -e '.executable_outcome == "conditional" and .unconditional_proved == false and .progress.discharged_by_safety == false and .stage4_concurrency.antt_receipt.verdict == "passed" and .stage4_concurrency.antt_receipt.allow_axioms_used == false and .stage4_concurrency.antt_receipt.allow_holes_used == false' \
+              "$GATE_OUTPUT/pilot/pilot-${prof}.json" >/dev/null
+            jq -e '.valid == true and (.invalidated_axes | length) == 0' \
+              "$GATE_OUTPUT/pilot/verify-${prof}.json" >/dev/null
+          done
+      - name: Retain current contract CI records, including failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: annotation-policy-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.GATE_OUTPUT }}
-            source/build/coverage/*/selection.json
-            source/build/coverage/*/compile_commands.json
-            source/build/coverage/*/library-compile_commands.json
-            source/build/coverage/*/CMakeCache.txt
           retention-days: 14
           if-no-files-found: warn

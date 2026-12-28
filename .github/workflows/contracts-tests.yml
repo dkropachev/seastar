@@ -13,9 +13,7 @@ jobs:
   contracts-tests:
     if: github.repository == 'dkropachev/seastar'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      PYTHONDONTWRITEBYTECODE: "1"
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,12 +23,48 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dkropachev/cpp-contracts
-          ref: 4a7a1a43e2a14cebafc79fe1a5125f837fb59b08
+          ref: b34885e # pin updated after Wave 6+7 merge
           path: toolkit
           persist-credentials: false
-      - name: Run all bounded Seastar contract test suites
+      - name: Verify zero Python files remain under source/contracts
         run: |
-          python3 source/contracts/run_tests.py --toolkit toolkit -v
+          py_count=$(find source/contracts -name '*.py' | wc -l)
+          echo "Python files under source/contracts: $py_count"
+          test "$py_count" -eq 0
+      - name: Build native Rust contracts CLI
+        run: |
+          cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --locked
+      - name: Run native Rust doctor, boundaries, backlog, lint, and gate checks
+        run: |
+          set -euo pipefail
+          CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
+          OUT_DIR="$PWD/source/build/contracts-tests"
+          mkdir -p "$OUT_DIR"
+
+          "$CONTRACTS" --root source --container never doctor
+          "$CONTRACTS" --root source --container never boundaries validate --format json \
+            | tee "$OUT_DIR/boundaries.json"
+          jq -e '.status == "passed" and .entry_count == 27 and .category_count == 5 and .kind == "seastar-boundary-registry"' \
+            "$OUT_DIR/boundaries.json" >/dev/null
+
+          "$CONTRACTS" --root source --container never backlog --format json --fail-on-pending \
+            > "$OUT_DIR/backlog.json"
+          jq -e '.sidecar_files == 323 and .ready == 9069 and .pending == 0 and .proved == 0 and .proof_status == "unproved"' \
+            "$OUT_DIR/backlog.json" >/dev/null
+
+          lint_exit=0
+          "$CONTRACTS" --root source --container never lint --format json \
+            > "$OUT_DIR/lint.json" || lint_exit=$?
+          test "$lint_exit" -eq 0 -o "$lint_exit" -eq 1
+          jq -e '.files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and ([.diagnostics[] | select(.rule_id | startswith("parse/") or startswith("binding/"))] | length) == 0' \
+            "$OUT_DIR/lint.json" >/dev/null
+
+          gate_exit=0
+          "$CONTRACTS" --root source --container never gate --format json \
+            > "$OUT_DIR/gate.json" || gate_exit=$?
+          test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
+          jq -e '.boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+            "$OUT_DIR/gate.json" >/dev/null
       - name: Verify clean whitespace in contract changes
         run: |
           if git -C source rev-parse --verify origin/master >/dev/null 2>&1; then
