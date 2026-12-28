@@ -2,11 +2,13 @@
 
 This workflow checks current source annotations against the reviewed backlog in
 the PR base (`contracts/coverage/initial-backlog.json` and
-`contracts/ci/contexts.json`). The `c++23-dev` whole-library baseline and
-context audit are now committed and verified against pinned tooling
-`dkropachev/cpp-contracts@03822ec6872618f244806b88184c9f46fc8e2842`; the
-remaining five declared profiles stay explicitly `unexamined`, and annotation
-policy passing remains strictly separate from proof (`proof_status: unproved`).
+`contracts/ci/contexts.json`). All six declared Linux x86-64 profiles
+(`c++23`/`c++26` × `dev`/`debug`/`release`) are inventoried with zero unobserved
+headers and verified against pinned tooling
+`dkropachev/cpp-contracts@4a7a1a43e2a14cebafc79fe1a5125f837fb59b08`; optional
+build dimensions (DPDK, non-Linux, non-x86-64) remain explicitly `unexamined`,
+and annotation policy passing remains strictly separate from proof
+(`proof_status: unproved`).
 
 The workflow targets PRs into `experiments/cpp-contracts` in this fork only.
 It does not run on `scylladb/seastar`, dispatch a workflow, bootstrap a backlog,
@@ -21,29 +23,30 @@ The trusted PR base contains both required schema-1 files:
 
 - `contracts/coverage/initial-backlog.json`: reviewed schema-1
   `annotation-baseline` (fingerprint
-  `260b258e8c1886624fb10a4faf8ba04763e0a9a8c4b466871b0767af18a1184f`), generated
-  from the complete 272-context `c++23-dev` Clang 22.1.8 durable inventory at
-  clean revision `816588b210ec5461997bb7de02562852945ec2f0` descending from
+  `8dd823b484d322f5a002d590d840d894d3a45f17e24f24f0efb378ae3dcc4f81`), generated
+  from the complete 6-profile (277 contexts each) Clang 22.1.8 durable inventory
+  at clean revision `6e20c76be446900a9ee5f0b9f1a967e8d54d1670` descending from
   synchronized baseline `ae7e346cdbf94d3419bd960a61cb07619673160f`. It accounts
-  for all 8,967 first-party functions across 316 adjacent `*.contracts.hpp`
-  sidecars (6 `ready` contracts preserved in `gate.hh` and `scheduling.hh`;
-  8,961 explicit `pending` backlog entries; 5 remaining profiles explicitly
-  `unexamined`).
+  for all 53,736 profile-function entries across 9,025 unique canonical IDs and
+  323 adjacent `*.contracts.hpp` sidecars (`9,069` `ready` blocks, `0` `pending`,
+  `0` unobserved source files across all 6 declared profiles; DPDK and
+  non-Linux/non-x86-64 dimensions remain explicitly `unexamined`).
 - `contracts/ci/contexts.json`: reviewed schema-1 `annotation-ci-contexts`
   audit assembled via `contracts/ci/check.py:build_context_audit`, bound to that
   exact baseline fingerprint, source revision, pinned tooling, toolchain lock,
   all three coverage recipe files, all four configuration inputs (accepting
-  regular executable `100755` `configure.py` while rejecting symlinks), all 272
-  normalized selected contexts, and all 173 original first-party header hashes.
+  regular executable `100755` `configure.py` while rejecting symlinks), all 277
+  normalized selected contexts per profile, and all 178 original first-party
+  header hashes per profile across all 6 profiles.
 
 Missing or drifted trusted-base records still fail closed before image pull or
-configuration with a tool/input error. When checking a single examined profile
-(`c++23-dev`), `contracts/ci/check.py execute` passes `--durable` to
-`cpp_contracts check` so the 272-context inventory streams through disk-backed
-SQLite rather than holding the whole profile in RAM.
+configuration with a tool/input error. `contracts/ci/check.py execute` passes
+`--durable` to `cpp_contracts check` for both single-profile and multi-profile
+configurations so inventories stream through disk-backed SQLite
+(`CombinedDurableInventory`) rather than holding full archives in RAM.
 
 The executable tooling pin is currently
-`dkropachev/cpp-contracts@03822ec6872618f244806b88184c9f46fc8e2842`.
+`dkropachev/cpp-contracts@4a7a1a43e2a14cebafc79fe1a5125f837fb59b08`.
 This revision integrates Clang dependency-only availability discovery (`#133`),
 pruned private proof-file retention with streaming SHA-256 hashes (`#134`),
 reduced artifact-compression CPU overhead (`#135`), the 3.5x faster single-pass

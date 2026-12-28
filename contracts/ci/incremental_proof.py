@@ -699,7 +699,7 @@ def parse_seastar_sidecar(source_root: Path | str, source_relpath: str) -> dict[
     raw_blocks = [chunk.strip() for chunk in sc_text.split("\n\n") if chunk.strip()]
     preamble_chunks: list[str] = []
     targets: list[dict[str, Any]] = []
-    seen_target_ids: set[str] = set()
+    seen_profiles_by_tid: dict[str, set[str] | None] = {}
 
     for block in raw_blocks:
         lines = block.splitlines()
@@ -751,9 +751,19 @@ def parse_seastar_sidecar(source_root: Path | str, source_relpath: str) -> dict[
                 f"{sidecar_relpath}: target {target_name!r} has invalid //@ status {status!r}"
             )
         tid = bind_payload["id"]
-        if tid in seen_target_ids:
-            raise SeastarIncrementalError(f"{sidecar_relpath}: duplicate target_id {tid!r}")
-        seen_target_ids.add(tid)
+        raw_bind_profiles = bind_payload.get("profiles")
+        cur_profiles = (
+            {str(k) for k in raw_bind_profiles.keys() if isinstance(k, str) and k}
+            if isinstance(raw_bind_profiles, dict) and raw_bind_profiles
+            else None
+        )
+        if tid in seen_profiles_by_tid:
+            prev_profiles = seen_profiles_by_tid[tid]
+            if prev_profiles is None or cur_profiles is None or (prev_profiles & cur_profiles):
+                raise SeastarIncrementalError(f"{sidecar_relpath}: duplicate target_id {tid!r}")
+            prev_profiles.update(cur_profiles)
+        else:
+            seen_profiles_by_tid[tid] = set(cur_profiles) if cur_profiles is not None else None
 
         owner = bind_payload.get("owner") if isinstance(bind_payload.get("owner"), dict) else {}
         if owner.get("file") and owner.get("file") != source_relpath:
@@ -767,6 +777,7 @@ def parse_seastar_sidecar(source_root: Path | str, source_relpath: str) -> dict[
             "qualified_name": target_name,
             "status": status,
             "bind": bind_payload,
+            "profiles": sorted(cur_profiles) if cur_profiles is not None else [],
             "clauses": clauses,
             "declaration": " ".join(decl_lines),
             "block_sha256": block_sha,
@@ -1149,6 +1160,10 @@ def _build_target_dependencies(
                     "status": "incomplete",
                     "used_as_axiom": False,
                 })
+            if tid in result:
+                raise SeastarIncrementalError(
+                    f"duplicate active target_id {tid!r} while computing profile-scoped dependencies"
+                )
             result[tid] = (deps_list, closure_complete)
     return result
 
@@ -1200,30 +1215,34 @@ def extract_seastar_incremental_bundle(
     selected_sources_set = set(effective_sources)
 
     parsed_files: dict[str, dict[str, Any]] = {}
-    selected_targets_by_file: dict[str, list[dict[str, Any]]] = {}
     transitive_selected_includes: dict[str, list[str]] = {}
     transitive_all_includes: dict[str, list[str]] = {}
     transitive_header_cache: dict[str, dict[str, Any]] = {}
+    seen_profiles_across_files: dict[str, set[str] | None] = {}
+    seen_sidecar_by_tid: dict[str, str] = {}
     for relpath in effective_sources:
         parsed = parse_seastar_sidecar(root, relpath)
         parsed_files[relpath] = parsed
-        tlist = list(parsed["targets"])
-        if max_targets_per_file is not None:
-            tlist = tlist[:max_targets_per_file]
-        selected_targets_by_file[relpath] = tlist
+        for t in parsed["targets"]:
+            tid = t["target_id"]
+            t_profiles = t.get("profiles") or []
+            cur_profiles: set[str] | None = set(t_profiles) if t_profiles else None
+            if tid in seen_profiles_across_files:
+                prev_profiles = seen_profiles_across_files[tid]
+                if prev_profiles is None or cur_profiles is None or (prev_profiles & cur_profiles):
+                    raise SeastarIncrementalError(
+                        f"{parsed['sidecar_relpath']}: overlapping duplicate target_id {tid!r} "
+                        f"(previously bound in {seen_sidecar_by_tid[tid]})"
+                    )
+                prev_profiles.update(cur_profiles)
+            else:
+                seen_profiles_across_files[tid] = set(cur_profiles) if cur_profiles is not None else None
+                seen_sidecar_by_tid[tid] = parsed["sidecar_relpath"]
         sel_incs, all_incs = _trace_all_transitive_includes(
             root, relpath, selected_sources_set, transitive_header_cache
         )
         transitive_selected_includes[relpath] = sel_incs
         transitive_all_includes[relpath] = all_incs
-
-    deps_by_target = _build_target_dependencies(
-        root,
-        parsed_files,
-        transitive_selected_includes,
-        selected_targets_by_file,
-        incomplete_closure_targets=set(incomplete_closure_targets),
-    )
 
     raw_premises = DEFAULT_PROGRESS_PREMISES if progress_premises is None else progress_premises
     global_premises, per_target_premises = inc["normalize_progress_premises"](raw_premises)
@@ -1257,6 +1276,25 @@ def extract_seastar_incremental_bundle(
         profile_cfg_fp = _canonical_digest(cfg)
         units: list[dict[str, Any]] = []
 
+        profile_targets_by_file: dict[str, list[dict[str, Any]]] = {}
+        for relpath in effective_sources:
+            active_targets = [
+                t
+                for t in parsed_files[relpath]["targets"]
+                if not (t.get("profiles") or []) or pid in t["profiles"]
+            ]
+            if max_targets_per_file is not None:
+                active_targets = active_targets[:max_targets_per_file]
+            profile_targets_by_file[relpath] = active_targets
+
+        deps_by_target = _build_target_dependencies(
+            root,
+            parsed_files,
+            transitive_selected_includes,
+            profile_targets_by_file,
+            incomplete_closure_targets=set(incomplete_closure_targets),
+        )
+
         for relpath in effective_sources:
             parsed = parsed_files[relpath]
             inc_selected_digests = [
@@ -1279,7 +1317,7 @@ def extract_seastar_incremental_bundle(
                 "all_headers": inc_all_header_digests,
             })
 
-            for target in selected_targets_by_file[relpath]:
+            for target in profile_targets_by_file[relpath]:
                 tid = target["target_id"]
                 qname = target["qualified_name"]
                 deps, closure_ok = deps_by_target[tid]

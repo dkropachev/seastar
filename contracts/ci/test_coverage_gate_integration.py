@@ -602,24 +602,24 @@ class LiveSeastarInventoryAndRegistryTests(unittest.TestCase):
 
     def test_live_seastar_sidecar_inventory_exact_counts(self):
         inv = GATE_INT.collect_seastar_sidecar_inventory(REPO_ROOT)
-        self.assertEqual(inv["ready"], 9010)
+        self.assertEqual(inv["ready"], 9069)
         self.assertEqual(inv["pending"], 0)
         self.assertEqual(inv["proved"], 0)
-        self.assertEqual(inv["total_targets"], 9010)
+        self.assertEqual(inv["total_targets"], 9069)
         self.assertEqual(inv["proof_status"], "unproved")
         self.assertEqual(inv["pending_targets"], [])
-        self.assertEqual(inv["sidecar_file_count"], 321)
-        self.assertEqual(inv["sidecar_files_with_targets"], 308)
-        self.assertEqual(inv["type_block_count"], 2568)
+        self.assertEqual(inv["sidecar_file_count"], 323)
+        self.assertEqual(inv["sidecar_files_with_targets"], 310)
+        self.assertEqual(inv["type_block_count"], 2571)
 
         expected_subsystems = {
-            "core": 4961,
+            "core": 5018,
             "coroutine": 144,
             "http": 595,
             "json": 118,
             "net": 1923,
             "rpc": 473,
-            "util": 694,
+            "util": 696,
             "websocket": 102,
         }
         self.assertEqual(set(inv["subsystems"].keys()), set(expected_subsystems.keys()))
@@ -642,8 +642,8 @@ class LiveSeastarInventoryAndRegistryTests(unittest.TestCase):
         backlog = GATE_INT.load_seastar_backlog_summary(REPO_ROOT)
         self.assertIsNotNone(backlog)
         self.assertEqual(backlog["declared_profiles"], list(GATE_INT.DECLARED_PROFILES))
-        self.assertEqual(backlog["examined_profiles"], ["c++23-dev"])
-        self.assertEqual(len(backlog["unexamined_profiles"]), 5)
+        self.assertEqual(backlog["examined_profiles"], list(GATE_INT.DECLARED_PROFILES))
+        self.assertEqual(backlog["unexamined_profiles"], [])
 
     def test_sidecar_inventory_rejects_symlinked_sidecar_and_symlinked_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -870,11 +870,11 @@ class SeastarCoverageGateIntegrationTests(unittest.TestCase):
         self.assertFalse(result["unconditional_proved"])
 
         readiness = result["annotation_readiness"]
-        self.assertEqual(readiness["ready"], 9010)
+        self.assertEqual(readiness["ready"], 9069)
         self.assertEqual(readiness["pending"], 0)
         self.assertEqual(readiness["proved"], 0)
         self.assertEqual(readiness["proof_status"], "unproved")
-        self.assertEqual(readiness["sidecar_file_count"], 321)
+        self.assertEqual(readiness["sidecar_file_count"], 323)
 
         gate_report = result["gate_report"]
         validate_gate_report(gate_report)
@@ -889,9 +889,9 @@ class SeastarCoverageGateIntegrationTests(unittest.TestCase):
         self.assertFalse(ov["unconditional_proved"])
         self.assertFalse(ov["progress"]["discharged_by_safety"])
 
-        self.assertIn("ready=9010", result["markdown_report"])
+        self.assertIn("ready=9069", result["markdown_report"])
         self.assertIn("proved=0", result["markdown_report"])
-        self.assertIn("ready=9010", result["text_report"])
+        self.assertIn("ready=9069", result["text_report"])
 
     def test_negative_partial_subset_proof_against_live_9010_sidecars_fails_closed(self):
         """Passing a 5-target 6-profile proof against live 9,010-sidecar Seastar MUST fail closed."""
@@ -1764,6 +1764,108 @@ class SeastarCoverageGateIntegrationTests(unittest.TestCase):
                 ])
             self.assertEqual(rc4, GATE_INT.EXIT_TOOL_OR_INTEGRITY_ERROR)
             self.assertIn("symlink", stderr4.getvalue())
+
+    def test_disjoint_profile_scoped_sidecar_blocks_accepted_and_overlapping_rejected(self):
+        """#229 disjoint profile-scoped sidecar blocks are accepted; overlapping bindings fail closed."""
+        tid = "clang:" + _hex64("seastar::gate::assert_not_held_when_moved")
+        rel_src = "include/seastar/core/gate.hh"
+
+        def _write_variant_repo(root: Path, *, overlap: bool) -> None:
+            (root / "include/seastar/core").mkdir(parents=True, exist_ok=True)
+            (root / "src").mkdir(parents=True, exist_ok=True)
+            (root / rel_src).write_text("// synthetic gate header\n", encoding="utf-8")
+            p_non_debug = {
+                pid: {"source_fingerprint": _hex64(f"nd-src:{pid}"), "dependency_fingerprint": _hex64(f"nd-dep:{pid}")}
+                for pid in ("c++23-dev", "c++23-release", "c++26-dev", "c++26-release")
+            }
+            p_debug = {
+                pid: {"source_fingerprint": _hex64(f"dbg-src:{pid}"), "dependency_fingerprint": _hex64(f"dbg-dep:{pid}")}
+                for pid in (("c++23-debug", "c++26-debug") + (("c++23-dev",) if overlap else ()))
+            }
+            bind1 = {"id": tid, "owner": {"file": rel_src, "line": 83}, "profiles": p_non_debug}
+            bind2 = {"id": tid, "owner": {"file": rel_src, "line": 326}, "profiles": p_debug}
+            sidecar_text = "\n".join([
+                "#pragma once",
+                "namespace cpp_contract_sidecars {",
+                "//@ target seastar::gate::assert_not_held_when_moved() const noexcept",
+                f"//@ bind {json.dumps(bind1, sort_keys=True)}",
+                "//@ status ready",
+                "void gate_assert_non_debug();",
+                "",
+                "//@ target seastar::gate::assert_not_held_when_moved() const noexcept",
+                f"//@ bind {json.dumps(bind2, sort_keys=True)}",
+                "//@ status ready",
+                "void gate_assert_debug();",
+                "}",
+                "",
+            ])
+            (root / (rel_src + ".contracts.hpp")).write_text(sidecar_text, encoding="utf-8")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            disjoint_root = Path(tmp) / "disjoint"
+            _write_variant_repo(disjoint_root, overlap=False)
+            inv = GATE_INT.collect_seastar_sidecar_inventory(disjoint_root)
+            self.assertEqual(inv["total_targets"], 2)
+            self.assertEqual(inv["ready"], 2)
+            self.assertEqual(inv["pending"], 0)
+            profiles_per_block = [set(t["profile_fingerprints"]) for t in inv["targets"]]
+            self.assertEqual(
+                profiles_per_block,
+                [
+                    {"c++23-dev", "c++23-release", "c++26-dev", "c++26-release"},
+                    {"c++23-debug", "c++26-debug"},
+                ],
+            )
+            manifest = GATE_INT._build_coverage_manifest_from_inputs(
+                sidecar_inventory=inv,
+                profile_reports=None,
+                backlog_summary={
+                    "source_revision": "a" * 40,
+                    "source_dirty": False,
+                    "examined_profiles": list(GATE_INT.DECLARED_PROFILES),
+                    "unobserved_by_profile": {pid: [] for pid in GATE_INT.DECLARED_PROFILES},
+                },
+                declared_profiles=GATE_INT.DECLARED_PROFILES,
+                default_revision="a" * 40,
+                repo_root=disjoint_root,
+            )
+            self.assertEqual([p["function_count"] for p in manifest["profiles"]], [1] * 6)
+            by_pid = {fn["profile_id"]: fn for fn in manifest["functions"]}
+            self.assertEqual(set(by_pid), set(GATE_INT.DECLARED_PROFILES))
+            for pid, fn in by_pid.items():
+                expected_line = 326 if pid.endswith("-debug") else 83
+                self.assertEqual(fn["source"]["line"], expected_line)
+
+            # Also verify profile_reports with raw_fns=None filters per-profile variants and fingerprints
+            manifest_pr = GATE_INT._build_coverage_manifest_from_inputs(
+                sidecar_inventory=inv,
+                profile_reports={
+                    pid: {"status": "inventoried", "unobserved_source_files": []}
+                    for pid in GATE_INT.DECLARED_PROFILES
+                },
+                backlog_summary=None,
+                declared_profiles=GATE_INT.DECLARED_PROFILES,
+                default_revision="a" * 40,
+                repo_root=disjoint_root,
+            )
+            self.assertEqual([p["function_count"] for p in manifest_pr["profiles"]], [1] * 6)
+            self.assertEqual(len(manifest_pr["functions"]), 6)
+            by_pid_pr = {fn["profile_id"]: fn for fn in manifest_pr["functions"]}
+            self.assertEqual(set(by_pid_pr), set(GATE_INT.DECLARED_PROFILES))
+            for pid, fn in by_pid_pr.items():
+                is_dbg = pid.endswith("-debug")
+                self.assertEqual(fn["source"]["line"], 326 if is_dbg else 83)
+                prefix = "dbg" if is_dbg else "nd"
+                self.assertEqual(fn["source_fingerprint"], _hex64(f"{prefix}-src:{pid}"))
+                self.assertEqual(fn["dependency_fingerprint"], _hex64(f"{prefix}-dep:{pid}"))
+
+            overlap_root = Path(tmp) / "overlap"
+            _write_variant_repo(overlap_root, overlap=True)
+            with self.assertRaisesRegex(
+                GATE_INT.SeastarCoverageGateError,
+                r"overlapping duplicate binding",
+            ):
+                GATE_INT.collect_seastar_sidecar_inventory(overlap_root)
 
 
 if __name__ == "__main__":

@@ -14,13 +14,15 @@ The gate enforces four strict verification-integrity invariants:
    - Live sidecar readiness (`ready` / `pending`) is scanned directly from all
      `*.contracts.hpp` files under `include/` and `src/` (excluding
      `include/seastar/testing/` and `src/testing/`).
-   - On `experiments/cpp-contracts`, Seastar currently holds **9,010 `ready` /
-     0 `pending`** target contracts across **321** sidecar files (**308** with
-     target blocks, **2,568** type blocks) spanning 8 subsystems (`core`: 4,961,
-     `net`: 1,923, `util`: 694, `http`: 595, `rpc`: 473, `coroutine`: 144,
-     `json`: 118, `websocket`: 102).
+   - On `experiments/cpp-contracts`, Seastar currently holds **9,069 `ready` /
+     0 `pending`** target contracts across **323** sidecar files (**310** with
+     target blocks, **2,571** type blocks) spanning 8 subsystems (`core`: 5,018,
+     `net`: 1,923, `util`: 696, `http`: 595, `rpc`: 473, `coroutine`: 144,
+     `json`: 118, `websocket`: 102), covering all 6 declared Linux x86-64
+     profiles via disjoint profile-scoped sidecar blocks (`53,736` total
+     profile-function entries across `9,025` unique canonical IDs).
    - Annotation readiness NEVER equals proof (`proved == 0`,
-     `proof_status == "unproved"`). Having 9,010 `ready` sidecars with unproved
+     `proof_status == "unproved"`). Having 9,069 `ready` sidecars with unproved
      proof status fails closed (`status="incomplete"`,
      `overall_verdict="unproved"`, `exit_code=1`) and NEVER claims whole-library
      `proved`.
@@ -49,8 +51,11 @@ The gate enforces four strict verification-integrity invariants:
      `--allow-partial-profiles` (`require_all_profiles=False`): partial-profile
      runs keep omitted profiles in `unexamined_profiles` and NEVER report
      `whole_project_complete=True` or exit `0`.
-   - `contracts/coverage/initial-backlog.json` currently records `c++23-dev` as
-     examined and the remaining 5 profiles as `unexamined`.
+   - `contracts/coverage/initial-backlog.json` records all 6 declared Linux
+     x86-64 profiles as `inventoried` (`unexamined_profiles == []`,
+     `unobserved_source_files == []` for all 6 profiles). Optional build
+     dimensions outside those 6 profiles (DPDK, non-Linux, non-x86-64) remain
+     explicitly `unexamined`.
 
 3. **`#219` Boundary Registry Enforcement**:
    - The gate validates Seastar's versioned `#219` boundary registry
@@ -114,7 +119,7 @@ The gate enforces four strict verification-integrity invariants:
 ### Inspect Live Seastar Readiness & Gate Status (Read-Only Safe)
 
 Run against the live repository (expected exit `1`, `overall_verdict="unproved"`,
-reporting `9,010` ready / `0` pending / `0` proved sidecars and 27 validated
+reporting `9,069` ready / `0` pending / `0` proved sidecars and 27 validated
 `#219` boundaries):
 
 ```sh
@@ -165,7 +170,7 @@ podman run --rm --network none --userns=keep-id \
   -e PYTHONPATH=/toolkit \
   -e CPP_CONTRACTS_TOOLKIT=/toolkit \
   -e PYTHONDONTWRITEBYTECODE=1 \
-  -v /tmp/toolkit-03822ec:/toolkit:ro \
+  -v /path/to/cpp-contracts:/toolkit:ro \
   -v "$(pwd):/source:ro" \
   -w /source \
   7702c5d1fda9 \
@@ -175,5 +180,5 @@ podman run --rm --network none --userns=keep-id \
 Run all 6 Seastar contract test suites against the pinned toolkit checkout:
 
 ```sh
-python3 contracts/run_tests.py --toolkit /tmp/toolkit-03822ec
+python3 contracts/run_tests.py --toolkit /path/to/cpp-contracts
 ```

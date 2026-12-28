@@ -11,24 +11,19 @@ import unittest
 from cpp_contracts.contracts.sidecars import blocks as parse_sidecar_blocks
 from cpp_contracts.inventory.extract import digest as ir_digest
 
-try:
-    from cpp_contracts.lifetime import (
-        current_implementation as ir_current_implementation,
-        dispatch as lifetime_dispatch,
-        execute as lifetime_execute,
-        subobjects as lifetime_subobjects,
-        unwinding as lifetime_unwinding,
-    )
-    from cpp_contracts.lifetime.schema import (
-        IRError as LifetimeIRError,
-        SCHEMA_VERSION as IR_SCHEMA_VERSION,
-        SEMANTICS as IR_SEMANTICS,
-        validate as validate_lifetime_ir,
-    )
-
-    HAS_LIFETIME_191 = True
-except ImportError:  # Older pinned toolkit (03822ec) before #191 landed
-    HAS_LIFETIME_191 = False
+from cpp_contracts.lifetime import (
+    current_implementation as ir_current_implementation,
+    dispatch as lifetime_dispatch,
+    execute as lifetime_execute,
+    subobjects as lifetime_subobjects,
+    unwinding as lifetime_unwinding,
+)
+from cpp_contracts.lifetime.schema import (
+    IRError as LifetimeIRError,
+    SCHEMA_VERSION as IR_SCHEMA_VERSION,
+    SEMANTICS as IR_SEMANTICS,
+    validate as validate_lifetime_ir,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -607,9 +602,9 @@ class RemainingCoreSidecarReadinessAndSoundnessTests(unittest.TestCase):
                 self.assertNotIn(stem, rel, f"disjointness violation: PR #12 file {rel} in #199 scope")
 
         group_specs = (
-            ("alloc_ptr", ALLOC_PTR_SIDECARS, 17, 536),
+            ("alloc_ptr", ALLOC_PTR_SIDECARS, 17, 567),
             ("string_container_sync", STRING_CONTAINER_SYNC_SIDECARS, 27, 673),
-            ("io_posix_runtime", IO_POSIX_RUNTIME_SIDECARS, 33, 969),
+            ("io_posix_runtime", IO_POSIX_RUNTIME_SIDECARS, 33, 971),
             ("metrics_crypto_app", METRICS_CRYPTO_APP_SIDECARS, 18, 543),
         )
         total_ready = 0
@@ -640,7 +635,7 @@ class RemainingCoreSidecarReadinessAndSoundnessTests(unittest.TestCase):
             total_ready += group_ready
 
         self.assertEqual(pending_files, {}, f"pending targets remain: {pending_files}")
-        self.assertEqual(total_ready, 2721)
+        self.assertEqual(total_ready, 2754)
 
     def test_no_boilerplate_no_dtor_or_noexcept_throws_no_ctor_self_requires_no_pure_contradictions(self):
         forbidden = (
@@ -1215,7 +1210,6 @@ class BoundaryPolicy216_217_218_219EnforcementTests(unittest.TestCase):
                 BOUNDARY_POLICY.evaluate_report(registry, bad_progress, fail_closed=True)
 
 
-@unittest.skipUnless(HAS_LIFETIME_191, "requires cpp-contracts #191 lifetime IR modules")
 class LifetimeIR191RemainingCoreIntegrationTests(unittest.TestCase):
     """Real #191 lifetime IR subobjects, intrusive list, dispatch, and unwinding tests for remaining core (#199)."""
 

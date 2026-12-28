@@ -83,7 +83,7 @@ sys.modules[_POLICY_SPEC.name] = BOUNDARY_POLICY
 _POLICY_SPEC.loader.exec_module(BOUNDARY_POLICY)
 
 SYNC_SIDECARS = (
-    ("include/seastar/core/gate.hh.contracts.hpp", "include/seastar/core/gate.hh", 41),
+    ("include/seastar/core/gate.hh.contracts.hpp", "include/seastar/core/gate.hh", 45),
     ("include/seastar/core/semaphore.hh.contracts.hpp", "include/seastar/core/semaphore.hh", 64),
     ("src/core/semaphore.cc.contracts.hpp", "src/core/semaphore.cc", 15),
     ("include/seastar/core/condition-variable.hh.contracts.hpp", "include/seastar/core/condition-variable.hh", 39),
@@ -475,7 +475,7 @@ class SyncSidecarCompletenessTests(unittest.TestCase):
                 for req_clause in ("requires", "ensures", "throws", "modifies"):
                     self.assertIn(req_clause, ann_keys, f"{sc_rel} line {blk['line']} missing @{req_clause}")
 
-        self.assertEqual(total, 170)
+        self.assertEqual(total, 174)
 
     def test_progress_and_callback_boundaries_are_explicit_in_sidecars(self):
         def target_annotations(sc_rel: str) -> dict[str, list[str]]:

@@ -111,7 +111,11 @@ def prepare(args, *, configured_profile=None):
 def refresh_existing(report):
     """Refresh generated identities only, using the owner's parser/identity APIs."""
     entries = entries_by_id(report)
-    files = {ROOT / (item["entry"]["owner"]["file"] + ".contracts.hpp") for item in entries.values()}
+    files = {
+        ROOT / (variant["entry"]["owner"]["file"] + ".contracts.hpp")
+        for item in entries.values()
+        for variant in item["variants"]
+    }
     refreshed = []
     for path in sorted(files):
         original = path.read_text()
@@ -124,10 +128,17 @@ def refresh_existing(report):
                 if previous["id"] not in entries:
                     raise ValueError("existing canonical target disappeared; review before rebinding")
                 item = entries[previous["id"]]
-                identity = binding(item["entry"])
-                if any(previous.get(key) != value for key, value in identity.items()) or block["declaration"] != stub(item["entry"])[0]:
+                matches = [
+                    variant
+                    for variant in item["variants"]
+                    if all(previous.get(key) == value for key, value in binding(variant["entry"]).items())
+                    and block["declaration"] == stub(variant["entry"])[0]
+                ]
+                if len(matches) != 1:
                     raise ValueError("canonical owner/signature/stub changed; review before rebinding")
-                payload = {**identity, "profiles": item["profiles"], "toolchain": report["toolchain"]["lock_fingerprint"]}
+                variant = matches[0]
+                identity = binding(variant["entry"])
+                payload = {**identity, "profiles": variant["profiles"], "toolchain": report["toolchain"]["lock_fingerprint"]}
                 lines[annotation["line"] - 1] = "//@ bind " + json.dumps(payload, sort_keys=True) + "\n"
         changed = "".join(lines)
         keep = lambda text: [line for line in text.splitlines() if not line.startswith("//@ bind ")]

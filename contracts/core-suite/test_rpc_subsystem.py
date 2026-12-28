@@ -12,23 +12,18 @@ import unittest
 from cpp_contracts.contracts.sidecars import blocks as parse_sidecar_blocks
 from cpp_contracts.inventory.extract import digest as ir_digest
 
-try:
-    from cpp_contracts.lifetime import (
-        current_implementation as ir_current_implementation,
-        dispatch as lifetime_dispatch,
-        execute as lifetime_execute,
-        unwinding as lifetime_unwinding,
-    )
-    from cpp_contracts.lifetime.schema import (
-        IRError as LifetimeIRError,
-        SCHEMA_VERSION as IR_SCHEMA_VERSION,
-        SEMANTICS as IR_SEMANTICS,
-        validate as validate_lifetime_ir,
-    )
-
-    HAS_LIFETIME_191 = True
-except ImportError:  # Older pinned toolkit (03822ec) before #191 landed
-    HAS_LIFETIME_191 = False
+from cpp_contracts.lifetime import (
+    current_implementation as ir_current_implementation,
+    dispatch as lifetime_dispatch,
+    execute as lifetime_execute,
+    unwinding as lifetime_unwinding,
+)
+from cpp_contracts.lifetime.schema import (
+    IRError as LifetimeIRError,
+    SCHEMA_VERSION as IR_SCHEMA_VERSION,
+    SEMANTICS as IR_SEMANTICS,
+    validate as validate_lifetime_ir,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1089,7 +1084,6 @@ class RpcCallIdReplySlotAndCancellationTests(unittest.TestCase):
             client.await_untimed_response(peer_liveness_211=True, discharged_by_safety=True)
 
 
-@unittest.skipUnless(HAS_LIFETIME_191, "requires cpp-contracts #191 lifetime IR modules")
 class RpcLifetimeIR191Tests(unittest.TestCase):
     """Real #191 lifetime IR dispatch (#217/#219) and unwinding tests anchored to real RPC clang: IDs."""
 

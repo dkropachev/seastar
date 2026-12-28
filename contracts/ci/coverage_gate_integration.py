@@ -523,6 +523,7 @@ def collect_seastar_sidecar_inventory(
     pending_targets: list[dict[str, Any]] = []
     targets: list[dict[str, Any]] = []
     bound_profiles: set[str] = set()
+    seen_target_profiles: dict[str, set[str] | None] = {}
 
     for rel_posix, sidecar_path in sidecar_paths:
         orig_rel = rel_posix[: -len(".contracts.hpp")]
@@ -668,6 +669,17 @@ def collect_seastar_sidecar_inventory(
                     first_meta = target_profiles[sorted(target_profiles)[0]]
                     source_fp = first_meta.get("source_fingerprint")
                     dep_fp = first_meta.get("dependency_fingerprint")
+
+            cur_profile_set = set(target_profiles) if target_profiles else None
+            if target_id in seen_target_profiles:
+                prev_profile_set = seen_target_profiles[target_id]
+                if prev_profile_set is None or cur_profile_set is None or (prev_profile_set & cur_profile_set):
+                    raise SeastarCoverageGateError(
+                        f"sidecar {rel_posix}:{block['line']} has overlapping duplicate binding for {target_id!r}"
+                    )
+                prev_profile_set.update(cur_profile_set)
+            else:
+                seen_target_profiles[target_id] = set(cur_profile_set) if cur_profile_set is not None else None
 
             file_target_count += 1
             sub_row["total_targets"] += 1
@@ -1508,7 +1520,10 @@ def _reconcile_live_sidecar_targets(
         for live_t in live_targets:
             tid = live_t["target_id"]
             live_status = live_t["annotation_status"]
+            live_profiles = live_t.get("profile_fingerprints") or {}
             for pid in reconcile_pids:
+                if live_profiles and pid not in live_profiles:
+                    continue
                 key = (pid, tid)
                 if key in existing_by_pt:
                     if live_status == "pending":
@@ -1595,7 +1610,10 @@ def _build_coverage_manifest_from_inputs(
         for pid in declared_profiles:
             is_examined = pid in examined_set
             if is_examined:
-                p_targets = sidecar_inventory["targets"]
+                p_targets = [
+                    t for t in sidecar_inventory["targets"]
+                    if not (t.get("profile_fingerprints") or {}) or pid in t["profile_fingerprints"]
+                ]
                 cov_profiles.append({
                     "id": pid,
                     "status": "inventoried",
@@ -1737,8 +1755,13 @@ def _build_coverage_manifest_from_inputs(
             raw_fns = spec.get("targets")
         if p_status == "inventoried":
             if raw_fns is None:
-                fn_rows = [
-                    {
+                fn_rows = []
+                for t in sidecar_inventory["targets"]:
+                    pf_map = t.get("profile_fingerprints") or {}
+                    if pf_map and pid not in pf_map:
+                        continue
+                    p_fp = pf_map.get(pid) or {}
+                    fn_rows.append({
                         "profile_id": pid,
                         "target_id": t["target_id"],
                         "name": t["qualified_name"],
@@ -1747,11 +1770,9 @@ def _build_coverage_manifest_from_inputs(
                         "annotation_status": t["annotation_status"],
                         "completion": "required" if t["annotation_status"] == "pending" else "complete",
                         "proof_status": "unproved",
-                        "source_fingerprint": t.get("source_fingerprint"),
-                        "dependency_fingerprint": t.get("dependency_fingerprint"),
-                    }
-                    for t in sidecar_inventory["targets"]
-                ]
+                        "source_fingerprint": p_fp.get("source_fingerprint") or t.get("source_fingerprint"),
+                        "dependency_fingerprint": p_fp.get("dependency_fingerprint") or t.get("dependency_fingerprint"),
+                    })
             else:
                 if not isinstance(raw_fns, list):
                     raise SeastarCoverageGateError(f"profile_reports[{pid!r}].functions must be a list")

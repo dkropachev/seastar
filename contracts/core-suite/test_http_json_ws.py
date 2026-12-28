@@ -15,23 +15,18 @@ import unittest
 from cpp_contracts.contracts.sidecars import blocks as parse_sidecar_blocks
 from cpp_contracts.inventory.extract import digest as ir_digest
 
-try:
-    from cpp_contracts.lifetime import (
-        current_implementation as ir_current_implementation,
-        dispatch as lifetime_dispatch,
-        execute as lifetime_execute,
-        unwinding as lifetime_unwinding,
-    )
-    from cpp_contracts.lifetime.schema import (
-        IRError as LifetimeIRError,
-        SCHEMA_VERSION as IR_SCHEMA_VERSION,
-        SEMANTICS as IR_SEMANTICS,
-        validate as validate_lifetime_ir,
-    )
-
-    HAS_LIFETIME_191 = True
-except ImportError:  # Older pinned toolkit (03822ec) before #191 landed
-    HAS_LIFETIME_191 = False
+from cpp_contracts.lifetime import (
+    current_implementation as ir_current_implementation,
+    dispatch as lifetime_dispatch,
+    execute as lifetime_execute,
+    unwinding as lifetime_unwinding,
+)
+from cpp_contracts.lifetime.schema import (
+    IRError as LifetimeIRError,
+    SCHEMA_VERSION as IR_SCHEMA_VERSION,
+    SEMANTICS as IR_SEMANTICS,
+    validate as validate_lifetime_ir,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1015,7 +1010,6 @@ class WebSocketFramingAndHandshakeVerificationTests(unittest.TestCase):
             cs.close(send_close=True, broken_allow_double_close=True)
 
 
-@unittest.skipUnless(HAS_LIFETIME_191, "requires cpp-contracts #191 lifetime IR modules")
 class LifetimeIR191HttpWsIntegrationTests(unittest.TestCase):
     """Real #191 lifetime IR dispatch, unwinding, and intrusive connection list tests for HTTP & WebSocket."""
 

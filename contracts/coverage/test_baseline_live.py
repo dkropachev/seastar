@@ -1,4 +1,4 @@
-"""Live repository validation of tracked initial-backlog.json, contexts.json, and workflows."""
+"""Live repository validation of tracked 6-profile initial-backlog.json, contexts.json, and workflows."""
 
 import copy
 import hashlib
@@ -12,6 +12,8 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
 def _discover_toolkit():
     explicit = os.environ.get("CPP_CONTRACTS_TOOLKIT")
     if explicit:
@@ -34,6 +36,30 @@ CI_SPEC = importlib.util.spec_from_file_location("ci_check_live", ROOT / "contra
 CI_CHECK = importlib.util.module_from_spec(CI_SPEC)
 CI_SPEC.loader.exec_module(CI_CHECK)
 
+ALL_PROFILES = [
+    "c++23-dev",
+    "c++23-debug",
+    "c++23-release",
+    "c++26-dev",
+    "c++26-debug",
+    "c++26-release",
+]
+EXPECTED_PROFILE_COUNTS = {
+    "c++23-dev": 9010,
+    "c++23-debug": 8852,
+    "c++23-release": 9006,
+    "c++26-dev": 9010,
+    "c++26-debug": 8852,
+    "c++26-release": 9006,
+}
+PREVIOUSLY_UNOBSERVED_HEADERS = (
+    "include/seastar/core/when_any.hh",
+    "include/seastar/coroutine/maybe_yield.hh",
+    "include/seastar/coroutine/parallel_for_each.hh",
+    "include/seastar/coroutine/try_future.hh",
+    "include/seastar/util/memory-data-sink.hh",
+)
+
 
 def file_sha256(path):
     hasher = hashlib.sha256()
@@ -51,7 +77,7 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
         cls.baseline = json.loads(cls.backlog_path.read_text(encoding="utf-8"))
         cls.contexts = json.loads(cls.contexts_path.read_text(encoding="utf-8"))
 
-    def test_initial_backlog_schema_fingerprint_and_profile_accounting(self):
+    def test_initial_backlog_schema_fingerprint_and_six_profile_accounting(self):
         b = self.baseline
         self.assertEqual(b["schema_version"], 1)
         self.assertEqual(b["kind"], "annotation-baseline")
@@ -59,10 +85,25 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
         expected_fp = CI_CHECK.digest({k: v for k, v in b.items() if k != "baseline_fingerprint"})
         self.assertEqual(b["baseline_fingerprint"], expected_fp)
 
-        self.assertEqual(len(b["declared_profiles"]), 6)
-        self.assertEqual(b["examined_profiles"], ["c++23-dev"])
-        self.assertEqual(len(b["unexamined_profiles"]), 5)
-        self.assertEqual(CI_CHECK.selected_profiles(b), ["c++23-dev"])
+        self.assertEqual(b["declared_profiles"], ALL_PROFILES)
+        self.assertEqual(b["examined_profiles"], ALL_PROFILES)
+        self.assertEqual(b["unexamined_profiles"], [])
+        self.assertEqual(CI_CHECK.selected_profiles(b), ALL_PROFILES)
+
+        # Every declared Linux x86-64 profile is inventoried with zero unobserved source files.
+        by_id = {p["id"]: p for p in b["profiles"]}
+        self.assertEqual(set(by_id), set(ALL_PROFILES))
+        for pid in ALL_PROFILES:
+            prof = by_id[pid]
+            self.assertEqual(prof["status"], "inventoried", pid)
+            self.assertEqual(prof["unobserved_source_files"], [], pid)
+            self.assertEqual(prof["function_count"], EXPECTED_PROFILE_COUNTS[pid], pid)
+            self.assertIsNotNone(prof["input_fingerprint"], pid)
+
+        # Unexamined optional dimensions (DPDK, other optional configurations) remain explicitly reported.
+        scope_text = b["profile_definitions"]["scope"]
+        self.assertIn("DPDK disabled", scope_text)
+        self.assertIn("unexamined", scope_text)
 
         # Synchronization ancestor and source_revision ancestry in actual Git history.
         sync_rev = b["synchronization"]["revision"]
@@ -76,15 +117,19 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
                 timeout=30,
             )
 
-    def test_every_inventoried_function_has_valid_classification_and_adjacent_sidecar(self):
+    def test_every_inventoried_function_has_valid_classification_ready_status_and_sidecar(self):
         functions = self.baseline["functions"]
-        self.assertGreater(len(functions), 8000)
+        self.assertEqual(len(functions), sum(EXPECTED_PROFILE_COUNTS.values()))
         valid_classes = {"definition", "declaration-only", "defaulted", "deleted"}
         seen_files = set()
         ready_names = set()
+        pending_entries = []
+        per_profile_counts = {}
         for entry in functions:
             self.assertIn(entry["classification"], valid_classes)
             self.assertIn(entry["annotation_status"], {"ready", "pending"})
+            pid = entry["profile_id"]
+            per_profile_counts[pid] = per_profile_counts.get(pid, 0) + 1
             src_file = entry["source"]["file"]
             if src_file not in seen_files:
                 sidecar = ROOT / (src_file + ".contracts.hpp")
@@ -92,10 +137,19 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
                 seen_files.add(src_file)
             if entry["annotation_status"] == "ready":
                 ready_names.add(entry["name"])
+            else:
+                pending_entries.append((pid, entry["name"]))
 
-        # All 6 reviewed ready contracts remain accounted for.
-        self.assertEqual(
-            ready_names,
+        self.assertEqual(per_profile_counts, EXPECTED_PROFILE_COUNTS)
+        self.assertEqual(pending_entries, [])
+        self.assertEqual(len(seen_files), 310)
+        for header in PREVIOUSLY_UNOBSERVED_HEADERS:
+            self.assertIn(header, seen_files)
+        self.assertIn("include/seastar/core/shared_ptr_debug_helper.hh", seen_files)
+        self.assertIn("include/seastar/util/memory_diagnostics.hh", seen_files)
+
+        # Core reviewed ready contracts remain accounted for.
+        self.assertTrue(
             {
                 "seastar::gate::try_enter",
                 "seastar::gate::leave",
@@ -103,10 +157,10 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
                 "seastar::gate::get_count",
                 "seastar::gate::is_closed",
                 "seastar::max_scheduling_groups",
-            },
+            } <= ready_names
         )
 
-    def test_contexts_json_binds_baseline_toolkit_recipes_configs_and_headers(self):
+    def test_contexts_json_binds_all_six_profiles_recipes_configs_and_178_headers(self):
         c = self.contexts
         b = self.baseline
         self.assertEqual(c["schema_version"], 1)
@@ -136,23 +190,25 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
         for name, expected_hash in c["configuration_files"].items():
             self.assertEqual(file_sha256(ROOT / name), expected_hash, name)
 
-        self.assertEqual(list(c["profiles"]), ["c++23-dev"])
-        prof = c["profiles"]["c++23-dev"]
-        self.assertEqual(len(prof["selected_contexts"]), 272)
-        self.assertEqual(len(prof["headers"]), 173)
-        for header, expected_hash in prof["headers"].items():
-            path = ROOT / header
-            self.assertTrue(path.is_file() and not path.is_symlink(), header)
-            self.assertEqual(file_sha256(path), expected_hash, header)
+        self.assertEqual(set(c["profiles"]), set(ALL_PROFILES))
+        for pid in ALL_PROFILES:
+            prof = c["profiles"][pid]
+            self.assertEqual(len(prof["selected_contexts"]), 277, pid)
+            self.assertEqual(len(prof["headers"]), 178, pid)
+            for header in PREVIOUSLY_UNOBSERVED_HEADERS:
+                self.assertIn(header, prof["headers"], f"{pid} missing {header}")
+            for header, expected_hash in prof["headers"].items():
+                path = ROOT / header
+                self.assertTrue(path.is_file() and not path.is_symlink(), header)
+                self.assertEqual(file_sha256(path), expected_hash, header)
 
-    def test_live_prepare_roundtrip_and_negative_matrix_against_real_baseline(self):
-        """Exercise contracts/ci/check.py prepare with the actual tracked baseline and contexts."""
+    def test_live_prepare_roundtrip_and_negative_matrix_against_real_six_profile_baseline(self):
+        """Exercise contracts/ci/check.py prepare with the actual tracked 6-profile baseline and contexts."""
         if not (TOOLKIT / "environment/toolchain.lock.json").is_file():
             self.skipTest("CPP_CONTRACTS_TOOLKIT not available")
 
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "seastar"
-            # Create a lightweight shared local clone at HEAD so prepare checks real Git blobs & ancestry.
             subprocess.run(
                 ["git", "clone", "--quiet", "--shared", "--no-checkout", str(ROOT), str(repo)],
                 check=True,
@@ -175,6 +231,15 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
                 stderr=subprocess.STDOUT,
             ).strip()
             git("checkout", "-q", "-B", "experiments/cpp-contracts", head_sha)
+            # Commit current working-tree baseline and contexts if not yet committed on HEAD.
+            for rel in (CI_CHECK.BASELINE, CI_CHECK.CONTEXTS):
+                src_bytes = (ROOT / rel).read_bytes()
+                dst = repo / rel
+                if dst.read_bytes() != src_bytes:
+                    dst.write_bytes(src_bytes)
+            if git("status", "--porcelain"):
+                git("add", CI_CHECK.BASELINE, CI_CHECK.CONTEXTS)
+                git("commit", "-qm", "Stage live 6-profile baseline and contexts")
             base = git("rev-parse", "HEAD")
 
             # Create a synthetic PR attempting to reset baseline + modifying CMakeLists.txt.
@@ -205,24 +270,25 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
             self.assertEqual(plan["status"], "prepared")
             self.assertEqual(plan["proof_status"], "unproved")
             self.assertEqual(plan["base_revision"], base)
-            self.assertEqual(plan["selected_profiles"], ["c++23-dev"])
-            self.assertEqual(len(plan["unexamined_profiles"]), 5)
+            self.assertEqual(plan["selected_profiles"], ALL_PROFILES)
+            self.assertEqual(plan["unexamined_profiles"], [])
             self.assertEqual(plan["changed_configuration_files"], ["CMakeLists.txt"])
             self.assertEqual(
                 plan["context_audit"]["baseline_fingerprint"],
                 self.baseline["baseline_fingerprint"],
             )
 
-            # Negative check: dropping a previously examined header context must fail closed.
-            prev_profile = self.contexts["profiles"]["c++23-dev"]
-            dropped_headers = dict(prev_profile["headers"])
-            dropped_headers.pop("include/seastar/core/gate.hh")
-            with self.assertRaises(CI_CHECK.GateError):
-                CI_CHECK.assess_contexts(
-                    prev_profile,
-                    copy.deepcopy(prev_profile["selected_contexts"]),
-                    dropped_headers,
-                )
+            # Negative control: dropping any previously unobserved header context must fail closed.
+            for pid in ("c++23-dev", "c++26-debug"):
+                prev_profile = self.contexts["profiles"][pid]
+                dropped_headers = dict(prev_profile["headers"])
+                dropped_headers.pop("include/seastar/core/when_any.hh")
+                with self.assertRaises(CI_CHECK.GateError):
+                    CI_CHECK.assess_contexts(
+                        prev_profile,
+                        copy.deepcopy(prev_profile["selected_contexts"]),
+                        dropped_headers,
+                    )
 
     def test_contracts_tests_workflow_security_and_shell_syntax(self):
         workflow = ROOT / ".github/workflows/contracts-tests.yml"
@@ -232,7 +298,7 @@ class LiveBaselineAndContextsTests(unittest.TestCase):
             CI_CHECK.TOOLKIT,
             "contents: read",
             "persist-credentials: false",
-            "PYTHONDONTWRITEBYTECODE: \"1\"",
+            'PYTHONDONTWRITEBYTECODE: "1"',
             "github.repository == 'dkropachev/seastar'",
             "python3 source/contracts/run_tests.py --toolkit toolkit",
         ):

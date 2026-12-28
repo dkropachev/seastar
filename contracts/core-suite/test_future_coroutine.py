@@ -91,8 +91,8 @@ sys.modules[_POLICY_SPEC.name] = BOUNDARY_POLICY
 _POLICY_SPEC.loader.exec_module(BOUNDARY_POLICY)
 
 FUTURE_CORO_SIDECARS = (
-    ("include/seastar/core/future.hh.contracts.hpp", "include/seastar/core/future.hh", 237),
-    ("src/core/future.cc.contracts.hpp", "src/core/future.cc", 27),
+    ("include/seastar/core/future.hh.contracts.hpp", "include/seastar/core/future.hh", 238),
+    ("src/core/future.cc.contracts.hpp", "src/core/future.cc", 28),
     ("include/seastar/core/when_all.hh.contracts.hpp", "include/seastar/core/when_all.hh", 48),
     ("include/seastar/core/coroutine.hh.contracts.hpp", "include/seastar/core/coroutine.hh", 50),
     ("include/seastar/coroutine/all.hh.contracts.hpp", "include/seastar/coroutine/all.hh", 13),
@@ -522,7 +522,7 @@ class FutureCoroutineSidecarCompletenessTests(unittest.TestCase):
                 for req_clause in ("requires", "ensures", "throws", "modifies"):
                     self.assertIn(req_clause, ann_keys, f"{sc_rel} line {blk['line']} missing @{req_clause}")
 
-        self.assertEqual(total, 479)
+        self.assertEqual(total, 481)
 
     def test_progress_216_and_callback_217_boundaries_are_explicit_in_sidecars(self):
         def target_annotations(sc_rel: str) -> dict[str, list[str]]:
@@ -755,7 +755,7 @@ class FutureCoroutineSidecarCompletenessTests(unittest.TestCase):
                 for v in self._check_block_hygiene(target_name, bind_payload, anns):
                     all_violations.append(f"{sc_rel} ({target_name}): {v}")
 
-        self.assertEqual(checked_targets, 479)
+        self.assertEqual(checked_targets, 481)
         self.assertGreaterEqual(ctor_count, 100)
         self.assertGreaterEqual(dtor_count, 10)
         self.assertGreaterEqual(noexcept_count, 300)

@@ -12,15 +12,11 @@ PREFIX = b"//@ bind "
 
 
 def _resolve_inventory_item(item, profile):
-    if "variants" in item:
-        profiles = item.get("profiles", {})
-        if set(profiles) != {profile}:
-            raise ValueError("gate binding differs outside the configured profile")
-        variant = profiles[profile]
-        return variant["entry"], variant["profiles"]
-    if set(item.get("profiles", {})) != {profile}:
+    profiles = item.get("profiles", {})
+    if set(profiles) != {profile}:
         raise ValueError("gate binding differs outside the configured profile")
-    return item["entry"], item["profiles"]
+    variant = profiles[profile]
+    return variant["entry"], variant["profiles"]
 
 
 def configured_bytes(committed, inventory, *, profile="gnu++23-dev"):

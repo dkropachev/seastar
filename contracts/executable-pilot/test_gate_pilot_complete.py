@@ -97,7 +97,7 @@ def _copy_minimal_repo(dst: Path) -> Path:
 
 
 class GatePilotStaticContractTests(unittest.TestCase):
-    """Tests that run unconditionally on both 03822ec and #230 toolkits."""
+    """Static contract tests that run unconditionally without container-only tools."""
 
     def test_stage1_ready_gate_and_holder_targets_and_boundary_policy_honesty(self):
         sidecar = SOURCE_ROOT / gate_pilot.GATE_SIDECAR

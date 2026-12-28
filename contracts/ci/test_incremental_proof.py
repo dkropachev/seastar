@@ -105,7 +105,7 @@ def _resign_tampered_bundle(bundle_dir: Path, mutator) -> None:
 
 
 class SeastarIncrementalFoundationTests(unittest.TestCase):
-    """Tests that run unconditionally on any toolkit revision (including 03822ec)."""
+    """Tests for sidecar parsing, budget evaluation, and fail-closed stage separation."""
 
     def test_parse_real_seastar_core_sidecars_and_boundary_registry(self):
         registry, reg_sha = MOD.load_boundary_registry(REPO_ROOT)
@@ -1291,6 +1291,250 @@ class SeastarIncrementalProofAndReplayTests(unittest.TestCase):
             self.assertEqual(
                 warm_targets[pt_key]["generated_inputs"],
                 cold_targets[pt_key]["generated_inputs"],
+            )
+
+    def test_disjoint_profile_scoped_sidecar_blocks_accepted_and_overlapping_rejected(self):
+        """#229 disjoint profile-scoped sidecar blocks parse and filter per profile; overlap fails closed."""
+        tid = "clang:" + "9" * 64
+        rel_src = "include/seastar/core/gate.hh"
+
+        def _make_repo(root: Path, *, overlap: bool) -> None:
+            (root / "include/seastar/core").mkdir(parents=True, exist_ok=True)
+            (root / "contracts/boundaries").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(
+                REPO_ROOT / "contracts/boundaries/impossible-and-trusted.json",
+                root / "contracts/boundaries/impossible-and-trusted.json",
+            )
+            (root / "contracts/core-suite").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(
+                REPO_ROOT / "contracts/core-suite/configured-dev.json",
+                root / "contracts/core-suite/configured-dev.json",
+            )
+            (root / rel_src).write_text("// synthetic header\n", encoding="utf-8")
+            b1 = {
+                "id": tid,
+                "owner": {"file": rel_src, "line": 83},
+                "profiles": {
+                    "c++23-dev": {"source_fingerprint": "1" * 64, "dependency_fingerprint": "2" * 64},
+                },
+            }
+            b2_profiles = {
+                "c++23-debug": {"source_fingerprint": "3" * 64, "dependency_fingerprint": "4" * 64},
+            }
+            if overlap:
+                b2_profiles["c++23-dev"] = {"source_fingerprint": "5" * 64, "dependency_fingerprint": "6" * 64}
+            b2 = {"id": tid, "owner": {"file": rel_src, "line": 326}, "profiles": b2_profiles}
+            text = "\n".join([
+                "#pragma once",
+                "namespace cpp_contract_sidecars {",
+                "//@ target seastar::gate::assert_not_held_when_moved() const noexcept",
+                f"//@ bind {json.dumps(b1, sort_keys=True)}",
+                "//@ status ready",
+                "//@ ensures true",
+                "void assert_non_debug();",
+                "",
+                "//@ target seastar::gate::assert_not_held_when_moved() const noexcept",
+                f"//@ bind {json.dumps(b2, sort_keys=True)}",
+                "//@ status ready",
+                "//@ ensures true",
+                "void assert_debug();",
+                "}",
+                "",
+            ])
+            (root / (rel_src + ".contracts.hpp")).write_text(text, encoding="utf-8")
+
+        disjoint_root = self.work / "disjoint-inc-repo"
+        _make_repo(disjoint_root, overlap=False)
+        parsed = MOD.parse_seastar_sidecar(disjoint_root, rel_src)
+        self.assertEqual(len(parsed["targets"]), 2)
+        self.assertEqual([t["profiles"] for t in parsed["targets"]], [["c++23-dev"], ["c++23-debug"]])
+
+        bundle, _ = MOD.extract_seastar_incremental_bundle(
+            disjoint_root,
+            profile_ids=("c++23-dev", "c++23-debug"),
+            sources=(rel_src,),
+            toolkit_root=_TOOLKIT,
+        )
+        by_profile = {p["id"]: p["units"] for p in bundle["profiles"]}
+        self.assertEqual(set(by_profile), {"c++23-dev", "c++23-debug"})
+        self.assertEqual(len(by_profile["c++23-dev"]), 1)
+        self.assertEqual(len(by_profile["c++23-debug"]), 1)
+        self.assertEqual(by_profile["c++23-dev"][0]["source"]["begin"]["line"], 83)
+        self.assertEqual(by_profile["c++23-debug"][0]["source"]["begin"]["line"], 326)
+        self.assertNotEqual(
+            by_profile["c++23-dev"][0]["freshness"]["source_fingerprint"],
+            by_profile["c++23-debug"][0]["freshness"]["source_fingerprint"],
+        )
+
+        overlap_root = self.work / "overlap-inc-repo"
+        _make_repo(overlap_root, overlap=True)
+        with self.assertRaisesRegex(
+            MOD.SeastarIncrementalError,
+            r"duplicate target_id",
+        ):
+            MOD.parse_seastar_sidecar(overlap_root, rel_src)
+
+    def test_review_disjoint_variants_preserve_distinct_per_profile_dependencies(self):
+        """Disjoint variants of the same target_id preserve distinct per-profile dependency graphs."""
+        rel_src = "src/core/memory.cc"
+        tid_cfg = "clang:" + "a" * 64
+        tid_dev_helper = "clang:" + "b" * 64
+        tid_dbg_helper = "clang:" + "c" * 64
+
+        cpp_src = (
+            "namespace seastar::memory {\n"
+            "void helper_dev() {}\n"
+            "void helper_debug() {}\n"
+            "void configure() { helper_dev(); }\n"
+            "void configure_dbg_anchor() {}\n"
+            "void configure() { helper_debug(); }\n"
+            "}\n"
+        )
+        off_dev_helper = cpp_src.index("void helper_dev()")
+        off_dbg_helper = cpp_src.index("void helper_debug()")
+        off_cfg_dev = cpp_src.index("void configure() { helper_dev(); }")
+        off_cfg_dbg = cpp_src.index("void configure() { helper_debug(); }")
+
+        repo = self.work / "per-profile-deps-repo"
+        (repo / "src/core").mkdir(parents=True, exist_ok=True)
+        (repo / "contracts/boundaries").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(
+            REPO_ROOT / "contracts/boundaries/impossible-and-trusted.json",
+            repo / "contracts/boundaries/impossible-and-trusted.json",
+        )
+        (repo / "contracts/core-suite").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(
+            REPO_ROOT / "contracts/core-suite/configured-dev.json",
+            repo / "contracts/core-suite/configured-dev.json",
+        )
+        (repo / rel_src).write_text(cpp_src, encoding="utf-8")
+
+        def _bind(tid: str, line: int, offset: int, pid: str) -> str:
+            return json.dumps({
+                "id": tid,
+                "owner": {"file": rel_src, "line": line, "offset": offset},
+                "profiles": {
+                    pid: {
+                        "source_fingerprint": "1" * 64 if pid.endswith("-dev") else "2" * 64,
+                        "dependency_fingerprint": "3" * 64 if pid.endswith("-dev") else "4" * 64,
+                    }
+                },
+            }, sort_keys=True)
+
+        sidecar_text = "\n".join([
+            "#pragma once",
+            "namespace cpp_contract_sidecars {",
+            "//@ target seastar::memory::helper_dev()",
+            f"//@ bind {_bind(tid_dev_helper, 2, off_dev_helper, 'c++23-dev')}",
+            "//@ status ready",
+            "//@ ensures true",
+            "void helper_dev();",
+            "",
+            "//@ target seastar::memory::helper_debug()",
+            f"//@ bind {_bind(tid_dbg_helper, 3, off_dbg_helper, 'c++23-debug')}",
+            "//@ status ready",
+            "//@ ensures true",
+            "void helper_debug();",
+            "",
+            "//@ target seastar::memory::configure()",
+            f"//@ bind {_bind(tid_cfg, 4, off_cfg_dev, 'c++23-dev')}",
+            "//@ status ready",
+            "//@ ensures true",
+            "void configure_dev();",
+            "",
+            "//@ target seastar::memory::configure()",
+            f"//@ bind {_bind(tid_cfg, 6, off_cfg_dbg, 'c++23-debug')}",
+            "//@ status ready",
+            "//@ ensures true",
+            "void configure_debug();",
+            "}",
+            "",
+        ])
+        (repo / (rel_src + ".contracts.hpp")).write_text(sidecar_text, encoding="utf-8")
+
+        bundle, _ = MOD.extract_seastar_incremental_bundle(
+            repo,
+            profile_ids=("c++23-dev", "c++23-debug"),
+            sources=(rel_src,),
+            toolkit_root=_TOOLKIT,
+        )
+        units_by_prof = {
+            p["id"]: {u["target_id"]: u for u in p["units"]}
+            for p in bundle["profiles"]
+        }
+        dev_deps = {d["target_id"] for d in units_by_prof["c++23-dev"][tid_cfg]["dependencies"]}
+        dbg_deps = {d["target_id"] for d in units_by_prof["c++23-debug"][tid_cfg]["dependencies"]}
+        self.assertIn(tid_dev_helper, dev_deps)
+        self.assertNotIn(tid_dbg_helper, dev_deps)
+        self.assertIn(tid_dbg_helper, dbg_deps)
+        self.assertNotIn(tid_dev_helper, dbg_deps)
+
+    def test_review_cross_file_overlapping_profile_binding_fails_closed(self):
+        """Cross-file disjoint bindings succeed; cross-file overlapping (target_id, profile) fails closed."""
+        tid = "clang:" + "d" * 64
+        rel_a = "include/seastar/core/a.hh"
+        rel_b = "include/seastar/core/b.hh"
+
+        def _make_two_file_repo(root: Path, *, overlap: bool) -> None:
+            (root / "include/seastar/core").mkdir(parents=True, exist_ok=True)
+            (root / "contracts/boundaries").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(
+                REPO_ROOT / "contracts/boundaries/impossible-and-trusted.json",
+                root / "contracts/boundaries/impossible-and-trusted.json",
+            )
+            (root / "contracts/core-suite").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(
+                REPO_ROOT / "contracts/core-suite/configured-dev.json",
+                root / "contracts/core-suite/configured-dev.json",
+            )
+            for rel, pid in ((rel_a, "c++23-dev"), (rel_b, "c++23-dev" if overlap else "c++23-debug")):
+                (root / rel).write_text("// synthetic header\n", encoding="utf-8")
+                bind = {
+                    "id": tid,
+                    "owner": {"file": rel, "line": 10},
+                    "profiles": {
+                        pid: {"source_fingerprint": "1" * 64, "dependency_fingerprint": "2" * 64}
+                    },
+                }
+                sidecar = "\n".join([
+                    "#pragma once",
+                    "namespace cpp_contract_sidecars {",
+                    "//@ target seastar::cross_file_fn()",
+                    f"//@ bind {json.dumps(bind, sort_keys=True)}",
+                    "//@ status ready",
+                    "//@ ensures true",
+                    "void cross_file_fn();",
+                    "}",
+                    "",
+                ])
+                (root / (rel + ".contracts.hpp")).write_text(sidecar, encoding="utf-8")
+
+        disjoint_root = self.work / "cross-file-disjoint"
+        _make_two_file_repo(disjoint_root, overlap=False)
+        bundle, _ = MOD.extract_seastar_incremental_bundle(
+            disjoint_root,
+            profile_ids=("c++23-dev", "c++23-debug"),
+            sources=(rel_a, rel_b),
+            toolkit_root=_TOOLKIT,
+        )
+        by_prof = {p["id"]: p["units"] for p in bundle["profiles"]}
+        self.assertEqual(len(by_prof["c++23-dev"]), 1)
+        self.assertEqual(by_prof["c++23-dev"][0]["source"]["begin"]["file"], rel_a)
+        self.assertEqual(len(by_prof["c++23-debug"]), 1)
+        self.assertEqual(by_prof["c++23-debug"][0]["source"]["begin"]["file"], rel_b)
+
+        overlap_root = self.work / "cross-file-overlap"
+        _make_two_file_repo(overlap_root, overlap=True)
+        with self.assertRaisesRegex(
+            MOD.SeastarIncrementalError,
+            r"overlapping duplicate target_id",
+        ):
+            MOD.extract_seastar_incremental_bundle(
+                overlap_root,
+                profile_ids=("c++23-dev", "c++23-debug"),
+                sources=(rel_a, rel_b),
+                toolkit_root=_TOOLKIT,
+                max_targets_per_file=1,
             )
 
 

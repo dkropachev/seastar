@@ -39,20 +39,15 @@ from cpp_contracts.contracts.sidecars import blocks as parse_sidecar_blocks
 from cpp_contracts.inventory.extract import digest as ir_digest
 from cpp_contracts.ir.schema import IRError
 
-try:
-    from cpp_contracts.lifetime import (
-        current_implementation as lifetime_current_implementation,
-        templates as lifetime_templates,
-        unwinding as lifetime_unwinding,
-    )
-    from cpp_contracts.lifetime.schema import (
-        SCHEMA_VERSION as LIFETIME_SCHEMA_VERSION,
-        SEMANTICS as LIFETIME_SEMANTICS,
-    )
-
-    HAS_CPP191_LIFETIME_IR = True
-except ImportError:  # Older pinned toolkit (03822ec) before #191 landed
-    HAS_CPP191_LIFETIME_IR = False
+from cpp_contracts.lifetime import (
+    current_implementation as lifetime_current_implementation,
+    templates as lifetime_templates,
+    unwinding as lifetime_unwinding,
+)
+from cpp_contracts.lifetime.schema import (
+    SCHEMA_VERSION as LIFETIME_SCHEMA_VERSION,
+    SEMANTICS as LIFETIME_SEMANTICS,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1001,7 +996,6 @@ class NewlyObservedBehavioralAndNegativeControlTests(unittest.TestCase):
             sink.buffer_size()
 
 
-@unittest.skipUnless(HAS_CPP191_LIFETIME_IR, "requires #191 lifetime IR modules (templates, unwinding)")
 class NewlyObservedCpp191UnwindingAndTemplatesTests(unittest.TestCase):
     """#191 unwinding and template specialization receipt checks with fail-closed negative controls."""
 
