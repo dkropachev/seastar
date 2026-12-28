@@ -56,14 +56,16 @@ jobs:
           "$CONTRACTS" --root source --container never lint --format json \
             > "$OUT_DIR/lint.json" || lint_exit=$?
           test "$lint_exit" -eq 0 -o "$lint_exit" -eq 1
-          jq -e '.files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and ([.diagnostics[] | select(.rule_id | startswith("parse/") or startswith("binding/"))] | length) == 0' \
+          jq -e --argjson exit "$lint_exit" \
+            '.files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and .error_count <= 199 and (if $exit == 0 then .error_count == 0 else .error_count > 0 end) and ([.diagnostics[] | select(.rule_id | startswith("parse/") or startswith("binding/"))] | length) == 0 and ([.diagnostics[] | select(.severity == "error" and (.rule_id != "hygiene/boilerplate-predicate" and .rule_id != "hygiene/pure-contradiction" and .rule_id != "hygiene/trivial-ensures-true"))] | length) == 0' \
             "$OUT_DIR/lint.json" >/dev/null
 
           gate_exit=0
           "$CONTRACTS" --root source --container never gate --format json \
             > "$OUT_DIR/gate.json" || gate_exit=$?
           test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
-          jq -e '.boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+          jq -e --argjson exit "$gate_exit" \
+            '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$OUT_DIR/gate.json" >/dev/null
       - name: Verify clean whitespace in contract changes
         run: |
