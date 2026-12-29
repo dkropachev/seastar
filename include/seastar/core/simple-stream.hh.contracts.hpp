@@ -459,6 +459,7 @@ void contract_380075cfe3604b3b9f12(type_dd4228c4ee72809a& self, type_b0b0485265e
 //@ status ready
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._size == size
 //@ throws true
 //@ modifies self
 //@ modifies p

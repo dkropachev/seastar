@@ -906,6 +906,7 @@ bool contract_24477dafa8c64f61c543(const type_06defecbf2e6e636& self, type_2ebd2
 //@ requires kernel_linux_aio_syscall_219()
 //@ requires on_owner_shard(self)
 //@ ensures aio_ring_invariant(self)
+//@ ensures self._r == old(self._r)
 //@ throws true
 //@ modifies self
 void contract_25916bbd617373382d49(type_f3ab21023c883a82& self);
@@ -3648,6 +3649,7 @@ type_3588fe0f5f31b768 contract_f491879cabebe921288d(type_f3ab21023c883a82& self,
 //@ antt uring_ring_invariant(self) -> bool
 //@ requires true
 //@ ensures uring_ring_invariant(self)
+//@ ensures self._did_work_while_getting_sqe == old(self._did_work_while_getting_sqe) && self._has_pending_submissions == old(self._has_pending_submissions)
 //@ throws true
 //@ modifies self
 void contract_f4f62935cbe8d0e41593(type_e01c80310bf91c72& self);

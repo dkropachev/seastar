@@ -353,6 +353,7 @@ void contract_320f63438c674223f698(type_ab4811415c4ae1e2& self, type_11841647cbf
 //@ status ready
 //@ requires true
 //@ ensures file_handle_state_valid(self)
+//@ ensures self._addr == addr && self._length == length
 //@ throws false
 //@ modifies self
 //@ modifies addr

@@ -217,6 +217,7 @@ type_dd8228245b111402 contract_2383f5ec7dd03e7d8495(const type_788a9f0b771835cd&
 //@ antt inet_addr_payload_consistent(self) -> bool
 //@ requires true
 //@ ensures inet_addr_payload_consistent(self)
+//@ ensures self._scope == scope
 //@ throws false
 //@ modifies self
 void contract_2a2244a422527a6f7976(type_73d741def1bcbc36& self, type_dd8228245b111402 i, type_b30614e938007035 scope) noexcept;
@@ -278,6 +279,7 @@ void contract_4c3aa564829c8eb24999(type_70450262cf303c00& self, type_861fdf1b859
 //@ antt ipv6_address_wire_consistent(self) -> bool
 //@ requires true
 //@ ensures ipv6_address_wire_consistent(self)
+//@ ensures self.port == p
 //@ throws false
 //@ modifies self
 void contract_5ae3fdb3817a29908dc5(type_70450262cf303c00& self, type_c195d94c6997fcee b, type_44c2cb405a38bf24 p) noexcept;

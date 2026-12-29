@@ -1698,6 +1698,7 @@ void contract_c64e0e3d962243732efd(type_68a5b401db2401e4& self, type_ab24cb8636b
 //@ requires callback_contract_217(cb)
 //@ requires network_queue_fairness_216()
 //@ ensures tls_reloadable_creds_consistent(self, creds)
+//@ ensures self._creds == creds
 //@ throws true
 //@ modifies self
 //@ modifies creds

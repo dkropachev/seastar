@@ -1322,6 +1322,7 @@ type_ca86ff9efafa0c20 contract_3ff314adf97e4f0bac99(const type_13666a22f2d6b004&
 //@ antt tls_dh_params_valid(self) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_dh_params_valid(self)
+//@ ensures self._load_system_trust == old(self._load_system_trust)
 //@ throws true
 //@ modifies self
 void contract_4019b4428439adf8474e(type_4b2904f15634faf9& self, type_0707ff1794b08a21 arg0);
@@ -2651,6 +2652,7 @@ int contract_bc8b7cddcc3f09e346ed(int preverify_ok, type_d0df44fe7c2a9c21 store_
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._load_system_trust == old(self._load_system_trust)
 //@ throws true
 //@ modifies self
 void contract_bcb7045b286a08b0e69e(type_4b2904f15634faf9& self, type_ab24cb8636b93760 arg0);

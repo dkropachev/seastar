@@ -449,6 +449,7 @@ void contract_c9b0d79247297bb425c9(type_d32c5000bdd373e7& self);
 //@ antt netdev_queue_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures netdev_queue_state_consistent(self)
+//@ ensures self._stats == old(self._stats)
 //@ throws true
 //@ modifies self
 void contract_cafaaab96b473cc43436(type_7f95cdfe858dc98e& self);

@@ -110,6 +110,7 @@ void contract_1fd590a64f7e507b820e(type_1da6bcddc1cd87f6& self, type_0c7bcbd837b
 //@ antt fq_capacity_initialized(self) -> bool
 //@ requires true
 //@ ensures fq_capacity_initialized(self)
+//@ ensures self._parent == p
 //@ throws false
 //@ modifies self
 //@ modifies p
@@ -269,6 +270,7 @@ void contract_c06664f53a6b20200041(type_1da6bcddc1cd87f6& self, type_0cfe32974fb
 //@ requires true
 //@ ensures ticket_weight(self) == 0
 //@ ensures ticket_size(self) == 0
+//@ ensures self._weight == 0 && self._size == 0
 //@ throws false
 //@ modifies self
 void contract_d489041810c333db82d5(type_f755ab4dd52b13b1& self) noexcept;

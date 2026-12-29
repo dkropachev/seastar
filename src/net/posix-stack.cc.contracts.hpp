@@ -571,6 +571,7 @@ void contract_2c2142d40f93f2ddfe07(type_94acc2968c4a0d25& self, type_040e9493f6a
 //@ antt posix_fd_lifecycle_consistent(self, allocator) -> bool
 //@ requires posix_socket_syscall_219()
 //@ ensures posix_fd_lifecycle_consistent(self, allocator)
+//@ ensures self._allocator == allocator
 //@ throws true
 //@ modifies self
 //@ modifies allocator
@@ -1113,6 +1114,7 @@ void contract_7c45cd63528b97e6eaae(type_94acc2968c4a0d25& self);
 //@ antt posix_fd_lifecycle_consistent(self, allocator) -> bool
 //@ requires posix_socket_syscall_219()
 //@ ensures posix_fd_lifecycle_consistent(self, allocator)
+//@ ensures self._allocator == allocator
 //@ throws true
 //@ modifies self
 //@ modifies allocator
@@ -1322,6 +1324,7 @@ unsigned int contract_92451e373f4d5dacc202(type_861fdf1b8597568f sa);
 //@ antt posix_fd_lifecycle_consistent(self, handle, allocator) -> bool
 //@ requires posix_socket_syscall_219()
 //@ ensures posix_fd_lifecycle_consistent(self, handle, allocator)
+//@ ensures self._allocator == allocator
 //@ throws true
 //@ modifies self
 //@ modifies handle
@@ -1921,6 +1924,7 @@ type_040e9493f6a119df contract_efa25a8cc174d0f9c5f6(const type_a86b706a32bafbba&
 //@ antt posix_fd_lifecycle_consistent(self, allocator) -> bool
 //@ requires posix_socket_syscall_219()
 //@ ensures posix_fd_lifecycle_consistent(self, allocator)
+//@ ensures self._allocator == allocator
 //@ throws true
 //@ modifies self
 //@ modifies allocator

@@ -188,6 +188,7 @@ void contract_423a9927725e4b8e2608(type_225616add813b2ac& self);
 //@ status ready
 //@ requires true
 //@ ensures deleter_chain_acyclic(self)
+//@ ensures self.obj == obj
 //@ throws true
 //@ modifies self
 //@ modifies obj
@@ -396,6 +397,7 @@ type_89ea52150545c5da contract_d1913db6191c20818070(type_89ea52150545c5da next, 
 //@ status ready
 //@ requires true
 //@ ensures deleter_chain_acyclic(self)
+//@ ensures self._impl == i
 //@ throws false
 //@ modifies self
 //@ modifies i

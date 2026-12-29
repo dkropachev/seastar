@@ -183,6 +183,7 @@ void contract_3cee2f421dd8ed4963ff(type_1da6bcddc1cd87f6& self, unsigned int ind
 //@ requires true
 //@ ensures ticket_weight(self) == weight
 //@ ensures ticket_size(self) == size
+//@ ensures self._weight == weight && self._size == size
 //@ throws false
 //@ modifies self
 void contract_405968c8be37fe815354(type_f755ab4dd52b13b1& self, type_b30614e938007035 weight, type_b30614e938007035 size) noexcept;

@@ -242,6 +242,7 @@ type_7cbd0a35c636d4aa contract_c8d8a06b3d1230256513(type_8638faaef1c55369 obj, t
 //@ antt is_closed(self) -> bool
 //@ requires true
 //@ ensures is_closed(self)
+//@ ensures self._closed == true
 //@ throws false
 //@ modifies self
 void contract_ccd492594b7df1947cf1(type_30c010676a672743& self) noexcept;
@@ -300,6 +301,7 @@ type_929260ad9b9ea9fe contract_f33bbf45f3cf4bb6fa96(type_af55e15e384187c2& self,
 //@ antt is_stopped(self) -> bool
 //@ requires true
 //@ ensures is_stopped(self)
+//@ ensures self._stopped == true
 //@ throws false
 //@ modifies self
 void contract_f944133694344a9b6506(type_5b75699ed4314a95& self) noexcept;

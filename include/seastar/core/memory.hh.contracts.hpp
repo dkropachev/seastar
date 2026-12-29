@@ -343,6 +343,7 @@ bool contract_b3b66a6ab3228d6a13e4(const type_da5c9f75ff334c76& self, type_6ea61
 //@ antt oom_allocation_boundary_218() -> bool
 //@ requires oom_allocation_boundary_218()
 //@ ensures allocator_shard_state_valid(self)
+//@ ensures self._mallocs == mallocs && self._frees == frees && self._cross_cpu_frees == cross_cpu_frees && self._total_memory == total_memory && self._free_memory == free_memory && self._total_bytes_allocated == total_bytes_allocated && self._reclaims == reclaims && self._large_allocs == large_allocs && self._failed_allocs == failed_allocs && self._foreign_mallocs == foreign_mallocs && self._foreign_frees == foreign_frees && self._foreign_cross_frees == foreign_cross_frees
 //@ throws true
 //@ modifies self
 void contract_b736b4404ff1d7e336af(type_a77395ac4e82c542& self, type_433ad827b46c52dd mallocs, type_433ad827b46c52dd frees, type_433ad827b46c52dd cross_cpu_frees, type_433ad827b46c52dd total_memory, type_433ad827b46c52dd free_memory, type_433ad827b46c52dd total_bytes_allocated, type_433ad827b46c52dd reclaims, type_433ad827b46c52dd large_allocs, type_433ad827b46c52dd failed_allocs, type_433ad827b46c52dd foreign_mallocs, type_433ad827b46c52dd foreign_frees, type_433ad827b46c52dd foreign_cross_frees);

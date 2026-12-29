@@ -109,6 +109,7 @@ struct record_d82d99d06aef2b1ee4f8;
 //@ antt posix_fd_lifecycle_consistent(self, allocator) -> bool
 //@ requires posix_socket_syscall_219()
 //@ ensures posix_fd_lifecycle_consistent(self, allocator)
+//@ ensures self._protocol == protocol && self._allocator == allocator
 //@ throws true
 //@ modifies self
 //@ modifies allocator
@@ -261,6 +262,7 @@ bool contract_780b6be7d92c23819b98(type_1d2ec9392d6361d9& self);
 //@ antt posix_fd_lifecycle_consistent(self, allocator) -> bool
 //@ requires posix_socket_syscall_219()
 //@ ensures posix_fd_lifecycle_consistent(self, allocator)
+//@ ensures self._buffer_allocator == allocator
 //@ throws true
 //@ modifies self
 //@ modifies allocator
@@ -315,6 +317,7 @@ void contract_9cbcfa5a644b7c2c2c63(type_373b73906b01bbe2& self, type_360b20ce778
 //@ antt posix_conntrack_load_consistent(self) -> bool
 //@ requires true
 //@ ensures posix_conntrack_load_consistent(self)
+//@ ensures self._target_cpu == cpu
 //@ throws true
 //@ modifies self
 void contract_9d10c709b48cb661a802(type_373b73906b01bbe2& self, type_b1bcf07f36014c2b cpu, type_1859cd7052114c7e lb);
@@ -346,6 +349,7 @@ void contract_a18f2d50b90f8b171b20(type_bf44d13be4625018& self);
 //@ antt posix_fd_lifecycle_consistent(self, allocator) -> bool
 //@ requires posix_socket_syscall_219()
 //@ ensures posix_fd_lifecycle_consistent(self, allocator)
+//@ ensures self._protocol == protocol && self._fixed_cpu == fixed_cpu && self._proxy_protocol == proxy_protocol && self._allocator == allocator
 //@ throws true
 //@ modifies self
 //@ modifies allocator

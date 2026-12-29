@@ -22,6 +22,7 @@ struct record_af7ad299e77cb261a508;
 //@ antt task_scheduling_invariant(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures task_scheduling_invariant(self)
+//@ ensures self._sg == old(self._sg)
 //@ throws false
 //@ modifies self
 void contract_0a3311b23db739515f89(type_ced7918b8278458d& self) noexcept;

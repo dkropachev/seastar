@@ -33,6 +33,7 @@ struct record_5fc6b6614c171188cc7e;
 //@ status ready
 //@ requires true
 //@ ensures io_sink_queue_valid(self)
+//@ ensures self._completion == desc
 //@ throws false
 //@ modifies self
 //@ modifies desc

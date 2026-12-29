@@ -411,6 +411,7 @@ int contract_9d06887de31459af8071(type_6efabc41b466e048& self);
 //@ antt pollable_fd_initialized(self) -> bool
 //@ requires true
 //@ ensures pollable_fd_initialized(self)
+//@ ensures self.events == epoll_events_guessed
 //@ throws true
 //@ modifies self
 void contract_b111c4bffb88f826cbf3(type_9136dacaa8a05c54& self, int epoll_events_guessed);

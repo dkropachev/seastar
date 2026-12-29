@@ -172,6 +172,7 @@ bool contract_5322649e085d18e4651d(const type_8d4ec44ee51163e5& self, type_f0185
 //@ requires temporary_buffer_bounds_valid(self)
 //@ requires temporary_buffer_offset_in_range(self, pos)
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_trimmed(self, pos)
+//@ ensures self._size == pos
 //@ throws false
 //@ modifies self
 void contract_55045e5cfeb558681030(type_8d4ec44ee51163e5& self, type_1ccd4ff48d738a8a pos) noexcept;
