@@ -214,7 +214,8 @@ jobs:
             def stable: map(del(.backend.layout_sha256)) | sort_by(.profile,.specification.target_id);
             ([.[] | (.projections // [.])[] | .binding] | stable) ==
             ($verify[0].production_projections | map(.source.binding) | stable)
-          ' "$GATE_OUTPUT"/projections/*.json "$GATE_OUTPUT"/projections/http/*.json "$GATE_OUTPUT"/projections/counter/*.json
+          ' "$GATE_OUTPUT"/projections/*.json "$GATE_OUTPUT"/projections/http/*.json "$GATE_OUTPUT"/projections/counter/*.json \
+            "$GATE_OUTPUT"/projections/boolean/*.json
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             test "$verify_exit" = 0
             test "$matrix_exit" = 0

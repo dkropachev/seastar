@@ -1,0 +1,5 @@
+{
+  "target_id": "clang:64eb431197a44e57282d9d73b07b19bfe4ba6ff1062328e344347d640f4e4438",
+  "constant": true,
+  "translation_unit": "src/net/posix-stack.cc"
+}

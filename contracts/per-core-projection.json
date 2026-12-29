@@ -1,0 +1,9 @@
+{
+  "methods": [
+    {
+      "target_id": "clang:780b6be7d92c23819b988653b71da6ffbde33375680dd804418c3050059f2b88",
+      "field": "_reuseport"
+    }
+  ],
+  "translation_unit": "src/net/posix-stack.cc"
+}
