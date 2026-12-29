@@ -290,6 +290,11 @@ def single_read($id; $area):
 def bool_implementations:
   . as $run |
   [
+    {id:"clang:ba90fbd542d20da5f1205d109c72e8536ae8f8b0e824a1a7382a265e7f46fda4",
+     symbol:"_ZNK7seastar3tls25tls_connected_socket_impl9sink_impl17can_batch_flushesEv",
+     name:"seastar::tls::tls_connected_socket_impl::sink_impl::can_batch_flushes", code:"b001c3", value:true,
+     guard:"on_reactor_shard", sha:"a475a5e2865f39e5d13da4b41189a3996297b9434b84d43edc39a6b58e20314f",
+     file:"src/net/tls-impl.hh", unit:"src/net/tls-impl.cc"},
     {id:"clang:ecbd292c78f3e6592eb856f62f25217b2aecb5936c11e8001375be0c8ca7fe44",
      symbol:"_ZNK7seastar8io_queue13dispatch_root15is_dispatchableEv",
      name:"seastar::io_queue::dispatch_root::is_dispatchable", code:"31c0c3", value:false,
@@ -322,9 +327,18 @@ def bool_implementations:
       and $b.backend.body == {symbol:$rule.symbol, code:$rule.code, calls:{}}
       and $b.backend.projection.symbol == $rule.symbol
       and ($b.backend.linked_image.locations | map(.symbol) == [$rule.symbol])
-      and any($run.production_projections[]; .source.binding.profile == $p
+      and $b.specification.guard == $rule.guard
+      and (if $rule.guard then
+        $b.spec_sha256 == $rule.sha
+        and any($b.premises[]; startswith("The caller must establish on_reactor_shard(self)."))
+        and any($run.production_projections[]; .source.binding.profile == $p
+          and .source.kind == "empty-function-projection"
+          and .source.binding.backend.linked_image.sha256 == $b.backend.linked_image.sha256)
+      else
+        any($run.production_projections[]; .source.binding.profile == $p
           and .source.binding.source == "src/http/httpd.cc"
           and .source.binding.backend.linked_image.sha256 == $b.backend.linked_image.sha256)
+      end)
       and (if $literal then
         .source.kind == "constant-return-projection" and $b.specification.constant == $rule.value
         and $b.backend.projection.value == $rule.value and .backend.scope == "generated-constant-projection"
@@ -606,15 +620,64 @@ def argument_production:
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))))));
 
+def address_sha: "c7a6a3725dc20b42aec047264b42f1826e5d913dd532692292a7bce3e3902c9a";
+def address_production:
+  . as $run |
+  [
+    "clang:a8280ee8a407d6787fd14f12982b19351ad93f73485f6144767d60442630b13c",
+    "clang:1bd78c5f1d9e41f94568b3e757a0a01ccd62a4b8c35c0ca0747b31621e2d55fb",
+    "clang:f528799f19125cde087bbddec32c236d2a9cbedfc8a173cae90d3051afdf3597",
+    "clang:a8caf968aa42ce6d5b0991f9bc983eac4baecf160d30c991b31804b96b269b8e"
+  ] as $ids |
+  [.production_projections[] | select(.source.binding.spec_sha256 == address_sha)] |
+  group_by(.source.binding.profile) |
+  map(.[0].source.binding.profile) == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  and all(.[];
+    .[0].source.binding.profile as $p |
+    ($run.subsystem_coverage[$p].net |
+      .verdict_counts.conditional >= 7 and .scoped_checks.preservation >= 7)
+    and (map(.source.binding.specification.target_id) == $ids)
+    and (map(.scalar_index) == [0,1,2,3])
+    and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 4 and all(.[]; sha)))
+    and (map(.backend.evidence_sha256) | unique | length == 1)
+    and (map(.source.binding.backend.access.offset) == [280,284,288,2632])
+    and (map(.source.binding.backend.body.code) == ["8b8718010000c3","8b871c010000c3","8b8720010000c3","488b87480a0000c3"])
+    and (map(.source.binding.specification.field) == ["_host_address","_gw_address","_netmask","_packet_filter"])
+    and (map(.source.binding.name) == (["host_address","gw_address","netmask_address","packet_filter"] | map("seastar::net::ipv4::" + .)))
+    and (map(.source.binding.backend.body.symbol) as $symbols |
+      all(.[]; (.source.binding.backend.linked_image.locations | map(.symbol)) == $symbols))
+    and all(.[];
+      .source.binding as $b | $b.backend as $e | (.scalar_index == 3) as $pointer |
+      .source.kind == "scalar-field-projection" and .source.symbol_outcome == "conditional"
+      and .source.whole_project_complete == false and $b.source == "src/net/ip.cc" and $b.translation_unit == $b.source
+      and $b.specification.guard == "on_reactor_shard"
+      and any($b.premises[]; startswith("The caller must establish on_reactor_shard(self)."))
+      and $b.specification.value_type == (if $pointer then "seastar::net::ip_packet_filter *" else "seastar::net::ipv4_address" end)
+      and $e.projection.value_type == $b.specification.value_type and $e.projection.name == $b.specification.field
+      and $e.projection.receiver == "seastar::net::ipv4" and $e.projection.write == false
+      and $e.projection.symbol == $e.body.symbol and $e.body.calls == {}
+      and $e.projection.bits == $e.access.bits and $e.access.bits == (if $pointer then 64 else 32 end)
+      and all($e.linked_image.sha256,$e.object_sha256,$e.llvm_sha256,$b.preprocessed_sha256; sha)
+      and any($run.production_projections[]; .source.binding.profile == $p and .source.kind == "empty-function-projection"
+          and .source.binding.backend.linked_image.sha256 == $e.linked_image.sha256)
+      and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
+      and .source.antt_receipt.dual_kernel.shown_theorems == ["scalar.read"]
+      and .bridge.dual_kernel.shown_theorems == ["scalar_bridge.read"]
+      and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 156 and .scoped_obligations.by_kind.preservation >= 156
+  and .warm_cache_hits >= 176 and .scoped_obligations.by_kind.preservation >= 176
   and http_production and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and bool_implementations and json_production and rpc_production and pointer_production
-  and argument_production
+  and argument_production and address_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -854,6 +917,12 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.spec_sha256 == address_sha)
+    | .source.binding.backend.projection.value_type) = "other::ipv4_address"),
+  ((.production_projections[] | select(.source.binding.specification.field == "_packet_filter")
+    | .source.binding.backend.access.offset) += 8),
+  ((.production_projections[] | select(.source.binding.source == "src/net/tls-impl.hh")
+    | .source.binding.specification.guard) = null),
   ((.production_projections[] | select(.source.kind == "empty-function-projection")
     | .source.binding.backend.projection.parameters[0].name) = "other"),
   ((.production_projections[] | select(.source.kind == "empty-function-projection")
