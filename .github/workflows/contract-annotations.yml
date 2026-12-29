@@ -92,6 +92,7 @@ jobs:
         run: |
           set -euo pipefail
           work=$(mktemp -d)
+          echo "PROJECTION_BUILD=$work" >> "$GITHUB_ENV"
           mkdir -p "$GATE_OUTPUT/projections"
           curl --fail --location --retry 3 --max-time 180 \
             https://github.com/c-ares/c-ares/releases/download/v1.32.3/c-ares-1.32.3.tar.gz \
@@ -110,16 +111,41 @@ jobs:
             --arg source "$(sha256sum source/src/websocket/parser.cc | cut -d' ' -f1)" \
             --arg sidecar "$(sha256sum source/src/websocket/parser.cc.contracts.hpp | cut -d' ' -f1)" \
             -f source/contracts/ci/check-projections.jq "$GATE_OUTPUT"/projections/*.json
+      - name: Fetch locked Rattle dependencies in an isolated workspace
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d)
+          echo "BAZEL_ROOT=$scratch" >> "$GITHUB_ENV"
+          lock="$PWD/toolkit/rust/crates/contracts-verify/rattle/MODULE.bazel.lock"
+          # No checkout, build products or proof directories in this container.
+          mkdir -p "$scratch/cache/repos/v1"
+          timeout --kill-after=30s 1200s docker run --rm \
+            --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            -v "$lock:/lock:ro" -v "$scratch/cache/repos/v1:/downloads:rw" \
+            -e HOME=/tmp "$CONTRACT_IMAGE" bash -euo pipefail -c '
+              cd "$(mktemp -d)"
+              printf "%s\n" "bazel_dep(name = \"rattle\")" "local_path_override(module_name = \"rattle\", path = \"/opt/rattle/rattle\")" > MODULE.bazel
+              cp /lock MODULE.bazel.lock
+              printf "%s\n" "load(\"@rattle//bazel:rules.bzl\", \"rattle_binary\")" "rattle_binary(name = \"checked\", deps = [\"@rattle//library/std\"], tags = [\"no-cache\"], o3 = False, whole_program = False, fallback = False)" > BUILD.bazel
+              mkdir src proofs specs
+              touch src/main.rt proofs/Lib.antt specs/Lib.antt
+              bazel --batch --ignore_all_rc_files --output_user_root=/tmp/prime --host_jvm_args=-Xmx1g \
+                fetch --lockfile_mode=error --define=checked=off --repository_cache=/downloads //:checked
+            '
       - name: Collect source and executable verdicts independently
         run: |
           set -euo pipefail
-          mkdir -p "$GATE_OUTPUT/full-verify" "$GATE_OUTPUT/m2-matrix"
+          mkdir -p "$GATE_OUTPUT/full-verify/backend/scratch" "$GATE_OUTPUT/m2-matrix"
+          jq -n --arg backend /out-verify/backend --arg build /build \
+            -f source/contracts/ci/projection-plan.jq > "$GATE_OUTPUT/full-verify/plan.json"
           SEASTAR_REV=$(git -C source rev-parse HEAD)
-          timeout --kill-after=30s 3600s docker run --rm --network none \
+          timeout --kill-after=30s 7200s docker run --rm --network none \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/source:/source:ro" \
             -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
             -v "$PWD/$GATE_OUTPUT/full-verify:/out-verify:rw" \
+            -v "$PROJECTION_BUILD:/build:ro" \
+            -v "$BAZEL_ROOT:/out-verify/backend/scratch:rw" \
             -v "$PWD/$GATE_OUTPUT/m2-matrix:/out-matrix:rw" \
             -e SEASTAR_REV="$SEASTAR_REV" \
             -e HOME=/out-verify \
@@ -130,6 +156,7 @@ jobs:
               verify_exit=0
               matrix_exit=0
               contracts --root /source --container never seastar verify \
+                --projection-plan /out-verify/plan.json \
                 --output /out-verify --workers 4 --source-revision "$SEASTAR_REV" --json \
                 > /out-verify/verify-summary.json || verify_exit=$?
               printf "%s\n" "$verify_exit" > /out-verify/exit-code
@@ -143,6 +170,13 @@ jobs:
           if [[ "$verify_exit" != 0 || "$matrix_exit" != 0 ]]; then
             echo "::warning::Whole-library verification is incomplete. See both coverage reports."
           fi
+          jq -e -s --slurpfile verify "$GATE_OUTPUT/full-verify/verify-summary.json" '
+            # Clang embeds process-specific AST addresses in its layout dump.
+            # Compare the extracted layout and every other binding field.
+            def stable: map(del(.backend.layout_sha256)) | sort_by(.profile);
+            (map(.binding) | stable) ==
+            ($verify[0].production_projections | map(.source.binding) | stable)
+          ' "$GATE_OUTPUT"/projections/*.json
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             test "$verify_exit" = 0
             test "$matrix_exit" = 0

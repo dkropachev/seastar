@@ -12,7 +12,7 @@ def projection:
     and (.backend.linked_image.locations | length == 1)
     and .backend.projection.symbol == .backend.linked_image.locations[0].symbol
     and .backend.linked_image.locations[0].size == 25
-    and all(.database_sha256,.dependencies_sha256,.backend.llvm_sha256,
+    and all(.database_sha256,.dependencies_sha256,.backend.llvm_sha256,.backend.layout_sha256,
             .backend.object_sha256,.backend.linked_image.sha256; digest))
   and (.antt_receipt | .verdict == "passed" and .allow_axioms_used == false
     and .allow_holes_used == false and .dual_kernel.terminal_passed == true
