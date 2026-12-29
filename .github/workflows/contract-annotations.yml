@@ -216,7 +216,7 @@ jobs:
             ($verify[0].production_projections | map(.source.binding) | stable)
           ' "$GATE_OUTPUT"/projections/*.json "$GATE_OUTPUT"/projections/http/*.json "$GATE_OUTPUT"/projections/counter/*.json \
             "$GATE_OUTPUT"/projections/boolean/*.json "$GATE_OUTPUT"/projections/rpc/*.json \
-            "$GATE_OUTPUT"/projections/util/*.json "$GATE_OUTPUT"/projections/pointers/*.json "$GATE_OUTPUT"/projections/arguments/*.json "$GATE_OUTPUT"/projections/net/*.json
+            "$GATE_OUTPUT"/projections/util/*.json "$GATE_OUTPUT"/projections/pointers/*.json "$GATE_OUTPUT"/projections/arguments/*.json "$GATE_OUTPUT"/projections/net/*.json "$GATE_OUTPUT"/projections/references/*.json
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             test "$verify_exit" = 0
             test "$matrix_exit" = 0
