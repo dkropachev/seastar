@@ -6,7 +6,7 @@ work=$(realpath "$2")
 output=$(realpath "$3")
 jobs=${JOBS:-4}
 cd "$work"
-mkdir -p "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util"
+mkdir -p "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline"
 
 # Use the release in cooking_recipe.cmake. The system version in the
 # current toolchain image is outside the project's accepted range.
@@ -71,5 +71,18 @@ for std in 23 26; do
                 --spec "$source_dir/contracts/$implementation-projection.json" \
                 > "$output/rpc/$profile-$implementation.json"
         done
+        # The inline result covers two instructions at one source call.
+        # It stays outside the whole-symbol production plan.
+        contracts --root "$source_dir" --container never projection \
+            --profile "$profile" --database "$build/compile_commands.json" \
+            --image "$build/tests/unit/rpc_test" \
+            --spec "$source_dir/contracts/stream-inline.json" \
+            > "$output/inline/$profile.json"
+        jq -e --arg profile "$profile" \
+            --slurpfile rule "$source_dir/contracts/stream-inline.json" \
+            --slurpfile rpc "$output/rpc/$profile-features.json" \
+            --arg source "$(sha256sum "$source_dir/include/seastar/rpc/rpc.hh" | cut -d' ' -f1)" \
+            --arg sidecar "$(sha256sum "$source_dir/include/seastar/rpc/rpc.hh.contracts.hpp" | cut -d' ' -f1)" \
+            -f "$source_dir/contracts/ci/check-inline.jq" "$output/inline/$profile.json"
     done
 done
