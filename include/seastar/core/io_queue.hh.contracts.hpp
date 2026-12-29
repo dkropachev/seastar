@@ -115,6 +115,7 @@ type_823d8a5e633d1df6 contract_0187d2e403a780f7be31(const type_d6be7c58298dc523&
 //@ requires io_queue_budget_valid(self)
 //@ requires io_queue_starvation_216(self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
+//@ ensures result == self._physical_block_size
 //@ throws false
 //@ modifies nothing
 type_887d57768957f86a contract_04a7fe8163fb7e131f4e(const type_54b34762911e343c& self) noexcept;

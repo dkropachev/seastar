@@ -521,6 +521,7 @@ bool contract_6a329a7912b5c09aa230(const type_57910c79e5b3259f& self);
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ ensures result == self._should_skip_when_empty
 //@ throws true
 //@ modifies nothing
 type_15292e6db8a11491 contract_6ef7a4194c7055849aa4(const type_60ad38753782b1dc& self);
@@ -622,6 +623,7 @@ type_668dafae8cfaec85 contract_79af1d5ee8740e7b7a71(const type_57910c79e5b3259f&
 //@ status ready
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self)
+//@ ensures self._info.should_skip_when_empty == skip
 //@ throws false
 //@ modifies self
 void contract_7fcc4a0279884c833de1(type_57910c79e5b3259f& self, type_15292e6db8a11491 skip) noexcept;
@@ -753,6 +755,7 @@ type_985ccee9f848aaa0 contract_a6d0883ab52d6fc369dc(type_62972adf933c997d& self)
 //@ antt oom_allocation_boundary_218() -> bool
 //@ requires oom_allocation_boundary_218()
 //@ ensures metric_registry_consistent(self)
+//@ ensures self._should_skip_when_empty == should_skip_when_empty
 //@ throws true
 //@ modifies self
 void contract_af1e1bcba1c6dc3c7ae4(type_60ad38753782b1dc& self, type_69601739b9856024 labels, type_15292e6db8a11491 should_skip_when_empty);

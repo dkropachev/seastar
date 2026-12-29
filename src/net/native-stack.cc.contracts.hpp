@@ -207,6 +207,7 @@ void contract_2af35a510152752fde02(const type_ed59e31dcd41a788& self);
 //@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ ensures native_stack_socket_consistent(self, result)
+//@ ensures result == 0
 //@ throws true
 //@ modifies nothing
 type_b30614e938007035 contract_3bdcd9dd75edcdfb8f44(const type_202e197e62416b12& self);
@@ -410,6 +411,7 @@ void contract_75b5d36410ce56e927ab(type_5a97e0d28bfa6b19 opts);
 //@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ ensures native_stack_socket_consistent(self, result)
+//@ ensures !result
 //@ throws true
 //@ modifies nothing
 bool contract_7a0d7c2e2434381518d8(const type_202e197e62416b12& self);
@@ -421,6 +423,7 @@ bool contract_7a0d7c2e2434381518d8(const type_202e197e62416b12& self);
 //@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ ensures native_stack_socket_consistent(self, result)
+//@ ensures !result
 //@ throws true
 //@ modifies nothing
 bool contract_7ddc13a5829a20b5ad57(const type_202e197e62416b12& self);
@@ -454,6 +457,7 @@ bool contract_92c9974aef9188f89598(type_7ed3d92f5ce24cb3& self);
 //@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ ensures native_stack_socket_consistent(self, result)
+//@ ensures result
 //@ throws true
 //@ modifies nothing
 bool contract_94afbd2b7637cf3049a5(const type_202e197e62416b12& self);
@@ -544,6 +548,7 @@ void contract_c451e8fa6169e33420d1(const type_eb8aba54162d3e4f& self);
 //@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ ensures native_stack_socket_consistent(self, result)
+//@ ensures !result
 //@ throws true
 //@ modifies nothing
 bool contract_ca36c7fdaea283e584fc(const type_202e197e62416b12& self);

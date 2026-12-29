@@ -208,10 +208,10 @@ type_a4e95ea3bc11ba80 contract_568055024ffa3f44aa60(int fd, type_433ad827b46c52d
 //@ target seastar::internal::io_request::is_write() const
 //@ bind {"canonical_signature": "bool () const", "id": "clang:5d9123d17bbe330e0972a9a75d38787f5c5fe48207df1515a9ded2c742b5d1f2", "owner": {"column": 10, "file": "include/seastar/core/internal/io_request.hh", "line": 307, "offset": 8232}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f399a49c4f6ec7f1328c9253915105ef53488f9fafcd8a71fdb91cae71b9ca0f", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++23-dev": {"dependency_fingerprint": "5eafb04d8846f787544a50b4e22c6f784da24d8b2112add392a8caea56d9f385", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++23-release": {"dependency_fingerprint": "68281b4bf22d37646a10b02a308939185af75b651acce5ef719375a8b0dc1eef", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++26-debug": {"dependency_fingerprint": "309096b563084bbe166c6912535a1839df827f398bc39451fcfc16d415d54da5", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++26-dev": {"dependency_fingerprint": "a0fbd32f3c05e4f2bfaa4d83cc82646a5d3cdb0e71f2eab21f1e29060464560f", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++26-release": {"dependency_fingerprint": "b142f7131ffadc357f8756d0a8db30e35bb86286c5aac940dba5beea6262df79", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt io_request_payload_consistent(self, result) -> bool
-//@ requires io_request_descriptor_valid(self)
-//@ ensures io_request_descriptor_valid(self) && io_request_payload_consistent(self, result)
-//@ throws true
+//@ pure
+//@ requires true
+//@ ensures result == (self._read.op == 2 || self._read.op == 3 || self._read.op == 7 || self._read.op == 8)
+//@ throws false
 //@ modifies nothing
 bool contract_5d9123d17bbe330e0972(const type_1e63f70713a83093& self);
 
@@ -279,10 +279,10 @@ type_9bf5a24e4aa77998 contract_89aac689252fb6f018cc(const type_1e63f70713a83093&
 //@ target seastar::internal::io_request::is_read() const
 //@ bind {"canonical_signature": "bool () const", "id": "clang:8b35fbdf388ca352a8e6c88add94f5b149a55d62bb404086d9bc53aaaab88f07", "owner": {"column": 10, "file": "include/seastar/core/internal/io_request.hh", "line": 295, "offset": 7968}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f399a49c4f6ec7f1328c9253915105ef53488f9fafcd8a71fdb91cae71b9ca0f", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++23-dev": {"dependency_fingerprint": "5eafb04d8846f787544a50b4e22c6f784da24d8b2112add392a8caea56d9f385", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++23-release": {"dependency_fingerprint": "68281b4bf22d37646a10b02a308939185af75b651acce5ef719375a8b0dc1eef", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++26-debug": {"dependency_fingerprint": "309096b563084bbe166c6912535a1839df827f398bc39451fcfc16d415d54da5", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++26-dev": {"dependency_fingerprint": "a0fbd32f3c05e4f2bfaa4d83cc82646a5d3cdb0e71f2eab21f1e29060464560f", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}, "c++26-release": {"dependency_fingerprint": "b142f7131ffadc357f8756d0a8db30e35bb86286c5aac940dba5beea6262df79", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "55c35d20594c0c9eb7bfafcbbec9541ed2e96631374bc345737910a244accf02"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt io_request_payload_consistent(self, result) -> bool
-//@ requires io_request_descriptor_valid(self)
-//@ ensures io_request_descriptor_valid(self) && io_request_payload_consistent(self, result)
-//@ throws true
+//@ pure
+//@ requires true
+//@ ensures result == (self._read.op == 0 || self._read.op == 1 || self._read.op == 5 || self._read.op == 6)
+//@ throws false
 //@ modifies nothing
 bool contract_8b35fbdf388ca352a8e6(const type_1e63f70713a83093& self);
 
