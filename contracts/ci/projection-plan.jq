@@ -20,7 +20,8 @@
       "reactor_backend", "registration_task", "semaphore_aborted",
       "semaphore_timed_out", "sleep_aborted", "timed_out_error"
      ][] | ["pointers/" + ., "rpc"])) as [$spec,$test] |
-    ("c++23-dev", "c++23-release", "c++26-dev", "c++26-release") as $profile |
+    ("c++23-dev", "c++23-release", "c++26-dev", "c++26-release",
+      (if ($spec | startswith("arguments/")) then "c++23-debug","c++26-debug" else empty end)) as $profile |
     {
       profile: $profile,
       spec: ("contracts/" + $spec + ".json"),

@@ -31,11 +31,22 @@ for std in 23 26; do
             -Dc-ares_LIBRARY="$work/cares/lib/libcares.a"
         ninja -C "$build" -j"$jobs" gen/src/proto/metrics2.pb.h \
             gen/include/seastar/http/{request_parser,response_parser,chunk_parsers}.hh
+        targets=(test_unit_abort_source)
+        if [[ $mode != Debug ]]; then
+            targets+=(test_unit_websocket test_unit_futures test_unit_httpd test_unit_rpc)
+        fi
+        cmake --build "$build" --parallel "$jobs" --target "${targets[@]}"
+        ctest --test-dir "$build" --no-tests=error --output-on-failure -R '^Seastar[.]unit[.]abort_source$'
+        for rule in "$source_dir"/contracts/arguments/*.json; do
+            contracts --root "$source_dir" --container never projection \
+                --profile "$profile" --database "$build/compile_commands.json" \
+                --image "$build/tests/unit/abort_source_test" --spec "$rule" \
+                > "$output/arguments/$profile-$(basename "$rule")"
+        done
         if [[ $mode == Debug ]]; then
             continue
         fi
-        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket test_unit_abort_source test_unit_futures test_unit_httpd test_unit_rpc
-        for test in websocket abort_source httpd; do
+        for test in websocket httpd; do
             ctest --test-dir "$build" --no-tests=error --output-on-failure -R "^Seastar[.]unit[.]${test}$"
         done
         "$build/tests/unit/rpc_test" -- -c 2
@@ -82,12 +93,6 @@ for std in 23 26; do
                 --profile "$profile" --database "$build/compile_commands.json" \
                 --image "$build/tests/unit/abort_source_test" --spec "$rule" \
                 > "$output/invariants/$profile-$(basename "$rule")"
-        done
-        for rule in "$source_dir"/contracts/arguments/*.json; do
-            contracts --root "$source_dir" --container never projection \
-                --profile "$profile" --database "$build/compile_commands.json" \
-                --image "$build/tests/unit/abort_source_test" --spec "$rule" \
-                > "$output/arguments/$profile-$(basename "$rule")"
         done
         for rule in "$source_dir"/contracts/pointers/*.json; do
             contracts --root "$source_dir" --container never projection \
