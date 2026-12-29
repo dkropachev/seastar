@@ -8,6 +8,7 @@
      ["dispatchable-projection","httpd"], ["batch-flush-projection","httpd"], ["per-core-projection","httpd"],
      ["json-projection","httpd"], ["queue-projection","rpc"], ["dispose-projection","rpc"],
      ["features-projection","rpc"],
+     ["references/const-query","httpd"], ["references/query","httpd"],
      ["address-projections","abort_source"], ["tls-flush-projection","abort_source"],
      (["empty_destroy", "empty_move", "task_histogram_add_task", "trivial_direct_destroy"][]
        | ["arguments/" + ., "abort_source"]),

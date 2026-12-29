@@ -232,6 +232,53 @@ def http_production:
           .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+# These overloads have identical instructions. Bind each reference to
+# its parameter type, target ID and full symbol in the HTTP executable.
+def query_references:
+  . as $run |
+  [
+    {id:"clang:a40f9f81711116ee37b685efabf57876f58bcb47d7fe727a2ff8ac77e1b65ca8",
+     sha:"9caa5925adf9cdab9a570e99d4b1e888a2f8d79505c762700d43349a1fde352a",
+     arg:"const seastar::http::request &",
+     symbol:"_ZN7seastar4http8internal27deprecated_query_parametersERKNS0_7requestE"},
+    {id:"clang:535bfa3d88ee7cdd664a9d8e0beeaa99d8a5a5b6e5c8f9deea47c29c6e1a478a",
+     sha:"2ba2859e3de6046c174e7011debd498582827275d28fd868656daca4cc34aa68",
+     arg:"seastar::http::request &",
+     symbol:"_ZN7seastar4http8internal27deprecated_query_parametersERNS0_7requestE"}
+  ] | all(.[];
+    . as $rule |
+    [$run.production_projections[] | select(.source.binding.specification.target_id == $rule.id)] |
+    (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+    and all(.[];
+      .source.binding as $b | $b.backend as $e |
+      ($run.subsystem_coverage[$b.profile].http |
+        .verdict_counts.conditional >= 15 and .scoped_checks.preservation >= 15)
+      and .source.kind == "reference-projection" and .source.symbol_outcome == "conditional"
+      and .source.whole_project_complete == false
+      and $b.name == "seastar::http::internal::deprecated_query_parameters"
+      and $b.source == "src/http/request.cc" and $b.translation_unit == $b.source
+      and $b.spec_sha256 == $rule.sha
+      and $b.specification == {target_id:$rule.id, reference:"query_parameters", parameter:"r"}
+      and $e.projection.parameter == {name:"r",ty:$rule.arg}
+      and $e.projection.receiver == "seastar::http::request" and $e.projection.name == "query_parameters"
+      and $e.projection.symbol == $rule.symbol and $e.projection.inline == false
+      and $e.address == {offset:400,size:56,align:8}
+      and $e.body == {symbol:$rule.symbol, code:"488d8790010000c3",calls:{}}
+      and ($e.linked_image.locations | length == 1 and .[0].symbol == $rule.symbol and .[0].size == 8)
+      and all($e.linked_image.sha256,$e.object_sha256,$e.llvm_sha256,$b.preprocessed_sha256; sha)
+      and any($run.production_projections[]; .source.binding.profile == $b.profile
+        and .source.binding.source == "src/http/httpd.cc"
+        and .source.binding.backend.linked_image.sha256 == $e.linked_image.sha256)
+      and any($b.premises[]; contains("reference identity"))
+      and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
+      and .source.antt_receipt.dual_kernel.shown_theorems == ["reference_source.field"]
+      and .bridge.dual_kernel.shown_theorems == ["reference_bridge.address"]
+      and (.backend | .scope == "generated-reference-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
 def counter_id: "clang:c1cb90cc920cbe5d91338f6e55c9a30fc94c842fb3a87048086b927769637097";
 def util_size_id: "clang:aeb1caa2cc52ca6749dae3f0f0faaf6b31dd2c4d4afcbafd6f17edec35942f31";
 def single_read($id; $area):
@@ -674,8 +721,8 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 176 and .scoped_obligations.by_kind.preservation >= 176
-  and http_production and single_read(counter_id; "core") and single_read(util_size_id; "util")
+  and .warm_cache_hits >= 184 and .scoped_obligations.by_kind.preservation >= 184
+  and http_production and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and bool_implementations and json_production and rpc_production and pointer_production
   and argument_production and address_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
@@ -917,6 +964,12 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.specification.reference == "query_parameters")
+    | .source.binding.backend.projection.parameter.ty) = "seastar::http::request &"),
+  ((.production_projections[] | select(.source.binding.specification.reference == "query_parameters")
+    | .source.binding.backend.address.offset) += 8),
+  ((.production_projections[] | select(.source.binding.specification.reference == "query_parameters")
+    | .source.binding.backend.body.symbol) = "_ZN7seastar4http8internal27deprecated_query_parametersERKNS0_7requestE"),
   ((.production_projections[] | select(.source.binding.spec_sha256 == address_sha)
     | .source.binding.backend.projection.value_type) = "other::ipv4_address"),
   ((.production_projections[] | select(.source.binding.specification.field == "_packet_filter")
