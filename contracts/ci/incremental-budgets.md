@@ -14,7 +14,12 @@ scopes vary, so the 9,069 ready blocks do not each appear six times. The
 previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
-Both passes currently report 53,736 misses and zero hits. Their verdicts
+The warm pass reuses all 342 scoped checks. These include 174 member
+equations, 84 ownership checks, 42 finalizer checks, 30 gate methods and
+12 declaration checks. The 24 progress claims overlap these targets.
+The warm timer measures replay after the compiler and kernel probes.
+
+Both passes currently report 53,736 full-contract misses and zero hits. Their verdicts
 agree, but the gate fails. The warm pass must meet the 85% minimum configured
 in `contracts.toml`. The 25% cap on reverified targets applies to a separate
 changed-input experiment. Inspect `.gate_report.budget.checks` for measured

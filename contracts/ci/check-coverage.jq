@@ -19,7 +19,23 @@ def source:
   and (.gate_method_reports | keys == profiles and all(to_entries[];
        .key == .value.evidence.profile and (.value | .status == "conditional"
        and .executable_outcome == "unproved" and .whole_project_complete == false
-       and (.evidence.targets | map(.target_id) | unique | length == 5) and (.antt_receipt | kernel))))
+       and (.evidence.targets | map(.target_id) | unique | length == 5)
+       and (.evidence.ownership | map(.target_id) | unique | length == 14)
+       and .evidence.conditional_drain.report.passed == true
+       and .evidence.finalizer.report.passed == true
+       and (.evidence.finalizer.targets | map(.target_id) | unique | length == 7)
+       and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 31))))
+  and (.member_reports | keys == profiles and all(to_entries[];
+       .key == .value.evidence.profile and .value.status == "conditional"
+       and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == 29)
+       and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
+       and (.value.evidence.targets | (map(.target_id) | unique | length == 29)
+            and (map(.member.Cleanup.callee // empty) | sort == ["clear","close"])
+       )))
+  and (.scoped_obligations == {
+       checked_targets:342, reused_targets:342, missing_targets:53394,
+       by_kind:{declaration:12, exit:42, "member-equation":174, ownership:84,
+         progress:24, "source-safety":30}})
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and .value.deleted_call == "rejected" and .value.executable_outcome == "unproved"))
@@ -55,6 +71,16 @@ def alignment:
   and .evidence.linked_image.sha256 == .pilot_receipt.stage3_x86_64.executable_inspection.sha256
   and (.evidence.linked_image.locations | map(.symbol)) == (.evidence.functions | map(.symbol))
   and (.evidence.functions | length == 2) and (.antt_receipt | kernel);
+def observation:
+  . as $cell | .gate_observation |
+  .outcome == "conditional" and .executable_outcome == "unproved"
+  and (.proof.antt_receipt | kernel and .dual_kernel.axioms_none_count == 33
+       and (.dual_kernel.shown_theorems | contains(["gate_methods.observe_open","gate_methods.observe_closed"])))
+  and (.proof.evidence.observer | .profile == $cell.profile_id
+       and .pilot_receipt_sha256 == $cell.receipt_sha256
+       and ((.linked_image.sha256 // "") | test("^[0-9a-f]{64}$"))
+       and (.linked_image.locations | map(.symbol)) == (.functions | map(.symbol))
+       and (.functions | length == (if ($cell.profile_id | endswith("-release")) then 1 else 6 end)));
 def matrix:
   common and .schema_version == 3 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
   and (.declared_profiles | sort == profiles) and (.pilot_runs | length == 12)
@@ -63,8 +89,13 @@ def matrix:
   and all(.pilot_runs[]; .is_pie == true and .dual_kernel_passed == true
        and .ten_axis_reverify_valid == true and .executable_outcome == "unproved"
        and .unconditional_proved == false
-       and (if .pilot == "align" then alignment else has("align_return_bits") | not end))
-  and (.matrix_report | .overall_verdict == "incomplete" and .clean_equals_incremental == false
+       and (if .pilot == "align" then alignment and (has("gate_observation") | not)
+            else observation and (has("align_return_bits") | not) end))
+  and (.replayed_receipts | unique | length == 12)
+  and ((.replayed_receipts | sort) == (.pilot_runs | map(.receipt_sha256) | sort))
+  and (.matrix_report | .overall_verdict == "incomplete" and .clean_equals_incremental == true
+       and .incremental_semantic_digest == .clean_semantic_digest
+       and (.clean_semantic_digest | test("^[0-9a-f]{64}$"))
        and .unobserved_profiles == [] and .missing_root_profile_pairs == []
        and .violations == [] and (.evaluated_cells | length == 12));
 if ($verify | length != 1) or ($verify[0] | source | not) then error("unexpected source coverage report")

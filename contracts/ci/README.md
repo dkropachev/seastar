@@ -20,13 +20,16 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     Its 53,736 profile targets remain unproved. The two replay bundles agree.
     Warm proof reuse is zero, below the configured 85% minimum. The report
-    separates the examples, the five gate method checks per profile and
-    the compiler checks for the deleted exception overload. Inspect
+    records 342 scoped results, including ownership, cleanup, declaration
+    and member checks. Inspect `member_reports` and `gate_method_reports`
+    for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
   - `contracts seastar matrix` runs 12 pilots. Each alignment build includes
     a conditional return-value proof for two unsigned 64-bit functions.
     Both symbol bodies must match the reviewed object bytes in the linked
-    image. Loading and independent matrix replay remain incomplete.
+    image. Each gate build checks the observer and any out-of-line helpers.
+    A second pass reloads the pilot receipts and checks the live inputs.
+    Loading and whole-program preservation remain unproved.
 
 Both commands currently exit 1. The workflow retains their exit codes, JSON
 and replay artifacts. On push and pull requests, `check-coverage.jq` checks
