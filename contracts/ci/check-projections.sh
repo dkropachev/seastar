@@ -6,7 +6,7 @@ work=$(realpath "$2")
 output=$(realpath "$3")
 jobs=${JOBS:-4}
 cd "$work"
-mkdir -p "$output/http" "$output/counter" "$output/boolean"
+mkdir -p "$output/http" "$output/counter" "$output/boolean" "$output/rpc"
 
 # Use the release in cooking_recipe.cmake. The system version in the
 # current toolchain image is outside the project's accepted range.
@@ -34,10 +34,11 @@ for std in 23 26; do
         if [[ $mode == Debug ]]; then
             continue
         fi
-        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket test_unit_abort_source test_unit_futures test_unit_httpd
+        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket test_unit_abort_source test_unit_futures test_unit_httpd test_unit_rpc
         for test in websocket abort_source httpd; do
             ctest --test-dir "$build" --no-tests=error --output-on-failure -R "^Seastar[.]unit[.]${test}$"
         done
+        "$build/tests/unit/rpc_test" -- -c 2
         "$build/tests/unit/futures_test" --run_test="*with_timeout*" -- -c 2
         contracts --root "$source_dir" --container never projection \
             --profile "$profile" --database "$build/compile_commands.json" \
@@ -60,6 +61,13 @@ for std in 23 26; do
                 --image "$build/tests/unit/httpd_test" \
                 --spec "$source_dir/contracts/$implementation-projection.json" \
                 > "$output/boolean/$profile-$implementation.json"
+        done
+        for implementation in queue dispose; do
+            contracts --root "$source_dir" --container never projection \
+                --profile "$profile" --database "$build/compile_commands.json" \
+                --image "$build/tests/unit/rpc_test" \
+                --spec "$source_dir/contracts/$implementation-projection.json" \
+                > "$output/rpc/$profile-$implementation.json"
         done
     done
 done
