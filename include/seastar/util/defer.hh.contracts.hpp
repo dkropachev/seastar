@@ -36,6 +36,7 @@ void contract_652c68a68fd5f5877c0a(type_1fd56bcdbac4e491& self);
 //@ antt callback_contract_217(o) -> bool
 //@ requires callback_contract_217(o)
 //@ ensures self_cancelled(self) == old(other_cancelled(o))
+//@ ensures self._cancelled == old(o._cancelled) && o._cancelled == true
 //@ ensures other_cancelled(o)
 //@ throws false
 //@ modifies self

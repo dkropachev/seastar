@@ -431,6 +431,7 @@ void contract_1ddc1c02ff5d3bff830c(type_f85fbb6b2be45d00& self, type_8dac8f17434
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires source_shared_ptr_refcount_consistent(x)
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._b == old(x._b) && x._b == nullptr && self._p == old(x._p) && x._p == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -967,6 +968,7 @@ void contract_860f5ad29e51d700e0dc(type_2a4daa3cf27de6cf& self, type_162f3ecd93d
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires source_shared_ptr_refcount_consistent(x)
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._b == old(x._b) && x._b == nullptr && self._p == old(x._p) && x._p == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -1540,6 +1542,7 @@ void contract_e76a6e99ff715a9c04b7(type_d26a5b4518e36d4d& self, type_8dac8f17434
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires source_shared_ptr_refcount_consistent(x)
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._p == old(x._p) && x._p == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies x

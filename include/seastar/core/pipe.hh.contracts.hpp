@@ -254,6 +254,7 @@ void contract_b7e8008e202a2c9e1e4f(type_9e4c8bd79eff35ae& self, type_3e5c73a3927
 //@ antt pipe_channel_buffer_valid(self) -> bool
 //@ requires source_pipe_channel_buffer_valid(other)
 //@ ensures pipe_channel_buffer_valid(self)
+//@ ensures self._bufp == old(other._bufp) && other._bufp == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies other
@@ -266,6 +267,7 @@ void contract_c04347c15f860f2036a2(type_9e4c8bd79eff35ae& self, type_047dec09759
 //@ antt pipe_channel_buffer_valid(self) -> bool
 //@ requires source_pipe_channel_buffer_valid(other)
 //@ ensures pipe_channel_buffer_valid(self)
+//@ ensures self._bufp == old(other._bufp) && other._bufp == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies other
