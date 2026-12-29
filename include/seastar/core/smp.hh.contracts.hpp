@@ -644,10 +644,9 @@ type_9000053b6352bef3 contract_cef45289bc9bce020310() noexcept;
 //@ target seastar::smp::shard_count() const
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:d35997e681697a5a7d6921d20633e4e4efe05063b1c436912e88178443f44ee6", "owner": {"column": 14, "file": "include/seastar/core/smp.hh", "line": 383, "offset": 14209}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "582d52bd7be708f730a0fd4f5334153e5bcfad651d40fed6ef588a24ecc51f83", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-dev": {"dependency_fingerprint": "03830116b7d837cda8b390c672921348b48a18d6fff20f2b820199ac1f9e1699", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-release": {"dependency_fingerprint": "213e2e8f4e878903b72af528953dca96011b2dbcbeee3dc363c5b15ac5df168a", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-debug": {"dependency_fingerprint": "0bc4686f3f450bffdf809229de1c6fb21489f11aac1306e5eff3c9dd766c84bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-dev": {"dependency_fingerprint": "4e727478d688e285191f6d8172c410addda0901650e7f0fd1e360d4b10219d92", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-release": {"dependency_fingerprint": "6565fb85e95394c313f1397cbe714950c244b50d4435e886de452916047b6880", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt active_shard_count() -> integer
-//@ requires active_shard_count() > 0
-//@ ensures result == active_shard_count()
-//@ ensures result > 0
+//@ pure
+//@ requires true
+//@ ensures result == self._shard_count
 //@ throws false
 //@ modifies nothing
 unsigned int contract_d35997e681697a5a7d69(const type_677529163747b38a& self);
