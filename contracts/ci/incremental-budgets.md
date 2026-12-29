@@ -20,8 +20,8 @@ Plan for more than 4 GiB during toolchain setup. A fresh local build inside
 the verifier produced a child peak of 9,030,804 KiB. A warm Bazel cache
 can hide that cost. The 4 GiB project limit covers the verifier and its
 waited children with the toolchain installed. The first project pass must
-still miss all 53,736 project cache entries and build the four production
-verdicts. Neither library actions nor scoped checks count as project hits.
+still miss all 53,736 project cache entries and build eight verified projects for 44
+conditional verdicts. Neither library actions nor scoped checks count as project hits.
 
 ## Six-profile replay
 
@@ -31,12 +31,14 @@ previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
 With the generated headers and production plan, the warm pass reuses
-2,336 scoped checks and four full conditional proofs. The scoped checks
+2,296 targets with partial evidence and 44 full conditional proofs. The scoped checks
 cover 1,142 member equations, 84 ownership checks, 42 finalizer checks,
 30 gate methods, 12 callback and caller safety checks, 1,020 declaration
 checks and six finite decisions. The 24 progress claims overlap those
 targets. Of the 826 complete source contracts, 816 come from member
-equations, six from decisions and four from the linked getter builds.
+equations, six from decisions and four from the linked WebSocket builds.
+Forty of the member equations also have linked HTTP proofs. Each counts
+once in the target total.
 The timer includes fresh preprocessing and dependency discovery. The
 initial AST and kernel work appears separately in `scoped_preparation_ms`.
 
@@ -46,8 +48,8 @@ directory. Keep that digest independent of the cache. The verifier checks
 the live inputs before reuse. The report distinguishes
 `restored_scoped_targets` from full-proof hits.
 
-The warm pass records four full hits and 53,732
-misses. Both runs agree on four conditional verdicts. The gate still fails.
+The warm pass records 44 full hits and 53,692
+misses. Both runs agree on 44 conditional verdicts. The gate still fails.
 The warm pass must meet the 85% minimum configured
 in `contracts.toml`. The 25% cap on reverified targets applies to a separate
 changed-input experiment. Inspect `.gate_report.budget.checks` for measured

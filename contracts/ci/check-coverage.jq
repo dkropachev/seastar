@@ -163,12 +163,42 @@ def getters:
         and (.flags | contains(["-fsanitize=address","-fsanitize=undefined","-fsanitize=vptr"]))
       else (.linked_image.locations | length == 7) end)));
 def sha: type == "string" and test("^[0-9a-f]{64}$");
+def http_production:
+  . as $run |
+  [.production_projections[] | select(.source.binding.spec_sha256 ==
+      "2e0d26f03ed4776af9f9a2bc2b8bd2bb23ee39869c30752eea7c6b9d6464fd6f")] |
+  group_by(.source.binding.profile) |
+  map(.[0].source.binding.profile) == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  and all(.[];
+    .[0].source.binding.profile as $p |
+    ($run.subsystem_coverage[$p].http |
+      .verdict_counts.conditional >= 10 and .scoped_checks.preservation >= 10)
+    and (map(.scalar_index) == [range(10)])
+    and (map(.source.binding.specification.target_id) | unique | length == 10)
+    and (map(.source.binding.backend.access.offset) == [112,288,144,296,136,304,128,152,336,120])
+    and (map(.backend.evidence_sha256) | unique | length == 1)
+    and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 10 and all(.[]; sha)))
+    and all(.[];
+      .source.kind == "scalar-field-projection" and .source.symbol_outcome == "conditional"
+      and (.source.binding | .source == "src/http/httpd.cc"
+        and .specification.field == .backend.projection.name
+        and all(.backend.linked_image.sha256,.backend.object_sha256,.backend.llvm_sha256,.preprocessed_sha256; sha))
+      and (.source.antt_receipt | kernel and .dual_kernel.shown_theorems == ["scalar.read"]
+        and .dual_kernel.axioms_none_count == 1)
+      and (.bridge | kernel and .dual_kernel.shown_theorems == ["scalar_bridge.read"]
+        and .dual_kernel.axioms_none_count == 1)
+      and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 4 and .scoped_obligations.by_kind.preservation >= 4
+  and .warm_cache_hits >= 44 and .scoped_obligations.by_kind.preservation >= 44
+  and http_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -368,6 +398,11 @@ def altered_source:
   del(.callback_reports["c++26-debug"].antt_receipt.dual_kernel.shown_theorems[0]),
   del(.source_tu_reports["c++23-release"].evidence.probes["src/rpc/rpc.cc"]),
   (.source_tu_reports["c++26-dev"].evidence.deleted_targets[0].owner.line += 1),
+  del(.production_projections[4]),
+  (.production_projections[5].scalar_index = 0),
+  (.production_projections[6].source.binding.backend.access.offset += 8),
+  (.production_projections[7].bridge.dual_kernel.terminal_passed = false),
+  (.production_projections[8].backend.evidence.artifacts.checked = "unbound"),
   del(.production_projections[0]),
   (.production_projections[1].bridge.dual_kernel.axioms_none_count = 1),
   (.production_projections[2].backend.evidence.artifacts.checked = "unbound"),

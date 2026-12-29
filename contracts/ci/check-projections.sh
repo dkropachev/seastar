@@ -35,7 +35,7 @@ for std in 23 26; do
             continue
         fi
         cmake --build "$build" --parallel "$jobs" --target test_unit_websocket test_unit_abort_source test_unit_futures test_unit_httpd
-        for test in websocket abort_source; do
+        for test in websocket abort_source httpd; do
             ctest --test-dir "$build" --no-tests=error --output-on-failure -R "^Seastar[.]unit[.]${test}$"
         done
         "$build/tests/unit/futures_test" --run_test="*with_timeout*" -- -c 2

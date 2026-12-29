@@ -18,8 +18,8 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
-    With the production plan, four of 53,736 profile targets have conditional
-    verdicts. Both bundles agree. Four warm hits remain below the 85% minimum. The report
+    With the production plan, 44 of 53,736 profile targets have conditional
+    verdicts. Both bundles agree. The 44 warm hits remain below the 85% minimum. The report
     records 2,340 targets with evidence, including ownership, cleanup, declaration
     and member checks. For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
@@ -55,7 +55,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     and indistinguishable remote outcomes. These are model checks only.
     They grant no source or executable credit.
   - `contracts/ci/check-projections.sh` generates the HTTP parser and
-    Protobuf headers for all six profiles using CMake. It runs the WebSocket
+    Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP
     and abort source unit tests and the `*with_timeout*` futures tests
     in C++23 and C++26 Dev and Release configurations with the c-ares
     version from the cooking recipe. The manual clock tests exercise
@@ -65,10 +65,14 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     `contracts/opcode-projection.json`. The method reads the four-bit
     opcode when a header exists and returns 255 otherwise. The four
     conditional results apply to these images under the recorded premises.
+    The same command checks ten `http_server` getters in each linked
+    `httpd_test` against `contracts/http-projections.json`. Each getter
+    returns an unsigned 64-bit field or a Boolean. CI checks each symbol,
+    offset, source proof and translation to the shared identity function.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
-    input. All four project proofs also run offline.
+    input. All eight project builds also run offline.
     The verifier repeats the linked checks, proves both branches against the
     generated function and verifies the Rattle build. CI compares the C++
     bindings from both runs and keeps each checked project with the reports.
