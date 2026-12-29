@@ -501,6 +501,25 @@ def callbacks:
     and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 5
       and .dual_kernel.shown_theorems == ["callback.step_0","callback.iteration_0",
         "callback.step_1","callback.iteration_1","callback.reenter"]));
+def direct_read($name;$pre;$clause):
+  any(.[]; .name == $name and .pure_source_contract == true
+      and .caller_precondition == $pre and .equation.clause == $clause
+      and .pure_projection == false);
+def direct_write($name;$field;$pre;$rhs):
+  any(.[]; .name == $name and .pure_source_contract == true
+      and .caller_precondition == $pre and .pure_projection == false
+      and .equation.clause == ("self." + $field + " == " + $rhs)
+      and .equation.fields == [$field] and (.member.Setter.assignments | keys) == [$field]);
+def header_contracts:
+  direct_read("seastar::net::interface::hw_address";"on_reactor_shard(self)";"result == self._hw_address")
+  and direct_write("seastar::net::ipv4_udp::set_queue_size";"_queue_size";"on_reactor_shard(self)";"size")
+  and direct_write("seastar::rpc::logger::set";"_seastar_logger";null;"logger")
+  and direct_write("seastar::http::reply::skip_body";"_skip_body";null;"true");
+def implementation_contracts:
+  direct_read("seastar::reactor::tasks_processed";"on_owner_shard(self)";"result == self._global_tasks_processed")
+  and direct_write("seastar::httpd::http_server::set_content_streaming";"_content_streaming";null;"b")
+  and direct_write("seastar::httpd::http_server::set_request_size_limit";"_request_size_limit";null;"limit")
+  and direct_write("seastar::httpd::http_server::set_content_length_limit";"_content_length_limit";null;"limit");
 def implementations:
   keys == profiles and all(to_entries[];
     .key as $p | .value |
@@ -517,8 +536,8 @@ def implementations:
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | length >= 264
-          and (map(select(.pure_source_contract)) | length >= 44)
+      and (.member_targets | implementation_contracts and length >= 264
+          and (map(select(.pure_source_contract)) | length >= 53)
           and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
               and .member.Getter.Field == "_global_tasks_processed"
               and .equation.clause == "result == self._global_tasks_processed")
@@ -559,8 +578,8 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 476 elif ($p|endswith("-dev")) then 475 else 471 end)
-            and (map(select(.pure_source_contract)) | length >= 155))
+       and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 476 elif ($p|endswith("-dev")) then 475 else 471 end)
+            and (map(select(.pure_source_contract)) | length >= 161))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -584,7 +603,7 @@ def source:
        (.checked_targets | count and . >= 5698 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":4432, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1258,"finite-decision":42})))
+         progress:24, "source-safety":42, "source-contract":1326,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -759,6 +778,12 @@ def altered_source:
   del(.deleted_overload_checks["c++26-debug"].negative_inputs),
   ((.member_reports["c++23-debug"].evidence.targets[] | select(.pure_projection)).pure_projection = false),
   (.subsystem_coverage["c++26-dev"].websocket.scoped_checks["source-contract"] = 0),
+  ((.member_reports["c++23-debug"].evidence.targets[] |
+      select(.name == "seastar::net::ipv4_udp::set_queue_size")).caller_precondition = null),
+  ((.source_tu_reports["c++26-release"].evidence.member_targets[] |
+      select(.target_id == counter_id)).caller_precondition = "true"),
+  ((.member_reports["c++26-dev"].evidence.targets[] |
+      select(.name == "seastar::http::reply::skip_body")).equation.fields = ["other"]),
   (.scoped_obligations.by_kind["source-contract"] = 0),
   (.subsystem_coverage["c++23-dev"].json.scoped_checks["member-equation"] = 0),
   (.member_reports["c++23-debug"].evidence.targets[0].theorem = "other"),
