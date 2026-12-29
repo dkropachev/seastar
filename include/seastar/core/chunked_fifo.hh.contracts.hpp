@@ -157,9 +157,8 @@ void contract_3318f98270d63982be94(type_db493686c52fd80e& self, type_3a93e652d6d
 //@ status ready
 //@ pure
 //@ antt chunked_fifo_chain_valid(self) -> bool
-//@ antt chunked_fifo_order_consistent(self, result) -> bool
 //@ requires chunked_fifo_chain_valid(self)
-//@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
+//@ ensures result == (self._front_chunk == nullptr)
 //@ throws false
 //@ modifies nothing
 bool contract_35242c02d017fc7af27f(const type_908eec9c8cc1fe4c& self) noexcept;
