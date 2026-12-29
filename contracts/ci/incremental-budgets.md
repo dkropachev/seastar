@@ -31,11 +31,11 @@ previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
 With the generated headers and production plan, the warm pass reuses
-2,324 scoped checks and four full conditional proofs. The scoped checks
-cover 1,130 member equations, 84 ownership checks, 42 finalizer checks,
+2,336 scoped checks and four full conditional proofs. The scoped checks
+cover 1,142 member equations, 84 ownership checks, 42 finalizer checks,
 30 gate methods, 12 callback and caller safety checks, 1,020 declaration
 checks and six finite decisions. The 24 progress claims overlap those
-targets. Of the 814 complete source contracts, 804 come from member
+targets. Of the 826 complete source contracts, 816 come from member
 equations, six from decisions and four from the linked getter builds.
 The timer includes fresh preprocessing and dependency discovery. The
 initial AST and kernel work appears separately in `scoped_preparation_ms`.
