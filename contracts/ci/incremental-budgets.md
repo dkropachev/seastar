@@ -14,10 +14,10 @@ scopes vary, so the 9,069 ready blocks do not each appear six times. The
 previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
-The warm pass reuses 1,424 scoped checks. These include 344 member
+The warm pass reuses 1,484 scoped checks. These include 404 member
 equations, 84 ownership checks, 42 finalizer checks, 30 gate methods,
 918 declaration checks and six finite decisions. The 24 progress claims
-overlap those targets. The 264 complete source contracts include 258
+overlap those targets. The 300 complete source contracts include 294
 member equations and six decisions under explicit assumptions.
 The timer includes fresh preprocessing and dependency discovery. The
 initial AST and kernel work appears separately in `scoped_preparation_ms`.

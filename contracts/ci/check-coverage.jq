@@ -178,8 +178,8 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 58 else 57 end)
-            and (map(select(.pure_source_contract)) | length >= 43))
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 68 else 67 end)
+            and (map(select(.pure_source_contract)) | length >= 49))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
                  all(reviewed | to_entries[]; .key as $id | ($seen | has($id)) and (.value == false or $seen[.key] == true)))
@@ -196,10 +196,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 1424 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 1484 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:918, exit:42, "member-equation":344, ownership:84,
-         progress:24, "source-safety":30, "source-contract":264,"finite-decision":6})))
+       and (.by_kind | minimum({declaration:918, exit:42, "member-equation":404, ownership:84,
+         progress:24, "source-safety":30, "source-contract":300,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)

@@ -20,7 +20,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     Its 53,736 profile targets remain unproved. The two replay bundles agree.
     Warm proof reuse is zero, below the configured 85% minimum. The report
-    records 1,424 scoped results, including ownership, cleanup, declaration
+    records 1,484 scoped results, including ownership, cleanup, declaration
     and member checks. For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
@@ -28,7 +28,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    Each profile has 43 complete pure source contracts among its 57 or 58
+    Each profile has 49 complete pure source contracts among its 67 or 68
     member equations, plus the independent opcode decision. A separate
     Clang batch checks 151 explicitly deleted declarations per profile.
     The warm pass repeats preprocessing and dependency discovery.
