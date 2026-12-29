@@ -898,6 +898,7 @@ void contract_4eefd4316972e4e927bd(const type_80718c862a41be8a& self);
 //@ antt io_queue_budget_valid(self) -> bool
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self.ops == old(self.ops) + 1 && self.bytes == old(self.bytes) + len
 //@ throws false
 //@ modifies self
 void contract_501cdbcd08ede723c5c5(type_9a0117734c2f5cd0& self, type_1ccd4ff48d738a8a len) noexcept;

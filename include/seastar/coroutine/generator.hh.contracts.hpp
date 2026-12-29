@@ -522,6 +522,7 @@ void contract_7ee8eb6ecca66d6a474a(type_63115f20b442a6e1& self, type_2ee6c84b65f
 //@ antt returns_promise_buffer_ref(self, result) -> bool
 //@ requires true
 //@ ensures returns_promise_buffer_ref(self, result)
+//@ ensures result == self._buffer
 //@ throws false
 //@ modifies nothing
 type_0d942a7eecabfbd3 contract_85e379b466adc9155217(type_7319c6c059e10861& self) noexcept;

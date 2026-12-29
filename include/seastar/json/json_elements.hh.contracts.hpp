@@ -406,6 +406,7 @@ type_929260ad9b9ea9fe contract_4b6f4df9f27828ba2312(const type_ae80f94fe33ce117&
 //@ antt json_element_value_returned(self, result) -> bool
 //@ requires true
 //@ ensures json_element_value_returned(self, result)
+//@ ensures result == self._value
 //@ throws false
 //@ modifies nothing
 type_1f48c1a6649c43dd contract_52790606f201d4e636b2(const type_6bfeafaa7883b144& self) noexcept;

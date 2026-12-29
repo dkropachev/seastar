@@ -139,6 +139,7 @@ type_ecc458b0327f6e5e contract_50de3200bd72d2787335(type_16415596dc929853& self,
 //@ requires engaged(self)
 //@ ensures engaged(self)
 //@ ensures refers_to_stored_object(self, result)
+//@ ensures result == self._object
 //@ throws false
 //@ modifies nothing
 type_1f48c1a6649c43dd contract_52967486560bd5b7bdb2(const type_16415596dc929853& self) noexcept;
@@ -194,6 +195,7 @@ type_ecc458b0327f6e5e contract_ad7aa56137d52964c2cb(type_16415596dc929853& self,
 //@ requires engaged(self)
 //@ ensures engaged(self)
 //@ ensures refers_to_stored_object(self, result)
+//@ ensures result == self._object
 //@ throws false
 //@ modifies nothing
 type_f6921085750cc129 contract_af0af41408fbcf773a5a(type_16415596dc929853& self) noexcept;

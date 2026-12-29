@@ -376,6 +376,7 @@ type_9d9b730479592114 contract_0b49c6c61134e1a4ba29(type_c3567fecb5a88aa0& self,
 //@ antt cpu_pages_heap_invariant(self) -> bool
 //@ requires cpu_pages_heap_invariant(self)
 //@ ensures cpu_pages_heap_invariant(self)
+//@ ensures self.warn == value && self.check == value && self.descend_attempt == 0
 //@ throws false
 //@ modifies self
 void contract_0fb67451470acc02e5de(type_46b4931c9033bf23& self, type_1ccd4ff48d738a8a value) noexcept;

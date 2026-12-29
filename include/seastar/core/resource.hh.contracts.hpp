@@ -58,6 +58,7 @@ struct record_c54c7e869829fd773358;
 //@ requires cpu_resource_layout_valid(self)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
+//@ ensures result == (self._topology != nullptr)
 //@ throws false
 //@ modifies nothing
 bool contract_0aeaf40e287b8eaf3a4f(const type_05e1d7a3773dcf04& self) noexcept;
