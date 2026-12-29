@@ -881,47 +881,61 @@ def unsigned_rules:
   [
     {id:"clang:db4d77ba7c7803869c22e10d9496bef57c3c81a6985be4e3997b984ecaac4580",
       name:"seastar::net::arp::arp_hdr::size",symbol:"_ZN7seastar3net3arp7arp_hdr4sizeEv",
-      header:"arp.hh",unit:"arp.cc",value:4,code:"554889e5b8040000005dc3"},
+      source:"include/seastar/net/arp.hh",unit:"src/net/arp.cc",value:4,code:"554889e5b8040000005dc3"},
     {id:"clang:33ddb1198c8aa0786c5fe80eda7a36848dd01033b717c79e25456b38a831c0bf",
       name:"seastar::net::ipv4_address::size",symbol:"_ZN7seastar3net12ipv4_address4sizeEv",
-      header:"ipv4_address.hh",unit:"ip.cc",value:4,code:"554889e5b8040000005dc3"},
+      source:"include/seastar/net/ipv4_address.hh",unit:"src/net/ip.cc",value:4,code:"554889e5b8040000005dc3"},
     {id:"clang:689e35862cb6fa054d4ce3c3c98f8231cfe5f3196b066ec1fdd0c1406ec08f5d",
       name:"seastar::net::ethernet_address::size",symbol:"_ZN7seastar3net16ethernet_address4sizeEv",
-      header:"ethernet.hh",unit:"ip.cc",value:6,code:"554889e5b8060000005dc3"},
+      source:"include/seastar/net/ethernet.hh",unit:"src/net/ip.cc",value:6,code:"554889e5b8060000005dc3"},
     {id:"clang:43bb56a4a6c2de250fe2f6186c1a66165dd2b01c1c478f87864ee5dc270e9ec4",
       name:"seastar::net::ethernet::arp_hardware_type",symbol:"_ZN7seastar3net8ethernet17arp_hardware_typeEv",
-      header:"ethernet.hh",unit:"ip.cc",value:1,code:"554889e566b801005dc3"}
+      source:"include/seastar/net/ethernet.hh",unit:"src/net/ip.cc",value:1,code:"554889e566b801005dc3"},
+    {id:"clang:fd065148960de07535386b2acb04c9b5fc3c700bbc7a88a45155c1abf4d5d8d5",
+      name:"seastar::max_scheduling_groups",symbol:"_ZN7seastar21max_scheduling_groupsEv",
+      source:"include/seastar/core/scheduling.hh",unit:"src/core/reactor.cc",value:16,
+      entry:"inline-debug",result:"unsigned int",code:"554889e5b8100000005dc3"},
+    {id:"clang:f0bc99c2eb22877a3bb807af4943c8d7723120c9b87ab3573471403035e7dfbc",
+      name:"seastar::memory::get_heap_profiling_sample_rate",symbol:"_ZN7seastar6memory30get_heap_profiling_sample_rateEv",
+      source:"src/core/memory.cc",unit:"src/core/memory.cc",value:0,
+      entry:"function-debug",code:"554889e531c05dc3",optimized:"31c0c3"}
   ];
 def unsigned_binding($r):
-  .name == $r.name and .source == ("include/seastar/net/" + $r.header)
-  and .translation_unit == ("src/net/" + $r.unit)
-  and .specification == {target_id:$r.id,translation_unit:.translation_unit,unsigned_constant:$r.value}
-  and .backend.projection == {symbol:$r.symbol,value:$r.value,
-      result:(if $r.value == 1 then "unsigned short" else "unsigned long" end)}
-  and .backend.body == {symbol:$r.symbol,calls:{},code:$r.code}
-  and (.backend.linked_image.locations | length == 1 and .[0].symbol == $r.symbol
-       and .[0].calls == {} and .[0].size == ($r.code | length / 2))
+  (if $r.optimized and (.profile | endswith("-debug") | not)
+   then $r + {entry:"function-optimized",code:$r.optimized} else $r end) as $rule |
+  .name == $rule.name and .source == $rule.source and .translation_unit == $rule.unit
+  and .specification == {target_id:$rule.id,translation_unit:.translation_unit,unsigned_constant:$rule.value}
+  and .backend.projection == {entry:($rule.entry // "static-debug"),symbol:$rule.symbol,value:$rule.value,
+      result:($rule.result // (if $rule.value == 1 then "unsigned short" else "unsigned long" end))}
+  and .backend.body == {symbol:$rule.symbol,calls:{},code:$rule.code}
+  and (.backend.linked_image.locations | length == 1 and .[0].symbol == $rule.symbol
+       and .[0].calls == {} and .[0].size == ($rule.code | length / 2))
   and all(.spec_sha256,.contract_sha256,.source_sha256,.sidecar_sha256,.translation_unit_sha256,
       .backend.llvm_sha256,.backend.object_sha256,.backend.linked_image.sha256; sha)
-  and (.premises | any(.[]; contains("private writable stack")));
+  and .premises == [if $rule.entry == "function-optimized"
+    then "A valid System V call supplies a stable return address."
+    else "A valid System V call supplies a stable return address and eight bytes of private writable stack immediately below the entry stack pointer." end];
 def unsigned_production:
   . as $report |
   [.production_projections[] | select(.source.kind == "unsigned-constant-projection")] as $items |
-  ($items | length == 8) and all(unsigned_rules[]; . as $rule |
+  ($items | length == 16) and all(unsigned_rules[]; . as $rule |
     [$items[] | select(.source.binding.specification.target_id == $rule.id)] |
-    (map(.source.binding.profile) | sort == ["c++23-debug","c++26-debug"])
+    (map(.source.binding.profile) | sort == (if $rule.optimized then profiles else ["c++23-debug","c++26-debug"] end))
     and all(.[]; .source.binding as $b |
       ($b | unsigned_binding($rule))
       and .source.symbol_outcome == "conditional" and .source.whole_project_complete == false
-      and any($report.member_reports[$b.profile].evidence.targets[];
+      and any((if ($rule.source | startswith("src/")) then $report.source_tu_reports[$b.profile].evidence.member_targets
+           else $report.member_reports[$b.profile].evidence.targets end)[];
         .target_id == $rule.id and .pure_source_contract == true
-        and .contract_sha256 == $b.contract_sha256 and .header_sha256 == $b.source_sha256
+        and .contract_sha256 == $b.contract_sha256 and (.header_sha256 // .source_sha256) == $b.source_sha256
+        and .sidecar_sha256 == $b.sidecar_sha256
         and .member.Getter.Constant == {is_bool:false,value:$rule.value})
       and (.source.antt_receipt | kernel and .dual_kernel.axioms_none_count == 1
         and .dual_kernel.shown_theorems == ["unsigned_return.literal_result"])
-      and (.bridge | kernel and .dual_kernel.axioms_none_count == 3
-        and .dual_kernel.shown_theorems == ["unsigned_bridge.literal_result",
-          "unsigned_bridge.restore_base","unsigned_bridge.return_address"])
+      and (.bridge | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length)
+        and .dual_kernel.shown_theorems == (["unsigned_bridge.literal_result"] +
+          (if $b.backend.projection.entry == "function-optimized" then []
+           else ["unsigned_bridge.restore_base","unsigned_bridge.return_address"] end)))
       and (.backend | .scope == "generated-constant-projection" and .whole_project_complete == false
         and (.evidence_sha256 | sha) and (.evidence |
           .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
@@ -1020,7 +1034,7 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 282 and .scoped_obligations.by_kind.preservation >= 282
+  and .warm_cache_hits >= 290 and .scoped_obligations.by_kind.preservation >= 290
   and http_production and interface_production and interface_references and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and receiver_production
   and ((.production_projections |= map(select(.source.binding.backend.receiver_guard == null)))
@@ -1128,6 +1142,10 @@ def dispatch_rows:
     and .owner.file == .declaration.owner_file and .owner.line == .declaration.line
     and .owner.column == .declaration.column and .owner.offset == .declaration.offset
     and .name == (.declaration.receiver + "::" + .declaration.method)
+    and (.declaration as $d | $d.canonicalization == null or
+      ($d.canonicalization | .libclang_sha256 == "845410055bd559e18edf124165f60ca70c9a8d5bd33563ced2f26b4d3a9a7829"
+        and (.usr | startswith("c:@N@seastar@") and contains("@F@" + $d.method + "#"))
+        and (.spelling | type == "string" and length > 0 and . != $d.signature)))
     and (.declaration.signature | type == "string" and length > 0)
     and ((.name | split("::") | map((length | tostring) + .) | join("")) as $path
     | (.declaration.symbol | startswith("_ZN" + $path + "E") or startswith("_ZNK" + $path + "E"))));
@@ -1138,10 +1156,15 @@ def dispatch:
     $run.source_tu_reports[$p].evidence as $src |
     $header.pure_virtual_declarations as $h |
     $src.pure_virtual_declarations as $s |
-    ($h | dispatch_rows and length >= 50
+    ($h | dispatch_rows and length >= 145
+      and (map(select(.declaration.canonicalization)) | length >= 95)
+      and any(.[]; .name == "seastar::file_impl::size"
+        and .declaration.canonicalization.spelling == "future<uint64_t> ()"
+        and .declaration.signature == "seastar::future<unsigned long> ()")
       and any(.[]; .name == "seastar::net::connected_socket_impl::get_nodelay"
         and .declaration.signature == "bool () const"))
-    and ($s | dispatch_rows and length >= 21
+    and ($s | dispatch_rows and length >= 86
+      and (map(select(.declaration.canonicalization)) | length >= 65)
       and any(.[]; .name == "seastar::reactor_backend::request_preemption")
       and any(.[]; .name == "seastar::tls::session_impl::close"))
     and all($h[]; .owner.file | startswith("include/"))
@@ -1179,7 +1202,18 @@ def primary_empty_methods:
     and empty_method($u;"copy_awaiter::await_resume";["_consumer"];null)
     and empty_method($b;"yield_awaiter::await_resume";["_consumer","_should_suspend"];null));
 
+def complete_constructors:
+  map(select(.complete_constructor)) |
+  length >= 10 and all(.[]; .complete_constructor as $c |
+    .pure_source_contract == true and .target_id == $c.target_id
+    and .contract_sha256 == $c.block_sha256
+    and .name == ($c.receiver + "::" + ($c.receiver | split("::") | last))
+    and (.member.Constructor.fields | keys) == ($c.fields | keys)
+    and ($c.fields | length > 0 and all(.[]; type == "string" and length > 0)))
+  and any(.[]; .name == "seastar::httpd::listener::listener"
+    and .complete_constructor.fields == {"_entry":"listener_entry *","_server":"http_server *"});
 def header_contracts:
+  complete_constructors and
   ring_reads
   and direct_read("seastar::rpc::connection::get_stats_internal";"on_owner_shard(self)";"result == self._stats")
   and direct_read("seastar::rpc::server::connection::info";"server_conn_on_owner_shard(self)";"result == self._info")
@@ -1268,7 +1302,7 @@ def source:
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
        and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 488 elif ($p|endswith("-dev")) then 487 else 483 end)
-            and (map(select(.pure_source_contract)) | length >= 191))
+            and (map(select(.pure_source_contract)) | length >= 201))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion and primary_reads and primary_empty_methods
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -1289,10 +1323,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 6274 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 7234 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1482, exit:42, "member-equation":4582, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1578,"finite-decision":42})))
+       and (.by_kind | minimum({declaration:2442, exit:42, "member-equation":4582, ownership:84,
+         progress:24, "source-safety":42, "source-contract":1638,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1365,6 +1399,20 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.member_reports["c++23-dev"].evidence.targets[] | select(.complete_constructor))
+    .complete_constructor.block_sha256 = "wrong"),
+  ((.member_reports["c++26-debug"].evidence.targets[] | select(.name == "seastar::httpd::listener::listener" and .complete_constructor))
+    .complete_constructor.fields._entry = "bool"),
+  ((.member_reports["c++23-dev"].evidence.pure_virtual_declarations[] | select(.declaration.canonicalization))
+    .declaration.canonicalization.libclang_sha256 = "wrong"),
+  ((.source_tu_reports["c++26-release"].evidence.pure_virtual_declarations[] | select(.declaration.canonicalization))
+    .declaration.canonicalization.usr = "wrong"),
+  ((.production_projections[] | select(.source.binding.backend.projection.entry == "function-optimized"))
+    .source.binding.backend.body.code = "31c9c3"),
+  ((.production_projections[] | select(.source.binding.backend.projection.entry == "inline-debug"))
+    .source.binding.backend.projection.entry = "static-debug"),
+  ((.production_projections[] | select(.source.binding.backend.projection.entry == "function-debug"))
+    .bridge.dual_kernel.shown_theorems |= .[:1]),
   ((.source_tu_reports["c++26-dev"].evidence.member_targets[] |
     select(.name | endswith("::posix_network_interface_impl::name"))).caller_precondition = null),
   ((.member_reports["c++23-debug"].evidence.targets[] |
