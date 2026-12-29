@@ -186,8 +186,44 @@ def production:
            .verdict_counts.conditional >= 1 and .scoped_checks.preservation >= 1)
       and (.source.binding.specification.target_id as $id |
            all($run.gate_report.blockers[]; .profile_id != $p or .target_id != $id))));
+def callbacks:
+  keys == profiles and all(to_entries[];
+    .key as $p | .value |
+    .scope == "dispatch-and-loop-iteration" and .status == "conditional"
+    and .whole_project_complete == false and .progress_proved == false
+    and .executable_outcome == "unproved"
+    and (.binding |
+      .profile == $p and (.probe_inputs | probe_inputs)
+      and .rules_sha256 == "bccb3c06dbb3e5c282f31094183c2a88e01bbcc04329cb1e9ba8433b01429821"
+      and .rule.guard == "_aborted" and .rule.callback == "_target" and .rule.detach == "unlink"
+      and .target_id == "clang:d9af9b536989c5b6a27b2aa7af1d45e2640a0affe8e09ed7f0fdcfb660e29421"
+      and .caller.target_id == "clang:afdbb1d10c60d28ec7a7b35ef65cdf240331f4093e29d79114c297038baa8cbd"
+      and .rule.callee == .target_id and .rule.caller == .caller.target_id
+      and (.premises | length > 0))
+    and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 5
+      and .dual_kernel.shown_theorems == ["callback.step_0","callback.iteration_0",
+        "callback.step_1","callback.iteration_1","callback.reenter"]));
+def implementations:
+  keys == profiles and all(to_entries[];
+    .key as $p | .value |
+    .status == "conditional" and .executable_outcome == "unproved"
+    and .whole_project_complete == false
+    and (.antt_receipt | kernel)
+    and .antt_receipt.dual_kernel.shown_theorems == [.evidence.member_targets[].theorem]
+    and (.evidence |
+      .profile == $p and (.probes as $probes |
+        ($probes | has("src/core/prometheus.cc") and has("src/http/httpd.cc"))
+        and all($probes[]; (.probe_inputs | probe_inputs) and (.source_sha256 | sha))
+        and all(.deleted_targets[],.member_targets[];
+          .source_sha256 == $probes[.owner.file].source_sha256 and (.contract_sha256 | sha)))
+      and (.deleted_targets | length >= 17 and all(.[];
+          .owner.file == .declaration.owner_file and .owner.line == .declaration.line
+          and .owner.offset == .declaration.offset))
+      and (.member_targets | length >= (if ($p|endswith("-debug")) then 23 else 19 end)
+          and any(.[]; .name == "seastar::rpc::stream_frame::header_size"
+              and .equation.clause == "result == 4" and .pure_source_contract == true))));
 def source:
-  common and .schema_version == 7 and .kind == "seastar-full-verification-report"
+  common and .schema_version == 8 and .kind == "seastar-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
   and .overall_verdict == "unproved" and .whole_project_complete == false
   and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0
@@ -209,29 +245,29 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 68 else 67 end)
-            and (map(select(.pure_source_contract)) | length >= 49))
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 99 elif ($p|endswith("-dev")) then 98 else 97 end)
+            and (map(select(.pure_source_contract)) | length >= 55))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
                  all(reviewed | to_entries[]; .key as $id | ($seen | has($id)) and (.value == false or $seen[.key] == true)))
             and (map(select(.pure_projection == true)) | length >= 25
                  and all(.[]; (.member.Getter.Field | type) == "string"
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
-            and (map(.member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
+            and (map(select(.member|type=="object") | .member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
        )))
   and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
-  and production
+  and production and (.callback_reports | callbacks) and (.source_tu_reports | implementations)
   and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
   and (.scoped_preparation_ms | count)
   and ([.subsystem_coverage[][].scoped_checks | to_entries[]] |
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 1488 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 1908 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:918, exit:42, "member-equation":404, ownership:84,
-         progress:24, "source-safety":30, "source-contract":304,"finite-decision":6})))
+       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":710, ownership:84,
+         progress:24, "source-safety":42, "source-contract":412,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -261,9 +297,31 @@ def observation:
        and ((.linked_image.sha256 // "") | test("^[0-9a-f]{64}$"))
        and (.linked_image.locations | map(.symbol)) == (.functions | map(.symbol))
        and (.functions | length == (if ($cell.profile_id | endswith("-release")) then 1 else 6 end)));
+def record_methods:
+  keys == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  and all(to_entries[];
+      .key as $p | .value |
+      .profile == $p and .status == "conditional" and .executable_outcome == "unproved"
+      and .whole_project_complete == false and (.header_sha256 | sha)
+      and (.batch |
+        .record == "seastar::experimental::websocket::frame_header"
+        and .header == "seastar/websocket/parser.hh"
+        and all(.llvm_ir_sha256,.object_sha256,.linked_image.sha256,.layout_sha256; sha)
+        and (.methods | map(.symbol) == ["check_predicate","check_length"])
+        and (.linked_image.locations | map(.symbol)) == (.methods | map(.symbol))
+        and all(.methods[]; .inputs == 65536)
+        and (.methods[0] |
+          .fields == [{field:"opcode",offset:4,width:4}]
+          and .decision.accepted == [0,1,2,8,9,10]
+          and .decision.llvm == {mask:112,limit:48,equal:false}
+          and .decision.machine == .decision.llvm)
+        and (.methods[1] |
+          .fields == [{field:"masked",offset:8,width:1},{field:"length",offset:9,width:7}]
+          and .length == {flag_cost:4,additions:[[126,2],[127,8]]})));
 def matrix:
-  common and .schema_version == 4 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
+  common and .schema_version == 5 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
   and (.bitfield_getter_checks | getters)
+  and (.frame_header_method_checks | record_methods)
   and (.declared_profiles | sort == profiles) and (.pilot_runs | length == 12)
   and (.pilot_runs as $runs | all("gate","align"; . as $pilot |
        ([$runs[] | select(.pilot == $pilot) | .profile_id] | sort == profiles)))
@@ -282,6 +340,11 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  (.callback_reports["c++23-dev"].binding.rule.guard = "different"),
+  (.callback_reports["c++26-dev"].progress_proved = true),
+  del(.callback_reports["c++26-debug"].antt_receipt.dual_kernel.shown_theorems[0]),
+  del(.source_tu_reports["c++23-release"].evidence.probes["src/rpc/rpc.cc"]),
+  (.source_tu_reports["c++26-dev"].evidence.deleted_targets[0].owner.line += 1),
   del(.production_projections[0]),
   (.production_projections[1].bridge.dual_kernel.axioms_none_count = 1),
   (.production_projections[2].backend.evidence.artifacts.checked = "unbound"),
@@ -310,6 +373,9 @@ def altered_source:
   (.scoped_obligations.reused_targets = 0),
   (.gate_method_reports["c++26-release"].evidence.finalizer.report.passed = false);
 def altered_matrix:
+  (.frame_header_method_checks["c++26-release"].batch.methods[0].decision.accepted |= .[:-1]),
+  (.frame_header_method_checks["c++23-dev"].batch.methods[1].length.flag_cost = 3),
+  del(.frame_header_method_checks["c++26-dev"].batch.linked_image),
   (.bitfield_getter_checks["c++23-debug"].batch.sanitizers.shadow_reads = 1),
   del(.bitfield_getter_checks["c++26-dev"].batch.projections[0]),
   (.bitfield_getter_checks["c++26-release"].batch.projections[0].inputs = 65535),

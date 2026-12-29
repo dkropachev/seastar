@@ -88,7 +88,8 @@ jobs:
           jq -e --argjson exit "$gate_exit" \
             '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$GATE_OUTPUT/gate.json" >/dev/null
-      - name: Check the production opcode getter in four optimized builds
+          bash source/contracts/ci/check-timeout.sh "$CONTRACTS" "$PWD/source" "$GATE_OUTPUT"
+      - name: Generate all six build profiles and test dispatch and opcode handling
         run: |
           set -euo pipefail
           work=$(mktemp -d)
@@ -119,10 +120,10 @@ jobs:
           lock="$PWD/toolkit/rust/crates/contracts-verify/rattle/MODULE.bazel.lock"
           # No checkout, build products or proof directories in this container.
           mkdir -p "$scratch/cache/repos/v1"
-          timeout --kill-after=30s 1200s docker run --rm \
+          timeout --kill-after=30s 1200s docker run -i --rm \
             --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
             -v "$lock:/lock:ro" -v "$scratch/cache/repos/v1:/downloads:rw" \
-            -e HOME=/tmp "$CONTRACT_IMAGE" bash -euo pipefail -c '
+            -e HOME=/tmp "$CONTRACT_IMAGE" bash -euo pipefail -s <<'CONTAINER_SCRIPT'
               cd "$(mktemp -d)"
               printf "%s\n" "bazel_dep(name = \"rattle\")" "local_path_override(module_name = \"rattle\", path = \"/opt/rattle/rattle\")" > MODULE.bazel
               cp /lock MODULE.bazel.lock
@@ -131,7 +132,30 @@ jobs:
               touch src/main.rt proofs/Lib.antt specs/Lib.antt
               bazel --batch --ignore_all_rc_files --output_user_root=/tmp/prime --host_jvm_args=-Xmx1g \
                 fetch --lockfile_mode=error --define=checked=off --repository_cache=/downloads //:checked
-            '
+          CONTAINER_SCRIPT
+      - name: Prove the pinned Rattle standard library offline
+        run: |
+          set -euo pipefail
+          lock="$PWD/toolkit/rust/crates/contracts-verify/rattle/MODULE.bazel.lock"
+          # Only the toolchain, lock and job-local Bazel root are available.
+          # Use the production workspace path for Bazel's workspace identity.
+          workspace=$(mktemp -d)
+          timeout --kill-after=30s 3600s docker run -i --rm --network none \
+            --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            -v "$lock:/lock:ro" -v "$workspace:/out-verify/backend:rw" \
+            -v "$BAZEL_ROOT:/out-verify/backend/scratch:rw" \
+            -e HOME=/tmp "$CONTRACT_IMAGE" bash -euo pipefail -s <<'CONTAINER_SCRIPT' | tee "$GATE_OUTPUT/toolchain.log"
+              mkdir -p /out-verify/backend/example
+              cd /out-verify/backend/example
+              printf "%s\n" "bazel_dep(name = \"rattle\")" "local_path_override(module_name = \"rattle\", path = \"/opt/rattle/rattle\")" > MODULE.bazel
+              cp /lock MODULE.bazel.lock
+              touch BUILD.bazel
+              bazel --batch --ignore_all_rc_files --output_user_root=/out-verify/backend/scratch --host_jvm_args=-Xmx1g \
+                build --define=checked=off --lockfile_mode=error --jobs=1 --local_resources=memory=3500 @rattle//library/std 2>&1
+              if [[ -r /sys/fs/cgroup/memory.peak ]]; then
+                echo "Toolchain cgroup peak bytes $(cat /sys/fs/cgroup/memory.peak)"
+              fi
+          CONTAINER_SCRIPT
       - name: Collect source and executable verdicts independently
         run: |
           set -euo pipefail
@@ -139,7 +163,7 @@ jobs:
           jq -n --arg backend /out-verify/backend --arg build /build \
             -f source/contracts/ci/projection-plan.jq > "$GATE_OUTPUT/full-verify/plan.json"
           SEASTAR_REV=$(git -C source rev-parse HEAD)
-          timeout --kill-after=30s 7200s docker run --rm --network none \
+          timeout --kill-after=30s 7200s docker run -i --rm --network none \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/source:/source:ro" \
             -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
@@ -152,18 +176,18 @@ jobs:
             -e ANTT_BIN=/usr/local/bin/antt \
             -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
             -e ANTT_ROOT=/opt/rattle/antt \
-            "$CONTRACT_IMAGE" bash -euo pipefail -c '
+            "$CONTRACT_IMAGE" bash -euo pipefail -s <<'CONTAINER_SCRIPT'
               verify_exit=0
               matrix_exit=0
               contracts --root /source --container never seastar verify \
-                --projection-plan /out-verify/plan.json \
+                --cmake-build-dir /build --projection-plan /out-verify/plan.json \
                 --output /out-verify --workers 4 --source-revision "$SEASTAR_REV" --json \
                 > /out-verify/verify-summary.json || verify_exit=$?
               printf "%s\n" "$verify_exit" > /out-verify/exit-code
               contracts --root /source --container never seastar matrix \
                 --output /out-matrix --json > /out-matrix/matrix-summary.json || matrix_exit=$?
               printf "%s\n" "$matrix_exit" > /out-matrix/exit-code
-            '
+          CONTAINER_SCRIPT
           verify_exit=$(cat "$GATE_OUTPUT/full-verify/exit-code")
           matrix_exit=$(cat "$GATE_OUTPUT/m2-matrix/exit-code")
           echo "Source verification exit $verify_exit. Executable matrix exit $matrix_exit." >> "$GITHUB_STEP_SUMMARY"

@@ -20,7 +20,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     With the production plan, four of 53,736 profile targets have conditional
     verdicts. Both bundles agree. Four warm hits remain below the 85% minimum. The report
-    records 1,488 targets with evidence, including ownership, cleanup, declaration
+    records 1,908 targets with evidence, including ownership, cleanup, declaration
     and member checks. For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
@@ -28,15 +28,35 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    Each profile has 49 complete pure source contracts among its 67 or 68
-    member equations, plus the independent opcode decision. A separate
-    Clang batch checks 151 explicitly deleted declarations per profile.
+    The header batch checks 97 member equations in Debug, 98 in Dev
+    and 99 in Release. Of those, 55 per profile cover the full source
+    contract. The implementation files add 23 equations in Debug and
+    19 in Dev and Release, with 12 complete source contracts per profile.
+    See `source_tu_reports` for these equations and 17 deleted declarations
+    per profile. See `callback_reports` for conditional dispatch safety
+    at the abort loop and its callee. The callback can destroy its own
+    registration. Neither eventual return nor loop termination follows.
     The warm pass repeats preprocessing and dependency discovery.
     The regression filter exercises changed copies of both reports and
     checks that a consistent gain passes.
-  - `contracts/ci/check-projections.sh` builds the WebSocket unit test in
-    C++23 and C++26 Dev and Release configurations with the c-ares version
-    from the cooking recipe. After CTest, `contracts projection` verifies
+  - Before starting the container, `contracts/ci/check-timeout.sh` checks
+    [the timeout model](../with-timeout.json) with `contracts protocol`.
+    The model describes a single operation that can commit without a reply.
+    It assumes successful setup, a serial executor, one timer and an
+    exception factory that returns normally. The timer can settle the
+    local future even if the operation never finishes. Releasing the
+    continuation still requires the original operation to settle and its
+    callback to run. A separate set of five negative claims requires
+    witnesses for scheduler starvation, unbounded delay, a silent peer
+    and indistinguishable remote outcomes. These are model checks only.
+    They grant no source or executable credit.
+  - `contracts/ci/check-projections.sh` generates the HTTP parser and
+    Protobuf headers for all six profiles using CMake. It runs the WebSocket
+    and abort source unit tests and the `*with_timeout*` futures tests
+    in C++23 and C++26 Dev and Release configurations with the c-ares
+    version from the cooking recipe. The manual clock tests exercise
+    the ready path and a late failure after a visible side effect.
+    After these tests, `contracts projection` verifies
     the parser's `opcode()` method in each linked executable against
     `contracts/opcode-projection.json`. The method reads the four-bit
     opcode when a header exists and returns 255 otherwise. The four
@@ -53,8 +73,10 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     A second pass reloads the pilot receipts and checks the live inputs.
     The matrix also checks all seven frame header bitfield getters over
     every two-byte input in each of the six profiles. Both debug builds
-    retain sanitizer checks. Loading and whole-program preservation remain
-    unproved.
+    retain sanitizer checks. Four optimized builds also exercise
+    the opcode decision and remaining header length for all 65,536
+    possible inputs. These results apply to the linked probes.
+    Loading and whole-program preservation remain unproved.
 
 Both commands currently exit 1. The workflow retains their exit codes, JSON
 and replay artifacts. On push and pull requests, `check-coverage.jq` checks
