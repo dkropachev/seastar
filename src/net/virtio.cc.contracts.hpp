@@ -425,6 +425,7 @@ void contract_3b29ad26cbfd95d28fd9(type_db2dca7d62edf867& self);
 //@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_queue_io_consistent(self, result)
+//@ ensures result == self._hw_features
 //@ throws true
 //@ modifies self
 type_e1ba9b7d080403a6 contract_3bb20f0fd7fc498d56cd(type_71477868deb55ce1& self);

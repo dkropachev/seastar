@@ -150,6 +150,7 @@ void contract_efaa8fd5f009e78f471c(type_f8ffe60f55647239& self, type_e93e726f7bb
 //@ status ready
 //@ requires ragel_fsm_state_valid(self)
 //@ ensures ragel_fsm_state_valid(self)
+//@ ensures self._builder._start == p
 //@ throws true
 //@ modifies self
 void contract_f125e2e09e8674b610aa(type_f8ffe60f55647239& self, type_387c7058f6e8c669 p);

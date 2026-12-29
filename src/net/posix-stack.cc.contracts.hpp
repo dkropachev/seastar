@@ -305,6 +305,7 @@ type_1ccd4ff48d738a8a contract_01685b81926b2702a68a(const type_3eeb2a08738369e2&
 //@ antt posix_socket_options_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_socket_options_consistent(self, result)
+//@ ensures result == false
 //@ throws true
 //@ modifies fd
 bool contract_029f1f86480abeb19ac6(const type_129586bb53972518& self, type_05bf07cce4e84009 fd);
@@ -1954,6 +1955,7 @@ bool contract_f6fdf66f18eaf9f1af1b(const type_94acc2968c4a0d25& self);
 //@ antt posix_socket_options_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_socket_options_consistent(self, result)
+//@ ensures result == true
 //@ throws true
 //@ modifies fd
 bool contract_f8632755b344eef082cf(const type_129586bb53972518& self, type_05bf07cce4e84009 fd);

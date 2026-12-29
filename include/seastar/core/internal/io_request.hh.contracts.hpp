@@ -272,6 +272,7 @@ type_a4e95ea3bc11ba80 contract_825a2e6244ba64e5e425(int fd);
 //@ antt io_request_payload_consistent(self, result) -> bool
 //@ requires io_request_descriptor_valid(self)
 //@ ensures io_request_descriptor_valid(self) && io_request_payload_consistent(self, result)
+//@ ensures result == self._read.op
 //@ throws true
 //@ modifies nothing
 type_9bf5a24e4aa77998 contract_89aac689252fb6f018cc(const type_1e63f70713a83093& self);

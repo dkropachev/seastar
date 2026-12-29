@@ -526,6 +526,7 @@ void contract_af3dabadc48663003475(type_70450262cf303c00& self, type_ddaeb940570
 //@ antt inet_addr_payload_consistent(self) -> bool
 //@ requires true
 //@ ensures inet_addr_payload_consistent(self)
+//@ ensures self._in_family == 2
 //@ throws false
 //@ modifies self
 void contract_b28581dbdf413e6ca965(type_73d741def1bcbc36& self, type_6aeaedbe7effc37b i) noexcept;

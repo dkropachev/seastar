@@ -314,6 +314,7 @@ type_96174add41d25f31 contract_1b6fa1ce5b4662ee6879(const type_57910c79e5b3259f&
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ ensures result == self._labels
 //@ throws true
 //@ modifies nothing
 type_69601739b9856024 contract_1c54384b92cc1890fc35(const type_13b8b427e3a00626& self);
@@ -501,6 +502,7 @@ type_04d992897ad8918d contract_653d3aa67a42fc5933bf(type_229a82c1a0df9d37& self,
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ ensures result == self._labels
 //@ throws true
 //@ modifies nothing
 type_69601739b9856024 contract_6983d3aa02ab09a64846(const type_229a82c1a0df9d37& self);
