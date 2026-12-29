@@ -790,6 +790,32 @@ def native_read($name; $value):
 def metadata_read($class; $field):
   partial_read(("seastar::prometheus::" + $class + "::metadata"); "src/core/prometheus.cc";
     {DerefField:$field}; ("*self." + $field));
+# Keep primary-template evidence distinct from executable projection support.
+def primary_read($class; $method; $field; $type; $op; $guard):
+  ("seastar::" + $class) as $receiver |
+  (if $op then {CompareZero:{field:$field,op:$op}} else {Field:$field} end) as $getter |
+  (if $op then "(self." + $field + " " + $op + " 0)" else "self." + $field end) as $rhs |
+  any(.[]; .name == ($receiver + "::" + $method)
+    and .primary_read == {receiver:$receiver,target_id:.target_id,block_sha256:.contract_sha256,
+      field:$field,field_type:$type,result_type:(if $op then "bool" else $type end),comparison:$op}
+    and .member == {Getter:$getter} and .equation.fields == [$field]
+    and .equation.clause == ("result == " + $rhs) and .caller_precondition == $guard
+    and .pure_source_contract == true and .pure_projection == false);
+def primary_reads:
+  map(select(.primary_read)) | . as $reads |
+  all("fragmented_memory_input_stream","fragmented_memory_output_stream","slab_class",
+      "temporary_buffer","internal::abortable_fifo","expiring_fifo";
+      . as $class | $reads | primary_read($class;"size";"_size";"unsigned long";null;null))
+  and all("internal::abortable_fifo","expiring_fifo";
+      . as $class | $reads | primary_read($class;"empty";"_size";"unsigned long";"==";null))
+  and primary_read("queue";"max_size";"_max";"unsigned long";null;null)
+  and primary_read("basic_semaphore";"available_units";"_count";"long";null;"on_owner_shard(self)")
+  and primary_read("semaphore_units";"count";"_n";"unsigned long";null;null)
+  and primary_read("semaphore_units";"operator bool";"_n";"unsigned long";"!=";null)
+  and primary_read("input_stream";"eof";"_eof";"bool";null;null)
+  and primary_read("foreign_ptr";"get_owner_shard";"_cpu";"unsigned int";null;null)
+  and primary_read("chunked_fifo";"nfree_chunks";"_nfree_chunks";"unsigned long";null;null)
+  and primary_read("bool_class";"operator bool";"_value";"bool";null;null);
 def header_contracts:
   ring_reads and
   direct_read("seastar::net::interface::hw_address";"on_reactor_shard(self)";"result == self._hw_address")
@@ -867,9 +893,9 @@ def source:
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
        and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 488 elif ($p|endswith("-dev")) then 487 else 483 end)
-            and (map(select(.pure_source_contract)) | length >= 161))
+            and (map(select(.pure_source_contract)) | length >= 177))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
-            and lock_and_conversion
+            and lock_and_conversion and primary_reads
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
                  and all(.header_sha256,.sidecar_sha256,.contract_sha256; sha))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
@@ -891,7 +917,7 @@ def source:
        (.checked_targets | count and . >= 5848 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":4582, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1326,"finite-decision":42})))
+         progress:24, "source-safety":42, "source-contract":1422,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -964,6 +990,16 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.member_reports["c++23-debug"].evidence.targets[] |
+      select(.name == "seastar::basic_semaphore::available_units")).caller_precondition = null),
+  ((.member_reports["c++26-release"].evidence.targets[] |
+      select(.name == "seastar::queue::max_size")).primary_read.field_type = "int"),
+  ((.member_reports["c++26-debug"].evidence.targets[] |
+      select(.name == "seastar::expiring_fifo::empty")).primary_read.comparison = "!="),
+  ((.member_reports["c++23-release"].evidence.targets[] |
+      select(.name == "seastar::input_stream::eof")).primary_read.target_id = "other"),
+  del(.member_reports["c++23-dev"].evidence.targets[] |
+      select(.name == "seastar::foreign_ptr::get_owner_shard").primary_read),
   ((.production_projections[] | select(.source.binding.specification.reference == "query_parameters")
     | .source.binding.backend.projection.parameter.ty) = "seastar::http::request &"),
   ((.production_projections[] | select(.source.binding.specification.reference == "query_parameters")
