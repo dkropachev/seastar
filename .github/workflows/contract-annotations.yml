@@ -88,6 +88,28 @@ jobs:
           jq -e --argjson exit "$gate_exit" \
             '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$GATE_OUTPUT/gate.json" >/dev/null
+      - name: Check the production opcode getter in four optimized builds
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          mkdir -p "$GATE_OUTPUT/projections"
+          curl --fail --location --retry 3 --max-time 180 \
+            https://github.com/c-ares/c-ares/releases/download/v1.32.3/c-ares-1.32.3.tar.gz \
+            -o "$work/c-ares.tar.gz"
+          timeout --kill-after=30s 7200s docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/source:/source:ro" \
+            -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
+            -v "$work:/build:rw" \
+            -v "$PWD/$GATE_OUTPUT/projections:/reports:rw" \
+            -e HOME=/build -e JOBS=2 \
+            -e ANTT_BIN=/usr/local/bin/antt -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
+            -e ANTT_ROOT=/opt/rattle/antt \
+            "$CONTRACT_IMAGE" bash /source/contracts/ci/check-projections.sh /source /build /reports
+          jq -se --slurpfile rule source/contracts/opcode-projection.json \
+            --arg source "$(sha256sum source/src/websocket/parser.cc | cut -d' ' -f1)" \
+            --arg sidecar "$(sha256sum source/src/websocket/parser.cc.contracts.hpp | cut -d' ' -f1)" \
+            -f source/contracts/ci/check-projections.jq "$GATE_OUTPUT"/projections/*.json
       - name: Collect source and executable verdicts independently
         run: |
           set -euo pipefail

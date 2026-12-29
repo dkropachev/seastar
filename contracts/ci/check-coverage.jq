@@ -80,9 +80,9 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:2,coroutine:1,http:2,json:1,net:6,rpc:8,util:9,websocket:8}))
+         minimum({core:3,coroutine:1,http:3,json:1,net:18,rpc:12,util:9,websocket:8}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({http:2,net:3,rpc:5,util:8,websocket:8}))
+         minimum({http:2,json:1,net:15,rpc:9,util:9,websocket:8}))
     and .websocket.scoped_checks["finite-decision"] >= 1
     and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
     and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
@@ -127,8 +127,36 @@ def blockers:
     == ({"boundary/disallowed_verdict":$gate.boundary_audit.violation_count,
          "proof-not-passing":([$gate.profiles[].verdict_counts.unproved // 0] | add),
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
+def deleted:
+  keys == profiles and all(to_entries[];
+    .key == .value.evidence.profile and (.value |
+      .status == "checked" and .whole_project_complete == false and .executable_outcome == "unproved"
+      and (.evidence.probe_inputs | probe_inputs)
+      and (.evidence.targets |
+        length >= 151 and length == (map(.target_id) | unique | length)
+        and all(.[]; .owner.file == .declaration.owner_file
+          and .owner.line == .declaration.line and .owner.column == .declaration.column
+          and .owner.offset == .declaration.offset))));
+def getters:
+  keys == profiles and all(to_entries[];
+    .key as $profile | .value |
+    .profile == $profile and .status == "conditional" and .whole_project_complete == false
+    and .executable_outcome == "unproved"
+    and (.batch | (.linked_image.sha256 | test("^[0-9a-f]{64}$"))
+      and (.projections | map([.field,.offset,.width]) == [
+        ["fin",0,1],["rsv1",1,1],["rsv2",2,1],["rsv3",3,1],
+        ["opcode",4,4],["masked",8,1],["length",9,7]])
+      and all(.projections[]; .inputs == 65536 and .symbol == ("read_" + .field)
+        and .method == ("seastar::experimental::websocket::frame_header::get_" + .field))
+      and ((.linked_image.locations | map(.symbol)) == [.projections[] | .symbol, (.callee // empty)])
+      and (if ($profile | endswith("-debug")) then
+        (.linked_image.locations | length == 14)
+        and .sanitizers == {shadow_reads:2, checked_offsets:8, shadow_values:256,
+            callbacks:["__ubsan_handle_type_mismatch_v1","__asan_report_load_n"]}
+        and (.flags | contains(["-fsanitize=address","-fsanitize=undefined","-fsanitize=vptr"]))
+      else (.linked_image.locations | length == 7) end)));
 def source:
-  common and .schema_version == 6 and .kind == "seastar-full-verification-report"
+  common and .schema_version == 7 and .kind == "seastar-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
   and .overall_verdict == "unproved" and .whole_project_complete == false
   and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0
@@ -150,6 +178,8 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 58 else 57 end)
+            and (map(select(.pure_source_contract)) | length >= 43))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
                  all(reviewed | to_entries[]; .key as $id | ($seen | has($id)) and (.value == false or $seen[.key] == true)))
@@ -158,15 +188,18 @@ def source:
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
             and (map(.member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
        )))
-  and (.decision_reports | decisions)
+  and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
+  and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
+  and (.restored_scoped_targets == 0 or .restored_scoped_targets == .scoped_obligations.checked_targets)
+  and (.scoped_preparation_ms | count)
   and ([.subsystem_coverage[][].scoped_checks | to_entries[]] |
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 396 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 1424 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:12, exit:42, "member-equation":222, ownership:84,
-         progress:24, "source-safety":30, "source-contract":156,"finite-decision":6})))
+       and (.by_kind | minimum({declaration:918, exit:42, "member-equation":344, ownership:84,
+         progress:24, "source-safety":30, "source-contract":264,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -197,7 +230,8 @@ def observation:
        and (.linked_image.locations | map(.symbol)) == (.functions | map(.symbol))
        and (.functions | length == (if ($cell.profile_id | endswith("-release")) then 1 else 6 end)));
 def matrix:
-  common and .schema_version == 3 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
+  common and .schema_version == 4 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
+  and (.bitfield_getter_checks | getters)
   and (.declared_profiles | sort == profiles) and (.pilot_runs | length == 12)
   and (.pilot_runs as $runs | all("gate","align"; . as $pilot |
        ([$runs[] | select(.pilot == $pilot) | .profile_id] | sort == profiles)))
@@ -216,6 +250,9 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  del(.deleted_declaration_reports["c++26-release"].evidence.probe_inputs),
+  (.deleted_declaration_reports["c++23-debug"].evidence.targets[0].owner.line += 1),
+  (.restored_scoped_targets = -1),
   del(.decision_reports["c++26-dev"]),
   (.decision_reports["c++23-dev"].checks[decision_id].check.rule.accepted |= .[:-1]),
   (.decision_reports["c++23-debug"].checks[decision_id].check.counterexamples = [{input:10}]),
@@ -236,6 +273,9 @@ def altered_source:
   (.scoped_obligations.reused_targets = 0),
   (.gate_method_reports["c++26-release"].evidence.finalizer.report.passed = false);
 def altered_matrix:
+  (.bitfield_getter_checks["c++23-debug"].batch.sanitizers.shadow_reads = 1),
+  del(.bitfield_getter_checks["c++26-dev"].batch.projections[0]),
+  (.bitfield_getter_checks["c++26-release"].batch.projections[0].inputs = 65535),
   (.replayed_receipts[4] = "bad"),
   (.matrix_report.incremental_semantic_digest = "bad"),
   del(.pilot_runs[].gate_observation);

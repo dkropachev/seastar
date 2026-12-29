@@ -20,27 +20,36 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     Its 53,736 profile targets remain unproved. The two replay bundles agree.
     Warm proof reuse is zero, below the configured 85% minimum. The report
-    records 396 scoped results, including ownership, cleanup, declaration
+    records 1,424 scoped results, including ownership, cleanup, declaration
     and member checks. For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
-    input. Inspect `decision_reports` for the 64 theorems per profile. Inspect `member_reports` and `gate_method_reports`
+    input. Inspect `decision_reports` for the 64 theorems per profile.
+    Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    Each combination has checked member equations. Of the 37 equations in
-    each profile, 25 cover every source clause for a pure getter in the
-    selected definition. The remaining 12 cover individual clauses.
-    The warm run repeats preprocessing for the five include probes in
-    each profile and rejects changed dependencies or macro expansions.
-    The regression filter also checks that it rejects altered source
-    reports and three altered executable reports. It runs these controls
-    in memory without rebuilding the library or editing the reports.
+    Each profile has 43 complete pure source contracts among its 57 or 58
+    member equations, plus the independent opcode decision. A separate
+    Clang batch checks 151 explicitly deleted declarations per profile.
+    The warm pass repeats preprocessing and dependency discovery.
+    The regression filter exercises changed copies of both reports and
+    checks that a consistent gain passes.
+  - `contracts/ci/check-projections.sh` builds the WebSocket unit test in
+    C++23 and C++26 Dev and Release configurations with the c-ares version
+    from the cooking recipe. After CTest, `contracts projection` verifies
+    the parser's `opcode()` method in each linked executable against
+    `contracts/opcode-projection.json`. The method reads the four-bit
+    opcode when a header exists and returns 255 otherwise. The four
+    conditional results apply to these images under the recorded premises.
   - `contracts seastar matrix` runs 12 pilots. Each alignment build includes
     a conditional return-value proof for two unsigned 64-bit functions.
     Both symbol bodies must match the reviewed object bytes in the linked
     image. Each gate build checks the observer and any out-of-line helpers.
     A second pass reloads the pilot receipts and checks the live inputs.
-    Loading and whole-program preservation remain unproved.
+    The matrix also checks all seven frame header bitfield getters over
+    every two-byte input in each of the six profiles. Both debug builds
+    retain sanitizer checks. Loading and whole-program preservation remain
+    unproved.
 
 Both commands currently exit 1. The workflow retains their exit codes, JSON
 and replay artifacts. On push and pull requests, `check-coverage.jq` checks
