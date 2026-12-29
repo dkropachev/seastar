@@ -329,6 +329,32 @@ SEASTAR_THREAD_TEST_CASE(test_subscription_callback_lifetime) {
     BOOST_REQUIRE_EQUAL(callback_called, 1);
 }
 
+SEASTAR_THREAD_TEST_CASE(test_abort_reentry_and_self_destruction) {
+    abort_source source;
+    using handle = optimized_optional<abort_source::subscription>;
+    std::unique_ptr<handle> current;
+    int calls = 0;
+    bool linked_during_dispatch = true;
+    current = std::make_unique<handle>(source.subscribe([&] (const std::optional<std::exception_ptr>& reason) noexcept {
+        if (++calls != 1) {
+            return;
+        }
+        linked_during_dispatch = bool(*current);
+        (*current)->on_abort(reason);
+        source.request_abort();
+        current.reset();
+    }));
+    int other_calls = 0;
+    auto other = source.subscribe([&] () noexcept { ++other_calls; });
+
+    source.request_abort();
+    BOOST_REQUIRE(!linked_during_dispatch);
+    BOOST_REQUIRE(!current);
+    BOOST_REQUIRE(!other);
+    BOOST_REQUIRE_EQUAL(calls, 1);
+    BOOST_REQUIRE_EQUAL(other_calls, 1);
+}
+
 SEASTAR_THREAD_TEST_CASE(test_abort_on_expiry) {
     auto abort = abort_on_expiry<manual_clock>(manual_clock::now() + 1s);
     std::exception_ptr ex;
