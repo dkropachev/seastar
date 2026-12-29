@@ -1,0 +1,9 @@
+{
+  "target_id":"clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf",
+  "relation":"opcode_from_header_or_invalid",
+  "pointer":"_header",
+  "pointee":"seastar::experimental::websocket::frame_header",
+  "field":"opcode",
+  "width":4,
+  "absent":255
+}
