@@ -542,6 +542,7 @@ void contract_6fb03e5970851c32505b(type_60ad38753782b1dc& self, type_c92596c4cc5
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ ensures result == self._f
 //@ throws false
 //@ modifies nothing
 type_973b9e597f30b6e1 contract_70d50b15b506262712d7(const type_57910c79e5b3259f& self);

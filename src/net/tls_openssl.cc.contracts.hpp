@@ -797,10 +797,9 @@ void contract_0d9ed8657f204204d18e(type_47e5a1e7d7bd1f6b& self);
 //@ bind {"canonical_signature": "bool (int) const", "id": "clang:0f8de9716741e426096e7bd4670a54eb6e78dc54db2e2267a3861c049e26d8b3", "owner": {"column": 17, "file": "src/net/tls_openssl.cc", "line": 1220, "offset": 47841}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "adda39b0bb94ab04057d2b891db01460f02c0d90e6742d5e11ee874d525331d1", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c88da1bdb9bb2a7c37f2b4403dae5631ee136f92ab1c31c8c34b82a61430301d"}, "c++23-dev": {"dependency_fingerprint": "53013f4a57f10428df8cee28e6fd3914ba5b1d418063d15a1264c19651884555", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c88da1bdb9bb2a7c37f2b4403dae5631ee136f92ab1c31c8c34b82a61430301d"}, "c++23-release": {"dependency_fingerprint": "f23f45587d60fbf544e5c45a023e4c9099f7219ab30ee250618c2bf53c365cfa", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c88da1bdb9bb2a7c37f2b4403dae5631ee136f92ab1c31c8c34b82a61430301d"}, "c++26-debug": {"dependency_fingerprint": "f92ba22ffa473f62152094d4a4c041a3141fa47d931cbaac4289632e14355397", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c88da1bdb9bb2a7c37f2b4403dae5631ee136f92ab1c31c8c34b82a61430301d"}, "c++26-dev": {"dependency_fingerprint": "6092c9ee273604722950dfb12a43f6eac239cf281b1dfdd0be7786965d95253a", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c88da1bdb9bb2a7c37f2b4403dae5631ee136f92ab1c31c8c34b82a61430301d"}, "c++26-release": {"dependency_fingerprint": "16f77443c663a23b52720414a176d843a71395e43afe8fb9d18df4ea54fc756b", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c88da1bdb9bb2a7c37f2b4403dae5631ee136f92ab1c31c8c34b82a61430301d"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt openssl_tls_ffi_219(self) -> bool
-//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
-//@ ensures tls_session_state_consistent(self, result)
-//@ throws true
+//@ ensures result == (r == 1)
+//@ throws false
 //@ modifies nothing
 bool contract_0f8de9716741e426096e(const type_c64ba6172ff1aaa8& self, int r);
 
@@ -3130,11 +3129,10 @@ type_359703216daf0222 contract_e5d51013741696ddc2b1(const type_26cb246cd7497ff1&
 //@ status ready
 //@ antt openssl_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures tls_shutdown_state_consistent(self)
-//@ throws true
+//@ ensures self == old(self)
+//@ throws false
 //@ modifies nothing
 void contract_e8e3d2c1809b503dc6e5(const type_f1fe3acf7a7fee2b& self);
 
