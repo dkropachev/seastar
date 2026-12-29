@@ -112,6 +112,7 @@ struct record_3f610277bd810aaba6cb;
 //@ antt at_exit_sg_id() -> integer
 //@ requires 0 <= sg_id(self) && sg_id(self) < 16
 //@ ensures result == (sg_id(self) == at_exit_sg_id())
+//@ ensures result == (self._id == 1)
 //@ throws false
 //@ modifies nothing
 bool contract_08f509c0269dbeb26478(const type_3b9f09396f520326& self) noexcept;
@@ -149,10 +150,9 @@ unsigned long contract_1a64cdf973ecc5e08382(const type_1a54b25f689a8c04& self) n
 //@ target seastar::scheduling_supergroup::operator==(seastar::scheduling_supergroup) const noexcept
 //@ bind {"canonical_signature": "bool (seastar::scheduling_supergroup) const noexcept", "id": "clang:1be7e72feac70e0a45f2364d151995bc354e0e8b6b47483d74b071595353a31b", "owner": {"column": 10, "file": "include/seastar/core/scheduling.hh", "line": 329, "offset": 13810}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "d11e017981d0913a8a1077d5abf1db7becebce89b3e5a073e62357cf586f65c7", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-dev": {"dependency_fingerprint": "dc9e7cdb060a12f7ce5784ba43ef594086b77368c2e0d509538ace35e530ceab", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-release": {"dependency_fingerprint": "5f89e76e24d227de2d76f0dfff7e99fd8091b787fe0882fc209167d2556da9ae", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-debug": {"dependency_fingerprint": "8224b4a77a322e83cb29dc8d4064c2152791ac7aa59bcbf81f0b250dea8cf484", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-dev": {"dependency_fingerprint": "69e994a528f0bcd23524cafa870976df9133fe352cdab04d8f26fc560e89c7d4", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-release": {"dependency_fingerprint": "471591731b36c56f5dcb69a66d6e7d86c5f0effb03c42cbea0f61e1ea10fc865", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt supergroup_id(self) -> integer
-//@ antt other_supergroup_id(x) -> integer
+//@ pure
 //@ requires true
-//@ ensures result == (supergroup_id(self) == other_supergroup_id(x))
+//@ ensures result == (self._id == x._id)
 //@ throws false
 //@ modifies nothing
 bool contract_1be7e72feac70e0a45f2(const type_d42adfcd97de517f& self, type_6cb0ce9ea73f1a5a x) noexcept;
@@ -171,10 +171,9 @@ unsigned long contract_1e1c5761978143f8cf9b(type_7cb35f18b14d6799 key) noexcept;
 //@ target seastar::scheduling_group::operator==(seastar::scheduling_group) const noexcept
 //@ bind {"canonical_signature": "bool (seastar::scheduling_group) const noexcept", "id": "clang:266f68bc6c86d630e7009db2f9164181a30e8be78bde464ed4de7d587048d28c", "owner": {"column": 10, "file": "include/seastar/core/scheduling.hh", "line": 382, "offset": 16249}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "d11e017981d0913a8a1077d5abf1db7becebce89b3e5a073e62357cf586f65c7", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-dev": {"dependency_fingerprint": "dc9e7cdb060a12f7ce5784ba43ef594086b77368c2e0d509538ace35e530ceab", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-release": {"dependency_fingerprint": "5f89e76e24d227de2d76f0dfff7e99fd8091b787fe0882fc209167d2556da9ae", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-debug": {"dependency_fingerprint": "8224b4a77a322e83cb29dc8d4064c2152791ac7aa59bcbf81f0b250dea8cf484", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-dev": {"dependency_fingerprint": "69e994a528f0bcd23524cafa870976df9133fe352cdab04d8f26fc560e89c7d4", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-release": {"dependency_fingerprint": "471591731b36c56f5dcb69a66d6e7d86c5f0effb03c42cbea0f61e1ea10fc865", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sg_id(self) -> integer
-//@ antt other_sg_id(x) -> integer
+//@ pure
 //@ requires true
-//@ ensures result == (sg_id(self) == other_sg_id(x))
+//@ ensures result == (self._id == x._id)
 //@ throws false
 //@ modifies nothing
 bool contract_266f68bc6c86d630e700(const type_3b9f09396f520326& self, type_d4ff23ae7cf91a39 x) noexcept;
@@ -182,10 +181,9 @@ bool contract_266f68bc6c86d630e700(const type_3b9f09396f520326& self, type_d4ff2
 //@ target seastar::scheduling_supergroup::operator!=(seastar::scheduling_supergroup) const noexcept
 //@ bind {"canonical_signature": "bool (seastar::scheduling_supergroup) const noexcept", "id": "clang:271b6ef2d32d516b49c355ecda93d32579c0e34ffacd7adba6a6f7bc37224af5", "owner": {"column": 10, "file": "include/seastar/core/scheduling.hh", "line": 330, "offset": 13895}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "d11e017981d0913a8a1077d5abf1db7becebce89b3e5a073e62357cf586f65c7", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-dev": {"dependency_fingerprint": "dc9e7cdb060a12f7ce5784ba43ef594086b77368c2e0d509538ace35e530ceab", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-release": {"dependency_fingerprint": "5f89e76e24d227de2d76f0dfff7e99fd8091b787fe0882fc209167d2556da9ae", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-debug": {"dependency_fingerprint": "8224b4a77a322e83cb29dc8d4064c2152791ac7aa59bcbf81f0b250dea8cf484", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-dev": {"dependency_fingerprint": "69e994a528f0bcd23524cafa870976df9133fe352cdab04d8f26fc560e89c7d4", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-release": {"dependency_fingerprint": "471591731b36c56f5dcb69a66d6e7d86c5f0effb03c42cbea0f61e1ea10fc865", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt supergroup_id(self) -> integer
-//@ antt other_supergroup_id(x) -> integer
+//@ pure
 //@ requires true
-//@ ensures result == (supergroup_id(self) != other_supergroup_id(x))
+//@ ensures result == (self._id != x._id)
 //@ throws false
 //@ modifies nothing
 bool contract_271b6ef2d32d516b49c3(const type_d42adfcd97de517f& self, type_6cb0ce9ea73f1a5a x) noexcept;
@@ -409,10 +407,9 @@ void contract_e270393f7084352fa9fb(type_1a54b25f689a8c04& self, type_53473949bf2
 //@ target seastar::scheduling_group::operator!=(seastar::scheduling_group) const noexcept
 //@ bind {"canonical_signature": "bool (seastar::scheduling_group) const noexcept", "id": "clang:e5f34b6c112ee2ed18e807c6d5cdfd5d3b445e973c716e2ba1bdedbe27421f32", "owner": {"column": 10, "file": "include/seastar/core/scheduling.hh", "line": 383, "offset": 16329}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "d11e017981d0913a8a1077d5abf1db7becebce89b3e5a073e62357cf586f65c7", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-dev": {"dependency_fingerprint": "dc9e7cdb060a12f7ce5784ba43ef594086b77368c2e0d509538ace35e530ceab", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++23-release": {"dependency_fingerprint": "5f89e76e24d227de2d76f0dfff7e99fd8091b787fe0882fc209167d2556da9ae", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-debug": {"dependency_fingerprint": "8224b4a77a322e83cb29dc8d4064c2152791ac7aa59bcbf81f0b250dea8cf484", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-dev": {"dependency_fingerprint": "69e994a528f0bcd23524cafa870976df9133fe352cdab04d8f26fc560e89c7d4", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}, "c++26-release": {"dependency_fingerprint": "471591731b36c56f5dcb69a66d6e7d86c5f0effb03c42cbea0f61e1ea10fc865", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7b07767684600f25f0c1f32ed516bd58ea08824e3798134257c7c9548cc34ec8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sg_id(self) -> integer
-//@ antt other_sg_id(x) -> integer
+//@ pure
 //@ requires true
-//@ ensures result == (sg_id(self) != other_sg_id(x))
+//@ ensures result == (self._id != x._id)
 //@ throws false
 //@ modifies nothing
 bool contract_e5f34b6c112ee2ed18e8(const type_3b9f09396f520326& self, type_d4ff23ae7cf91a39 x) noexcept;

@@ -417,6 +417,7 @@ type_1f48c1a6649c43dd contract_380d95791c415000e7e5(const type_610cf709b0feafc1&
 //@ antt option_defaulted_checked(self, result) -> bool
 //@ requires boost_program_options_ffi_219(self)
 //@ ensures option_defaulted_checked(self, result)
+//@ ensures result == self._defaulted
 //@ throws false
 //@ modifies nothing
 bool contract_3bd45ac52e67d2f48cf4(const type_610cf709b0feafc1& self);
@@ -712,6 +713,7 @@ void contract_82e61494f6a8c2251afd(type_2fdd3e98986982c9& self, type_5bd0a3ef5c2
 //@ antt option_defaulted_checked(self, result) -> bool
 //@ requires boost_program_options_ffi_219(self)
 //@ ensures option_defaulted_checked(self, result)
+//@ ensures result == self._defaulted
 //@ throws false
 //@ modifies nothing
 bool contract_8435967d92858bbf5bd1(const type_894d6840d5ecfcce& self);

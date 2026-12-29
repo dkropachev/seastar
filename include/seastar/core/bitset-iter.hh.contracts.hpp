@@ -65,6 +65,7 @@ type_15ef5d1001f7a5d8 contract_168968ec2d375c25b699(type_debdc8a7bd0b2fb7 bitset
 //@ antt same_position(self, other) -> bool
 //@ requires true
 //@ ensures result == same_position(self, other)
+//@ ensures result == (self._index == other._index)
 //@ throws false
 //@ modifies nothing
 bool contract_1dff9f8a97cc802fec79(const type_ceed627574007c62& self, type_8b903e1aadf7e76b other) noexcept;

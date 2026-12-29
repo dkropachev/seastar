@@ -514,6 +514,7 @@ void contract_07871549aa82598cf5aa(type_68a5b401db2401e4& self, type_555d1e6f6a1
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._enable_server_precedence == true
 //@ throws false
 //@ modifies self
 void contract_0c78ae0d6a9e73c8d87c(type_b2c1fe9fa6fc5e7c& self);
@@ -591,6 +592,7 @@ void contract_13929080f5add4790230(const type_0e1b132ebd8a60b9& self, type_5d825
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._enable_tls_renegotiation == true
 //@ throws false
 //@ modifies self
 void contract_1eaca318d87a3992a660(type_b2c1fe9fa6fc5e7c& self);

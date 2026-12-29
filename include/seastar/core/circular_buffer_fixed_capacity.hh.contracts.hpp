@@ -376,6 +376,7 @@ type_5a9c7bfb94a4a76a contract_7bb91b61bc1992b7d20a(type_8f2d97acc2472365& self)
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
+//@ ensures result == (self._idx == rhs._idx)
 //@ throws true
 //@ modifies nothing
 bool contract_87bb78b44a63499c6d96(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
@@ -442,6 +443,7 @@ type_48cdd8e6cfb5befd contract_a91d5390534ea8356f01(type_35dbd3f4a0ab2cbb n, typ
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
+//@ ensures result == (self._begin == self._end)
 //@ throws true
 //@ modifies nothing
 bool contract_ab5e37a3aa34f1cb2d6a(const type_36cff5114d9a1b63& self);
@@ -511,6 +513,7 @@ type_48cdd8e6cfb5befd contract_b554d9407c334cc0c6cf(const type_8f2d97acc2472365&
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
+//@ ensures result == (self._idx != rhs._idx)
 //@ throws true
 //@ modifies nothing
 bool contract_c1664793f440bc082737(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);

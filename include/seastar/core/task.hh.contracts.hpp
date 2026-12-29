@@ -33,6 +33,7 @@ void contract_0a3311b23db739515f89(type_ced7918b8278458d& self) noexcept;
 //@ antt task_context_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures task_context_consistent(self, result)
+//@ ensures result == self._resume_point
 //@ throws true
 //@ modifies nothing
 type_60ce8a633809b33c contract_0f951d0f03c292d61bee(const type_ced7918b8278458d& self);
@@ -110,6 +111,7 @@ void contract_7944d800b167ff5119fd(type_ced7918b8278458d& self);
 //@ antt task_context_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures task_context_consistent(self, result)
+//@ ensures result == self._sg
 //@ throws true
 //@ modifies nothing
 type_d4ff23ae7cf91a39 contract_a3008ca55ed0e4b75021(const type_ced7918b8278458d& self);

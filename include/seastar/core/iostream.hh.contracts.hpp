@@ -764,6 +764,7 @@ type_985ccee9f848aaa0 contract_e1fff417efc43b60da14(type_7eeeb57b9d4cd9c8& self,
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._value
 //@ throws false
 //@ modifies nothing
 type_433ad827b46c52dd contract_e2b0e34d355c741bf148(const type_15549c2ed5fdcbb2& self);

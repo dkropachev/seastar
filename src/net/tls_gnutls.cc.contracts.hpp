@@ -1690,6 +1690,7 @@ void contract_9c4f5ab50e5d2609575a(type_9f22c0a1ad09ebe1& self);
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._enable_certificate_verification == enable
 //@ throws true
 //@ modifies self
 void contract_9d2098eda1d991c60034(type_f4b259a42d2a15e6& self, bool enable);
@@ -2128,6 +2129,7 @@ type_27aae0b46038dcca contract_cdbb771d7414aa35b8d0(const type_8f47a376440f3993&
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._client_auth
 //@ throws false
 //@ modifies nothing
 type_b49bef50e8fbfe15 contract_cdd9f5763e3606dc8148(const type_f4b259a42d2a15e6& self);
@@ -2150,6 +2152,7 @@ void contract_ce8c163c622afece6f9f(type_9918fd8f9c702ec2& self) noexcept;
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._session_resume_mode
 //@ throws false
 //@ modifies nothing
 type_453c537fd738f93f contract_cf272a5e114704ff9195(const type_f4b259a42d2a15e6& self);

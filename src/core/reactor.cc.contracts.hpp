@@ -6398,6 +6398,7 @@ type_985ccee9f848aaa0 contract_c1bff3888ab71a731af5(type_8cf4ffed8189d470& self,
 //@ requires on_owner_shard(self)
 //@ ensures result == reactor_accounting_count(self)
 //@ ensures result >= 0
+//@ ensures result == self._global_tasks_processed
 //@ throws true
 //@ modifies nothing
 type_433ad827b46c52dd contract_c1cb90cc920cbe5d9133(const type_8cf4ffed8189d470& self);
@@ -6496,6 +6497,7 @@ type_5b6e4ed3726d3192 contract_c79b0d8313688f688ffb(type_040e9493f6a119df sa, ty
 //@ antt reactor_engine_invariant(self) -> bool
 //@ requires true
 //@ ensures reactor_engine_invariant(self)
+//@ ensures self._p == 0
 //@ throws true
 //@ modifies self
 void contract_c7cd5f8883c91bce5e89(type_63eb6842adfbd149& self);
@@ -7505,6 +7507,7 @@ void contract_f011e224f2c0255505d9(type_79c1732cdcf681a9& self);
 //@ antt reactor_engine_invariant(self) -> bool
 //@ requires true
 //@ ensures reactor_engine_invariant(self)
+//@ ensures self._p == p
 //@ throws true
 //@ modifies self
 //@ modifies p

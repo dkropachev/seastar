@@ -1029,6 +1029,7 @@ void contract_c3e13674727598e00a4d(type_084e88991e02a1b2& self, type_53774a60219
 //@ status ready
 //@ requires simple_stream_cursor_bounded(self)
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._size == old(self._size) + size
 //@ throws true
 //@ modifies self
 void contract_c436f75fa1f9635d4fcd(type_7e49b699dfba2e89& self, type_387c7058f6e8c669 arg0, type_1ccd4ff48d738a8a size);

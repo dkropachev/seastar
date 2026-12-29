@@ -1065,6 +1065,7 @@ void contract_5bcf477e46eff9de5f8c(type_54b34762911e343c& self) noexcept;
 //@ status ready
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self._capacity == 0
 //@ throws false
 //@ modifies self
 void contract_61c3dfe384f322ccdd2f(type_b3d1a2e6182fe292& self) noexcept;
@@ -1074,6 +1075,7 @@ void contract_61c3dfe384f322ccdd2f(type_b3d1a2e6182fe292& self) noexcept;
 //@ status ready
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self._plugged_latched == old(self._plugged)
 //@ throws false
 //@ modifies self
 void contract_64721b02ba644d00d697(type_09e194bd6e7e6e9b& self) noexcept;
@@ -1590,6 +1592,7 @@ void contract_9934b768f4eb6dda3f4e(type_09e3e7199dca4daf& self) noexcept;
 //@ requires io_queue_budget_valid(self)
 //@ requires io_queue_starvation_216(self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
+//@ ensures result == self._dispatched_polls
 //@ throws false
 //@ modifies nothing
 type_433ad827b46c52dd contract_9be621965b63361d9af7(const type_35677cf3e83fcf3c& self) noexcept;
@@ -2189,6 +2192,7 @@ void contract_dcaa5ceba7e9339d9526(type_35677cf3e83fcf3c& self, type_57beb24ed10
 //@ requires io_queue_budget_valid(self)
 //@ requires io_queue_starvation_216(self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
+//@ ensures result == self._fq_capacity
 //@ throws false
 //@ modifies nothing
 type_8ed7d511200f18d7 contract_defbb009e23b9ceccb01(const type_35677cf3e83fcf3c& self) noexcept;
@@ -2336,6 +2340,7 @@ void contract_f5dc7c2c3d44f70eec4e(type_98076ce76b53e53c& self, type_637ee83e313
 //@ requires io_queue_budget_valid(self)
 //@ requires io_queue_starvation_216(self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
+//@ ensures result == self._stream
 //@ throws false
 //@ modifies nothing
 type_7714aee64e0a7595 contract_f79667e1d5e9b32154b4(const type_35677cf3e83fcf3c& self) noexcept;

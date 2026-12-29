@@ -217,6 +217,7 @@ struct record_561ed4654e24ce55bc14;
 //@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._next
 //@ throws true
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_0350dca26bfc894da236(type_c5592f51cb845951& self);
@@ -329,6 +330,7 @@ type_e764e252abfa72b0 contract_1b71fb8eb05bc8527c56(type_db2dca7d62edf867& self)
 //@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_queue_io_consistent(self, result)
+//@ ensures result == self._features
 //@ throws true
 //@ modifies nothing
 type_433ad827b46c52dd contract_1c9c3672d1a574e107bb(type_71477868deb55ce1& self);
@@ -387,6 +389,7 @@ void contract_3294eb77a86aede3eed4(type_b16c295dff2ae319& self, type_473a63b3118
 //@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._len
 //@ throws true
 //@ modifies nothing
 type_b30614e938007035 contract_32b352ac3b05fe747098(type_c5592f51cb845951& self);

@@ -190,6 +190,7 @@ type_387c7058f6e8c669 contract_9cab5609b05cd7cfd4c9(const type_0930bad2146d0988&
 //@ requires pipe_channel_buffer_valid(self)
 //@ requires pipe_waiter_progress_216(self)
 //@ ensures pipe_channel_buffer_valid(self) && pipe_channel_transfer_consistent(self, result)
+//@ ensures result == self._read_open
 //@ throws false
 //@ modifies nothing
 bool contract_9e6a66d24aead152d2fb(const type_9cf71d2d46bb6085& self);

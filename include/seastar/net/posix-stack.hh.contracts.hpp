@@ -380,6 +380,7 @@ void contract_bcf4fc39d7dae2e6d3b6(const type_9f82531d7306ccf3& self);
 //@ antt posix_ap_dispatch_table_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_ap_dispatch_table_consistent(self, result)
+//@ ensures result == self._sa
 //@ throws true
 //@ modifies nothing
 type_040e9493f6a119df contract_cc227493330e9c2ca849(const type_547922237fd97308& self);

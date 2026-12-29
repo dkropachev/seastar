@@ -256,6 +256,7 @@ type_2938be61e6b32010 contract_c4a9ed08ba0755a77f4a(const type_70a118d48fbcf4e8&
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == self.u.sa.sa_family
 //@ throws false
 //@ modifies nothing
 type_9e6e358ea5daa087 contract_c76c1f724a2a03e7cb25(const type_70a118d48fbcf4e8& self) noexcept;

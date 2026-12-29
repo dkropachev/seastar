@@ -123,6 +123,7 @@ type_1ccd4ff48d738a8a contract_ae6bbcf850972857e346(const type_c53acbdc24ce0301&
 //@ antt log_buffer_cleared(self) -> bool
 //@ requires os_logging_ffi_219(self)
 //@ ensures log_buffer_cleared(self)
+//@ ensures self._current == old(self._begin)
 //@ throws true
 //@ modifies self
 void contract_afe641120b04ddc15b77(type_c53acbdc24ce0301& self);

@@ -174,6 +174,7 @@ type_985ccee9f848aaa0 contract_56f7071a31e009921fdb(type_d5266c54f9ea6258& self,
 //@ antt ipv4_routing_state_consistent(self, f) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self, f)
+//@ ensures self._packet_filter == f
 //@ throws false
 //@ modifies self
 //@ modifies f

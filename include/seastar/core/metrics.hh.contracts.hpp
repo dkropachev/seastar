@@ -809,6 +809,7 @@ type_8762fc93ba3f786a contract_e102686fbe4b949ffd45(type_8b7101587057245c name, 
 //@ antt metric_registration_consistent(self, result) -> bool
 //@ requires metric_definition_valid(self)
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
+//@ ensures result == self._type
 //@ throws true
 //@ modifies nothing
 type_1f6d8a95b4cacbe5 contract_e4ab3e2abb732fc5b29c(const type_110925a0e0b4a57c& self);

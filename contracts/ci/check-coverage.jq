@@ -87,9 +87,9 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:103,coroutine:17,http:30,json:3,net:40,rpc:28,util:13,websocket:9}))
+         minimum({core:143,coroutine:17,http:30,json:3,net:73,rpc:28,util:17,websocket:9}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({core:65,coroutine:2,http:19,json:1,net:28,rpc:17,util:10,websocket:10}))
+         minimum({core:71,coroutine:2,http:19,json:1,net:30,rpc:17,util:10,websocket:10}))
     and .websocket.scoped_checks["finite-decision"] >= 3
     and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
     and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
@@ -270,8 +270,8 @@ def implementations:
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | length >= (if ($p|endswith("-debug")) then 36 else 33 end)
-          and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 19 else 20 end))
+      and (.member_targets | length >= (if ($p|endswith("-debug")) then 74 else 71 end)
+          and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 20 else 21 end))
           and any(.[]; .name == "seastar::tls::session::eof"
               and .equation.clause == "result == self._eof" and .pure_source_contract == false)
           and any(.[]; .name == "seastar::net::ipv4_udp_impl::native_channel::is_closed"
@@ -309,8 +309,8 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 211 elif ($p|endswith("-dev")) then 210 else 209 end)
-            and (map(select(.pure_source_contract)) | length >= 130))
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 250 elif ($p|endswith("-dev")) then 249 else 248 end)
+            and (map(select(.pure_source_contract)) | length >= 137))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -331,10 +331,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 2722 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 3172 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1476, ownership:84,
-         progress:24, "source-safety":42, "source-contract":932,"finite-decision":18})))
+       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1926, ownership:84,
+         progress:24, "source-safety":42, "source-contract":964,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)

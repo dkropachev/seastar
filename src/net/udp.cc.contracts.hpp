@@ -227,6 +227,7 @@ void contract_6b54d2ec6413e1969cc0(type_a2b5708ae365379e& self, type_0ed46903aba
 //@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures udp_channel_state_consistent(self, result)
+//@ ensures result == self._dst.port
 //@ throws true
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_6ddea1e75618b10b0afb(type_64eed8556512eb6b& self);

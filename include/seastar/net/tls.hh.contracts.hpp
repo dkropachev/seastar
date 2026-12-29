@@ -131,6 +131,7 @@ type_929260ad9b9ea9fe contract_227138190dbcd6092ca4(const type_31fa16241a009a07&
 //@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tls_shutdown_state_consistent(self)
+//@ ensures self._value == value
 //@ throws false
 //@ modifies self
 void contract_22742a124172114d0985(type_a86317766ea97911& self, bool value) noexcept;
