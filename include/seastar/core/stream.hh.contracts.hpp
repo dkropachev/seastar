@@ -93,6 +93,7 @@ void contract_23985c86dab9cc080c74(type_c2eef827fa941fd8& self, type_164df54d9c9
 //@ antt async_stream_subscription_valid(self) -> bool
 //@ requires source_async_stream_subscription_valid(x)
 //@ ensures async_stream_subscription_valid(self)
+//@ ensures self._stream == old(x._stream) && x._stream == nullptr
 //@ throws true
 //@ modifies self
 //@ modifies x

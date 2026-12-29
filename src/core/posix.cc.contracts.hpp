@@ -92,6 +92,7 @@ void contract_6aef7a3f73df47c0966f(const type_e27da3a502443390& self, type_bbccd
 //@ requires source_posix_fd_lifecycle_valid(x)
 //@ requires os_posix_syscall_219()
 //@ ensures posix_fd_lifecycle_valid(self)
+//@ ensures self._valid == old(x._valid) && x._valid == false
 //@ throws true
 //@ modifies self
 //@ modifies x

@@ -274,6 +274,7 @@ void contract_bc06f2b23e202509895a(type_8d4ec44ee51163e5& self) noexcept;
 //@ antt temporary_buffer_bounds_valid(self) -> bool
 //@ requires source_temporary_buffer_bounds_valid(x)
 //@ ensures temporary_buffer_bounds_valid(self)
+//@ ensures self._buffer == old(x._buffer) && x._buffer == nullptr && self._size == old(x._size) && x._size == 0
 //@ throws false
 //@ modifies self
 //@ modifies x

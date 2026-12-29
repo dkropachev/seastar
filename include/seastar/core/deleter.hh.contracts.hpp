@@ -356,6 +356,7 @@ type_caf3b9ce2672b705 contract_a557c250e4e89523bbce(type_53b2b89f719d75ab& self,
 //@ antt source_deleter_chain_acyclic(x) -> bool
 //@ requires source_deleter_chain_acyclic(x)
 //@ ensures deleter_chain_acyclic(self)
+//@ ensures self._impl == old(x._impl) && x._impl == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies x
