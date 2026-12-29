@@ -82,6 +82,22 @@ def verdicts($total):
   and all(.[]; count) and (add == $total);
 def size:
   if endswith("-debug") then 8852 elif endswith("-dev") then 9010 else 9006 end;
+# Every profile target has one evidence category, independent of its verdict.
+def partition($total; $facts):
+  keys == ["declaration_only","no_scoped_evidence","partial","preservation_only","source_and_preservation","source_only"]
+  and all(.[]; count) and (add == $total)
+  and .declaration_only == ($facts.declaration // 0)
+  and .source_only + .source_and_preservation == ($facts["source-contract"] // 0)
+  and .preservation_only + .source_and_preservation == ($facts.preservation // 0);
+def scoped_totals:
+  .scoped_obligations as $s |
+  ($s.evidence_coverage |
+    partition($s.checked_targets + $s.missing_targets; $s.by_kind)
+    and .no_scoped_evidence == $s.missing_targets)
+  and all(.subsystem_coverage[][];
+    . as $area | .evidence_coverage | partition($area.targets; $area.scoped_checks))
+  and ([.subsystem_coverage[][].evidence_coverage | to_entries[]] |
+    group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries) == $s.evidence_coverage;
 def coverage:
   .subsystem_coverage as $coverage |
   ($coverage | keys == profiles and all(.[];
@@ -206,13 +222,49 @@ def http_production:
           .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+def counter_id: "clang:c1cb90cc920cbe5d91338f6e55c9a30fc94c842fb3a87048086b927769637097";
+def counter_production:
+  . as $run |
+  [.production_projections[] | select(.source.binding.specification.target_id == counter_id)] |
+  (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+  and all(.[];
+    .source.binding.profile as $p |
+    ($run.subsystem_coverage[$p].core |
+      .verdict_counts.conditional >= 1 and .scoped_checks.preservation >= 1)
+    and .scalar_index == 0 and (.scalar_bindings | length == 1 and all(.[]; sha))
+    and .source.kind == "scalar-field-projection" and .source.symbol_outcome == "conditional"
+    and (.source.binding |
+      .source == "src/core/reactor.cc" and .name == "seastar::reactor::tasks_processed"
+      and .spec_sha256 == "15b9d6214fa3de5db20d2ce755740341c70abc11b45471d3b666081dec66f729"
+      and .specification.guard == "on_owner_shard"
+      and .specification.field == "_global_tasks_processed"
+      and any(.premises[]; startswith("The caller must establish on_owner_shard(self)."))
+      and .backend.projection.receiver == "seastar::reactor"
+      and .backend.projection.name == .specification.field
+      and .backend.projection.write == false and .backend.projection.signed == false
+      and .backend.access.bits == 64 and .backend.access.offset == 704
+      and .backend.body.code == "488b87c0020000c3"
+      and .backend.body.symbol == "_ZNK7seastar7reactor15tasks_processedEv"
+      and (.backend.linked_image.sha256 as $image |
+        ($image | sha) and any($run.production_projections[];
+          .source.binding.profile == $p and .source.binding.source == "src/http/httpd.cc"
+          and .source.binding.backend.linked_image.sha256 == $image)))
+    and (.source.antt_receipt | kernel and .dual_kernel.shown_theorems == ["scalar.read"]
+      and .dual_kernel.axioms_none_count == 1)
+    and (.bridge | kernel and .dual_kernel.shown_theorems == ["scalar_bridge.read"]
+      and .dual_kernel.axioms_none_count == 1)
+    and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+      and (.evidence_sha256 | sha) and (.evidence |
+        .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+        and .artifacts.checked == .artifacts["checked.verdict"]
+        and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))));
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 56 and .scoped_obligations.by_kind.preservation >= 56
-  and http_production
+  and .warm_cache_hits >= 60 and .scoped_obligations.by_kind.preservation >= 60
+  and http_production and counter_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -272,6 +324,9 @@ def implementations:
           and .owner.offset == .declaration.offset))
       and (.member_targets | length >= (if ($p|endswith("-debug")) then 74 else 71 end)
           and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 20 else 21 end))
+          and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
+              and .member.Getter.Field == "_global_tasks_processed"
+              and .equation.clause == "result == self._global_tasks_processed")
           and any(.[]; .name == "seastar::tls::session::eof"
               and .equation.clause == "result == self._eof" and .pure_source_contract == false)
           and any(.[]; .name == "seastar::net::ipv4_udp_impl::native_channel::is_closed"
@@ -334,13 +389,13 @@ def source:
        (.checked_targets | count and . >= 3172 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1926, ownership:84,
-         progress:24, "source-safety":42, "source-contract":964,"finite-decision":18})))
+         progress:24, "source-safety":42, "source-contract":984,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
        and .value.positive_inputs.probe_sha256 != .value.negative_inputs.probe_sha256
        and .value.deleted_call == "rejected" and .value.executable_outcome == "unproved"))
-  and coverage and reuse
+  and coverage and scoped_totals and reuse
   and .equivalence.equivalent == true and .equivalence.mismatches == []
   and (.gate_report | .exit_code == 1 and .status == "failed"
        and .overall_verdict == "unproved" and .whole_project_complete == false
@@ -407,6 +462,20 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.source_tu_reports["c++23-debug"].evidence.member_targets[] | select(.target_id == counter_id))
+      .equation.clause = "result == 0"),
+  ((.production_projections[] | select(.source.binding.specification.target_id == counter_id))
+     .source.binding.premises = []),
+  ((.production_projections[] | select(.source.binding.specification.target_id == counter_id))
+     .source.binding.specification.guard = "different"),
+  ((.production_projections[] | select(.source.binding.specification.target_id == counter_id))
+     .source.binding.backend.access.offset += 8),
+  (.scoped_obligations.evidence_coverage.declaration_only -= 1 |
+   .scoped_obligations.evidence_coverage.source_and_preservation += 1),
+  (.subsystem_coverage["c++23-dev"].http.evidence_coverage.source_only -= 1 |
+   .subsystem_coverage["c++23-dev"].http.evidence_coverage.partial += 1),
+  (.subsystem_coverage["c++26-release"].net.evidence_coverage.no_scoped_evidence += 1),
+  del(.scoped_obligations.evidence_coverage.preservation_only),
   ((.member_reports["c++23-dev"].evidence.targets[] | select(.target_id == lock_id))
       .member.ConditionalSet.bool_field = "_readers"),
   ((.member_reports["c++26-debug"].evidence.targets[] | select(.target_id == conversion_id))
