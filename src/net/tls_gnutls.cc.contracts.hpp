@@ -2202,11 +2202,10 @@ void contract_d543225a18c6250d945a(const type_1c7a77e744f53c6e& self, type_57beb
 //@ status ready
 //@ antt gnutls_tls_ffi_219(self) -> bool
 //@ antt network_queue_fairness_216(self) -> bool
-//@ antt tls_shutdown_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ requires network_queue_fairness_216(self)
-//@ ensures tls_shutdown_state_consistent(self)
-//@ throws true
+//@ ensures self == old(self)
+//@ throws false
 //@ modifies nothing
 void contract_d8b2a61df66a9954761a(const type_7efaf2f7e7710a43& self);
 

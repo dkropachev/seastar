@@ -111,6 +111,7 @@ type_1ccd4ff48d738a8a contract_381234febc373b9100f2(const type_13ff1b962cee5f47&
 //@ antt prometheus_label_map_consistent(self, result) -> bool
 //@ requires prometheus_aggregation_valid(self)
 //@ ensures prometheus_aggregation_valid(self) && prometheus_label_map_consistent(self, result)
+//@ ensures result == self._values
 //@ throws false
 //@ modifies nothing
 type_6a0682db21276bdd contract_5f9504fc5855dd69494d(const type_f020009810305e8d& self) noexcept;

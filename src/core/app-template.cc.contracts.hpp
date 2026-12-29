@@ -371,6 +371,7 @@ void contract_d9d3a394c5eec51c95a9(type_b316c9f76cf77e1b& self, type_30e9db182d4
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == 0
 //@ throws false
 //@ modifies nothing
 int contract_dd8f51ae18cb0a5d2ead(const type_801aa0777a0c96ef& self);
