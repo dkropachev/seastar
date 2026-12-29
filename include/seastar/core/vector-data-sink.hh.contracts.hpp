@@ -46,6 +46,7 @@ type_985ccee9f848aaa0 contract_57ef1f8ea9d7184e20f6(type_2e772ba0e6bd6dc5& self,
 //@ antt oom_allocation_boundary_218() -> bool
 //@ requires oom_allocation_boundary_218()
 //@ ensures vector_sink_buffer_valid(self)
+//@ ensures self._v == v
 //@ throws true
 //@ modifies self
 //@ modifies v
