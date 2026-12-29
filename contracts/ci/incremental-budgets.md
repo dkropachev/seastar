@@ -7,6 +7,22 @@ enforcement are implemented natively in Rust via `contracts-incremental` and
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
+## Toolchain setup and project memory
+
+The workflow proves the pinned Rattle standard library in its own offline
+container before it builds any project proofs. The toolchain build receives
+the checked-in module lock and the job's Bazel root. It has no access to the
+Seastar checkout, build products or proof reports. The build uses
+`--define=checked=off` and checks the library from source. Its log is
+`toolchain.log` and includes the cgroup peak when the runner exposes it.
+
+Plan for more than 4 GiB during toolchain setup. A fresh local build inside
+the verifier produced a child peak of 9,030,804 KiB. A warm Bazel cache
+can hide that cost. The 4 GiB project limit covers the verifier and its
+waited children with the toolchain installed. The first project pass must
+still miss all 53,736 project cache entries and build the four production
+verdicts. Neither library actions nor scoped checks count as project hits.
+
 ## Six-profile replay
 
 The clean and warm passes evaluate the same 53,736 profile targets. Profile
@@ -15,11 +31,11 @@ previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
 With the generated headers and production plan, the warm pass reuses
-1,904 scoped checks and four full conditional proofs. The scoped checks
-cover 710 member equations, 84 ownership checks, 42 finalizer checks,
+2,324 scoped checks and four full conditional proofs. The scoped checks
+cover 1,130 member equations, 84 ownership checks, 42 finalizer checks,
 30 gate methods, 12 callback and caller safety checks, 1,020 declaration
 checks and six finite decisions. The 24 progress claims overlap those
-targets. Of the 412 complete source contracts, 402 come from member
+targets. Of the 814 complete source contracts, 804 come from member
 equations, six from decisions and four from the linked getter builds.
 The timer includes fresh preprocessing and dependency discovery. The
 initial AST and kernel work appears separately in `scoped_preparation_ms`.

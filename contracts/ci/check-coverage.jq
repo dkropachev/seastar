@@ -14,6 +14,7 @@ def probe_inputs:
 # Keep every reviewed equation and its full-clause coverage.
 def reviewed:
   {
+    "clang:029e712e1c1f42d98d37e682ab77313ccdb2335d741113a8ef22158ee2644053": true,
     "clang:04629c81b65b8008196b0cfe9e77b251e0bf22ac99226f83372691c5fe8daac8": false,
     "clang:0ad89d5910e5b64685bcffc3f9a5806dc0ed298ce66d394aff88c0153e28f7d7": false,
     "clang:0c4e2f4f7dfed39296e58c401f5e6c7738021feb64d41af81ffbbc082577878a": true,
@@ -80,9 +81,9 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:55,coroutine:1,http:10,json:1,net:28,rpc:19,util:10,websocket:8}))
+         minimum({core:64,coroutine:13,http:30,json:3,net:30,rpc:27,util:11,websocket:9}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({core:52,http:9,json:1,net:25,rpc:13,util:9,websocket:8}))
+         minimum({core:52,coroutine:2,http:19,json:1,net:26,rpc:17,util:10,websocket:8}))
     and .websocket.scoped_checks["finite-decision"] >= 1
     and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
     and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
@@ -220,6 +221,7 @@ def implementations:
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
       and (.member_targets | length >= (if ($p|endswith("-debug")) then 23 else 19 end)
+          and (map(select(.pure_source_contract)) | length >= 12)
           and any(.[]; .name == "seastar::rpc::stream_frame::header_size"
               and .equation.clause == "result == 4" and .pure_source_contract == true))));
 def source:
@@ -245,9 +247,11 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 135 else 134 end)
-            and (map(select(.pure_source_contract)) | length >= 116))
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 169 elif ($p|endswith("-dev")) then 168 else 167 end)
+            and (map(select(.pure_source_contract)) | length >= 122))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
+            and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
+                 and all(.header_sha256,.sidecar_sha256,.contract_sha256; sha))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
                  all(reviewed | to_entries[]; .key as $id | ($seen | has($id)) and (.value == false or $seen[.key] == true)))
             and (map(select(.pure_projection == true)) | length >= 57
@@ -264,10 +268,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 1908 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 2328 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":806, ownership:84,
-         progress:24, "source-safety":42, "source-contract":702,"finite-decision":6})))
+       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1130, ownership:84,
+         progress:24, "source-safety":42, "source-contract":814,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -362,6 +366,8 @@ def altered_source:
   (.warm_cache_hits += 1),
   (.subsystem_coverage["c++26-debug"].net.verdict_counts.violated = 1),
   (.member_reports["c++23-dev"].evidence.targets[1].target_id = "unknown"),
+  ((.member_reports["c++23-dev"].evidence.targets[] |
+      select(.name == "seastar::memory::statistics::frees")).target_id = ("clang:" + ("0"*64))),
   del(.gate_method_reports["c++23-debug"].evidence.probe_inputs),
   (.member_reports["c++23-dev"].evidence.probe_inputs.dependencies_sha256 = "missing"),
   del(.deleted_overload_checks["c++26-debug"].negative_inputs),
