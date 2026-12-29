@@ -62,7 +62,7 @@ for std in 23 26; do
                 --spec "$source_dir/contracts/$implementation-projection.json" \
                 > "$output/boolean/$profile-$implementation.json"
         done
-        for implementation in queue dispose; do
+        for implementation in queue dispose features; do
             contracts --root "$source_dir" --container never projection \
                 --profile "$profile" --database "$build/compile_commands.json" \
                 --image "$build/tests/unit/rpc_test" \

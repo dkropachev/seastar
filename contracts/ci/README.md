@@ -90,11 +90,15 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     nor eventual execution of queued tasks.
     The same HTTP images retain four additional Boolean implementations.
     See the [dispatch and JSON checks](coverage-gate.md#check-retained-boolean-implementations).
-    The RPC test images retain the outgoing queue length getter and
-    `coroutine::switch_to::run_and_dispose()`. Both come from the compilation
-    of `src/rpc/rpc.cc`. The first reads an unsigned counter at offset 416.
-    The second preserves the modeled frame and executes only a return.
-    These results do not establish progress of the queue or the coroutine.
+    Three implementations from `src/rpc/rpc.cc` are present in each RPC
+    test image. The queue length getter reads an unsigned counter at
+    offset 416. The empty `coroutine::switch_to::run_and_dispose()`
+    preserves the modeled frame. The compressor factory's `supported()`
+    returns a reference to the 16-byte `_features` field at offset 32.
+    CI checks the returned address against the field layout and the
+    linked instructions. The caller must select this override and keep
+    the factory alive while using the reference. Progress of the queue
+    and the coroutine remains a separate obligation.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
