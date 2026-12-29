@@ -20,8 +20,11 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     With the production plan, 44 of 53,736 profile targets have conditional
     verdicts. Both bundles agree. The 44 warm hits remain below the 85% minimum. The report
-    records 2,340 targets with evidence, including ownership, cleanup, declaration
-    and member checks. For the opcode predicate, `contracts/decisions.json`
+    records 2,376 targets with evidence, including ownership, cleanup, declaration
+    and member checks. Clang confirms 176 deleted declarations per profile.
+    CI checks that each contract excludes calls and runtime effects. A
+    declaration check earns no executable verdict or full cache hit.
+    For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
     input. Inspect `decision_reports` for the 64 theorems per profile.

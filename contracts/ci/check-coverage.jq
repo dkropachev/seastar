@@ -134,6 +134,17 @@ def blockers:
     == ({"boundary/disallowed_verdict":$gate.boundary_audit.violation_count,
          "proof-not-passing":([$gate.profiles[].verdict_counts.unproved // 0] | add),
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
+def no_calls:
+  . as $run |
+  all(profiles[]; . as $p |
+    [$run.deleted_overload_checks[$p],
+     $run.gate_method_reports[$p].evidence.deleted_copy,
+     $run.deleted_declaration_reports[$p].evidence.targets[],
+     $run.source_tu_reports[$p].evidence.deleted_targets[]] |
+    length >= 176 and length == (map(.target_id) | unique | length)
+    and all(.[]; .contract_excludes_call == true)
+    and (map(select(.owner.file == "src/core/file-impl.hh")) | length == 2)
+    and (map(select(.name | startswith("seastar::prometheus::(anonymous)::fmt_buf::"))) | length == 4));
 def deleted:
   keys == profiles and all(to_entries[];
     .key == .value.evidence.profile and (.value |
@@ -253,7 +264,7 @@ def implementations:
         and all($probes[]; (.probe_inputs | probe_inputs) and (.source_sha256 | sha))
         and all(.deleted_targets[],.member_targets[];
           .source_sha256 == $probes[.owner.file].source_sha256 and (.contract_sha256 | sha)))
-      and (.deleted_targets | length >= 17 and all(.[];
+      and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
       and (.member_targets | length >= (if ($p|endswith("-debug")) then 35 else 31 end)
@@ -304,7 +315,7 @@ def source:
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
             and (map(select(.member|type=="object") | .member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
        )))
-  and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
+  and no_calls and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
   and production and (.callback_reports | callbacks) and (.source_tu_reports | implementations)
   and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
@@ -313,9 +324,9 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 2664 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 2700 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1454, ownership:84,
+       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1454, ownership:84,
          progress:24, "source-safety":42, "source-contract":916,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
@@ -408,6 +419,10 @@ def altered_source:
   (.production_projections[2].backend.evidence.artifacts.checked = "unbound"),
   (.production_projections[3].source.binding.specification.absent = 0),
   (.gate_report.budget.summary.warm_cache_hit_rate += 0.000001),
+  (.deleted_declaration_reports["c++23-debug"].evidence.targets[0].contract_excludes_call = false),
+  (.source_tu_reports["c++26-dev"].evidence.deleted_targets[0].contract_excludes_call = false),
+  (.gate_method_reports["c++26-release"].evidence.deleted_copy.contract_excludes_call = false),
+  (.deleted_overload_checks["c++23-dev"].contract_excludes_call = false),
   del(.deleted_declaration_reports["c++26-release"].evidence.probe_inputs),
   (.deleted_declaration_reports["c++23-debug"].evidence.targets[0].owner.line += 1),
   (.restored_scoped_targets = -1),
