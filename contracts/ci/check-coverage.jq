@@ -232,6 +232,52 @@ def http_production:
           .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+def interface_sha: "cd09d6b433e43ea69953dc729db845773bb770e03e1cf45e5f3239a31944e80a";
+def interface_production:
+  . as $run |
+  ["clang:6fb5442c7be386071e8add132314a5ceddd4e41d4392c3d5ef6e94bb78672f90",
+   "clang:a3526eecffdc9d37a7e1cb729206a064278ee9e937053de22b6dc2736760f7ee",
+   "clang:dc9200cf6830773a9601684ef76e8be78cf75ee13201c92bbbecd080270e7439",
+   "clang:937e2781818b8487e2ab92f12007692e691309285e0db3fca4b0dbf4f22d1c2c",
+   "clang:547a9b662c1f8565d8cf84a3df2168011343ea2db18bb9eb1c3ac42f506a9541"] as $ids |
+  ["index","is_loopback","is_up","is_virtual","mtu"] as $methods |
+  ["_index","_loopback","_up","_virtual","_mtu"] as $fields |
+  [.production_projections[] | select(.source.binding.spec_sha256 == interface_sha)] |
+  group_by(.source.binding.profile) |
+  map(.[0].source.binding.profile) == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  and all(.[];
+    .[0].source.binding.profile as $p |
+    ($run.subsystem_coverage[$p].net | .verdict_counts.conditional >= 5 and .scoped_checks.preservation >= 5)
+    and map(.scalar_index) == [range(5)]
+    and map(.source.binding.specification.target_id) == $ids
+    and map(.source.binding.backend.access.offset) == [8,96,98,97,12]
+    and map(.source.binding.backend.access.bits) == [32,8,8,8,32]
+    and map(.source.binding.backend.body.code) == ["8b4708c3","0fb64760c3","0fb64762c3","0fb64761c3","8b470cc3"]
+    and (map(.backend.evidence_sha256) | unique | length == 1)
+    and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 5 and all(.[]; sha)))
+    and all(.[];
+      .scalar_index as $i | $methods[$i] as $method |
+      ("_ZZN7seastar3net19posix_network_stack18network_interfacesEvENK28posix_network_interface_impl"
+         + ($method|length|tostring) + $method + "Ev") as $symbol |
+      .source.kind == "scalar-field-projection" and .source.symbol_outcome == "conditional"
+      and (.source.binding |
+        .source == "src/net/posix-stack.cc" and .translation_unit == .source
+        and .name == ("seastar::net::posix_network_stack::network_interfaces::posix_network_interface_impl::" + $method)
+        and .specification.guard == "posix_socket_syscall_219" and .specification.field == $fields[$i]
+        and any(.premises[]; startswith("The caller must establish posix_socket_syscall_219(self)."))
+        and (.backend | .projection.receiver == "posix_network_interface_impl" and .projection.symbol == $symbol
+          and .projection.name == $fields[$i] and .projection.local_file == "posix-stack.cc"
+          and .projection.write == false and .body.symbol == $symbol
+          and (.linked_image.locations | length == 5
+            and (map(select(.symbol == $symbol)) | length == 1 and .[0].local_file == "posix-stack.cc"))
+          and all(.linked_image.sha256,.object_sha256,.llvm_sha256; sha)))
+      and (.source.antt_receipt | kernel and .dual_kernel.shown_theorems == ["scalar.read"] and .dual_kernel.axioms_none_count == 1)
+      and (.bridge | kernel and .dual_kernel.shown_theorems == ["scalar_bridge.read"] and .dual_kernel.axioms_none_count == 1)
+      and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 # These overloads have identical instructions. Bind each reference to
 # its parameter type, target ID and full symbol in the HTTP executable.
 def query_references:
@@ -269,6 +315,44 @@ def query_references:
       and any($run.production_projections[]; .source.binding.profile == $b.profile
         and .source.binding.source == "src/http/httpd.cc"
         and .source.binding.backend.linked_image.sha256 == $e.linked_image.sha256)
+      and any($b.premises[]; contains("reference identity"))
+      and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
+      and .source.antt_receipt.dual_kernel.shown_theorems == ["reference_source.field"]
+      and .bridge.dual_kernel.shown_theorems == ["reference_bridge.address"]
+      and (.backend | .scope == "generated-reference-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
+def interface_references:
+  . as $run |
+  [{"method": "name", "offset": 16, "size": 16, "code": "488d4710c3", "id": "clang:e47fe89847511dcc89a02134419626e57bf44a754f95c970bb98457fa4ee0d60", "sha": "df46c991c4738c78f0a1149adf179cbaf1f211f84e80cb7a22fbf23b1ceaeb24"},
+   {"method": "addresses", "offset": 48, "size": 24, "code": "488d4730c3", "id": "clang:74c7534c23f87412945c95934dac90b89d165adeaf033a852c36169a1d793afd", "sha": "18db758b5b937233c31391f4da63de664be0e4f5725169a55b9252a5d98c4b5f"}] | all(.[];
+    . as $r |
+    ("_ZZN7seastar3net19posix_network_stack18network_interfacesEvENK28posix_network_interface_impl"
+       + ($r.method|length|tostring) + $r.method + "Ev") as $symbol |
+    [$run.production_projections[] | select(.source.binding.specification.target_id == $r.id)] |
+    (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+    and all(.[];
+      .source.binding as $b | $b.backend as $e |
+      .source.kind == "reference-projection" and .source.symbol_outcome == "conditional"
+      and .source.whole_project_complete == false
+      and $b.name == ("seastar::net::posix_network_stack::network_interfaces::posix_network_interface_impl::" + $r.method)
+      and $b.source == "src/net/posix-stack.cc" and $b.translation_unit == $b.source
+      and $b.spec_sha256 == $r.sha
+      and $b.specification == {target_id:$r.id,reference:("_" + $r.method),function_local:true,guard:"posix_socket_syscall_219"}
+      and $e.projection.receiver == "posix_network_interface_impl" and $e.projection.name == $b.specification.reference
+      and $e.projection.symbol == $symbol and $e.projection.inline == true and $e.projection.local_file == "posix-stack.cc"
+      and $e.address == {offset:$r.offset,size:$r.size,align:8}
+      and $e.body == {symbol:$symbol, code:$r.code,calls:{}}
+      and ($e.linked_image.locations | length == 1 and .[0].symbol == $symbol
+        and .[0].local_file == "posix-stack.cc" and .[0].size == 5)
+      and all($e.linked_image.sha256,$e.object_sha256,$e.llvm_sha256,$b.preprocessed_sha256; sha)
+      and any($run.production_projections[]; .source.binding.profile == $b.profile
+        and .source.binding.spec_sha256 == interface_sha
+        and .source.binding.backend.linked_image.sha256 == $e.linked_image.sha256)
+      and any($b.premises[]; startswith("The caller must establish posix_socket_syscall_219(self)."))
       and any($b.premises[]; contains("reference identity"))
       and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
       and .source.antt_receipt.dual_kernel.shown_theorems == ["reference_source.field"]
@@ -936,8 +1020,8 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 254 and .scoped_obligations.by_kind.preservation >= 254
-  and http_production and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
+  and .warm_cache_hits >= 282 and .scoped_obligations.by_kind.preservation >= 282
+  and http_production and interface_production and interface_references and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and receiver_production
   and ((.production_projections |= map(select(.source.binding.backend.receiver_guard == null)))
     | bool_implementations and pointer_production and invariant_production)
@@ -1096,13 +1180,25 @@ def primary_empty_methods:
     and empty_method($b;"yield_awaiter::await_resume";["_consumer","_should_suspend"];null));
 
 def header_contracts:
-  ring_reads and
-  direct_read("seastar::net::interface::hw_address";"on_reactor_shard(self)";"result == self._hw_address")
+  ring_reads
+  and direct_read("seastar::rpc::connection::get_stats_internal";"on_owner_shard(self)";"result == self._stats")
+  and direct_read("seastar::rpc::server::connection::info";"server_conn_on_owner_shard(self)";"result == self._info")
+  and direct_read("seastar::rpc::server::connection::get_server";null;"result == self._info.server")
+  and direct_read("seastar::coroutine::switch_to::waiting_task";null;"result == self._task")
+  and direct_read("seastar::coroutine::switch_to::await_resume";"on_owner_shard(self)";"result == self._prev_sg")
+  and direct_read("seastar::max_scheduling_groups";null;"result == 16")
+  and direct_read("seastar::net::interface::hw_address";"on_reactor_shard(self)";"result == self._hw_address")
   and direct_write("seastar::net::ipv4_udp::set_queue_size";"_queue_size";"on_reactor_shard(self)";"size")
   and direct_write("seastar::rpc::logger::set";"_seastar_logger";null;"logger")
   and direct_write("seastar::http::reply::skip_body";"_skip_body";null;"true");
 def implementation_contracts:
-  metadata_read("metric_family"; "_family_info")
+  . as $rows |
+  all("index","mtu","name","addresses","is_loopback","is_virtual","is_up";
+    . as $method | $rows |
+    direct_read(("seastar::net::posix_network_stack::network_interfaces::posix_network_interface_impl::" + $method);
+      "posix_socket_syscall_219(self)"; ("result == self._" + ($method|ltrimstr("is_")))))
+  and direct_read("seastar::memory::get_heap_profiling_sample_rate";null;"result == 0")
+  and metadata_read("metric_family"; "_family_info")
   and metadata_read("metric_family_iterator"; "_info._family_info")
   and native_read("native_socket_impl::get_reuseaddr"; false)
   and native_read("native_connected_socket_impl::get_keepalive"; false)
@@ -1130,7 +1226,7 @@ def implementations:
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
       and (.member_targets | implementation_contracts and length >= 277
-          and (map(select(.pure_source_contract)) | length >= 57)
+          and (map(select(.pure_source_contract)) | length >= 65)
           and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
               and .member.Getter.Field == "_global_tasks_processed"
               and .equation.clause == "result == self._global_tasks_processed")
@@ -1172,7 +1268,7 @@ def source:
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
        and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 488 elif ($p|endswith("-dev")) then 487 else 483 end)
-            and (map(select(.pure_source_contract)) | length >= 185))
+            and (map(select(.pure_source_contract)) | length >= 191))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion and primary_reads and primary_empty_methods
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -1196,7 +1292,7 @@ def source:
        (.checked_targets | count and . >= 6274 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:1482, exit:42, "member-equation":4582, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1494,"finite-decision":42})))
+         progress:24, "source-safety":42, "source-contract":1578,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1269,6 +1365,18 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.source_tu_reports["c++26-dev"].evidence.member_targets[] |
+    select(.name | endswith("::posix_network_interface_impl::name"))).caller_precondition = null),
+  ((.member_reports["c++23-debug"].evidence.targets[] |
+    select(.name == "seastar::rpc::connection::get_stats_internal")).pure_source_contract = false),
+  ((.production_projections[] | select(.source.kind == "reference-projection" and .source.binding.specification.function_local == true))
+    .source.binding.backend.address.offset += 8),
+  ((.production_projections[] | select(.source.binding.spec_sha256 == interface_sha))
+    .source.binding.backend.linked_image.locations[].local_file = "other.cc"),
+  ((.production_projections[] | select(.source.binding.spec_sha256 == interface_sha))
+    .source.binding.backend.body.symbol = "other"),
+  ((.production_projections[] | select(.source.binding.spec_sha256 == interface_sha))
+    .source.binding.specification.guard = "other"),
   (.member_reports["c++23-debug"].evidence.pure_virtual_declarations[0].executable_outcome = "conditional"),
   (.member_reports["c++26-dev"].evidence.pure_virtual_declarations[0].declaration.symbol = "wrong"),
   (.source_tu_reports["c++26-release"].evidence.pure_virtual_declarations[0].requires_dispatch_proof = false),

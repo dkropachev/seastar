@@ -4,7 +4,8 @@
   bazel_root: ($backend + "/scratch"),
   requests: [
     (["opcode-projection","websocket"], ["http-projections","httpd"], ["counter-projection","httpd"],
-     ["util-projection","httpd"],
+     ["util-projection","httpd"], ["interface-projections","abort_source"],
+     ["interface-name","abort_source"], ["interface-addresses","abort_source"],
      ["dispatchable-projection","httpd"], ["batch-flush-projection","httpd"], ["per-core-projection","httpd"],
      ["json-projection","httpd"], ["queue-projection","rpc"], ["dispose-projection","rpc"],
      ["features-projection","rpc"],
