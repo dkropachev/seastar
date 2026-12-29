@@ -34,15 +34,18 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    The header batch checks 211 member equations in Debug, 212 in Dev
-    and 213 in Release. Of those, at least 130 per profile cover the full source
-    contract. Each batch checks exclusive acquisition in
-    `shared_mutex::try_lock()` and the Boolean conversion of the TLS
+    The header batch checks at least 444 member equations in Debug,
+    446 in Dev and 447 in Release. Each batch checks exclusive acquisition
+    in `shared_mutex::try_lock()` and the Boolean conversion of the TLS
     shutdown option. The lock proof covers the return value and state
     change. It gives no scheduling or fairness guarantee.
-    The implementation files add 36 equations in Debug and
-    33 in Dev and Release. Of these, 19 in Debug and 20 in the other
-    profiles cover complete source contracts. The remaining equations
+    The implementation files add at least 261 equations per profile.
+    A complete source contract for a single assignment must name the
+    exact field written. CI checks the logger, queue size, reply and
+    HTTP server setters. It also checks that the queue size setter and
+    reactor task counter retain the caller's shard obligation in
+    `caller_precondition`. The equations do not establish shard ownership.
+    The remaining partial equations
     cover individual clauses. For example, the TLS EOF getter returns
     its Boolean field. The separate shutdown predicate remains open.
     See `source_tu_reports` for these equations and 23 deleted declarations
