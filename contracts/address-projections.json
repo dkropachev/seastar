@@ -1,0 +1,28 @@
+{
+  "methods": [
+    {
+      "target_id": "clang:a8280ee8a407d6787fd14f12982b19351ad93f73485f6144767d60442630b13c",
+      "field": "_host_address",
+      "guard": "on_reactor_shard",
+      "value_type": "seastar::net::ipv4_address"
+    },
+    {
+      "target_id": "clang:1bd78c5f1d9e41f94568b3e757a0a01ccd62a4b8c35c0ca0747b31621e2d55fb",
+      "field": "_gw_address",
+      "guard": "on_reactor_shard",
+      "value_type": "seastar::net::ipv4_address"
+    },
+    {
+      "target_id": "clang:f528799f19125cde087bbddec32c236d2a9cbedfc8a173cae90d3051afdf3597",
+      "field": "_netmask",
+      "guard": "on_reactor_shard",
+      "value_type": "seastar::net::ipv4_address"
+    },
+    {
+      "target_id": "clang:a8caf968aa42ce6d5b0991f9bc983eac4baecf160d30c991b31804b96b269b8e",
+      "field": "_packet_filter",
+      "guard": "on_reactor_shard",
+      "value_type": "seastar::net::ip_packet_filter *"
+    }
+  ]
+}
