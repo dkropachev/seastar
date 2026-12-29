@@ -6,7 +6,7 @@ work=$(realpath "$2")
 output=$(realpath "$3")
 jobs=${JOBS:-4}
 cd "$work"
-mkdir -p "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline"
+mkdir -p "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline" "$output/branches"
 
 # Use the release in cooking_recipe.cmake. The system version in the
 # current toolchain image is outside the project's accepted range.
@@ -84,5 +84,17 @@ for std in 23 26; do
             --arg source "$(sha256sum "$source_dir/include/seastar/rpc/rpc.hh" | cut -d' ' -f1)" \
             --arg sidecar "$(sha256sum "$source_dir/include/seastar/rpc/rpc.hh.contracts.hpp" | cut -d' ' -f1)" \
             -f "$source_dir/contracts/ci/check-inline.jq" "$output/inline/$profile.json"
+        for side in client server; do
+            contracts --root "$source_dir" --container never projection \
+                --profile "$profile" --database "$build/compile_commands.json" \
+                --image "$build/tests/unit/rpc_test" \
+                --spec "$source_dir/contracts/stream-$side-branch.json" \
+                > "$output/branches/$profile-$side.json"
+        done
+        jq -se --slurpfile read "$output/inline/$profile.json" \
+            --slurpfile client "$source_dir/contracts/stream-client-branch.json" \
+            --slurpfile server "$source_dir/contracts/stream-server-branch.json" \
+            -f "$source_dir/contracts/ci/check-stream-branches.jq" \
+            "$output/branches/$profile-client.json" "$output/branches/$profile-server.json"
     done
 done
