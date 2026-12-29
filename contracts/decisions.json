@@ -5,5 +5,19 @@
     "field": "opcode",
     "bits": 4,
     "accepted": [0, 1, 2, 8, 9, 10]
+  },
+  {
+    "authority": "seastar::experimental::websocket::websocket_parser::connection_state (valid=0, closed=1, error=2)",
+    "target_id": "clang:5e59a79acece7b7c1671773373441b8e8423b90224d774f44314bae6338c9e68",
+    "field": "_cstate",
+    "bits": 8,
+    "accepted": [0]
+  },
+  {
+    "authority": "seastar::experimental::websocket::websocket_parser::connection_state (valid=0, closed=1, error=2)",
+    "target_id": "clang:9a62602c4cab78368986484b109e609ad26366038fe40b5ac0a90381a976761d",
+    "field": "_cstate",
+    "bits": 8,
+    "accepted": [1]
   }
 ]

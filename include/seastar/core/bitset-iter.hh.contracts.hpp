@@ -31,6 +31,7 @@ struct type_ef9baedff2f457dd;
 //@ antt dereferenceable(self) -> bool
 //@ requires dereferenceable(self)
 //@ ensures 0 <= result && result < 64
+//@ ensures result == self._index
 //@ throws false
 //@ modifies nothing
 int contract_03c5c0267a3f18f44f01(const type_ceed627574007c62& self) noexcept;
