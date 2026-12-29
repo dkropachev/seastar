@@ -113,6 +113,15 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     that instruction. Other calls, control flow and the subsequent timeout
     assignment remain open. The reports in `projections/inline` stay
     separate from whole-symbol coverage.
+    The client and server loops also branch on `is_stream()` at
+    `src/rpc/rpc.cc:1088` and `:1323`. CI checks each loop and its
+    coroutine resume function. A true byte reaches the direct call to
+    `handle_stream_frame()` with the same connection in RSI. A false byte
+    branches past that call. The two kernels check the address and both
+    decisions. The verifier also checks the linked target and jump boundary
+    in each RPC image. These reports in `projections/branches` assume a
+    live connection and valid stack. They leave later processing and the
+    handler body open and do not add to whole-symbol totals.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project

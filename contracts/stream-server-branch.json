@@ -1,0 +1,17 @@
+{
+  "target_id": "clang:573ac238d681df3b2bbbac82aedfb95dc908561ff5162e81a2c3082f834fd032",
+  "translation_unit": "src/rpc/rpc.cc",
+  "field": "_is_stream",
+  "inline_site": {
+    "line": 1323,
+    "column": 17,
+    "callers": [
+      "_ZN7seastar3rpc6server10connection7processEv",
+      "_ZN7seastar3rpc6server10connection7processEv.resume"
+    ],
+    "fallthrough_call": {
+      "when": true,
+      "symbol": "_ZN7seastar3rpc10connection19handle_stream_frameEv"
+    }
+  }
+}
