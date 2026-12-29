@@ -160,6 +160,7 @@ type_f7fce41c4d82fb92 contract_0ff40a54da3bafcd6e02(type_7ed3d92f5ce24cb3& self,
 //@ antt native_stack_socket_consistent(self, result) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ ensures native_stack_socket_consistent(self, result)
+//@ ensures result == self._addresses
 //@ throws true
 //@ modifies nothing
 type_062512944050ae2e contract_136d7c4e1e3fc2481b14(const type_202e197e62416b12& self);

@@ -253,6 +253,7 @@ void contract_d03c81bd2b664897bca2(type_648cf1c4a376a36b& self) noexcept;
 //@ antt bounded_queue_capacity_valid(self) -> bool
 //@ requires true
 //@ ensures bounded_queue_capacity_valid(self)
+//@ ensures self._max == size
 //@ throws true
 //@ modifies self
 void contract_d5708d804788311a9cad(type_648cf1c4a376a36b& self, type_1ccd4ff48d738a8a size);

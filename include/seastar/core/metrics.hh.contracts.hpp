@@ -319,6 +319,7 @@ type_8762fc93ba3f786a contract_2ac5b370c1ee024605f9(type_8b7101587057245c name, 
 //@ status ready
 //@ requires true
 //@ ensures metric_definition_valid(self)
+//@ ensures self._type == t
 //@ throws true
 //@ modifies self
 //@ modifies h
@@ -563,6 +564,7 @@ type_8762fc93ba3f786a contract_89acb6029886a6be43b0(type_8b7101587057245c name, 
 //@ status ready
 //@ requires true
 //@ ensures metric_definition_valid(self)
+//@ ensures self._type == t
 //@ throws true
 //@ modifies self
 void contract_92ec15715c5482149602(type_110925a0e0b4a57c& self, type_59014d7219a41298 h, type_1f6d8a95b4cacbe5 t);

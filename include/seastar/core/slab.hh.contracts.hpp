@@ -125,6 +125,7 @@ void contract_0c636e487d1f58c6074b(type_0451dc64bd5d8196& self);
 //@ antt slab_allocation_consistent(self, result) -> bool
 //@ requires slab_lru_ring_consistent(self)
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ ensures result == self._refcnt
 //@ throws false
 //@ modifies self
 type_9919462033fc4b4a contract_0e4bf1377225d4f89b6c(type_3cf37b7625f76f71& self);
@@ -162,6 +163,7 @@ type_929260ad9b9ea9fe contract_1bc45bb303dc766ca327(const type_93be0bb65cc68e30&
 //@ antt slab_lru_ring_consistent(self) -> bool
 //@ requires oom_allocation_boundary_218()
 //@ ensures slab_lru_ring_consistent(self)
+//@ ensures self._size == size && self._slab_class_id == slab_class_id
 //@ throws true
 //@ modifies self
 void contract_1bdce13a2f7ce92a066b(type_0451dc64bd5d8196& self, type_1ccd4ff48d738a8a size, type_0750fddd0372e139 slab_class_id);
@@ -566,6 +568,7 @@ void contract_ca015ade93b88437061d(type_3cf37b7625f76f71& self, type_bbccd59c2eb
 //@ antt slab_allocation_consistent(self, result) -> bool
 //@ requires slab_lru_ring_consistent(self)
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ ensures result == self._free_objects
 //@ throws false
 //@ modifies self
 type_c731c48b19577b04 contract_cb2184af4475aea5c741(type_3cf37b7625f76f71& self);

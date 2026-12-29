@@ -138,6 +138,7 @@ type_4f168b953a30da5c contract_098741df36648003f18a(const type_54b34762911e343c&
 //@ antt io_queue_dispatch_consistent(self, result) -> bool
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
+//@ ensures result == self._token_bucket
 //@ throws false
 //@ modifies self
 type_02d288a082d39be5 contract_0ff68c1547b3ce38bf99(type_d6be7c58298dc523& self) noexcept;
@@ -179,6 +180,7 @@ void contract_26194b3404ecb2b155fc(type_d6be7c58298dc523& self, type_076c1d19493
 //@ antt io_queue_dispatch_consistent(self, result) -> bool
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
+//@ ensures result == self._sink
 //@ throws false
 //@ modifies self
 type_40c752385518368a contract_4411277518d7ddd5f5dd(type_54b34762911e343c& self) noexcept;

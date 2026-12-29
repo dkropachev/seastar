@@ -271,6 +271,7 @@ type_1a277530dae161f5 contract_950e4f361ac0d8873de1();
 //@ requires cpu_resource_layout_valid(self)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
+//@ ensures result == self.cpu_sets
 //@ throws false
 //@ modifies self
 type_f64f5853dcc11548 contract_a239ec5af7dd32408164(type_f0eeef83dac5bb5c& self);

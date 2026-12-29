@@ -207,6 +207,7 @@ void contract_7a596086e2f891167d0c(type_439d8b3027acad73& self) noexcept;
 //@ antt weak_ptr_intrusive_list_consistent(self) -> bool
 //@ requires true
 //@ ensures weak_ptr_intrusive_list_consistent(self)
+//@ ensures self._ptr == p
 //@ throws false
 //@ modifies self
 //@ modifies p

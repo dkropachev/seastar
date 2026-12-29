@@ -44,6 +44,7 @@ type_1ccd4ff48d738a8a contract_0ec5e3fb1ba1afb74515(const type_c53acbdc24ce0301&
 //@ antt log_buffer_data_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
 //@ ensures log_buffer_data_returned(self, result)
+//@ ensures result == self._begin
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_113756ed20c5613d312f(const type_c53acbdc24ce0301& self) noexcept;

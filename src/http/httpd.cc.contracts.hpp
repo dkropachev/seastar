@@ -815,6 +815,7 @@ type_51607bf02265ee31 contract_482185e6ae8c2b95c4e6(type_006cd4985f5d59c6& self,
 //@ antt returns_server_header_opt(self, result) -> bool
 //@ requires true
 //@ ensures returns_server_header_opt(self, result)
+//@ ensures result == self._server_header
 //@ throws false
 //@ modifies nothing
 type_d4f4d65fcbdfd1b6 contract_4828b6a91e3be66d9654(const type_006cd4985f5d59c6& self);
@@ -1437,6 +1438,7 @@ type_359703216daf0222 contract_bf6d1b50e6ac6d78e3eb(const type_e30131a2f00ef205&
 //@ antt returns_write_stream_ref(self, result) -> bool
 //@ requires true
 //@ ensures returns_write_stream_ref(self, result)
+//@ ensures result == self._write_buf
 //@ throws false
 //@ modifies nothing
 type_9920d12308d4f88d contract_bfa571550f73e0f3fa1f(type_27c6a33b51eaed56& self);

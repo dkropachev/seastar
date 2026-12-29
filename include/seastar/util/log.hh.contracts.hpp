@@ -145,6 +145,7 @@ type_94df3091aa6647a1 contract_17bb8b7f2c59e7beb3ce(type_3671539737100d1f& self,
 //@ antt logger_name_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
 //@ ensures logger_name_returned(self, result)
+//@ ensures result == self._name
 //@ throws false
 //@ modifies nothing
 type_ab24cb8636b93760 contract_1896bc06a30ce6ea77c5(const type_3a93daf37122326a& self) noexcept;

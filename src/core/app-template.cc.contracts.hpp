@@ -241,6 +241,7 @@ void contract_65e0bae7afa203995417(type_a2415c123f6afe0a& self);
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == self._app_opts
 //@ throws false
 //@ modifies self
 type_95fbb71d63d19128 contract_731d488d1cc40a94a10a(type_b316c9f76cf77e1b& self);
@@ -281,6 +282,7 @@ void contract_8c6d7be804f92b0ce945(type_6e71bd5d3461eb5b& self);
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == self._opts
 //@ throws false
 //@ modifies nothing
 type_d810781f0a3fa464 contract_8e293e8d7822be9e7483(const type_b316c9f76cf77e1b& self);
@@ -293,6 +295,7 @@ type_d810781f0a3fa464 contract_8e293e8d7822be9e7483(const type_b316c9f76cf77e1b&
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == self._opts_conf_file
 //@ throws false
 //@ modifies self
 type_95fbb71d63d19128 contract_90fb70e091770ad9c1c3(type_b316c9f76cf77e1b& self);

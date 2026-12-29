@@ -366,6 +366,7 @@ type_ef9baedff2f457dd contract_4b5749b4d2ec0319e476(type_b5362a100da977c7& self)
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures circular_ring_bounds_valid(self)
+//@ ensures self.cb == b && self.idx == i
 //@ throws false
 //@ modifies self
 //@ modifies b

@@ -156,6 +156,7 @@ type_e632b7095b0bf32c contract_1497c5859797015ec321(const type_d6d1686928e1bbb2&
 //@ antt bucket_bucket_value(self, result) -> bool
 //@ requires true
 //@ ensures bucket_bucket_value(self, result)
+//@ ensures result == self._bucket
 //@ throws false
 //@ modifies nothing
 type_9a5f6537e853ccd3 contract_1a2ec705bbe334f7c674(const type_9f55e5f3b766bb99& self) noexcept;

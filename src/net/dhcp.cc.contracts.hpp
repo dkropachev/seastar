@@ -260,6 +260,7 @@ void contract_629e6cd207501bd896f1(type_ea1ed781f4e15195& self);
 //@ antt dhcp_packet_wire_valid(self) -> bool
 //@ requires true
 //@ ensures dhcp_packet_wire_valid(self)
+//@ ensures self.type == t
 //@ throws true
 //@ modifies self
 void contract_79b452077706f22aa366(type_c00d3c30bf641ac6& self, type_47365469e2dc596a t);
@@ -404,6 +405,7 @@ void contract_bea5ea723259f47c6b61(type_03ac0db68c142587& self, type_20e1cf34839
 //@ antt dhcp_packet_wire_valid(self) -> bool
 //@ requires true
 //@ ensures dhcp_packet_wire_valid(self)
+//@ ensures self.type == t
 //@ throws true
 //@ modifies self
 void contract_cbcdbc12f353a9381397(type_f6c59a409cfba38c& self, type_c7d987dfe5548180 t);

@@ -2045,6 +2045,7 @@ type_50e3faf4a69f6531 contract_ff11e87af204f7b3569c(type_30ae71ef45a0632a cred, 
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._client_auth == auth
 //@ throws false
 //@ modifies self
 void contract_ff6f9e5a8c606a796b2b(type_b2c1fe9fa6fc5e7c& self, type_b49bef50e8fbfe15 auth);

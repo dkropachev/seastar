@@ -241,6 +241,7 @@ bool contract_b631af2e932d10eed36e(type_9cf71d2d46bb6085& self);
 //@ antt pipe_channel_buffer_valid(self) -> bool
 //@ requires true
 //@ ensures pipe_channel_buffer_valid(self)
+//@ ensures self._bufp == bufp
 //@ throws false
 //@ modifies self
 //@ modifies bufp
@@ -311,6 +312,7 @@ type_985ccee9f848aaa0 contract_f0173e841a8cec25bec9(type_8e66680bafd4a17b& self,
 //@ antt pipe_channel_buffer_valid(self) -> bool
 //@ requires true
 //@ ensures pipe_channel_buffer_valid(self)
+//@ ensures self._bufp == bufp
 //@ throws false
 //@ modifies self
 //@ modifies bufp

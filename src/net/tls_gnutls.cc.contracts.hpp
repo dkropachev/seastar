@@ -906,6 +906,7 @@ void contract_280d7578db8c865d92bd(type_e97544f3f27de6db& self, type_1303c06b0b0
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._client_auth == ca
 //@ throws true
 //@ modifies self
 void contract_28facb26019190400202(type_f4b259a42d2a15e6& self, type_b49bef50e8fbfe15 ca);

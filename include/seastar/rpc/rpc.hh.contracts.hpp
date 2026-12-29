@@ -975,6 +975,7 @@ bool contract_b57716d1900895f97e71(const type_2810a86c6c899f62& self, type_e728f
 //@ requires callback_contract_217(process_func)
 //@ requires valid_shard_id(processing_shard)
 //@ ensures batched_queue_idle(self)
+//@ ensures self._processing_shard == processing_shard
 //@ throws false
 //@ modifies self
 //@ modifies process_func

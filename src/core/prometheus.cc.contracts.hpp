@@ -842,6 +842,7 @@ type_929260ad9b9ea9fe contract_40052d582ce958105742(const type_b588433be58e1267&
 //@ requires iterator_dereferenceable(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
+//@ ensures result == self._info
 //@ throws false
 //@ modifies nothing
 type_dc377ccc9a39d2fb contract_41ddfa13bcf8d3028535(type_b26caec5adfaeb48& self);

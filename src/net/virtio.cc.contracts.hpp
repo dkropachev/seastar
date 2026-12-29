@@ -319,6 +319,7 @@ void contract_19df4cfaa937636cf1db(type_db2dca7d62edf867& self);
 //@ requires virtio_dma_ring_219(self)
 //@ requires network_queue_fairness_216(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._available_descriptors
 //@ throws true
 //@ modifies nothing
 type_e764e252abfa72b0 contract_1b71fb8eb05bc8527c56(type_db2dca7d62edf867& self);
@@ -695,6 +696,7 @@ void contract_78aa70e26e631397aa9c(type_db2dca7d62edf867& self);
 //@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._config
 //@ throws true
 //@ modifies nothing
 type_1579da35b84a0b81 contract_7aa2b660ac8657a0e99e(type_db2dca7d62edf867& self);

@@ -143,6 +143,7 @@ type_34361a0304b4535c contract_0e83a9a133a3d4b99653(type_e70ecd4d731b7f2b& self)
 //@ antt netdev_stats_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures netdev_stats_consistent(self)
+//@ ensures self.copy_frags == old(self.copy_frags) + nr_frags && self.copy_bytes == old(self.copy_bytes) + bytes
 //@ throws false
 //@ modifies self
 void contract_1445d2b8fe3b05f0e657(type_5a6162e0c938aa11& self, type_433ad827b46c52dd nr_frags, type_433ad827b46c52dd bytes);
@@ -186,6 +187,7 @@ void contract_33dbf231117285dcd0a1(type_7f95cdfe858dc98e& self, type_7426afc489d
 //@ antt netdev_stats_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures netdev_stats_consistent(self)
+//@ ensures self.nr_frags == old(self.nr_frags) + nfrags && self.bytes == old(self.bytes) + nbytes
 //@ throws false
 //@ modifies self
 void contract_375abd83b7600490209b(type_5a6162e0c938aa11& self, type_433ad827b46c52dd nfrags, type_433ad827b46c52dd nbytes);

@@ -867,6 +867,7 @@ void contract_5b73fc4f9268bbd50562(type_2da04926118785c8& self);
 //@ antt tcp_tcb_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tcp_tcb_state_consistent(self, result)
+//@ ensures result == self._state
 //@ throws true
 //@ modifies nothing
 type_106884cd12cf6bdc contract_5d29c08afd5ddf06cca8(type_2da04926118785c8& self);

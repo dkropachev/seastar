@@ -994,6 +994,7 @@ bool contract_f000a07f27c9aa7a712d(type_fc8d80a29bffb6d5 arg0);
 //@ requires true
 //@ ensures units_count(self) == n
 //@ ensures units_sem_ptr(self, sem)
+//@ ensures self._sem == sem && self._n == n
 //@ throws false
 //@ modifies self
 void contract_f45510b39fdbebf2c34a(type_2d972405b8fde442& self, type_329c688c706e8f1c sem, type_1ccd4ff48d738a8a n) noexcept;

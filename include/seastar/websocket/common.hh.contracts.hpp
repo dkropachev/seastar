@@ -164,6 +164,7 @@ type_1ccd4ff48d738a8a contract_d8d30668e9786a975fd3(const type_ed60efdbc76d9edb&
 //@ antt queue_pointer_stored(self, data) -> bool
 //@ requires non_null_queue(data)
 //@ ensures queue_pointer_stored(self, data)
+//@ ensures self.data == data
 //@ throws false
 //@ modifies self
 void contract_e4f6224ef89ac67581bc(type_ed60efdbc76d9edb& self, type_3bbcd38c1779698c data);
@@ -175,6 +176,7 @@ void contract_e4f6224ef89ac67581bc(type_ed60efdbc76d9edb& self, type_3bbcd38c177
 //@ antt queue_pointer_stored(self, data) -> bool
 //@ requires non_null_queue(data)
 //@ ensures queue_pointer_stored(self, data)
+//@ ensures self.data == data
 //@ throws false
 //@ modifies self
 void contract_ea01dc9488cdebf9d128(type_d1f191a4e77044f6& self, type_3bbcd38c1779698c data);

@@ -54,6 +54,7 @@ bool contract_5751301840ae962851f4(const type_aa4c3e71931f2d5e& self, type_ddaeb
 //@ requires relabel_rule_pattern_valid(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
+//@ ensures result == self._regex
 //@ throws false
 //@ modifies nothing
 type_beaa7a5f173af5b9 contract_916ade02afd5005d13a0(const type_aa4c3e71931f2d5e& self) noexcept;
@@ -78,6 +79,7 @@ type_fe07d393bd64e1d2 contract_9990ae9fd9b64a6d8be5(type_aa4c3e71931f2d5e& self,
 //@ requires relabel_rule_pattern_valid(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
+//@ ensures result == self._regex_str
 //@ throws false
 //@ modifies nothing
 type_ddaeb94057014449 contract_a9622cf9e75d8cf76fe5(const type_aa4c3e71931f2d5e& self) noexcept;

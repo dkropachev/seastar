@@ -174,6 +174,7 @@ type_1ccd4ff48d738a8a contract_2b84881a61e23baa0949(const type_36cff5114d9a1b63&
 //@ antt fixed_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures fixed_ring_bounds_valid(self)
+//@ ensures self._start == start && self._idx == idx
 //@ throws false
 //@ modifies self
 //@ modifies start

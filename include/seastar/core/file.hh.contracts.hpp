@@ -889,6 +889,7 @@ type_1f9aaea999b9ef12 contract_f6cccdf6bad2a9723365(type_ab4811415c4ae1e2& self,
 //@ requires file_handle_state_valid(self)
 //@ requires io_completion_progress_216(self)
 //@ ensures file_handle_state_valid(self) && file_io_state_consistent(self, result)
+//@ ensures result == self._addr
 //@ throws false
 //@ modifies nothing
 type_bbccd59c2eb9b737 contract_fd18c2fd42500571d482(const type_ab4811415c4ae1e2& self) noexcept;
