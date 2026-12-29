@@ -532,6 +532,7 @@ void contract_f6fb5deaf2b730d247a1(type_908eec9c8cc1fe4c& self, type_dc1ed78c45d
 //@ antt chunked_fifo_order_consistent(self, result) -> bool
 //@ requires chunked_fifo_chain_valid(self)
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
+//@ ensures result == (self._chunk == o._chunk && self._item_index == o._item_index)
 //@ throws false
 //@ modifies nothing
 bool contract_f8246fa76086437dd98d(const type_db493686c52fd80e& self, type_ec649ef3a7cd6ef8 o) noexcept;

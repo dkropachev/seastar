@@ -1009,6 +1009,7 @@ bool contract_78c41a27520f869325e6(type_2da04926118785c8& self, type_44c2cb405a3
 //@ antt tcp_tcb_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tcp_tcb_state_consistent(self, result)
+//@ ensures result == self._inet
 //@ throws true
 //@ modifies nothing
 type_483b3446ea8a402b contract_7902a71fe1a07dfbcce7(const type_685aa5961a314b08& self);
@@ -1535,6 +1536,7 @@ void contract_ba44fc0baf0659048f06(type_2da04926118785c8& self);
 //@ antt tcp_listener_queue_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tcp_listener_queue_consistent(self, result)
+//@ ensures result == self._tcp
 //@ throws true
 //@ modifies nothing
 type_54bccf47a9cf550a contract_c0a066d7f3a70ef22e55(const type_412918f17942055e& self);

@@ -1642,8 +1642,10 @@ type_731dff65cdf39592 contract_c4e13d5992a3509550b6(type_021db8906166e7ad& self,
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires self._name != nullptr
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
+//@ ensures result == *self._name
 //@ throws false
 //@ modifies nothing
 type_ab24cb8636b93760 contract_c93fc3da80f6b2e1f0e4(const type_e178e031ff80e335& self);
@@ -1821,8 +1823,10 @@ void contract_e586b2a1b39f08ca8e68(type_e178e031ff80e335& self, type_1dbc3911938
 //@ antt protobuf_metrics2_ffi_219() -> bool
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
+//@ requires self._info._name != nullptr
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
+//@ ensures result == *self._info._name
 //@ throws false
 //@ modifies nothing
 type_ab24cb8636b93760 contract_e6ad15e15cf66965a04c(const type_b26caec5adfaeb48& self);

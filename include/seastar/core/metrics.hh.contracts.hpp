@@ -360,6 +360,7 @@ void contract_3a98882d57a447cc511c(type_2e902b5c7cf94524& self);
 //@ status ready
 //@ requires true
 //@ ensures metric_definition_valid(self)
+//@ ensures self._type == 2
 //@ throws true
 //@ modifies self
 void contract_3df9f48be554dc30525c(type_110925a0e0b4a57c& self);

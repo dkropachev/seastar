@@ -715,6 +715,7 @@ type_985ccee9f848aaa0 contract_026e376cf8881b8e6ad9(type_9bb619e98e5215eb& self)
 //@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_session_state_consistent(self, result)
+//@ ensures result != nullptr
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_029150eeed7ff773f854(const type_9bb619e98e5215eb& self);

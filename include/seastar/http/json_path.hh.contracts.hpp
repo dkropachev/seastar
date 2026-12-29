@@ -36,6 +36,7 @@ type_f32500e2e5a346fe contract_3e6e73f4025e706985de(type_e68c56ed3144cb96& self,
 //@ antt json_operation_defaults_to_get(self) -> bool
 //@ requires true
 //@ ensures json_operation_defaults_to_get(self)
+//@ ensures self.method == 0
 //@ throws false
 //@ modifies self
 void contract_62a6237bdbb5250222a7(type_799f36917daa51db& self);
@@ -65,7 +66,8 @@ void contract_a7bed8fddcb4a0007d4f(type_e68c56ed3144cb96& self);
 //@ status ready
 //@ antt json_operation_nickname_stored(self, nickname) -> bool
 //@ requires true
-//@ ensures self.method == method && json_operation_nickname_stored(self, nickname)
+//@ ensures self.method == method
+//@ ensures json_operation_nickname_stored(self, nickname)
 //@ throws true
 //@ modifies self
 void contract_bf0b9f1ba4ee3f502bfd(type_799f36917daa51db& self, type_f0ffd8161a325a2a method, type_ab24cb8636b93760 nickname);
