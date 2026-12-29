@@ -459,6 +459,7 @@ void contract_f4f4770dc9b42bdfb27d(type_9c44d73b6fda416f& self) noexcept;
 //@ requires allocator_shard_state_valid(self)
 //@ requires oom_allocation_boundary_218()
 //@ ensures allocator_shard_state_valid(self) && allocator_memory_state_consistent(self, result)
+//@ ensures result == self._scope
 //@ throws true
 //@ modifies nothing
 type_7068adf488d8bf84 contract_f5d946232f7b579ed20d(const type_5dbde2e3be880d49& self);

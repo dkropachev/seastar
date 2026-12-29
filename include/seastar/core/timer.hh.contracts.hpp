@@ -134,6 +134,7 @@ void contract_9f2ea237cb573de53e86(type_fbb61fe463cb0a13& self, type_d4ff23ae7cf
 //@ antt timer_is_armed(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures result == timer_is_armed(self)
+//@ ensures result == self._armed
 //@ throws false
 //@ modifies nothing
 bool contract_a01f0f8b8b054950e1e1(const type_fbb61fe463cb0a13& self) noexcept;

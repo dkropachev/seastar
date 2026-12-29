@@ -610,6 +610,7 @@ bool contract_3671f09948710b2c11c6(type_a57ba93825e9a389 s, type_a57ba93825e9a38
 //@ antt tcp_listener_queue_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tcp_listener_queue_consistent(self)
+//@ ensures self._pending == old(self._pending) + 1
 //@ throws true
 //@ modifies self
 void contract_390422adec21709e25a3(type_412918f17942055e& self);
@@ -1627,6 +1628,7 @@ void contract_ca00bea887059c8c208c(type_2da04926118785c8& self, type_c3a56306e16
 //@ antt tcp_listener_queue_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tcp_listener_queue_consistent(self)
+//@ ensures self._pending == old(self._pending) - 1
 //@ throws true
 //@ modifies self
 void contract_cbe105088c27b641f1f9(type_412918f17942055e& self);
@@ -1811,6 +1813,7 @@ type_a57ba93825e9a389 contract_dfac1c9c0ae1b7ff6bda(type_a57ba93825e9a389 s, typ
 //@ antt tcp_listener_queue_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tcp_listener_queue_consistent(self, result)
+//@ ensures result == self._port
 //@ throws true
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_e09d950555500debeb37(const type_412918f17942055e& self);

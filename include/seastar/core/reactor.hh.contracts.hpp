@@ -364,6 +364,7 @@ bool contract_74dbdd51c9eec64df049(type_9b0b3793682f079b& self);
 //@ requires on_owner_shard(self)
 //@ ensures result == reactor_accounting_count(self)
 //@ ensures result >= 0
+//@ ensures result == self._abandoned_failed_futures
 //@ throws true
 //@ modifies nothing
 type_433ad827b46c52dd contract_88edb747e5b1d9f57c73(const type_8cf4ffed8189d470& self);
@@ -409,6 +410,7 @@ int contract_9dd8457042a90379f12e();
 //@ requires on_owner_shard(self)
 //@ ensures result == reactor_accounting_count(self)
 //@ ensures result >= 0
+//@ ensures result == self._cxx_exceptions
 //@ throws true
 //@ modifies nothing
 type_433ad827b46c52dd contract_a360558c77e828d081a0(const type_8cf4ffed8189d470& self);

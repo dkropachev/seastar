@@ -168,6 +168,7 @@ type_c298f7b5e40a8494 contract_0507f8d0124dedca29cb(const type_b5362a100da977c7&
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
+//@ ensures result == (self.idx != rhs.idx)
 //@ throws false
 //@ modifies nothing
 bool contract_081c527a869d7aab0830(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
@@ -657,6 +658,7 @@ bool contract_c26f057724e3c61d5866(const type_342d04f02686ae54& self, type_592be
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
+//@ ensures result == (self.idx == rhs.idx)
 //@ throws false
 //@ modifies nothing
 bool contract_cb6e114f6d791eb15860(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;

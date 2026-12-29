@@ -721,6 +721,7 @@ void contract_4458413382cb3bc4c2d0(type_94acc2968c4a0d25& self);
 //@ antt posix_datagram_channel_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_datagram_channel_consistent(self, result)
+//@ ensures result == self._dst
 //@ throws true
 //@ modifies nothing
 type_040e9493f6a119df contract_45ce2824f379a893677b(type_3c7c0851353b26f0& self);
@@ -1157,6 +1158,7 @@ bool contract_80ede6c247cb42e78892(const type_7db91135eb55dcb7& self);
 //@ antt posix_fd_lifecycle_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_fd_lifecycle_consistent(self, result)
+//@ ensures result == self._proxy_remote_addr
 //@ throws false
 //@ modifies nothing
 type_040e9493f6a119df contract_823b342202b65325bba4(const type_95c1ecb3964f0fa2& self) noexcept;
@@ -1370,6 +1372,7 @@ type_7c41511043f88008 contract_961ffe265cde916df33a(type_8139dbdddaa5db12& self)
 //@ antt posix_datagram_channel_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_datagram_channel_consistent(self, result)
+//@ ensures result == self._src
 //@ throws true
 //@ modifies nothing
 type_040e9493f6a119df contract_96e144a6341698bcfc1d(type_3c7c0851353b26f0& self);
@@ -1381,6 +1384,7 @@ type_040e9493f6a119df contract_96e144a6341698bcfc1d(type_3c7c0851353b26f0& self)
 //@ antt posix_fd_lifecycle_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_fd_lifecycle_consistent(self, result)
+//@ ensures result == self._proxy_local_addr
 //@ throws false
 //@ modifies nothing
 type_040e9493f6a119df contract_976e3db97835414c6d3b(const type_95c1ecb3964f0fa2& self) noexcept;
@@ -1940,6 +1944,7 @@ type_47b45862f093d5f0 contract_f4213183a3c314f0d412(const type_849ba73c3e1de080&
 //@ antt posix_datagram_channel_consistent(self, result) -> bool
 //@ requires posix_socket_syscall_219(self)
 //@ ensures posix_datagram_channel_consistent(self, result)
+//@ ensures result == self._closed
 //@ throws true
 //@ modifies nothing
 bool contract_f6fdf66f18eaf9f1af1b(const type_94acc2968c4a0d25& self);

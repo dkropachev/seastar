@@ -190,6 +190,7 @@ type_d794c69b6da19dfb contract_340338d151b30dd14f1f(const type_356cb9029ce6d1fa&
 //@ antt traces_equal(a, result) -> bool
 //@ requires linker_unwinder_abi_219()
 //@ ensures traces_equal(a, result)
+//@ ensures result == (a.so == b.so && a.addr == b.addr)
 //@ throws false
 //@ modifies nothing
 bool contract_35c954d7e1b91d8ac586(type_27ee4de79ab36020 a, type_27ee4de79ab36020 b) noexcept;

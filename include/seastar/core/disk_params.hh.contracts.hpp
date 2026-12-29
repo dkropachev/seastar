@@ -82,6 +82,7 @@ type_d8562f91ac663e8e contract_496cca3dc3b8d027cd70(const type_1730cecf000bfc6b&
 //@ requires disk_params_positive(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
+//@ ensures result == self._num_io_groups
 //@ throws false
 //@ modifies nothing
 unsigned int contract_a3b8ca07ba7ca3535dab(const type_1730cecf000bfc6b& self) noexcept;

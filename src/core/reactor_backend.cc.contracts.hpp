@@ -1600,6 +1600,7 @@ void contract_56d6ad2b394c6df272bf(type_e01c80310bf91c72& self);
 //@ requires true
 //@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
+//@ ensures result == self._to_write
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_57972ee9cf4d10ee3df5(const type_d97de764a6e2690a& self) noexcept;
@@ -1728,6 +1729,7 @@ void contract_612225ec4294c833c967(type_c141f34497b5dd6c& self) noexcept;
 //@ antt backend_selector_consistent(self, result) -> bool
 //@ requires true
 //@ ensures backend_selector_consistent(self, result)
+//@ ensures result == self._sa.addr_length
 //@ throws true
 //@ modifies nothing
 type_30a50e336ef7778b contract_61e9f38d49080bda8e9e(const type_44722cee4805025f& self);
@@ -3357,6 +3359,7 @@ void contract_dc4e1afea9303ae3320b(type_db67bd8515ab5117& self) noexcept;
 //@ requires true
 //@ ensures result == backend_completions_reaped(self)
 //@ ensures result >= 0
+//@ ensures result == self._to_write
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_dc59c2d51a12db13139a(const type_050c323a68af5134& self) noexcept;

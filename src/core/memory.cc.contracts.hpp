@@ -418,6 +418,7 @@ void contract_1183bba6588610e95ae2(type_c3567fecb5a88aa0& self, type_b30614e9380
 //@ antt cpu_pages_span_consistent(result) -> bool
 //@ requires true
 //@ ensures cpu_pages_span_consistent(result)
+//@ ensures result == self.abort_on_allocation_failure
 //@ throws false
 //@ modifies nothing
 bool contract_133eeb55688641f51b09();

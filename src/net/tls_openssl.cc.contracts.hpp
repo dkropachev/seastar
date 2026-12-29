@@ -1009,6 +1009,7 @@ bool contract_22c8773840b9c188bc74(const type_dd66eb91afc9e285& self, int r);
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._enable_certificate_verification == enable
 //@ throws true
 //@ modifies self
 void contract_22d2cba325a2f7deb455(type_4b2904f15634faf9& self, bool enable);
@@ -1061,6 +1062,7 @@ type_985ccee9f848aaa0 contract_243028317c54d6fa97c6(const type_8a46d640bff34c3e&
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._client_auth
 //@ throws false
 //@ modifies nothing
 type_487f588ff463b2d4 contract_243bc145401adf2ee01a(const type_4b2904f15634faf9& self);
@@ -1216,6 +1218,7 @@ void contract_365702b3a4274af2b7e7(type_4b2904f15634faf9& self, type_891df10b5a3
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._enable_server_precedence == true
 //@ throws true
 //@ modifies self
 void contract_37787c4e6a80253e4001(type_4b2904f15634faf9& self);
@@ -1802,6 +1805,7 @@ type_43873295c7c34b15 contract_68c85fb4bcd9102a46cc(type_9bb619e98e5215eb& self)
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._enable_tls_renegotiation
 //@ throws true
 //@ modifies nothing
 bool contract_6b114e09d16229d5c2c6(type_4b2904f15634faf9& self);
@@ -2082,6 +2086,7 @@ type_4f168b953a30da5c contract_869c20b267f735fc1c9a(const type_acb8fa1cfd52e763&
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._enable_tls_renegotiation == true
 //@ throws true
 //@ modifies self
 void contract_8820cc1e6903fa48f776(type_4b2904f15634faf9& self);
@@ -2270,6 +2275,7 @@ void contract_a275669d45a9a4f18ba9(type_4295a16b2f6868f7 ca);
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._session_resume_mode
 //@ throws true
 //@ modifies nothing
 type_326c55a42c7de807 contract_a2a4dc09eb4d0da76701(type_4b2904f15634faf9& self);
@@ -2482,6 +2488,7 @@ type_1037f5e0490113bb contract_b2d29bf5234572b53410(type_9bb619e98e5215eb& self)
 //@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_shutdown_state_consistent(self, result)
+//@ ensures result == self._eof
 //@ throws false
 //@ modifies nothing
 bool contract_b3ba495e3d1fd03f9d4c(const type_9bb619e98e5215eb& self);
@@ -3083,6 +3090,7 @@ type_e90936a328a68efb contract_e422063ad393fb4a86ff(const type_4b2904f15634faf9&
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._enable_server_precedence
 //@ throws true
 //@ modifies nothing
 bool contract_e532e5a4556e2824b032(type_4b2904f15634faf9& self);

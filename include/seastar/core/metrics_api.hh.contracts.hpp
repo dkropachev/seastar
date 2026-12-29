@@ -830,6 +830,7 @@ type_1ccd4ff48d738a8a contract_bf556d12f29e7974dfde(const type_13b8b427e3a00626&
 //@ status ready
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self)
+//@ ensures self._dirty == true
 //@ throws true
 //@ modifies self
 void contract_c17a7691682b721415ef(type_62972adf933c997d& self);
