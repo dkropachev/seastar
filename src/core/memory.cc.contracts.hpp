@@ -2476,9 +2476,8 @@ type_4f168b953a30da5c contract_ef6d5865cbdef32109f8();
 //@ target seastar::memory::get_heap_profiling_sample_rate()
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:f0bc99c2eb22877a3bb807af4943c8d7723120c9b87ab3573471403035e7dfbc", "owner": {"column": 8, "file": "src/core/memory.cc", "line": 765, "offset": 27671}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "901b57ab53c3eef86ef005f5bb81eb8af64717a52547ed864d04314c329c569e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++23-release": {"dependency_fingerprint": "4a8a5f7001f03ee865bf85ec651e4829a91ed7ffa482d3fcb1d4ee7f02b7e3c0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-dev": {"dependency_fingerprint": "2615a2cba6894dcc267e330b000bb0b4cfa6dec627bfbd83ab1f97bf4def415c", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-release": {"dependency_fingerprint": "86e0b8d498ce473dcd3840ac64256c405dee2e2775dc1753e8e5e700c61e8701", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt cpu_pages_span_consistent(result) -> bool
 //@ requires true
-//@ ensures cpu_pages_span_consistent(result)
+//@ ensures result == 0
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_f0bc99c2eb22877a3bb8();

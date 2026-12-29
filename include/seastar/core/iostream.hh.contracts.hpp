@@ -417,10 +417,9 @@ void contract_6eda25583e255a779e69(type_6f833795566c4811& self) noexcept;
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ antt stream_io_progress_216(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._result
 //@ throws false
 //@ modifies nothing
 type_82244a573051e64b contract_6f0f0f6aa858381457d6(const type_1f39b6bfc89ebbb6& self);
@@ -452,9 +451,8 @@ void contract_77519f07f4f20484fce3(type_6f833795566c4811& self, type_57e8192bfe9
 //@ bind {"canonical_signature": "seastar::data_source *() noexcept", "id": "clang:800a4cb5c9f23179b053dfce3e718c96192431309d4f5907f82ddd8a87ad0127", "owner": {"column": 18, "file": "include/seastar/core/iostream.hh", "line": 393, "offset": 13969}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "input_stream<CharType>", "kind": "ClassTemplate", "name": "input_stream", "usr": "c:@N@seastar@ST>1#T@input_stream"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == &self._fd
 //@ throws false
 //@ modifies nothing
 type_8fbee4873277a475 contract_800a4cb5c9f23179b053(type_6f833795566c4811& self) noexcept;
@@ -520,10 +518,9 @@ type_10e31c98b6400372 contract_95a5e72dad1d636d3114(type_7eeeb57b9d4cd9c8& self,
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:98e31c3d4a9089cfcd4447519db09a294040ee619afbd1e9706325aacd65e145", "owner": {"column": 18, "file": "include/seastar/core/iostream.hh", "line": 173, "offset": 6027}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt stream_io_progress_216(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == false
 //@ throws false
 //@ modifies nothing
 bool contract_98e31c3d4a9089cfcd44(const type_be09c91728a4db56& self) noexcept;
@@ -578,11 +575,10 @@ type_929260ad9b9ea9fe contract_ab22e19b38cb9d0f15af(type_bf6329401ff89b5a& self)
 //@ bind {"canonical_signature": "seastar::temporary_buffer<type-parameter-0-0> &()", "id": "clang:b4e7a1d995c4da1911a2a28b9d815fd029a5cba8b4ab8bd404e4d8b1fc2b9a53", "owner": {"column": 14, "file": "include/seastar/core/iostream.hh", "line": 309, "offset": 10765}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "stop_consuming<CharType>", "kind": "ClassTemplate", "name": "stop_consuming", "usr": "c:@N@seastar@ST>1#T@stop_consuming"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._buf
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_35dff54d67d74fd6 contract_b4e7a1d995c4da1911a2(type_1c647d21dc4bfd12& self);
 
 //@ target seastar::stop_consuming::stop_consuming<CharType>(seastar::temporary_buffer<type-parameter-0-0>)
@@ -636,10 +632,9 @@ type_985ccee9f848aaa0 contract_b9a2ca52ed436ac23a91(type_be09c91728a4db56& self)
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ antt stream_io_progress_216(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._result
 //@ throws false
 //@ modifies nothing
 type_0b6e492cbcb071b5 contract_bb42f691328f458d7537(type_1f39b6bfc89ebbb6& self);
@@ -797,9 +792,8 @@ void contract_f72885319f68af89cc93(type_be09c91728a4db56& self) noexcept;
 //@ bind {"canonical_signature": "const seastar::temporary_buffer<type-parameter-0-0> &() const", "id": "clang:f8ac47c7af766635f0d271996a587b90c1a026c4e689a4b6cab72c8e1337ba2d", "owner": {"column": 20, "file": "include/seastar/core/iostream.hh", "line": 310, "offset": 10814}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "stop_consuming<CharType>", "kind": "ClassTemplate", "name": "stop_consuming", "usr": "c:@N@seastar@ST>1#T@stop_consuming"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._buf
 //@ throws false
 //@ modifies nothing
 type_0ca4e481c67f61d5 contract_f8ac47c7af766635f0d2(const type_1c647d21dc4bfd12& self);

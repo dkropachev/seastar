@@ -34,12 +34,14 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    The header batch checks at least 444 member equations in Debug,
-    446 in Dev and 447 in Release. Each batch checks exclusive acquisition
+    The header batch checks at least 471 member equations in Debug,
+    475 in Dev and 476 in Release. At least 161 per profile cover the full
+    source contract. Each batch checks exclusive acquisition
     in `shared_mutex::try_lock()` and the Boolean conversion of the TLS
     shutdown option. The lock proof covers the return value and state
     change. It gives no scheduling or fairness guarantee.
-    The implementation files add at least 261 equations per profile.
+    The implementation files add at least 264 equations per profile,
+    including at least 53 complete source contracts.
     A complete source contract for a single assignment must name the
     exact field written. CI checks the logger, queue size, reply and
     HTTP server setters. It also checks that the queue size setter and

@@ -79,9 +79,8 @@ void contract_096241737a5c2d1f380c(type_6f9ad668ac8c4f81& self, type_3f007bd2838
 //@ status ready
 //@ pure
 //@ antt weak_ptr_intrusive_list_consistent(self) -> bool
-//@ antt weak_ptr_tracking_consistent(self, result) -> bool
 //@ requires weak_ptr_intrusive_list_consistent(self)
-//@ ensures weak_ptr_intrusive_list_consistent(self) && weak_ptr_tracking_consistent(self, result)
+//@ ensures result == (self._ptr != o._ptr)
 //@ throws false
 //@ modifies nothing
 bool contract_1ddcf14cc4b7d6eac3b2(const type_6f9ad668ac8c4f81& self, type_3f007bd28389a6f5 o) noexcept;
@@ -148,9 +147,8 @@ void contract_5ac57c44f9468a69f303(type_6f9ad668ac8c4f81& self) noexcept;
 //@ status ready
 //@ pure
 //@ antt weak_ptr_intrusive_list_consistent(self) -> bool
-//@ antt weak_ptr_tracking_consistent(self, result) -> bool
 //@ requires weak_ptr_intrusive_list_consistent(self)
-//@ ensures weak_ptr_intrusive_list_consistent(self) && weak_ptr_tracking_consistent(self, result)
+//@ ensures result == (self._ptr != nullptr)
 //@ throws false
 //@ modifies nothing
 bool contract_5d6282eb1f76937c7c07(const type_6f9ad668ac8c4f81& self) noexcept;
@@ -175,9 +173,8 @@ type_20a548915dd456af contract_626565333abb6bcfa3c2(const type_6f9ad668ac8c4f81&
 //@ status ready
 //@ pure
 //@ antt weak_ptr_intrusive_list_consistent(self) -> bool
-//@ antt weak_ptr_tracking_consistent(self, result) -> bool
 //@ requires weak_ptr_intrusive_list_consistent(self)
-//@ ensures weak_ptr_intrusive_list_consistent(self) && weak_ptr_tracking_consistent(self, result)
+//@ ensures result == (self._ptr == o._ptr)
 //@ throws false
 //@ modifies nothing
 bool contract_6f1bb385edce21fe131f(const type_6f9ad668ac8c4f81& self, type_3f007bd28389a6f5 o) noexcept;
@@ -231,10 +228,10 @@ void contract_85333f09f4c34035cb90(type_6f9ad668ac8c4f81& self, type_8dac8f17434
 //@ pure
 //@ antt weak_ptr_intrusive_list_consistent(self) -> bool
 //@ antt weak_ptr_engaged(self) -> bool
-//@ antt weak_ptr_tracking_consistent(self, result) -> bool
 //@ requires weak_ptr_intrusive_list_consistent(self)
 //@ requires weak_ptr_engaged(self)
-//@ ensures weak_ptr_intrusive_list_consistent(self) && weak_ptr_tracking_consistent(self, result)
+//@ requires self._ptr != nullptr
+//@ ensures result == *self._ptr
 //@ throws false
 //@ modifies nothing
 type_f6921085750cc129 contract_aaaaa01567bebaf9c985(const type_6f9ad668ac8c4f81& self) noexcept;
