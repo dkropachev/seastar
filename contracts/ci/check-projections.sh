@@ -52,7 +52,10 @@ for std in 23 26; do
             done
             for rule in invariants/{plug,unplug,visit_group_end,complete_cancelled_request} \
                     {dispatchable,batch-flush,tls-flush}-projection \
-                    pointers/{registration_task,deregistration_task,reactor_backend}; do
+                    pointers/{registration_task,deregistration_task,reactor_backend} \
+                    pointers/{abort_requested_exception,broken_condition_variable,broken_semaphore} \
+                    pointers/{condition_variable_timed_out,nested_exception,semaphore_aborted} \
+                    pointers/{semaphore_timed_out,sleep_aborted,timed_out_error}; do
                 contracts --root "$source_dir" --container never projection \
                     --profile "$profile" --database "$build/compile_commands.json" \
                     --image "$build/tests/unit/abort_source_test" --spec "$source_dir/contracts/$rule.json" \

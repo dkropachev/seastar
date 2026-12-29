@@ -24,9 +24,8 @@
      ][] | ["pointers/" + ., "rpc"])) as [$spec,$test] |
     (if ($spec | startswith("unsigned/")) then "c++23-debug","c++26-debug"
      else "c++23-dev", "c++23-release", "c++26-dev", "c++26-release",
-       (if ($spec | startswith("arguments/") or startswith("invariants/"))
-          or (["dispatchable-projection","batch-flush-projection","tls-flush-projection",
-               "pointers/registration_task","pointers/deregistration_task","pointers/reactor_backend"] | index($spec))
+       (if ($spec | startswith("arguments/") or startswith("invariants/") or startswith("pointers/"))
+          or (["dispatchable-projection","batch-flush-projection","tls-flush-projection"] | index($spec))
         then "c++23-debug","c++26-debug" else empty end)
      end) as $profile |
     {
