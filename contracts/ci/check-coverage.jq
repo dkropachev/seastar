@@ -850,6 +850,15 @@ def little_endian:
   [scan("..") | . as $byte |
     ($hex | index($byte[0:1])) * 16 + ($hex | index($byte[1:2]))]
   | reverse | reduce .[] as $b (0; . * 256 + $b);
+def debug_literal($code):
+  .returned_address as $addr |
+  ($code | test("^48b8[0-9a-f]{8}000000004883c4105dc3$"))
+  and ($addr | count and . > 0 and . % 32 == 0)
+  and ($code[4:12] | little_endian) == $addr
+  and .literal.address == $addr and .literal.text == .projection.value.literal
+  and (.literal.text | type == "string" and utf8bytelength <= 31)
+  and .literal.addend == 0 and all(.literal.segment,.literal.file_offset; count)
+  and (.literal.section | test("^[.]rodata[.][.]str([.][0-9]+)?$"));
 def receiver_code:
   .receiver_guard as $g | .linked_image.locations[0] as $loc |
   (.projection.parameter != null) as $ref |
@@ -872,21 +881,25 @@ def receiver_code:
     + "4883f9000f95c04883e1074883f9000f94c120c8a8017513488b75"
     + (if $ref then "e8" else "f0" end) + "48bf")
   and $code[2*$data+16:2*$data+18] == "e8"
-  and $code[2*$data+26:] == (
-    (if .projection.value == true then "b0012401"
-     elif .projection.value == false then "31c02401"
-     elif .projection.value == "null" then "31c0"
-     else "" end) + (if $ref then "4883c4205dc3" else "4883c4105dc3" end));
+  and (if (.projection.value | type) == "object" then debug_literal($code[2*$data+26:])
+       else
+         $code[2*$data+26:] == (
+           (if .projection.value == true then "b0012401"
+            elif .projection.value == false then "31c02401"
+            elif .projection.value == "null" then "31c0"
+            else "" end) + (if $ref then "4883c4205dc3" else "4883c4105dc3" end))
+       end);
 def receiver_contract:
   {name,source,translation_unit,specification,spec_sha256,source_sha256,translation_unit_sha256,
    sidecar_sha256,contract_sha256,projection:.backend.projection,
-   returned_address:.backend.returned_address,literal:.backend.literal};
+   pointer:(if (.backend.projection.value | type) == "object" then .backend.literal.text
+            else [.backend.returned_address,.backend.literal] end)};
 def receiver_production:
   . as $run |
-  [invariant_methods[].id,(pointer_rules[] | select(.value == "null").id),
+  [invariant_methods[].id,pointer_rules[].id,
     (bool_rules[] | select(has("value")).id)] as $ids |
   [.production_projections[] | select(.source.binding.backend.receiver_guard != null)] as $items |
-  ($items | length == 20)
+  ($items | length == 38)
   and all(["c++23-debug","c++26-debug"][]; . as $p |
     [$items[] | select(.source.binding.profile == $p)] |
     (map(.source.binding.specification.target_id) | sort) == ($ids | sort)
@@ -923,7 +936,7 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 236 and .scoped_obligations.by_kind.preservation >= 236
+  and .warm_cache_hits >= 254 and .scoped_obligations.by_kind.preservation >= 254
   and http_production and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and receiver_production
   and ((.production_projections |= map(select(.source.binding.backend.receiver_guard == null)))
@@ -1194,6 +1207,12 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.profile == "c++23-debug"
+    and .source.binding.backend.literal.text != null)).source.binding.backend.returned_address += 32),
+  ((.production_projections[] | select(.source.binding.profile == "c++26-debug"
+    and .source.binding.backend.literal.text != null)).source.binding.backend.literal.text = "changed"),
+  ((.production_projections[] | select(.source.binding.profile == "c++26-debug"
+    and .source.binding.backend.literal.text != null)).source.binding.backend.body.code |= (.[:138] + "01000000" + .[146:])),
   ((.production_projections[] | select(.source.binding.backend.receiver_guard != null))
     .source.binding.backend.receiver_guard.handler += 1),
   ((.production_projections[] | select(.source.binding.backend.receiver_guard != null))
