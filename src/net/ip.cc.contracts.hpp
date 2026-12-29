@@ -299,6 +299,7 @@ type_1d8bc930c6aa1c2a contract_b379b3d0bcba0ee84764(const type_894ce9e8f6dcbd63&
 //@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self)
+//@ ensures self._netmask == ip
 //@ throws false
 //@ modifies self
 void contract_b6f38ad5a2019bbf47d2(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);
@@ -428,6 +429,7 @@ void contract_f6ffad7db60ed5386a23(type_d5266c54f9ea6258& self, type_7779c3ff5f7
 //@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self)
+//@ ensures self._gw_address == ip
 //@ throws false
 //@ modifies self
 void contract_fcd4d9da388a1f1ad74e(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);

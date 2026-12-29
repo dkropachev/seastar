@@ -2197,6 +2197,7 @@ void contract_d131dd6692ea9e34a6d3(type_c3567fecb5a88aa0& self, type_bbccd59c2eb
 //@ antt cpu_pages_span_consistent(self, result) -> bool
 //@ requires cpu_pages_heap_invariant(self)
 //@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
+//@ ensures result == (self._front == 0)
 //@ throws false
 //@ modifies nothing
 bool contract_d210efa7f92f11521115(const type_c7f425a1ba8c9dce& self);
