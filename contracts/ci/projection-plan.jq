@@ -3,7 +3,7 @@
   workspace: ($backend + "/example"),
   bazel_root: ($backend + "/scratch"),
   requests: [
-    (["opcode-projection","websocket"], ["http-projections","httpd"]) as [$spec,$test] |
+    (["opcode-projection","websocket"], ["http-projections","httpd"], ["counter-projection","httpd"]) as [$spec,$test] |
     ("c++23-dev", "c++23-release", "c++26-dev", "c++26-release") as $profile |
     {
       profile: $profile,

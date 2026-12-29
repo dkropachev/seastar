@@ -18,12 +18,15 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
-    With the production plan, 56 of 53,736 profile targets have conditional
-    verdicts. Both bundles agree. The 56 warm hits remain below the 85% minimum. The report
-    records at least 2,722 targets with evidence, including ownership, cleanup, declaration
+    With the production plan, 60 of 53,736 profile targets have conditional
+    verdicts. Both bundles agree. The 60 warm hits remain below the 85% minimum. The report
+    records 3,562 targets with evidence, including ownership, cleanup, declaration
     and member checks. Clang confirms 176 deleted declarations per profile.
     CI checks that each contract excludes calls and runtime effects. A
     declaration check earns no executable verdict or full cache hit.
+    See the [breakdown by evidence](incremental-budgets.md#six-profile-replay)
+    for the remaining source and executable work. The workflow compares
+    both strict replays against these live counts.
     For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
@@ -78,10 +81,17 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     and translation for each symbol. A setter updates one field under
     exclusive access. The date header setter also updates a timer and
     remains outside this check.
+    The HTTP executable also retains `reactor::tasks_processed()`. The
+    source check verifies the counter equation in all six profiles.
+    In optimized builds the projection checks the load at byte offset
+    704 against the same image as the HTTP methods. The unsigned field
+    supplies the nonnegative count. Callers must establish
+    `on_owner_shard(self)`. The proof establishes neither caller compliance
+    nor eventual execution of queued tasks.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
-    input. All eight project builds also run offline.
+    input. All twelve project builds also run offline.
     The verifier repeats the linked checks, proves both branches against the
     generated function and verifies the Rattle build. CI compares the C++
     bindings from both runs and keeps each checked project with the reports.

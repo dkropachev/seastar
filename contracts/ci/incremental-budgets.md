@@ -20,7 +20,7 @@ Plan for more than 4 GiB during toolchain setup. A fresh local build inside
 the verifier produced a child peak of 9,030,804 KiB. A warm Bazel cache
 can hide that cost. The 4 GiB project limit covers the verifier and its
 waited children with the toolchain installed. The first project pass must
-still miss all 53,736 project cache entries and build eight verified projects for 56
+still miss all 53,736 project cache entries and build twelve verified projects for 60
 conditional verdicts. Neither library actions nor scoped checks count as project hits.
 
 ## Six-profile replay
@@ -30,15 +30,29 @@ scopes vary, so the 9,069 ready blocks do not each appear six times. The
 previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
-With the generated headers and production plan, the warm pass reuses
-at least 2,666 targets with partial evidence and 56 full conditional proofs. The scoped checks
-cover at least 1,476 member equations, 84 ownership checks, 42 finalizer checks,
-30 gate methods, 12 callback and caller safety checks, 1,056 declaration
-checks and 18 finite decisions. The 24 progress claims overlap those
-targets. CI requires at least 932 complete source contracts across the
-six profiles. These include 18 decisions, four linked WebSocket builds
-and 52 linked HTTP proofs. A target with both a member equation and a
-linked proof counts once in the target total.
+With the generated headers and production plan, each profile target
+appears once in `scoped_obligations.evidence_coverage`. CI replays the
+clean and incremental bundles in separate processes against the checkout.
+It compares each breakdown with the live report and checks the sums
+across all profiles and subsystems.
+
+| Evidence | Profile targets | Remaining work |
+| --- | ---: | --- |
+| No scoped receipt | 50,174 | Check the source and bind the result to the target. |
+| Declaration only | 1,056 | Keep the compiler restriction visible without an executable verdict. |
+| Partial checks | 1,522 | Check the remaining contract clauses. |
+| Complete source contract only | 924 | Establish executable preservation. |
+| Preservation only | 0 | Bind the corresponding source proof. |
+| Source and preservation | 60 | Retain the assumptions of each conditional proof. |
+
+The 3,502 targets with scoped evidence alone give no full cache credit.
+Individual claims overlap. They include 2,316 member equations, 84 ownership
+checks, 42 finalizer checks, 30 gate methods, 12 callback and caller safety
+checks, 18 finite decisions and 24 progress claims. CI requires at least
+984 complete source contracts. Each optimized build has linked evidence
+for 13 HTTP methods, the WebSocket opcode and the reactor task counter.
+These results cover the selected symbols in eight test executables.
+
 The timer includes fresh preprocessing and dependency discovery. The
 initial AST and kernel work appears separately in `scoped_preparation_ms`.
 
@@ -48,8 +62,8 @@ directory. Keep that digest independent of the cache. The verifier checks
 the live inputs before reuse. The report distinguishes
 `restored_scoped_targets` from full-proof hits.
 
-The warm pass records 56 full hits and 53,680
-misses. Both runs agree on 56 conditional verdicts. The gate still fails.
+The warm pass records 60 full hits and 53,676
+misses. Both runs agree on 60 conditional verdicts. The gate still fails.
 The warm pass must meet the 85% minimum configured
 in `contracts.toml`. The 25% cap on reverified targets applies to a separate
 changed-input experiment. Inspect `.gate_report.budget.checks` for measured

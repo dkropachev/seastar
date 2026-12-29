@@ -1,0 +1,9 @@
+{
+  "methods": [
+    {
+      "target_id": "clang:c1cb90cc920cbe5d91338f6e55c9a30fc94c842fb3a87048086b927769637097",
+      "field": "_global_tasks_processed",
+      "guard": "on_owner_shard"
+    }
+  ]
+}
