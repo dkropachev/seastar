@@ -20,16 +20,19 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     Its 53,736 profile targets remain unproved. The two replay bundles agree.
     Warm proof reuse is zero, below the configured 85% minimum. The report
-    records 390 scoped results, including ownership, cleanup, declaration
-    and member checks. Inspect `member_reports` and `gate_method_reports`
+    records 396 scoped results, including ownership, cleanup, declaration
+    and member checks. For the opcode predicate, `contracts/decisions.json`
+    specifies the accepted inputs independently. Each profile checks the
+    method body, precondition and both result choices for every four-bit
+    input. Inspect `decision_reports` for the 64 theorems per profile. Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
     Each combination has checked member equations. Of the 37 equations in
     each profile, 25 cover every source clause for a pure getter in the
     selected definition. The remaining 12 cover individual clauses.
-    The warm run repeats preprocessing for the four include probes in
+    The warm run repeats preprocessing for the five include probes in
     each profile and rejects changed dependencies or macro expansions.
-    The regression filter also checks that it rejects ten altered source
+    The regression filter also checks that it rejects altered source
     reports and three altered executable reports. It runs these controls
     in memory without rebuilding the library or editing the reports.
   - `contracts seastar matrix` runs 12 pilots. Each alignment build includes
@@ -41,8 +44,9 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
 
 Both commands currently exit 1. The workflow retains their exit codes, JSON
 and replay artifacts. On push and pull requests, `check-coverage.jq` checks
-the reviewed incomplete baseline. A green regression check gives no
-whole-library assurance. A changed verdict, tool error, missing profile,
+reviewed minimum coverage. Additional passing targets must reconcile
+with the profile and subsystem totals, blockers and measured cache rate. A green regression check gives no
+whole-library assurance. A nonpassing verdict other than unproved, a tool error, missing profile,
 additional budget failure or missing control requires investigation.
 A manual workflow run requires both commands to succeed and both coverage
 reports to establish completion. Inspect the commands directly in the
