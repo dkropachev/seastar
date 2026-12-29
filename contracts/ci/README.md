@@ -122,6 +122,13 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     in each RPC image. These reports in `projections/branches` assume a
     live connection and valid stack. They leave later processing and the
     handler body open and do not add to whole-symbol totals.
+    When the server reports a dropped connection, `rpc.cc:1358` selects
+    the string `" stream"` or `""`. CI checks both choices in the server
+    loop and its coroutine resume function. The linked addresses can vary
+    by build. The bytes at each address, including the trailing zero,
+    must match the expected string. This covers the conditional move
+    under the same live receiver assumption. Formatting and delivery of
+    the log message remain open. See `projections/choices`.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
