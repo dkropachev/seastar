@@ -61,7 +61,7 @@ for std in 23 26; do
                     > "$output/unsigned/$profile-$(basename "$rule")"
             done
             for rule in invariants/{plug,unplug,visit_group_end,complete_cancelled_request} \
-                    {dispatchable,batch-flush,tls-flush}-projection \
+                    {dispatchable,batch-flush,tls-flush,ipv6}-projection \
                     pointers/{registration_task,deregistration_task,reactor_backend} \
                     pointers/{abort_requested_exception,broken_condition_variable,broken_semaphore} \
                     pointers/{condition_variable_timed_out,nested_exception,semaphore_aborted} \
@@ -120,7 +120,7 @@ for std in 23 26; do
                 --image "$build/tests/unit/httpd_test" --spec "$rule" \
                 > "$output/references/$profile-$(basename "$rule")"
         done
-        for implementation in address-projections tls-flush-projection; do
+        for implementation in address-projections tls-flush-projection ipv6-projection; do
             contracts --root "$source_dir" --container never projection \
                 --profile "$profile" --database "$build/compile_commands.json" \
                 --image "$build/tests/unit/abort_source_test" \
