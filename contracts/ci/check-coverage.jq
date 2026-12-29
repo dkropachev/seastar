@@ -111,7 +111,7 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:372,coroutine:22,http:51,json:4,net:205,rpc:39,util:47,websocket:13}))
+         minimum({core:376,coroutine:22,http:51,json:4,net:209,rpc:39,util:47,websocket:13}))
     and (map_values(.scoped_checks["source-contract"]) |
          minimum({core:97,coroutine:2,http:34,json:1,net:43,rpc:19,util:13,websocket:12}))
     and .core.scoped_checks["finite-decision"] >= 2
@@ -608,13 +608,35 @@ def direct_write($name;$field;$pre;$rhs):
       and .caller_precondition == $pre and .pure_projection == false
       and .equation.clause == ("self." + $field + " == " + $rhs)
       and .equation.fields == [$field] and (.member.Setter.assignments | keys) == [$field]);
+# These equations supplement the existing domain contracts.
+def partial_read($name; $file; $read; $rhs):
+  any(.[]; .name == $name and .owner.file == $file and .pure_source_contract == false
+      and .member == {Getter:$read} and .equation.clause == ("result == " + $rhs));
+def ring_reads:
+  "include/seastar/core/circular_buffer.hh" as $file |
+  partial_read("seastar::circular_buffer::capacity"; $file; {Field:"_impl.capacity"}; "self._impl.capacity")
+  and partial_read("seastar::circular_buffer::empty"; $file;
+      {CompareFields:{left:"_impl.begin",op:"==",right:"_impl.end"}}; "(self._impl.begin == self._impl.end)");
+def native_read($name; $value):
+  partial_read(("seastar::net::" + $name); "src/net/native-stack-impl.hh";
+    {Constant:{is_bool:true,value:(if $value then 1 else 0 end)}}; ($value|tostring));
+def metadata_read($class; $field):
+  partial_read(("seastar::prometheus::" + $class + "::metadata"); "src/core/prometheus.cc";
+    {DerefField:$field}; ("*self." + $field));
 def header_contracts:
+  ring_reads and
   direct_read("seastar::net::interface::hw_address";"on_reactor_shard(self)";"result == self._hw_address")
   and direct_write("seastar::net::ipv4_udp::set_queue_size";"_queue_size";"on_reactor_shard(self)";"size")
   and direct_write("seastar::rpc::logger::set";"_seastar_logger";null;"logger")
   and direct_write("seastar::http::reply::skip_body";"_skip_body";null;"true");
 def implementation_contracts:
-  direct_read("seastar::reactor::tasks_processed";"on_owner_shard(self)";"result == self._global_tasks_processed")
+  metadata_read("metric_family"; "_family_info")
+  and metadata_read("metric_family_iterator"; "_info._family_info")
+  and native_read("native_socket_impl::get_reuseaddr"; false)
+  and native_read("native_connected_socket_impl::get_keepalive"; false)
+  and native_read("native_connected_socket_impl::get_nodelay"; true)
+  and native_read("native_connected_socket_impl::native_data_sink_impl::can_batch_flushes"; true)
+  and direct_read("seastar::reactor::tasks_processed";"on_owner_shard(self)";"result == self._global_tasks_processed")
   and direct_write("seastar::httpd::http_server::set_content_streaming";"_content_streaming";null;"b")
   and direct_write("seastar::httpd::http_server::set_request_size_limit";"_request_size_limit";null;"limit")
   and direct_write("seastar::httpd::http_server::set_content_length_limit";"_content_length_limit";null;"limit");
@@ -628,13 +650,14 @@ def implementations:
     and (.evidence |
       .profile == $p and (.probes as $probes |
         ($probes | has("src/core/prometheus.cc") and has("src/http/httpd.cc"))
+        and $probes["src/net/native-stack-impl.hh"].probe == "#include \"src/net/native-stack.cc\"\n"
         and all($probes[]; (.probe_inputs | probe_inputs) and (.source_sha256 | sha))
         and all(.deleted_targets[],.member_targets[];
           .source_sha256 == $probes[.owner.file].source_sha256 and (.contract_sha256 | sha)))
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | implementation_contracts and length >= 271
+      and (.member_targets | implementation_contracts and length >= 277
           and (map(select(.pure_source_contract)) | length >= 53)
           and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
               and .member.Getter.Field == "_global_tasks_processed"
@@ -676,7 +699,7 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 486 elif ($p|endswith("-dev")) then 485 else 481 end)
+       and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 488 elif ($p|endswith("-dev")) then 487 else 483 end)
             and (map(select(.pure_source_contract)) | length >= 161))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion
@@ -698,9 +721,9 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 5800 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 5848 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":4534, ownership:84,
+       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":4582, ownership:84,
          progress:24, "source-safety":42, "source-contract":1326,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
@@ -774,6 +797,11 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  (.source_tu_reports["c++23-debug"].evidence.probes["src/net/native-stack-impl.hh"].probe = "#include \"src/net/tcp.cc\"\n"),
+  ((.source_tu_reports["c++26-dev"].evidence.member_targets[] |
+      select(.name == "seastar::prometheus::metric_family::metadata")).member.Getter.DerefField = "_name"),
+  ((.member_reports["c++23-release"].evidence.targets[] |
+      select(.name == "seastar::circular_buffer::empty")).member.Getter.CompareFields.op = "!="),
   ((.production_projections[] | select(.source.kind == "pointer-return-projection")
     | .source.binding.backend.returned_address) += 1),
   ((.production_projections[] | select(.source.kind == "pointer-return-projection" and
