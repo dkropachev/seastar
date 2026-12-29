@@ -135,6 +135,7 @@ type_c768435079fda568 contract_140ca1f95279b93b49d3(type_91fa00ec0009022d& self)
 //@ antt child_process_handle_initialized(self) -> bool
 //@ requires os_process_syscall_219()
 //@ ensures child_process_handle_initialized(self)
+//@ ensures self._pid == pid
 //@ throws true
 //@ modifies self
 //@ modifies cin

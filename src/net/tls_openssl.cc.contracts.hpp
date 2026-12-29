@@ -1000,6 +1000,7 @@ type_4fe8c407e13b7c33 contract_2228dc29b122a9b9d151(const type_1887542dbc225e95&
 //@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_session_state_consistent(self, result)
+//@ ensures result == (r == 1)
 //@ throws true
 //@ modifies nothing
 bool contract_22c8773840b9c188bc74(const type_dd66eb91afc9e285& self, int r);

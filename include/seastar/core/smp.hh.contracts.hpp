@@ -190,6 +190,7 @@ type_985ccee9f848aaa0 contract_2285801af5e6e685f968(unsigned int cpu_id, type_db
 //@ antt smp_channel_initialized(self) -> bool
 //@ requires true
 //@ ensures smp_channel_initialized(self)
+//@ ensures self.ssg == ssg
 //@ throws true
 //@ modifies self
 void contract_24142a36031e82315b0a(type_b20e4e2e7028103d& self, type_9000053b6352bef3 ssg);

@@ -363,6 +363,7 @@ type_a4e95ea3bc11ba80 contract_f9af548b68885132d6df(int fd, type_433ad827b46c52d
 //@ antt io_request_payload_consistent(self, result) -> bool
 //@ requires io_request_descriptor_valid(self)
 //@ ensures io_request_descriptor_valid(self) && io_request_payload_consistent(self, result)
+//@ ensures result == (self._directed_length % 2)
 //@ throws false
 //@ modifies nothing
 int contract_ff0ef74702c0e07e34fe(const type_c81f9fd3310ccb63& self) noexcept;

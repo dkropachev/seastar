@@ -374,6 +374,7 @@ type_929260ad9b9ea9fe contract_1a0ca934a98c7ba7b28d(const type_1d825da7e4cb88e5&
 //@ antt simple_stream_cursor_bounded(self) -> bool
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._is_simple == true
 //@ throws true
 //@ modifies self
 void contract_1c2686f92119b42caae6(type_084e88991e02a1b2& self);
@@ -1024,6 +1025,7 @@ void contract_bf355b58b8add5f376de(type_08d0d035580e7d88& self, type_1ccd4ff48d7
 //@ antt simple_stream_cursor_bounded(self) -> bool
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._is_simple == false
 //@ throws true
 //@ modifies self
 void contract_c3e13674727598e00a4d(type_084e88991e02a1b2& self, type_53774a602191430f stream);
@@ -1198,6 +1200,7 @@ void contract_f8a29ff14f68334c15bd(type_084e88991e02a1b2& self, char c, type_1cc
 //@ antt simple_stream_cursor_bounded(self) -> bool
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._is_simple == true
 //@ throws true
 //@ modifies self
 void contract_fec27657d5d44a804ca3(type_084e88991e02a1b2& self, type_a7a39b72f29718e6 stream);

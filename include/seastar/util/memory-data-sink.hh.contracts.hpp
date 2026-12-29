@@ -49,6 +49,7 @@ type_985ccee9f848aaa0 contract_15a3b253d302c16b6ee4(type_03fe33015f48512f& self,
 //@ requires container_live_for_sink(ct)
 //@ requires buffer_size > 0
 //@ ensures memory_sink_valid(self) && sink_bound_to_container(self, ct, buffer_size)
+//@ ensures self._buffer_size == buffer_size
 //@ throws false
 //@ modifies self
 void contract_280cd77b67b252aa8419(type_03fe33015f48512f& self, type_0d942a7eecabfbd3 ct, type_1ccd4ff48d738a8a buffer_size);

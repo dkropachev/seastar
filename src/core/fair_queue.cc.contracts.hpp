@@ -294,6 +294,7 @@ void contract_69c8ad5e86db5360911b(type_1da6bcddc1cd87f6& self, type_b79606fb3af
 //@ antt ticket_size(self) -> integer
 //@ requires true
 //@ ensures result == (ticket_weight(self) != 0 || ticket_size(self) != 0)
+//@ ensures result == (self._weight > 0 && self._size > 0)
 //@ throws false
 //@ modifies nothing
 bool contract_71590a1b33c843a2f1bb(const type_f755ab4dd52b13b1& self) noexcept;

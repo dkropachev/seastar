@@ -19,5 +19,19 @@
     "field": "_cstate",
     "bits": 8,
     "accepted": [1]
+  },
+  {
+    "authority": "seastar::http::request::ctclass (other=0, multipart=1, app_x_www_urlencoded=2)",
+    "target_id": "clang:a8d29d087259a5c0c52082f404e873f0d920acb99891068d330ea0f56c99af77",
+    "field": "content_type_class",
+    "bits": 8,
+    "accepted": [1]
+  },
+  {
+    "authority": "seastar::http::request::ctclass (other=0, multipart=1, app_x_www_urlencoded=2)",
+    "target_id": "clang:5d7089a36304da50f3d8d98d00ea8dda41095dc49e192de1c8c15acc8277c585",
+    "field": "content_type_class",
+    "bits": 8,
+    "accepted": [2]
   }
 ]

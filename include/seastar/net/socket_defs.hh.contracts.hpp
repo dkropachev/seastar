@@ -216,6 +216,7 @@ bool contract_accec0c0ee78e15b200c(const type_69efb6940418955c& self) noexcept;
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == (self.u.sa.sa_family == 1)
 //@ throws false
 //@ modifies nothing
 bool contract_ae0223324220241e6060(const type_70a118d48fbcf4e8& self) noexcept;

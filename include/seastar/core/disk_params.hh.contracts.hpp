@@ -58,6 +58,7 @@ type_ee4b0443cc17cd54 contract_1bb6974cef52b5139514(const type_1730cecf000bfc6b&
 //@ antt yaml_cpp_ffi_219() -> bool
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self)
+//@ ensures self._max_queues == max_queues
 //@ throws false
 //@ modifies self
 void contract_1ddfd8553d6c555b3836(type_1730cecf000bfc6b& self, unsigned int max_queues) noexcept;

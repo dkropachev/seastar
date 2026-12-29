@@ -777,6 +777,7 @@ type_5807c3a5baa3038a contract_5f1af0492251491da4fe(type_17c0f36a7a08033b p);
 //@ requires shared_ptr_refcount_consistent(self)
 //@ requires shared_ptr_non_null(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self._p
 //@ throws false
 //@ modifies nothing
 type_20a548915dd456af contract_6196065de767f772e415(const type_d26a5b4518e36d4d& self) noexcept;

@@ -445,6 +445,7 @@ type_a39482eb72bd939a contract_328ca7c990f01261fe25(type_3b9c358f36f0a31b f, typ
 //@ requires storage_fault_boundary_218()
 //@ requires os_file_io_syscall_219()
 //@ ensures file_stream_buffer_valid(self)
+//@ ensures self._buf_size == buf_size
 //@ throws true
 //@ modifies self
 void contract_3308bdb10b91e541ab8c(type_2ebe3b306cc5e7dd& self, type_f0398f5cedf1cbdc fd, type_1ccd4ff48d738a8a buf_size);

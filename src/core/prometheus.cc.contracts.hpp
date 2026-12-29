@@ -985,6 +985,7 @@ void contract_5a657e38fceb9acc3742(type_b26caec5adfaeb48& self, type_c23d1741699
 //@ requires prometheus_exporter_state_valid(self)
 //@ requires protobuf_metrics2_ffi_219()
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
+//@ ensures result == (self._name == nullptr || self._family_info == nullptr)
 //@ throws true
 //@ modifies nothing
 bool contract_5d34c760be65b3bd0af7(const type_e178e031ff80e335& self);

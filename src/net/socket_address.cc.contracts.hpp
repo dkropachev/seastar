@@ -67,6 +67,7 @@ int contract_134f70578b20a8860fa6(type_861fdf1b8597568f a) noexcept;
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == (self.u.sa.sa_family == 0)
 //@ throws false
 //@ modifies nothing
 bool contract_136231fa750e5f465b8a(const type_70a118d48fbcf4e8& self) noexcept;
