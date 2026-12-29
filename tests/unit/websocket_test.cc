@@ -4,6 +4,7 @@
 
 #include <seastar/core/future.hh>
 #include <seastar/websocket/server.hh>
+#include <seastar/websocket/parser.hh>
 #include <seastar/websocket/client.hh>
 #include <seastar/core/coroutine.hh>
 #include <seastar/testing/test_case.hh>
@@ -184,7 +185,42 @@ SEASTAR_TEST_CASE(test_websocket_handler_registration_no_subprotocol) {
     return test_websocket_handler_registration_common("");
 }
 
-// Simple wrapper to help create a testable input_stream.
+SEASTAR_TEST_CASE(test_websocket_defined_opcodes) {
+    // RFC 6455 section 5.2, indexed by the low nibble on the wire.
+    constexpr bool defined[16] = {
+        true, true, true, false, false, false, false, false,
+        true, true, true, false, false, false, false, false,
+    };
+    for (unsigned op = 0; op < 16; ++op) {
+        const char bytes[] = {static_cast<char>(0x80 | op), 0};
+        websocket::frame_header header(bytes);
+        BOOST_REQUIRE_EQUAL(header.is_opcode_known(), defined[op]);
+    }
+    return make_ready_future<>();
+}
+
+SEASTAR_TEST_CASE(test_websocket_pong) {
+    return seastar::async([] {
+        for (bool masked : {false, true}) {
+            // A one-byte payload "x", optionally masked with 01 02 03 04.
+            const auto frame = masked ? "\x8a\x81\x01\x02\x03\x04y"sv : "\x8a\x01x"sv;
+            for (size_t split = 0; split < frame.size(); ++split) {
+                websocket::websocket_parser parser(masked);
+                std::vector<temporary_buffer<char>> parts;
+                if (split) {
+                    parts.push_back(temporary_buffer<char>::copy_of(frame.substr(0, split)));
+                }
+                parts.push_back(temporary_buffer<char>::copy_of(frame.substr(split)));
+                auto in = util::as_input_stream(std::move(parts));
+                in.consume(parser).get();
+                BOOST_REQUIRE(parser.is_valid());
+                BOOST_REQUIRE_EQUAL(parser.opcode(), websocket::opcodes::PONG);
+                BOOST_REQUIRE_EQUAL(seastar::to_sstring(parser.result()), "x");
+                in.close().get();
+            }
+        }
+    });
+}
 
 SEASTAR_TEST_CASE(test_websocket_parser_split) {
     return seastar::async([] {
