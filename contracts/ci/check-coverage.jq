@@ -233,28 +233,45 @@ def http_production:
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 def counter_id: "clang:c1cb90cc920cbe5d91338f6e55c9a30fc94c842fb3a87048086b927769637097";
-def counter_production:
+def util_size_id: "clang:aeb1caa2cc52ca6749dae3f0f0faaf6b31dd2c4d4afcbafd6f17edec35942f31";
+def single_read($id; $area):
   . as $run |
-  [.production_projections[] | select(.source.binding.specification.target_id == counter_id)] |
+  [.production_projections[] | select(.source.binding.specification.target_id == $id)] |
   (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
   and all(.[];
     .source.binding.profile as $p |
-    ($run.subsystem_coverage[$p].core |
+    ($run.subsystem_coverage[$p][$area] |
       .verdict_counts.conditional >= 1 and .scoped_checks.preservation >= 1)
     and .scalar_index == 0 and (.scalar_bindings | length == 1 and all(.[]; sha))
     and .source.kind == "scalar-field-projection" and .source.symbol_outcome == "conditional"
     and (.source.binding |
-      .source == "src/core/reactor.cc" and .name == "seastar::reactor::tasks_processed"
-      and .spec_sha256 == "15b9d6214fa3de5db20d2ce755740341c70abc11b45471d3b666081dec66f729"
-      and .specification.guard == "on_owner_shard"
-      and .specification.field == "_global_tasks_processed"
-      and any(.premises[]; startswith("The caller must establish on_owner_shard(self)."))
-      and .backend.projection.receiver == "seastar::reactor"
+      (if $id == util_size_id then
+        .source == "src/util/process.cc" and .translation_unit == .source
+        and .name == "seastar::(anonymous)::pipe_data_sink_impl::buffer_size"
+        and .spec_sha256 == "ff3cb34ebbcae0bf7adfa0597085779dbfa384fcf1a0398b6b0abdd18315a663"
+        and .specification.field == "_buffer_size"
+        and .backend.projection.receiver == "seastar::(anonymous namespace)::pipe_data_sink_impl"
+        and .backend.projection.local_file == "process.cc"
+        and .backend.access.offset == 24
+        and .backend.body.code == "488b4718c3"
+        and .backend.body.symbol == "_ZNK7seastar12_GLOBAL__N_119pipe_data_sink_impl11buffer_sizeEv"
+        and (.backend | (.linked_image.locations | length) == 1
+          and .linked_image.locations[0].symbol == .body.symbol
+          and .linked_image.locations[0].local_file == .projection.local_file)
+      else
+        .source == "src/core/reactor.cc" and .name == "seastar::reactor::tasks_processed"
+        and .spec_sha256 == "15b9d6214fa3de5db20d2ce755740341c70abc11b45471d3b666081dec66f729"
+        and .specification.guard == "on_owner_shard"
+        and .specification.field == "_global_tasks_processed"
+        and any(.premises[]; startswith("The caller must establish on_owner_shard(self)."))
+        and .backend.projection.receiver == "seastar::reactor"
+        and .backend.access.offset == 704
+        and .backend.body.code == "488b87c0020000c3"
+        and .backend.body.symbol == "_ZNK7seastar7reactor15tasks_processedEv"
+      end)
       and .backend.projection.name == .specification.field
       and .backend.projection.write == false and .backend.projection.signed == false
-      and .backend.access.bits == 64 and .backend.access.offset == 704
-      and .backend.body.code == "488b87c0020000c3"
-      and .backend.body.symbol == "_ZNK7seastar7reactor15tasks_processedEv"
+      and .backend.access.bits == 64
       and (.backend.linked_image.sha256 as $image |
         ($image | sha) and any($run.production_projections[];
           .source.binding.profile == $p and .source.binding.source == "src/http/httpd.cc"
@@ -440,8 +457,9 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 88 and .scoped_obligations.by_kind.preservation >= 88
-  and http_production and counter_production and bool_implementations and json_production and rpc_production
+  and .warm_cache_hits >= 92 and .scoped_obligations.by_kind.preservation >= 92
+  and http_production and single_read(counter_id; "core") and single_read(util_size_id; "util")
+  and bool_implementations and json_production and rpc_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -639,6 +657,10 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.specification.target_id == util_size_id))
+      .source.binding.backend.linked_image.locations[0].local_file = "other.cc"),
+  ((.production_projections[] | select(.source.binding.specification.target_id == util_size_id))
+      .source.binding.backend.access.offset += 8),
   ((.production_projections[] | select(.source.binding.specification.target_id == features_id))
       .source.binding.backend.body.code = "488b4720c3"),
   ((.production_projections[] | select(.source.binding.specification.target_id == features_id))

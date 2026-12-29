@@ -88,6 +88,12 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     supplies the nonnegative count. Callers must establish
     `on_owner_shard(self)`. The proof establishes neither caller compliance
     nor eventual execution of queued tasks.
+    In `src/util/process.cc`, an anonymous namespace contains the pipe
+    sink's `buffer_size()` implementation. The HTTP images retain this
+    local symbol. CI checks the unique `process.cc` file marker and the
+    64-bit load at offset 24. The dispatch target remains a premise.
+    This brings at least one conditional executable check to each of
+    the eight subsystems in all four optimized profiles.
     The same HTTP images retain four additional Boolean implementations.
     See the [dispatch and JSON checks](coverage-gate.md#check-retained-boolean-implementations).
     Three implementations from `src/rpc/rpc.cc` are present in each RPC
