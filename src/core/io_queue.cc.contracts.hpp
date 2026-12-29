@@ -1998,6 +1998,7 @@ void contract_c6e72c67df5a54e28265(type_98076ce76b53e53c& self, unsigned int si,
 //@ antt io_queue_dispatch_consistent(self, result) -> bool
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
+//@ ensures result == (self._active_children > 0 && self._plugged)
 //@ throws false
 //@ modifies nothing
 bool contract_c74d0328a28a36b6f6b0(const type_734776dbd8366ae9& self) noexcept;

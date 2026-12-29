@@ -4918,6 +4918,7 @@ type_4ebfa24c2f2766ce contract_8786616ef1a8ce8241d9(type_040e9493f6a119df sa);
 //@ antt reactor_component_initialized(self) -> bool
 //@ requires true
 //@ ensures reactor_component_initialized(self)
+//@ ensures self._immediate == immediate
 //@ throws true
 //@ modifies self
 void contract_87db7be01ad8adbc9d8f(type_d9901fdac3f62442& self, bool immediate);
