@@ -142,6 +142,26 @@ cache hit rate below the required minimum. Inspect `.gate_report.blockers`
 for the current run. Run the matrix separately even when verification
 exits 1 with `whole_project_complete == false`.
 
+### Check retained Boolean implementations
+
+The production plan selects three additional implementations in the
+C++23 and C++26 dev and release HTTP test images. The I/O dispatch root
+returns false. The POSIX data sink permits batched flushes. The POSIX
+network stack reads its per-core namespace setting from `_reuseport`.
+The last two definitions live in a header. The verifier compiles
+`src/net/posix-stack.cc` and checks that the header belongs to that build.
+
+The plan also checks `json_base_element::is_verify()` in each HTTP test
+image. Only a mandatory element that has not been set fails validation.
+Both fields must be initialized and stable. The optimized method reads
+both bytes even when C++ can short-circuit the second read. The verifier
+checks all four input pairs in the source and the executable.
+
+Each result assumes entry to that specific implementation. A caller must
+still establish which override runs. The CI checks compare the independent
+rebuild against each report and reject changed literals, translation units,
+field offsets and return instructions. Use the current report for totals.
+
 ### Check the six-profile executable pilots
 
 ```sh

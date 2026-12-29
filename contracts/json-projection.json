@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:04629c81b65b8008196b0cfe9e77b251e0bf22ac99226f83372691c5fe8daac8",
+  "translation_unit": "src/http/routes.cc",
+  "fields": ["_mandatory", "_set"],
+  "truth_table": [true, true, false, true]
+}

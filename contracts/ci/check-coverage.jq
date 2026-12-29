@@ -263,13 +263,114 @@ def counter_production:
         .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
         and .artifacts.checked == .artifacts["checked.verdict"]
         and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))));
+# A result covers the selected implementation when execution enters it.
+# The dynamic dispatch target is a separate caller obligation.
+def bool_implementations:
+  . as $run |
+  [
+    {id:"clang:ecbd292c78f3e6592eb856f62f25217b2aecb5936c11e8001375be0c8ca7fe44",
+     symbol:"_ZNK7seastar8io_queue13dispatch_root15is_dispatchableEv",
+     name:"seastar::io_queue::dispatch_root::is_dispatchable", code:"31c0c3", value:false,
+     file:"src/core/io_queue.cc", unit:"src/core/io_queue.cc"},
+    {id:"clang:64eb431197a44e57282d9d73b07b19bfe4ba6ff1062328e344347d640f4e4438",
+     symbol:"_ZNK7seastar3net20posix_data_sink_impl17can_batch_flushesEv",
+     name:"seastar::net::posix_data_sink_impl::can_batch_flushes", code:"b001c3", value:true,
+     file:"include/seastar/net/posix-stack.hh", unit:"src/net/posix-stack.cc"},
+    {id:"clang:780b6be7d92c23819b988653b71da6ffbde33375680dd804418c3050059f2b88",
+     symbol:"_ZN7seastar3net19posix_network_stack22has_per_core_namespaceEv",
+     name:"seastar::net::posix_network_stack::has_per_core_namespace", code:"0fb64708c3",
+     file:"include/seastar/net/posix-stack.hh", unit:"src/net/posix-stack.cc"}
+  ] |
+  all(.[];
+    . as $rule |
+    ($rule | has("value")) as $literal |
+    [$run.production_projections[] | select(.source.binding.specification.target_id == $rule.id)] |
+    (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+    and all(.[];
+      .source.binding as $b |
+      $b.profile as $p |
+      ($run.subsystem_coverage[$p] |
+        .core.verdict_counts.conditional >= 2 and .core.scoped_checks.preservation >= 2
+        and .net.verdict_counts.conditional >= 2 and .net.scoped_checks.preservation >= 2)
+      and .source.symbol_outcome == "conditional" and .source.whole_project_complete == false
+      and $b.name == $rule.name and $b.source == $rule.file and $b.translation_unit == $rule.unit
+      and ([$b.source_sha256, $b.translation_unit_sha256, $b.sidecar_sha256, $b.dependencies_sha256,
+            $b.backend.llvm_sha256, $b.backend.object_sha256, $b.backend.linked_image.sha256] | all(.[]; sha))
+      and ($b.premises | any(.[]; contains("dispatch target")))
+      and $b.backend.body == {symbol:$rule.symbol, code:$rule.code, calls:{}}
+      and $b.backend.projection.symbol == $rule.symbol
+      and ($b.backend.linked_image.locations | map(.symbol) == [$rule.symbol])
+      and any($run.production_projections[]; .source.binding.profile == $p
+          and .source.binding.source == "src/http/httpd.cc"
+          and .source.binding.backend.linked_image.sha256 == $b.backend.linked_image.sha256)
+      and (if $literal then
+        .source.kind == "constant-return-projection" and $b.specification.constant == $rule.value
+        and $b.backend.projection.value == $rule.value and .backend.scope == "generated-constant-projection"
+        and .source.antt_receipt.dual_kernel.shown_theorems == ["constant_return.literal_result"]
+        and .bridge.dual_kernel.shown_theorems == ["constant_bridge.literal_result"]
+      else
+        .source.kind == "scalar-field-projection" and .backend.scope == "generated-scalar-projection"
+        and $b.specification.field == "_reuseport" and $b.backend.projection.name == "_reuseport"
+        and $b.backend.projection.spelling == "const bool" and $b.backend.projection.write == false
+        and $b.backend.access.offset == 8 and $b.backend.access.bits == 8
+        and .source.antt_receipt.dual_kernel.shown_theorems == ["scalar.read"]
+        and .bridge.dual_kernel.shown_theorems == ["scalar_bridge.read"]
+      end)
+      and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
+      and (.backend | .whole_project_complete == false and (.evidence_sha256 | sha)
+        and (.evidence | .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
+def json_id: "clang:04629c81b65b8008196b0cfe9e77b251e0bf22ac99226f83372691c5fe8daac8";
+def json_production:
+  . as $run |
+  [true,true,false,true] as $table |
+  "_ZN7seastar4json17json_base_element9is_verifyEv" as $symbol |
+  [.production_projections[] | select(.source.binding.specification.target_id == json_id)] |
+  (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+  and all(.[];
+    .source.binding as $b | $b.profile as $p |
+    ($run.subsystem_coverage[$p].json |
+       .verdict_counts.conditional >= 1 and .scoped_checks.preservation >= 1)
+    and .source.kind == "boolean-pair-projection" and .source.symbol_outcome == "conditional"
+    and .source.whole_project_complete == false
+    and $b.name == "seastar::json::json_base_element::is_verify"
+    and $b.source == "include/seastar/json/json_elements.hh"
+    and $b.translation_unit == "src/http/routes.cc"
+    and ($b.premises | any(.[]; contains("even on a short-circuited path")))
+    and $b.specification.fields == ["_mandatory","_set"]
+    and $b.backend.projection.fields == $b.specification.fields
+    and $b.backend.clause == "result == !(self._mandatory && !self._set)"
+    and all($b.specification.truth_table, $b.backend.projection.table,
+            $b.backend.llvm_table, $b.backend.machine_table; . == $table)
+    and ($b.backend.access | map(.offset) == [40,41] and all(.[]; .bits == 8))
+    and $b.backend.body == {symbol:$symbol,code:"0fb64728f6d00a47292401c3",calls:{}}
+    and $b.backend.projection.symbol == $symbol
+    and ($b.backend.linked_image.locations | map(.symbol) == [$symbol])
+    and ([$b.source_sha256, $b.translation_unit_sha256, $b.sidecar_sha256, $b.dependencies_sha256,
+          $b.backend.llvm_sha256, $b.backend.object_sha256, $b.backend.linked_image.sha256] | all(.[]; sha))
+    and any($run.production_projections[]; .source.binding.profile == $p
+          and .source.binding.source == "src/http/httpd.cc"
+          and .source.binding.backend.linked_image.sha256 == $b.backend.linked_image.sha256)
+    and (.source.antt_receipt | kernel and .dual_kernel.axioms_none_count == 1
+          and .dual_kernel.shown_theorems == ["boolean_source.member_0"])
+    and (.bridge | kernel and .dual_kernel.axioms_none_count == 4
+          and .dual_kernel.shown_theorems == ["boolean_bridge.inputs_0_0","boolean_bridge.inputs_0_1",
+                                            "boolean_bridge.inputs_1_0","boolean_bridge.inputs_1_1"])
+    and (.backend | .scope == "generated-boolean-pair" and .whole_project_complete == false
+      and (.evidence_sha256 | sha) and (.evidence |
+        .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+        and .artifacts.checked == .artifacts["checked.verdict"]
+        and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 60 and .scoped_obligations.by_kind.preservation >= 60
-  and http_production and counter_production
+  and .warm_cache_hits >= 76 and .scoped_obligations.by_kind.preservation >= 76
+  and http_production and counter_production and bool_implementations and json_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -467,6 +568,22 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.specification.target_id == json_id))
+      .source.binding.backend.machine_table[2] = true),
+  ((.production_projections[] | select(.source.binding.specification.target_id == json_id))
+      .source.binding.premises = []),
+  ((.production_projections[] | select(.source.binding.specification.target_id == json_id))
+      .source.binding.backend.access[1].offset = 40),
+  ((.production_projections[] | select(.source.binding.specification.target_id == json_id))
+      .bridge.dual_kernel.shown_theorems |= .[1:]),
+  ((.production_projections[] | select(.source.kind == "constant-return-projection"))
+      .source.binding.specification.constant |= not),
+  ((.production_projections[] | select(.source.kind == "constant-return-projection"))
+      .source.binding.backend.body.code = "c3"),
+  ((.production_projections[] | select(.source.binding.specification.field == "_reuseport"))
+      .source.binding.translation_unit = "src/core/io_queue.cc"),
+  ((.production_projections[] | select(.source.binding.specification.field == "_reuseport"))
+      .source.binding.backend.access.offset += 1),
   ((.source_tu_reports["c++23-debug"].evidence.member_targets[] | select(.target_id == counter_id))
       .equation.clause = "result == 0"),
   ((.production_projections[] | select(.source.binding.specification.target_id == counter_id))

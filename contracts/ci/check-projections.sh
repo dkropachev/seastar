@@ -6,7 +6,7 @@ work=$(realpath "$2")
 output=$(realpath "$3")
 jobs=${JOBS:-4}
 cd "$work"
-mkdir -p "$output/http" "$output/counter"
+mkdir -p "$output/http" "$output/counter" "$output/boolean"
 
 # Use the release in cooking_recipe.cmake. The system version in the
 # current toolchain image is outside the project's accepted range.
@@ -54,5 +54,12 @@ for std in 23 26; do
             --image "$build/tests/unit/httpd_test" \
             --spec "$source_dir/contracts/counter-projection.json" \
             > "$output/counter/$profile.json"
+        for implementation in dispatchable batch-flush per-core json; do
+            contracts --root "$source_dir" --container never projection \
+                --profile "$profile" --database "$build/compile_commands.json" \
+                --image "$build/tests/unit/httpd_test" \
+                --spec "$source_dir/contracts/$implementation-projection.json" \
+                > "$output/boolean/$profile-$implementation.json"
+        done
     done
 done
