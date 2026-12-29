@@ -716,15 +716,78 @@ def address_production:
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 
+def invariant_methods:
+  [
+    {id:"clang:3f4bfdc86cc9f342224e4fe09f5bde6e347f018f62ee9454277d0d3d396d9d80",
+     receiver:"seastar::io_queue::dispatch_root",method:"plug",field:"_last_poll",
+     symbol:"_ZN7seastar8io_queue13dispatch_root4plugEv"},
+    {id:"clang:6f4d3997f622d0e698d3b99be1f4defc240f969d7352fbb1cfcfa22e852f6d51",
+     receiver:"seastar::io_queue::dispatch_root",method:"unplug",field:"_last_poll",
+     symbol:"_ZN7seastar8io_queue13dispatch_root6unplugEv"},
+    {id:"clang:542e7dfafcefe2948edad7506682589ac9c4cad5ece025618c122389ee860973",
+     receiver:"seastar::io_queue",method:"complete_cancelled_request",field:"_queued_requests",
+     parameter:{name:"req",ty:"seastar::queued_io_request &"},
+     symbol:"_ZN7seastar8io_queue26complete_cancelled_requestERNS_17queued_io_requestE"},
+    {id:"clang:71778dc65e6199452dddad6bfe6cea1e84c05a62ec3a34aae88b08b8c9cb2912",
+     receiver:"seastar::program_options::variables_map_extracting_visitor",method:"visit_group_end",
+     field:"_current_name",symbol:"_ZN7seastar15program_options32variables_map_extracting_visitor15visit_group_endEv"}
+  ] | map(. + (if .method == "visit_group_end" then
+    {file:"src/core/program_options.cc", guards:["program_options_visitor_valid(self)","boost_program_options_ffi_219()"]}
+  else {file:"src/core/io_queue.cc", guards:["io_queue_budget_valid(self)"]} end));
+def invariant_equation($name;$field;$guards):
+  .name == $name and .member == "NoOp" and .pure_source_contract == true
+  and .caller_precondition == ($guards | join(" && "))
+  and .equation.fields == [$field] and .equation.code == "skip" and .equation.result == "m"
+  and .equation.clause == ("self." + $field + " == old(self." + $field + ")");
+def invariant_binding($rule):
+  .name == ($rule.receiver + "::" + $rule.method)
+  and .source == $rule.file and .translation_unit == .source
+  and .specification == {target_id:$rule.id,preserves:[$rule.field],entry_conditions:$rule.guards}
+  and (.premises | index("The caller must establish " + ($rule.guards | join(" && ")) + " at entry.") != null)
+  and all(.spec_sha256,.contract_sha256,.source_sha256,.sidecar_sha256,
+      .backend.llvm_sha256,.backend.object_sha256,.backend.linked_image.sha256; sha)
+  and .backend.projection == {receiver:$rule.receiver,symbol:$rule.symbol,parameter:$rule.parameter,
+    inline:($rule.field == "_last_poll"),preserves:[$rule.field],entry_conditions:$rule.guards}
+  and .backend.body == {code:"c3",calls:{},symbol:$rule.symbol}
+  and (.backend.linked_image.locations | length == 1 and .[0].size == 1
+       and .[0].calls == {} and .[0].symbol == $rule.symbol);
+def invariant_production:
+  . as $report |
+  all(profiles[]; . as $p |
+    any($report.member_reports[$p].evidence.targets[];
+      invariant_equation("seastar::posix_thread::attr::set";"_stack_size";
+        ["posix_fd_lifecycle_valid(self)","os_posix_syscall_219()"]))
+    and all(invariant_methods[]; . as $rule |
+      [$report.source_tu_reports[$p].evidence.member_targets[] | select(.target_id == $rule.id)] as $rows |
+      ($rows | length == 1 and (.[0] | invariant_equation(($rule.receiver + "::" + $rule.method);$rule.field;$rule.guards)))
+      and ([$report.production_projections[] | select(.source.binding.profile == $p
+            and .source.binding.specification.target_id == $rule.id)] |
+        if ($p | endswith("-debug")) then length == 0 else
+          length == 1 and (.[0] |
+            .source.kind == "empty-method-projection" and .source.symbol_outcome == "conditional"
+            and .source.whole_project_complete == false
+            and (.source.binding | invariant_binding($rule)
+              and .contract_sha256 == $rows[0].contract_sha256 and .sidecar_sha256 == $rows[0].sidecar_sha256
+              and .source_sha256 == $rows[0].source_sha256)
+            and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 2)
+            and .source.antt_receipt.dual_kernel.shown_theorems == ["empty_method.preserve","empty_method.invariant"]
+            and .bridge.dual_kernel.shown_theorems == ["empty_bridge.slot","empty_bridge.invariant"]
+            and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+              and (.evidence_sha256 | sha) and (.evidence |
+                .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+                and .artifacts.checked == .artifacts["checked.verdict"]
+                and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))))
+        end)));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 184 and .scoped_obligations.by_kind.preservation >= 184
+  and .warm_cache_hits >= 200 and .scoped_obligations.by_kind.preservation >= 200
   and http_production and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and bool_implementations and json_production and rpc_production and pointer_production
-  and argument_production and address_production
+  and argument_production and address_production and invariant_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -851,7 +914,7 @@ def implementations:
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
       and (.member_targets | implementation_contracts and length >= 277
-          and (map(select(.pure_source_contract)) | length >= 53)
+          and (map(select(.pure_source_contract)) | length >= 57)
           and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
               and .member.Getter.Field == "_global_tasks_processed"
               and .equation.clause == "result == self._global_tasks_processed")
@@ -893,7 +956,7 @@ def source:
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
        and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 488 elif ($p|endswith("-dev")) then 487 else 483 end)
-            and (map(select(.pure_source_contract)) | length >= 177))
+            and (map(select(.pure_source_contract)) | length >= 178))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion and primary_reads
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -917,7 +980,7 @@ def source:
        (.checked_targets | count and . >= 5848 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":4582, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1422,"finite-decision":42})))
+         progress:24, "source-safety":42, "source-contract":1452,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -990,6 +1053,17 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.source_tu_reports["c++26-debug"].evidence.member_targets[] |
+      select(.name == "seastar::io_queue::dispatch_root::plug")).caller_precondition = null),
+  ((.member_reports["c++23-dev"].evidence.targets[] |
+      select(.name == "seastar::posix_thread::attr::set")).caller_precondition = "posix_fd_lifecycle_valid(self)"),
+  ((.production_projections[] | select(.source.binding.name ==
+    "seastar::program_options::variables_map_extracting_visitor::visit_group_end"))
+    .source.binding.specification.entry_conditions |= .[:1]),
+  ((.production_projections[] | select(.source.binding.name ==
+    "seastar::io_queue::complete_cancelled_request")).source.binding.backend.projection.parameter.ty = "other &"),
+  ((.production_projections[] | select(.source.binding.name ==
+    "seastar::io_queue::dispatch_root::unplug")).bridge.dual_kernel.shown_theorems |= .[:1]),
   ((.member_reports["c++23-debug"].evidence.targets[] |
       select(.name == "seastar::basic_semaphore::available_units")).caller_precondition = null),
   ((.member_reports["c++26-release"].evidence.targets[] |
