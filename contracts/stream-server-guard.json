@@ -1,0 +1,27 @@
+{
+  "target_id": "clang:573ac238d681df3b2bbbac82aedfb95dc908561ff5162e81a2c3082f834fd032",
+  "translation_unit": "src/rpc/rpc.cc",
+  "field": "_is_stream",
+  "inline_site": {
+    "line": 1361,
+    "column": 9,
+    "callers": [
+      "_ZN7seastar3rpc6server10connection7processEv",
+      "_ZN7seastar3rpc6server10connection7processEv.resume"
+    ],
+    "and_pointer_or": {
+      "or_field": "_error",
+      "and_column": 21,
+      "pointer_column": 25,
+      "or_column": 28,
+      "when_true": [
+        1362,
+        53
+      ],
+      "when_false": [
+        1364,
+        12
+      ]
+    }
+  }
+}

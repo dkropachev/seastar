@@ -129,6 +129,14 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     must match the expected string. This covers the conditional move
     under the same live receiver assumption. Formatting and delivery of
     the log message remain open. See `projections/choices`.
+    The client and server check `is_stream() && (ep || _error)` before
+    aborting the stream queue at `rpc.cc:1137` and `rpc.cc:1361`.
+    See `projections/guards` for both loops and their resume functions.
+    Each report checks the addresses of the two fields and all eight
+    Boolean decisions. It assumes a live connection, stable Boolean
+    fields and a register that represents the exception pointer.
+    The check ends at the branch destinations. It leaves the origin of
+    the pointer and the effect of the abort operation open.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
