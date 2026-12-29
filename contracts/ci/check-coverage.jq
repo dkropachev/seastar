@@ -177,26 +177,29 @@ def sha: type == "string" and test("^[0-9a-f]{64}$");
 def http_production:
   . as $run |
   [.production_projections[] | select(.source.binding.spec_sha256 ==
-      "2e0d26f03ed4776af9f9a2bc2b8bd2bb23ee39869c30752eea7c6b9d6464fd6f")] |
+      "2cd72d45654a60747f998b3592c7efb227a3cc62155946eee33ed52edaad1cc8")] |
   group_by(.source.binding.profile) |
   map(.[0].source.binding.profile) == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
   and all(.[];
     .[0].source.binding.profile as $p |
     ($run.subsystem_coverage[$p].http |
-      .verdict_counts.conditional >= 10 and .scoped_checks.preservation >= 10)
-    and (map(.scalar_index) == [range(10)])
-    and (map(.source.binding.specification.target_id) | unique | length == 10)
-    and (map(.source.binding.backend.access.offset) == [112,288,144,296,136,304,128,152,336,120])
+      .verdict_counts.conditional >= 13 and .scoped_checks.preservation >= 13)
+    and (map(.scalar_index) == [range(13)])
+    and (map(.source.binding.specification.target_id) | unique | length == 13)
+    and (map(.source.binding.backend.access.offset) == [112,288,144,296,136,304,128,152,336,120,288,296,304])
+    and (map(.source.binding.backend.projection.write) == [range(13) | . >= 10])
+    and (map(.source.binding.backend.access.bits) == [64,64,64,64,64,8,64,64,8,64,64,64,8])
     and (map(.backend.evidence_sha256) | unique | length == 1)
-    and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 10 and all(.[]; sha)))
+    and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 13 and all(.[]; sha)))
     and all(.[];
+      (if .scalar_index >= 10 then "store" else "read" end) as $claim |
       .source.kind == "scalar-field-projection" and .source.symbol_outcome == "conditional"
       and (.source.binding | .source == "src/http/httpd.cc"
         and .specification.field == .backend.projection.name
         and all(.backend.linked_image.sha256,.backend.object_sha256,.backend.llvm_sha256,.preprocessed_sha256; sha))
-      and (.source.antt_receipt | kernel and .dual_kernel.shown_theorems == ["scalar.read"]
+      and (.source.antt_receipt | kernel and .dual_kernel.shown_theorems == [("scalar." + $claim)]
         and .dual_kernel.axioms_none_count == 1)
-      and (.bridge | kernel and .dual_kernel.shown_theorems == ["scalar_bridge.read"]
+      and (.bridge | kernel and .dual_kernel.shown_theorems == [("scalar_bridge." + $claim)]
         and .dual_kernel.axioms_none_count == 1)
       and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
         and (.evidence_sha256 | sha) and (.evidence |
@@ -208,7 +211,7 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 44 and .scoped_obligations.by_kind.preservation >= 44
+  and .warm_cache_hits >= 56 and .scoped_obligations.by_kind.preservation >= 56
   and http_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
@@ -331,7 +334,7 @@ def source:
        (.checked_targets | count and . >= 2722 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1476, ownership:84,
-         progress:24, "source-safety":42, "source-contract":920,"finite-decision":18})))
+         progress:24, "source-safety":42, "source-contract":932,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -415,6 +418,9 @@ def altered_source:
       .equation.clause = "result == false"),
   del(.source_tu_reports["c++23-release"].evidence.probes["src/rpc/rpc.cc"]),
   (.source_tu_reports["c++26-dev"].evidence.deleted_targets[0].owner.line += 1),
+  (.production_projections[14].source.binding.backend.projection.write = false),
+  (.production_projections[15].bridge.dual_kernel.shown_theorems = ["scalar_bridge.read"]),
+  (.production_projections[16].source.binding.backend.access.bits = 64),
   del(.production_projections[4]),
   (.production_projections[5].scalar_index = 0),
   (.production_projections[6].source.binding.backend.access.offset += 8),

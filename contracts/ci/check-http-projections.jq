@@ -2,14 +2,17 @@ def sha: type == "string" and test("^[0-9a-f]{64}$");
 def batch:
   .kind == "scalar-projections" and .whole_project_complete == false
   and (.projections |
-    map(.binding.specification) == $rule[0].getters
+    map(.binding.specification) == $rule[0].methods
     and (map(.binding.profile) | unique | length == 1)
-    and (map(.binding.backend.access.offset) == [112,288,144,296,136,304,128,152,336,120])
+    and (map(.binding.backend.access.offset) == [112,288,144,296,136,304,128,152,336,120,288,296,304])
     and (map(.binding.backend.projection.boolean) ==
-        [false,false,false,false,false,true,false,false,true,false])
+        [false,false,false,false,false,true,false,false,true,false,false,false,true])
+    and (map(.binding.backend.projection.write) == [range(13) | . >= 10])
+    and (map(.binding.backend.access.bits) == [64,64,64,64,64,8,64,64,8,64,64,64,8])
     and (map(.binding.backend.projection.symbol) as $symbols |
-      ($symbols | unique | length == 10)
+      ($symbols | unique | length == 13)
       and all(.[];
+        (if .binding.backend.projection.write then "scalar.store" else "scalar.read" end) as $claim |
         .kind == "scalar-field-projection" and .symbol_outcome == "conditional"
         and .whole_project_complete == false
         and (.binding |
@@ -23,8 +26,11 @@ def batch:
                   .backend.object_sha256,.backend.linked_image.sha256; sha))
         and (.antt_receipt | .verdict == "passed" and .allow_axioms_used == false
           and .allow_holes_used == false and .dual_kernel.terminal_passed == true
-          and .dual_kernel.axioms_none_count == 1 and .dual_kernel.shown_theorems == ["scalar.read"]))));
+          and .dual_kernel.axioms_none_count == 1 and .dual_kernel.shown_theorems == [$claim]))));
 ($rule | length == 1)
 and (map(.projections[0].binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
 and all(.[]; batch and (.projections[0].binding.backend.access.offset += 8 | batch | not)
+    and (.projections[10].binding.backend.projection.write = false | batch | not)
+    and (.projections[11].antt_receipt.dual_kernel.shown_theorems = ["scalar.read"] | batch | not)
+    and (.projections[12].binding.backend.access.bits = 64 | batch | not)
     and (.projections[5].binding.backend.projection.boolean = false | batch | not))
