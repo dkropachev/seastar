@@ -1,0 +1,13 @@
+{
+  "target_id": "clang:573ac238d681df3b2bbbac82aedfb95dc908561ff5162e81a2c3082f834fd032",
+  "translation_unit": "src/rpc/rpc.cc",
+  "field": "_is_stream",
+  "inline_site": {
+    "line": 1085,
+    "column": 31,
+    "callers": [
+      "_ZN7seastar3rpc6client4loopENS0_14client_optionsERKNS_14socket_addressES5_",
+      "_ZN7seastar3rpc6client4loopENS0_14client_optionsERKNS_14socket_addressES5_.resume"
+    ]
+  }
+}

@@ -105,6 +105,14 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     linked instructions. The caller must select this override and keep
     the factory alive while using the reference. Progress of the queue
     and the coroutine remains a separate obligation.
+    CI also checks the call to `connection::is_stream()` at
+    `src/rpc/rpc.cc:1085`. Each RPC image contains two inlined copies,
+    in `client::loop` and its coroutine resume function. Both must read
+    the Boolean byte at offset 440, using RBX and R14 respectively.
+    Each proof assumes the register points to the live connection at
+    that instruction. Other calls, control flow and the subsequent timeout
+    assignment remain open. The reports in `projections/inline` stay
+    separate from whole-symbol coverage.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
