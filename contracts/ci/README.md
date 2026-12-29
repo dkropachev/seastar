@@ -20,7 +20,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     With the production plan, four of 53,736 profile targets have conditional
     verdicts. Both bundles agree. Four warm hits remain below the 85% minimum. The report
-    records 2,328 targets with evidence, including ownership, cleanup, declaration
+    records 2,340 targets with evidence, including ownership, cleanup, declaration
     and member checks. For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
@@ -28,9 +28,13 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    The header batch checks 167 member equations in Debug, 168 in Dev
-    and 169 in Release. Of those, 122 per profile cover the full source
-    contract. The implementation files add 23 equations in Debug and
+    The header batch checks 169 member equations in Debug, 170 in Dev
+    and 171 in Release. Of those, 124 per profile cover the full source
+    contract. Each batch checks exclusive acquisition in
+    `shared_mutex::try_lock()` and the Boolean conversion of the TLS
+    shutdown option. The lock proof covers the return value and state
+    change. It gives no scheduling or fairness guarantee.
+    The implementation files add 23 equations in Debug and
     19 in Dev and Release, with 12 complete source contracts per profile.
     See `source_tu_reports` for these equations and 17 deleted declarations
     per profile. See `callback_reports` for conditional dispatch safety

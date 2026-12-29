@@ -81,9 +81,9 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:64,coroutine:13,http:30,json:3,net:30,rpc:27,util:11,websocket:9}))
+         minimum({core:65,coroutine:13,http:30,json:3,net:31,rpc:27,util:11,websocket:9}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({core:52,coroutine:2,http:19,json:1,net:26,rpc:17,util:10,websocket:8}))
+         minimum({core:53,coroutine:2,http:19,json:1,net:27,rpc:17,util:10,websocket:8}))
     and .websocket.scoped_checks["finite-decision"] >= 1
     and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
     and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
@@ -224,6 +224,14 @@ def implementations:
           and (map(select(.pure_source_contract)) | length >= 12)
           and any(.[]; .name == "seastar::rpc::stream_frame::header_size"
               and .equation.clause == "result == 4" and .pure_source_contract == true))));
+def lock_id: "clang:0232fb240cce6767a9856f89ef9272c555a2440b8995a31af1e605ba9ce98b30";
+def conversion_id: "clang:23947f1ecc7c4e9db900b4aa958b2d6ac7b9b9bb423819faf9c26c74d62b6d23";
+def lock_and_conversion:
+  any(.[]; .target_id == lock_id and .pure_source_contract == true
+      and .member.ConditionalSet == {zero_field:"_readers",bool_field:"_writer"}
+      and .equation.clause == "result == (old(self._readers) == 0 && !old(self._writer))")
+  and any(.[]; .target_id == conversion_id and .pure_source_contract == true
+      and .member.Getter.Field == "_value" and .equation.clause == "result == self._value");
 def source:
   common and .schema_version == 8 and .kind == "seastar-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
@@ -247,9 +255,10 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 169 elif ($p|endswith("-dev")) then 168 else 167 end)
-            and (map(select(.pure_source_contract)) | length >= 122))
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 171 elif ($p|endswith("-dev")) then 170 else 169 end)
+            and (map(select(.pure_source_contract)) | length >= 124))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
+            and lock_and_conversion
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
                  and all(.header_sha256,.sidecar_sha256,.contract_sha256; sha))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
@@ -268,10 +277,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 2328 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 2340 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1130, ownership:84,
-         progress:24, "source-safety":42, "source-contract":814,"finite-decision":6})))
+       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1142, ownership:84,
+         progress:24, "source-safety":42, "source-contract":826,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -344,6 +353,10 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.member_reports["c++23-dev"].evidence.targets[] | select(.target_id == lock_id))
+      .member.ConditionalSet.bool_field = "_readers"),
+  ((.member_reports["c++26-debug"].evidence.targets[] | select(.target_id == conversion_id))
+      .equation.clause = "result == !self._value"),
   (.callback_reports["c++23-dev"].binding.rule.guard = "different"),
   (.callback_reports["c++26-dev"].progress_proved = true),
   del(.callback_reports["c++26-debug"].antt_receipt.dual_kernel.shown_theorems[0]),
