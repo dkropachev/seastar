@@ -3,12 +3,13 @@
   workspace: ($backend + "/example"),
   bazel_root: ($backend + "/scratch"),
   requests: [
+    (["opcode-projection","websocket"], ["http-projections","httpd"]) as [$spec,$test] |
     ("c++23-dev", "c++23-release", "c++26-dev", "c++26-release") as $profile |
     {
       profile: $profile,
-      spec: "contracts/opcode-projection.json",
+      spec: ("contracts/" + $spec + ".json"),
       database: ($build + "/" + $profile + "/compile_commands.json"),
-      image: ($build + "/" + $profile + "/tests/unit/websocket_test")
+      image: ($build + "/" + $profile + "/tests/unit/" + $test + "_test")
     }
   ]
 }

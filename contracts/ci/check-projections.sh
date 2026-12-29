@@ -6,6 +6,7 @@ work=$(realpath "$2")
 output=$(realpath "$3")
 jobs=${JOBS:-4}
 cd "$work"
+mkdir -p "$output/http"
 
 # Use the release in cooking_recipe.cmake. The system version in the
 # current toolchain image is outside the project's accepted range.
@@ -33,7 +34,7 @@ for std in 23 26; do
         if [[ $mode == Debug ]]; then
             continue
         fi
-        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket test_unit_abort_source test_unit_futures
+        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket test_unit_abort_source test_unit_futures test_unit_httpd
         for test in websocket abort_source; do
             ctest --test-dir "$build" --no-tests=error --output-on-failure -R "^Seastar[.]unit[.]${test}$"
         done
@@ -43,5 +44,10 @@ for std in 23 26; do
             --image "$build/tests/unit/websocket_test" \
             --spec "$source_dir/contracts/opcode-projection.json" \
             > "$output/$profile.json"
+        contracts --root "$source_dir" --container never projection \
+            --profile "$profile" --database "$build/compile_commands.json" \
+            --image "$build/tests/unit/httpd_test" \
+            --spec "$source_dir/contracts/http-projections.json" \
+            > "$output/http/$profile.json"
     done
 done
