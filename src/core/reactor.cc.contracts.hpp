@@ -1989,6 +1989,7 @@ type_985ccee9f848aaa0 contract_19000abc62abfbc661e0(type_d4ff23ae7cf91a39 sg, ty
 //@ antt reactor_engine_invariant(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures reactor_engine_invariant(self)
+//@ ensures self._cfg.strict_o_direct == value
 //@ throws true
 //@ modifies self
 void contract_194c13a7f0ee5231c433(type_8cf4ffed8189d470& self, bool value);
@@ -2635,6 +2636,7 @@ type_02aae8a5aba09726 contract_30fa5107c17ab74e4950(const type_8cf4ffed8189d470&
 //@ antt reactor_engine_invariant(self) -> bool
 //@ requires true
 //@ ensures reactor_engine_invariant(self)
+//@ ensures self._r == old(self._r)
 //@ throws true
 //@ modifies self
 void contract_313704641366ec03e529(type_6822f1e8e24a1c8a& self);
@@ -3601,6 +3603,7 @@ void contract_5a7de8b887811a5a1cde(type_8cf4ffed8189d470& self, type_554dd0f3604
 //@ antt reactor_component_initialized(self) -> bool
 //@ requires true
 //@ ensures reactor_component_initialized(self)
+//@ ensures self._p == p
 //@ throws true
 //@ modifies self
 //@ modifies p
@@ -3947,6 +3950,7 @@ void contract_6691dce8e39ee986d9b6(type_677529163747b38a& self) noexcept;
 //@ antt reactor_engine_invariant(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures reactor_engine_invariant(self)
+//@ ensures self._cfg.bypass_fsync == value
 //@ throws true
 //@ modifies self
 void contract_66c2b576e302d5129609(type_8cf4ffed8189d470& self, bool value);
@@ -6026,6 +6030,7 @@ type_076949b186570982 contract_b5d308c4598132333d2c(const type_5a97dcbe606df3a9&
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
 //@ ensures reactor_engine_invariant(self)
+//@ ensures self._reported == old(self._reported)
 //@ throws true
 //@ modifies self
 void contract_b6a49b8b711d7fcfacdd(type_ecd911f1102670e9& self);
@@ -6840,6 +6845,7 @@ void contract_d33dfe023519fb4d84fe(const type_b89a140469905d87& self);
 //@ antt reactor_engine_invariant(self) -> bool
 //@ requires scheduler_fair_dispatch_216()
 //@ ensures reactor_engine_invariant(self)
+//@ ensures self._esm == old(self._esm)
 //@ throws true
 //@ modifies self
 void contract_d35727f590ab4caebd57(type_1ddc57184d2baee4& self);

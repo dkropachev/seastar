@@ -717,6 +717,7 @@ type_2243cdc84f97ab36 contract_3ebf691e14fd60f5273e(type_3dfcb0e95ba82f04& self,
 //@ status ready
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self._last_poll == old(self._last_poll)
 //@ throws false
 //@ modifies self
 void contract_3f4bfdc86cc9f342224e(type_98076ce76b53e53c& self) noexcept;
@@ -940,6 +941,7 @@ void contract_5301a04631fe9e926c23(type_6f094fbfc0420eb8& self, type_67bd260507a
 //@ antt io_queue_budget_valid(self) -> bool
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self._queued_requests == old(self._queued_requests)
 //@ throws false
 //@ modifies self
 //@ modifies req
@@ -1129,6 +1131,7 @@ void contract_664f0d78cffbc580df11(type_09e194bd6e7e6e9b& self) noexcept;
 //@ status ready
 //@ requires true
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self.parent == p
 //@ throws false
 //@ modifies self
 //@ modifies p
@@ -1261,6 +1264,7 @@ void contract_6ec8e200af843c1215eb(type_09e3e7199dca4daf& self, type_59cd7becdc5
 //@ status ready
 //@ requires io_queue_budget_valid(self)
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self._last_poll == old(self._last_poll)
 //@ throws false
 //@ modifies self
 void contract_6f4d3997f622d0e698d3(type_98076ce76b53e53c& self) noexcept;

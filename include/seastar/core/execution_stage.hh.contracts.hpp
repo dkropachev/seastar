@@ -184,6 +184,7 @@ void contract_3b2e280dcf931c4f7bff(type_2d3049038e42a6e9& self, type_a725a51d623
 //@ antt stage_batch_queue_invariant(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures stage_batch_queue_invariant(self)
+//@ ensures self._empty == old(self._empty) && self._flush_scheduled == old(self._flush_scheduled)
 //@ throws true
 //@ modifies self
 void contract_4546a6a39b2896103228(type_f4e8bc7735a60a5d& self);

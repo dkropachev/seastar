@@ -23,6 +23,7 @@ struct record_d3fe3d9a18f05fa23de7;
 //@ antt is_cancelled(self) -> bool
 //@ requires true
 //@ ensures is_cancelled(self)
+//@ ensures self._cancelled == true
 //@ throws false
 //@ modifies self
 void contract_652c68a68fd5f5877c0a(type_1fd56bcdbac4e491& self);

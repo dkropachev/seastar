@@ -765,6 +765,7 @@ int contract_dfbf7bad37bd9de4d92a(type_30ebe34c8009f0db& self, int request, type
 //@ status ready
 //@ requires true
 //@ ensures posix_fd_lifecycle_valid(self)
+//@ ensures self._fd == fd
 //@ throws true
 //@ modifies self
 void contract_e1b34c2a6666a58363c2(type_30ebe34c8009f0db& self, int fd);
@@ -808,6 +809,7 @@ void contract_e7b9ecbc95fcd3099660(type_b0fcb72d01b3426e& self, type_559aead0826
 //@ requires posix_fd_lifecycle_valid(self)
 //@ requires os_posix_syscall_219()
 //@ ensures posix_fd_lifecycle_valid(self)
+//@ ensures self._stack_size == old(self._stack_size)
 //@ throws false
 //@ modifies self
 void contract_e8e4a8d227d5984155f1(type_b0fcb72d01b3426e& self);

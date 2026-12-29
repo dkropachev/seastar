@@ -155,6 +155,7 @@ void contract_127f6548d3d27734443b(type_7b02511bded8f1be& self, type_5ef4df33488
 //@ antt dhcp_packet_wire_valid(self) -> bool
 //@ requires true
 //@ ensures dhcp_packet_wire_valid(self)
+//@ ensures self.len == l
 //@ throws true
 //@ modifies self
 void contract_3923be18ce825c3ebdd9(type_b1fdd8710fd7cae0& self, type_c7d987dfe5548180 t, type_0750fddd0372e139 l);

@@ -558,6 +558,7 @@ type_985ccee9f848aaa0 contract_a4061b30a724837fa6d5(type_1777448641170987& self)
 //@ status ready
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._value == v
 //@ throws true
 //@ modifies self
 void contract_a4d22e0dfcd70953e7a0(type_15549c2ed5fdcbb2& self, type_433ad827b46c52dd v);

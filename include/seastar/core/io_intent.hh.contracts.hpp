@@ -212,6 +212,7 @@ type_1785d8c26bb2a6c8 contract_e6f6e59f512308248174(type_240a5ebf9ed50c56& self,
 //@ status ready
 //@ requires true
 //@ ensures io_intent_ref_valid(self)
+//@ ensures self.qid == qid_ && self.cid == cid_
 //@ throws false
 //@ modifies self
 void contract_e9d60ac98a737e29e7d2(type_d0e8c9a3cda574bc& self, unsigned int qid_, type_704996b2929e21e8 cid_) noexcept;

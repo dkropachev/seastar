@@ -183,6 +183,7 @@ type_040e9493f6a119df contract_5567dc174fbb786f5149(type_64eed8556512eb6b& self)
 //@ antt udp_channel_state_consistent(self, proto) -> bool
 //@ requires true
 //@ ensures udp_channel_state_consistent(self, proto)
+//@ ensures self._closed == false
 //@ throws true
 //@ modifies self
 //@ modifies proto

@@ -97,6 +97,7 @@ void contract_9a677c16fc5f88870a44(type_8e6ef12561f5e14b& self, type_60d31395cfd
 //@ antt hwloc_ffi_219() -> bool
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self)
+//@ ensures self._topology == 0
 //@ throws false
 //@ modifies self
 void contract_bcd937d1020c5616d6a8(type_05e1d7a3773dcf04& self) noexcept;
