@@ -20,26 +20,26 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     With the production plan, 44 of 53,736 profile targets have conditional
     verdicts. Both bundles agree. The 44 warm hits remain below the 85% minimum. The report
-    records 2,376 targets with evidence, including ownership, cleanup, declaration
+    records 2,700 targets with evidence, including ownership, cleanup, declaration
     and member checks. Clang confirms 176 deleted declarations per profile.
     CI checks that each contract excludes calls and runtime effects. A
     declaration check earns no executable verdict or full cache hit.
     For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
-    input. Inspect `decision_reports` for the 64 theorems per profile.
+    input. Inspect `decision_reports` for the 64 opcode theorems and the two 256-case connection state checks per profile.
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    The header batch checks 169 member equations in Debug, 170 in Dev
-    and 171 in Release. Of those, 124 per profile cover the full source
+    The header batch checks 209 member equations in Debug, 210 in Dev
+    and 211 in Release. Of those, at least 130 per profile cover the full source
     contract. Each batch checks exclusive acquisition in
     `shared_mutex::try_lock()` and the Boolean conversion of the TLS
     shutdown option. The lock proof covers the return value and state
     change. It gives no scheduling or fairness guarantee.
-    The implementation files add 23 equations in Debug and
-    19 in Dev and Release, with 12 complete source contracts per profile.
-    See `source_tu_reports` for these equations and 17 deleted declarations
+    The implementation files add 35 equations in Debug and
+    31 in Dev and Release. At least 19 cover complete source contracts.
+    See `source_tu_reports` for these equations and 23 deleted declarations
     per profile. See `callback_reports` for conditional dispatch safety
     at the abort loop and its callee. The callback can destroy its own
     registration. Neither eventual return nor loop termination follows.
