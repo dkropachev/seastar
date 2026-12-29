@@ -330,11 +330,10 @@ bool contract_0f405bd2b0539737b833(const type_d26a5b4518e36d4d& self) noexcept;
 //@ bind {"canonical_signature": "seastar::enable_lw_shared_from_this<T> &(const seastar::enable_lw_shared_from_this<T> &) noexcept", "id": "clang:106793589b15c77b565f96b41f14f8389fc067186520aed4f7d57597824a63e5", "owner": {"column": 33, "file": "include/seastar/core/shared_ptr.hh", "line": 149, "offset": 4503}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "5efa86d63003b416914f14a8c8867a60ed64e8b26dab0c199f230b8ad533a514", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-dev": {"dependency_fingerprint": "ec1e0e2b9f7efe9ce9e1937706d87ff203e3f9965bd1aed80db65a875ffc7baf", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-release": {"dependency_fingerprint": "30f039b97a9b7fcc91e4138b9f71fa14e910d65eed76613e3265269b077a7b4c", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-debug": {"dependency_fingerprint": "5fee53f4782caf72d0c1636c6b37ccec812885b2c2c772296212056c29f0dd03", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-dev": {"dependency_fingerprint": "3896e735cca2f427e94832ed6180494009edf096abbbc475f74fcc14bea8b591", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-release": {"dependency_fingerprint": "26290463bbb1da85b0bd6c2facf5c2dc969efb70f599b9e5cf0dfd9526e8b7a5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "enable_lw_shared_from_this<T>", "kind": "ClassTemplate", "name": "enable_lw_shared_from_this", "usr": "c:@N@seastar@ST>1#T@enable_lw_shared_from_this"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_7b7a7e05fbc31690 contract_106793589b15c77b565f(type_e68f7a1e88738b7e& self, type_06601c85b76f97a4 arg0) noexcept;
 
 //@ target seastar::operator<=(const seastar::shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -365,9 +364,8 @@ type_987f6052ba11d375 contract_14f1f31cfcbb5689f373(type_f85fbb6b2be45d00& self,
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self._count
 //@ throws false
 //@ modifies nothing
 long contract_17054211ab143a7bb68e(const type_e68f7a1e88738b7e& self) noexcept;
@@ -378,10 +376,10 @@ long contract_17054211ab143a7bb68e(const type_e68f7a1e88738b7e& self) noexcept;
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ antt shared_ptr_non_null(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ requires shared_ptr_non_null(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ requires self._p != nullptr
+//@ ensures result == *self._p
 //@ throws false
 //@ modifies nothing
 type_f6921085750cc129 contract_1811b97ec197c4ab139f(const type_d26a5b4518e36d4d& self) noexcept;
@@ -831,9 +829,8 @@ type_21490cbabc0fbdde contract_6ca91af14a5b57ceeda1(type_e68f7a1e88738b7e& self)
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self.count
 //@ throws false
 //@ modifies nothing
 long contract_6ee511ba87f850300a0f(const type_9de959cea450989a& self) noexcept;
@@ -1285,12 +1282,10 @@ void contract_c43dbd9020ad26adc23c(type_63e12a01f98fb627 arg0);
 //@ bind {"canonical_signature": "seastar::enable_lw_shared_from_this<T> &(seastar::enable_lw_shared_from_this<T> &&) noexcept", "id": "clang:c5b2b428817870b3fee52b9f14228dc2c803a80f3147d976078e75cb97a0518a", "owner": {"column": 33, "file": "include/seastar/core/shared_ptr.hh", "line": 150, "offset": 4607}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "5efa86d63003b416914f14a8c8867a60ed64e8b26dab0c199f230b8ad533a514", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-dev": {"dependency_fingerprint": "ec1e0e2b9f7efe9ce9e1937706d87ff203e3f9965bd1aed80db65a875ffc7baf", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-release": {"dependency_fingerprint": "30f039b97a9b7fcc91e4138b9f71fa14e910d65eed76613e3265269b077a7b4c", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-debug": {"dependency_fingerprint": "5fee53f4782caf72d0c1636c6b37ccec812885b2c2c772296212056c29f0dd03", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-dev": {"dependency_fingerprint": "3896e735cca2f427e94832ed6180494009edf096abbbc475f74fcc14bea8b591", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-release": {"dependency_fingerprint": "26290463bbb1da85b0bd6c2facf5c2dc969efb70f599b9e5cf0dfd9526e8b7a5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "enable_lw_shared_from_this<T>", "kind": "ClassTemplate", "name": "enable_lw_shared_from_this", "usr": "c:@N@seastar@ST>1#T@enable_lw_shared_from_this"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self
 //@ throws false
-//@ modifies self
-//@ modifies arg0
+//@ modifies nothing
 type_7b7a7e05fbc31690 contract_c5b2b428817870b3fee5(type_e68f7a1e88738b7e& self, type_04204988d7b53423 arg0) noexcept;
 
 //@ target seastar::operator!=(const seastar::lw_shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
