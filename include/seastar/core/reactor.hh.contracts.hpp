@@ -187,6 +187,7 @@ type_929260ad9b9ea9fe contract_1533dce1f6653e335a83(const type_03df6c79e67e5e20&
 //@ antt reactor_subsystem_bound(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures reactor_subsystem_bound(self, result)
+//@ ensures result == self._io_stats
 //@ throws true
 //@ modifies nothing
 type_48d8bc793b7cf748 contract_1bfc9184d1c3818a195f(const type_8cf4ffed8189d470& self);
@@ -247,6 +248,7 @@ void contract_200bb2ea1266e0f1241b(type_8cf4ffed8189d470& self, type_4201cba68c0
 //@ antt reactor_subsystem_bound(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures reactor_subsystem_bound(self, result)
+//@ ensures result == self._current_task
 //@ throws true
 //@ modifies nothing
 type_554dd0f36047a30b contract_202a38cf185bccb5d329(const type_8cf4ffed8189d470& self);
@@ -573,6 +575,7 @@ type_731dff65cdf39592 contract_f5072ac98d288736ab53(type_8cf4ffed8189d470& self,
 //@ antt reactor_subsystem_bound(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures reactor_subsystem_bound(self, result)
+//@ ensures result == self._alien
 //@ throws true
 //@ modifies nothing
 type_f2e474fff92e1168 contract_fcbe98596269c3fd4960(type_8cf4ffed8189d470& self);

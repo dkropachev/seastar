@@ -139,6 +139,7 @@ type_929260ad9b9ea9fe contract_bd322bceddef7f6193eb(const type_a46b7ac6a962d797&
 //@ antt bool_value(self) -> bool
 //@ requires true
 //@ ensures bool_value(self) == v
+//@ ensures self._value == v
 //@ throws false
 //@ modifies self
 void contract_c372af06336f88f8e800(type_a46b7ac6a962d797& self, bool v) noexcept;
@@ -149,6 +150,7 @@ void contract_c372af06336f88f8e800(type_a46b7ac6a962d797& self, bool v) noexcept
 //@ antt bool_value(self) -> bool
 //@ requires true
 //@ ensures bool_value(self) == false
+//@ ensures self._value == false
 //@ throws false
 //@ modifies self
 void contract_c3b900f6e0c8af9d57ae(type_a46b7ac6a962d797& self) noexcept;

@@ -450,6 +450,7 @@ void contract_cc95e223e6381ef21316(type_908eec9c8cc1fe4c& self) noexcept;
 //@ antt chunked_fifo_chain_valid(self) -> bool
 //@ requires true
 //@ ensures chunked_fifo_chain_valid(self)
+//@ ensures self._chunk == c && self._item_index == item_index
 //@ throws false
 //@ modifies self
 //@ modifies c

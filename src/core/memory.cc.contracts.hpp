@@ -2227,6 +2227,7 @@ int contract_d45fc79da66e805ddd7f(type_654f046f9ce30f1d ptr, type_1ccd4ff48d738a
 //@ antt cpu_pages_span_consistent(self, result) -> bool
 //@ requires cpu_pages_heap_invariant(self)
 //@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
+//@ ensures result == self.memory
 //@ throws false
 //@ modifies self
 type_95b6dac1fe486b61 contract_d6fe68b8cc72b5f36c01(type_c3567fecb5a88aa0& self);

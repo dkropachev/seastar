@@ -227,6 +227,7 @@ void contract_06be28835fd6c38a524e(type_d85068d03bf269c4& self);
 //@ antt option_description_returned(self, result) -> bool
 //@ requires boost_program_options_ffi_219(self)
 //@ ensures option_description_returned(self, result)
+//@ ensures result == self._description
 //@ throws false
 //@ modifies nothing
 type_ddaeb94057014449 contract_0abf54260f36a4a63eda(const type_503cf96d1e0e6748& self);
@@ -372,6 +373,7 @@ void contract_2f833cf01f526ba7c1da(type_894d6840d5ecfcce& self, type_5bd0a3ef5c2
 //@ antt option_values_list_returned(self, result) -> bool
 //@ requires boost_program_options_ffi_219(self)
 //@ ensures option_values_list_returned(self, result)
+//@ ensures result == self._values
 //@ throws true
 //@ modifies nothing
 type_7a852d522483c0df contract_33f7a200cbdd6dcbb1dd(type_a7cb5b214c3dd74d& self);
@@ -576,6 +578,7 @@ void contract_6569ca16e46c123f5106(type_894d6840d5ecfcce& self, type_08a9c780344
 //@ antt option_values_list_returned(self, result) -> bool
 //@ requires boost_program_options_ffi_219(self)
 //@ ensures option_values_list_returned(self, result)
+//@ ensures result == self._values
 //@ throws false
 //@ modifies nothing
 type_39aa8a699b2ce49a contract_6a789a5d359feb205ced(const type_a7cb5b214c3dd74d& self);
@@ -689,6 +692,7 @@ bool contract_7f73a0cd133fce705002(const type_610cf709b0feafc1& self);
 //@ antt option_name_returned(self, result) -> bool
 //@ requires boost_program_options_ffi_219(self)
 //@ ensures option_name_returned(self, result)
+//@ ensures result == self._name
 //@ throws false
 //@ modifies nothing
 type_ddaeb94057014449 contract_816712270cf8c0773b8f(const type_503cf96d1e0e6748& self);
@@ -1002,6 +1006,7 @@ type_39c8b7f8eea1cf85 contract_caac65721f98685e5d58(const type_894d6840d5ecfcce&
 //@ antt option_name_returned(self, result) -> bool
 //@ requires boost_program_options_ffi_219(self)
 //@ ensures option_name_returned(self, result)
+//@ ensures result == self._name
 //@ throws false
 //@ modifies nothing
 type_ddaeb94057014449 contract_cd75c9a57e9fb4d3acc9(const type_a7cb5b214c3dd74d& self);

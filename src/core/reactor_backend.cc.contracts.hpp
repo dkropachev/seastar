@@ -2804,6 +2804,7 @@ type_33dd3a94d178a29d contract_b4b477e53340d89d5597(type_f3ab21023c883a82& self,
 //@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
 //@ ensures backend_completion_bound(self, result)
+//@ ensures result == self._cpu_set
 //@ throws true
 //@ modifies nothing
 type_711d712055efdf66 contract_b4ddf3f7b0738de8dd01(const type_59c4d005a5e21289& self);
@@ -3313,6 +3314,7 @@ void contract_d87df620cdf1fa32411c(type_c281fbf6143b189b& self, type_9f1cdfe96f4
 //@ antt backend_completion_bound(self, result) -> bool
 //@ requires true
 //@ ensures backend_completion_bound(self, result)
+//@ ensures result == self._cpu_set
 //@ throws true
 //@ modifies nothing
 type_711d712055efdf66 contract_da38566cf600bdfa1de0(const type_c281fbf6143b189b& self);

@@ -193,6 +193,7 @@ type_fdc9493a956ec47c contract_038c0ce0d2d40cff8a6a(const type_d5266c54f9ea6258&
 //@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._inet
 //@ throws true
 //@ modifies nothing
 type_0e16d305c70ee0b6 contract_07ef759f6b95f1ce6296(const type_cec6a0029c79546b& self);

@@ -22,6 +22,7 @@ struct record_414a95007b50893fbe20;
 //@ antt layered_file_state_consistent(self, result) -> bool
 //@ requires layered_file_delegate_valid(self)
 //@ ensures layered_file_delegate_valid(self) && layered_file_state_consistent(self, result)
+//@ ensures result == self._underlying_file
 //@ throws false
 //@ modifies self
 type_ecd4f8bc83f1a27c contract_aa7a563863bd646d40fe(type_27d1cb2503a365a1& self) noexcept;

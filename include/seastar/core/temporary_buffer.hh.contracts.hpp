@@ -247,6 +247,7 @@ type_f3821c910e68c621 contract_ae39b056e6702899ff48(type_8d4ec44ee51163e5& self)
 //@ antt temporary_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures temporary_buffer_bounds_valid(self)
+//@ ensures self._buffer == buf && self._size == size
 //@ throws false
 //@ modifies self
 //@ modifies buf

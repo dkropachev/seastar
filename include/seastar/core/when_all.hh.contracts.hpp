@@ -571,6 +571,7 @@ type_929260ad9b9ea9fe contract_def3ec80bf7f21bf5c24(type_3b663ec598482c4c future
 //@ antt component_bound_to_base_and_slot(self, base, future) -> bool
 //@ requires true
 //@ ensures component_bound_to_base_and_slot(self, base, future)
+//@ ensures self._base == base && self._final_resting_place == future
 //@ throws false
 //@ modifies self
 void contract_df208b8ee60688e39a7b(type_f4547937f2d86b27& self, type_419cca9d3fa0a201 base, type_07bc5abbd7dc4e45 future) noexcept;

@@ -71,6 +71,7 @@ void contract_011e42026c1cd595b7b3(type_c2eef827fa941fd8& self);
 //@ antt async_stream_subscription_valid(self) -> bool
 //@ requires true
 //@ ensures async_stream_subscription_valid(self)
+//@ ensures self._stream == s
 //@ throws true
 //@ modifies self
 //@ modifies s

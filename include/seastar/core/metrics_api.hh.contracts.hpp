@@ -551,6 +551,7 @@ type_973b9e597f30b6e1 contract_70d50b15b506262712d7(const type_57910c79e5b3259f&
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ ensures result == self._value_map
 //@ throws false
 //@ modifies self
 type_a8f50206687d1b69 contract_720cc628fe2ef9d7dbe0(type_62972adf933c997d& self);
@@ -571,6 +572,7 @@ type_04d992897ad8918d contract_721f5602e9f0bcd58d49(type_229a82c1a0df9d37& self,
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ ensures result == self._info
 //@ throws false
 //@ modifies self
 type_e49e533db93db352 contract_72a839a67bd80d6dac22(type_d62a7e6f85776c49& self);
@@ -761,6 +763,7 @@ void contract_af1e1bcba1c6dc3c7ae4(type_60ad38753782b1dc& self, type_69601739b98
 //@ antt metric_family_consistent(self, result) -> bool
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ ensures result == self._info
 //@ throws false
 //@ modifies self
 type_1abd39976166a25f contract_afbf547828391887f403(type_57910c79e5b3259f& self);

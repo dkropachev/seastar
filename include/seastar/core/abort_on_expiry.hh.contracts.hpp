@@ -54,6 +54,7 @@ void contract_8b297354ef0b4b04d923(type_a9efcd8f7e9784a5& self, type_bfd0348f6d9
 //@ antt abort_expiry_signal_consistent(self, result) -> bool
 //@ requires abort_expiry_handle_valid(self)
 //@ ensures abort_expiry_handle_valid(self) && abort_expiry_signal_consistent(self, result)
+//@ ensures result == self._as
 //@ throws false
 //@ modifies self
 type_2be717ae06f16f1f contract_98981f165c2c93293616(type_a9efcd8f7e9784a5& self);

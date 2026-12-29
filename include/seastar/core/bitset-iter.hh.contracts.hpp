@@ -44,6 +44,7 @@ int contract_03c5c0267a3f18f44f01(const type_ceed627574007c62& self) noexcept;
 //@ requires true
 //@ ensures valid_iter_state(self)
 //@ ensures index_is_zero(self)
+//@ ensures self._index == 0
 //@ throws false
 //@ modifies self
 void contract_062639ebb41c62a6ecb7(type_ceed627574007c62& self) noexcept;
@@ -263,6 +264,7 @@ type_e9c5cc3778204261 contract_d5d9585511ea19e7740e(type_ceed627574007c62& self,
 //@ requires 0 <= offset && offset <= 64
 //@ ensures valid_range(self)
 //@ ensures range_bounds(self, bitset, offset)
+//@ ensures self._offset == offset
 //@ throws false
 //@ modifies self
 void contract_e67502ebddba5e40e006(type_9b91603d00598ca0& self, type_debdc8a7bd0b2fb7 bitset, int offset) noexcept;
