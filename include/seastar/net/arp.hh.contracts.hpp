@@ -277,10 +277,10 @@ void contract_daa76526b9f12a505b50(type_cf66316e759307c7& self, type_177f005b742
 //@ target seastar::net::arp::arp_hdr::size()
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:db4d77ba7c7803869c22e10d9496bef57c3c81a6985be4e3997b984ecaac4580", "owner": {"column": 33, "file": "include/seastar/net/arp.hh", "line": 71, "offset": 1941}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "79ac6cd21beb49ced345f8681b58ab93048969442cdfdbd7d2ad4359cf4eb60e", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "dc8e253907c982e89304bd17965f5070a324cdc8743b550db3b3fac3aa880b62"}, "c++23-dev": {"dependency_fingerprint": "3290d2d26fea98a6d7681dd83d4bb3b3978c7ea8417c7c905597489c8a5d57fb", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "dc8e253907c982e89304bd17965f5070a324cdc8743b550db3b3fac3aa880b62"}, "c++23-release": {"dependency_fingerprint": "7616ea5b6915c0cfe566856d07affe60fca97771b17ffe4bab44018ae4a96a58", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "dc8e253907c982e89304bd17965f5070a324cdc8743b550db3b3fac3aa880b62"}, "c++26-debug": {"dependency_fingerprint": "c8a8f38abfa3923a6e6823db194ac2056dfaef42ab4c9466f1f0c5597dc10f31", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "dc8e253907c982e89304bd17965f5070a324cdc8743b550db3b3fac3aa880b62"}, "c++26-dev": {"dependency_fingerprint": "8dc5f652f5442f3699f83316568248c308dd265f440cc7f509832301c8c06607", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "dc8e253907c982e89304bd17965f5070a324cdc8743b550db3b3fac3aa880b62"}, "c++26-release": {"dependency_fingerprint": "e6069d7a75e7590eadba884f208a4cc05eac51caca7e974607c2e9ad73deeec2", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "dc8e253907c982e89304bd17965f5070a324cdc8743b550db3b3fac3aa880b62"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt arp_header_wire_valid(result) -> bool
+//@ pure
 //@ requires true
-//@ ensures arp_header_wire_valid(result)
-//@ throws true
+//@ ensures result == 4
+//@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_db4d77ba7c7803869c22();
 

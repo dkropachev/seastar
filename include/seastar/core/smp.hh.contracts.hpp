@@ -670,6 +670,7 @@ void contract_db3d436a9fab1e1e0dea(type_825cecbe8a197fa6& self, type_088fb7b972b
 //@ antt smp_channel_initialized(self) -> bool
 //@ requires true
 //@ ensures smp_channel_initialized(self)
+//@ ensures self.service_group == service_group && self.timeout == timeout
 //@ throws false
 //@ modifies self
 void contract_e62884109e50c2192cb8(type_5dc6db6b1611daeb& self, type_9000053b6352bef3 service_group, type_42594f5a0d51d032 timeout) noexcept;

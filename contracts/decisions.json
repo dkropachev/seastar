@@ -33,5 +33,19 @@
     "field": "content_type_class",
     "bits": 8,
     "accepted": [2]
+  },
+  {
+    "authority": "seastar::internal::io_request::operation (read=0, readv=1, write=2, writev=3, fdatasync=4, recv=5, recvmsg=6, send=7, sendmsg=8, accept=9, connect=10, poll_add=11, poll_remove=12, cancel=13)",
+    "target_id": "clang:8b35fbdf388ca352a8e6c88add94f5b149a55d62bb404086d9bc53aaaab88f07",
+    "field": "_read.op",
+    "bits": 8,
+    "accepted": [0, 1, 5, 6]
+  },
+  {
+    "authority": "seastar::internal::io_request::operation (read=0, readv=1, write=2, writev=3, fdatasync=4, recv=5, recvmsg=6, send=7, sendmsg=8, accept=9, connect=10, poll_add=11, poll_remove=12, cancel=13)",
+    "target_id": "clang:5d9123d17bbe330e0972a9a75d38787f5c5fe48207df1515a9ded2c742b5d1f2",
+    "field": "_read.op",
+    "bits": 8,
+    "accepted": [2, 3, 7, 8]
   }
 ]
