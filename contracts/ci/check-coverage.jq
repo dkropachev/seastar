@@ -550,14 +550,71 @@ def pointer_production:
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 
+def argument_rules:
+  [
+    {id:"clang:15309fbdc23871c9decdcc7510105f74806cc1c04d3dd24e9dedca9a171f5632",
+     sha:"9ccfa6ff175539fac907621ade27608ce5c7e83d38b1a440f6ff05e84da80a16",
+     name:"seastar::internal::noncopyable_function_base::empty_destroy",
+     symbol:"_ZN7seastar8internal25noncopyable_function_base13empty_destroyEPS1_", static_method:true, args:["arg0"]},
+    {id:"clang:6b941db18b1c3868e0715ead929372ed12ccd0cb03edd134a2e1d1259c3d2320",
+     sha:"0caface22786ce3c748c8f0cf08e54fd1101bb2cb97e794443875b4b87373c38",
+     name:"seastar::internal::noncopyable_function_base::empty_move",
+     symbol:"_ZN7seastar8internal25noncopyable_function_base10empty_moveEPS1_S2_", static_method:true, args:["arg0", "arg1"]},
+    {id:"clang:faa3f87cd7119fdd86c159d74b61f6395937bdbaa63b637f17bc66578827a3a9",
+     sha:"d35551972ba4a10ed990bb98b471d7af8fdf4532991bfcc48465f2fa1ff46216",
+     name:"seastar::internal::task_histogram_add_task",
+     symbol:"_ZN7seastar8internal23task_histogram_add_taskERKNS_4taskE", static_method:false, args:["t"]},
+    {id:"clang:63aa9cee9d4c2eebf74b307e0d9a97be6fd11017d23197a1e9e697f279f18e6c",
+     sha:"bde00e4c0633a3ab042e162ca0d4f695e070933b94ac40d6da046d65810e6cdf",
+     name:"seastar::internal::noncopyable_function_base::trivial_direct_destroy",
+     symbol:"_ZN7seastar8internal25noncopyable_function_base22trivial_direct_destroyEPS1_", static_method:true, args:["arg0"]}
+  ];
+def argument_binding($rule):
+  .backend as $e | $rule.static_method as $static |
+  .name == $rule.name and .spec_sha256 == $rule.sha
+  and .specification.preserves_arguments == $rule.args
+  and (if $static then
+    .source == "include/seastar/util/noncopyable_function.hh"
+    and .translation_unit == "tests/unit/abort_source_test.cc"
+    and .specification.translation_unit == .translation_unit
+  else .source == "src/core/reactor.cc" and .translation_unit == .source end)
+  and all(.source_sha256,.translation_unit_sha256,.contract_sha256,.sidecar_sha256,
+    .dependencies_sha256,$e.object_sha256,$e.llvm_sha256,$e.linked_image.sha256; sha)
+  and $e.projection.static_method == $static and $e.projection.symbol == $rule.symbol
+  and $e.projection.parameters == ($rule.args | map({name:.,ty:(if $static then
+    "seastar::internal::noncopyable_function_base *" else "const seastar::task &" end)}))
+  and $e.body == {code:"c3",symbol:$rule.symbol,calls:{}}
+  and ($e.linked_image.locations | length == 1 and .[0].symbol == $rule.symbol
+       and .[0].size == 1 and .[0].calls == {});
+def argument_production:
+  [.production_projections[] | select(.source.kind == "empty-function-projection")] as $all |
+  ($all | length == 16 and (group_by(.source.binding.profile) |
+    all(.[]; (map(.source.binding.backend.linked_image.sha256) | unique | length == 1))))
+  and (argument_rules | all(.[];
+    . as $rule |
+    [$all[] | select(.source.binding.specification.target_id == $rule.id)] |
+    (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+    and all(.[];
+      .source.symbol_outcome == "conditional" and .source.whole_project_complete == false
+      and (.source.binding | argument_binding($rule))
+      and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
+      and .source.antt_receipt.dual_kernel.shown_theorems == ["empty_function.preserve"]
+      and .bridge.dual_kernel.shown_theorems == ["empty_bridge.slot"]
+      and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))))));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 140 and .scoped_obligations.by_kind.preservation >= 140
+  and .warm_cache_hits >= 156 and .scoped_obligations.by_kind.preservation >= 156
   and http_production and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and bool_implementations and json_production and rpc_production and pointer_production
+  and argument_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -797,6 +854,12 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.kind == "empty-function-projection")
+    | .source.binding.backend.projection.parameters[0].name) = "other"),
+  ((.production_projections[] | select(.source.kind == "empty-function-projection")
+    | .source.binding.backend.body.code) = "90"),
+  ((.production_projections[] | select(.source.kind == "empty-function-projection")
+    | .bridge.dual_kernel.shown_theorems) = []),
   (.source_tu_reports["c++23-debug"].evidence.probes["src/net/native-stack-impl.hh"].probe = "#include \"src/net/tcp.cc\"\n"),
   ((.source_tu_reports["c++26-dev"].evidence.member_targets[] |
       select(.name == "seastar::prometheus::metric_family::metadata")).member.Getter.DerefField = "_name"),

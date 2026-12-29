@@ -1,0 +1,7 @@
+{
+  "target_id": "clang:15309fbdc23871c9decdcc7510105f74806cc1c04d3dd24e9dedca9a171f5632",
+  "preserves_arguments": [
+    "arg0"
+  ],
+  "translation_unit": "tests/unit/abort_source_test.cc"
+}

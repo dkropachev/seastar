@@ -8,6 +8,8 @@
      ["dispatchable-projection","httpd"], ["batch-flush-projection","httpd"], ["per-core-projection","httpd"],
      ["json-projection","httpd"], ["queue-projection","rpc"], ["dispose-projection","rpc"],
      ["features-projection","rpc"],
+     (["empty_destroy", "empty_move", "task_histogram_add_task", "trivial_direct_destroy"][]
+       | ["arguments/" + ., "abort_source"]),
      ([
       "abort_requested_exception", "broken_condition_variable", "broken_semaphore",
       "condition_variable_timed_out", "deregistration_task", "nested_exception",
