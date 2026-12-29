@@ -1033,6 +1033,68 @@ def primary_reads:
   and primary_read("foreign_ptr";"get_owner_shard";"_cpu";"unsigned int";null;null)
   and primary_read("chunked_fifo";"nfree_chunks";"_nfree_chunks";"unsigned long";null;null)
   and primary_read("bool_class";"operator bool";"_value";"bool";null;null);
+# A bodyless interface method leaves all implementations unproved.
+def dispatch_rows:
+  type == "array" and length > 0 and length == (map(.target_id) | unique | length)
+  and all(.[];
+    .scope == "pure-virtual-declaration" and .requires_dispatch_proof == true
+    and .executable_outcome == "unproved"
+    and (.target_id | test("^clang:[0-9a-f]{64}$"))
+    and all(.contract_sha256,.source_sha256,.sidecar_sha256; sha)
+    and .owner.file == .declaration.owner_file and .owner.line == .declaration.line
+    and .owner.column == .declaration.column and .owner.offset == .declaration.offset
+    and .name == (.declaration.receiver + "::" + .declaration.method)
+    and (.declaration.signature | type == "string" and length > 0)
+    and ((.name | split("::") | map((length | tostring) + .) | join("")) as $path
+    | (.declaration.symbol | startswith("_ZN" + $path + "E") or startswith("_ZNK" + $path + "E"))));
+def dispatch:
+  . as $run |
+  all(profiles[]; . as $p |
+    $run.member_reports[$p].evidence as $header |
+    $run.source_tu_reports[$p].evidence as $src |
+    $header.pure_virtual_declarations as $h |
+    $src.pure_virtual_declarations as $s |
+    ($h | dispatch_rows and length >= 50
+      and any(.[]; .name == "seastar::net::connected_socket_impl::get_nodelay"
+        and .declaration.signature == "bool () const"))
+    and ($s | dispatch_rows and length >= 21
+      and any(.[]; .name == "seastar::reactor_backend::request_preemption")
+      and any(.[]; .name == "seastar::tls::session_impl::close"))
+    and all($h[]; .owner.file | startswith("include/"))
+    and all($s[]; .owner.file | startswith("src/"))
+    and ([$h[], $s[], $header.targets[], $src.member_targets[], $src.deleted_targets[],
+      $run.deleted_declaration_reports[$p].evidence.targets[],
+      $run.deleted_overload_checks[$p], $run.gate_method_reports[$p].evidence.deleted_copy]
+      | length == (map(.target_id) | unique | length))
+    and ([$h[], $s[], $src.deleted_targets[],
+      $run.deleted_declaration_reports[$p].evidence.targets[],
+      $run.deleted_overload_checks[$p], $run.gate_method_reports[$p].evidence.deleted_copy] | length)
+      == ([$run.subsystem_coverage[$p][].scoped_checks.declaration // 0] | add));
+def empty_primary:
+  . as $t |
+  .primary_empty.target_id == .target_id and .primary_empty.block_sha256 == .contract_sha256
+  and .primary_empty.receiver == (.name | split("::") | .[:-1] | join("::"))
+  and .member == "NoOp" and .pure_source_contract == true and .pure_projection == false
+  and .equation.code == "skip" and .equation.result == "m"
+  and all(.equation.fields[]; . as $field | ($t.primary_empty.fields | index($field)) != null)
+  and .equation.clause == (if .equation.fields == [] then "self == old(self)"
+    else (.equation.fields | map("self." + . + " == old(self." + . + ")") | join(" && ")) end);
+def empty_method($owner; $method; $fields; $guard):
+  any(.[]; .name == ($owner + "::" + $method)
+    and .equation.fields == $fields and .caller_precondition == $guard and empty_primary);
+def primary_empty_methods:
+  map(select(.primary_empty)) |
+  empty_method("seastar::basic_semaphore::used_flag";"use";[];null)
+  and empty_method("seastar::ragel_parser_base";"postpop";["_fsm_cs","_fsm_top"];"ragel_fsm_state_valid(self)")
+  and ("seastar::coroutine::experimental::internal::" as $base |
+    ($base + "unbuffered::generator_promise_base") as $u |
+    ($base + "buffered::generator_promise_base") as $b |
+    empty_method($u;"return_void";["_value","_exception"];null)
+    and empty_method($b;"return_void";["_finished","_exception"];null)
+    and empty_method($u;"yield_awaiter::await_resume";["_consumer"];null)
+    and empty_method($u;"copy_awaiter::await_resume";["_consumer"];null)
+    and empty_method($b;"yield_awaiter::await_resume";["_consumer","_should_suspend"];null));
+
 def header_contracts:
   ring_reads and
   direct_read("seastar::net::interface::hw_address";"on_reactor_shard(self)";"result == self._hw_address")
@@ -1062,7 +1124,7 @@ def implementations:
         ($probes | has("src/core/prometheus.cc") and has("src/http/httpd.cc"))
         and $probes["src/net/native-stack-impl.hh"].probe == "#include \"src/net/native-stack.cc\"\n"
         and all($probes[]; (.probe_inputs | probe_inputs) and (.source_sha256 | sha))
-        and all(.deleted_targets[],.member_targets[];
+        and all(.deleted_targets[],.member_targets[],.pure_virtual_declarations[];
           .source_sha256 == $probes[.owner.file].source_sha256 and (.contract_sha256 | sha)))
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
@@ -1110,9 +1172,9 @@ def source:
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
        and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 488 elif ($p|endswith("-dev")) then 487 else 483 end)
-            and (map(select(.pure_source_contract)) | length >= 178))
+            and (map(select(.pure_source_contract)) | length >= 185))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
-            and lock_and_conversion and primary_reads
+            and lock_and_conversion and primary_reads and primary_empty_methods
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
                  and all(.header_sha256,.sidecar_sha256,.contract_sha256; sha))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
@@ -1122,7 +1184,7 @@ def source:
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
             and (map(select(.member|type=="object") | .member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
        )))
-  and no_calls and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
+  and dispatch and no_calls and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
   and production and (.callback_reports | callbacks) and (.source_tu_reports | implementations)
   and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
@@ -1131,10 +1193,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 5848 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 6274 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":4582, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1452,"finite-decision":42})))
+       and (.by_kind | minimum({declaration:1482, exit:42, "member-equation":4582, ownership:84,
+         progress:24, "source-safety":42, "source-contract":1494,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1207,6 +1269,16 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  (.member_reports["c++23-debug"].evidence.pure_virtual_declarations[0].executable_outcome = "conditional"),
+  (.member_reports["c++26-dev"].evidence.pure_virtual_declarations[0].declaration.symbol = "wrong"),
+  (.source_tu_reports["c++26-release"].evidence.pure_virtual_declarations[0].requires_dispatch_proof = false),
+  (.source_tu_reports["c++23-release"].evidence.pure_virtual_declarations[0].declaration.offset += 1),
+  del(.source_tu_reports["c++23-debug"].evidence.pure_virtual_declarations[0]),
+  ((.member_reports["c++23-dev"].evidence.targets[] | select(.name ==
+    "seastar::basic_semaphore::used_flag::use")).primary_empty.block_sha256 = "wrong"),
+  ((.member_reports["c++26-debug"].evidence.targets[] | select(.name ==
+    "seastar::coroutine::experimental::internal::unbuffered::generator_promise_base::yield_awaiter::await_resume"))
+    .primary_empty.fields = []),
   ((.production_projections[] | select(.source.binding.profile == "c++23-debug"
     and .source.binding.backend.literal.text != null)).source.binding.backend.returned_address += 32),
   ((.production_projections[] | select(.source.binding.profile == "c++26-debug"
