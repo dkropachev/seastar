@@ -31,8 +31,8 @@ previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
 With the generated headers and production plan, the warm pass reuses
-2,656 targets with partial evidence and 44 full conditional proofs. The scoped checks
-cover 1,454 member equations, 84 ownership checks, 42 finalizer checks,
+2,678 targets with partial evidence and 44 full conditional proofs. The scoped checks
+cover 1,476 member equations, 84 ownership checks, 42 finalizer checks,
 30 gate methods, 12 callback and caller safety checks, 1,056 declaration
 checks and 18 finite decisions. The 24 progress claims overlap those
 targets. Of the 920 complete source contracts, 898 come from member

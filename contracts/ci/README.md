@@ -20,7 +20,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
     With the production plan, 44 of 53,736 profile targets have conditional
     verdicts. Both bundles agree. The 44 warm hits remain below the 85% minimum. The report
-    records 2,700 targets with evidence, including ownership, cleanup, declaration
+    records 2,722 targets with evidence, including ownership, cleanup, declaration
     and member checks. Clang confirms 176 deleted declarations per profile.
     CI checks that each contract excludes calls and runtime effects. A
     declaration check earns no executable verdict or full cache hit.
@@ -31,14 +31,17 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    The header batch checks 209 member equations in Debug, 210 in Dev
-    and 211 in Release. Of those, at least 130 per profile cover the full source
+    The header batch checks 211 member equations in Debug, 212 in Dev
+    and 213 in Release. Of those, at least 130 per profile cover the full source
     contract. Each batch checks exclusive acquisition in
     `shared_mutex::try_lock()` and the Boolean conversion of the TLS
     shutdown option. The lock proof covers the return value and state
     change. It gives no scheduling or fairness guarantee.
-    The implementation files add 35 equations in Debug and
-    31 in Dev and Release. At least 19 cover complete source contracts.
+    The implementation files add 36 equations in Debug and
+    33 in Dev and Release. Of these, 19 in Debug and 20 in the other
+    profiles cover complete source contracts. The remaining equations
+    cover individual clauses. For example, the TLS EOF getter returns
+    its Boolean field. The separate shutdown predicate remains open.
     See `source_tu_reports` for these equations and 23 deleted declarations
     per profile. See `callback_reports` for conditional dispatch safety
     at the abort loop and its callee. The callback can destroy its own

@@ -292,6 +292,7 @@ void contract_a699807e4566d06df484(const type_58854f63e138c56a& self);
 //@ antt udp_channel_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures udp_channel_state_consistent(self, result)
+//@ ensures result == self._closed
 //@ throws true
 //@ modifies nothing
 bool contract_b14ae2686543607e2675(const type_97f7bae097832778& self);

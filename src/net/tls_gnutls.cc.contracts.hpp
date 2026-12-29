@@ -1667,6 +1667,7 @@ void contract_96fad82374e045676753(type_9f22c0a1ad09ebe1& self) noexcept;
 //@ antt tls_shutdown_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ ensures tls_shutdown_state_consistent(self, result)
+//@ ensures result == self._eof
 //@ throws false
 //@ modifies nothing
 bool contract_9ae53dbb02d69826da1e(const type_e97544f3f27de6db& self);

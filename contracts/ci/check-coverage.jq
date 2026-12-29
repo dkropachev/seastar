@@ -267,8 +267,12 @@ def implementations:
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | length >= (if ($p|endswith("-debug")) then 35 else 31 end)
+      and (.member_targets | length >= (if ($p|endswith("-debug")) then 36 else 33 end)
           and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 19 else 20 end))
+          and any(.[]; .name == "seastar::tls::session::eof"
+              and .equation.clause == "result == self._eof" and .pure_source_contract == false)
+          and any(.[]; .name == "seastar::net::ipv4_udp_impl::native_channel::is_closed"
+              and .equation.clause == "result == self._closed" and .pure_source_contract == false)
           and any(.[]; .name == "seastar::rpc::stream_frame::header_size"
               and .equation.clause == "result == 4" and .pure_source_contract == true))));
 def lock_id: "clang:0232fb240cce6767a9856f89ef9272c555a2440b8995a31af1e605ba9ce98b30";
@@ -324,10 +328,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 2700 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 2722 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1454, ownership:84,
-         progress:24, "source-safety":42, "source-contract":916,"finite-decision":18})))
+       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1476, ownership:84,
+         progress:24, "source-safety":42, "source-contract":920,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -407,6 +411,8 @@ def altered_source:
   (.callback_reports["c++23-dev"].binding.rule.guard = "different"),
   (.callback_reports["c++26-dev"].progress_proved = true),
   del(.callback_reports["c++26-debug"].antt_receipt.dual_kernel.shown_theorems[0]),
+  ((.source_tu_reports["c++23-debug"].evidence.member_targets[] | select(.name == "seastar::tls::session::eof"))
+      .equation.clause = "result == false"),
   del(.source_tu_reports["c++23-release"].evidence.probes["src/rpc/rpc.cc"]),
   (.source_tu_reports["c++26-dev"].evidence.deleted_targets[0].owner.line += 1),
   del(.production_projections[4]),
