@@ -151,6 +151,12 @@ network stack reads its per-core namespace setting from `_reuseport`.
 The last two definitions live in a header. The verifier compiles
 `src/net/posix-stack.cc` and checks that the header belongs to that build.
 
+The plan also checks `json_base_element::is_verify()` in each HTTP test
+image. Only a mandatory element that has not been set fails validation.
+Both fields must be initialized and stable. The optimized method reads
+both bytes even when C++ can short-circuit the second read. The verifier
+checks all four input pairs in the source and the executable.
+
 Each result assumes entry to that specific implementation. A caller must
 still establish which override runs. The CI checks compare the independent
 rebuild against each report and reject changed literals, translation units,

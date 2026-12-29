@@ -54,7 +54,7 @@ for std in 23 26; do
             --image "$build/tests/unit/httpd_test" \
             --spec "$source_dir/contracts/counter-projection.json" \
             > "$output/counter/$profile.json"
-        for implementation in dispatchable batch-flush per-core; do
+        for implementation in dispatchable batch-flush per-core json; do
             contracts --root "$source_dir" --container never projection \
                 --profile "$profile" --database "$build/compile_commands.json" \
                 --image "$build/tests/unit/httpd_test" \
