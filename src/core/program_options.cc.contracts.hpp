@@ -280,6 +280,7 @@ bool contract_4c01f5f500dbe37d3685(type_f10f139adb06ccb8& self, type_ddaeb940570
 //@ requires program_options_visitor_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures program_options_visitor_valid(self) && program_options_parse_consistent(self, result)
+//@ ensures result == used
 //@ throws false
 //@ modifies self
 bool contract_4dcb5bf8151a2304ed54(type_dfe93d222c4d3212& self, type_ddaeb94057014449 name, bool used);
