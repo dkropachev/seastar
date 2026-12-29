@@ -81,8 +81,8 @@ struct frame_header {
     uint8_t get_length() {return length;}
 
     bool is_opcode_known() {
-        //https://datatracker.ietf.org/doc/html/rfc6455#section-5.1
-        return opcode < 0xA && !(opcode < 0x8 && opcode > 0x2);
+        // RFC 6455 section 5.2 defines two ranges of base opcodes.
+        return opcode <= BINARY || (opcode >= CLOSE && opcode <= PONG);
     }
 };
 
