@@ -317,9 +317,8 @@ type_e1ba9b7d080403a6 contract_7c9f8cddd3b36caac013(type_e70ecd4d731b7f2b& self)
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt netdev_l3_dispatch_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures netdev_l3_dispatch_consistent(self, result)
+//@ ensures result == self._hw_address
 //@ throws false
 //@ modifies nothing
 type_34361a0304b4535c contract_8778e0bb9233a2f88f5c(const type_10e5b55bb2ba4e3d& self) noexcept;

@@ -56,20 +56,26 @@ def reviewed:
 def minimum($floor):
   . as $actual | all($floor | to_entries[]; ($actual[.key] | type) == "number" and $actual[.key] >= .value);
 def decision_id: "clang:f936213a782653c8c28754befd75796c990722bc3e8cb0c03a62a2b20dac33bf";
+def is_valid_id: "clang:5e59a79acece7b7c1671773373441b8e8423b90224d774f44314bae6338c9e68";
+def eof_id: "clang:9a62602c4cab78368986484b109e609ad26366038fe40b5ac0a90381a976761d";
+def check_decision($profile; $id; $field; $bits; $accepted; $cases):
+  .binding.profile == $profile and .binding.target_id == $id
+  and (.binding.probe_inputs | probe_inputs)
+  and .status == "conditional" and .executable_outcome == "unproved"
+  and .check.rule.target_id == $id and .check.rule.bits == $bits
+  and .check.rule.field == $field and .check.rule.accepted == $accepted
+  and .check.cases == $cases and .check.counterexamples == []
+  and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == ($cases * 4)
+    and (.dual_kernel.shown_theorems | unique | length == ($cases * 4)));
 def decisions:
   keys == profiles and all(to_entries[];
     .key as $profile | .value |
     .profile == $profile and .whole_project_complete == false
-    and .rules_sha256 == "4e300d26d04084a790f4b5ab3315149ed69a230864d54483596667ef0ce1d6f1"
-    and (.checks[decision_id] |
-      .binding.profile == $profile and .binding.target_id == decision_id
-      and (.binding.probe_inputs | probe_inputs)
-      and .status == "conditional" and .executable_outcome == "unproved"
-      and .check.rule.target_id == decision_id and .check.rule.bits == 4
-      and .check.rule.field == "opcode" and .check.rule.accepted == [0,1,2,8,9,10]
-      and .check.cases == 16 and .check.counterexamples == []
-      and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 64
-        and (.dual_kernel.shown_theorems | unique | length == 64))));
+    and .rules_sha256 == "8c6a501ada6d373a8a15e42245c227d0f53a65abc26a3ec42ead9f8816f607e5"
+    and (.checks | length == 3)
+    and (.checks[decision_id] | check_decision($profile; decision_id; "opcode"; 4; [0,1,2,8,9,10]; 16))
+    and (.checks[is_valid_id] | check_decision($profile; is_valid_id; "_cstate"; 8; [0]; 256))
+    and (.checks[eof_id] | check_decision($profile; eof_id; "_cstate"; 8; [1]; 256)));
 def count: type == "number" and . >= 0 and . == floor;
 def verdicts($total):
   (keys - ["conditional","proved","unproved"]) == []
@@ -81,10 +87,10 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:65,coroutine:13,http:30,json:3,net:31,rpc:27,util:11,websocket:9}))
+         minimum({core:103,coroutine:17,http:30,json:3,net:40,rpc:28,util:13,websocket:9}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({core:53,coroutine:2,http:19,json:1,net:27,rpc:17,util:10,websocket:8}))
-    and .websocket.scoped_checks["finite-decision"] >= 1
+         minimum({core:65,coroutine:2,http:19,json:1,net:28,rpc:17,util:10,websocket:10}))
+    and .websocket.scoped_checks["finite-decision"] >= 3
     and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
     and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
   and (.gate_report.profiles | map(.profile_id) | sort == profiles)
@@ -220,8 +226,8 @@ def implementations:
       and (.deleted_targets | length >= 17 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | length >= (if ($p|endswith("-debug")) then 23 else 19 end)
-          and (map(select(.pure_source_contract)) | length >= 12)
+      and (.member_targets | length >= (if ($p|endswith("-debug")) then 35 else 31 end)
+          and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 19 else 20 end))
           and any(.[]; .name == "seastar::rpc::stream_frame::header_size"
               and .equation.clause == "result == 4" and .pure_source_contract == true))));
 def lock_id: "clang:0232fb240cce6767a9856f89ef9272c555a2440b8995a31af1e605ba9ce98b30";
@@ -255,15 +261,15 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 171 elif ($p|endswith("-dev")) then 170 else 169 end)
-            and (map(select(.pure_source_contract)) | length >= 124))
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 211 elif ($p|endswith("-dev")) then 210 else 209 end)
+            and (map(select(.pure_source_contract)) | length >= 130))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
                  and all(.header_sha256,.sidecar_sha256,.contract_sha256; sha))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
                  all(reviewed | to_entries[]; .key as $id | ($seen | has($id)) and (.value == false or $seen[.key] == true)))
-            and (map(select(.pure_projection == true)) | length >= 57
+            and (map(select(.pure_projection == true)) | length >= 59
                  and all(.[]; (.member.Getter.Field | type) == "string"
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
             and (map(select(.member|type=="object") | .member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
@@ -277,10 +283,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 2340 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 2664 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1142, ownership:84,
-         progress:24, "source-safety":42, "source-contract":826,"finite-decision":6})))
+       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1454, ownership:84,
+         progress:24, "source-safety":42, "source-contract":916,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -372,6 +378,7 @@ def altered_source:
   (.restored_scoped_targets = -1),
   del(.decision_reports["c++26-dev"]),
   (.decision_reports["c++23-dev"].checks[decision_id].check.rule.accepted |= .[:-1]),
+  (.decision_reports["c++23-dev"].checks[is_valid_id].check.rule.accepted = [1]),
   (.decision_reports["c++23-debug"].checks[decision_id].check.counterexamples = [{input:10}]),
   (.decision_reports["c++26-debug"].checks[decision_id].antt_receipt.dual_kernel.terminal_passed = false),
   (.gate_report.profiles[1].checked_targets += 1),

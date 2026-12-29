@@ -103,9 +103,8 @@ void contract_053b8e583d822b8c6341(type_d5266c54f9ea6258& self);
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._gw_address
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_1bd78c5f1d9e41f94568(const type_d5266c54f9ea6258& self);
@@ -265,9 +264,8 @@ type_985ccee9f848aaa0 contract_a141e166834f19b80fc2(const type_1e9bba09834160c5&
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._host_address
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_a8280ee8a407d6787fd1(const type_d5266c54f9ea6258& self);
@@ -277,9 +275,8 @@ type_7779c3ff5f793192 contract_a8280ee8a407d6787fd1(const type_d5266c54f9ea6258&
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._packet_filter
 //@ throws false
 //@ modifies nothing
 type_6c9b4f83a72aceaa contract_a8caf968aa42ce6d5b09(const type_d5266c54f9ea6258& self);
@@ -406,9 +403,8 @@ type_7426afc489d0eef9 contract_f00ff99089cef0d8410d(type_96279283b467c7c4& self,
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._netmask
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_f528799f19125cde087b(const type_d5266c54f9ea6258& self);

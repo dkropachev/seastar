@@ -907,9 +907,9 @@ type_ed7f55900d733da8 contract_4a0a1b6628d24a3defe4();
 //@ target seastar::memory::small_pool::object_size() const
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:4b06a284db4c64d33fe8e2aee0518ed86de08531e3f2cab03b4898139ff3d417", "owner": {"column": 14, "file": "src/core/memory.cc", "line": 444, "offset": 14409}, "ownership": "definition", "profiles": {"c++23-dev": {"dependency_fingerprint": "993f0ba9604a370006e92e0dac1c1b929afd62b0782f0f295013dc80becdbbf1", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}, "c++23-release": {"dependency_fingerprint": "2e84df532458eea0c17b71ace0b9cac3efbe2f99ec3b79fc49cb3909128a8a8a", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}, "c++26-dev": {"dependency_fingerprint": "315b5d12d7864e4642553e8fd4c5b47134a9c2dcf06aefc9e54f61ea48ef4a30", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}, "c++26-release": {"dependency_fingerprint": "f708477292706a70dfbe1298fe4f18842711d21cbe8a3d07e734eb8ea907c436", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "8f1071d943be9a72f10e8c70109422ad9661467d0d3d5ef916f6a919e1dd9987"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt cpu_pages_span_consistent(self, result) -> bool
-//@ requires cpu_pages_heap_invariant(self)
-//@ ensures cpu_pages_heap_invariant(self) && cpu_pages_span_consistent(self, result)
+//@ pure
+//@ requires true
+//@ ensures result == self._object_size
 //@ throws false
 //@ modifies nothing
 unsigned int contract_4b06a284db4c64d33fe8(const type_9d97b41920b62e05& self);
