@@ -809,6 +809,7 @@ void contract_8001760985dcae6c65ca(type_c909d32a6bea8165& self, type_aa08274c5f3
 //@ antt reply_timed_out(self) -> bool
 //@ requires wait_back_pointer_consistent(self)
 //@ ensures reply_timed_out(self)
+//@ ensures self.pcancel == old(self.pcancel)
 //@ throws true
 //@ modifies self
 void contract_83fcfb66e1460e575586(type_78066042f4d38de4& self);
@@ -985,6 +986,7 @@ void contract_b726c7d1960d49ec4325(type_0d62dc50ff21aae1& self, type_06c1942f52b
 //@ antt reply_canceled(self) -> bool
 //@ requires wait_back_pointer_consistent(self)
 //@ ensures reply_canceled(self)
+//@ ensures self.pcancel == old(self.pcancel)
 //@ throws true
 //@ modifies self
 void contract_b7c7abf3834d194edbc9(type_78066042f4d38de4& self);

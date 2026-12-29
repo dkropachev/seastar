@@ -42,6 +42,7 @@ struct record_f3bb09a3bbf804601093;
 //@ status ready
 //@ requires true
 //@ ensures io_intent_ref_valid(self)
+//@ ensures self._first == 0
 //@ throws false
 //@ modifies self
 void contract_13c95e0b5d8dee5a7488(type_5fd2dda766384e8d& self) noexcept;
@@ -121,6 +122,7 @@ void contract_ca492eed1ec0888b4360(type_ad3fc1182f9e9d86& self) noexcept;
 //@ status ready
 //@ requires true
 //@ ensures io_intent_ref_valid(self)
+//@ ensures self._ref == 0
 //@ throws false
 //@ modifies self
 void contract_e551579c708812bd69a6(type_71e1c703f844a987& self) noexcept;

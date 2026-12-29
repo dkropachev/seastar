@@ -668,6 +668,7 @@ void contract_879fea763f4afd7dff0d(type_11a22c9537a03b23& self, type_149dc20336e
 //@ status ready
 //@ requires metric_registry_consistent(self)
 //@ ensures metric_registry_consistent(self)
+//@ ensures self._info.enabled == b
 //@ throws true
 //@ modifies self
 void contract_8fd987de142d50d87be8(type_57910c79e5b3259f& self, bool b);

@@ -378,6 +378,7 @@ type_598bf1586a90a82a contract_e6d18794eea2d0dce6fe(type_f6921085750cc129 t);
 //@ status ready
 //@ requires true
 //@ ensures shared_mutex_exclusion_valid(self)
+//@ ensures self.for_write == for_write
 //@ throws true
 //@ modifies self
 //@ modifies pr

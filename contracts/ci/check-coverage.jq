@@ -103,7 +103,7 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:143,coroutine:17,http:30,json:3,net:73,rpc:28,util:17,websocket:9}))
+         minimum({core:183,coroutine:17,http:30,json:3,net:93,rpc:30,util:20,websocket:9}))
     and (map_values(.scoped_checks["source-contract"]) |
          minimum({core:71,coroutine:2,http:19,json:1,net:30,rpc:17,util:10,websocket:10}))
     and .websocket.scoped_checks["finite-decision"] >= 3
@@ -322,7 +322,7 @@ def implementations:
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | length >= (if ($p|endswith("-debug")) then 74 else 71 end)
+      and (.member_targets | length >= (if ($p|endswith("-debug")) then 104 else 101 end)
           and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 20 else 21 end))
           and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
               and .member.Getter.Field == "_global_tasks_processed"
@@ -364,7 +364,7 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 250 elif ($p|endswith("-dev")) then 249 else 248 end)
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 285 elif ($p|endswith("-dev")) then 284 else 283 end)
             and (map(select(.pure_source_contract)) | length >= 137))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion
@@ -386,9 +386,9 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 3172 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 3558 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1926, ownership:84,
+       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":2316, ownership:84,
          progress:24, "source-safety":42, "source-contract":984,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"

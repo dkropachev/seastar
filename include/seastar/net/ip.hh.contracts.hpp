@@ -346,6 +346,7 @@ void contract_667fb2f45f2f229c7256(type_d5266c54f9ea6258& self);
 //@ antt ipv4_routing_state_consistent(self, proto) -> bool
 //@ requires true
 //@ ensures ipv4_routing_state_consistent(self, proto)
+//@ ensures self._port == port
 //@ throws true
 //@ modifies self
 //@ modifies proto

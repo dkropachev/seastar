@@ -375,6 +375,7 @@ bool contract_715f9830af6e100fde8b(type_3849e1317b38cbae values, type_ddaeb94057
 //@ requires program_options_visitor_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures program_options_visitor_valid(self)
+//@ ensures self._current_name == old(self._current_name)
 //@ throws false
 //@ modifies self
 void contract_71778dc65e6199452ddd(type_dfe93d222c4d3212& self);

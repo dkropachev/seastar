@@ -38,15 +38,15 @@ across all profiles and subsystems.
 
 | Evidence | Profile targets | Remaining work |
 | --- | ---: | --- |
-| No scoped receipt | 50,564 | Check the source and bind the result to the target. |
+| No scoped receipt | 50,174 | Check the source and bind the result to the target. |
 | Declaration only | 1,056 | Keep the compiler restriction visible without an executable verdict. |
-| Partial checks | 1,132 | Check the remaining contract clauses. |
+| Partial checks | 1,522 | Check the remaining contract clauses. |
 | Complete source contract only | 924 | Establish executable preservation. |
 | Preservation only | 0 | Bind the corresponding source proof. |
 | Source and preservation | 60 | Retain the assumptions of each conditional proof. |
 
-The 3,112 targets with scoped evidence alone give no full cache credit.
-Individual claims overlap. They include 1,926 member equations, 84 ownership
+The 3,502 targets with scoped evidence alone give no full cache credit.
+Individual claims overlap. They include 2,316 member equations, 84 ownership
 checks, 42 finalizer checks, 30 gate methods, 12 callback and caller safety
 checks, 18 finite decisions and 24 progress claims. CI requires at least
 984 complete source contracts. Each optimized build has linked evidence

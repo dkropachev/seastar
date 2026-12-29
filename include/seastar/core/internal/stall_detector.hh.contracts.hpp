@@ -117,6 +117,7 @@ bool contract_64185ea9b069c61f798c(const type_d15d7567b0145ade& self);
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
 //@ ensures stall_detector_invariant(self)
+//@ ensures self._reported == old(self._reported)
 //@ throws true
 //@ modifies self
 //@ modifies buf

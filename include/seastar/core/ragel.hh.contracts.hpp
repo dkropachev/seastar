@@ -48,6 +48,7 @@ void contract_08d3c882e7ad930bc01b(type_b2b8725c23340707& self);
 //@ antt ragel_fsm_state_valid(self) -> bool
 //@ requires ragel_fsm_state_valid(self)
 //@ ensures ragel_fsm_state_valid(self)
+//@ ensures self._fsm_cs == old(self._fsm_cs) && self._fsm_top == old(self._fsm_top)
 //@ throws false
 //@ modifies self
 void contract_0d6e8c5cbb8c0d086db4(type_b2b8725c23340707& self);

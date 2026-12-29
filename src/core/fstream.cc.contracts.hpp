@@ -747,6 +747,7 @@ type_5d82556cecb7d450 contract_97003bc6790108093ad5(type_2ebe3b306cc5e7dd& self)
 //@ requires storage_fault_boundary_218()
 //@ requires os_file_io_syscall_219()
 //@ ensures file_stream_buffer_valid(self)
+//@ ensures self._pos == pos && self._size == size
 //@ throws true
 //@ modifies self
 void contract_97ab0362016955950733(type_ba3beb0d0334ac3b& self, type_433ad827b46c52dd pos, type_433ad827b46c52dd size, type_c768435079fda568 f);

@@ -145,6 +145,7 @@ void contract_7bce0136c2bcb944cfba(type_d9b4a107da96bed7 p, type_a764e83f9a218cd
 //@ antt alien_mpsc_queue_empty(self) -> bool
 //@ requires true
 //@ ensures alien_mpsc_queue_empty(self)
+//@ ensures self.count == n
 //@ throws true
 //@ modifies self
 void contract_975830e38d0ca70d5c96(type_ae9e188369e736a4& self, unsigned int n);

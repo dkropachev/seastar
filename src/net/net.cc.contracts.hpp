@@ -158,6 +158,7 @@ type_c84ad95b93c84f8b contract_386b348b3fe0c6afd2b1(type_f79af103bef93720& self)
 //@ antt netdev_queue_state_consistent(self) -> bool
 //@ requires true
 //@ ensures netdev_queue_state_consistent(self)
+//@ ensures self.port == p
 //@ throws false
 //@ modifies self
 void contract_452b435ccdd1488fecca(type_69efb6940418955c& self, type_e34b0752410b1537 in, type_44c2cb405a38bf24 p) noexcept;
@@ -338,6 +339,7 @@ type_c55e019f6ae6c1da contract_b1820a30cc17c5a0132d(const type_10e5b55bb2ba4e3d&
 //@ antt netdev_queue_state_consistent(self) -> bool
 //@ requires true
 //@ ensures netdev_queue_state_consistent(self)
+//@ ensures self.port == port_
 //@ throws true
 //@ modifies self
 void contract_b49ff1421bef137c8e7b(type_69efb6940418955c& self, type_ddaeb94057014449 addr, type_44c2cb405a38bf24 port_);

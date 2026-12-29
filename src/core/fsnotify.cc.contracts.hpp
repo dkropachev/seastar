@@ -338,6 +338,7 @@ void contract_e5a3835dacaf38f9a052(type_110865c384aefc84& self);
 //@ antt os_inotify_syscall_219() -> bool
 //@ requires os_inotify_syscall_219()
 //@ ensures fsnotify_watch_state_valid(self)
+//@ ensures self._token == token
 //@ throws true
 //@ modifies self
 void contract_fd2f831ffb45c842be33(type_80eb4418d1ecdd03& self, type_a5c1f338d48c0d8d impl, type_e0bc05c199d19d92 token);

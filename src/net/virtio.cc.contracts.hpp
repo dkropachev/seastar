@@ -490,6 +490,7 @@ type_07e93bd45f5852ef contract_3fde82f88c622c85bf93(type_1339762004ec4968& self)
 //@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_queue_io_consistent(self)
+//@ ensures self.q == old(self.q)
 //@ throws true
 //@ modifies nothing
 void contract_4761933a0362997c9eda(type_299a61c214c60283& self, type_433ad827b46c52dd c);
