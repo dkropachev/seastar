@@ -24,13 +24,17 @@
      ][] | ["pointers/" + ., "rpc"])) as [$spec,$test] |
     (if ($spec | startswith("unsigned/")) then "c++23-debug","c++26-debug"
      else "c++23-dev", "c++23-release", "c++26-dev", "c++26-release",
-       (if ($spec | startswith("arguments/")) then "c++23-debug","c++26-debug" else empty end)
+       (if ($spec | startswith("arguments/") or startswith("invariants/"))
+          or (["dispatchable-projection","batch-flush-projection","tls-flush-projection",
+               "pointers/registration_task","pointers/deregistration_task","pointers/reactor_backend"] | index($spec))
+        then "c++23-debug","c++26-debug" else empty end)
      end) as $profile |
     {
       profile: $profile,
       spec: ("contracts/" + $spec + ".json"),
       database: ($build + "/" + $profile + "/compile_commands.json"),
-      image: ($build + "/" + $profile + "/tests/unit/" + $test + "_test")
+      image: ($build + "/" + $profile + "/tests/unit/"
+              + (if ($profile | endswith("-debug")) then "abort_source" else $test end) + "_test")
     }
   ]
 }

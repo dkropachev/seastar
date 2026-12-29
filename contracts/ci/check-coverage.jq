@@ -334,8 +334,7 @@ def single_read($id; $area):
         and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))));
 # A result covers the selected implementation when execution enters it.
 # The dynamic dispatch target is a separate caller obligation.
-def bool_implementations:
-  . as $run |
+def bool_rules:
   [
     {id:"clang:ba90fbd542d20da5f1205d109c72e8536ae8f8b0e824a1a7382a265e7f46fda4",
      symbol:"_ZNK7seastar3tls25tls_connected_socket_impl9sink_impl17can_batch_flushesEv",
@@ -354,7 +353,9 @@ def bool_implementations:
      symbol:"_ZN7seastar3net19posix_network_stack22has_per_core_namespaceEv",
      name:"seastar::net::posix_network_stack::has_per_core_namespace", code:"0fb64708c3",
      file:"include/seastar/net/posix-stack.hh", unit:"src/net/posix-stack.cc"}
-  ] |
+  ];
+def bool_implementations:
+  . as $run | bool_rules |
   all(.[];
     . as $rule |
     ($rule | has("value")) as $literal |
@@ -843,15 +844,91 @@ def unsigned_production:
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 
+# Decode both relocation fields independently from the linked function.
+def little_endian:
+  "0123456789abcdef" as $hex |
+  [scan("..") | . as $byte |
+    ($hex | index($byte[0:1])) * 16 + ($hex | index($byte[1:2]))]
+  | reverse | reduce .[] as $b (0; . * 256 + $b);
+def receiver_code:
+  .receiver_guard as $g | .linked_image.locations[0] as $loc |
+  (.projection.parameter != null) as $ref |
+  (if $ref then 54 else 50 end) as $data |
+  {($data + 9 | tostring):"__ubsan_handle_type_mismatch_v1"} as $calls |
+  .body.code as $code |
+  ($code[2*$data:2*$data+16] | little_endian) as $descriptor |
+  ($code[2*$data+18:2*$data+26] | little_endian) as $disp |
+  ($loc.address + $data + 13 + $disp - (if $disp >= 2147483648 then 4294967296 else 0 end)) as $handler |
+  .record.record_align == 8 and (.linked_image.locations | length == 1)
+  and $loc.symbol == .projection.symbol and $loc.calls == $calls and $loc.size == ($code | length / 2)
+  and .body.symbol == .projection.symbol and .body.calls == $calls
+  and ($descriptor > 0 and $handler > 0)
+  and $g == {data_offset:$data,call_offset:($data+9),continuation:($data+13),
+    stack_bytes:(if $ref then 40 else 24 end),descriptor:$descriptor,handler:$handler}
+  and ($code | test("^[a-f0-9]+$"))
+  and $code[:2*$data] == (
+    (if $ref then "554889e54883ec2048897df8488975f0488b4df848894de8"
+     else "554889e54883ec1048897df8488b4df848894df0" end)
+    + "4883f9000f95c04883e1074883f9000f94c120c8a8017513488b75"
+    + (if $ref then "e8" else "f0" end) + "48bf")
+  and $code[2*$data+16:2*$data+18] == "e8"
+  and $code[2*$data+26:] == (
+    (if .projection.value == true then "b0012401"
+     elif .projection.value == false then "31c02401"
+     elif .projection.value == "null" then "31c0"
+     else "" end) + (if $ref then "4883c4205dc3" else "4883c4105dc3" end));
+def receiver_contract:
+  {name,source,translation_unit,specification,spec_sha256,source_sha256,translation_unit_sha256,
+   sidecar_sha256,contract_sha256,projection:.backend.projection,
+   returned_address:.backend.returned_address,literal:.backend.literal};
+def receiver_production:
+  . as $run |
+  [invariant_methods[].id,(pointer_rules[] | select(.value == "null").id),
+    (bool_rules[] | select(has("value")).id)] as $ids |
+  [.production_projections[] | select(.source.binding.backend.receiver_guard != null)] as $items |
+  ($items | length == 20)
+  and all(["c++23-debug","c++26-debug"][]; . as $p |
+    [$items[] | select(.source.binding.profile == $p)] |
+    (map(.source.binding.specification.target_id) | sort) == ($ids | sort)
+    and (map(.source.binding.backend.receiver_guard.handler) | unique | length == 1)
+    and all(.[]; .source.binding as $b |
+      [$run.production_projections[] | select(.source.binding.profile == ($p | sub("debug$";"dev"))
+        and .source.binding.specification.target_id == $b.specification.target_id)] as $dev |
+      $dev[0] as $d |
+      ($d.bridge.dual_kernel.shown_theorems[0] | split(".")[0]) as $module |
+      ($dev | length == 1) and .source.kind == $d.source.kind
+      and .source.symbol_outcome == "conditional" and .source.whole_project_complete == false
+      and ($b | receiver_contract) == ($d.source.binding | receiver_contract)
+      and ($b.premises | sort) == (($d.source.binding.premises + [
+        "The selected Debug symbol receives a live non-null receiver aligned to eight bytes. The System V return address is valid and the 40 bytes below it are private writable stack storage. Invalid receivers and sanitizer runtime behavior are outside the proof."
+      ]) | sort)
+      and ($b.arguments | index("-fsanitize=undefined") != null)
+      and ($b.backend | receiver_code and all(.llvm_sha256,.object_sha256,.linked_image.sha256; sha))
+      and any($run.production_projections[]; .source.binding.profile == $p
+        and .source.kind == "unsigned-constant-projection"
+        and .source.binding.backend.linked_image.sha256 == $b.backend.linked_image.sha256)
+      and all(.source.antt_receipt,.bridge; kernel and
+        .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
+      and .source.antt_receipt.dual_kernel.shown_theorems == $d.source.antt_receipt.dual_kernel.shown_theorems
+      and .bridge.dual_kernel.shown_theorems == ($d.bridge.dual_kernel.shown_theorems +
+        (["receiver_guard","restore_base","return_address"] | map($module + "." + .)))
+      and (.backend | .scope == $d.backend.scope and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 216 and .scoped_obligations.by_kind.preservation >= 216
+  and .warm_cache_hits >= 236 and .scoped_obligations.by_kind.preservation >= 236
   and http_production and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
-  and bool_implementations and json_production and rpc_production and pointer_production
-  and argument_production and address_production and invariant_production and unsigned_production
+  and receiver_production
+  and ((.production_projections |= map(select(.source.binding.backend.receiver_guard == null)))
+    | bool_implementations and pointer_production and invariant_production)
+  and json_production and rpc_production and argument_production and address_production and unsigned_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -1117,6 +1194,14 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.backend.receiver_guard != null))
+    .source.binding.backend.receiver_guard.handler += 1),
+  ((.production_projections[] | select(.source.binding.backend.receiver_guard != null))
+    .source.binding.backend.body.code |= sub("4883e107";"4883e103")),
+  ((.production_projections[] | select(.source.binding.backend.receiver_guard != null))
+    .source.binding.premises |= map(select(contains("non-null receiver") | not))),
+  ((.production_projections[] | select(.source.binding.backend.receiver_guard != null))
+    .bridge.dual_kernel.shown_theorems |= .[:2]),
   ((.production_projections[] | select(.source.binding.name == "seastar::net::arp::arp_hdr::size"))
     .source.binding.backend.projection.value = 5),
   ((.production_projections[] | select(.source.binding.name == "seastar::net::ethernet::arp_hardware_type"))
