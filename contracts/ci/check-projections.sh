@@ -6,7 +6,7 @@ work=$(realpath "$2")
 output=$(realpath "$3")
 jobs=${JOBS:-4}
 cd "$work"
-mkdir -p "$output/interfaces" "$output/receivers" "$output/unsigned" "$output/invariants" "$output/references" "$output/net" "$output/arguments" "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline" "$output/branches" "$output/choices" "$output/guards" "$output/pointers"
+mkdir -p "$output/free" "$output/interfaces" "$output/receivers" "$output/unsigned" "$output/invariants" "$output/references" "$output/net" "$output/arguments" "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline" "$output/branches" "$output/choices" "$output/guards" "$output/pointers"
 
 # Use the release in cooking_recipe.cmake. The system version in the
 # current toolchain image is outside the project's accepted range.
@@ -42,6 +42,16 @@ for std in 23 26; do
                 --profile "$profile" --database "$build/compile_commands.json" \
                 --image "$build/tests/unit/abort_source_test" --spec "$rule" \
                 > "$output/arguments/$profile-$(basename "$rule")"
+        done
+        rules=(sampling)
+        if [[ $mode == Debug ]]; then
+            rules+=(scheduling)
+        fi
+        for rule in "${rules[@]}"; do
+            contracts --root "$source_dir" --container never projection \
+                --profile "$profile" --database "$build/compile_commands.json" \
+                --image "$build/tests/unit/abort_source_test" --spec "$source_dir/contracts/free/$rule.json" \
+                > "$output/free/$profile-$rule.json"
         done
         if [[ $mode == Debug ]]; then
             for rule in "$source_dir"/contracts/unsigned/*.json; do
