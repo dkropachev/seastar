@@ -18,9 +18,9 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
-    With the production plan, 44 of 53,736 profile targets have conditional
-    verdicts. Both bundles agree. The 44 warm hits remain below the 85% minimum. The report
-    records 2,722 targets with evidence, including ownership, cleanup, declaration
+    With the production plan, 56 of 53,736 profile targets have conditional
+    verdicts. Both bundles agree. The 56 warm hits remain below the 85% minimum. The report
+    records at least 2,722 targets with evidence, including ownership, cleanup, declaration
     and member checks. Clang confirms 176 deleted declarations per profile.
     CI checks that each contract excludes calls and runtime effects. A
     declaration check earns no executable verdict or full cache hit.
@@ -71,10 +71,13 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     `contracts/opcode-projection.json`. The method reads the four-bit
     opcode when a header exists and returns 255 otherwise. The four
     conditional results apply to these images under the recorded premises.
-    The same command checks ten `http_server` getters in each linked
-    `httpd_test` against `contracts/http-projections.json`. Each getter
-    returns an unsigned 64-bit field or a Boolean. CI checks each symbol,
-    offset, source proof and translation to the shared identity function.
+    The same command checks ten `http_server` getters and three setters
+    in each linked `httpd_test` against `contracts/http-projections.json`.
+    The setters update the content length limit, request size limit and
+    streaming flag. CI checks the direction, width, offset, source proof
+    and translation for each symbol. A setter updates one field under
+    exclusive access. The date header setter also updates a timer and
+    remains outside this check.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project

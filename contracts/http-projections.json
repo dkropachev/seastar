@@ -1,5 +1,5 @@
 {
-  "getters": [
+  "methods": [
     {
       "target_id": "clang:1d823c19653abfa04145297236b0b46cc5dc91fdfe8a850596c329737df95ec6",
       "field": "_total_connections"
@@ -39,6 +39,18 @@
     {
       "target_id": "clang:f04f7f34d74855c429402421d4476c7bdc8e2043744ebf061186ae2fdd58fa36",
       "field": "_current_connections"
+    },
+    {
+      "target_id": "clang:9325f24c8b9168274eb2ada56e3c81f65c69a2ea1db2b1b7fc081ae5b5e1e983",
+      "field": "_content_length_limit"
+    },
+    {
+      "target_id": "clang:d4c9101f2c1630b5abc2486af785644abdb7898f72c6b1cca1b2b25b3171bdeb",
+      "field": "_request_size_limit"
+    },
+    {
+      "target_id": "clang:f4737a6634f0ee8c892578a5152c8726087b42a37e206610e073144ab5d13419",
+      "field": "_content_streaming"
     }
   ]
 }
