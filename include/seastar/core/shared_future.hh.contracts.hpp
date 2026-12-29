@@ -157,12 +157,10 @@ void contract_1cb96f5f8b7e85e4089d(type_1902911a0b74789e& self) noexcept;
 //@ target seastar::shared_promise::shared_promise<T...>(const seastar::shared_promise<T...> &)
 //@ bind {"canonical_signature": "void (const seastar::shared_promise<T...> &)", "id": "clang:1f75181fba98a5be48c8aa89daba33c0e0b104406fa0a260be7230900cd2659b", "owner": {"column": 5, "file": "include/seastar/core/shared_future.hh", "line": 328, "offset": 12838}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "9f607d355f80420a170e65a1d94adc1f53399a1bc8ffe6f2a1cbd9696240af98", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++23-dev": {"dependency_fingerprint": "4bd5352797a28a75977d9e669457eb8bccb648a44e5d567df333a071f7132554", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++23-release": {"dependency_fingerprint": "4a4fc430785f15b26134a998898bb93f585e28ad4eea865cdcded3c3c45ae7f9", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-debug": {"dependency_fingerprint": "c548c9468687d1c534a8dc7457ebbf9aeb83aae49a0eefb38a91af4af4b67e83", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-dev": {"dependency_fingerprint": "59dfb00717c1269e0b9b872d3912a92e99539773ed69cc4cad0aaa4f2f66de89", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-release": {"dependency_fingerprint": "55222351e05f2f282c638ee85071f81864039eb41597f778feccfbe523bd138e", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "shared_promise<T>", "kind": "ClassTemplate", "name": "shared_promise", "usr": "c:@N@seastar@ST>1#pT@shared_promise"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_shared_future_state_consistent(arg0) -> bool
-//@ antt shared_future_state_consistent(self) -> bool
-//@ requires source_shared_future_state_consistent(arg0)
-//@ ensures shared_future_state_consistent(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_1f75181fba98a5be48c8(type_91095fbf14e5c3d1& self, type_2a056d2aac39fecb arg0);
 
 //@ target seastar::shared_future::shared_state::shared_state(seastar::future_option_traits<type-parameter-0-0...>::future_type) noexcept

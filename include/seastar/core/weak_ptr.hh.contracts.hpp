@@ -261,12 +261,10 @@ type_1b237e46ddc2d452 contract_d9e9f63ab8ceb2c74a3a(const type_439d8b3027acad73&
 //@ target seastar::weakly_referencable::weakly_referencable<T>(const seastar::weakly_referencable<T> &)
 //@ bind {"canonical_signature": "void (const seastar::weakly_referencable<T> &)", "id": "clang:df132e0bece89b813c25a8db478d5b6eb9244b7144f080842bf4c48511152a27", "owner": {"column": 5, "file": "include/seastar/core/weak_ptr.hh", "line": 140, "offset": 4823}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "17042293712627f01a3bec97ffa902ed90a3aec853966585c1f9dcec965593f2", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++23-dev": {"dependency_fingerprint": "87e2d2245b55065fbbbf3df4ed54b66bb5c7d372280b0290ca755c56e235ee70", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++23-release": {"dependency_fingerprint": "1ee3b716214708bb00507017777c2263a90e83b1339bf7d2cc7decebbc0f5417", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++26-debug": {"dependency_fingerprint": "5e18e2020dc23e94697539b8c99a2e2f81d3e4412c071b56224d9cf830e5801d", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++26-dev": {"dependency_fingerprint": "683368aec1e9e97f1ec11a88cc60d578a4cc1ccaf5d37eaa009e0557b48ab772", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++26-release": {"dependency_fingerprint": "eef8e8e56589f7ef1ee69b4d6945260ffdb3fa92c0ccd784105b8de987ffcad8", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "weakly_referencable<T>", "kind": "ClassTemplate", "name": "weakly_referencable", "usr": "c:@N@seastar@ST>1#T@weakly_referencable"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_weak_ptr_intrusive_list_consistent(arg0) -> bool
-//@ antt weak_ptr_intrusive_list_consistent(self) -> bool
-//@ requires source_weak_ptr_intrusive_list_consistent(arg0)
-//@ ensures weak_ptr_intrusive_list_consistent(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_df132e0bece89b813c25(type_439d8b3027acad73& self, type_5b8ad4e1e5246771 arg0);
 
 //@ target seastar::weak_ptr::operator=(const seastar::weak_ptr<T> &) noexcept
@@ -283,13 +281,10 @@ type_987eb8e74a7dc6a0 contract_e0802b8c02ce539b6317(type_6f9ad668ac8c4f81& self,
 //@ target seastar::weakly_referencable::weakly_referencable<T>(seastar::weakly_referencable<T> &&)
 //@ bind {"canonical_signature": "void (seastar::weakly_referencable<T> &&)", "id": "clang:e5d465113c27e1e9314351dc924ea397658cf7b73c3ee87215521200ebd56eca", "owner": {"column": 5, "file": "include/seastar/core/weak_ptr.hh", "line": 139, "offset": 4712}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "17042293712627f01a3bec97ffa902ed90a3aec853966585c1f9dcec965593f2", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++23-dev": {"dependency_fingerprint": "87e2d2245b55065fbbbf3df4ed54b66bb5c7d372280b0290ca755c56e235ee70", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++23-release": {"dependency_fingerprint": "1ee3b716214708bb00507017777c2263a90e83b1339bf7d2cc7decebbc0f5417", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++26-debug": {"dependency_fingerprint": "5e18e2020dc23e94697539b8c99a2e2f81d3e4412c071b56224d9cf830e5801d", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++26-dev": {"dependency_fingerprint": "683368aec1e9e97f1ec11a88cc60d578a4cc1ccaf5d37eaa009e0557b48ab772", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}, "c++26-release": {"dependency_fingerprint": "eef8e8e56589f7ef1ee69b4d6945260ffdb3fa92c0ccd784105b8de987ffcad8", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ff0f698b0b189b296f28112320247f4bfa53809d14fabb68a345bcdab9b89770"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "weakly_referencable<T>", "kind": "ClassTemplate", "name": "weakly_referencable", "usr": "c:@N@seastar@ST>1#T@weakly_referencable"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_weak_ptr_intrusive_list_consistent(arg0) -> bool
-//@ antt weak_ptr_intrusive_list_consistent(self) -> bool
-//@ requires source_weak_ptr_intrusive_list_consistent(arg0)
-//@ ensures weak_ptr_intrusive_list_consistent(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
-//@ modifies arg0
+//@ modifies nothing
 void contract_e5d465113c27e1e93143(type_439d8b3027acad73& self, type_7d4aaa64e0124482 arg0);
 
 //@ target seastar::weak_ptr::operator=(seastar::weak_ptr<T> &&) noexcept

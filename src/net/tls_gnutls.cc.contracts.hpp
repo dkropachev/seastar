@@ -1169,12 +1169,10 @@ type_985ccee9f848aaa0 contract_4550ae58e85fc48bba7d(type_e97544f3f27de6db& self,
 //@ target seastar::gnutls_datum::gnutls_datum(const seastar::gnutls_datum &)
 //@ bind {"canonical_signature": "void (const seastar::gnutls_datum &)", "id": "clang:4b1f019adb64fb02dc771cb3a9b559e2310b8e788084924d7bf45fd412b567f2", "owner": {"column": 5, "file": "src/net/tls_gnutls.cc", "line": 284, "offset": 8405}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a6c1dc02b7bd80675101b92c064be37d757e7e57654db2222fd7bfe7d67cf00d", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}, "c++23-dev": {"dependency_fingerprint": "8bef80833da179961803c7cb5b56691007fa481da98cecf3274fb866d66c61ff", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}, "c++23-release": {"dependency_fingerprint": "bac4e669c11d851bcb903f83ad1161fe673541af8584923cbd166edc76a16203", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}, "c++26-debug": {"dependency_fingerprint": "fdfbb525a0cdcdeff7a01d6d5a0bb3d292f70a130ecab47adbb5bce865fc02a2", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}, "c++26-dev": {"dependency_fingerprint": "fdf93a4d9829e5eecfddb1857a6f480991248b8129005649c7d789299760c6c9", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}, "c++26-release": {"dependency_fingerprint": "501b074343f8da16d5d0b8fb4361b97cb813400fa3aee0e7ee43b26ac615a8e9", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "1058fb94d25fe6f196a4b4928d3d742ae6108e562c5f3bc9b0bc8792a658dbfd"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt gnutls_tls_ffi_219() -> bool
-//@ antt tls_session_state_consistent(self) -> bool
-//@ requires gnutls_tls_ffi_219()
-//@ ensures tls_session_state_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_4b1f019adb64fb02dc77(type_9918fd8f9c702ec2& self, type_a5b1d8405be94159 arg0);
 
 //@ target seastar::tls::gnutls::error_category()

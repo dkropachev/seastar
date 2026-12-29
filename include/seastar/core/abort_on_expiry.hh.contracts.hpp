@@ -41,13 +41,10 @@ void contract_644a03e1fc7c3e0b60b2(type_a9efcd8f7e9784a5& self, type_e073c602c13
 //@ target seastar::abort_on_expiry::abort_on_expiry<Clock>(seastar::abort_on_expiry<Clock> &&)
 //@ bind {"canonical_signature": "void (seastar::abort_on_expiry<Clock> &&)", "id": "clang:8b297354ef0b4b04d9231e460b54b6e92ba69e2e976180dae88eb67ee780b074", "owner": {"column": 5, "file": "include/seastar/core/abort_on_expiry.hh", "line": 51, "offset": 1619}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "8a81b02ffd8405f3912a7128f2fabf77b3666c6ebc2dfee2ec29413bb0ae5133", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "4e654d642fda42374b9d05e8689e80065dbb3e90dded2604e5b709b7f189733a"}, "c++23-dev": {"dependency_fingerprint": "d07a50b7a7ae88b2cf5cd5e2559652509a571eda832b487626f7b5da3ba950b6", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "4e654d642fda42374b9d05e8689e80065dbb3e90dded2604e5b709b7f189733a"}, "c++23-release": {"dependency_fingerprint": "b4af066cf2b18adf1f683438b3be85c9e31e801131945bb68be413813a9b5eb1", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "4e654d642fda42374b9d05e8689e80065dbb3e90dded2604e5b709b7f189733a"}, "c++26-debug": {"dependency_fingerprint": "caf10f29168535cae9d12fdc8df908456cd015b6c30a5e2f3985aee3c0637c31", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "4e654d642fda42374b9d05e8689e80065dbb3e90dded2604e5b709b7f189733a"}, "c++26-dev": {"dependency_fingerprint": "7b88e34a58ea552cb190ae6b52b6cec85410f855a96e2b5cc86724507a83ce8d", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "4e654d642fda42374b9d05e8689e80065dbb3e90dded2604e5b709b7f189733a"}, "c++26-release": {"dependency_fingerprint": "643a6b0fccd844219cf48fd12e776e11bf6ef0d155b47668ab967dc7abf589bf", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "4e654d642fda42374b9d05e8689e80065dbb3e90dded2604e5b709b7f189733a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "abort_on_expiry<Clock>", "kind": "ClassTemplate", "name": "abort_on_expiry", "usr": "c:@N@seastar@ST>1#T@abort_on_expiry"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_abort_expiry_handle_valid(arg0) -> bool
-//@ antt abort_expiry_handle_valid(self) -> bool
-//@ requires source_abort_expiry_handle_valid(arg0)
-//@ ensures abort_expiry_handle_valid(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
-//@ modifies arg0
+//@ modifies nothing
 void contract_8b297354ef0b4b04d923(type_a9efcd8f7e9784a5& self, type_bfd0348f6d9125a1 arg0);
 
 //@ target seastar::abort_on_expiry::abort_source()

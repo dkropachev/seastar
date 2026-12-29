@@ -449,11 +449,10 @@ void contract_4f05fc3a6c8c7d965eb8(type_d62a7e6f85776c49& self, type_3b9ef4a666f
 //@ target seastar::metrics::impl::metric_series_metadata::operator=(const seastar::metrics::impl::metric_series_metadata &)
 //@ bind {"canonical_signature": "seastar::metrics::impl::metric_series_metadata &(const seastar::metrics::impl::metric_series_metadata &)", "id": "clang:539c299b6d16e79c2b799e0b7079071a20ad3732ec0a2013687ef60557b667bb", "owner": {"column": 29, "file": "include/seastar/core/metrics_api.hh", "line": 385, "offset": 10554}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "cf1bc3b92b31935153fca1b76d63c5bb2d81256d9c94edd1cf4607e0d0472a06", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++23-dev": {"dependency_fingerprint": "bbead5e490b762c8919b2b1cef933e0f629e3048f5c33d8c283f70e51f9f5e22", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++23-release": {"dependency_fingerprint": "4485dfbff79cde6ba7c25e52cac77250338cf55e7982d5cdfe3691963a61e109", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-debug": {"dependency_fingerprint": "ea9a138e17c615ab4a1314548402e81334ba257ae6ac8477e2c5c1f4fadf7170", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-dev": {"dependency_fingerprint": "d02fac748ad0f29995e78e41deed1df2c98ac1540e501d5e836eeffc7d1c5a44", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-release": {"dependency_fingerprint": "378da7aacc00fa15206da900325994a565795c6d8b7f5216043d35930dc35082", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt metric_family_consistent(self, result) -> bool
-//@ requires metric_registry_consistent(self)
-//@ ensures metric_registry_consistent(self) && metric_family_consistent(self, result)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_0ebbce32e82ec5bf contract_539c299b6d16e79c2b79(type_60ad38753782b1dc& self, type_c92596c4cc5957d3 arg0);
 
 //@ target seastar::metrics::impl::metric_id::instance_id() const
@@ -529,11 +528,10 @@ type_15292e6db8a11491 contract_6ef7a4194c7055849aa4(const type_60ad38753782b1dc&
 //@ target seastar::metrics::impl::metric_series_metadata::metric_series_metadata(const seastar::metrics::impl::metric_series_metadata &)
 //@ bind {"canonical_signature": "void (const seastar::metrics::impl::metric_series_metadata &)", "id": "clang:6fb03e5970851c32505b53d167224be298d0cf74a367aceace0567f24de4684c", "owner": {"column": 5, "file": "include/seastar/core/metrics_api.hh", "line": 384, "offset": 10462}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "cf1bc3b92b31935153fca1b76d63c5bb2d81256d9c94edd1cf4607e0d0472a06", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++23-dev": {"dependency_fingerprint": "bbead5e490b762c8919b2b1cef933e0f629e3048f5c33d8c283f70e51f9f5e22", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++23-release": {"dependency_fingerprint": "4485dfbff79cde6ba7c25e52cac77250338cf55e7982d5cdfe3691963a61e109", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-debug": {"dependency_fingerprint": "ea9a138e17c615ab4a1314548402e81334ba257ae6ac8477e2c5c1f4fadf7170", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-dev": {"dependency_fingerprint": "d02fac748ad0f29995e78e41deed1df2c98ac1540e501d5e836eeffc7d1c5a44", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-release": {"dependency_fingerprint": "378da7aacc00fa15206da900325994a565795c6d8b7f5216043d35930dc35082", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_metric_registry_consistent(arg0) -> bool
-//@ requires source_metric_registry_consistent(arg0)
-//@ ensures metric_registry_consistent(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_6fb03e5970851c32505b(type_60ad38753782b1dc& self, type_c92596c4cc5957d3 arg0);
 
 //@ target seastar::metrics::impl::registered_metric::get_function() const
@@ -639,11 +637,10 @@ type_7e9ae8b06bdfb2af contract_814769640f997217672b(const type_62972adf933c997d&
 //@ target seastar::metrics::impl::metric_groups_impl::metric_groups_impl(const seastar::metrics::impl::metric_groups_impl &)
 //@ bind {"canonical_signature": "void (const seastar::metrics::impl::metric_groups_impl &)", "id": "clang:8245ec8361e0c5c8025274b52f42c73a7f125523046d190fa9257e74ec3bedee", "owner": {"column": 5, "file": "include/seastar/core/metrics_api.hh", "line": 286, "offset": 7546}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "cf1bc3b92b31935153fca1b76d63c5bb2d81256d9c94edd1cf4607e0d0472a06", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++23-dev": {"dependency_fingerprint": "bbead5e490b762c8919b2b1cef933e0f629e3048f5c33d8c283f70e51f9f5e22", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++23-release": {"dependency_fingerprint": "4485dfbff79cde6ba7c25e52cac77250338cf55e7982d5cdfe3691963a61e109", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-debug": {"dependency_fingerprint": "ea9a138e17c615ab4a1314548402e81334ba257ae6ac8477e2c5c1f4fadf7170", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-dev": {"dependency_fingerprint": "d02fac748ad0f29995e78e41deed1df2c98ac1540e501d5e836eeffc7d1c5a44", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}, "c++26-release": {"dependency_fingerprint": "378da7aacc00fa15206da900325994a565795c6d8b7f5216043d35930dc35082", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "4befbbd1bdd5a280a083501edf21b83c49dbb06ad8c457501e3df3dd50a75fe3"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_metric_registry_consistent(arg0) -> bool
-//@ requires source_metric_registry_consistent(arg0)
-//@ ensures metric_registry_consistent(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_8245ec8361e0c5c80252(type_c4b3bcd13415632b& self, type_05f76a03908f140f arg0);
 
 //@ target seastar::metrics::impl::metric_id::metric_id(seastar::metrics::impl::metric_id &&)
