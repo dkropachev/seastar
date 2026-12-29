@@ -420,6 +420,7 @@ type_ecaf846a6b02e3ae contract_4869f27bc4707e37d255(type_83459cd1bc486308 sem, t
 //@ requires true
 //@ ensures result == old(units_count(self))
 //@ ensures units_count(self) == 0
+//@ ensures result == old(self._n) && self._n == 0
 //@ throws false
 //@ modifies self
 type_1ccd4ff48d738a8a contract_4d15e3db9f070799895e(type_2d972405b8fde442& self) noexcept;
@@ -678,6 +679,7 @@ void contract_907225ddd8e147e46955(type_0cce51095c4fd430& self) noexcept;
 //@ ensures units_count(self) == old(other_units_count(o))
 //@ ensures other_units_count(o) == 0
 //@ ensures units_same_sem(self, o)
+//@ ensures self._n == old(o._n) && o._n == 0
 //@ throws false
 //@ modifies self
 //@ modifies o

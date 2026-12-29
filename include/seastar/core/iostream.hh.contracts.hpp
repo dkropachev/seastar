@@ -474,6 +474,7 @@ void contract_820227c075ae2dae9e1b(type_be09c91728a4db56& self) noexcept;
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires source_iostream_buffer_bounds_valid(o)
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._buffer_size == old(o._buffer_size) && o._buffer_size == 0 && self._end == old(o._end) && o._end == 0 && self._zc_len == old(o._zc_len) && o._zc_len == 0 && self._trim_to_size == old(o._trim_to_size) && o._trim_to_size == false && self._batch_flushes == old(o._batch_flushes) && o._batch_flushes == false && self._flush == old(o._flush) && o._flush == false && self._flushing == old(o._flushing) && o._flushing == false
 //@ throws false
 //@ modifies self
 //@ modifies o

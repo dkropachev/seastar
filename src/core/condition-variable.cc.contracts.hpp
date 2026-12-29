@@ -98,8 +98,7 @@ bool contract_7e55cf40939c685788df(type_d9c648deaca26dff& self) noexcept;
 //@ status ready
 //@ antt on_owner_shard(self) -> bool
 //@ requires on_owner_shard(self)
-//@ ensures result == old(self._signalled)
-//@ ensures !self._signalled
+//@ ensures result == old(self._signalled) && self._signalled == false
 //@ throws false
 //@ modifies self._signalled
 bool contract_9c0cb7c09aab58867db4(type_d9c648deaca26dff& self) noexcept;

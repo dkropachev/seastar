@@ -1194,7 +1194,9 @@ void contract_ab19515823b55cdb3459(type_f85fbb6b2be45d00& self, type_af4949e55e7
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
+//@ requires self._p != nullptr
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == (self._p->_count == 1)
 //@ throws false
 //@ modifies nothing
 bool contract_b374694402e886432412(const type_f85fbb6b2be45d00& self) noexcept;

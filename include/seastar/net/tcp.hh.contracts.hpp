@@ -1109,6 +1109,7 @@ void contract_7f8940f3ba3179160a92(type_2da04926118785c8& self, type_ad6722178a8
 //@ antt tcp_tcb_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures tcp_tcb_state_consistent(self)
+//@ ensures self._snd.dupacks == 0 && self._snd.limited_transfer == 0 && self._snd.partial_ack == 0
 //@ throws true
 //@ modifies self
 void contract_7ffba12e39261c16c2c6(type_2da04926118785c8& self);
