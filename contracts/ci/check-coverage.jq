@@ -8,8 +8,11 @@ def common:
 def kernel:
   .verdict == "passed" and .dual_kernel.terminal_passed == true
   and .allow_axioms_used == false and .allow_holes_used == false;
+def probe_inputs:
+  [.probe_sha256, .preprocessed_sha256, .dependencies_sha256]
+  | all(.[]; type == "string" and test("^[0-9a-f]{64}$"));
 def source:
-  common and .schema_version == 4 and .kind == "seastar-full-verification-report"
+  common and .schema_version == 5 and .kind == "seastar-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
   and .overall_verdict == "unproved" and .whole_project_complete == false
   and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0
@@ -19,6 +22,7 @@ def source:
   and (.gate_method_reports | keys == profiles and all(to_entries[];
        .key == .value.evidence.profile and (.value | .status == "conditional"
        and .executable_outcome == "unproved" and .whole_project_complete == false
+       and (.evidence.probe_inputs | probe_inputs)
        and (.evidence.targets | map(.target_id) | unique | length == 5)
        and (.evidence.ownership | map(.target_id) | unique | length == 14)
        and .evidence.conditional_drain.report.passed == true
@@ -27,20 +31,30 @@ def source:
        and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 31))))
   and (.member_reports | keys == profiles and all(to_entries[];
        .key == .value.evidence.profile and .value.status == "conditional"
-       and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == 29)
+       and (.value.evidence.probe_inputs | probe_inputs)
+       and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == 37)
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.value.evidence.targets | (map(.target_id) | unique | length == 29)
+       and (.value.evidence.targets | (map(.target_id) | unique | length == 37)
+            and (map(select(.pure_projection == true)) | length == 25
+                 and all(.[]; (.member.Getter.Field | type) == "string"
+                     and .equation.clause == ("result == self." + .member.Getter.Field)))
             and (map(.member.Cleanup.callee // empty) | sort == ["clear","close"])
        )))
   and (.scoped_obligations == {
-       checked_targets:342, reused_targets:342, missing_targets:53394,
-       by_kind:{declaration:12, exit:42, "member-equation":174, ownership:84,
-         progress:24, "source-safety":30}})
+       checked_targets:390, reused_targets:390, missing_targets:53346,
+       by_kind:{declaration:12, exit:42, "member-equation":222, ownership:84,
+         progress:24, "source-safety":30, "source-contract":150}})
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
+       and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
+       and .value.positive_inputs.probe_sha256 != .value.negative_inputs.probe_sha256
        and .value.deleted_call == "rejected" and .value.executable_outcome == "unproved"))
   and (.subsystem_coverage | keys == profiles and all(.[];
        keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
+       and (map_values(.scoped_checks["member-equation"]) ==
+            {core:2,coroutine:1,http:2,json:1,net:6,rpc:8,util:9,websocket:8})
+       and (map_values(.scoped_checks["source-contract"] // 0) ==
+            {core:0,coroutine:0,http:2,json:0,net:3,rpc:5,util:8,websocket:7})
        and .core.gate_method_checks == 5 and .coroutine.deleted_call_checks == 1
        and all(.[]; .targets > 0 and .verdict_counts == {unproved: .targets})))
   and (.subsystem_coverage as $coverage | all(.gate_report.profiles[];
@@ -98,6 +112,25 @@ def matrix:
        and (.clean_semantic_digest | test("^[0-9a-f]{64}$"))
        and .unobserved_profiles == [] and .missing_root_profile_pairs == []
        and .violations == [] and (.evaluated_cells | length == 12));
+# Exercise the assertions against altered copies of the actual reports.
+# Each change must independently turn a passing regression check into a failure.
+def altered_source:
+  del(.gate_method_reports["c++23-debug"].evidence.probe_inputs),
+  (.member_reports["c++23-dev"].evidence.probe_inputs.dependencies_sha256 = "missing"),
+  del(.deleted_overload_checks["c++26-debug"].negative_inputs),
+  ((.member_reports["c++23-debug"].evidence.targets[] | select(.pure_projection)).pure_projection = false),
+  (.subsystem_coverage["c++26-dev"].websocket.scoped_checks["source-contract"] = 0),
+  (.scoped_obligations.by_kind["source-contract"] = 0),
+  (.subsystem_coverage["c++23-dev"].json.scoped_checks["member-equation"] = 0),
+  (.member_reports["c++23-debug"].evidence.targets[0].theorem = "other"),
+  (.scoped_obligations.reused_targets = 0),
+  (.gate_method_reports["c++26-release"].evidence.finalizer.report.passed = false);
+def altered_matrix:
+  (.replayed_receipts[4] = "bad"),
+  (.matrix_report.incremental_semantic_digest = "bad"),
+  del(.pilot_runs[].gate_observation);
 if ($verify | length != 1) or ($verify[0] | source | not) then error("unexpected source coverage report")
 elif ($matrix | length != 1) or ($matrix[0] | matrix | not) then error("unexpected executable matrix")
+elif any($verify[0] | altered_source; source) then error("accepted altered source evidence")
+elif any($matrix[0] | altered_matrix; matrix) then error("accepted altered executable evidence")
 else true end

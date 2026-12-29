@@ -141,7 +141,7 @@ jobs:
             {
               echo '### Whole-library verification remains incomplete'
               echo '53,736 unproved profile targets. Zero warm hits against the required 85%.'
-              echo '342 scoped checks reused. All 12 pilot receipts replayed. Whole-program preservation remains unproved.'
+              echo '390 scoped checks reused, including 150 conditional getter contracts. All 12 pilot receipts replayed. Whole-program preservation remains unproved.'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Retain current contract CI records, including failures
