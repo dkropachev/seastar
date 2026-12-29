@@ -104,6 +104,7 @@ bool contract_095d8ad6fcd8eedb3017(const type_70a118d48fbcf4e8& self, type_861fd
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires sockaddr_af_inet_active(self)
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == self.u.in
 //@ throws false
 //@ modifies nothing
 type_4df7db8c766ff56d contract_1823f67385bc3c803e35(const type_70a118d48fbcf4e8& self) noexcept;
@@ -137,6 +138,7 @@ void contract_3253d3cad01a995bbd90(type_69efb6940418955c& self) noexcept;
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires sockaddr_af_inet6_active(self)
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == self.u.in6
 //@ throws false
 //@ modifies nothing
 type_15065d0a464e9da1 contract_4b922e0772b7a0c81553(type_70a118d48fbcf4e8& self) noexcept;
@@ -160,6 +162,7 @@ void contract_5c8deac385b70ea11744(type_70a118d48fbcf4e8& self, type_aaecf1e9e2e
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires sockaddr_af_inet_active(self)
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == self.u.in
 //@ throws false
 //@ modifies nothing
 type_bf77e8e4bf3b071a contract_9de7cbd073a79a80bb46(type_70a118d48fbcf4e8& self) noexcept;
@@ -191,6 +194,7 @@ bool contract_9f163f8912c9306915fa(const type_69efb6940418955c& self) noexcept;
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == self.u.sa
 //@ throws false
 //@ modifies nothing
 type_5420652431680a50 contract_a35c3b411334ce2f4bdf(type_70a118d48fbcf4e8& self) noexcept;
@@ -245,6 +249,7 @@ void contract_b71eee3e78e4662a4ca0(type_70a118d48fbcf4e8& self, type_61a0783321e
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires true
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == self.u.sa
 //@ throws false
 //@ modifies nothing
 type_2938be61e6b32010 contract_c4a9ed08ba0755a77f4a(const type_70a118d48fbcf4e8& self) noexcept;
@@ -269,6 +274,7 @@ type_9e6e358ea5daa087 contract_c76c1f724a2a03e7cb25(const type_70a118d48fbcf4e8&
 //@ antt sockaddr_family_and_len_consistent(self, result) -> bool
 //@ requires sockaddr_af_inet6_active(self)
 //@ ensures sockaddr_family_and_len_consistent(self, result)
+//@ ensures result == self.u.in6
 //@ throws false
 //@ modifies nothing
 type_08d7a6bb9f8563a6 contract_cc4e73d74f035b2d1d48(const type_70a118d48fbcf4e8& self) noexcept;

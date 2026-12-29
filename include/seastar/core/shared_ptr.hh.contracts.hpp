@@ -321,6 +321,7 @@ type_f3abb468b9714fd1 contract_0daff637a2fcdd83fb4e(type_17c0f36a7a08033b p);
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == (self._p != nullptr)
 //@ throws false
 //@ modifies nothing
 bool contract_0f405bd2b0539737b833(const type_d26a5b4518e36d4d& self) noexcept;
@@ -1343,6 +1344,7 @@ type_62ef9f4c47e26107 contract_cce7be5a0f53b07b469a(type_62ef9f4c47e26107 out, t
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self._p
 //@ throws false
 //@ modifies nothing
 type_20a548915dd456af contract_cd6f803e841b4d81ae5a(const type_d26a5b4518e36d4d& self) noexcept;

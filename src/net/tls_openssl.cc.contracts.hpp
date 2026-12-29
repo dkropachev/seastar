@@ -2049,6 +2049,7 @@ int contract_7cc1aa7bfbd77c5b4994(type_21dbf88e0ab09b4b ssl, type_6ab1ae9fde4d59
 //@ antt tls_credentials_state_consistent(self) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self)
+//@ ensures self._load_system_trust == trust
 //@ throws true
 //@ modifies self
 void contract_7dafcc428068b0226aeb(type_4b2904f15634faf9& self, bool trust);
@@ -2104,6 +2105,7 @@ void contract_8820cc1e6903fa48f776(type_4b2904f15634faf9& self);
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires openssl_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._load_system_trust
 //@ throws false
 //@ modifies nothing
 bool contract_88b0712adbdd85b267e9(const type_4b2904f15634faf9& self);

@@ -371,6 +371,7 @@ void contract_be69802ab2e0c68c7d73(type_bbccd59c2eb9b737 pre_alocated_mem, type_
 //@ antt supergroup_id(self) -> integer
 //@ requires 0 <= supergroup_id(self) && supergroup_id(self) < 16
 //@ ensures result == supergroup_id(self)
+//@ ensures result == self._id - 1
 //@ throws false
 //@ modifies nothing
 unsigned int contract_ce763d1e9fbdbdab1be2(const type_d42adfcd97de517f& self) noexcept;

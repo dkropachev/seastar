@@ -450,6 +450,7 @@ void contract_364929d877997d3a0579(type_19d78436d3a4dde2& self, type_53774a60219
 //@ antt simple_stream_cursor_bounded(self) -> bool
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._size == size
 //@ throws true
 //@ modifies self
 void contract_380075cfe3604b3b9f12(type_dd4228c4ee72809a& self, type_b0b0485265ee5e78 it, type_1ccd4ff48d738a8a size);
@@ -471,6 +472,7 @@ void contract_3c8d585d2dac7628f99b(type_00a253eef48989ac& self, type_95b6dac1fe4
 //@ antt simple_stream_cursor_bounded(self) -> bool
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._size == size
 //@ throws true
 //@ modifies self
 void contract_3d863ce36258c0e3bc5f(type_dd4228c4ee72809a& self, type_b0b0485265ee5e78 it, type_a7a39b72f29718e6 bv, type_1ccd4ff48d738a8a size);
@@ -1001,6 +1003,7 @@ void contract_b7a3e1eaeefb6f117c14(type_08d0d035580e7d88& self);
 //@ antt simple_stream_cursor_bounded(self) -> bool
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._size == size
 //@ throws true
 //@ modifies self
 void contract_babc92487be91d41384e(type_08d0d035580e7d88& self, type_b0b0485265ee5e78 it, type_7276af15db7243d8 bv, type_1ccd4ff48d738a8a size);
@@ -1174,6 +1177,7 @@ type_a91851aa8f0c9321 contract_f6386d0adbc25c40cee1(type_084e88991e02a1b2& self,
 //@ antt simple_stream_cursor_bounded(self) -> bool
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._size == size
 //@ throws true
 //@ modifies self
 void contract_f6f291419b7c636e5260(type_08d0d035580e7d88& self, type_b0b0485265ee5e78 it, type_1ccd4ff48d738a8a size);

@@ -641,6 +641,7 @@ type_39dae5131f5c2a13 contract_079171d7627412d01de5(const type_71900a0d6fba76d5&
 //@ antt tls_credentials_state_consistent(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ ensures tls_credentials_state_consistent(self, result)
+//@ ensures result == self._load_system_trust
 //@ throws false
 //@ modifies nothing
 bool contract_0be66bd87b146fc90e93(const type_f4b259a42d2a15e6& self);

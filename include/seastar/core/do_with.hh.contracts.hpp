@@ -67,6 +67,7 @@ type_929260ad9b9ea9fe contract_176cfd25976f2cc20aa1(type_ea4aef10b915d1aa& self)
 //@ requires do_with_owned_tuple_live(self)
 //@ requires oom_allocation_boundary_218()
 //@ ensures do_with_owned_tuple_live(self) && do_with_lifetime_consistent(self, result)
+//@ ensures result == self._held
 //@ throws false
 //@ modifies nothing
 type_c03db3638859fa6c contract_1a6bda727b672bec13a4(type_61f0ca4d26ab0b43& self);

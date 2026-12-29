@@ -767,6 +767,7 @@ type_8762fc93ba3f786a contract_d6cc6fd22bed0f82de90(type_8b7101587057245c name, 
 //@ status ready
 //@ requires true
 //@ ensures metric_definition_valid(self)
+//@ ensures self._type == t
 //@ throws true
 //@ modifies self
 void contract_d745a6a60b91d7670ae8(type_110925a0e0b4a57c& self, double d, type_1f6d8a95b4cacbe5 t);
