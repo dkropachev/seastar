@@ -168,12 +168,10 @@ void contract_4df2bacd9fb64258a33c(type_373b73906b01bbe2& self, type_241b0fa0207
 //@ target seastar::internal::wrapped_iovecs::wrapped_iovecs(seastar::internal::wrapped_iovecs &&)
 //@ bind {"canonical_signature": "void (seastar::internal::wrapped_iovecs &&)", "id": "clang:4e1b3caab6bd8835fb94452f7fe7548a19b0fab0bc5def88f0905c8f1802bd4c", "owner": {"column": 5, "file": "include/seastar/net/posix-stack.hh", "line": 46, "offset": 1556}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "7dd104324b62e1e122f4f24bcca23bc3cd82daaa12c818e2f36e01101ae2d5a1", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-dev": {"dependency_fingerprint": "be23134f09cb2440f54757d3b28b13941e9a127ed0aaa9b00c7ebdb6c79a9aeb", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-release": {"dependency_fingerprint": "acdee865ce811000ec916d62898ed0ede7e689e1515237c390fc5fe9f52e891f", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-debug": {"dependency_fingerprint": "1280cfacb096fc03e408ccaa1637e3e5d6b8f71adb5c87ca477c3c98ff8b6fbc", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-dev": {"dependency_fingerprint": "cff8857d25554288f3eaf9938259556ec0a52ef57a4bc1f369d339db618be4eb", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-release": {"dependency_fingerprint": "955506f70e96fd270ac28ecd6c707aab519d6083e5781c161597554e3ac8a7ba", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt posix_iovec_batch_consistent(self, arg0) -> bool
-//@ requires true
-//@ ensures posix_iovec_batch_consistent(self, arg0)
-//@ throws true
-//@ modifies self
-//@ modifies arg0
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_4e1b3caab6bd8835fb94(type_bf44d13be4625018& self, type_11c739ca87dce4d2 arg0);
 
 //@ target seastar::net::posix_ap_server_socket_impl::connection::connection(seastar::pollable_fd, seastar::socket_address, seastar::net::conntrack::handle, std::optional<seastar::net::proxy_data>)
@@ -190,11 +188,10 @@ void contract_572961fe2c1977610bbf(type_55e5b59e63d794b5& self, type_5b6e4ed3726
 //@ target seastar::net::conntrack::handle::operator=(const seastar::net::conntrack::handle &)
 //@ bind {"canonical_signature": "seastar::net::conntrack::handle &(const seastar::net::conntrack::handle &)", "id": "clang:5856618a2fb2f7f1243d3097e25c0c5b88a672e93d5165cedde09008154f29e5", "owner": {"column": 17, "file": "include/seastar/net/posix-stack.hh", "line": 101, "offset": 3415}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "7dd104324b62e1e122f4f24bcca23bc3cd82daaa12c818e2f36e01101ae2d5a1", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-dev": {"dependency_fingerprint": "be23134f09cb2440f54757d3b28b13941e9a127ed0aaa9b00c7ebdb6c79a9aeb", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-release": {"dependency_fingerprint": "acdee865ce811000ec916d62898ed0ede7e689e1515237c390fc5fe9f52e891f", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-debug": {"dependency_fingerprint": "1280cfacb096fc03e408ccaa1637e3e5d6b8f71adb5c87ca477c3c98ff8b6fbc", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-dev": {"dependency_fingerprint": "cff8857d25554288f3eaf9938259556ec0a52ef57a4bc1f369d339db618be4eb", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-release": {"dependency_fingerprint": "955506f70e96fd270ac28ecd6c707aab519d6083e5781c161597554e3ac8a7ba", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt posix_conntrack_load_consistent(self, result) -> bool
-//@ requires true
-//@ ensures posix_conntrack_load_consistent(self, result)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 type_6951f19c348b9d7f contract_5856618a2fb2f7f1243d(type_373b73906b01bbe2& self, type_360b20ce77893687 arg0);
 
 //@ target seastar::net::posix_data_sink_impl::can_batch_flushes() const noexcept
@@ -306,11 +303,10 @@ void contract_985ffe1f473bc3dc6ee5(type_373b73906b01bbe2& self) noexcept;
 //@ target seastar::net::conntrack::handle::handle(const seastar::net::conntrack::handle &)
 //@ bind {"canonical_signature": "void (const seastar::net::conntrack::handle &)", "id": "clang:9cbcfa5a644b7c2c2c63c8eb3cae3c459aa6ad8376d4c4763b7e98d578809ed2", "owner": {"column": 9, "file": "include/seastar/net/posix-stack.hh", "line": 99, "offset": 3331}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "7dd104324b62e1e122f4f24bcca23bc3cd82daaa12c818e2f36e01101ae2d5a1", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-dev": {"dependency_fingerprint": "be23134f09cb2440f54757d3b28b13941e9a127ed0aaa9b00c7ebdb6c79a9aeb", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-release": {"dependency_fingerprint": "acdee865ce811000ec916d62898ed0ede7e689e1515237c390fc5fe9f52e891f", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-debug": {"dependency_fingerprint": "1280cfacb096fc03e408ccaa1637e3e5d6b8f71adb5c87ca477c3c98ff8b6fbc", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-dev": {"dependency_fingerprint": "cff8857d25554288f3eaf9938259556ec0a52ef57a4bc1f369d339db618be4eb", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-release": {"dependency_fingerprint": "955506f70e96fd270ac28ecd6c707aab519d6083e5781c161597554e3ac8a7ba", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt posix_conntrack_load_consistent(self) -> bool
-//@ requires true
-//@ ensures posix_conntrack_load_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_9cbcfa5a644b7c2c2c63(type_373b73906b01bbe2& self, type_360b20ce77893687 arg0);
 
 //@ target seastar::net::conntrack::handle::handle(unsigned int, seastar::lw_shared_ptr<seastar::net::conntrack::load_balancer>)
@@ -402,11 +398,10 @@ type_6951f19c348b9d7f contract_ce20a45f249af502fe46(type_373b73906b01bbe2& self,
 //@ target seastar::internal::wrapped_iovecs::wrapped_iovecs(const seastar::internal::wrapped_iovecs &)
 //@ bind {"canonical_signature": "void (const seastar::internal::wrapped_iovecs &)", "id": "clang:ce896469e8b77cb6acace1cca349514d0f1f9012ecc534d283f471ece3958689", "owner": {"column": 5, "file": "include/seastar/net/posix-stack.hh", "line": 45, "offset": 1504}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "7dd104324b62e1e122f4f24bcca23bc3cd82daaa12c818e2f36e01101ae2d5a1", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-dev": {"dependency_fingerprint": "be23134f09cb2440f54757d3b28b13941e9a127ed0aaa9b00c7ebdb6c79a9aeb", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++23-release": {"dependency_fingerprint": "acdee865ce811000ec916d62898ed0ede7e689e1515237c390fc5fe9f52e891f", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-debug": {"dependency_fingerprint": "1280cfacb096fc03e408ccaa1637e3e5d6b8f71adb5c87ca477c3c98ff8b6fbc", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-dev": {"dependency_fingerprint": "cff8857d25554288f3eaf9938259556ec0a52ef57a4bc1f369d339db618be4eb", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}, "c++26-release": {"dependency_fingerprint": "955506f70e96fd270ac28ecd6c707aab519d6083e5781c161597554e3ac8a7ba", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "98764167380b31cf676e742594df8d74e8bab20cd2876ceecb346296341bf852"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt posix_iovec_batch_consistent(self) -> bool
-//@ requires true
-//@ ensures posix_iovec_batch_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_ce896469e8b77cb6acac(type_bf44d13be4625018& self, type_95eb8a9fd802055d arg0);
 
 //@ target seastar::net::posix_network_stack::create(const seastar::program_options::option_group &, std::pmr::polymorphic_allocator<char> *)

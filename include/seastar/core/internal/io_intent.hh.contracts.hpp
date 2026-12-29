@@ -128,11 +128,10 @@ void contract_e551579c708812bd69a6(type_71e1c703f844a987& self) noexcept;
 //@ target seastar::internal::cancellable_queue::cancellable_queue(const seastar::internal::cancellable_queue &)
 //@ bind {"canonical_signature": "void (const seastar::internal::cancellable_queue &)", "id": "clang:ea36d5e0d814df56ce4d0f7abd6dfda0f9ea99128706f4fd680c6b693b55bbd1", "owner": {"column": 5, "file": "include/seastar/core/internal/io_intent.hh", "line": 87, "offset": 2432}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "ac02e66440a30848f0e9b59483e6e2b98f0dc238410a1b9cbe7a6c553d776126", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "e0fd0979ea8ed7a1c20752e36837d20eaf00644748f35698ceb94cdbea65a297"}, "c++23-dev": {"dependency_fingerprint": "64ac8aa04606249d81fedc141debaea47fcd8ec52e887c1b8119d8d292788ad2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "e0fd0979ea8ed7a1c20752e36837d20eaf00644748f35698ceb94cdbea65a297"}, "c++23-release": {"dependency_fingerprint": "6861c8a5230e4222724055b358145764b82c57bc86be02510dea39d1c310d7d0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "e0fd0979ea8ed7a1c20752e36837d20eaf00644748f35698ceb94cdbea65a297"}, "c++26-debug": {"dependency_fingerprint": "6731d99fc6c3328e9eb83776f62360a87546665b80dcb0f22128067d6fc2f978", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "e0fd0979ea8ed7a1c20752e36837d20eaf00644748f35698ceb94cdbea65a297"}, "c++26-dev": {"dependency_fingerprint": "862b7122ff9ae739d63103b51c77fcdde58d2872c2332e26db85bb33196ff61e", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "e0fd0979ea8ed7a1c20752e36837d20eaf00644748f35698ceb94cdbea65a297"}, "c++26-release": {"dependency_fingerprint": "08902fa53229246caa04ce7ad93efdda3ba059bf3037e62d9ead8d74910a6de0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "e0fd0979ea8ed7a1c20752e36837d20eaf00644748f35698ceb94cdbea65a297"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_io_intent_ref_valid(arg0) -> bool
-//@ requires source_io_intent_ref_valid(arg0)
-//@ ensures io_intent_ref_valid(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_ea36d5e0d814df56ce4d(type_5fd2dda766384e8d& self, type_f932637e24f65b7c arg0);
 
 //@ target seastar::internal::cancellable_queue::link::enqueue(seastar::internal::cancellable_queue &) noexcept

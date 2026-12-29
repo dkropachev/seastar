@@ -18,25 +18,31 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
-    With the production plan, four of 53,736 profile targets have conditional
-    verdicts. Both bundles agree. Four warm hits remain below the 85% minimum. The report
-    records 2,340 targets with evidence, including ownership, cleanup, declaration
-    and member checks. For the opcode predicate, `contracts/decisions.json`
+    With the production plan, 44 of 53,736 profile targets have conditional
+    verdicts. Both bundles agree. The 44 warm hits remain below the 85% minimum. The report
+    records 2,722 targets with evidence, including ownership, cleanup, declaration
+    and member checks. Clang confirms 176 deleted declarations per profile.
+    CI checks that each contract excludes calls and runtime effects. A
+    declaration check earns no executable verdict or full cache hit.
+    For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
-    input. Inspect `decision_reports` for the 64 theorems per profile.
+    input. Inspect `decision_reports` for the 64 opcode theorems and the two 256-case connection state checks per profile.
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    The header batch checks 169 member equations in Debug, 170 in Dev
-    and 171 in Release. Of those, 124 per profile cover the full source
+    The header batch checks 211 member equations in Debug, 212 in Dev
+    and 213 in Release. Of those, at least 130 per profile cover the full source
     contract. Each batch checks exclusive acquisition in
     `shared_mutex::try_lock()` and the Boolean conversion of the TLS
     shutdown option. The lock proof covers the return value and state
     change. It gives no scheduling or fairness guarantee.
-    The implementation files add 23 equations in Debug and
-    19 in Dev and Release, with 12 complete source contracts per profile.
-    See `source_tu_reports` for these equations and 17 deleted declarations
+    The implementation files add 36 equations in Debug and
+    33 in Dev and Release. Of these, 19 in Debug and 20 in the other
+    profiles cover complete source contracts. The remaining equations
+    cover individual clauses. For example, the TLS EOF getter returns
+    its Boolean field. The separate shutdown predicate remains open.
+    See `source_tu_reports` for these equations and 23 deleted declarations
     per profile. See `callback_reports` for conditional dispatch safety
     at the abort loop and its callee. The callback can destroy its own
     registration. Neither eventual return nor loop termination follows.
@@ -55,7 +61,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     and indistinguishable remote outcomes. These are model checks only.
     They grant no source or executable credit.
   - `contracts/ci/check-projections.sh` generates the HTTP parser and
-    Protobuf headers for all six profiles using CMake. It runs the WebSocket
+    Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP
     and abort source unit tests and the `*with_timeout*` futures tests
     in C++23 and C++26 Dev and Release configurations with the c-ares
     version from the cooking recipe. The manual clock tests exercise
@@ -65,10 +71,14 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     `contracts/opcode-projection.json`. The method reads the four-bit
     opcode when a header exists and returns 255 otherwise. The four
     conditional results apply to these images under the recorded premises.
+    The same command checks ten `http_server` getters in each linked
+    `httpd_test` against `contracts/http-projections.json`. Each getter
+    returns an unsigned 64-bit field or a Boolean. CI checks each symbol,
+    offset, source proof and translation to the shared identity function.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
-    input. All four project proofs also run offline.
+    input. All eight project builds also run offline.
     The verifier repeats the linked checks, proves both branches against the
     generated function and verifies the Rattle build. CI compares the C++
     bindings from both runs and keeps each checked project with the reports.

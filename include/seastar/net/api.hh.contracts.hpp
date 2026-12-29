@@ -372,11 +372,10 @@ void contract_d0dbb829474c2e41aa5b(type_923b7ceb35ca5153& self, type_ad85882e2d6
 //@ target seastar::network_interface::network_interface()
 //@ bind {"canonical_signature": "void ()", "id": "clang:d5d4ede7bf183a4ff79a1b615907d3db2845447b1f1105cac854bb3151d43243", "owner": {"column": 5, "file": "include/seastar/net/api.hh", "line": 456, "offset": 16950}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b3a3999d9cf82fd64f647e29cf77f7ab3d919bcba793962046c6540ebf4f58bd", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "08d3a19b8776c8e1623801538b208861a79b8b9b35ffbeaf5811c2d6708a99b5"}, "c++23-dev": {"dependency_fingerprint": "0191ba89828041f46c9d15a179a638c0629b485b04e5d6507a0131491e4524a7", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "08d3a19b8776c8e1623801538b208861a79b8b9b35ffbeaf5811c2d6708a99b5"}, "c++23-release": {"dependency_fingerprint": "066a2788c29b6db33feff7dc4a4dedad98ce80650dbf5d9944a2609776597fd3", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "08d3a19b8776c8e1623801538b208861a79b8b9b35ffbeaf5811c2d6708a99b5"}, "c++26-debug": {"dependency_fingerprint": "fc3be4b78cd65ce40474b18f27e57757857cf9553baa981d7ca327b1ddfcc3ac", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "08d3a19b8776c8e1623801538b208861a79b8b9b35ffbeaf5811c2d6708a99b5"}, "c++26-dev": {"dependency_fingerprint": "a56549a7849d8208556f0ddda534c848c4b44d91e5640f514c797aa224c6046e", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "08d3a19b8776c8e1623801538b208861a79b8b9b35ffbeaf5811c2d6708a99b5"}, "c++26-release": {"dependency_fingerprint": "8266635603b4b379b1531b20cef23db580ee16cd3f3ed2ed47c44aa3bce11942", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "08d3a19b8776c8e1623801538b208861a79b8b9b35ffbeaf5811c2d6708a99b5"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt network_interface_info_consistent(self) -> bool
-//@ requires true
-//@ ensures network_interface_info_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_d5d4ede7bf183a4ff79a(type_e3cb7dfb85ae67a9& self);
 
 //@ target seastar::network_stack::make_unbound_datagram_channel(unsigned short)

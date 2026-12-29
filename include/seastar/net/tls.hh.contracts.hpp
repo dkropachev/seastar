@@ -159,12 +159,10 @@ void contract_24ae516747ac87f7149b(type_55f3c50e439f933c& self, type_5fbf8d2ec57
 //@ target seastar::tls::certificate_credentials::operator=(const seastar::tls::certificate_credentials &)
 //@ bind {"canonical_signature": "seastar::tls::certificate_credentials &(const seastar::tls::certificate_credentials &)", "id": "clang:2e23d5dc6789e5d74a864ff4ba32fe891383e6d1c0ad2a5561864ca1db322775", "owner": {"column": 34, "file": "include/seastar/net/tls.hh", "line": 188, "offset": 5805}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "57227cc8dded132067544a174ef90e1d030e9d7e7758795c9ce5361a8adb60ec", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-dev": {"dependency_fingerprint": "b34b83722cbfcd7e5abd6c79d83703ba1cac3ea50d6810147969a0f3d9ac8de3", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-release": {"dependency_fingerprint": "91b235807eaa011cfe70a6df47d2ad489884bf6187be3ef49557d33b68539f34", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-debug": {"dependency_fingerprint": "c14930a23b7d48cddf657b5390209c754026a2aa2cdfe102764b9821a5186825", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-dev": {"dependency_fingerprint": "6e8d09e7550d8652eb29284f702dd588e299b276878e58269b0fa47e8e65c1e9", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-release": {"dependency_fingerprint": "c3cb16891bc04a0995ed8c14cd5fa08cb6acb8dd108dedd4a66f0dbb28c0d332", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt tls_credentials_state_consistent(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures tls_credentials_state_consistent(self, result)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 type_9b99a8964ee2c8bd contract_2e23d5dc6789e5d74a86(type_68a5b401db2401e4& self, type_587f825eb8968105 arg0);
 
 //@ target seastar::tls::dh_params::~dh_params()
@@ -227,11 +225,10 @@ type_929260ad9b9ea9fe contract_62a567f798570a6e46f1(const type_07787c1d2d238a6b&
 //@ target seastar::tls::dh_params::dh_params(const seastar::tls::dh_params &)
 //@ bind {"canonical_signature": "void (const seastar::tls::dh_params &)", "id": "clang:794ba1a3ac2a844017b6940e7ca4531f9e21266d4001d67cf60e3a014c137aef", "owner": {"column": 9, "file": "include/seastar/net/tls.hh", "line": 97, "offset": 2483}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "57227cc8dded132067544a174ef90e1d030e9d7e7758795c9ce5361a8adb60ec", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-dev": {"dependency_fingerprint": "b34b83722cbfcd7e5abd6c79d83703ba1cac3ea50d6810147969a0f3d9ac8de3", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-release": {"dependency_fingerprint": "91b235807eaa011cfe70a6df47d2ad489884bf6187be3ef49557d33b68539f34", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-debug": {"dependency_fingerprint": "c14930a23b7d48cddf657b5390209c754026a2aa2cdfe102764b9821a5186825", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-dev": {"dependency_fingerprint": "6e8d09e7550d8652eb29284f702dd588e299b276878e58269b0fa47e8e65c1e9", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-release": {"dependency_fingerprint": "c3cb16891bc04a0995ed8c14cd5fa08cb6acb8dd108dedd4a66f0dbb28c0d332", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt tls_dh_params_valid(self) -> bool
-//@ requires true
-//@ ensures tls_dh_params_valid(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_794ba1a3ac2a844017b6(type_7090d8b4d7118dc3& self, type_9955d54dcff5c283 arg0);
 
 //@ target seastar::tls::tls_options::deprecated_wait_for_eof_on_shutdown::deprecated_wait_for_eof_on_shutdown() noexcept
@@ -268,22 +265,19 @@ void contract_7c5462b6915636cd1a29(type_55f3c50e439f933c& self, type_5fbf8d2ec57
 //@ target seastar::tls::server_credentials::operator=(const seastar::tls::server_credentials &)
 //@ bind {"canonical_signature": "seastar::tls::server_credentials &(const seastar::tls::server_credentials &)", "id": "clang:8b5e45bc8841ca3193a4342ca209c083a4fcdf1814f9d4953bf1ee5c364a99a2", "owner": {"column": 29, "file": "include/seastar/net/tls.hh", "line": 322, "offset": 10660}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "57227cc8dded132067544a174ef90e1d030e9d7e7758795c9ce5361a8adb60ec", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-dev": {"dependency_fingerprint": "b34b83722cbfcd7e5abd6c79d83703ba1cac3ea50d6810147969a0f3d9ac8de3", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-release": {"dependency_fingerprint": "91b235807eaa011cfe70a6df47d2ad489884bf6187be3ef49557d33b68539f34", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-debug": {"dependency_fingerprint": "c14930a23b7d48cddf657b5390209c754026a2aa2cdfe102764b9821a5186825", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-dev": {"dependency_fingerprint": "6e8d09e7550d8652eb29284f702dd588e299b276878e58269b0fa47e8e65c1e9", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-release": {"dependency_fingerprint": "c3cb16891bc04a0995ed8c14cd5fa08cb6acb8dd108dedd4a66f0dbb28c0d332", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt tls_credentials_state_consistent(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures tls_credentials_state_consistent(self, result)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 type_9970667826893719 contract_8b5e45bc8841ca3193a4(type_8709d3238b576320& self, type_31c7b12a309325ae arg0);
 
 //@ target seastar::tls::server_credentials::server_credentials(const seastar::tls::server_credentials &)
 //@ bind {"canonical_signature": "void (const seastar::tls::server_credentials &)", "id": "clang:9314ff29c6c72051cae93bc7704b03479a1320d293e106f3dbf5f73d3bfd9a1e", "owner": {"column": 9, "file": "include/seastar/net/tls.hh", "line": 321, "offset": 10576}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "57227cc8dded132067544a174ef90e1d030e9d7e7758795c9ce5361a8adb60ec", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-dev": {"dependency_fingerprint": "b34b83722cbfcd7e5abd6c79d83703ba1cac3ea50d6810147969a0f3d9ac8de3", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-release": {"dependency_fingerprint": "91b235807eaa011cfe70a6df47d2ad489884bf6187be3ef49557d33b68539f34", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-debug": {"dependency_fingerprint": "c14930a23b7d48cddf657b5390209c754026a2aa2cdfe102764b9821a5186825", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-dev": {"dependency_fingerprint": "6e8d09e7550d8652eb29284f702dd588e299b276878e58269b0fa47e8e65c1e9", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-release": {"dependency_fingerprint": "c3cb16891bc04a0995ed8c14cd5fa08cb6acb8dd108dedd4a66f0dbb28c0d332", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt tls_credentials_state_consistent(self) -> bool
-//@ requires true
-//@ ensures tls_credentials_state_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_9314ff29c6c72051cae9(type_8709d3238b576320& self, type_31c7b12a309325ae arg0);
 
 //@ target seastar::tls::abstract_credentials::~abstract_credentials() noexcept
@@ -300,22 +294,19 @@ void contract_a64dc6b241023a74cee8(type_55f3c50e439f933c& self) noexcept;
 //@ target seastar::tls::dh_params::operator=(const seastar::tls::dh_params &)
 //@ bind {"canonical_signature": "seastar::tls::dh_params &(const seastar::tls::dh_params &)", "id": "clang:aae50b02e64cf0664014d6f63183ce543e052994eeadfb979eedfadcee8f9866", "owner": {"column": 20, "file": "include/seastar/net/tls.hh", "line": 98, "offset": 2540}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "57227cc8dded132067544a174ef90e1d030e9d7e7758795c9ce5361a8adb60ec", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-dev": {"dependency_fingerprint": "b34b83722cbfcd7e5abd6c79d83703ba1cac3ea50d6810147969a0f3d9ac8de3", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-release": {"dependency_fingerprint": "91b235807eaa011cfe70a6df47d2ad489884bf6187be3ef49557d33b68539f34", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-debug": {"dependency_fingerprint": "c14930a23b7d48cddf657b5390209c754026a2aa2cdfe102764b9821a5186825", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-dev": {"dependency_fingerprint": "6e8d09e7550d8652eb29284f702dd588e299b276878e58269b0fa47e8e65c1e9", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-release": {"dependency_fingerprint": "c3cb16891bc04a0995ed8c14cd5fa08cb6acb8dd108dedd4a66f0dbb28c0d332", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt tls_dh_params_valid(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures tls_dh_params_valid(self, result)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 type_c91798fef1d4d83f contract_aae50b02e64cf0664014(type_7090d8b4d7118dc3& self, type_9955d54dcff5c283 arg0);
 
 //@ target seastar::tls::certificate_credentials::certificate_credentials(const seastar::tls::certificate_credentials &)
 //@ bind {"canonical_signature": "void (const seastar::tls::certificate_credentials &)", "id": "clang:b14f80d29c8478d2bcde2d2470c83715f059dc1c58919cd5b6b9ecd4e5b92be1", "owner": {"column": 9, "file": "include/seastar/net/tls.hh", "line": 187, "offset": 5706}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "57227cc8dded132067544a174ef90e1d030e9d7e7758795c9ce5361a8adb60ec", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-dev": {"dependency_fingerprint": "b34b83722cbfcd7e5abd6c79d83703ba1cac3ea50d6810147969a0f3d9ac8de3", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++23-release": {"dependency_fingerprint": "91b235807eaa011cfe70a6df47d2ad489884bf6187be3ef49557d33b68539f34", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-debug": {"dependency_fingerprint": "c14930a23b7d48cddf657b5390209c754026a2aa2cdfe102764b9821a5186825", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-dev": {"dependency_fingerprint": "6e8d09e7550d8652eb29284f702dd588e299b276878e58269b0fa47e8e65c1e9", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}, "c++26-release": {"dependency_fingerprint": "c3cb16891bc04a0995ed8c14cd5fa08cb6acb8dd108dedd4a66f0dbb28c0d332", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9c7bc56eae53c290367166272f6cba37ea9525dbdab752c7cf86b60649be377d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt tls_credentials_state_consistent(self) -> bool
-//@ requires true
-//@ ensures tls_credentials_state_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_b14f80d29c8478d2bcde(type_68a5b401db2401e4& self, type_587f825eb8968105 arg0);
 
 //@ target fmt::v11::formatter::format(const seastar::tls::subject_alt_name &, type-parameter-0-0 &) const

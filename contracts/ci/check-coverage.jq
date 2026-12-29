@@ -134,6 +134,17 @@ def blockers:
     == ({"boundary/disallowed_verdict":$gate.boundary_audit.violation_count,
          "proof-not-passing":([$gate.profiles[].verdict_counts.unproved // 0] | add),
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
+def no_calls:
+  . as $run |
+  all(profiles[]; . as $p |
+    [$run.deleted_overload_checks[$p],
+     $run.gate_method_reports[$p].evidence.deleted_copy,
+     $run.deleted_declaration_reports[$p].evidence.targets[],
+     $run.source_tu_reports[$p].evidence.deleted_targets[]] |
+    length >= 176 and length == (map(.target_id) | unique | length)
+    and all(.[]; .contract_excludes_call == true)
+    and (map(select(.owner.file == "src/core/file-impl.hh")) | length == 2)
+    and (map(select(.name | startswith("seastar::prometheus::(anonymous)::fmt_buf::"))) | length == 4));
 def deleted:
   keys == profiles and all(to_entries[];
     .key == .value.evidence.profile and (.value |
@@ -163,12 +174,42 @@ def getters:
         and (.flags | contains(["-fsanitize=address","-fsanitize=undefined","-fsanitize=vptr"]))
       else (.linked_image.locations | length == 7) end)));
 def sha: type == "string" and test("^[0-9a-f]{64}$");
+def http_production:
+  . as $run |
+  [.production_projections[] | select(.source.binding.spec_sha256 ==
+      "2e0d26f03ed4776af9f9a2bc2b8bd2bb23ee39869c30752eea7c6b9d6464fd6f")] |
+  group_by(.source.binding.profile) |
+  map(.[0].source.binding.profile) == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  and all(.[];
+    .[0].source.binding.profile as $p |
+    ($run.subsystem_coverage[$p].http |
+      .verdict_counts.conditional >= 10 and .scoped_checks.preservation >= 10)
+    and (map(.scalar_index) == [range(10)])
+    and (map(.source.binding.specification.target_id) | unique | length == 10)
+    and (map(.source.binding.backend.access.offset) == [112,288,144,296,136,304,128,152,336,120])
+    and (map(.backend.evidence_sha256) | unique | length == 1)
+    and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 10 and all(.[]; sha)))
+    and all(.[];
+      .source.kind == "scalar-field-projection" and .source.symbol_outcome == "conditional"
+      and (.source.binding | .source == "src/http/httpd.cc"
+        and .specification.field == .backend.projection.name
+        and all(.backend.linked_image.sha256,.backend.object_sha256,.backend.llvm_sha256,.preprocessed_sha256; sha))
+      and (.source.antt_receipt | kernel and .dual_kernel.shown_theorems == ["scalar.read"]
+        and .dual_kernel.axioms_none_count == 1)
+      and (.bridge | kernel and .dual_kernel.shown_theorems == ["scalar_bridge.read"]
+        and .dual_kernel.axioms_none_count == 1)
+      and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 4 and .scoped_obligations.by_kind.preservation >= 4
+  and .warm_cache_hits >= 44 and .scoped_obligations.by_kind.preservation >= 44
+  and http_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -223,11 +264,15 @@ def implementations:
         and all($probes[]; (.probe_inputs | probe_inputs) and (.source_sha256 | sha))
         and all(.deleted_targets[],.member_targets[];
           .source_sha256 == $probes[.owner.file].source_sha256 and (.contract_sha256 | sha)))
-      and (.deleted_targets | length >= 17 and all(.[];
+      and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | length >= (if ($p|endswith("-debug")) then 35 else 31 end)
+      and (.member_targets | length >= (if ($p|endswith("-debug")) then 36 else 33 end)
           and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 19 else 20 end))
+          and any(.[]; .name == "seastar::tls::session::eof"
+              and .equation.clause == "result == self._eof" and .pure_source_contract == false)
+          and any(.[]; .name == "seastar::net::ipv4_udp_impl::native_channel::is_closed"
+              and .equation.clause == "result == self._closed" and .pure_source_contract == false)
           and any(.[]; .name == "seastar::rpc::stream_frame::header_size"
               and .equation.clause == "result == 4" and .pure_source_contract == true))));
 def lock_id: "clang:0232fb240cce6767a9856f89ef9272c555a2440b8995a31af1e605ba9ce98b30";
@@ -274,7 +319,7 @@ def source:
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
             and (map(select(.member|type=="object") | .member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
        )))
-  and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
+  and no_calls and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
   and production and (.callback_reports | callbacks) and (.source_tu_reports | implementations)
   and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
@@ -283,10 +328,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 2664 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 2722 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1454, ownership:84,
-         progress:24, "source-safety":42, "source-contract":916,"finite-decision":18})))
+       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":1476, ownership:84,
+         progress:24, "source-safety":42, "source-contract":920,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -366,13 +411,24 @@ def altered_source:
   (.callback_reports["c++23-dev"].binding.rule.guard = "different"),
   (.callback_reports["c++26-dev"].progress_proved = true),
   del(.callback_reports["c++26-debug"].antt_receipt.dual_kernel.shown_theorems[0]),
+  ((.source_tu_reports["c++23-debug"].evidence.member_targets[] | select(.name == "seastar::tls::session::eof"))
+      .equation.clause = "result == false"),
   del(.source_tu_reports["c++23-release"].evidence.probes["src/rpc/rpc.cc"]),
   (.source_tu_reports["c++26-dev"].evidence.deleted_targets[0].owner.line += 1),
+  del(.production_projections[4]),
+  (.production_projections[5].scalar_index = 0),
+  (.production_projections[6].source.binding.backend.access.offset += 8),
+  (.production_projections[7].bridge.dual_kernel.terminal_passed = false),
+  (.production_projections[8].backend.evidence.artifacts.checked = "unbound"),
   del(.production_projections[0]),
   (.production_projections[1].bridge.dual_kernel.axioms_none_count = 1),
   (.production_projections[2].backend.evidence.artifacts.checked = "unbound"),
   (.production_projections[3].source.binding.specification.absent = 0),
   (.gate_report.budget.summary.warm_cache_hit_rate += 0.000001),
+  (.deleted_declaration_reports["c++23-debug"].evidence.targets[0].contract_excludes_call = false),
+  (.source_tu_reports["c++26-dev"].evidence.deleted_targets[0].contract_excludes_call = false),
+  (.gate_method_reports["c++26-release"].evidence.deleted_copy.contract_excludes_call = false),
+  (.deleted_overload_checks["c++23-dev"].contract_excludes_call = false),
   del(.deleted_declaration_reports["c++26-release"].evidence.probe_inputs),
   (.deleted_declaration_reports["c++23-debug"].evidence.targets[0].owner.line += 1),
   (.restored_scoped_targets = -1),

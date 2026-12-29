@@ -112,6 +112,10 @@ jobs:
             --arg source "$(sha256sum source/src/websocket/parser.cc | cut -d' ' -f1)" \
             --arg sidecar "$(sha256sum source/src/websocket/parser.cc.contracts.hpp | cut -d' ' -f1)" \
             -f source/contracts/ci/check-projections.jq "$GATE_OUTPUT"/projections/*.json
+          jq -se --slurpfile rule source/contracts/http-projections.json \
+            --arg source "$(sha256sum source/src/http/httpd.cc | cut -d' ' -f1)" \
+            --arg sidecar "$(sha256sum source/src/http/httpd.cc.contracts.hpp | cut -d' ' -f1)" \
+            -f source/contracts/ci/check-http-projections.jq "$GATE_OUTPUT"/projections/http/*.json
       - name: Fetch locked Rattle dependencies in an isolated workspace
         run: |
           set -euo pipefail
@@ -197,10 +201,10 @@ jobs:
           jq -e -s --slurpfile verify "$GATE_OUTPUT/full-verify/verify-summary.json" '
             # Clang embeds process-specific AST addresses in its layout dump.
             # Compare the extracted layout and every other binding field.
-            def stable: map(del(.backend.layout_sha256)) | sort_by(.profile);
-            (map(.binding) | stable) ==
+            def stable: map(del(.backend.layout_sha256)) | sort_by(.profile,.specification.target_id);
+            ([.[] | (.projections // [.])[] | .binding] | stable) ==
             ($verify[0].production_projections | map(.source.binding) | stable)
-          ' "$GATE_OUTPUT"/projections/*.json
+          ' "$GATE_OUTPUT"/projections/*.json "$GATE_OUTPUT"/projections/http/*.json
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             test "$verify_exit" = 0
             test "$matrix_exit" = 0

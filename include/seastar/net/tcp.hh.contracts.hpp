@@ -873,11 +873,10 @@ type_106884cd12cf6bdc contract_5d29c08afd5ddf06cca8(type_2da04926118785c8& self)
 //@ target seastar::net::tcp::connection::connection(const seastar::net::tcp::connection &)
 //@ bind {"canonical_signature": "void (const seastar::net::tcp::connection &)", "id": "clang:5d36150aca716b21e267903826b14018a0f11f5295bcb7efb7263af3f0b6d84c", "owner": {"column": 9, "file": "include/seastar/net/tcp.hh", "line": 682, "offset": 25095}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "fa3ee17561f4537939cf2f27e5cdb4dedb7cef4c6aa797ee29bc743be5842770", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++23-dev": {"dependency_fingerprint": "7b67916c6433eb0a91d1cf63cfe4ddd4b5b0a17c4877eaba07f3830ffea537f2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++23-release": {"dependency_fingerprint": "511bbc22a675c0a69f14ee6bf67530526ffba7013cd34644e4861ab5f681d061", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++26-debug": {"dependency_fingerprint": "1473534b3713bc8a055192b62d5df5e0c5985ac54f8f979295cedb4739d68d8a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++26-dev": {"dependency_fingerprint": "dcb0e5bbec9f0ad2038397d06ba18613e5eda040f27c4ac1fadc4be6f1c54801", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++26-release": {"dependency_fingerprint": "3838bdc2b128372d661253f739d152d7440969033b608222b47aed1ed97ff341", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "tcp<InetTraits>", "kind": "ClassTemplate", "name": "tcp", "usr": "c:@N@seastar@N@net@ST>1#T@tcp"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt tcp_connection_stream_consistent(self) -> bool
-//@ requires true
-//@ ensures tcp_connection_stream_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_5d36150aca716b21e267(type_d44b1f1e72b4b5eb& self, type_74c3210586b52a5c arg0);
 
 //@ target seastar::net::tcp::tcb::tcb::(lambda at include/seastar/net/tcp.hh:978:19)::operator()() const
@@ -1377,12 +1376,10 @@ void contract_a9c6b2aaa7022ec488c7(type_2da04926118785c8& self);
 //@ target seastar::net::tcp::connection::operator=(const seastar::net::tcp::connection &)
 //@ bind {"canonical_signature": "void (const seastar::net::tcp::connection &)", "id": "clang:aaf4a4682e8ca87d411df3efabae596094403cf07b19383578e2a0b139fb9916", "owner": {"column": 14, "file": "include/seastar/net/tcp.hh", "line": 687, "offset": 25285}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "fa3ee17561f4537939cf2f27e5cdb4dedb7cef4c6aa797ee29bc743be5842770", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++23-dev": {"dependency_fingerprint": "7b67916c6433eb0a91d1cf63cfe4ddd4b5b0a17c4877eaba07f3830ffea537f2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++23-release": {"dependency_fingerprint": "511bbc22a675c0a69f14ee6bf67530526ffba7013cd34644e4861ab5f681d061", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++26-debug": {"dependency_fingerprint": "1473534b3713bc8a055192b62d5df5e0c5985ac54f8f979295cedb4739d68d8a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++26-dev": {"dependency_fingerprint": "dcb0e5bbec9f0ad2038397d06ba18613e5eda040f27c4ac1fadc4be6f1c54801", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}, "c++26-release": {"dependency_fingerprint": "3838bdc2b128372d661253f739d152d7440969033b608222b47aed1ed97ff341", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "e12b726315da13b1058193cd3df3d468b2b9527db145325d23c603d7335370e9"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "tcp<InetTraits>", "kind": "ClassTemplate", "name": "tcp", "usr": "c:@N@seastar@N@net@ST>1#T@tcp"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt tcp_connection_stream_consistent(self) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures tcp_connection_stream_consistent(self)
-//@ throws true
-//@ modifies self
+//@ requires false
+//@ ensures false
+//@ throws false
+//@ modifies nothing
 void contract_aaf4a4682e8ca87d411d(type_d44b1f1e72b4b5eb& self, type_74c3210586b52a5c arg0);
 
 //@ target seastar::net::tcp::tcb::retransmit_one()
