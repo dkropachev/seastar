@@ -86,6 +86,7 @@ struct record_2ef89fafa77d80905f8f;
 //@ antt listener_ownership_moved(self, other) -> bool
 //@ requires true
 //@ ensures listener_ownership_moved(self, other)
+//@ ensures self._server == old(other._server) && other._server == nullptr && self._entry == old(other._entry) && other._entry == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies other

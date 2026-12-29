@@ -111,9 +111,9 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:394,coroutine:24,http:51,json:4,net:211,rpc:39,util:50,websocket:13}))
+         minimum({core:400,coroutine:25,http:55,json:4,net:212,rpc:39,util:51,websocket:13}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({core:126,coroutine:14,http:37,json:1,net:55,rpc:25,util:14,websocket:12}))
+         minimum({core:128,coroutine:14,http:37,json:1,net:55,rpc:25,util:16,websocket:12}))
     and .core.scoped_checks["finite-decision"] >= 2
     and .http.scoped_checks["finite-decision"] >= 2
     and .websocket.scoped_checks["finite-decision"] >= 3
@@ -1170,10 +1170,17 @@ def dispatch_rows:
     and (.declaration as $d | $d.canonicalization == null or
       ($d.canonicalization | .libclang_sha256 == "845410055bd559e18edf124165f60ca70c9a8d5bd33563ced2f26b4d3a9a7829"
         and (.usr | startswith("c:@N@seastar@") and contains("@F@" + $d.method + "#"))
-        and (.spelling | type == "string" and length > 0 and . != $d.signature)))
+        and (.spelling | type == "string" and length > 0 and ($d.primary != null or . != $d.signature))))
     and (.declaration.signature | type == "string" and length > 0)
-    and ((.name | split("::") | map((length | tostring) + .) | join("")) as $path
-    | (.declaration.symbol | startswith("_ZN" + $path + "E") or startswith("_ZNK" + $path + "E"))));
+    and (if .declaration.primary != null then
+      .declaration.symbol == null and .declaration.canonicalization != null
+      and (.declaration.primary | .kind == "ClassTemplate"
+        and (.name | type == "string" and length > 0)
+        and (.usr | startswith("c:@N@seastar@")))
+    else
+      (.name | split("::") | map(if . == "operator()" then "cl" else (length | tostring) + . end) | join("")) as $path
+      | (.declaration.symbol | type == "string" and test("^_ZN[KRO]*" + $path + "(B[0-9]+[A-Za-z0-9_]+)?E"))
+    end));
 def dispatch:
   . as $run |
   all(profiles[]; . as $p |
@@ -1181,10 +1188,10 @@ def dispatch:
     $run.source_tu_reports[$p].evidence as $src |
     $header.pure_virtual_declarations as $h |
     $src.pure_virtual_declarations as $s |
-    ($h | dispatch_rows and length >= 158
+    ($h | dispatch_rows and length >= 168
       and (map(select(.name | startswith("seastar::net::datagram_impl::"))) | map(.declaration.method)
         | sort == ["get_buffers","get_dst","get_dst_port","get_src"])
-      and (map(select(.declaration.canonicalization)) | length >= 108)
+      and (map(select(.declaration.canonicalization)) | length >= 118)
       and any(.[]; .name == "seastar::file_impl::size"
         and .declaration.canonicalization.spelling == "future<uint64_t> ()"
         and .declaration.signature == "seastar::future<unsigned long> ()")
@@ -1289,7 +1296,7 @@ def implementations:
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | implementation_contracts and length >= 284
+      and (.member_targets | implementation_contracts and length >= 288
           and (map(select(.pure_source_contract)) | length >= 69)
           and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
               and .member.Getter.Field == "_global_tasks_processed"
@@ -1331,8 +1338,8 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 506 elif ($p|endswith("-dev")) then 505 else 501 end)
-            and (map(select(.pure_source_contract)) | length >= 208))
+       and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 516 elif ($p|endswith("-dev")) then 515 else 510 end)
+            and (map(select(.pure_source_contract)) | length >= 212))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion and primary_reads and primary_empty_methods
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -1353,10 +1360,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 7492 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 7634 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:2550, exit:42, "member-equation":4732, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1704,"finite-decision":42})))
+       and (.by_kind | minimum({declaration:2610, exit:42, "member-equation":4814, ownership:84,
+         progress:24, "source-safety":42, "source-contract":1728,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)

@@ -131,6 +131,7 @@ unsigned int contract_8cbfe7eee33e5fc07463(const type_9d79e0694831d4af& self) no
 //@ antt client_ref_transferred(self, o) -> bool
 //@ requires true
 //@ ensures client_ref_transferred(self, o)
+//@ ensures self._c == old(o._c) && o._c == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies o

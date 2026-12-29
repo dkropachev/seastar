@@ -809,6 +809,7 @@ void contract_dbec89c6fe096e362e52(type_ff2431b84d2f6f1f& self);
 //@ requires true
 //@ ensures generator_handle_and_index_moved(self, other)
 //@ ensures generator_empty(other)
+//@ ensures self._buffer_index == old(other._buffer_index) && other._buffer_index == 0
 //@ throws false
 //@ modifies self
 //@ modifies other

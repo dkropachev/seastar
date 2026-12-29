@@ -343,6 +343,7 @@ type_929260ad9b9ea9fe contract_1bc10ff3dad83291d911(const type_4361d3d79d0db43e&
 //@ antt source_file_handle_state_valid(other) -> bool
 //@ requires source_file_handle_state_valid(other)
 //@ ensures file_handle_state_valid(self)
+//@ ensures self._addr == old(other._addr) && other._addr == nullptr && self._length == old(other._length) && other._length == 0
 //@ throws false
 //@ modifies self
 //@ modifies other

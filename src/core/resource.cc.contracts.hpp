@@ -216,6 +216,7 @@ void contract_584b775ae6f308cf9800(const type_987151290c0a5524& self) noexcept;
 //@ requires source_cpu_resource_layout_valid(o)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self)
+//@ ensures self._topology == old(o._topology) && o._topology == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies o
