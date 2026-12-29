@@ -18,10 +18,10 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
-    With the production plan, 60 of 53,736 profile targets have conditional
-    verdicts. Both bundles agree. The 60 warm hits remain below the 85% minimum. The report
-    records 3,562 targets with evidence, including ownership, cleanup, declaration
-    and member checks. Clang confirms 176 deleted declarations per profile.
+    Read `scoped_obligations.checked_targets` for the total with any scoped
+    evidence, including ownership, cleanup, declaration and member checks.
+    Read `gate_report.profiles[].verdict_counts` for the full verdicts.
+    Clang confirms 176 deleted declarations per profile.
     CI checks that each contract excludes calls and runtime effects. A
     declaration check earns no executable verdict or full cache hit.
     See the [breakdown by evidence](incremental-budgets.md#six-profile-replay)
