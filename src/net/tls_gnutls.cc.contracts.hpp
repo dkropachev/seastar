@@ -1410,6 +1410,7 @@ type_a2a682365244dc6c contract_76c42396ea41ac74bd03(const type_40df83555e59b2dc&
 //@ antt tls_dh_params_valid(self, result) -> bool
 //@ requires gnutls_tls_ffi_219(self)
 //@ ensures tls_dh_params_valid(self, result)
+//@ ensures result == self._sec_param
 //@ throws true
 //@ modifies nothing
 type_51f1e0ddfc9def29 contract_78fbe85a8a213ef84e1c(const type_770d41701eb4ed79& self);

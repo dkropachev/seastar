@@ -48,6 +48,7 @@ double contract_0a9aed92564d095f0990(const type_1730cecf000bfc6b& self, type_9f1
 //@ requires disk_params_positive(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
+//@ ensures result == self._latency_goal
 //@ throws true
 //@ modifies nothing
 type_ee4b0443cc17cd54 contract_1bb6974cef52b5139514(const type_1730cecf000bfc6b& self);
@@ -71,6 +72,7 @@ void contract_1ddfd8553d6c555b3836(type_1730cecf000bfc6b& self, unsigned int max
 //@ requires disk_params_positive(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
+//@ ensures result == self._stall_threshold
 //@ throws true
 //@ modifies nothing
 type_d8562f91ac663e8e contract_496cca3dc3b8d027cd70(const type_1730cecf000bfc6b& self);

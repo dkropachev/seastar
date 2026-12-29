@@ -4121,6 +4121,7 @@ type_06a4fc3e8c82eee4 contract_6ad10c9105ec9571fa65(float shares) noexcept;
 //@ antt reactor_stats_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures reactor_stats_consistent(self, result)
+//@ ensures result == self._total_idle
 //@ throws true
 //@ modifies nothing
 type_d2364a302ed2ea32 contract_6ae39a516ad1a05236c6(const type_8cf4ffed8189d470& self);
