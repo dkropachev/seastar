@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:3c268933e61860d1112949528628544282bffa7b69a9ecc595a2e80d0e7e34d1",
+  "pointer_return": {
+    "literal": "Semaphore timedout"
+  }
+}

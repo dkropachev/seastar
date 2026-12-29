@@ -452,14 +452,112 @@ def rpc_production:
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
 
+# Each target has an independent object and image check. The same
+# literal can have different addresses in different profiles.
+def pointer_rules:
+  [
+    {id:"clang:5e5b2adae8f4ea5f18ff01c2fa8bdd21bb363e27617c26a88d67c6de7a195cce",
+     sha:"d10487bf78a2535e23962480e7412e45e67362a1b95cd1f776b9d9c2b075688f",
+     name:"seastar::abort_requested_exception::what", symbol:"_ZNK7seastar25abort_requested_exception4whatEv",
+     file:"include/seastar/core/abort_source.hh", unit:"src/rpc/rpc.cc", value:{"literal": "abort requested"}},
+    {id:"clang:5111f29b8e48fdec62ddc63054114421456565ec381d669801f2f4ada78e8628",
+     sha:"3931ceb0102d3b2b83bea22afaf205417519f58444dfe1fce380ea424f7396c0",
+     name:"seastar::broken_condition_variable::what", symbol:"_ZNK7seastar25broken_condition_variable4whatEv",
+     file:"src/core/condition-variable.cc", unit:"src/core/condition-variable.cc", value:{"literal": "Condition variable is broken"}},
+    {id:"clang:411c68195f4e33ef37e004c16071f2071ace719c3f431bd43efd49fea0632eb4",
+     sha:"6965cbe1406674fa0a54c9e7feecb445df49a7db161de374f3c598202a17182e",
+     name:"seastar::broken_semaphore::what", symbol:"_ZNK7seastar16broken_semaphore4whatEv",
+     file:"src/core/semaphore.cc", unit:"src/core/semaphore.cc", value:{"literal": "Semaphore broken"}},
+    {id:"clang:76af85c89f6423a2204a2f3bf5c290ad757b1e4382afdfcdaf7d337478ad8fb0",
+     sha:"13c8d16277a4e698fff2bb612c8a76ed446af969fd98c17e8eb9d269d810d947",
+     name:"seastar::condition_variable_timed_out::what", symbol:"_ZNK7seastar28condition_variable_timed_out4whatEv",
+     file:"src/core/condition-variable.cc", unit:"src/core/condition-variable.cc", value:{"literal": "Condition variable timed out"}},
+    {id:"clang:eb83726e9ea738939594ce1aad38a2531fc3173544f803e98a47a06502b71ae8",
+     sha:"6613f3c6af2ea8c5dca1e9f284e3366695e1f89fef1535a7dd3e160d58aaa08d",
+     name:"seastar::internal::poller::deregistration_task::waiting_task", symbol:"_ZN7seastar8internal6poller19deregistration_task12waiting_taskEv",
+     file:"src/core/reactor.cc", unit:"src/core/reactor.cc", value:"null"},
+    {id:"clang:051609199ec7393cb540745fd2256a57e46d6609fc021467bd3b1c11c5ac4901",
+     sha:"4d1abbea94d3996623153276cc4d5aadb9ad801f3e572f7b51f23ea6544471c4",
+     name:"seastar::nested_exception::what", symbol:"_ZNK7seastar16nested_exception4whatEv",
+     file:"src/core/future.cc", unit:"src/core/future.cc", value:{"literal": "seastar::nested_exception"}},
+    {id:"clang:27c7d429308fdb1923c75e5a2803471c2505092e8682534ffa9bd0724176bd2a",
+     sha:"1bfb5342e825aea34ea702e1645f4ad9488ec4cef6937a3c88c462618930a203",
+     name:"seastar::reactor_backend::aio_thread_pool", symbol:"_ZN7seastar15reactor_backend15aio_thread_poolEv",
+     file:"src/core/reactor_backend.hh", unit:"src/core/reactor_backend.cc", value:"null"},
+    {id:"clang:dd4906e6273a64d81a091654ab3a08b1a370db9fbd1ff8f60d54f7692c70bd52",
+     sha:"9ec556fb17d38b06ed5995951082e075bacb5b201b9a3f1fa6a9093501831ab2",
+     name:"seastar::internal::poller::registration_task::waiting_task", symbol:"_ZN7seastar8internal6poller17registration_task12waiting_taskEv",
+     file:"src/core/reactor.cc", unit:"src/core/reactor.cc", value:"null"},
+    {id:"clang:0cbc3fce84c8c050a58391a73e8aeedb1dcec2010a6fc2d22bc0feadda2cba13",
+     sha:"8b8c6b57c658ffa1ebcaa960602abe907f756d9d281c628a288e64360aafbd90",
+     name:"seastar::semaphore_aborted::what", symbol:"_ZNK7seastar17semaphore_aborted4whatEv",
+     file:"src/core/semaphore.cc", unit:"src/core/semaphore.cc", value:{"literal": "Semaphore aborted"}},
+    {id:"clang:3c268933e61860d1112949528628544282bffa7b69a9ecc595a2e80d0e7e34d1",
+     sha:"a151be4cb3c3b5079ddf4f7c21e4ec2b7ae2d0339feedbb455b98db12414524a",
+     name:"seastar::semaphore_timed_out::what", symbol:"_ZNK7seastar19semaphore_timed_out4whatEv",
+     file:"src/core/semaphore.cc", unit:"src/core/semaphore.cc", value:{"literal": "Semaphore timedout"}},
+    {id:"clang:ca572c70433083d5b316891b95d9b2d0f7c8a9d0351a27f0d2a247104e44b543",
+     sha:"cf60306e3e4dc1088301b818f0ed5005dc5352ea292033ea5cedca9f66e3b853",
+     name:"seastar::sleep_aborted::what", symbol:"_ZNK7seastar13sleep_aborted4whatEv",
+     file:"include/seastar/core/sleep.hh", unit:"src/core/future-util.cc", value:{"literal": "Sleep is aborted"}},
+    {id:"clang:e53e2a125357a918f7c74a4e874f1441370bd3f13073bf937855437a246078f5",
+     sha:"bd0d3c90e04e0ec42bbafc895f8263494154329a3ce32916051b87116d1bfb2c",
+     name:"seastar::timed_out_error::what", symbol:"_ZNK7seastar15timed_out_error4whatEv",
+     file:"include/seastar/core/timed_out_error.hh", unit:"src/rpc/rpc.cc", value:{"literal": "timedout"}}
+  ];
+def pointer_result($rule):
+  .backend as $e |
+  .name == $rule.name and .specification.pointer_return == $rule.value
+  and .translation_unit == $rule.unit and .source == $rule.file
+  and .spec_sha256 == $rule.sha
+  and all(.source_sha256,.translation_unit_sha256,.contract_sha256,.sidecar_sha256,
+    .dependencies_sha256,$e.object_sha256,$e.llvm_sha256,$e.linked_image.sha256; sha)
+  and $e.projection.symbol == $rule.symbol and $e.body.symbol == $rule.symbol
+  and $e.body.calls == {} and $e.projection.value == $rule.value
+  and ($e.linked_image.locations | length == 1 and .[0].symbol == $rule.symbol
+       and .[0].size == ($e.body.code|length)/2 and .[0].calls == {})
+  and (if $rule.value == "null" then
+    $e.returned_address == 0 and $e.literal == null and $e.body.code == "31c0c3"
+  else
+    $e.literal.text == $rule.value.literal and $e.literal.address == $e.returned_address
+    and $e.returned_address > 0 and $e.literal.file_offset > 0
+    and $e.literal.section == ".rodata.str1.1"
+    and ($e.body.code | test("^b8[0-9a-f]{8}c3$"))
+    and ($e.body.code[2:10] |
+      [scan("..") | explode | map(if . >= 97 then . - 87 else . - 48 end) | .[0]*16 + .[1]]
+      | .[0] + 256*.[1] + 65536*.[2] + 16777216*.[3]) == $e.returned_address
+  end);
+def pointer_production:
+  . as $run |
+  pointer_rules | all(.[];
+    . as $rule |
+    [$run.production_projections[] | select(.source.binding.specification.target_id == $rule.id)] |
+    (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+    and all(.[];
+      .source.binding as $b |
+      .source.kind == "pointer-return-projection" and .source.symbol_outcome == "conditional"
+      and .source.whole_project_complete == false and ($b | pointer_result($rule))
+      and any($run.production_projections[]; .source.binding.profile == $b.profile
+        and .source.binding.specification.target_id == queue_count_id
+        and .source.binding.backend.linked_image.sha256 == $b.backend.linked_image.sha256)
+      and (.source.antt_receipt | kernel and .dual_kernel.axioms_none_count == 1
+        and .dual_kernel.shown_theorems == ["pointer_source.present"])
+      and (.bridge | kernel and .dual_kernel.axioms_none_count == 2
+        and (.dual_kernel.shown_theorems | sort) == ["pointer_bridge.address","pointer_bridge.present"])
+      and (.backend | .scope == "generated-pointer-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 92 and .scoped_obligations.by_kind.preservation >= 92
+  and .warm_cache_hits >= 140 and .scoped_obligations.by_kind.preservation >= 140
   and http_production and single_read(counter_id; "core") and single_read(util_size_id; "util")
-  and bool_implementations and json_production and rpc_production
+  and bool_implementations and json_production and rpc_production and pointer_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -676,6 +774,12 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.kind == "pointer-return-projection")
+    | .source.binding.backend.returned_address) += 1),
+  ((.production_projections[] | select(.source.kind == "pointer-return-projection" and
+      .source.binding.backend.literal != null) | .source.binding.backend.literal.text) = "other"),
+  ((.production_projections[] | select(.source.kind == "pointer-return-projection")
+    | .bridge.dual_kernel.shown_theorems) = ["pointer_bridge.present"]),
   ((.production_projections[] | select(.source.binding.specification.target_id == util_size_id))
       .source.binding.backend.linked_image.locations[0].local_file = "other.cc"),
   ((.production_projections[] | select(.source.binding.specification.target_id == util_size_id))

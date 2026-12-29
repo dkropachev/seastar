@@ -34,13 +34,13 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     Inspect `member_reports` and `gate_method_reports`
     for the actual equations and their assumptions. See
     `subsystem_coverage` for all 48 profile and subsystem combinations.
-    The header batch checks at least 471 member equations in Debug,
-    475 in Dev and 476 in Release. At least 161 per profile cover the full
+    The header batch checks at least 481 member equations in Debug,
+    485 in Dev and 486 in Release. At least 161 per profile cover the full
     source contract. Each batch checks exclusive acquisition
     in `shared_mutex::try_lock()` and the Boolean conversion of the TLS
     shutdown option. The lock proof covers the return value and state
     change. It gives no scheduling or fairness guarantee.
-    The implementation files add at least 264 equations per profile,
+    The implementation files add at least 271 equations per profile,
     including at least 53 complete source contracts.
     A complete source contract for a single assignment must name the
     exact field written. CI checks the logger, queue size, reply and
@@ -142,6 +142,15 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     fields and a register that represents the exception pointer.
     The check ends at the branch destinations. It leaves the origin of
     the pointer and the effect of the abort operation open.
+    The twelve rules in `contracts/pointers` cover nine exception
+    messages and three null returns. For each optimized profile, the
+    verifier checks the whole function in `rpc_test`. A literal address
+    must point to the expected read-only bytes and their trailing zero.
+    A null return must clear the result register. Both kernels check the
+    pointer and its nullness, and Rattle verifies the numeric return.
+    The claim assumes entry into the selected implementation. It leaves
+    virtual dispatch and inline copies open. These 48 results raise the
+    minimum number of whole-symbol checks from 92 to 140.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project

@@ -1,0 +1,5 @@
+{
+  "target_id": "clang:27c7d429308fdb1923c75e5a2803471c2505092e8682534ffa9bd0724176bd2a",
+  "pointer_return": "null",
+  "translation_unit": "src/core/reactor_backend.cc"
+}

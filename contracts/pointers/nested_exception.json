@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:051609199ec7393cb540745fd2256a57e46d6609fc021467bd3b1c11c5ac4901",
+  "pointer_return": {
+    "literal": "seastar::nested_exception"
+  }
+}
