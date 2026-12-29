@@ -644,23 +644,36 @@ def argument_binding($rule):
   and $e.projection.static_method == $static and $e.projection.symbol == $rule.symbol
   and $e.projection.parameters == ($rule.args | map({name:.,ty:(if $static then
     "seastar::internal::noncopyable_function_base *" else "const seastar::task &" end)}))
-  and $e.body == {code:"c3",symbol:$rule.symbol,calls:{}}
+  and (if (.profile | endswith("-debug")) then
+    ($rule.args | length == 2) as $two |
+    $e.spill_frame == {argument_offsets:(if $two then [-16,-24] else [-16] end),
+      saved_rbp:-8,return_address:0,return_rsp:8}
+    and $e.body.code == (if $two then "554889e548897df8488975f05dc3" else "554889e548897df85dc3" end)
+    and (.arguments | map(select(startswith("-fsanitize="))) ==
+      ["-fsanitize=address","-fsanitize=undefined","-fsanitize=vptr"])
+    and (.premises | any(.[]; contains("writable private stack space")))
+  else $e.body.code == "c3" and ($e | has("spill_frame") | not) end)
+  and $e.body.symbol == $rule.symbol and $e.body.calls == {}
   and ($e.linked_image.locations | length == 1 and .[0].symbol == $rule.symbol
-       and .[0].size == 1 and .[0].calls == {});
+       and .[0].size == ($e.body.code | length / 2) and .[0].calls == {});
 def argument_production:
   [.production_projections[] | select(.source.kind == "empty-function-projection")] as $all |
-  ($all | length == 16 and (group_by(.source.binding.profile) |
+  ($all | length == 24 and (group_by(.source.binding.profile) |
     all(.[]; (map(.source.binding.backend.linked_image.sha256) | unique | length == 1))))
   and (argument_rules | all(.[];
     . as $rule |
     [$all[] | select(.source.binding.specification.target_id == $rule.id)] |
-    (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+    (map(.source.binding.profile) | sort == profiles)
     and all(.[];
       .source.symbol_outcome == "conditional" and .source.whole_project_complete == false
       and (.source.binding | argument_binding($rule))
-      and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
+      and (.source.antt_receipt | kernel and .dual_kernel.axioms_none_count == 1)
       and .source.antt_receipt.dual_kernel.shown_theorems == ["empty_function.preserve"]
-      and .bridge.dual_kernel.shown_theorems == ["empty_bridge.slot"]
+      and (if (.source.binding.profile | endswith("-debug")) then
+        (.bridge | kernel and .dual_kernel.axioms_none_count == 3 and
+          .dual_kernel.shown_theorems == ["empty_bridge.slot","empty_bridge.restore_base","empty_bridge.return_address"])
+      else (.bridge | kernel and .dual_kernel.axioms_none_count == 1 and
+          .dual_kernel.shown_theorems == ["empty_bridge.slot"]) end)
       and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
         and (.evidence_sha256 | sha) and (.evidence |
           .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
@@ -784,7 +797,7 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 200 and .scoped_obligations.by_kind.preservation >= 200
+  and .warm_cache_hits >= 208 and .scoped_obligations.by_kind.preservation >= 208
   and http_production and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and bool_implementations and json_production and rpc_production and pointer_production
   and argument_production and address_production and invariant_production
@@ -1053,6 +1066,10 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.profile == "c++23-debug" and
+    .source.kind == "empty-function-projection")).source.binding.backend.spill_frame.saved_rbp = 0),
+  ((.production_projections[] | select(.source.binding.profile == "c++26-debug" and
+    .source.kind == "empty-function-projection")).bridge.dual_kernel.shown_theorems |= .[:1]),
   ((.source_tu_reports["c++26-debug"].evidence.member_targets[] |
       select(.name == "seastar::io_queue::dispatch_root::plug")).caller_precondition = null),
   ((.member_reports["c++23-dev"].evidence.targets[] |
