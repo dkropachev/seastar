@@ -792,15 +792,66 @@ def invariant_production:
                 and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))))
         end)));
 
+def unsigned_rules:
+  [
+    {id:"clang:db4d77ba7c7803869c22e10d9496bef57c3c81a6985be4e3997b984ecaac4580",
+      name:"seastar::net::arp::arp_hdr::size",symbol:"_ZN7seastar3net3arp7arp_hdr4sizeEv",
+      header:"arp.hh",unit:"arp.cc",value:4,code:"554889e5b8040000005dc3"},
+    {id:"clang:33ddb1198c8aa0786c5fe80eda7a36848dd01033b717c79e25456b38a831c0bf",
+      name:"seastar::net::ipv4_address::size",symbol:"_ZN7seastar3net12ipv4_address4sizeEv",
+      header:"ipv4_address.hh",unit:"ip.cc",value:4,code:"554889e5b8040000005dc3"},
+    {id:"clang:689e35862cb6fa054d4ce3c3c98f8231cfe5f3196b066ec1fdd0c1406ec08f5d",
+      name:"seastar::net::ethernet_address::size",symbol:"_ZN7seastar3net16ethernet_address4sizeEv",
+      header:"ethernet.hh",unit:"ip.cc",value:6,code:"554889e5b8060000005dc3"},
+    {id:"clang:43bb56a4a6c2de250fe2f6186c1a66165dd2b01c1c478f87864ee5dc270e9ec4",
+      name:"seastar::net::ethernet::arp_hardware_type",symbol:"_ZN7seastar3net8ethernet17arp_hardware_typeEv",
+      header:"ethernet.hh",unit:"ip.cc",value:1,code:"554889e566b801005dc3"}
+  ];
+def unsigned_binding($r):
+  .name == $r.name and .source == ("include/seastar/net/" + $r.header)
+  and .translation_unit == ("src/net/" + $r.unit)
+  and .specification == {target_id:$r.id,translation_unit:.translation_unit,unsigned_constant:$r.value}
+  and .backend.projection == {symbol:$r.symbol,value:$r.value,
+      result:(if $r.value == 1 then "unsigned short" else "unsigned long" end)}
+  and .backend.body == {symbol:$r.symbol,calls:{},code:$r.code}
+  and (.backend.linked_image.locations | length == 1 and .[0].symbol == $r.symbol
+       and .[0].calls == {} and .[0].size == ($r.code | length / 2))
+  and all(.spec_sha256,.contract_sha256,.source_sha256,.sidecar_sha256,.translation_unit_sha256,
+      .backend.llvm_sha256,.backend.object_sha256,.backend.linked_image.sha256; sha)
+  and (.premises | any(.[]; contains("private writable stack")));
+def unsigned_production:
+  . as $report |
+  [.production_projections[] | select(.source.kind == "unsigned-constant-projection")] as $items |
+  ($items | length == 8) and all(unsigned_rules[]; . as $rule |
+    [$items[] | select(.source.binding.specification.target_id == $rule.id)] |
+    (map(.source.binding.profile) | sort == ["c++23-debug","c++26-debug"])
+    and all(.[]; .source.binding as $b |
+      ($b | unsigned_binding($rule))
+      and .source.symbol_outcome == "conditional" and .source.whole_project_complete == false
+      and any($report.member_reports[$b.profile].evidence.targets[];
+        .target_id == $rule.id and .pure_source_contract == true
+        and .contract_sha256 == $b.contract_sha256 and .header_sha256 == $b.source_sha256
+        and .member.Getter.Constant == {is_bool:false,value:$rule.value})
+      and (.source.antt_receipt | kernel and .dual_kernel.axioms_none_count == 1
+        and .dual_kernel.shown_theorems == ["unsigned_return.literal_result"])
+      and (.bridge | kernel and .dual_kernel.axioms_none_count == 3
+        and .dual_kernel.shown_theorems == ["unsigned_bridge.literal_result",
+          "unsigned_bridge.restore_base","unsigned_bridge.return_address"])
+      and (.backend | .scope == "generated-constant-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 208 and .scoped_obligations.by_kind.preservation >= 208
+  and .warm_cache_hits >= 216 and .scoped_obligations.by_kind.preservation >= 216
   and http_production and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and bool_implementations and json_production and rpc_production and pointer_production
-  and argument_production and address_production and invariant_production
+  and argument_production and address_production and invariant_production and unsigned_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -1066,6 +1117,12 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.name == "seastar::net::arp::arp_hdr::size"))
+    .source.binding.backend.projection.value = 5),
+  ((.production_projections[] | select(.source.binding.name == "seastar::net::ethernet::arp_hardware_type"))
+    .source.binding.backend.projection.result = "unsigned long"),
+  ((.production_projections[] | select(.source.binding.name == "seastar::net::ethernet_address::size"))
+    .source.binding.backend.body.code = "554889e5b8060001005dc3"),
   ((.production_projections[] | select(.source.binding.profile == "c++23-debug" and
     .source.kind == "empty-function-projection")).source.binding.backend.spill_frame.saved_rbp = 0),
   ((.production_projections[] | select(.source.binding.profile == "c++26-debug" and
