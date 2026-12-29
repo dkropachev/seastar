@@ -20,8 +20,8 @@ Plan for more than 4 GiB during toolchain setup. A fresh local build inside
 the verifier produced a child peak of 9,030,804 KiB. A warm Bazel cache
 can hide that cost. The 4 GiB project limit covers the verifier and its
 waited children with the toolchain installed. The first project pass must
-still miss all 53,736 project cache entries and build twelve verified projects for 60
-conditional verdicts. Neither library actions nor scoped checks count as project hits.
+still miss all 53,736 project cache entries and verify the projects in
+[the production plan](projection-plan.jq). Neither library actions nor scoped checks count as project hits.
 
 ## Six-profile replay
 
@@ -36,6 +36,21 @@ clean and incremental bundles in separate processes against the checkout.
 It compares each breakdown with the live report and checks the sums
 across all profiles and subsystems.
 
+Read the current counts from the output of `contracts seastar verify`.
+Use the revision in that report to identify the checkout. The thresholds
+in [the CI check](check-coverage.jq) are lower bounds.
+
+```sh
+jq '{source_revision, whole_project_complete, warm_cache_hits,
+     evidence: .scoped_obligations.evidence_coverage,
+     profiles: [.gate_report.profiles[] | {profile_id, verdict_counts}]}' \
+  seastar-full-verification-report.json
+```
+
+The following measurements are from [Seastar 7083f9f](https://github.com/dkropachev/seastar/commit/7083f9fc1767914d7c0024f3e599df7b37cbf0c1)
+with [verifier df8729e](https://github.com/dkropachev/cpp-contracts/commit/df8729efcfb6173e35aeef669e58328c59af0ca4)
+and the production plan. Later revisions can change each count.
+
 | Evidence | Profile targets | Remaining work |
 | --- | ---: | --- |
 | No scoped receipt | 50,174 | Check the source and bind the result to the target. |
@@ -45,11 +60,11 @@ across all profiles and subsystems.
 | Preservation only | 0 | Bind the corresponding source proof. |
 | Source and preservation | 60 | Retain the assumptions of each conditional proof. |
 
-The 3,502 targets with scoped evidence alone give no full cache credit.
-Individual claims overlap. They include 2,316 member equations, 84 ownership
+The 3,502 targets with scoped evidence alone gave no full cache credit.
+Individual claims overlapped. They included 2,316 member equations, 84 ownership
 checks, 42 finalizer checks, 30 gate methods, 12 callback and caller safety
-checks, 18 finite decisions and 24 progress claims. CI requires at least
-984 complete source contracts. Each optimized build has linked evidence
+checks, 18 finite decisions and 24 progress claims. The run checked
+984 complete source contracts. Each optimized build had linked evidence
 for 13 HTTP methods, the WebSocket opcode and the reactor task counter.
 These results cover the selected symbols in eight test executables.
 
@@ -62,8 +77,8 @@ directory. Keep that digest independent of the cache. The verifier checks
 the live inputs before reuse. The report distinguishes
 `restored_scoped_targets` from full-proof hits.
 
-The warm pass records 60 full hits and 53,676
-misses. Both runs agree on 60 conditional verdicts. The gate still fails.
+At 7083f9f the warm pass recorded 60 full hits and 53,676 misses.
+Both runs agreed on 60 conditional verdicts. The gate failed.
 The warm pass must meet the 85% minimum configured
 in `contracts.toml`. The 25% cap on reverified targets applies to a separate
 changed-input experiment. Inspect `.gate_report.budget.checks` for measured

@@ -134,12 +134,13 @@ contracts --root . --container never seastar verify \
 
 The command above runs without a production plan. It records zero lint
 errors and matching clean and warm results, with 53,736 unproved targets.
-[The CI build](incremental-budgets.md) includes the generated headers and
-eight linked executables. It checks 60 conditional results and leaves
-53,676 profile targets unproved. The gate also reports 10,942 boundary
-verdicts outside the allowed set and a warm-cache budget failure. Inspect `.gate_report.blockers`. The command
-exits 1 with `whole_project_complete == false`. Run the matrix separately
-even when this happens.
+[The CI build at 7083f9f](incremental-budgets.md#six-profile-replay)
+included the generated headers and eight linked executables. It checked
+60 conditional results and left 53,676 profile targets unproved. The gate
+also reported 10,942 boundary verdicts outside the allowed set and a warm
+cache hit rate below the required minimum. Inspect `.gate_report.blockers`
+for the current run. Run the matrix separately even when verification
+exits 1 with `whole_project_complete == false`.
 
 ### Check the six-profile executable pilots
 
