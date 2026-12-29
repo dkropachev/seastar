@@ -11,7 +11,7 @@
      ["json-projection","httpd"], ["queue-projection","rpc"], ["dispose-projection","rpc"],
      ["features-projection","rpc"],
      ["references/const-query","httpd"], ["references/query","httpd"],
-     ["address-projections","abort_source"], ["tls-flush-projection","abort_source"],
+     ["address-projections","abort_source"], ["ipv6-projection","abort_source"], ["tls-flush-projection","abort_source"],
      (["arp_hdr", "ethernet", "ethernet_address", "ipv4_address"][]
        | ["unsigned/" + ., "abort_source"]),
      (["plug", "unplug", "complete_cancelled_request", "visit_group_end"][]
@@ -27,7 +27,7 @@
     (if ($spec | startswith("unsigned/")) or $spec == "free/scheduling" then "c++23-debug","c++26-debug"
      else "c++23-dev", "c++23-release", "c++26-dev", "c++26-release",
        (if ($spec | startswith("arguments/") or startswith("invariants/") or startswith("pointers/"))
-          or (["free/sampling","dispatchable-projection","batch-flush-projection","tls-flush-projection"] | index($spec))
+          or (["free/sampling","ipv6-projection","dispatchable-projection","batch-flush-projection","tls-flush-projection"] | index($spec))
         then "c++23-debug","c++26-debug" else empty end)
      end) as $profile |
     {

@@ -420,6 +420,11 @@ def single_read($id; $area):
 # The dynamic dispatch target is a separate caller obligation.
 def bool_rules:
   [
+    {id:"clang:57ab8557424c7001bc488a9120f8a2bfabc3892c9651dccbe78e07d2b1512c61",
+     symbol:"_ZNK7seastar13network_stack13supports_ipv6Ev",
+     name:"seastar::network_stack::supports_ipv6", code:"31c0c3", value:false,
+     guard:"on_reactor_shard", sha:"02799ea8e5d269c90ec370f23274582c9fe7e4364399a5d4c8e70b04e946d004",
+     file:"include/seastar/net/api.hh", unit:"src/net/stack.cc"},
     {id:"clang:ba90fbd542d20da5f1205d109c72e8536ae8f8b0e824a1a7382a265e7f46fda4",
      symbol:"_ZNK7seastar3tls25tls_connected_socket_impl9sink_impl17can_batch_flushesEv",
      name:"seastar::tls::tls_connected_socket_impl::sink_impl::can_batch_flushes", code:"b001c3", value:true,
@@ -997,7 +1002,7 @@ def receiver_production:
   [invariant_methods[].id,pointer_rules[].id,
     (bool_rules[] | select(has("value")).id)] as $ids |
   [.production_projections[] | select(.source.binding.backend.receiver_guard != null)] as $items |
-  ($items | length == 38)
+  ($items | length == 40)
   and all(["c++23-debug","c++26-debug"][]; . as $p |
     [$items[] | select(.source.binding.profile == $p)] |
     (map(.source.binding.specification.target_id) | sort) == ($ids | sort)
@@ -1034,7 +1039,7 @@ def production:
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 290 and .scoped_obligations.by_kind.preservation >= 290
+  and .warm_cache_hits >= 296 and .scoped_obligations.by_kind.preservation >= 296
   and http_production and interface_production and interface_references and query_references and single_read(counter_id; "core") and single_read(util_size_id; "util")
   and receiver_production
   and ((.production_projections |= map(select(.source.binding.backend.receiver_guard == null)))
@@ -1116,6 +1121,19 @@ def primary_read($class; $method; $field; $type; $op; $guard):
     and .member == {Getter:$getter} and .equation.fields == [$field]
     and .equation.clause == ("result == " + $rhs) and .caller_precondition == $guard
     and .pure_source_contract == true and .pure_projection == false);
+def waiting_task($owner;$field_type;$result;$guard;$constraints):
+  any(.[]; .name == ($owner + "::waiting_task")
+    and .member == {Getter:{Field:"_waiting_task"}}
+    and .pure_source_contract == true and .pure_projection == false
+    and .equation.fields == ["_waiting_task"] and .equation.clause == "result == self._waiting_task"
+    and .caller_precondition == $guard
+    and .primary_read.target_id == .target_id and .primary_read.block_sha256 == .contract_sha256
+    and (.primary_read | .receiver == $owner and .comparison == null
+      and .field == "_waiting_task" and .field_type == $field_type and .result_type == "seastar::task *"
+      and (.template_constraints // []) == $constraints
+      and .canonicalization.spelling == ($result + "() noexcept")
+      and (.canonicalization.usr | startswith("c:@N@seastar@") and endswith("@F@waiting_task#"))
+      and .canonicalization.libclang_sha256 == "845410055bd559e18edf124165f60ca70c9a8d5bd33563ced2f26b4d3a9a7829"));
 def primary_reads:
   map(select(.primary_read)) | . as $reads |
   all("fragmented_memory_input_stream","fragmented_memory_output_stream","slab_class",
@@ -1123,6 +1141,13 @@ def primary_reads:
       . as $class | $reads | primary_read($class;"size";"_size";"unsigned long";null;null))
   and all("internal::abortable_fifo","expiring_fifo";
       . as $class | $reads | primary_read($class;"empty";"_size";"unsigned long";"==";null))
+  and waiting_task("seastar::coroutine::parallel_for_each";"task *";"task *";"on_owner_shard(self)";[])
+  and waiting_task("seastar::internal::try_future_awaiter";"seastar::task *";"task *";"on_owner_shard(self)";[])
+  and ("seastar::coroutine::experimental::internal::" as $base |
+    waiting_task(($base + "unbuffered::generator_promise_base");"task *";"seastar::task *";null;[])
+    and waiting_task(($base + "buffered::generator_promise_base");"task *";"seastar::task *";null;[
+      {kind:"type-constraint",tokens:["bounded_container"],
+       concepts:["c:@N@seastar@N@coroutine@N@experimental@N@internal@N@buffered@CT@bounded_container"]}]))
   and primary_read("queue";"max_size";"_max";"unsigned long";null;null)
   and primary_read("basic_semaphore";"available_units";"_count";"long";null;"on_owner_shard(self)")
   and primary_read("semaphore_units";"count";"_n";"unsigned long";null;null)
@@ -1156,15 +1181,19 @@ def dispatch:
     $run.source_tu_reports[$p].evidence as $src |
     $header.pure_virtual_declarations as $h |
     $src.pure_virtual_declarations as $s |
-    ($h | dispatch_rows and length >= 145
-      and (map(select(.declaration.canonicalization)) | length >= 95)
+    ($h | dispatch_rows and length >= 158
+      and (map(select(.name | startswith("seastar::net::datagram_impl::"))) | map(.declaration.method)
+        | sort == ["get_buffers","get_dst","get_dst_port","get_src"])
+      and (map(select(.declaration.canonicalization)) | length >= 108)
       and any(.[]; .name == "seastar::file_impl::size"
         and .declaration.canonicalization.spelling == "future<uint64_t> ()"
         and .declaration.signature == "seastar::future<unsigned long> ()")
       and any(.[]; .name == "seastar::net::connected_socket_impl::get_nodelay"
         and .declaration.signature == "bool () const"))
-    and ($s | dispatch_rows and length >= 86
-      and (map(select(.declaration.canonicalization)) | length >= 65)
+    and ($s | dispatch_rows and length >= 91
+      and (map(select(.name | startswith("seastar::posix_file_impl::"))) | map(.declaration.method)
+        | sort == ["dup","read_dma","read_dma","write_dma","write_dma"])
+      and (map(select(.declaration.canonicalization)) | length >= 69)
       and any(.[]; .name == "seastar::reactor_backend::request_preemption")
       and any(.[]; .name == "seastar::tls::session_impl::close"))
     and all($h[]; .owner.file | startswith("include/"))
@@ -1220,6 +1249,7 @@ def header_contracts:
   and direct_read("seastar::rpc::server::connection::get_server";null;"result == self._info.server")
   and direct_read("seastar::coroutine::switch_to::waiting_task";null;"result == self._task")
   and direct_read("seastar::coroutine::switch_to::await_resume";"on_owner_shard(self)";"result == self._prev_sg")
+  and direct_read("seastar::network_stack::supports_ipv6";"on_reactor_shard(self)";"result == false")
   and direct_read("seastar::max_scheduling_groups";null;"result == 16")
   and direct_read("seastar::net::interface::hw_address";"on_reactor_shard(self)";"result == self._hw_address")
   and direct_write("seastar::net::ipv4_udp::set_queue_size";"_queue_size";"on_reactor_shard(self)";"size")
@@ -1302,7 +1332,7 @@ def source:
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
        and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 488 elif ($p|endswith("-dev")) then 487 else 483 end)
-            and (map(select(.pure_source_contract)) | length >= 201))
+            and (map(select(.pure_source_contract)) | length >= 206))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion and primary_reads and primary_empty_methods
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -1323,10 +1353,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 7234 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 7342 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:2442, exit:42, "member-equation":4582, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1638,"finite-decision":42})))
+       and (.by_kind | minimum({declaration:2550, exit:42, "member-equation":4582, ownership:84,
+         progress:24, "source-safety":42, "source-contract":1668,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1399,6 +1429,14 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.member_reports["c++23-dev"].evidence.targets[] | select(.primary_read.template_constraints != null))
+    .primary_read.template_constraints[0].tokens = ["other"]),
+  ((.member_reports["c++26-debug"].evidence.targets[] | select(.primary_read.canonicalization != null))
+    .primary_read.canonicalization.libclang_sha256 = "wrong"),
+  ((.production_projections[] | select(.source.binding.name == "seastar::network_stack::supports_ipv6"))
+    .source.binding.specification.guard = null),
+  ((.production_projections[] | select(.source.binding.name == "seastar::network_stack::supports_ipv6"))
+    .source.binding.backend.projection.value = true),
   ((.member_reports["c++23-dev"].evidence.targets[] | select(.complete_constructor))
     .complete_constructor.block_sha256 = "wrong"),
   ((.member_reports["c++26-debug"].evidence.targets[] | select(.name == "seastar::httpd::listener::listener" and .complete_constructor))
