@@ -30,6 +30,29 @@ Boundary registry ID: `environment/hard-realtime-deadlines-on-cooperative-reacto
   guarantee monotonic bucket accounting, arm/rearm/cancel state invariants, and
   conditional expiry only under cooperative task yields and reactor polling.
 
+### Local timeout and late completion
+
+The `with_timeout.hh` sidecar separates these normal paths.
+
+- If the input is ready at entry, the result is ready with the same
+  failure status. This path never creates a timer.
+- Otherwise `timeout_race_installed` records registration of the timer
+  and continuation. It says nothing about which one will run first.
+- At continuation entry, `timeout_timer_armed` describes the captured
+  one-shot timer. Successful cancellation forwards the original result.
+  If the timer already fired, the continuation consumes the late result
+  without attempting to complete the wrapper again.
+- The timer callback has a const call operator. Its `pr` effect names
+  the external promise bound by the reference capture `&pr = *pr`.
+  It delivers the exception produced by the factory on normal return.
+
+The predicates are source obligations. The [protocol model](../with-timeout.json)
+checks the associated scheduling and lifetime arguments separately.
+The model assumes successful setup and normal return from the exception
+factory. A local timeout gives no evidence that a remote operation committed
+or that it had no effect. Even after a timeout, the continuation can retain
+resources indefinitely when the original operation never settles.
+
 ## Scheduler Fairness, Preemption, and Cross-Shard Wakeup Premises (`dkropachev/cpp-contracts#216`)
 
 Boundary registry ID: `environment/scheduler-and-resource-starvation`.

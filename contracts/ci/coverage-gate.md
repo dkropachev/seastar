@@ -132,10 +132,12 @@ contracts --root . --container never seastar verify \
   --output build/seastar-verify --workers 4 --json
 ```
 
-The current source report has zero lint errors and agreement between the
-clean and warm runs. All 53,736 full-scope targets remain unproved. The
-gate also reports 10,942 boundary verdicts outside the allowed set and a
-warm-cache budget failure. Inspect `.gate_report.blockers`. The command
+The command above runs without a production plan. It records zero lint
+errors and matching clean and warm results, with 53,736 unproved targets.
+[The CI build](incremental-budgets.md) includes the generated headers and
+four linked executables. It checks four conditional results and leaves
+53,732 profile targets unproved. The gate also reports 10,942 boundary
+verdicts outside the allowed set and a warm-cache budget failure. Inspect `.gate_report.blockers`. The command
 exits 1 with `whole_project_complete == false`. Run the matrix separately
 even when this happens.
 

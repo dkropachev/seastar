@@ -19,7 +19,7 @@ tar --no-same-owner -xzf c-ares.tar.gz
 ) > cares.log 2>&1 || { tail -n 40 cares.log; exit 1; }
 
 for std in 23 26; do
-    for mode in Dev Release; do
+    for mode in Debug Dev Release; do
         profile="c++$std-${mode,,}"
         build="$work/$profile"
         cmake -S "$source_dir" -B "$build" -G Ninja \
@@ -28,8 +28,16 @@ for std in 23 26; do
             -DSeastar_CXX_FLAGS=-march=x86-64-v3 -DSeastar_DPDK=OFF \
             -Dc-ares_INCLUDE_DIR="$work/cares/include" \
             -Dc-ares_LIBRARY="$work/cares/lib/libcares.a"
-        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket
-        ctest --test-dir "$build" --no-tests=error --output-on-failure -R '^Seastar\.unit\.websocket$'
+        ninja -C "$build" -j"$jobs" gen/src/proto/metrics2.pb.h \
+            gen/include/seastar/http/{request_parser,response_parser,chunk_parsers}.hh
+        if [[ $mode == Debug ]]; then
+            continue
+        fi
+        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket test_unit_abort_source test_unit_futures
+        for test in websocket abort_source; do
+            ctest --test-dir "$build" --no-tests=error --output-on-failure -R "^Seastar[.]unit[.]${test}$"
+        done
+        "$build/tests/unit/futures_test" --run_test="*with_timeout*" -- -c 2
         contracts --root "$source_dir" --container never projection \
             --profile "$profile" --database "$build/compile_commands.json" \
             --image "$build/tests/unit/websocket_test" \

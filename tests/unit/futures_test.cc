@@ -1797,6 +1797,31 @@ SEASTAR_TEST_CASE(test_with_timeout_when_it_times_out) {
     });
 }
 
+SEASTAR_THREAD_TEST_CASE(test_with_timeout_already_ready_at_deadline) {
+    auto f = with_timeout(manual_clock::now(), make_ready_future<int>(42));
+    BOOST_REQUIRE(f.available());
+    BOOST_REQUIRE_EQUAL(f.get(), 42);
+}
+
+SEASTAR_THREAD_TEST_CASE(test_with_timeout_late_failure_after_local_timeout) {
+    promise<> operation;
+    bool committed = false;
+    auto pending = operation.get_future().then([&committed] {
+        committed = true;
+        throw std::runtime_error("late failure");
+    });
+    auto result = with_timeout(manual_clock::now() + 1s, std::move(pending));
+    manual_clock::advance(1s);
+    check_timed_out(std::move(result));
+    BOOST_REQUIRE(!committed);
+
+    // The timeout settles only the wrapper. The original operation can
+    // still change state and its failure must be consumed exactly once.
+    operation.set_value();
+    yield().get();
+    BOOST_REQUIRE(committed);
+}
+
 SEASTAR_THREAD_TEST_CASE(test_shared_future_get_future_after_timeout) {
     // This used to crash because shared_future checked if the list of
     // pending futures was empty to decide if it had already called

@@ -7,6 +7,22 @@ enforcement are implemented natively in Rust via `contracts-incremental` and
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
+## Toolchain setup and project memory
+
+The workflow proves the pinned Rattle standard library in its own offline
+container before it builds any project proofs. The toolchain build receives
+the checked-in module lock and the job's Bazel root. It has no access to the
+Seastar checkout, build products or proof reports. The build uses
+`--define=checked=off` and checks the library from source. Its log is
+`toolchain.log` and includes the cgroup peak when the runner exposes it.
+
+Plan for more than 4 GiB during toolchain setup. A fresh local build inside
+the verifier produced a child peak of 9,030,804 KiB. A warm Bazel cache
+can hide that cost. The 4 GiB project limit covers the verifier and its
+waited children with the toolchain installed. The first project pass must
+still miss all 53,736 project cache entries and build the four production
+verdicts. Neither library actions nor scoped checks count as project hits.
+
 ## Six-profile replay
 
 The clean and warm passes evaluate the same 53,736 profile targets. Profile
@@ -14,11 +30,13 @@ scopes vary, so the 9,069 ready blocks do not each appear six times. The
 previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
-The warm pass reuses 1,484 scoped checks. These include 404 member
-equations, 84 ownership checks, 42 finalizer checks, 30 gate methods,
-918 declaration checks and six finite decisions. The 24 progress claims
-overlap those targets. The 300 complete source contracts include 294
-member equations and six decisions under explicit assumptions.
+With the generated headers and production plan, the warm pass reuses
+2,324 scoped checks and four full conditional proofs. The scoped checks
+cover 1,130 member equations, 84 ownership checks, 42 finalizer checks,
+30 gate methods, 12 callback and caller safety checks, 1,020 declaration
+checks and six finite decisions. The 24 progress claims overlap those
+targets. Of the 814 complete source contracts, 804 come from member
+equations, six from decisions and four from the linked getter builds.
 The timer includes fresh preprocessing and dependency discovery. The
 initial AST and kernel work appears separately in `scoped_preparation_ms`.
 
@@ -28,9 +46,9 @@ directory. Keep that digest independent of the cache. The verifier checks
 the live inputs before reuse. The report distinguishes
 `restored_scoped_targets` from full-proof hits.
 
-With the CI production plan, four additional targets also have checked
-preservation evidence. The warm pass records four full hits and 53,732
-misses. Both runs agree on four conditional verdicts. The gate still fails. The warm pass must meet the 85% minimum configured
+The warm pass records four full hits and 53,732
+misses. Both runs agree on four conditional verdicts. The gate still fails.
+The warm pass must meet the 85% minimum configured
 in `contracts.toml`. The 25% cap on reverified targets applies to a separate
 changed-input experiment. Inspect `.gate_report.budget.checks` for measured
 elapsed time, memory, hit rate and limits. The overall result remains
@@ -41,7 +59,7 @@ elapsed time, memory, hit rate and limits. The overall result remains
 jq -n --arg backend /out-verify/backend --arg build /build \
   -f /source/contracts/ci/projection-plan.jq > /out-verify/plan.json
 contracts --root /source --container never seastar verify --output /out-verify \
-  --projection-plan /out-verify/plan.json --workers 4 --json
+  --cmake-build-dir /build --projection-plan /out-verify/plan.json --workers 4 --json
 ```
 
 To skip rebuilding the four Rattle projects in a later process, also pass
