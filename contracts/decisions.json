@@ -1,0 +1,9 @@
+[
+  {
+    "authority": "RFC 6455 section 5.2, base protocol opcodes without extensions",
+    "target_id": "clang:f936213a782653c8c28754befd75796c990722bc3e8cb0c03a62a2b20dac33bf",
+    "field": "opcode",
+    "bits": 4,
+    "accepted": [0, 1, 2, 8, 9, 10]
+  }
+]

@@ -140,8 +140,12 @@ jobs:
               -f source/contracts/ci/check-coverage.jq
             {
               echo '### Whole-library verification remains incomplete'
-              echo '53,736 unproved profile targets. Zero warm hits against the required 85%.'
-              echo '390 scoped checks reused, including 150 conditional getter contracts. All 12 pilot receipts replayed. Whole-program preservation remains unproved.'
+              jq -r '
+                "Unproved profile targets: \([.gate_report.profiles[].verdict_counts.unproved // 0] | add).",
+                "Warm proof hits: \(.warm_cache_hits) of \(.warm_cache_hits + .warm_cache_misses). Required rate 85%.",
+                "Scoped checks reused: \(.scoped_obligations.reused_targets). Source contracts: \(.scoped_obligations.by_kind["source-contract"])."
+              ' "$GATE_OUTPUT/full-verify/verify-summary.json"
+              jq -r '"Pilot receipts replayed: \(.replayed_receipts | length)."' "$GATE_OUTPUT/m2-matrix/matrix-summary.json"
             } >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Retain current contract CI records, including failures

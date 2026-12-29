@@ -11,8 +11,124 @@ def kernel:
 def probe_inputs:
   [.probe_sha256, .preprocessed_sha256, .dependencies_sha256]
   | all(.[]; type == "string" and test("^[0-9a-f]{64}$"));
+# Keep every reviewed equation and its full-clause coverage.
+def reviewed:
+  {
+    "clang:04629c81b65b8008196b0cfe9e77b251e0bf22ac99226f83372691c5fe8daac8": false,
+    "clang:0ad89d5910e5b64685bcffc3f9a5806dc0ed298ce66d394aff88c0153e28f7d7": false,
+    "clang:0c4e2f4f7dfed39296e58c401f5e6c7738021feb64d41af81ffbbc082577878a": true,
+    "clang:13a7c21f37bf95039ccfb7f3c9cf1a7230a34c9abd45640ebb6e0c15447e98ec": true,
+    "clang:1884ddd5c5be92f6d337a77d5044929d002e54e9fd51ab88f0e2e0ccacabe4f2": true,
+    "clang:2598d60a4bea0529f95a916097493232cb4185ebffcbf13b4a619a984fb0eff0": true,
+    "clang:2bffd85f1b1e0c85bc5013bb1cdce72bd98a9a3e0d811c9cfbf5a2b0af603e11": true,
+    "clang:2ecc670c7f098fbd2a5d7a5b836f074dfcaabc7a92a67f702cdb2c5b9e701055": false,
+    "clang:2f2fd358ebbcb1e1054048a6554b0b9afdd9268f0883a2b42387a5e8c5ab2a70": false,
+    "clang:30ecdbd9cc6404b47a5ed03d594159ace0b3bf4614962ea6feeb083f4ea2d434": false,
+    "clang:3253d3cad01a995bbd90b0a270e5bb8672c8ec0f036e457bc6870d0afe4ffc52": false,
+    "clang:33eb8eefb79ef89f9cff52ac348581ce2e0bea9a352777f1e9cd8a566a6f2bc4": true,
+    "clang:3d6dfe8fa2f1cabefd31fc7577b00a367db2d6ac046427f45a8248b1e4d78860": true,
+    "clang:494360d745cedbce1120ae1ef9e23bb24d2e507fa8d14ddc1c3a492e35e97f95": true,
+    "clang:4e14717c8f0cc634f47f84d1860081d50fb1790bb8e70d9f0cf958c6f31b8875": true,
+    "clang:573ac238d681df3b2bbbac82aedfb95dc908561ff5162e81a2c3082f834fd032": true,
+    "clang:592bb2774583f22e6f948f7fd48dc5218b25659ef985973c44c3d789dcabad28": true,
+    "clang:61ff9801365966d9297cced3e7108f65656f514e0a120ef631d378e07edf9f14": true,
+    "clang:6b9fd1efe4b37c2cef3d1bef8108560b07a4ba5710c77394e36d43a28dd0cb44": true,
+    "clang:6cf21ebec94f4b2ed5e080679bcd184b5ce43312072f8bbe96db87d61b7eb7cf": true,
+    "clang:6eb74a11856e133a19487e8f7daff78f9e8c0c951587726b742d0a73f0418fdd": false,
+    "clang:717093e3b5fbc1ad558f3fd3ebe07877794a815bb2394f424153af7be354608f": true,
+    "clang:7236b724700f136e5702280bc5e5522f56e520065c6c839517d67c22464991c1": false,
+    "clang:8cbfe7eee33e5fc0746383d8b28759e5ab42f98a375b569ddc22d4a906068a17": true,
+    "clang:8cccba8cf009342cb048d356f2c1fb697fc35e5ef4f8099248851018bea4b084": true,
+    "clang:8f71e778164fdafc298e82dfdafc8c67c42d34c041cadbcf8c26e4bbe6ea98d9": true,
+    "clang:90b1fbad00ab2d9f546cbe4e1cf283d0cd77f782e81250257b57ac4f0cb5c200": false,
+    "clang:9520735b1ff5bdbd37e723cf6c92d20506f6cc088c80d5bbb75e13710fa9fc32": true,
+    "clang:9b102ca3d9e6da8a4274fcadd00da2d352bc3fa6a0d6e6c04d5c52042b9b3465": true,
+    "clang:b3f7f6b34a16a5c23d77606f1c8cef2f8f6c00f7fd8ab9c412eb127211833795": true,
+    "clang:c29cdd726b308d32ee3baca2c067c4a3a8b121306c274797347359f499bab87f": true,
+    "clang:c658989b1b63bafe339bec840b1f0bce4fe3b8db1e560d6f3028320ac483bb07": true,
+    "clang:c9a5d9bf72af65848465213b8a34c7c18fad7ed88f34df80d1b4793caa354458": false,
+    "clang:d25989d1cb964b2f06280528d42865f6a6a69fbd89583a184eca060a818c88e9": false,
+    "clang:e2b5a58073b02bbfc49eee755042c74848bbc82aad2de66824b1c6f78014140e": true,
+    "clang:f8cd77c31845afc7b9e48f9fb4cbae0cf54d918d8728c4ecb1bc5c97ad4ae950": false,
+    "clang:fd1b5c380675dacaed246a2b1d354fef04381a4b18675c1d483f2f8da9bbdeb9": true
+  };
+def minimum($floor):
+  . as $actual | all($floor | to_entries[]; ($actual[.key] | type) == "number" and $actual[.key] >= .value);
+def decision_id: "clang:f936213a782653c8c28754befd75796c990722bc3e8cb0c03a62a2b20dac33bf";
+def decisions:
+  keys == profiles and all(to_entries[];
+    .key as $profile | .value |
+    .profile == $profile and .whole_project_complete == false
+    and .rules_sha256 == "4e300d26d04084a790f4b5ab3315149ed69a230864d54483596667ef0ce1d6f1"
+    and (.checks[decision_id] |
+      .binding.profile == $profile and .binding.target_id == decision_id
+      and (.binding.probe_inputs | probe_inputs)
+      and .status == "conditional" and .executable_outcome == "unproved"
+      and .check.rule.target_id == decision_id and .check.rule.bits == 4
+      and .check.rule.field == "opcode" and .check.rule.accepted == [0,1,2,8,9,10]
+      and .check.cases == 16 and .check.counterexamples == []
+      and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 64
+        and (.dual_kernel.shown_theorems | unique | length == 64))));
+def count: type == "number" and . >= 0 and . == floor;
+def verdicts($total):
+  (keys - ["conditional","proved","unproved"]) == []
+  and all(.[]; count) and (add == $total);
+def size:
+  if endswith("-debug") then 8852 elif endswith("-dev") then 9010 else 9006 end;
+def coverage:
+  .subsystem_coverage as $coverage |
+  ($coverage | keys == profiles and all(.[];
+    keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
+    and (map_values(.scoped_checks["member-equation"]) |
+         minimum({core:2,coroutine:1,http:2,json:1,net:6,rpc:8,util:9,websocket:8}))
+    and (map_values(.scoped_checks["source-contract"]) |
+         minimum({http:2,net:3,rpc:5,util:8,websocket:8}))
+    and .websocket.scoped_checks["finite-decision"] >= 1
+    and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
+    and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
+  and (.gate_report.profiles | map(.profile_id) | sort == profiles)
+  and all(.gate_report.profiles[];
+    . as $cell | $coverage[.profile_id] as $parts |
+    .status == "checked" and .unobserved_source_files == [] and .missing_live_targets == 0
+    and .pending_targets == 0 and .live_expected_targets == .ready_targets
+    and .ready_targets == (.profile_id | size)
+    and (.verdict_counts | verdicts($cell.ready_targets))
+    and .checked_targets == .ready_targets - (.verdict_counts.unproved // 0)
+    and all("unproved","conditional","proved"; . as $v |
+      ($cell.verdict_counts[$v] // 0) == ([$parts[].verdict_counts[$v] // 0] | add)));
+def reuse:
+  .warm_cache_hits as $hits | ($hits / 53736) as $rate |
+  .clean_cache_misses == 53736 and ($hits | count)
+  and $hits <= ([.gate_report.profiles[].checked_targets] | add)
+  and .warm_cache_misses == 53736 - $hits
+  and (.gate_report.budget |
+    .thresholds.min_warm_cache_hit_rate == 0.85 and .thresholds.max_warm_elapsed_ms == 60000
+    and .thresholds.max_peak_memory_kib == 4194304 and .thresholds.max_cold_elapsed_ms == 600000
+    and .summary.warm_cache_hit_rate == $rate and .passed == ($rate >= 0.85)
+    and ([.checks[] | [.phase,.metric,.limit]] == [
+      ["cold","elapsed_ms","600000.000"],["cold","peak_memory_kib","4194304"],
+      ["cold","baseline_exercised","misses>=1,hits==0"],
+      ["warm","elapsed_ms","60000.000"],["warm","peak_memory_kib","4194304"],
+      ["warm","cache_hit_rate","0.850000"]])
+    and all(.checks[]; if .metric == "cache_hit_rate" then
+        .passed == ($rate >= 0.85) and (((.observed | tonumber) - $rate) | fabs) <= 0.00000051
+      elif .metric == "baseline_exercised" then .passed == true and .observed == "misses=53736,hits=0"
+      else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
+def blockers:
+  . as $gate |
+  (.boundary_audit | .entry_count == 27 and .violation_count == (.violations | length)
+    and .violation_count <= 10942 and .passed == (.violation_count == 0)
+    and all(.violations[]; .code == "disallowed_verdict" and (.message | contains("has verdict \"unproved\""))))
+  and ([.blockers[] | select(.code == "proof-not-passing")] |
+    (map([.profile_id,.target_id]) | unique | length) == length
+    and ((group_by(.profile_id) | map({key: .[0].profile_id, value:length}) | from_entries) as $missing |
+    all($gate.profiles[]; ($missing[.profile_id] // 0) == (.verdict_counts.unproved // 0))))
+  and (.blockers | group_by(.code) | map({key: .[0].code, value:length}) | from_entries
+    == ({"boundary/disallowed_verdict":$gate.boundary_audit.violation_count,
+         "proof-not-passing":([$gate.profiles[].verdict_counts.unproved // 0] | add),
+         "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
 def source:
-  common and .schema_version == 5 and .kind == "seastar-full-verification-report"
+  common and .schema_version == 6 and .kind == "seastar-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
   and .overall_verdict == "unproved" and .whole_project_complete == false
   and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0
@@ -32,50 +148,35 @@ def source:
   and (.member_reports | keys == profiles and all(to_entries[];
        .key == .value.evidence.profile and .value.status == "conditional"
        and (.value.evidence.probe_inputs | probe_inputs)
-       and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == 37)
+       and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.value.evidence.targets | (map(.target_id) | unique | length == 37)
-            and (map(select(.pure_projection == true)) | length == 25
+       and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
+            and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
+                 all(reviewed | to_entries[]; .key as $id | ($seen | has($id)) and (.value == false or $seen[.key] == true)))
+            and (map(select(.pure_projection == true)) | length >= 25
                  and all(.[]; (.member.Getter.Field | type) == "string"
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
-            and (map(.member.Cleanup.callee // empty) | sort == ["clear","close"])
+            and (map(.member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
        )))
-  and (.scoped_obligations == {
-       checked_targets:390, reused_targets:390, missing_targets:53346,
-       by_kind:{declaration:12, exit:42, "member-equation":222, ownership:84,
-         progress:24, "source-safety":30, "source-contract":150}})
+  and (.decision_reports | decisions)
+  and ([.subsystem_coverage[][].scoped_checks | to_entries[]] |
+       group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
+      == .scoped_obligations.by_kind
+  and (.scoped_obligations |
+       (.checked_targets | count and . >= 396 and . <= 53736) and .checked_targets == .reused_targets
+       and .missing_targets == 53736 - .checked_targets
+       and (.by_kind | minimum({declaration:12, exit:42, "member-equation":222, ownership:84,
+         progress:24, "source-safety":30, "source-contract":156,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
        and .value.positive_inputs.probe_sha256 != .value.negative_inputs.probe_sha256
        and .value.deleted_call == "rejected" and .value.executable_outcome == "unproved"))
-  and (.subsystem_coverage | keys == profiles and all(.[];
-       keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
-       and (map_values(.scoped_checks["member-equation"]) ==
-            {core:2,coroutine:1,http:2,json:1,net:6,rpc:8,util:9,websocket:8})
-       and (map_values(.scoped_checks["source-contract"] // 0) ==
-            {core:0,coroutine:0,http:2,json:0,net:3,rpc:5,util:8,websocket:7})
-       and .core.gate_method_checks == 5 and .coroutine.deleted_call_checks == 1
-       and all(.[]; .targets > 0 and .verdict_counts == {unproved: .targets})))
-  and (.subsystem_coverage as $coverage | all(.gate_report.profiles[];
-       .ready_targets == ([$coverage[.profile_id][].targets] | add)))
-  and .clean_cache_misses == 53736 and .warm_cache_hits == 0 and .warm_cache_misses == 53736
+  and coverage and reuse
   and .equivalence.equivalent == true and .equivalence.mismatches == []
   and (.gate_report | .exit_code == 1 and .status == "failed"
        and .overall_verdict == "unproved" and .whole_project_complete == false
-       and .unexamined_profiles == [] and (.profiles | map(.profile_id) | sort == profiles)
-       and all(.profiles[]; .unobserved_source_files == [] and .missing_live_targets == 0
-           and .pending_targets == 0 and .checked_targets == 0
-           and .live_expected_targets == .ready_targets and .verdict_counts == {unproved: .ready_targets})
-       and ([.profiles[].ready_targets] | add == 53736)
-       and .boundary_audit.entry_count == 27 and .boundary_audit.violation_count == 10942
-       and all(.boundary_audit.violations[]; .code == "disallowed_verdict"
-           and (.message | contains("has verdict \"unproved\"")))
-       and .budget.passed == false and .budget.summary.warm_cache_hit_rate == 0
-       and ([.budget.checks[] | select(.passed != true) | [.phase,.metric,.limit]]
-            == [["warm","cache_hit_rate","0.850000"]])
-       and (.blockers | group_by(.code) | map({key: .[0].code, value: length}) | from_entries
-            == {"boundary/disallowed_verdict":10942,"proof-not-passing":53736,"budget-violation":1}));
+       and .unexamined_profiles == [] and blockers);
 def alignment:
   . as $cell | .align_return_bits |
   .return_bits == "conditional" and .executable_outcome == "unproved"
@@ -115,6 +216,15 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  del(.decision_reports["c++26-dev"]),
+  (.decision_reports["c++23-dev"].checks[decision_id].check.rule.accepted |= .[:-1]),
+  (.decision_reports["c++23-debug"].checks[decision_id].check.counterexamples = [{input:10}]),
+  (.decision_reports["c++26-debug"].checks[decision_id].antt_receipt.dual_kernel.terminal_passed = false),
+  (.gate_report.profiles[1].checked_targets += 1),
+  (.gate_report.budget.thresholds.min_warm_cache_hit_rate = 0),
+  (.warm_cache_hits += 1),
+  (.subsystem_coverage["c++26-debug"].net.verdict_counts.violated = 1),
+  (.member_reports["c++23-dev"].evidence.targets[1].target_id = "unknown"),
   del(.gate_method_reports["c++23-debug"].evidence.probe_inputs),
   (.member_reports["c++23-dev"].evidence.probe_inputs.dependencies_sha256 = "missing"),
   del(.deleted_overload_checks["c++26-debug"].negative_inputs),
@@ -129,8 +239,23 @@ def altered_matrix:
   (.replayed_receipts[4] = "bad"),
   (.matrix_report.incremental_semantic_digest = "bad"),
   del(.pilot_runs[].gate_observation);
+# Exercise the accounting on an in-memory copy. Remove one matching
+# unproved blocker and move that single target to conditional in both
+# summaries. The actual verifier exit codes and reports remain unchanged.
+def improvement:
+  first(.gate_report.profiles[] | select(.verdict_counts.unproved > 0)) as $cell |
+  $cell.profile_id as $p |
+  first(.subsystem_coverage[$p] | to_entries[] | select(.value.verdict_counts.unproved > 0) | .key) as $s |
+  first(.gate_report.blockers | to_entries[] |
+    select(.value.profile_id == $p and .value.code == "proof-not-passing") | .key) as $index |
+  del(.gate_report.blockers[$index]) |
+  (.gate_report.profiles[] | select(.profile_id == $p)).checked_targets += 1 |
+  ((.gate_report.profiles[] | select(.profile_id == $p)), .subsystem_coverage[$p][$s]) |=
+    (.verdict_counts.unproved -= 1 | .verdict_counts.conditional += 1);
 if ($verify | length != 1) or ($verify[0] | source | not) then error("unexpected source coverage report")
 elif ($matrix | length != 1) or ($matrix[0] | matrix | not) then error("unexpected executable matrix")
+elif ($verify[0] | any(.gate_report.profiles[]; .verdict_counts.unproved > 1)) and
+     ([$verify[0] | improvement | source] != [true]) then error("rejected consistent progress")
 elif any($verify[0] | altered_source; source) then error("accepted altered source evidence")
 elif any($matrix[0] | altered_matrix; matrix) then error("accepted altered executable evidence")
 else true end
