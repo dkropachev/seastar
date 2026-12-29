@@ -10,6 +10,8 @@
      ["features-projection","rpc"],
      ["references/const-query","httpd"], ["references/query","httpd"],
      ["address-projections","abort_source"], ["tls-flush-projection","abort_source"],
+     (["plug", "unplug", "complete_cancelled_request", "visit_group_end"][]
+       | ["invariants/" + ., "abort_source"]),
      (["empty_destroy", "empty_move", "task_histogram_add_task", "trivial_direct_destroy"][]
        | ["arguments/" + ., "abort_source"]),
      ([

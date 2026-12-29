@@ -1,0 +1,10 @@
+{
+  "target_id": "clang:71778dc65e6199452dddad6bfe6cea1e84c05a62ec3a34aae88b08b8c9cb2912",
+  "preserves": [
+    "_current_name"
+  ],
+  "entry_conditions": [
+    "program_options_visitor_valid(self)",
+    "boost_program_options_ffi_219()"
+  ]
+}
