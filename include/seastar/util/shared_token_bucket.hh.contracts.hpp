@@ -392,6 +392,7 @@ void contract_797c75c0a7890f92cdaa(type_64dbce1868f98ae7& self, type_e632b7095b0
 //@ antt token_bucket_initialized(self) -> bool
 //@ requires true
 //@ ensures token_bucket_initialized(self)
+//@ ensures self._bucket == bucket
 //@ throws false
 //@ modifies self
 //@ modifies bucket
@@ -653,6 +654,7 @@ void contract_f0e8fd2aab4e8d2f15b2(type_99c643e5042ae7d2& self, type_e632b7095b0
 //@ antt token_bucket_initialized(self) -> bool
 //@ requires true
 //@ ensures token_bucket_initialized(self)
+//@ ensures self._publisher == publisher
 //@ throws false
 //@ modifies self
 //@ modifies publisher

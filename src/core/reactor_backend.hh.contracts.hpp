@@ -540,6 +540,8 @@ bool contract_b925ac38ab1669c7ae8f(const type_bce5463dbe7a26ef& self) noexcept;
 //@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
 //@ ensures backend_io_ring_initialized(self)
+//@ ensures self._blocking_io == blocking_io
+//@ ensures self._aio_fdatasync == aio_fdatasync
 //@ throws true
 //@ modifies self
 void contract_bb3dd45301c8b412d971(type_bce5463dbe7a26ef& self, type_97dfcb35093a0515 blocking_io, type_ccd0e987858fab94 aio_fdatasync);

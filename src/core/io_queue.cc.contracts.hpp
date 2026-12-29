@@ -932,6 +932,7 @@ type_823d8a5e633d1df6 contract_5219dfe359c4a7ed1f51(const type_09e3e7199dca4daf&
 //@ status ready
 //@ requires true
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self.out == t
 //@ throws false
 //@ modifies self
 //@ modifies t
@@ -1003,6 +1004,10 @@ type_d3a94a0b2ce89bf0 contract_550d9ec1fd1c3cb73512(type_54b34762911e343c& self,
 //@ antt storage_fault_boundary_218() -> bool
 //@ requires storage_fault_boundary_218()
 //@ ensures io_queue_budget_valid(self)
+//@ ensures self._ioq == ioq
+//@ ensures self._pclass == pc
+//@ ensures self._stream == stream
+//@ ensures self._fq_capacity == cap
 //@ throws true
 //@ modifies self
 //@ modifies ioq

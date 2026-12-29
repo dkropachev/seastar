@@ -535,6 +535,7 @@ type_929260ad9b9ea9fe contract_bb852e87811f735c2509(const type_b4a1769c314a6b38&
 //@ antt loop_frame_initialized(self) -> bool
 //@ requires callback_contract_217(func_)
 //@ ensures loop_frame_initialized(self)
+//@ ensures self.max_concurrent == max_concurrent_
 //@ throws true
 //@ modifies self
 //@ modifies func_
