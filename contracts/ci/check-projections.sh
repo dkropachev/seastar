@@ -6,7 +6,7 @@ work=$(realpath "$2")
 output=$(realpath "$3")
 jobs=${JOBS:-4}
 cd "$work"
-mkdir -p "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline" "$output/branches" "$output/choices"
+mkdir -p "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline" "$output/branches" "$output/choices" "$output/guards"
 
 # Use the release in cooking_recipe.cmake. The system version in the
 # current toolchain image is outside the project's accepted range.
@@ -104,5 +104,15 @@ for std in 23 26; do
         jq -e --slurpfile rule "$source_dir/contracts/stream-choice.json" \
             --slurpfile server "$output/branches/$profile-server.json" \
             -f "$source_dir/contracts/ci/check-stream-choice.jq" "$output/choices/$profile.json"
+        for side in client server; do
+            contracts --root "$source_dir" --container never projection \
+                --profile "$profile" --database "$build/compile_commands.json" \
+                --image "$build/tests/unit/rpc_test" \
+                --spec "$source_dir/contracts/stream-$side-guard.json" \
+                > "$output/guards/$profile-$side.json"
+            jq -e --arg side "$side" --slurpfile rule "$source_dir/contracts/stream-$side-guard.json" \
+                --slurpfile branch "$output/branches/$profile-$side.json" \
+                -f "$source_dir/contracts/ci/check-stream-guard.jq" "$output/guards/$profile-$side.json"
+        done
     done
 done
