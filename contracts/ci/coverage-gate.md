@@ -148,5 +148,7 @@ contracts --root . --container never seastar matrix \
 
 The matrix exits 1 with `overall_verdict == "incomplete"`. Inspect each
 alignment cell's `align_return_bits` field for its conditional arithmetic
-claim and assumptions. The pilot checks leave the whole executable
-unproved. A complete verdict also requires independent incremental replay.
+claim and assumptions. Each `gate_observation` covers the returned fields
+and the final gate count and flag. The second pass must check all 12
+receipts against the live inputs and match the clean matrix digest.
+The pilot checks leave the whole executable unproved.
