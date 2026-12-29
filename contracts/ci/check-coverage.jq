@@ -80,9 +80,9 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:3,coroutine:1,http:3,json:1,net:18,rpc:12,util:9,websocket:8}))
+         minimum({core:55,coroutine:1,http:10,json:1,net:28,rpc:19,util:10,websocket:8}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({http:2,json:1,net:15,rpc:9,util:9,websocket:8}))
+         minimum({core:52,http:9,json:1,net:25,rpc:13,util:9,websocket:8}))
     and .websocket.scoped_checks["finite-decision"] >= 1
     and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
     and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
@@ -209,12 +209,12 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 68 else 67 end)
-            and (map(select(.pure_source_contract)) | length >= 49))
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 135 else 134 end)
+            and (map(select(.pure_source_contract)) | length >= 116))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and (map({key:.target_id,value:.pure_projection}) | from_entries as $seen |
                  all(reviewed | to_entries[]; .key as $id | ($seen | has($id)) and (.value == false or $seen[.key] == true)))
-            and (map(select(.pure_projection == true)) | length >= 25
+            and (map(select(.pure_projection == true)) | length >= 57
                  and all(.[]; (.member.Getter.Field | type) == "string"
                      and .equation.clause == ("result == self." + .member.Getter.Field)))
             and (map(.member.Cleanup.callee // empty) | sort | contains(["clear","close"]))
@@ -228,10 +228,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 1488 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 1886 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:918, exit:42, "member-equation":404, ownership:84,
-         progress:24, "source-safety":30, "source-contract":304,"finite-decision":6})))
+       and (.by_kind | minimum({declaration:918, exit:42, "member-equation":806, ownership:84,
+         progress:24, "source-safety":30, "source-contract":702,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
