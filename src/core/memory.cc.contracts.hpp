@@ -2771,13 +2771,11 @@ type_1ccd4ff48d738a8a contract_837614618c105d82bb30(type_1ccd4ff48d738a8a total_
 //@ target seastar::memory::internal::global_setup(unsigned int)
 //@ bind {"canonical_signature": "void (unsigned int)", "id": "clang:88ac06a664295b72e211405c5926c028ade04604a2fcbd49505fd77dcae2b46b", "owner": {"column": 11, "file": "src/core/memory.cc", "line": 2895, "offset": 95975}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt default_allocator_global_setup_noop(nr_shards) -> bool
 //@ requires true
-//@ ensures default_allocator_global_setup_noop(nr_shards)
+//@ ensures nr_shards == old(nr_shards)
 //@ throws false
 //@ modifies nothing
 void contract_88ac06a664295b72e211(unsigned int nr_shards);
-
 //@ target seastar::memory::set_large_allocation_warning_threshold(unsigned long)
 //@ bind {"canonical_signature": "void (unsigned long)", "id": "clang:9303491dc808bd5ae6a7b7c8eae0de1d2a146685631088c05867214f2862d1a5", "owner": {"column": 6, "file": "src/core/memory.cc", "line": 2858, "offset": 94928}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "aae95b8fc537a3f4f2e360c44672525e792f82c9596489701b9bfb2a5b1f7693", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}, "c++26-debug": {"dependency_fingerprint": "e773cd14a81db348e71411d9815dd19884780053425e4c2e198267846cdb3523", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "afc4753eb5cfb8101b5d7bf7b7c6f44c55b6dc64e544290befa4f524668c0b86"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready

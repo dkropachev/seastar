@@ -222,11 +222,10 @@ void contract_1d27c7c9d86c4264f6fa(type_bce5463dbe7a26ef& self, type_369384e4fb2
 //@ antt backend_io_ring_invariant(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures backend_io_ring_invariant(self)
+//@ ensures self == old(self)
 //@ throws false
-//@ modifies self
-//@ modifies arg0
+//@ modifies nothing
 void contract_23330ce43e332d33ca17(type_bce5463dbe7a26ef& self, type_705a4c6dc978a2ec arg0) noexcept;
-
 //@ target seastar::reactor_backend::aio_thread_pool() noexcept
 //@ bind {"canonical_signature": "seastar::thread_pool *() noexcept", "id": "clang:27c7d429308fdb1923c75e5a2803471c2505092e8682534ffa9bd0724176bd2a", "owner": {"column": 26, "file": "src/core/reactor_backend.hh", "line": 276, "offset": 10398}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "af7d016954259d941099823e6e1e4c14a3e5178d1f46f55f4487798e42070228", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "f9c898a36bd3f311ee756c7375220b3dde178f05aae246bde9023a466528c644"}, "c++23-dev": {"dependency_fingerprint": "4c3f2120d9ecb00557f4e9e154bfca1a5e94126b80dd52b14e29adc2335cdba9", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "f9c898a36bd3f311ee756c7375220b3dde178f05aae246bde9023a466528c644"}, "c++23-release": {"dependency_fingerprint": "a9f32763104a5a7b9ed40a78813d289e77c464b5e0dc1f393de56eb21b588008", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "f9c898a36bd3f311ee756c7375220b3dde178f05aae246bde9023a466528c644"}, "c++26-debug": {"dependency_fingerprint": "f93790316d9dd8896a387706c34c96682104cd8555118d60e170195669b05dbe", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "f9c898a36bd3f311ee756c7375220b3dde178f05aae246bde9023a466528c644"}, "c++26-dev": {"dependency_fingerprint": "8cb4c8b5d128cd8015f5fd884e2ba0ac88c183ca74fc436ea446245dfedaa14c", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "f9c898a36bd3f311ee756c7375220b3dde178f05aae246bde9023a466528c644"}, "c++26-release": {"dependency_fingerprint": "46f6760042913dc28bd085977692aa0b5e6b6d1b8a9d978fd5c474063e278b7f", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "f9c898a36bd3f311ee756c7375220b3dde178f05aae246bde9023a466528c644"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
