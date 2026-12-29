@@ -14,13 +14,19 @@ scopes vary, so the 9,069 ready blocks do not each appear six times. The
 previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
-The warm pass reuses all 396 scoped checks. These include 222 member
-equations, 84 ownership checks, 42 finalizer checks, 30 gate methods and
-12 declaration checks plus six finite decisions. The 24 progress claims overlap these targets.
-Of the 222 equations, 150 cover all source clauses under explicit premises.
-The six decisions also cover the source clauses of the opcode predicate.
-The warm timer includes preprocessing and dependency discovery for all
-30 probes. Initial AST extraction and kernel runs precede both passes.
+The warm pass reuses 1,484 scoped checks. These include 404 member
+equations, 84 ownership checks, 42 finalizer checks, 30 gate methods,
+918 declaration checks and six finite decisions. The 24 progress claims
+overlap those targets. The 300 complete source contracts include 294
+member equations and six decisions under explicit assumptions.
+The timer includes fresh preprocessing and dependency discovery. The
+initial AST and kernel work appears separately in `scoped_preparation_ms`.
+
+A separate verifier process can pass `--reuse-scoped-sha256` with the
+`scoped_snapshot_sha256` retained from a trusted run using the same output
+directory. Keep that digest independent of the cache. The verifier checks
+the live inputs before reuse. The report distinguishes
+`restored_scoped_targets` from full-proof hits.
 
 Both passes currently report 53,736 full-contract misses and zero hits. Their verdicts
 agree, but the gate fails. The warm pass must meet the 85% minimum configured

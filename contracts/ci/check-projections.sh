@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Run inside the pinned build image with the checkout mounted read-only.
+set -euo pipefail
+source_dir=$(realpath "$1")
+work=$(realpath "$2")
+output=$(realpath "$3")
+jobs=${JOBS:-4}
+cd "$work"
+
+# Use the release in cooking_recipe.cmake. The system version in the
+# current toolchain image is outside the project's accepted range.
+echo '5f02cc809aac3f6cc5edc1fac6c4423fd5616d7406ce47b904c24adf0ff2cd0f  c-ares.tar.gz' | sha256sum -c -
+tar --no-same-owner -xzf c-ares.tar.gz
+(
+    cd c-ares-1.32.3 || exit 1
+    ./configure --prefix="$work/cares" --disable-shared --enable-static || exit 1
+    make -j"$jobs" || exit 1
+    make install
+) > cares.log 2>&1 || { tail -n 40 cares.log; exit 1; }
+
+for std in 23 26; do
+    for mode in Dev Release; do
+        profile="c++$std-${mode,,}"
+        build="$work/$profile"
+        cmake -S "$source_dir" -B "$build" -G Ninja \
+            -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_STANDARD="$std" \
+            -DCMAKE_BUILD_TYPE="$mode" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DSeastar_CXX_FLAGS=-march=x86-64-v3 -DSeastar_DPDK=OFF \
+            -Dc-ares_INCLUDE_DIR="$work/cares/include" \
+            -Dc-ares_LIBRARY="$work/cares/lib/libcares.a"
+        cmake --build "$build" --parallel "$jobs" --target test_unit_websocket
+        ctest --test-dir "$build" --no-tests=error --output-on-failure -R '^Seastar\.unit\.websocket$'
+        contracts --root "$source_dir" --container never projection \
+            --profile "$profile" --database "$build/compile_commands.json" \
+            --image "$build/tests/unit/websocket_test" \
+            --spec "$source_dir/contracts/opcode-projection.json" \
+            > "$output/$profile.json"
+    done
+done
