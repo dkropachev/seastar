@@ -18,9 +18,9 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
   - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
-    Its 53,736 profile targets remain unproved. The two replay bundles agree.
-    Warm proof reuse is zero, below the configured 85% minimum. The report
-    records 1,484 scoped results, including ownership, cleanup, declaration
+    With the production plan, four of 53,736 profile targets have conditional
+    verdicts. Both bundles agree. Four warm hits remain below the 85% minimum. The report
+    records 1,488 targets with evidence, including ownership, cleanup, declaration
     and member checks. For the opcode predicate, `contracts/decisions.json`
     specifies the accepted inputs independently. Each profile checks the
     method body, precondition and both result choices for every four-bit
@@ -41,6 +41,11 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     `contracts/opcode-projection.json`. The method reads the four-bit
     opcode when a header exists and returns 255 otherwise. The four
     conditional results apply to these images under the recorded premises.
+    The workflow fetches locked Bazel dependencies with a separate container
+    that sees only a lockfile and download cache. The proof runs offline.
+    The verifier repeats the linked checks, proves both branches against the
+    generated function and verifies the Rattle build. CI compares the C++
+    bindings from both runs and keeps each checked project with the reports.
   - `contracts seastar matrix` runs 12 pilots. Each alignment build includes
     a conditional return-value proof for two unsigned 64-bit functions.
     Both symbol bodies must match the reviewed object bytes in the linked

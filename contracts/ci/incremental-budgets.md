@@ -28,16 +28,27 @@ directory. Keep that digest independent of the cache. The verifier checks
 the live inputs before reuse. The report distinguishes
 `restored_scoped_targets` from full-proof hits.
 
-Both passes currently report 53,736 full-contract misses and zero hits. Their verdicts
-agree, but the gate fails. The warm pass must meet the 85% minimum configured
+With the CI production plan, four additional targets also have checked
+preservation evidence. The warm pass records four full hits and 53,732
+misses. Both runs agree on four conditional verdicts. The gate still fails. The warm pass must meet the 85% minimum configured
 in `contracts.toml`. The 25% cap on reverified targets applies to a separate
 changed-input experiment. Inspect `.gate_report.budget.checks` for measured
 elapsed time, memory, hit rate and limits. The overall result remains
 `unproved` and the command exits 1.
 
 ```sh
-contracts --root . seastar verify --output build/seastar-verify --workers 4 --json
+# Use the same container paths as the CMake builds and a primed Bazel root.
+jq -n --arg backend /out-verify/backend --arg build /build \
+  -f /source/contracts/ci/projection-plan.jq > /out-verify/plan.json
+contracts --root /source --container never seastar verify --output /out-verify \
+  --projection-plan /out-verify/plan.json --workers 4 --json
 ```
+
+To skip rebuilding the four Rattle projects in a later process, also pass
+`--reuse-projections-sha256` with the independently retained
+`projection_snapshot_sha256`. Keep the build paths, tools and artifacts
+unchanged. A changed plan, file or digest fails verification. Without a
+plan, the source checks alone still yield zero full hits.
 
 ---
 

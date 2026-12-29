@@ -97,7 +97,7 @@ def coverage:
     and all("unproved","conditional","proved"; . as $v |
       ($cell.verdict_counts[$v] // 0) == ([$parts[].verdict_counts[$v] // 0] | add)));
 def reuse:
-  .warm_cache_hits as $hits | ($hits / 53736) as $rate |
+  .warm_cache_hits as $hits | (($hits / 53736 * 1000000 | round) / 1000000) as $rate |
   .clean_cache_misses == 53736 and ($hits | count)
   and $hits <= ([.gate_report.profiles[].checked_targets] | add)
   and .warm_cache_misses == 53736 - $hits
@@ -111,7 +111,7 @@ def reuse:
       ["warm","elapsed_ms","60000.000"],["warm","peak_memory_kib","4194304"],
       ["warm","cache_hit_rate","0.850000"]])
     and all(.checks[]; if .metric == "cache_hit_rate" then
-        .passed == ($rate >= 0.85) and (((.observed | tonumber) - $rate) | fabs) <= 0.00000051
+        .passed == ($rate >= 0.85) and (.observed | tonumber) == $rate
       elif .metric == "baseline_exercised" then .passed == true and .observed == "misses=53736,hits=0"
       else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
 def blockers:
@@ -155,6 +155,37 @@ def getters:
             callbacks:["__ubsan_handle_type_mismatch_v1","__asan_report_load_n"]}
         and (.flags | contains(["-fsanitize=address","-fsanitize=undefined","-fsanitize=vptr"]))
       else (.linked_image.locations | length == 7) end)));
+def sha: type == "string" and test("^[0-9a-f]{64}$");
+def production:
+  . as $run |
+  (.projection_snapshot_sha256 | sha)
+  and (.projection_preparation_ms | count)
+  and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
+  and .warm_cache_hits >= 4 and .scoped_obligations.by_kind.preservation >= 4
+  and (.production_projections | map(select(.source.binding.specification.target_id ==
+      "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
+    (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
+    and all(.[];
+      .source.binding.profile as $p |
+      .source.symbol_outcome == "conditional"
+      and .source.binding.specification.absent == 255 and .source.binding.specification.width == 4
+      and .source.binding.backend.access == {size:80,offset:24,shift:4,mask:15,absent:255}
+      and (.source.binding.preprocessed_sha256 | sha)
+      and (.source.binding.backend.layout_sha256 | sha)
+      and (.source.binding.backend.linked_image.sha256 | sha)
+      and (.source.antt_receipt | kernel and .dual_kernel.shown_theorems == ["nullable.read"])
+      and (.bridge | kernel and .dual_kernel.axioms_none_count == 2
+          and .dual_kernel.shown_theorems == ["projection_bridge.branch_0","projection_bridge.branch_1"])
+      and (.assumptions | length > 0)
+      and (.backend | .scope == "generated-nullable-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))
+      and ($run.subsystem_coverage[$p].websocket |
+           .verdict_counts.conditional >= 1 and .scoped_checks.preservation >= 1)
+      and (.source.binding.specification.target_id as $id |
+           all($run.gate_report.blockers[]; .profile_id != $p or .target_id != $id))));
 def source:
   common and .schema_version == 7 and .kind == "seastar-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
@@ -190,16 +221,17 @@ def source:
        )))
   and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
-  and (.restored_scoped_targets == 0 or .restored_scoped_targets == .scoped_obligations.checked_targets)
+  and production
+  and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
   and (.scoped_preparation_ms | count)
   and ([.subsystem_coverage[][].scoped_checks | to_entries[]] |
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 1484 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 1488 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:918, exit:42, "member-equation":404, ownership:84,
-         progress:24, "source-safety":30, "source-contract":300,"finite-decision":6})))
+         progress:24, "source-safety":30, "source-contract":304,"finite-decision":6})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -250,6 +282,11 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  del(.production_projections[0]),
+  (.production_projections[1].bridge.dual_kernel.axioms_none_count = 1),
+  (.production_projections[2].backend.evidence.artifacts.checked = "unbound"),
+  (.production_projections[3].source.binding.specification.absent = 0),
+  (.gate_report.budget.summary.warm_cache_hit_rate += 0.000001),
   del(.deleted_declaration_reports["c++26-release"].evidence.probe_inputs),
   (.deleted_declaration_reports["c++23-debug"].evidence.targets[0].owner.line += 1),
   (.restored_scoped_targets = -1),
