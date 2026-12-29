@@ -1,0 +1,7 @@
+{
+  "target_id": "clang:5e5b2adae8f4ea5f18ff01c2fa8bdd21bb363e27617c26a88d67c6de7a195cce",
+  "pointer_return": {
+    "literal": "abort requested"
+  },
+  "translation_unit": "src/rpc/rpc.cc"
+}

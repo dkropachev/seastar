@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:0cbc3fce84c8c050a58391a73e8aeedb1dcec2010a6fc2d22bc0feadda2cba13",
+  "pointer_return": {
+    "literal": "Semaphore aborted"
+  }
+}

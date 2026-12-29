@@ -1,0 +1,7 @@
+{
+  "target_id": "clang:e53e2a125357a918f7c74a4e874f1441370bd3f13073bf937855437a246078f5",
+  "pointer_return": {
+    "literal": "timedout"
+  },
+  "translation_unit": "src/rpc/rpc.cc"
+}

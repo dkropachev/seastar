@@ -7,7 +7,13 @@
      ["util-projection","httpd"],
      ["dispatchable-projection","httpd"], ["batch-flush-projection","httpd"], ["per-core-projection","httpd"],
      ["json-projection","httpd"], ["queue-projection","rpc"], ["dispose-projection","rpc"],
-     ["features-projection","rpc"]) as [$spec,$test] |
+     ["features-projection","rpc"],
+     ([
+      "abort_requested_exception", "broken_condition_variable", "broken_semaphore",
+      "condition_variable_timed_out", "deregistration_task", "nested_exception",
+      "reactor_backend", "registration_task", "semaphore_aborted",
+      "semaphore_timed_out", "sleep_aborted", "timed_out_error"
+     ][] | ["pointers/" + ., "rpc"])) as [$spec,$test] |
     ("c++23-dev", "c++23-release", "c++26-dev", "c++26-release") as $profile |
     {
       profile: $profile,
