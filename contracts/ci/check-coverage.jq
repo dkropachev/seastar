@@ -58,6 +58,8 @@ def minimum($floor):
 def decision_id: "clang:f936213a782653c8c28754befd75796c990722bc3e8cb0c03a62a2b20dac33bf";
 def is_valid_id: "clang:5e59a79acece7b7c1671773373441b8e8423b90224d774f44314bae6338c9e68";
 def eof_id: "clang:9a62602c4cab78368986484b109e609ad26366038fe40b5ac0a90381a976761d";
+def is_multi_part_id: "clang:a8d29d087259a5c0c52082f404e873f0d920acb99891068d330ea0f56c99af77";
+def is_form_post_id: "clang:5d7089a36304da50f3d8d98d00ea8dda41095dc49e192de1c8c15acc8277c585";
 def check_decision($profile; $id; $field; $bits; $accepted; $cases):
   .binding.profile == $profile and .binding.target_id == $id
   and (.binding.probe_inputs | probe_inputs)
@@ -71,11 +73,13 @@ def decisions:
   keys == profiles and all(to_entries[];
     .key as $profile | .value |
     .profile == $profile and .whole_project_complete == false
-    and .rules_sha256 == "8c6a501ada6d373a8a15e42245c227d0f53a65abc26a3ec42ead9f8816f607e5"
-    and (.checks | length == 3)
+    and .rules_sha256 == "1bca9c90ac835767893d68fa82aff86bd56c4c3405bbec2fce73db377c6d7c7d"
+    and (.checks | length == 5)
     and (.checks[decision_id] | check_decision($profile; decision_id; "opcode"; 4; [0,1,2,8,9,10]; 16))
     and (.checks[is_valid_id] | check_decision($profile; is_valid_id; "_cstate"; 8; [0]; 256))
-    and (.checks[eof_id] | check_decision($profile; eof_id; "_cstate"; 8; [1]; 256)));
+    and (.checks[eof_id] | check_decision($profile; eof_id; "_cstate"; 8; [1]; 256))
+    and (.checks[is_multi_part_id] | check_decision($profile; is_multi_part_id; "content_type_class"; 8; [1]; 256))
+    and (.checks[is_form_post_id] | check_decision($profile; is_form_post_id; "content_type_class"; 8; [2]; 256)));
 def count: type == "number" and . >= 0 and . == floor;
 def verdicts($total):
   (keys - ["conditional","proved","unproved"]) == []
@@ -103,9 +107,10 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:236,coroutine:20,http:32,json:4,net:122,rpc:31,util:35,websocket:11}))
+         minimum({core:255,coroutine:20,http:32,json:4,net:127,rpc:32,util:37,websocket:11}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({core:71,coroutine:2,http:19,json:1,net:30,rpc:17,util:10,websocket:10}))
+         minimum({core:71,coroutine:2,http:21,json:1,net:32,rpc:17,util:10,websocket:10}))
+    and .http.scoped_checks["finite-decision"] >= 2
     and .websocket.scoped_checks["finite-decision"] >= 3
     and .core.gate_method_checks >= 5 and .coroutine.deleted_call_checks >= 1
     and all(.[]; .targets as $n | ($n | count and . > 0) and (.verdict_counts | verdicts($n)))))
@@ -423,8 +428,8 @@ def implementations:
       and (.deleted_targets | length >= 23 and all(.[];
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
-      and (.member_targets | length >= (if ($p|endswith("-debug")) then 133 else 132 end)
-          and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 20 else 21 end))
+      and (.member_targets | length >= (if ($p|endswith("-debug")) then 142 else 141 end)
+          and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 22 else 23 end))
           and any(.[]; .target_id == counter_id and .name == "seastar::reactor::tasks_processed"
               and .member.Getter.Field == "_global_tasks_processed"
               and .equation.clause == "result == self._global_tasks_processed")
@@ -465,7 +470,7 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 361 elif ($p|endswith("-dev")) then 360 else 359 end)
+       and (.key as $p | .value.evidence.targets | length >= (if ($p | endswith("-release")) then 379 elif ($p|endswith("-dev")) then 378 else 377 end)
             and (map(select(.pure_source_contract)) | length >= 137))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion
@@ -487,10 +492,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 4196 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 4370 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":2954, ownership:84,
-         progress:24, "source-safety":42, "source-contract":984,"finite-decision":18})))
+       and (.by_kind | minimum({declaration:1056, exit:42, "member-equation":3116, ownership:84,
+         progress:24, "source-safety":42, "source-contract":1008,"finite-decision":30})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -627,6 +632,8 @@ def altered_source:
   del(.decision_reports["c++26-dev"]),
   (.decision_reports["c++23-dev"].checks[decision_id].check.rule.accepted |= .[:-1]),
   (.decision_reports["c++23-dev"].checks[is_valid_id].check.rule.accepted = [1]),
+  (.decision_reports["c++23-dev"].checks[is_multi_part_id].check.rule.accepted = [2]),
+  (.decision_reports["c++23-dev"].checks[is_form_post_id].check.rule.accepted = [1]),
   (.decision_reports["c++23-debug"].checks[decision_id].check.counterexamples = [{input:10}]),
   (.decision_reports["c++26-debug"].checks[decision_id].antt_receipt.dual_kernel.terminal_passed = false),
   (.gate_report.profiles[1].checked_targets += 1),

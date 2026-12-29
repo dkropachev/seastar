@@ -69,6 +69,7 @@ type_3e3e95fa51130c8c contract_394beb9d14c0616567be(const type_ced7918b8278458d&
 //@ antt task_sg_bound(self) -> bool
 //@ requires true
 //@ ensures task_sg_bound(self)
+//@ ensures self._sg == sg
 //@ throws false
 //@ modifies self
 void contract_4108d9577c32850a51e1(type_ced7918b8278458d& self, type_d4ff23ae7cf91a39 sg) noexcept;

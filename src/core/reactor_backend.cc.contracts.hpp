@@ -1881,6 +1881,7 @@ type_985ccee9f848aaa0 contract_6969c31a55f0f2af5eed(type_c141f34497b5dd6c& self,
 //@ antt backend_io_ring_initialized(self) -> bool
 //@ requires true
 //@ ensures backend_io_ring_initialized(self)
+//@ ensures self._to_write == to_write
 //@ throws true
 //@ modifies self
 void contract_696adec3d9ec90dd44a2(type_d97de764a6e2690a& self, type_1ccd4ff48d738a8a to_write);

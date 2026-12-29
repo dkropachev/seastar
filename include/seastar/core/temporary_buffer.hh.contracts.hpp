@@ -112,6 +112,7 @@ type_4778c059c672d70c contract_2d3e297ad9572843d6ef(const type_8d4ec44ee51163e5&
 //@ antt temporary_buffer_view_consistent(self, result) -> bool
 //@ requires temporary_buffer_bounds_valid(self)
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
+//@ ensures result == self._buffer
 //@ throws false
 //@ modifies nothing
 type_fb9cae5c96ac9b99 contract_3b5fabfb275722943573(const type_8d4ec44ee51163e5& self) noexcept;
@@ -135,6 +136,7 @@ type_3ce8dd1774901e0a contract_3d95091875e2d08f89be(type_944a8c1d9b091ec2 view);
 //@ antt temporary_buffer_view_consistent(self, result) -> bool
 //@ requires temporary_buffer_bounds_valid(self)
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
+//@ ensures result == self._buffer
 //@ throws false
 //@ modifies nothing
 type_fb9cae5c96ac9b99 contract_406ae19125e2aab89ec6(const type_8d4ec44ee51163e5& self) noexcept;
@@ -237,6 +239,7 @@ type_570e7669e6444822 contract_ac453856c7c349445141(type_8d4ec44ee51163e5& self,
 //@ antt temporary_buffer_view_consistent(self, result) -> bool
 //@ requires temporary_buffer_bounds_valid(self)
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
+//@ ensures result == self._buffer
 //@ throws false
 //@ modifies nothing
 type_f3821c910e68c621 contract_ae39b056e6702899ff48(type_8d4ec44ee51163e5& self) noexcept;
@@ -259,6 +262,7 @@ void contract_b259f5ebb3d7891b0a31(type_8d4ec44ee51163e5& self, type_f3821c910e6
 //@ antt temporary_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures temporary_buffer_bounds_valid(self)
+//@ ensures self._buffer == 0 && self._size == 0
 //@ throws false
 //@ modifies self
 void contract_bc06f2b23e202509895a(type_8d4ec44ee51163e5& self) noexcept;

@@ -462,6 +462,7 @@ type_985ccee9f848aaa0 contract_122a1ceb4ae790a20ab5(type_df102ea150ef4e7e& self,
 //@ antt peering_container_bound(self) -> bool
 //@ requires true
 //@ ensures peering_container_bound(self)
+//@ ensures self._container == container
 //@ throws false
 //@ modifies self
 void contract_14b42bc262e2cb7269fe(type_099b3e150dc92202& self, type_3bf09e3e5f870228 container) noexcept;
