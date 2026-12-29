@@ -237,6 +237,7 @@ void contract_1f56a4111c1f9d473a30(type_d091dc0c2a6b98ea& self);
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ ensures result == (self._impl.begin == self._impl.end)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -275,6 +276,7 @@ type_929260ad9b9ea9fe contract_2bcec92320e6b427f06a(const type_64b3e738592d2be4&
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ ensures result == self._impl.capacity
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing

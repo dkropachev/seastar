@@ -773,6 +773,8 @@ void contract_2dfb815c9269ed1b77a5(type_d94702c84ab2fd0e& self);
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
 //@ requires protobuf_metrics2_ffi_219()
+//@ requires self._info._family_info != nullptr
+//@ ensures result == *self._info._family_info
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -1714,6 +1716,8 @@ type_6d79bdecf6550246 contract_d23659d313e801375290(type_c23d1741699503a0 mf, ty
 //@ antt prometheus_exposition_consistent(self, result) -> bool
 //@ requires prometheus_exporter_state_valid(self)
 //@ requires protobuf_metrics2_ffi_219()
+//@ requires self._family_info != nullptr
+//@ ensures result == *self._family_info
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
