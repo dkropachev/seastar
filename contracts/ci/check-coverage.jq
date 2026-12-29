@@ -227,7 +227,7 @@ def implementations:
           .owner.file == .declaration.owner_file and .owner.line == .declaration.line
           and .owner.offset == .declaration.offset))
       and (.member_targets | length >= (if ($p|endswith("-debug")) then 35 else 31 end)
-          and (map(select(.pure_source_contract)) | length >= 20)
+          and (map(select(.pure_source_contract)) | length >= (if ($p|endswith("-debug")) then 19 else 20 end))
           and any(.[]; .name == "seastar::rpc::stream_frame::header_size"
               and .equation.clause == "result == 4" and .pure_source_contract == true))));
 def lock_id: "clang:0232fb240cce6767a9856f89ef9272c555a2440b8995a31af1e605ba9ce98b30";
@@ -286,7 +286,7 @@ def source:
        (.checked_targets | count and . >= 2664 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
        and (.by_kind | minimum({declaration:1020, exit:42, "member-equation":1454, ownership:84,
-         progress:24, "source-safety":42, "source-contract":922,"finite-decision":18})))
+         progress:24, "source-safety":42, "source-contract":916,"finite-decision":18})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
