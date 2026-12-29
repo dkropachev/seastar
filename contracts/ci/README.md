@@ -64,7 +64,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     and indistinguishable remote outcomes. These are model checks only.
     They grant no source or executable credit.
   - `contracts/ci/check-projections.sh` generates the HTTP parser and
-    Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP
+    Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP, RPC
     and abort source unit tests and the `*with_timeout*` futures tests
     in C++23 and C++26 Dev and Release configurations with the c-ares
     version from the cooking recipe. The manual clock tests exercise
@@ -88,10 +88,17 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     supplies the nonnegative count. Callers must establish
     `on_owner_shard(self)`. The proof establishes neither caller compliance
     nor eventual execution of queued tasks.
+    The same HTTP images retain four additional Boolean implementations.
+    See the [dispatch and JSON checks](coverage-gate.md#check-retained-boolean-implementations).
+    The RPC test images retain the outgoing queue length getter and
+    `coroutine::switch_to::run_and_dispose()`. Both come from the compilation
+    of `src/rpc/rpc.cc`. The first reads an unsigned counter at offset 416.
+    The second preserves the modeled frame and executes only a return.
+    These results do not establish progress of the queue or the coroutine.
     The workflow fetches locked Bazel dependencies with a separate container
     that sees only a lockfile and download cache. It then proves the
     [standard library](incremental-budgets.md) offline without project
-    input. All twelve project builds also run offline.
+    input. All projection builds also run offline.
     The verifier repeats the linked checks, proves both branches against the
     generated function and verifies the Rattle build. CI compares the C++
     bindings from both runs and keeps each checked project with the reports.

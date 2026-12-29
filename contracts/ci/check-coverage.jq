@@ -369,13 +369,64 @@ def json_production:
         and .artifacts.checked == .artifacts["checked.verdict"]
         and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha))));
 
+def queue_count_id: "clang:13a7c21f37bf95039ccfb7f3c9cf1a7230a34c9abd45640ebb6e0c15447e98ec";
+def dispose_id: "clang:e28bd5e5533f84559e3e152af7967f343617e5902b74c4f48a08f7095d6431b3";
+def rpc_production:
+  . as $run |
+  [.production_projections[] | select(.source.binding.specification.target_id as $id |
+    $id == queue_count_id or $id == dispose_id)] | group_by(.source.binding.profile) |
+  map(.[0].source.binding.profile) == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  and all(.[];
+    .[0].source.binding.profile as $p |
+    (map(.source.binding.specification.target_id) | sort == ([queue_count_id,dispose_id] | sort))
+    and (map(.source.binding.backend.linked_image.sha256) | unique | length == 1)
+    and (map(.source.binding.backend.object_sha256) | unique | length == 1)
+    and (map(.source.binding.translation_unit_sha256) | unique | length == 1)
+    and all(.[];
+      .source.binding as $b |
+      ($b.specification.target_id == queue_count_id) as $queue |
+      (if $queue then "rpc" else "coroutine" end) as $subsystem |
+      ($run.subsystem_coverage[$p][$subsystem] |
+        .verdict_counts.conditional >= 1 and .scoped_checks.preservation >= 1)
+      and .source.symbol_outcome == "conditional" and .source.whole_project_complete == false
+      and $b.translation_unit == "src/rpc/rpc.cc"
+      and all($b.source_sha256, $b.translation_unit_sha256, $b.sidecar_sha256, $b.dependencies_sha256,
+              $b.backend.llvm_sha256, $b.backend.object_sha256, $b.backend.linked_image.sha256; sha)
+      and ($b.backend.linked_image.locations | map(.symbol) == [$b.backend.body.symbol])
+      and $b.backend.projection.symbol == $b.backend.body.symbol
+      and (if $queue then
+        .source.kind == "scalar-field-projection"
+        and $b.source == "include/seastar/rpc/rpc.hh" and $b.name == "seastar::rpc::connection::outgoing_queue_length"
+        and $b.backend.body == {code:"488b87a0010000c3",symbol:"_ZNK7seastar3rpc10connection21outgoing_queue_lengthEv",calls:{}}
+        and $b.specification.field == "_outgoing_queue_size" and $b.backend.projection.name == $b.specification.field
+        and $b.backend.projection.write == false and $b.backend.projection.signed == false
+        and $b.backend.access.offset == 416 and $b.backend.access.bits == 64
+        and .source.antt_receipt.dual_kernel.shown_theorems == ["scalar.read"]
+        and .bridge.dual_kernel.shown_theorems == ["scalar_bridge.read"]
+      else
+        .source.kind == "empty-method-projection"
+        and $b.source == "include/seastar/coroutine/switch_to.hh" and $b.name == "seastar::coroutine::switch_to::run_and_dispose"
+        and $b.backend.body == {code:"c3",symbol:"_ZN7seastar9coroutine9switch_to15run_and_disposeEv",calls:{}}
+        and $b.specification.preserves == ["_task","_prev_sg"]
+        and $b.backend.projection.preserves == $b.specification.preserves
+        and ($b.premises | any(.[]; contains("dispatch target")))
+        and .source.antt_receipt.dual_kernel.shown_theorems == ["empty_method.preserve"]
+        and .bridge.dual_kernel.shown_theorems == ["empty_bridge.slot"]
+      end)
+      and all(.source.antt_receipt,.bridge; kernel and .dual_kernel.axioms_none_count == 1)
+      and (.backend | .scope == "generated-scalar-projection" and .whole_project_complete == false
+        and (.evidence_sha256 | sha) and (.evidence |
+          .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
+          and .artifacts.checked == .artifacts["checked.verdict"]
+          and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
+
 def production:
   . as $run |
   (.projection_snapshot_sha256 | sha)
   and (.projection_preparation_ms | count)
   and (.restored_projections == 0 or .restored_projections == (.production_projections | length))
-  and .warm_cache_hits >= 76 and .scoped_obligations.by_kind.preservation >= 76
-  and http_production and counter_production and bool_implementations and json_production
+  and .warm_cache_hits >= 84 and .scoped_obligations.by_kind.preservation >= 84
+  and http_production and counter_production and bool_implementations and json_production and rpc_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
       "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
@@ -573,6 +624,14 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  ((.production_projections[] | select(.source.binding.specification.target_id == dispose_id))
+      .source.binding.backend.body.code = "90c3"),
+  ((.production_projections[] | select(.source.binding.specification.target_id == dispose_id))
+      .source.binding.specification.preserves = ["_task"]),
+  ((.production_projections[] | select(.source.binding.specification.target_id == queue_count_id))
+      .source.binding.backend.access.offset += 8),
+  ((.production_projections[] | select(.source.binding.specification.target_id == queue_count_id))
+      .source.binding.backend.linked_image.sha256 = ("0" * 64)),
   ((.production_projections[] | select(.source.binding.specification.target_id == json_id))
       .source.binding.backend.machine_table[2] = true),
   ((.production_projections[] | select(.source.binding.specification.target_id == json_id))
