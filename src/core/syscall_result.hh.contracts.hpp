@@ -112,6 +112,7 @@ type_57beb24ed10e6c79 contract_3f33bcd30a33f40eaaec(const type_3a8e77647fb21a50&
 //@ antt syscall_result_errno_valid(self) -> bool
 //@ requires os_posix_syscall_219()
 //@ ensures syscall_result_errno_valid(self)
+//@ ensures self.error == error
 //@ throws true
 //@ modifies self
 void contract_40189dffc761c4880a7d(type_3a8e77647fb21a50& self, type_e632b7095b0bf32c arg0_result, int error);

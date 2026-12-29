@@ -98,6 +98,7 @@ void contract_18f0cfdba63daeafb4d2(type_16aca395ac685726& self);
 //@ antt native_socket_options_consistent(self) -> bool
 //@ requires native_netdev_boundary_219(self)
 //@ ensures native_socket_options_consistent(self)
+//@ ensures self._conn == old(self._conn)
 //@ throws true
 //@ modifies self
 void contract_2bf7c744477e82cb9f19(type_16aca395ac685726& self, bool nodelay);
@@ -302,6 +303,7 @@ int contract_93a132d183cead8b43d4(const type_16aca395ac685726& self, int level, 
 //@ antt native_stack_socket_consistent(self, proto) -> bool
 //@ requires native_netdev_boundary_219()
 //@ ensures native_stack_socket_consistent(self, proto)
+//@ ensures self._proto == proto
 //@ throws true
 //@ modifies self
 //@ modifies proto

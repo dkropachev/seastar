@@ -133,6 +133,7 @@ type_4af1f192c02fc4ad contract_578ea440d7ed2b4ed091(type_460054b4a46f879e arg0, 
 //@ antt awaiter_bound_to_all_state(self, state) -> bool
 //@ requires true
 //@ ensures awaiter_bound_to_all_state(self, state)
+//@ ensures self.state == state
 //@ throws false
 //@ modifies self.state
 void contract_7d3208003d4ccb48c532(type_3d41b6ea678325e9& self, type_8e4b7f04d2c24395 state);
@@ -165,6 +166,7 @@ type_765e666014356378 contract_ce841adfcd112c2246fc(type_8cc8287139f9baec& self)
 //@ antt intermediate_task_bound_to_awaiter(self, container) -> bool
 //@ requires true
 //@ ensures intermediate_task_bound_to_awaiter(self, container)
+//@ ensures self.container == container
 //@ throws false
 //@ modifies self
 void contract_d0841abb6eaf574866f1(type_87247cb8d500b5ed& self, type_6909194ae71ca56e container);

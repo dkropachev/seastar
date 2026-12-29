@@ -129,6 +129,7 @@ struct record_f9a3e15d24e56b3919d5;
 //@ antt smp_channel_initialized(self) -> bool
 //@ requires true
 //@ ensures smp_channel_initialized(self)
+//@ ensures self._queue == queue
 //@ throws true
 //@ modifies self
 //@ modifies queue

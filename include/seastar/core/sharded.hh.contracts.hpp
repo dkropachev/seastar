@@ -659,6 +659,7 @@ type_929260ad9b9ea9fe contract_47f189e954e71bd8c2a2(const type_25a2abb794a0bf0c&
 //@ antt sharded_instances_consistent(self) -> bool
 //@ requires true
 //@ ensures sharded_instances_consistent(self)
+//@ ensures self._instances == old(self._instances)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
