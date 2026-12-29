@@ -146,7 +146,8 @@ type_85e298c11cea490f contract_385f2a11043542fc5ae5(type_6498f4aa13ff7d34& self,
 //@ requires storage_fault_boundary_218()
 //@ requires os_file_io_syscall_219()
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
-//@ throws true
+//@ ensures result == self._open_flags
+//@ throws false
 //@ modifies nothing
 type_7c58b2f811625ce3 contract_3e181f7685d292fc9cd7(const type_6498f4aa13ff7d34& self);
 

@@ -961,9 +961,8 @@ type_a1a52739a3599c4c contract_b7b278f7145887c12698(type_74c219ca701bddd2 s);
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt tls_session_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures tls_session_state_consistent(self, result)
+//@ ensures result == true
 //@ throws false
 //@ modifies nothing
 bool contract_ba90fbd542d20da5f120(const type_4c06d30284fa37a5& self) noexcept;
