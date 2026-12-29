@@ -10,6 +10,8 @@
      ["features-projection","rpc"],
      ["references/const-query","httpd"], ["references/query","httpd"],
      ["address-projections","abort_source"], ["tls-flush-projection","abort_source"],
+     (["arp_hdr", "ethernet", "ethernet_address", "ipv4_address"][]
+       | ["unsigned/" + ., "abort_source"]),
      (["plug", "unplug", "complete_cancelled_request", "visit_group_end"][]
        | ["invariants/" + ., "abort_source"]),
      (["empty_destroy", "empty_move", "task_histogram_add_task", "trivial_direct_destroy"][]
@@ -20,8 +22,10 @@
       "reactor_backend", "registration_task", "semaphore_aborted",
       "semaphore_timed_out", "sleep_aborted", "timed_out_error"
      ][] | ["pointers/" + ., "rpc"])) as [$spec,$test] |
-    ("c++23-dev", "c++23-release", "c++26-dev", "c++26-release",
-      (if ($spec | startswith("arguments/")) then "c++23-debug","c++26-debug" else empty end)) as $profile |
+    (if ($spec | startswith("unsigned/")) then "c++23-debug","c++26-debug"
+     else "c++23-dev", "c++23-release", "c++26-dev", "c++26-release",
+       (if ($spec | startswith("arguments/")) then "c++23-debug","c++26-debug" else empty end)
+     end) as $profile |
     {
       profile: $profile,
       spec: ("contracts/" + $spec + ".json"),
