@@ -1317,8 +1317,49 @@ def lock_and_conversion:
       and .equation.clause == "result == (old(self._readers) == 0 && !old(self._writer))")
   and any(.[]; .target_id == conversion_id and .pure_source_contract == true
       and .member.Getter.Field == "_value" and .equation.clause == "result == self._value");
+def exits_layer:
+  keys == profiles and all(to_entries[];
+    .key as $p | .value |
+    .status == "conditional" and .executable_outcome == "unproved"
+    and .whole_project_complete == false
+    and .evidence.profile == $p
+    and (.evidence.include_tree_sha256 | sha)
+    and (.evidence.header_probe_inputs | probe_inputs)
+    and (.evidence.verified_count | count and . >= 7000)
+    and (.evidence.class_counts |
+      (.["noexcept-acyclic"] >= 1800) and (.["unwind-raii-cleanup"] >= 3300)
+      and (.["coroutine-frame-cleanup"] >= 70) and (.["external-boundary"] >= 1600))
+    and (.evidence.closure_summary | .closed_acyclic_count >= 1300)
+    and (.evidence.progress_summary |
+      .discharged_by_safety == false and .tier0_count >= 3500 and .tier1_count >= 70
+      and .total_progress_checked == (.tier0_count + .tier1_count))
+    and (.progress_antt_receipt | kernel and .dual_kernel.axioms_none_count == 3)
+    and ((.antt_chunk_receipts | length) >= 20)
+    and all(.antt_chunk_receipts[]; kernel));
+def protocol_progress_layer:
+  .schema_version == 1 and .kind == "seastar-tier2-protocol-progress-report"
+  and .status == "conditional" and .unconditional_proved == false
+  and .progress_discharged_by_safety == false
+  and .protocol_count == 5 and .omission_counterexample_total == 9
+  and (.fingerprint | sha)
+  and (.protocols | length == 5
+       and all(.[]; .status == "conditional" and .discharged_by_safety == false
+               and (.header_sha256 | sha) and (.sidecar_sha256 | sha)
+               and (.omission_counterexample_count >= 1)
+               and ((.omission_counterexamples | length) == .omission_counterexample_count)))
+  and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 10);
+def bitops_byteorder:
+  keys == profiles and all(to_entries[];
+    .key as $p | .value |
+    .profile == $p and .status == "conditional" and .executable_outcome == "unproved"
+    and .whole_project_complete == false
+    and (.bitops_header_sha256 | sha) and (.byteorder_header_sha256 | sha)
+    and (.object_sha256 | sha) and .symbol_count == 11
+    and ((.symbols | length) == 11)
+    and (.linked_envelope | .entry_in_executable_segment == true
+         and .has_gnu_stack == true and .executable_stack == false and .has_eh_frame == true));
 def source:
-  common and .schema_version == 8 and .kind == "seastar-full-verification-report"
+  common and .schema_version == 10 and .kind == "seastar-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
   and .overall_verdict == "unproved" and .whole_project_complete == false
   and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0
@@ -1356,16 +1397,18 @@ def source:
   and dispatch and no_calls and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
   and production and (.callback_reports | callbacks) and (.source_tu_reports | implementations)
+  and (.exit_reports | exits_layer)
+  and (.protocol_progress | protocol_progress_layer)
   and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
   and (.scoped_preparation_ms | count)
   and ([.subsystem_coverage[][].scoped_checks | to_entries[]] |
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 7888 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 50000 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:2610, exit:42, "member-equation":5068, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1746,"finite-decision":42})))
+       and (.by_kind | minimum({declaration:2610, exit:42000, "member-equation":5068, ownership:84,
+         progress:21000, "source-safety":42, "source-contract":1746,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1417,9 +1460,10 @@ def record_methods:
           .fields == [{field:"masked",offset:8,width:1},{field:"length",offset:9,width:7}]
           and .length == {flag_cost:4,additions:[[126,2],[127,8]]})));
 def matrix:
-  common and .schema_version == 5 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
+  common and .schema_version == 6 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
   and (.bitfield_getter_checks | getters)
   and (.frame_header_method_checks | record_methods)
+  and (.bitops_and_byteorder_checks | bitops_byteorder)
   and (.declared_profiles | sort == profiles) and (.pilot_runs | length == 12)
   and (.pilot_runs as $runs | all("gate","align"; . as $pilot |
        ([$runs[] | select(.pilot == $pilot) | .profile_id] | sort == profiles)))
@@ -1668,8 +1712,15 @@ def altered_source:
   (.subsystem_coverage["c++23-dev"].json.scoped_checks["member-equation"] = 0),
   (.member_reports["c++23-debug"].evidence.targets[0].theorem = "other"),
   (.scoped_obligations.reused_targets = 0),
-  (.gate_method_reports["c++26-release"].evidence.finalizer.report.passed = false);
+  (.gate_method_reports["c++26-release"].evidence.finalizer.report.passed = false),
+  (.exit_reports["c++23-dev"].evidence.progress_summary.discharged_by_safety = true),
+  (.exit_reports["c++26-dev"].progress_antt_receipt.dual_kernel.axioms_none_count = 2),
+  (.protocol_progress.progress_discharged_by_safety = true),
+  (.protocol_progress.omission_counterexample_total = 8),
+  (.protocol_progress.antt_receipt.dual_kernel.axioms_none_count = 9);
 def altered_matrix:
+  (.bitops_and_byteorder_checks["c++23-dev"].linked_envelope.executable_stack = true),
+  (.bitops_and_byteorder_checks["c++26-release"].symbol_count = 10),
   (.frame_header_method_checks["c++26-release"].batch.methods[0].decision.accepted |= .[:-1]),
   (.frame_header_method_checks["c++23-dev"].batch.methods[1].length.flag_cost = 3),
   del(.frame_header_method_checks["c++26-dev"].batch.linked_image),

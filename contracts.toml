@@ -63,6 +63,13 @@ min_warm_cache_hit_rate = 0.85
 max_incremental_reverified_ratio = 0.25
 max_peak_memory_kib = 4194304
 
+[progress]
+discharged_by_safety = false
+
+[progress.defaults]
+async_premises = ["runnable_eventually_polled", "wake_eventually_delivered"]
+boundary_id = "environment/scheduler-and-resource-starvation"
+
 # Seastar executable pilots (`align` and `gate`), 7-area core-suite alignment,
 # 6-profile unlisted-header policy, and embedded `.antt` models/harnesses are
 # owned by `contracts-seastar` in `dkropachev/cpp-contracts` (pinned via
