@@ -235,6 +235,7 @@ type_fbeaed8669cf204d contract_110b94667431dc2fb29f(type_6e20534ed0754229& self)
 //@ status ready
 //@ requires true
 //@ ensures file_handle_state_valid(self)
+//@ ensures self._addr == nullptr && self._length == 0
 //@ throws false
 //@ modifies self
 void contract_112b975b52424c99e359(type_ab4811415c4ae1e2& self) noexcept;

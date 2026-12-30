@@ -82,6 +82,7 @@ void contract_a012bd091b62b7214245(type_1fd56bcdbac4e491& self, type_1b6fc3a48f9
 //@ antt callback_contract_217(func) -> bool
 //@ requires callback_contract_217(func)
 //@ ensures !self_cancelled(self)
+//@ ensures self._cancelled == false
 //@ throws false
 //@ modifies self
 //@ modifies func

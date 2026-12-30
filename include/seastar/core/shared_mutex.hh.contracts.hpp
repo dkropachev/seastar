@@ -271,6 +271,7 @@ type_ffae53cce9faeb4a contract_9b5e7fbd0dd66aff0b34(type_2aac24bf900343d1 sm, ty
 //@ antt shared_mutex_exclusion_valid(self) -> bool
 //@ requires true
 //@ ensures shared_mutex_exclusion_valid(self)
+//@ ensures self._readers == 0 && self._writer == false
 //@ throws true
 //@ modifies self
 void contract_a08549efa153aee22744(type_083139c6d3850621& self);

@@ -100,6 +100,7 @@ void contract_1faac1cc7b91b8e56cb2(type_1da275e18da11b98& self, type_1ccd4ff48d7
 //@ requires pipe_channel_buffer_valid(self)
 //@ requires pipe_waiter_progress_216(self)
 //@ ensures pipe_channel_buffer_valid(self) && pipe_channel_transfer_consistent(self, result)
+//@ ensures self._bufp == old(other._bufp) && other._bufp == old(self._bufp)
 //@ throws false
 //@ modifies self
 //@ modifies other
@@ -138,6 +139,7 @@ bool contract_50d26b62fc6d2d11d96c(type_9cf71d2d46bb6085& self);
 //@ requires pipe_channel_buffer_valid(self)
 //@ requires pipe_waiter_progress_216(self)
 //@ ensures pipe_channel_buffer_valid(self) && pipe_channel_transfer_consistent(self, result)
+//@ ensures self._bufp == old(other._bufp) && other._bufp == old(self._bufp)
 //@ throws false
 //@ modifies self
 //@ modifies other

@@ -888,6 +888,7 @@ bool contract_749752ec902fefbbf3d6(type_8dac8f174340550b arg0, type_f72a371a11e7
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires true
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._p == nullptr
 //@ throws false
 //@ modifies self
 void contract_76a75449aed2a386e2ed(type_f85fbb6b2be45d00& self) noexcept;
@@ -1391,6 +1392,7 @@ type_21490cbabc0fbdde contract_d2ca4c99ebf526887178(type_f6921085750cc129 a);
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires true
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._b == nullptr && self._p == nullptr
 //@ throws false
 //@ modifies self
 void contract_d82b52643440dc2ca572(type_d26a5b4518e36d4d& self) noexcept;
