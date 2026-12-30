@@ -48,21 +48,66 @@ soname = "libstdc++.so.6"
 path = "/lib64/libstdc++.so.6"
 elf_sha256 = "fc224ee3cc56b9b3e58453bfb9a0cac3a696e60fd33ba48b6a30eb22b76cc867"
 trust_status = "pinned-tcb"
+pinned_symbols = [
+    "__cxa_allocate_exception",
+    "__cxa_begin_catch",
+    "__cxa_end_catch",
+    "__cxa_throw",
+    "_ZSt17current_exceptionv",
+    "_ZSt17rethrow_exceptionNSt15__exception_ptr13exception_ptrE",
+]
+caller_abi_contracts = [
+    "Itanium C++ ABI exception_ptr reference-counting and unwinding invariants (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+    "System V AMD64 x86-64 register-preservation and 16-byte stack alignment across C++ runtime calls",
+]
 
 [[linked_libraries]]
 soname = "libm.so.6"
 path = "/lib64/libm.so.6"
 elf_sha256 = "16a03ce6d24c8a46742206d4a9c1d35bb6577ae2384f153dc6ef4a4b62b5357f"
 trust_status = "pinned-tcb"
+pinned_symbols = [
+    "ceil",
+    "floor",
+    "log2",
+    "pow",
+]
+caller_abi_contracts = [
+    "ISO C / IEEE-754 floating-point math calling convention on x86-64 SSE2/AVX",
+]
 
 [[linked_libraries]]
 soname = "libgcc_s.so.1"
 path = "/lib64/libgcc_s.so.1"
 elf_sha256 = "c71a62b5ef442ab8cf4470874dee6f2383d73a744f0006b6d287412f131c2e09"
 trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_Unwind_RaiseException",
+    "_Unwind_Resume",
+]
+caller_abi_contracts = [
+    "Itanium C++ ABI zero-cost DWARF stack unwinding contract (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+]
 
 [[linked_libraries]]
 soname = "libc.so.6"
 path = "/lib64/libc.so.6"
 elf_sha256 = "a5c5ad9d59d3c69eda93aa8f82930ba06cc4e893a113e66c85ad6e96243d53c8"
 trust_status = "pinned-tcb"
+pinned_symbols = [
+    "__cxa_finalize",
+    "__libc_start_main",
+    "memcpy",
+    "memmove",
+    "mmap",
+    "mprotect",
+    "munmap",
+    "posix_memalign",
+    "pthread_create",
+    "pthread_join",
+]
+caller_abi_contracts = [
+    "System V AMD64 x86-64 ELF startup/teardown (__libc_start_main, __cxa_finalize) verified against live probe binary",
+    "Non-overlapping buffer preconditions for memcpy and page-aligned bounds for mmap/mprotect/munmap",
+    "Linux kernel syscall ABI conformance pinned by contracts/kernel-abi.toml (WS-2)",
+]
