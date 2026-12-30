@@ -185,6 +185,7 @@ bool contract_6f1bb385edce21fe131f(const type_6f9ad668ac8c4f81& self, type_3f007
 //@ antt weak_ptr_intrusive_list_consistent(self) -> bool
 //@ requires true
 //@ ensures weak_ptr_intrusive_list_consistent(self)
+//@ ensures self._ptr == nullptr
 //@ throws false
 //@ modifies self
 void contract_77ffc3f6007f3c30f92e(type_6f9ad668ac8c4f81& self) noexcept;

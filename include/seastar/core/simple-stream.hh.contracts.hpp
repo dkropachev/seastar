@@ -656,6 +656,7 @@ void contract_67b6c52ccf12af7980fa(type_00a253eef48989ac& self, char c, type_1cc
 //@ status ready
 //@ requires true
 //@ ensures simple_stream_cursor_bounded(self)
+//@ ensures self._p == nullptr && self._size == 0
 //@ throws true
 //@ modifies self
 void contract_6b10fe21502f9b77c80a(type_800ccc0dfdaff6db& self);

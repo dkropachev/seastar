@@ -26,6 +26,7 @@ struct record_0150acb071d3ba2f29bc;
 //@ antt timer_expired(self) -> bool
 //@ requires true
 //@ ensures !timer_is_armed(self)
+//@ ensures self._armed == false && self._queued == false && self._expired == false
 //@ ensures !timer_expired(self)
 //@ throws false
 //@ modifies self

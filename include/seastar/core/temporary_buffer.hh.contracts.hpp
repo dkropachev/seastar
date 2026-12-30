@@ -226,7 +226,9 @@ type_89ea52150545c5da contract_8c47cdd14ee4f8173e95(type_8d4ec44ee51163e5& self)
 //@ antt temporary_buffer_bounds_valid(self) -> bool
 //@ antt temporary_buffer_view_consistent(self, result) -> bool
 //@ requires temporary_buffer_bounds_valid(self)
+//@ requires &self != &x
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
+//@ ensures self._buffer == old(x._buffer) && x._buffer == nullptr && self._size == old(x._size) && x._size == 0
 //@ throws false
 //@ modifies self
 //@ modifies x

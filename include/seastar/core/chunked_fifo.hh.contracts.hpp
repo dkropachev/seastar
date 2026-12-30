@@ -429,6 +429,7 @@ type_1ccd4ff48d738a8a contract_c9ad9581d7d484ddaca5(const type_908eec9c8cc1fe4c&
 //@ antt chunked_fifo_chain_valid(self) -> bool
 //@ requires true
 //@ ensures chunked_fifo_chain_valid(self)
+//@ ensures self._chunk == nullptr && self._item_index == 0
 //@ throws false
 //@ modifies self
 void contract_cb993a59905da0a368f1(type_db493686c52fd80e& self) noexcept;
@@ -473,6 +474,7 @@ type_a5eae20cefae36b6 contract_e96cb92e93ee05ae90d3(type_908eec9c8cc1fe4c& self,
 //@ antt chunked_fifo_chain_valid(self) -> bool
 //@ requires true
 //@ ensures chunked_fifo_chain_valid(self)
+//@ ensures self._front_chunk == nullptr && self._back_chunk == nullptr && self._nchunks == 0 && self._free_chunks == nullptr && self._nfree_chunks == 0
 //@ throws false
 //@ modifies self
 void contract_f1b922010786529a54fa(type_908eec9c8cc1fe4c& self) noexcept;

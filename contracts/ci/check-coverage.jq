@@ -111,9 +111,9 @@ def coverage:
   ($coverage | keys == profiles and all(.[];
     keys == ["core","coroutine","http","json","net","rpc","util","websocket"]
     and (map_values(.scoped_checks["member-equation"]) |
-         minimum({core:402,coroutine:25,http:55,json:4,net:216,rpc:39,util:51,websocket:13}))
+         minimum({core:431,coroutine:25,http:58,json:5,net:216,rpc:39,util:53,websocket:13}))
     and (map_values(.scoped_checks["source-contract"]) |
-         minimum({core:128,coroutine:14,http:37,json:1,net:55,rpc:25,util:16,websocket:12}))
+         minimum({core:128,coroutine:14,http:37,json:1,net:55,rpc:25,util:18,websocket:13}))
     and .core.scoped_checks["finite-decision"] >= 2
     and .http.scoped_checks["finite-decision"] >= 2
     and .websocket.scoped_checks["finite-decision"] >= 3
@@ -1111,13 +1111,15 @@ def metadata_read($class; $field):
   partial_read(("seastar::prometheus::" + $class + "::metadata"); "src/core/prometheus.cc";
     {DerefField:$field}; ("*self." + $field));
 # Keep primary-template evidence distinct from executable projection support.
-def primary_read($class; $method; $field; $type; $op; $guard):
+def primary_read($class; $method; $field; $ft; $op; $guard):
   ("seastar::" + $class) as $receiver |
   (if $op then {CompareZero:{field:$field,op:$op}} else {Field:$field} end) as $getter |
   (if $op then "(self." + $field + " " + $op + " 0)" else "self." + $field end) as $rhs |
   any(.[]; .name == ($receiver + "::" + $method)
-    and .primary_read == {receiver:$receiver,target_id:.target_id,block_sha256:.contract_sha256,
-      field:$field,field_type:$type,result_type:(if $op then "bool" else $type end),comparison:$op}
+    and (.primary_read | del(.template_constraints)) == {receiver:$receiver,target_id:.target_id,block_sha256:.contract_sha256,
+      field:$field,field_type:$ft,result_type:(if $op then "bool" else $ft end),comparison:$op}
+    and (.primary_read.template_constraints == null
+      or ((.primary_read.template_constraints | type == "array") and (.primary_read.template_constraints | length > 0)))
     and .member == {Getter:$getter} and .equation.fields == [$field]
     and .equation.clause == ("result == " + $rhs) and .caller_precondition == $guard
     and .pure_source_contract == true and .pure_projection == false);
@@ -1338,8 +1340,8 @@ def source:
        and (.value.evidence.probe_inputs | probe_inputs)
        and (.value.antt_receipt | kernel and .dual_kernel.axioms_none_count == (.dual_kernel.shown_theorems | length))
        and (.value.antt_receipt.dual_kernel.shown_theorems == [.value.evidence.targets[].theorem])
-       and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 523 elif ($p|endswith("-dev")) then 522 else 515 end)
-            and (map(select(.pure_source_contract)) | length >= 212))
+       and (.key as $p | .value.evidence.targets | header_contracts and length >= (if ($p | endswith("-release")) then 558 elif ($p|endswith("-dev")) then 557 else 550 end)
+            and (map(select(.pure_source_contract)) | length >= 215))
        and (.value.evidence.targets | (length == (map(.target_id) | unique | length))
             and lock_and_conversion and primary_reads and primary_empty_methods
             and all(.[]; (.target_id | type == "string" and test("^clang:[0-9a-f]{64}$"))
@@ -1360,10 +1362,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 7678 and . <= 53736) and .checked_targets == .reused_targets
+       (.checked_targets | count and . >= 7888 and . <= 53736) and .checked_targets == .reused_targets
        and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:2610, exit:42, "member-equation":4858, ownership:84,
-         progress:24, "source-safety":42, "source-contract":1728,"finite-decision":42})))
+       and (.by_kind | minimum({declaration:2610, exit:42, "member-equation":5068, ownership:84,
+         progress:24, "source-safety":42, "source-contract":1746,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)

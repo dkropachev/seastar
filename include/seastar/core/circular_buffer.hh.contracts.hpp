@@ -577,6 +577,7 @@ void contract_a77dfc7d00d15ce36591(type_b5362a100da977c7& self) noexcept;
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures circular_ring_bounds_valid(self)
+//@ ensures self.cb == nullptr && self.idx == 0
 //@ throws true
 //@ modifies self
 void contract_a830764170ca1f8c4420(type_342d04f02686ae54& self);

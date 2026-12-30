@@ -208,6 +208,7 @@ void contract_c40e1365e0de71e34ed8(type_a438c43da6ab71fb& self, type_68f0ee718be
 //@ antt expiring_fifo_queue_valid(self) -> bool
 //@ requires true
 //@ ensures expiring_fifo_queue_valid(self)
+//@ ensures self._size == 0
 //@ throws false
 //@ modifies self
 void contract_d52aa6453928f1a7043a(type_0b53a0fd437f1219& self) noexcept;
@@ -253,6 +254,7 @@ void contract_e22abbdd0d28da50200d(type_9de1345252f1fc84& self, type_f6921085750
 //@ antt expiring_fifo_queue_valid(self) -> bool
 //@ requires callback_contract_217(on_expiry)
 //@ ensures expiring_fifo_queue_valid(self)
+//@ ensures self._size == 0
 //@ throws true
 //@ modifies self
 void contract_e253c41ec7ae046285ad(type_0b53a0fd437f1219& self, type_67a216127ae495e1 on_expiry);

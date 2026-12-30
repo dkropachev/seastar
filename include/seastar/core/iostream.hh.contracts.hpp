@@ -314,6 +314,7 @@ bool contract_431cfd8274a08af39b53(const type_6f833795566c4811& self) noexcept;
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._buffer_size == 0 && self._end == 0 && self._zc_len == 0 && self._trim_to_size == false && self._batch_flushes == false && self._flush == false && self._flushing == false
 //@ throws false
 //@ modifies self
 void contract_49383873509522792a80(type_224128c0247a7422& self) noexcept;
@@ -703,6 +704,7 @@ void contract_c852f80d57910799d44e(type_1f39b6bfc89ebbb6& self, type_36e3a195843
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._eof == false
 //@ throws false
 //@ modifies self
 void contract_caea4ce24066ab9545e3(type_6f833795566c4811& self, type_a39482eb72bd939a fd) noexcept;
@@ -713,6 +715,7 @@ void contract_caea4ce24066ab9545e3(type_6f833795566c4811& self, type_a39482eb72b
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._eof == false
 //@ throws false
 //@ modifies self
 void contract_d4efcd2d1e0b0b57b6e8(type_6f833795566c4811& self) noexcept;

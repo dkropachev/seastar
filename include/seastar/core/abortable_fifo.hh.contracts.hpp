@@ -80,6 +80,7 @@ void contract_2246ea237ae285777643(type_7e13b5530c87a22f& self, type_fcbe27e9b6b
 //@ antt abortable_fifo_queue_valid(self) -> bool
 //@ requires true
 //@ ensures abortable_fifo_queue_valid(self)
+//@ ensures self._size == 0
 //@ throws false
 //@ modifies self
 void contract_2f86bab67911688225ff(type_b51cbc1d6c424dc1& self) noexcept;
@@ -165,6 +166,7 @@ bool contract_46eebbcdd0c9bd36719d(const type_b51cbc1d6c424dc1& self) noexcept;
 //@ antt abortable_fifo_queue_valid(self) -> bool
 //@ requires callback_contract_217(on_abort)
 //@ ensures abortable_fifo_queue_valid(self)
+//@ ensures self._size == 0
 //@ throws true
 //@ modifies self
 void contract_474e31cb2f947a00a52e(type_b51cbc1d6c424dc1& self, type_368c4426062679b3 on_abort);

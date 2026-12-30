@@ -1235,6 +1235,7 @@ void contract_afdd056cda7d978c757c(type_0618045f23cc2043& self);
 //@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
 //@ ensures sharded_instances_initialized(self)
+//@ ensures self._container == nullptr
 //@ throws false
 //@ modifies self
 void contract_b03a56a42f00bad252c2(type_099b3e150dc92202& self) noexcept;

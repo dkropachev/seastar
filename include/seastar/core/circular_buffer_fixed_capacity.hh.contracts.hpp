@@ -186,6 +186,7 @@ void contract_2d45809cadb308d65cc2(type_8f2d97acc2472365& self, type_f7aaa05164d
 //@ antt fixed_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures fixed_ring_bounds_valid(self)
+//@ ensures self._begin == 0 && self._end == 0
 //@ throws true
 //@ modifies self
 void contract_31e92fa4600322eb695c(type_36cff5114d9a1b63& self);
