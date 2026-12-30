@@ -1359,7 +1359,7 @@ def bitops_byteorder:
     and (.linked_envelope | .entry_in_executable_segment == true
          and .has_gnu_stack == true and .executable_stack == false and .has_eh_frame == true));
 def source:
-  common and .schema_version == 10 and .kind == "seastar-full-verification-report"
+  common and .schema_version == 10 and .kind == "cpp-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
   and .overall_verdict == "unproved" and .whole_project_complete == false
   and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0
@@ -1460,7 +1460,7 @@ def record_methods:
           .fields == [{field:"masked",offset:8,width:1},{field:"length",offset:9,width:7}]
           and .length == {flag_cost:4,additions:[[126,2],[127,8]]})));
 def matrix:
-  common and .schema_version == 6 and .kind == "seastar-executable-matrix-report" and .overall_verdict == "incomplete"
+  common and .schema_version == 6 and .kind == "cpp-executable-matrix-report" and .overall_verdict == "incomplete"
   and (.bitfield_getter_checks | getters)
   and (.frame_header_method_checks | record_methods)
   and (.bitops_and_byteorder_checks | bitops_byteorder)

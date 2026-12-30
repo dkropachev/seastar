@@ -3,7 +3,7 @@
 Seastar's full 6-profile incremental verification, two-phase replay bundle
 export/verification, clean-vs-incremental equivalence, and measured CI budget
 enforcement are implemented natively in Rust via `contracts-incremental` and
-`contracts-seastar` (`contracts seastar verify`, pinned by
+`contracts-cpp` (`contracts cpp verify`, pinned by
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
@@ -36,7 +36,7 @@ clean and incremental bundles in separate processes against the checkout.
 It compares each breakdown with the live report and checks the sums
 across all profiles and subsystems.
 
-Read the current counts from the output of `contracts seastar verify`.
+Read the current counts from the output of `contracts cpp verify`.
 Use the revision in that report to identify the checkout. The thresholds
 in [the CI check](check-coverage.jq) are lower bounds.
 
@@ -44,7 +44,7 @@ in [the CI check](check-coverage.jq) are lower bounds.
 jq '{source_revision, whole_project_complete, warm_cache_hits,
      evidence: .scoped_obligations.evidence_coverage,
      profiles: [.gate_report.profiles[] | {profile_id, verdict_counts}]}' \
-  seastar-full-verification-report.json
+  cpp-full-verification-report.json
 ```
 
 The following measurements are from [Seastar 7083f9f](https://github.com/dkropachev/seastar/commit/7083f9fc1767914d7c0024f3e599df7b37cbf0c1)
@@ -89,7 +89,7 @@ elapsed time, memory, hit rate and limits. The overall result remains
 # Use the same container paths as the CMake builds and a primed Bazel root.
 jq -n --arg backend /out-verify/backend --arg build /build \
   -f /source/contracts/ci/projection-plan.jq > /out-verify/plan.json
-contracts --root /source --container never seastar verify --output /out-verify \
+contracts --root /source --container never cpp verify --output /out-verify \
   --cmake-build-dir /build --projection-plan /out-verify/plan.json --workers 4 --json
 ```
 

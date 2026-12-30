@@ -1,7 +1,7 @@
 # Seastar Complete-Coverage CI Gate Integration (`dkropachev/cpp-contracts#189`)
 
 This document describes Seastar's complete-coverage CI gate integration via the
-native Rust `contracts` CLI (`contracts-gate`, `contracts-seastar`, pinned by
+native Rust `contracts` CLI (`contracts-gate`, `contracts-cpp`, pinned by
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
@@ -128,8 +128,8 @@ contracts --root . --container never gate --format json
 Inside the pinned dual-kernel AnTT toolchain container (`contracts.toml [toolchain].image`):
 
 ```sh
-contracts --root . --container never seastar verify \
-  --output build/seastar-verify --workers 4 --json
+contracts --root . --container never cpp verify \
+  --output build/cpp-verify --workers 4 --json
 ```
 
 The command above runs without a production plan. It records zero lint
@@ -165,8 +165,8 @@ field offsets and return instructions. Use the current report for totals.
 ### Check the six-profile executable pilots
 
 ```sh
-contracts --root . --container never seastar matrix \
-  --output build/seastar-matrix --json
+contracts --root . --container never cpp matrix \
+  --output build/cpp-matrix --json
 ```
 
 The matrix exits 1 with `overall_verdict == "incomplete"`. Inspect each
@@ -219,5 +219,5 @@ jq '{
   cold_elapsed_ms: .clean_elapsed_ms,
   warm_elapsed_ms: .warm_elapsed_ms,
   budget_checks: .gate_report.budget.checks
-}' build/seastar-verify/verify-summary.json
+}' build/cpp-verify/verify-summary.json
 ```

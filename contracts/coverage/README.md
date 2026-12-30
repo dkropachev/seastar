@@ -17,15 +17,15 @@ Verification is orchestrated by the native Rust `contracts` CLI pinned in
 contracts --root . --container never backlog --fail-on-pending --format json
 contracts --root . --container never lint --format json
 contracts --root . --container never boundaries validate --format json
-contracts --root . --container never seastar verify-assets --json
-contracts --root . --container never seastar coverage --json
-contracts --root . --container never seastar suite --json
+contracts --root . --container never cpp verify-assets --json
+contracts --root . --container never cpp coverage --json
+contracts --root . --container never cpp suite --json
 
 # Full 6-profile dual-kernel AnTT verification, replay bundles & complete-coverage gate:
-contracts --root . seastar verify --output build/seastar-verify --workers 4 --json
+contracts --root . cpp verify --output build/cpp-verify --workers 4 --json
 
 # Full 6-profile 5-stage M2 executable matrix (`align` + `gate` × 6 profiles):
-contracts --root . seastar matrix --output build/seastar-matrix --json
+contracts --root . cpp matrix --output build/cpp-matrix --json
 ```
 
 Unexamined optional build dimensions (DPDK, non-Linux, non-x86-64, GCC,
@@ -117,6 +117,6 @@ the 6-profile `contracts/ci/contexts.json`.
 
 Generated reports stay under `build`; Seastar sidecars and `contracts.toml` /
 `contracts/boundaries.toml` belong in this fork (`dkropachev/seastar`), while
-reusable verifier crates (`contracts-seastar`, `contracts-cli`, etc.) live in
+reusable verifier crates (`contracts-cpp`, `contracts-cli`, etc.) live in
 `dkropachev/cpp-contracts`. The upstream `scylladb/seastar` repository remains
 strictly read-only.
