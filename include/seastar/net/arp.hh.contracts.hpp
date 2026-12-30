@@ -155,6 +155,7 @@ void contract_4d575d72751d9c1f3fcc(const type_f9633da2ce50d995& self, type_95b6d
 //@ ensures arp_resolution_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_4f238cc495638e4c504e(type_e2c3feca5e7bd991& self, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::arp_for::l2self() const noexcept

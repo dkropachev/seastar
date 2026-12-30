@@ -378,6 +378,7 @@ void contract_7265c0375d43ab059f7a(type_b4aa8a46ce29783c& self, type_a1f4b99c3cc
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_762a1313a10dec599b96(type_4609253bdcee8081& self, type_7426afc489d0eef9 p, type_7779c3ff5f793192 from, type_7779c3ff5f793192 to);
 
 //@ target seastar::net::ip_hdr::offset()
@@ -659,5 +660,6 @@ bool contract_fa54859cd67134443062(type_b65abedecf13ce13& self);
 //@ modifies p
 //@ modifies iph
 //@ modifies handled
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_fc838dda94081b0eb582(type_b712ed23629dad34& self, type_5ef4df33488df4df p, type_17f0015e3e529157 iph, type_34361a0304b4535c from, type_862449af40b15120 handled);
 }

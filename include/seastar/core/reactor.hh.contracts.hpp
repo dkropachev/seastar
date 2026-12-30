@@ -170,6 +170,7 @@ type_dcd3d31da154d878 contract_0f49f4a304f920d9746f(type_8cf4ffed8189d470& self,
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &self == &old(self)
 void contract_111f1e44015be106affa(type_9b0b3793682f079b& self, type_9943f32293a628f7 arg0, type_0a399df5bf480667 runtime);
 
 //@ target seastar::reactor::wait_for_stop::(lambda at include/seastar/core/reactor.hh:598:46)::operator()() const
@@ -437,6 +438,7 @@ type_433ad827b46c52dd contract_a360558c77e828d081a0(const type_8cf4ffed8189d470&
 //@ ensures reactor_engine_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_aed2dd5ab1471d5f8f02(type_893fecd94d2ce489& self, type_1ccd4ff48d738a8a res) noexcept;
 
 //@ target seastar::reactor::uptime() const
@@ -542,6 +544,7 @@ void contract_e4bffcc744a4f986ea9c(type_4201cba68c0c3f34 func);
 //@ ensures reactor_engine_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e9525b7fb0a178ffb414(type_893fecd94d2ce489& self, type_57beb24ed10e6c79 eptr) noexcept;
 
 //@ target seastar::reactor::signals::~signals()

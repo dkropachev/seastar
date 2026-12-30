@@ -1205,6 +1205,7 @@ void contract_9e25ca87e311b386a7c2(type_187d43751ec4c99d& self);
 //@ modifies client
 //@ modifies data
 //@ modifies permit
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_9e2e940a99c009aa70c7(type_7542ed3948264f84& self, type_b601df7ee8ee1411 client, type_c95a1403c13bce2f timeout, type_f4434026a8fc5bca msg_id, type_a549549e99f6820b data, type_248303506afa426c permit);
 
 //@ target seastar::rpc::rcv_reply::get_reply(seastar::rpc::client &, seastar::rpc::rcv_buf)

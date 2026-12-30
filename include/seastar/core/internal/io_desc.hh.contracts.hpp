@@ -35,6 +35,7 @@ type_0d36a9385ea9d41a contract_87f174369719b29c0cee(type_99d94d0944e28457& self,
 //@ ensures io_completion_desc_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8a0a2f7e6d772bc013fb(type_99d94d0944e28457& self, type_5d211299914f66d1 res);
 
 //@ target seastar::kernel_completion::kernel_completion(seastar::kernel_completion &&)

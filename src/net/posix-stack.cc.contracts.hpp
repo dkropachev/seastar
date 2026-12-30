@@ -372,6 +372,7 @@ type_9a16948310f63c96 contract_053bbfc0474b22813a17(type_94acc2968c4a0d25& self)
 //@ ensures posix_socket_options_consistent(self, result)
 //@ throws true
 //@ modifies _fd
+//@ ensures result == true || result == false
 bool contract_06949a937b7276f90f09(const type_88a81b6de4ffebe0& self, type_05bf07cce4e84009 _fd);
 
 //@ target seastar::net::posix_connected_socket_operations::set_keepalive_parameters(seastar::file_desc &, const std::variant<seastar::net::tcp_keepalive_params, seastar::net::sctp_keepalive_params> &) const
@@ -383,6 +384,7 @@ bool contract_06949a937b7276f90f09(const type_88a81b6de4ffebe0& self, type_05bf0
 //@ ensures posix_socket_options_consistent(self, _fd)
 //@ throws true
 //@ modifies _fd
+//@ ensures &self == &old(self)
 void contract_0809ec58974da2a45b11(const type_88a81b6de4ffebe0& self, type_05bf07cce4e84009 _fd, type_77b5b2341aeb296d params);
 
 //@ target seastar::net::posix_socket_impl::find_port_and_connect(seastar::socket_address, seastar::socket_address, seastar::transport)
@@ -853,6 +855,7 @@ void contract_527dbfe8d2e171486bc0(const type_129586bb53972518& self, type_05bf0
 //@ ensures posix_socket_options_consistent(self, result)
 //@ throws true
 //@ modifies _fd
+//@ ensures &result != nullptr
 type_47b45862f093d5f0 contract_52a9a0769dcb2e158169(const type_88a81b6de4ffebe0& self, type_05bf07cce4e84009 _fd);
 
 //@ target seastar::net::posix_connected_socket_operations::set_nodelay(seastar::file_desc &, bool) const
@@ -864,6 +867,7 @@ type_47b45862f093d5f0 contract_52a9a0769dcb2e158169(const type_88a81b6de4ffebe0&
 //@ ensures posix_socket_options_consistent(self, fd)
 //@ throws true
 //@ modifies fd
+//@ ensures &self == &old(self)
 void contract_52e55abe358190d38bba(const type_88a81b6de4ffebe0& self, type_05bf07cce4e84009 fd, bool nodelay);
 
 //@ target seastar::net::posix_network_stack::network_interfaces::posix_network_interface_impl::mtu() const
@@ -1683,6 +1687,7 @@ type_fbf96404fc73b572 contract_b42482f51062edcccb2f(type_849ba73c3e1de080& self)
 //@ ensures posix_socket_options_consistent(self, _fd)
 //@ throws true
 //@ modifies _fd
+//@ ensures &self == &old(self)
 void contract_bd7724e432239c739391(const type_88a81b6de4ffebe0& self, type_05bf07cce4e84009 _fd, bool keepalive);
 
 //@ target seastar::net::posix_connected_socket_impl::set_keepalive(bool)
@@ -2102,5 +2107,6 @@ void contract_f864b24cb342becb51f4(type_547922237fd97308& self) noexcept;
 //@ ensures posix_socket_options_consistent(self, result)
 //@ throws true
 //@ modifies fd
+//@ ensures result == true || result == false
 bool contract_fecceec7c1d47823b93c(const type_88a81b6de4ffebe0& self, type_05bf07cce4e84009 fd);
 }

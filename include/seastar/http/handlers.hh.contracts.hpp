@@ -88,5 +88,6 @@ void contract_de920fa5c5be406d610a(type_b7a57730a38a3dd1& self);
 //@ ensures http_handler_reply_future(self, path, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_e722aeef668fb9ce90dd(type_b7a57730a38a3dd1& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 }

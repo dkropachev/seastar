@@ -50,6 +50,7 @@ type_60ce8a633809b33c contract_0f951d0f03c292d61bee(const type_ced7918b8278458d&
 //@ ensures task_disposed_after_run(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_348ed9802199d554c637(type_ced7918b8278458d& self) noexcept;
 
 //@ target seastar::task::get_backtrace() const
@@ -84,6 +85,7 @@ void contract_4108d9577c32850a51e1(type_ced7918b8278458d& self, type_d4ff23ae7cf
 //@ ensures task_handle_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_554dd0f36047a30b contract_4baad8314746471a7b16(type_ced7918b8278458d& self) noexcept;
 
 //@ target seastar::task::set_scheduling_group(seastar::scheduling_group) noexcept

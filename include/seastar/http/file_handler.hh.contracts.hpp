@@ -95,6 +95,7 @@ void contract_81d1afa52658729974ed(type_344c71eeefc80a8b& self, type_ab24cb8636b
 //@ throws true
 //@ modifies self
 //@ modifies s
+//@ ensures &result != nullptr
 type_203259f2566547e0 contract_f510ae7a1b24ca39dea3(type_8438238c593474f6& self, type_c67d62215151c4ac req, type_ab24cb8636b93760 extension, type_cb7be0da9468a035 s);
 
 //@ target seastar::httpd::file_interaction_handler::file_interaction_handler(seastar::httpd::file_transformer *)

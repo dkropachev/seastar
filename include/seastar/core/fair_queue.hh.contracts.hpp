@@ -156,6 +156,7 @@ void contract_4fc90c985ead28c03105(type_1da6bcddc1cd87f6& self, type_dd2440ebb39
 //@ ensures fq_class_entry_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_003e31761f6cee1e contract_64fc73fce9e58a3aea77(type_ade671a39c22fe02& self);
 
 //@ target seastar::fair_queue_entry::fair_queue_entry(unsigned long) noexcept
@@ -176,6 +177,7 @@ void contract_6a4291374f059c72784f(type_9478e01fa18bef70& self, type_823d8a5e633
 //@ ensures fq_ticket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_ac3a23e3d4ffd20c contract_7bd20cc828aeff9641a0(type_ade671a39c22fe02& self);
 
 //@ target seastar::fair_queue::priority_class_group_data::priority_class_group_data(const seastar::fair_queue::priority_class_group_data &)

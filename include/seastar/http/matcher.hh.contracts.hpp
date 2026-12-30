@@ -56,6 +56,7 @@ void contract_7d9876c73d5d23c1da05(type_28e86060873681e2& self, type_ab24cb8636b
 //@ throws true
 //@ modifies self
 //@ modifies param
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_8745550dbb648a562532(type_f507269e47217367& self, type_ab24cb8636b93760 url, type_1ccd4ff48d738a8a ind, type_300d756dcabd4daf param);
 
 //@ target seastar::httpd::matcher::~matcher()

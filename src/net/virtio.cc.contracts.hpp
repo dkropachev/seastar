@@ -985,6 +985,7 @@ void contract_d9fd6e74a40b923f3335(type_06f3c89b82072fea& self, type_80d86492a76
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_daa9a3bdba363bdc6961(type_0e7ae21b5579e127& self);
 
 //@ target seastar::virtio::qp::common_config(seastar::virtio::ring_config &)

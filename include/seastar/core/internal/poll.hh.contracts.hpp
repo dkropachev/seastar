@@ -54,6 +54,7 @@ bool contract_30411afce1924b12433c(type_4d7d628d8d920b61& self);
 //@ ensures pollable_fd_state_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_36550dc64974ab66fa56(type_3cca4e168a1830b8& self);
 
 //@ target seastar::pollfn::poll()

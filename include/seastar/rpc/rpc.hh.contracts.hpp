@@ -638,6 +638,7 @@ void contract_3fb7d3a9566201fa40d6(type_955c8ce736fc0e4d& self, type_4201cba68c0
 //@ modifies server
 //@ modifies fd
 //@ modifies addr
+//@ ensures &result != nullptr
 type_823fd9427f6d1910 contract_438303b29cf0124f9599(type_71e6600231fa2e7d& self, type_18ac5b52cda06ce8 server, type_74c219ca701bddd2 fd, type_040e9493f6a119df addr, type_48818db625a93865 id);
 
 //@ target seastar::rpc::client::make_stream_sink::(lambda at include/seastar/rpc/rpc.hh:627:40)::operator()::(lambda at include/seastar/rpc/rpc.hh:645:33)::operator()::(lambda at include/seastar/rpc/rpc.hh:648:39)::operator()() const
@@ -1140,6 +1141,7 @@ type_929260ad9b9ea9fe contract_d0b41abafecb7a7db778(const type_8d1b15cffe5ba82f&
 //@ ensures peer_address_matches_endpoint(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_040e9493f6a119df contract_d1bf91f771e01e9df3da(const type_315ec9cd36fbfa10& self);
 
 //@ target seastar::rpc::connection::serializer()
@@ -1202,6 +1204,7 @@ void contract_e131d19613091a7ee058(type_3d5c029262c8466d& self, type_aa08274c5f3
 //@ modifies self
 //@ modifies arg0
 //@ modifies data
+//@ ensures &self == &old(self)
 void contract_e1bd98f4536b07efbcf7(type_78066042f4d38de4& self, type_dc45aa2b156209a9 arg0, type_cb27f85acb3a7b0b arg1, type_610b44a3e8daf23a data);
 
 //@ target seastar::rpc::protocol::server::server(seastar::rpc::protocol<Serializer, MsgType> &, seastar::rpc::server_options, seastar::server_socket, seastar::rpc::resource_limits)
@@ -1337,5 +1340,6 @@ type_1ccd4ff48d738a8a contract_fa82ba6db5e6ca1828da(const type_22f4ae8fdcb1bf5f&
 //@ ensures optional_handler_holds_gate(self, msg_id, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_6ceb9cbf6fc5a0c7 contract_fd19f63ebf2c32ac1c34(type_71e6600231fa2e7d& self, type_433ad827b46c52dd msg_id);
 }

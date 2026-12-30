@@ -239,6 +239,7 @@ type_70cfe544b1611072 contract_585cb7e19af909cb65ba(type_ab24cb8636b93760 name, 
 //@ ensures stage_batch_queue_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_5c572194c96e70076646(type_f4e8bc7735a60a5d& self) noexcept;
 
 //@ target seastar::execution_stage::poll() const noexcept

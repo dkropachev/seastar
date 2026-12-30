@@ -136,6 +136,7 @@ void contract_0e11ee45bf54fb0e5b17(type_3a93daf37122326a& self, type_05dceb512be
 //@ ensures log_writer_invoked(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_94df3091aa6647a1 contract_17bb8b7f2c59e7beb3ce(type_3671539737100d1f& self, type_94df3091aa6647a1 arg0);
 
 //@ target seastar::logger::name() const noexcept

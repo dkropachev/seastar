@@ -296,6 +296,7 @@ type_6576ece306131d42 contract_180eec8e53b87fc3ce86(type_e632b7095b0bf32c val);
 //@ ensures json_element_serialized(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_71fc1fac5cd5e6f9 contract_1a0685c96255e286364d(type_d0b4665645eda2fb& self);
 
 //@ target seastar::json::json_list_template::write(seastar::output_stream<char> &) const
@@ -329,6 +330,7 @@ type_6e2adac173cc452c contract_1f1757d2835f1db277b1(type_f3a40a921398ac76& self,
 //@ ensures json_object_serialized(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_71fc1fac5cd5e6f9 contract_22976eb1ab2d6a6c5eee(const type_1009065d9cc4e856& self);
 
 //@ target seastar::json::jsonable::operator=(const seastar::json::jsonable &)
@@ -530,6 +532,7 @@ void contract_7dae03524d3785741fb3(type_1009065d9cc4e856& self);
 //@ ensures json_element_written_to_stream(self, s, result)
 //@ throws true
 //@ modifies s
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_8765ef601f7f82b10fae(const type_d0b4665645eda2fb& self, type_9920d12308d4f88d s);
 
 //@ target seastar::json::stream_range_as_array::(lambda at include/seastar/json/json_elements.hh:365:12)::operator()::(lambda at include/seastar/json/json_elements.hh:366:114)::operator()(seastar::output_stream<char> &, const type-parameter-0-0 &, const type-parameter-0-1 &, bool &) const

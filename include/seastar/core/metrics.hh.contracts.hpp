@@ -253,6 +253,7 @@ void contract_13a56334f8253cfadc80(type_bacc88aa5deb3fd6& self, type_b19ab0ffcf2
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1438ffe6024b9cfb3eee(type_5814b3ed68ab750a& self);
 
 //@ target seastar::metrics::make_histogram(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, type-parameter-0-0 &&)
@@ -427,6 +428,7 @@ type_929260ad9b9ea9fe contract_56f99c65ae6e1d1d6176(const type_f7553e19b04869cb&
 //@ ensures metric_definition_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_574e8b23db2adcbeedd5(type_5814b3ed68ab750a& self) noexcept;
 
 //@ target seastar::metrics::impl::metric_groups_def::metric_groups_def(const seastar::metrics::impl::metric_groups_def &)
@@ -457,6 +459,7 @@ type_ab24cb8636b93760 contract_5a6599bc493b2bfcb4dd(const type_cb9e8fcefe61c53d&
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_aeb5cc6d71fba46f contract_605322b062ee43de4142(type_2e902b5c7cf94524& self, type_5af8d5578e72358b name, type_4f8feedc7b37d681 md);
 
 //@ target seastar::metrics::impl::metric_groups_def::add_group(seastar::basic_sstring<char, unsigned int, 15>, const std::vector<seastar::metrics::metric_definition> &)
@@ -467,6 +470,7 @@ type_aeb5cc6d71fba46f contract_605322b062ee43de4142(type_2e902b5c7cf94524& self,
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_aeb5cc6d71fba46f contract_6341cebcd37f97bc8266(type_2e902b5c7cf94524& self, type_5af8d5578e72358b name, type_5881ae0698fb6c49 l);
 
 //@ target seastar::metrics::impl::escaped_string::escaped_string(seastar::metrics::impl::escaped_string &&)
@@ -571,6 +575,7 @@ type_3773433d3d8bf911 contract_88645231006b56e96a7d(type_f67ab10ad4e4c531 f);
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_aeb5cc6d71fba46f contract_89a0d25f1f35b3bad44b(type_2e902b5c7cf94524& self, type_5af8d5578e72358b name, type_cabba7242930e41a l);
 
 //@ target seastar::metrics::make_summary(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, type-parameter-0-0 &&)

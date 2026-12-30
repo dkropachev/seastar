@@ -191,6 +191,7 @@ void contract_87d96b65cb0fa19c6d2f(type_5c0fe490f8ff95b1& self, type_ebf8a723598
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_908d85dcb5a867a56546(type_d25a5de5ea2f8029& self);
 
 //@ target seastar::async(seastar::thread_attributes, type-parameter-0-0 &&, type-parameter-0-1 &&...) noexcept

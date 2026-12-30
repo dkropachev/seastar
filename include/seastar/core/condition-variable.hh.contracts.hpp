@@ -116,6 +116,7 @@ void contract_0cc6ca785cc34faa2205(type_331df51882f04a7f& self, type_ebf8a723598
 //@ ensures waiter_notified(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1318ebf93e69124fde5b(type_fc917da2c7c122b3& self) noexcept;
 
 //@ target seastar::condition_variable::waiter::waiter()
@@ -561,6 +562,7 @@ type_fb9a9d6c39448f98 contract_e7ec235ec09f44df514a(type_d9c648deaca26dff& self,
 //@ ensures waiter_failed_with(self, arg0)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e9b8e0bda4d3ba90ba6f(type_fc917da2c7c122b3& self, type_57beb24ed10e6c79 arg0) noexcept;
 
 //@ target seastar::condition_variable::when() noexcept

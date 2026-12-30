@@ -937,6 +937,7 @@ void contract_4eb8e75ff2dc904580b8(type_8709d3238b576320& self, type_e2326e1a132
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4fbf8c19b6012d77cedc(type_2bc9ebce8a66c595& self, type_63502eaf7d0ec8a3 arg0);
 
 //@ target seastar::tls::server_credentials::operator=(seastar::tls::server_credentials &&) noexcept

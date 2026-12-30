@@ -85,6 +85,7 @@ void contract_4c78a68a98c040e1a6d7(type_cf95aacd471f29aa& self) noexcept;
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_601d585ea3d287fb09db(type_cf95aacd471f29aa& self, type_57beb24ed10e6c79 arg0);
 
 //@ target seastar::syscall_work_queue::submit(seastar::noncopyable_function<type-parameter-0-0 ()>) noexcept
@@ -123,6 +124,7 @@ void contract_6db19b7f59055100c07b(type_324108028faeb34b& self, type_b19ab0ffcf2
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_743b3d2fde5acb799c7a(type_cf95aacd471f29aa& self);
 
 //@ target seastar::syscall_work_queue::work_item_returning::set_exception(std::__exception_ptr::exception_ptr)
@@ -144,5 +146,6 @@ void contract_7e8f81870e99f238d227(type_324108028faeb34b& self, type_57beb24ed10
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8e1e9b805b3dc7e8e641(type_cf95aacd471f29aa& self);
 }

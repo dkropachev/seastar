@@ -156,6 +156,7 @@ bool contract_23947f1ecc7c4e9db900(const type_a86317766ea97911& self) noexcept;
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_24ae516747ac87f7149b(type_55f3c50e439f933c& self, type_5fbf8d2ec570bdf5 arg0, type_729757cd22cb5083 arg1);
 
 //@ target seastar::tls::certificate_credentials::operator=(const seastar::tls::certificate_credentials &)
@@ -214,6 +215,7 @@ type_ff5171dbcd3a801c contract_5acd165cd010ed9665ef(type_55f3c50e439f933c& self,
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_61e46baf07feb8b05c15(type_55f3c50e439f933c& self, type_5fbf8d2ec570bdf5 arg0, type_729757cd22cb5083 arg1, type_ab24cb8636b93760 password);
 
 //@ target fmt::v11::formatter::format(const std::variant<seastar::basic_sstring<char, unsigned int, 15>, seastar::net::inet_address> &, type-parameter-0-0 &) const
@@ -267,6 +269,7 @@ type_929260ad9b9ea9fe contract_7c442e755f773e067897(const type_726f5765e1f319dd&
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7c5462b6915636cd1a29(type_55f3c50e439f933c& self, type_5fbf8d2ec570bdf5 arg0, type_729757cd22cb5083 arg1);
 
 //@ target seastar::tls::server_credentials::operator=(const seastar::tls::server_credentials &)
@@ -361,6 +364,7 @@ void contract_df4c97bd17d76c45f502(type_55f3c50e439f933c& self, type_731b22f989b
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e0a69351e1d9ff9ea98b(type_55f3c50e439f933c& self, type_5fbf8d2ec570bdf5 cert, type_5fbf8d2ec570bdf5 key, type_729757cd22cb5083 arg2);
 
 //@ target fmt::v11::formatter::format(seastar::tls::subject_alt_name_type, type-parameter-0-0 &) const

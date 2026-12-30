@@ -231,5 +231,6 @@ void contract_b82334006c697b309693(type_ad430a16b7d6127f p, type_a764e83f9a218cd
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c9fbb17e13b4fdcc0682(type_f5dd505b1307f8b1& self);
 }

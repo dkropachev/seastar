@@ -136,6 +136,7 @@ void contract_2baa17f2ec14487cba76(type_4359207ee0df8971& self, int fd, type_7c5
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_385f2a11043542fc5ae5(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_f7f87915e479fb97 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::flags() const
@@ -167,6 +168,7 @@ type_7c58b2f811625ce3 contract_3e181f7685d292fc9cd7(const type_6498f4aa13ff7d34&
 //@ modifies self
 //@ modifies buffer
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_4698bdf3fd31cfee4468(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_bbccd59c2eb9b737 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::write_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -182,6 +184,7 @@ type_85e298c11cea490f contract_4698bdf3fd31cfee4468(type_6498f4aa13ff7d34& self,
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_655e7e445eefa55731e3(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::blockdev_file_impl::blockdev_file_impl(int, seastar::open_flags, seastar::file_open_options, const seastar::internal::fs_info &, unsigned long)
@@ -264,6 +267,7 @@ type_929260ad9b9ea9fe contract_9f401cec4462399d0d5c(type_e86200ea20ffac0d& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_a4ab9788a830c3d36643(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_real_impl::posix_file_real_impl(int, seastar::open_flags, std::atomic<unsigned int> *, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, seastar::nowait_mode, bool, bool)
@@ -334,5 +338,6 @@ void contract_fbbb911960f03c3d30e3(type_1b39495edf089070& self, type_caa1326e7c8
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_96590feb49c8d8d0 contract_fd15eb561ab5720090a5(type_6498f4aa13ff7d34& self);
 }

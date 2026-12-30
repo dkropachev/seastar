@@ -132,6 +132,7 @@ type_040e9493f6a119df contract_01f16fba767d5ece5769(type_923b7ceb35ca5153& self)
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_040e9493f6a119df contract_0ca2b7c6c621fa168a9c(type_e79fb8e0ba91ccf8& self);
 
 //@ target seastar::make_ipv4_address(const seastar::ipv4_addr &) noexcept
@@ -166,6 +167,7 @@ void contract_27f696f6a57be1c2a469(type_338282fa13224809& self);
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_7733aff5b35b3512 contract_3944572edb9c611e89fa(type_e79fb8e0ba91ccf8& self);
 
 //@ target seastar::network_stack::stats(unsigned int)
@@ -177,6 +179,7 @@ type_7733aff5b35b3512 contract_3944572edb9c611e89fa(type_e79fb8e0ba91ccf8& self)
 //@ ensures netstack_instance_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_49d4843163a72a45 contract_3a2134369df80a2ca573(type_591cae14e3e430af& self, unsigned int scheduling_group_id);
 
 //@ target seastar::is_port_unspecified(const seastar::ipv4_addr &) noexcept
@@ -199,6 +202,7 @@ bool contract_3faf1fd855a38d3c9045(type_64cc4838ea3d441f addr) noexcept;
 //@ ensures netstack_instance_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_4ebfa24c2f2766ce contract_47f5d1b50221fdce279d(type_591cae14e3e430af& self, type_040e9493f6a119df sa, type_47127684de92f803 opts);
 
 //@ target seastar::is_ip_unspecified(const seastar::ipv4_addr &) noexcept
@@ -266,6 +270,7 @@ type_040e9493f6a119df contract_6037c3634653c2693a18(type_923b7ceb35ca5153& self)
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_44c2cb405a38bf24 contract_6dae8fc369c68a514284(type_e79fb8e0ba91ccf8& self);
 
 //@ target seastar::network_stack::socket()
@@ -277,6 +282,7 @@ type_44c2cb405a38bf24 contract_6dae8fc369c68a514284(type_e79fb8e0ba91ccf8& self)
 //@ ensures netstack_instance_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_f763e029319a9628 contract_795b8a8cc22f3047fa2b(type_591cae14e3e430af& self);
 
 //@ target seastar::net::datagram::get_buffers()
@@ -300,6 +306,7 @@ type_7733aff5b35b3512 contract_9eb5b80157372512e4b0(type_923b7ceb35ca5153& self)
 //@ ensures netstack_instance_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == true || result == false
 bool contract_a44b6336c52145017b6e(type_591cae14e3e430af& self);
 
 //@ target seastar::net::datagram::get_dst_port()
@@ -336,6 +343,7 @@ bool contract_a77eff2d1f3514abdb47(const type_3ccca4fee51d362e& self) noexcept;
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_040e9493f6a119df contract_b6a2d2ab582d36d49e7c(type_e79fb8e0ba91ccf8& self);
 
 //@ target seastar::net::datagram_channel::~datagram_channel()
@@ -371,6 +379,7 @@ void contract_c40ec3e5c6ceae6fe1c1(type_40ec4ff542bfab13& self);
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_f7fce41c4d82fb92 contract_c9372b23c968cb7bab48(type_591cae14e3e430af& self, type_861fdf1b8597568f local);
 
 //@ target seastar::net::datagram::datagram(std::unique_ptr<seastar::net::datagram_impl> &&) noexcept
@@ -403,6 +412,7 @@ void contract_d5d4ede7bf183a4ff79a(type_e3cb7dfb85ae67a9& self);
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_f7fce41c4d82fb92 contract_df46b1bd5845efb04f75(type_591cae14e3e430af& self, type_9e6e358ea5daa087 arg0);
 
 //@ target seastar::listen_options::set_fixed_cpu(unsigned int)
@@ -439,6 +449,7 @@ bool contract_e9f62473e9f8b56df9c5(const type_338282fa13224809& self) noexcept;
 //@ ensures netstack_instance_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_eccb30fa3bf4ea7e879f(type_591cae14e3e430af& self, unsigned int scheduling_group_id);
 
 //@ target seastar::server_socket::~server_socket()

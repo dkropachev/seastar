@@ -325,6 +325,7 @@ type_929260ad9b9ea9fe contract_4db3a00475616291b884(const type_720d83f02b1fa2d3&
 //@ ensures returns_waiting_task_of_state(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_554dd0f36047a30b contract_5bb1b740460746d82523(type_e39b0e539174827a& self);
 
 //@ target seastar::internal::identity_futures_vector::run(std::vector<type-parameter-0-0, std::allocator<type-parameter-0-0>>) noexcept

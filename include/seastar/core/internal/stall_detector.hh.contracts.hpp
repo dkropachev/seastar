@@ -74,6 +74,7 @@ void contract_2778d7ad63c7a0da8681(type_d15d7567b0145ade& self);
 //@ ensures stall_detector_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_299687bd39b372dee2b3(type_ecd911f1102670e9& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::~data_area_reader() noexcept
@@ -158,6 +159,7 @@ type_433ad827b46c52dd contract_7a7eca14da514462b04b(type_d15d7567b0145ade& self)
 //@ ensures stall_detector_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_903380ff2612122a687b(type_ecd911f1102670e9& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::read_struct()

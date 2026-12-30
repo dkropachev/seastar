@@ -207,6 +207,7 @@ void contract_24142a36031e82315b0a(type_b20e4e2e7028103d& self, type_9000053b635
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_2c7ce71b5c31788a53a7(type_b20e4e2e7028103d& self, type_57beb24ed10e6c79 arg0);
 
 //@ target seastar::smp::submit_to(unsigned int, seastar::smp_submit_to_options, type-parameter-0-0 &&) noexcept
@@ -416,6 +417,7 @@ type_ffae53cce9faeb4a contract_6a6343b054205852692f(unsigned int t, type_db3dff7
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7ac31af8f4780d798df1(type_b20e4e2e7028103d& self);
 
 //@ target seastar::smp_message_queue::async_work_item_base::fail_with(std::__exception_ptr::exception_ptr)

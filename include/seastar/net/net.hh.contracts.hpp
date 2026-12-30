@@ -136,6 +136,7 @@ void contract_09a469a4cfa3f0c822e8(type_7f95cdfe858dc98e& self);
 //@ ensures netdev_queue_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_34361a0304b4535c contract_0e83a9a133a3d4b99653(type_e70ecd4d731b7f2b& self);
 
 //@ target seastar::net::qp_stats_good::update_copy_stats(unsigned long, unsigned long)
@@ -159,6 +160,7 @@ void contract_1445d2b8fe3b05f0e657(type_5a6162e0c938aa11& self, type_433ad827b46
 //@ ensures netdev_queue_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_d8404e80baa96fda contract_221b6b449f9af6897f1c(type_e70ecd4d731b7f2b& self, type_689ef7b728e75496 opts, type_44c2cb405a38bf24 qid);
 
 //@ target seastar::net::device::hash2cpu::(lambda at include/seastar/net/net.hh:302:44)::operator()() const
@@ -324,6 +326,7 @@ void contract_77168242bbac51e6614d(type_d32c5000bdd373e7& self);
 //@ ensures netdev_queue_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_e1ba9b7d080403a6 contract_7c9f8cddd3b36caac013(type_e70ecd4d731b7f2b& self);
 
 //@ target seastar::net::interface::hw_address() const noexcept
@@ -382,6 +385,7 @@ type_80d86492a76e3e9a contract_9f5aed9f08ddd440a816(type_e70ecd4d731b7f2b& self,
 //@ ensures netdev_rx_tx_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a4018d56ec269180ffd8(type_7f95cdfe858dc98e& self, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::forward_hash::push_back(unsigned int)

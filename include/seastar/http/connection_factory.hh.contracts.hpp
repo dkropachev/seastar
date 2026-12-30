@@ -64,6 +64,7 @@ type_50e3faf4a69f6531 contract_5e393256821a38d75a3d(type_5f3c6b55a407ee67& self,
 //@ ensures socket_connect_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_7257438eafcc9f8ff90e(type_5d82e519841aaa5d& self, type_9f97d05fadee4575 arg0);
 
 //@ target seastar::http::basic_connection_factory::basic_connection_factory(seastar::socket_address)
