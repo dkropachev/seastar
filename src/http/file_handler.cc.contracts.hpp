@@ -225,6 +225,7 @@ bool contract_bd8162c7bf3c5d0d6b2b(const type_2260cdf843f71755& self, type_4cb33
 //@ ensures result == path_has_leading_slash_or_dotdot_segment(path)
 //@ throws false
 //@ modifies nothing
+//@ decreases path.size() - start
 bool contract_d5a83a30d0491f627f18(type_944a8c1d9b091ec2 path);
 
 //@ target seastar::httpd::file_interaction_handler::get_extension(const seastar::basic_sstring<char, unsigned int, 15> &)

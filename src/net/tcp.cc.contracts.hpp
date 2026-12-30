@@ -134,6 +134,7 @@ bool contract_c80bb98ab5a5928a06f0(type_a1b374bd3a1984cd& self, type_1909dd06fb1
 //@ modifies self
 //@ modifies h
 //@ ensures result >= 0
+//@ decreases size_max - size
 type_0750fddd0372e139 contract_cc3b060aaff9f8650c1f(type_54666bc7e7ed9fd8& self, type_bbccd59c2eb9b737 h, type_b1940ca9a80213a9 th, type_0750fddd0372e139 options_size);
 
 //@ target seastar::net::tcpv4_socket(seastar::net::tcp<seastar::net::ipv4_traits> &)

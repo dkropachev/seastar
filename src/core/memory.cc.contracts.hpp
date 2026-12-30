@@ -758,6 +758,7 @@ type_1ccd4ff48d738a8a contract_3883360194899ae0fc7f(type_bbccd59c2eb9b737 ptr);
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases front
 type_46cc697001eeefe9 contract_391c62819d14c358dd25(type_46cc697001eeefe9 it);
 
 //@ target operator new(unsigned long)
@@ -818,6 +819,7 @@ void contract_3d89371980c51acbcddb(type_bbccd59c2eb9b737 addr, type_1ccd4ff48d73
 //@ throws false
 //@ modifies self
 //@ ensures self._free == nullptr
+//@ decreases object_size - span_size
 void contract_3de7bf48bbe6c9a18a2b(type_9d97b41920b62e05& self, unsigned int object_size, bool is_sampled) noexcept;
 
 //@ target seastar::memory::page_list::push_front(seastar::memory::page *, seastar::memory::page &)
@@ -891,6 +893,7 @@ type_bbccd59c2eb9b737 contract_4466128c2597e7619acf(type_1ccd4ff48d738a8a align,
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases !double_checked
 type_bbccd59c2eb9b737 contract_4493655f727bca17b980(type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory::reclaimer::reclaimer(std::function<seastar::memory::reclaiming_result (seastar::memory::reclaimer::request)>, seastar::memory::reclaimer_scope)
@@ -1663,6 +1666,7 @@ type_7622811464621833 contract_8f6a842498246c425efb(type_c3567fecb5a88aa0& self)
 //@ throws true
 //@ modifies self
 //@ ensures &self == &old(self)
+//@ decreases new_size - nr_pages * page_size
 void contract_90cf3034b8c14c7a321a(type_c3567fecb5a88aa0& self, type_1ccd4ff48d738a8a new_size, type_a501f270b6e96f3f alloc_memory);
 
 //@ target (anonymous)::malloc(unsigned long) noexcept
@@ -1888,6 +1892,7 @@ type_f813cae679fd35a1 contract_9ffb1a3fbefa39992109(type_9d97b41920b62e05& self,
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr
+//@ decreases run_reclaimers
 type_7f6472a5a6a3dfea contract_a1a75cf78973383675f5(type_c3567fecb5a88aa0& self, unsigned int n_pages);
 
 //@ target seastar::memory::disable_backtrace_temporarily::disable_backtrace_temporarily()
@@ -2325,6 +2330,7 @@ type_bbccd59c2eb9b737 contract_cdc346e9e6d71c9218f0(type_9d97b41920b62e05& self)
 //@ throws true
 //@ modifies self
 //@ ensures result == true || result == false
+//@ decreases p
 bool contract_cea913e4202cf8c255ed(type_c3567fecb5a88aa0& self);
 
 //@ target seastar::memory::adjust_aligned_allocation_size(unsigned long, unsigned long)

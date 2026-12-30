@@ -52,6 +52,7 @@ void contract_78fc7f6e43a1c9439ef0(type_87cde6c2de014878& self);
 //@ throws false
 //@ modifies self._busy
 //@ ensures &self._busy == &old(self._busy)
+//@ progress assumes(peer_eventually_signals_or_drops) eventually(spinlock_acquired)
 void contract_93612b571a4c5c6222be(type_87cde6c2de014878& self) noexcept;
 
 //@ target seastar::util::spinlock::try_lock() noexcept

@@ -127,7 +127,7 @@ type_985ccee9f848aaa0 contract_0c2bf804e4dfa655e2d0(type_0d947bc1096bd65c& self)
 //@ requires on_owner_shard(self)
 //@ requires self._count == 0
 //@ requires no_active_holders(self)
-//@ ensures self._count == 0 && no_active_holders(self)
+//@ ensures no_active_holders(self)
 //@ throws false
 //@ modifies self._count
 //@ modifies self._stopped

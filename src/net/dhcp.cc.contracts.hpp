@@ -148,6 +148,7 @@ struct record_8bcc24e018caec6d5e3e;
 //@ modifies self
 //@ modifies p
 //@ ensures &self == &old(self)
+//@ decreases p.len() - off
 void contract_127f6548d3d27734443b(type_7b02511bded8f1be& self, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::dhcp::impl::option::option(seastar::net::dhcp::impl::opt_type, unsigned char)

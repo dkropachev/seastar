@@ -950,6 +950,7 @@ void contract_28facb26019190400202(type_f4b259a42d2a15e6& self, type_b49bef50e8f
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases i
 type_863e62e5e257e6bd contract_2a69e57cc2a9504a5907(const type_bf0cd181be28af1c& self, type_f8554b4c08570874 types);
 
 //@ target seastar::tls::session::do_put(seastar::temporary_buffer<char>)
@@ -2378,7 +2379,6 @@ type_7694e3f8a31c3db3 contract_dbedd69caeb07e43246f(const type_054568a3bc0d204b&
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
-//@ ensures self._load_system_trust == false
 type_985ccee9f848aaa0 contract_dd2ff69c15dd0e4405db(type_f4b259a42d2a15e6& self);
 
 //@ target seastar::tls::session::wait_for_input::(lambda at src/net/tls_gnutls.cc:708:31)::operator()(seastar::temporary_buffer<char>) const

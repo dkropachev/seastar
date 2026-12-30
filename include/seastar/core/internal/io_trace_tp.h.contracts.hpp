@@ -70,6 +70,7 @@ void contract_3cb6a51652d44b88e0b4(type_95b6dac1fe486b61 provider_name, type_95b
 //@ throws true
 //@ modifies nothing
 //@ ensures &req_id == &old(req_id)
+//@ decreases __tp_probe
 void contract_47c4ea1c2e3f760e0959(type_f7f87915e479fb97 req_id);
 
 //@ target lttng_ust_tracepoint_unregister_seastar_io___io_queue_queued(char *, char *, void (*)(), void *)
@@ -130,6 +131,7 @@ void contract_81d3e41c3a303a1eb925(type_95b6dac1fe486b61 provider_name, type_95b
 //@ throws true
 //@ modifies nothing
 //@ ensures &req_id == &old(req_id)
+//@ decreases __tp_probe
 void contract_8cef7225f3b574720aa5(type_f7f87915e479fb97 req_id);
 
 //@ target lttng_ust_tracepoint_register_seastar_io___io_queue_queued(char *, char *, void (*)(), void *)
@@ -158,6 +160,7 @@ void contract_90c723840826ba65a454(type_95b6dac1fe486b61 provider_name, type_95b
 //@ throws true
 //@ modifies nothing
 //@ ensures &fd == &old(fd)
+//@ decreases __tp_probe
 void contract_eadbd3e2d0edfd150bb6(int fd, type_f7f87915e479fb97 req_id, int direction, unsigned int pclass, type_433ad827b46c52dd offset, type_433ad827b46c52dd length);
 
 //@ target lttng_ust_tracepoint_cb_seastar_io___io_queue_completed(const void *)
@@ -170,6 +173,7 @@ void contract_eadbd3e2d0edfd150bb6(int fd, type_f7f87915e479fb97 req_id, int dir
 //@ throws true
 //@ modifies nothing
 //@ ensures &req_id == &old(req_id)
+//@ decreases __tp_probe
 void contract_ed5fbe374bc9c5e73a65(type_f7f87915e479fb97 req_id);
 
 //@ target lttng_ust_tracepoint_unregister_seastar_io___io_queue_dispatched(char *, char *, void (*)(), void *)

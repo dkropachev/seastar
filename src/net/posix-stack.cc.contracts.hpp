@@ -401,6 +401,7 @@ void contract_0809ec58974da2a45b11(const type_88a81b6de4ffebe0& self, type_05bf0
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr && &self._fd != nullptr
+//@ progress assumes(runnable_eventually_polled, peer_eventually_responds_or_closes) eventually(socket_connected_or_aborted)
 type_985ccee9f848aaa0 contract_093357d538fa50f111d1(type_ed2bc435172f3f89& self, type_040e9493f6a119df sa, type_040e9493f6a119df local, type_6694ea8075001f66 proto);
 
 //@ target seastar::net::posix_datagram_channel::send_ctx::prepare(const seastar::socket_address &, std::span<seastar::temporary_buffer<char>>)
@@ -650,6 +651,7 @@ void contract_33113e7affaf7c8fe254(const type_da628cf2de1b1335& self);
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr && &self._recv != nullptr
+//@ decreases cmsg
 type_96e0b9a29d994704 contract_35769e6681716e0fbbb7(const type_7e691a976078d239& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::net::posix_network_stack::network_interfaces::(lambda at src/net/posix-stack.cc:1239:80)::operator()() const
@@ -662,6 +664,7 @@ type_96e0b9a29d994704 contract_35769e6681716e0fbbb7(const type_7e691a976078d239&
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases attribute
 type_1c9d80469b6153ef contract_35c6b0e53c09e51ae3da(const type_21d6f129a130b1ac& self);
 
 //@ target seastar::net::posix_proxied_connected_socket_impl::posix_proxied_connected_socket_impl(unsigned short, int, seastar::pollable_fd, seastar::net::conntrack::handle &&, seastar::socket_address, seastar::socket_address, std::pmr::polymorphic_allocator<char> *)
@@ -1380,6 +1383,7 @@ type_f446694c3e1b2df3 contract_8d7c240effcfc4b1a013(type_1d2ec9392d6361d9& self)
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr && &self._lfd != nullptr
+//@ progress assumes(runnable_eventually_polled, peer_eventually_responds_or_closes) eventually(connection_accepted)
 type_7c41511043f88008 contract_8f6c41ef2f438a2fe5fb(type_a86b706a32bafbba& self);
 
 //@ target seastar::net::get_port_or_counter(const seastar::socket_address &)
@@ -2023,6 +2027,7 @@ void contract_eddf578bb381b751c50c(type_849ba73c3e1de080& self, bool nodelay);
 //@ throws true
 //@ modifies a
 //@ ensures &a == &old(a)
+//@ decreases dest_str
 void contract_edf86d7af279412a0b4b(type_59d5f878099d0b3e a);
 
 //@ target seastar::net::posix_server_socket_impl::local_address() const

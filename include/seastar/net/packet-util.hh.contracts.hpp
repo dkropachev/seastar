@@ -27,6 +27,7 @@ struct record_52bac6ba35bd80cb5c36;
 //@ throws true
 //@ modifies self
 //@ ensures &self == &old(self)
+//@ decreases it
 void contract_79e7776ef5c1df0984e2(type_488680a35851fdc2& self, type_b1a1e8e3cf7c522e offset, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::packet_merger::linearizations()

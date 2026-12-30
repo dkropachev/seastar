@@ -154,6 +154,7 @@ type_985ccee9f848aaa0 contract_0e78e9c6fb1165b8c3e2(type_9920d12308d4f88d s, uns
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases s == state::array ? 1 : 0
 type_4f168b953a30da5c contract_0faf9870717677b08a65(type_4ba69735ca53765e s, type_1f48c1a6649c43dd p);
 
 //@ target seastar::json::formatter::write(seastar::output_stream<char> &, long)
@@ -231,6 +232,7 @@ type_985ccee9f848aaa0 contract_4139cc2843ff0b538348(type_9920d12308d4f88d s, int
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases e - i
 type_4f168b953a30da5c contract_44c09553dcc9b2cf57ef(type_4ba69735ca53765e s, type_b0b0485265ee5e78 i, type_8ea9bd0d9810e449 e);
 
 //@ target seastar::json::formatter::write::(lambda at include/seastar/json/formatter.hh:134:58)::operator()() const
@@ -365,6 +367,7 @@ type_985ccee9f848aaa0 contract_88562d805feb939582c1(type_9920d12308d4f88d s, typ
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases range
 type_4f168b953a30da5c contract_89423d751c5ab1194900(type_961a38f921f8a559 range);
 
 //@ target seastar::json::formatter::write::(lambda at include/seastar/json/formatter.hh:142:30)::operator()(bool &) const

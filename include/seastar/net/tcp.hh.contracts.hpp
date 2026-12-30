@@ -258,6 +258,7 @@ struct record_4d13f49a6e5ec4f5f8a3;
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr && &self._inet != nullptr
+//@ progress assumes(peer_eventually_responds_or_closes) eventually(ephemeral_port_selected)
 type_b38d9d168c3aedf1 contract_009064a83fc3618a7f04(type_685aa5961a314b08& self, type_040e9493f6a119df sa);
 
 //@ target seastar::net::tcp::tcb::do_time_wait()
@@ -355,6 +356,7 @@ type_97c0178482f86199 contract_0850ab28518f19856f71(type_2da04926118785c8& self)
 //@ throws true
 //@ modifies self
 //@ ensures (result == true || result == false) && &self._rcv != nullptr
+//@ decreases it
 bool contract_0c6e13e2b73b17c94326(type_2da04926118785c8& self);
 
 //@ target seastar::net::tcp::tcb::start_retransmit_timer()
@@ -899,7 +901,7 @@ type_a57ba93825e9a389 contract_5939153820d132d3930d(type_a57ba93825e9a389 s);
 //@ throws true
 //@ modifies self
 //@ modifies t
-//@ ensures self._nr_full_seg_received == 0
+//@ ensures self._local_ip == id.local_ip
 void contract_5a34d0b8b245e448533f(type_2da04926118785c8& self, type_977281a0bb85fc71 t, type_bc282a66a421921f id);
 
 //@ target seastar::net::tcp::tcb::retransmit()

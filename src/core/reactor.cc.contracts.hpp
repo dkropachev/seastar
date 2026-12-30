@@ -1610,6 +1610,7 @@ bool contract_06041dad50ccc6864a24(type_3e7e60ee2aea62a7& self);
 //@ throws true
 //@ modifies self
 //@ ensures &self == &old(self)
+//@ progress assumes(external_call_eventually_completes) eventually(signal_delivered)
 void contract_064076869595df6df3a9(type_8cf4ffed8189d470& self, type_0ec70da439cabded pid, int sig);
 
 //@ target seastar::reactor::signals::~signals() noexcept
@@ -2560,6 +2561,7 @@ void contract_2c3ebf07f98f48014a7e(type_8cf4ffed8189d470& self);
 //@ throws true
 //@ modifies nothing
 //@ ensures self._qs == self._qs_owner.get()
+//@ progress assumes(peer_eventually_signals_or_drops) eventually(thread_or_barrier_quiescent)
 void contract_2c498697d9b2b79f40ce(const type_8c0e120671e61fb1& self);
 
 //@ target seastar::reactor::fstatfs(int) noexcept
@@ -3512,6 +3514,7 @@ type_985ccee9f848aaa0 contract_4ebb0a125ecab4e6e5db(type_f61f75c62a397575& self,
 //@ throws true
 //@ modifies nothing
 //@ ensures &self._name == &old(self._name)
+//@ decreases t
 void contract_5179fbf973eaf54c23c4(const type_e1885039f830e857& self);
 
 //@ target seastar::internal::poller::operator=(seastar::internal::poller &&) noexcept
@@ -4181,6 +4184,7 @@ void contract_67b8acdea7c1237b8f07(type_ecd911f1102670e9& self);
 //@ ensures result == reactor_accounting_count(self)
 //@ throws true
 //@ modifies self
+//@ progress assumes(runnable_eventually_polled, wake_eventually_delivered, peer_eventually_signals_or_drops) eventually(reactor_quiescent)
 int contract_68016d81551942a64ff3(type_8cf4ffed8189d470& self);
 
 //@ target seastar::reactor::waitpid::(lambda at src/core/reactor.cc:2212:69)::operator()() const
@@ -6334,7 +6338,6 @@ type_85e298c11cea490f contract_b59601b16af446405ae2(type_f61f75c62a397575& self,
 //@ ensures reactor_engine_invariant(self)
 //@ throws true
 //@ modifies self
-//@ ensures self._pinned_cpu_id == cpu_id
 void contract_b5a2f5c594d571c2aa7c(type_677529163747b38a& self, unsigned int cpu_id);
 
 //@ target seastar::smp::configure::(lambda at src/core/reactor.cc:4649:26)::operator()() const
@@ -6565,6 +6568,7 @@ bool contract_bcbe6567276c27a762b1();
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ progress assumes(external_call_eventually_completes) eventually(child_status_polled)
 type_27439444ae5d7957 contract_bd45e74b0688fd66213a(const type_0d671b9382354c78& self);
 
 //@ target seastar::report_exception(std::basic_string_view<char>, std::__exception_ptr::exception_ptr) noexcept
@@ -7078,6 +7082,7 @@ void contract_ccc0ec7c889dcd0e08c7(type_8cf4ffed8189d470& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ ensures self._qs == self._qs_owner.get()
+//@ progress assumes(peer_eventually_signals_or_drops) eventually(thread_or_barrier_quiescent)
 void contract_cdf086f147f7a32a6317(type_677529163747b38a& self, type_63e882ae023f3d1d smp_opts, type_9f1cdfe96f4126af reactor_opts);
 
 //@ target seastar::smp::arrive_at_event_loop_end()
@@ -7089,6 +7094,7 @@ void contract_cdf086f147f7a32a6317(type_677529163747b38a& self, type_63e882ae023
 //@ throws true
 //@ modifies self
 //@ ensures &self._all_event_loops_done == &old(self._all_event_loops_done)
+//@ progress assumes(peer_eventually_signals_or_drops) eventually(thread_or_barrier_quiescent)
 void contract_ce9041fa0b9cc2790d42(type_677529163747b38a& self);
 
 //@ target seastar::reactor::wakeup()

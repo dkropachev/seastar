@@ -129,7 +129,7 @@ type_30aded75bbbb1a38 contract_16b98818bf87bdda8309(type_27526461023687f7& self,
 //@ ensures function_handler_bound(self, _handle)
 //@ throws true
 //@ modifies self
-//@ ensures self._handle == _handle
+//@ ensures self._type == type
 void contract_1a18b1c321c42c02c8fc(type_27526461023687f7& self, type_790cd7f847854c4e _handle, type_ab24cb8636b93760 type);
 
 //@ target seastar::httpd::function_handler::function_handler(const std::function<seastar::future<std::unique_ptr<seastar::http::reply>> (std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)> &, const seastar::basic_sstring<char, unsigned int, 15> &)

@@ -309,7 +309,7 @@ void contract_de1bf74fe8c92e5e86dc(type_b1726e097e7d2a1e& self);
 //@ throws false
 //@ modifies self
 //@ modifies p
-//@ ensures self._parent == shares
+//@ ensures self._nr_children == 0
 void contract_e110802a90bee0335559(type_b1726e097e7d2a1e& self, type_b30614e938007035 shares, type_f6dc2619302a05c8 p) noexcept;
 
 //@ target seastar::fair_queue::priority_entry::update_shares(unsigned int) noexcept

@@ -211,6 +211,7 @@ type_1912b1a835be51c1 contract_078e7d24b9761f6136b2(type_58c94c408d2d5fc2& self,
 //@ throws false
 //@ modifies nothing
 //@ ensures result >= 0
+//@ decreases len1
 type_1ccd4ff48d738a8a contract_07e0c69e41ba9199f5ad(const type_58c94c408d2d5fc2& self, type_6435c7636c9889c4 c_str, type_1ccd4ff48d738a8a pos, type_1ccd4ff48d738a8a len2) noexcept;
 
 //@ target seastar::basic_sstring::compare(unsigned long, unsigned long, std::basic_string_view<type-parameter-0-0, std::char_traits<type-parameter-0-0>>) const

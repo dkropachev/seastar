@@ -673,6 +673,7 @@ type_50e3faf4a69f6531 contract_2298a34c50e7b69a1eaa(type_30ae71ef45a0632a cred, 
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr
+//@ decreases dir
 type_65c0b4933387b651 contract_2604c1a05b92d1756413(type_a90c5d2063fcdf32& self, type_ab24cb8636b93760 filename);
 
 //@ target seastar::tls::credentials_builder::build_server_credentials() const

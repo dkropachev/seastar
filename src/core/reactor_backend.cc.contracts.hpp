@@ -1757,6 +1757,7 @@ void contract_5d7b225f58d1e866b93a(type_59c4d005a5e21289& self, type_b1bcf07f360
 //@ throws true
 //@ modifies self
 //@ ensures &self._dying == &old(self._dying)
+//@ progress assumes(peer_eventually_signals_or_drops) eventually(thread_or_barrier_quiescent)
 void contract_5d94704ff6994b4ad3f6(type_c141f34497b5dd6c& self);
 
 //@ target seastar::reactor_backend_aio::await_events(int, const __sigset_t *)
@@ -1928,6 +1929,7 @@ type_985ccee9f848aaa0 contract_678bf108f947f3373ed3(type_e01c80310bf91c72& self,
 //@ ensures result == uring_cqes_pending(self)
 //@ throws true
 //@ modifies self
+//@ decreases do_process_kernel_completions_step
 bool contract_679e16a69b67bf87bfdb(type_e01c80310bf91c72& self);
 
 //@ target seastar::reactor_backend_aio::get_backend_name() const
@@ -2285,6 +2287,7 @@ bool contract_864352f5867b17caa11a();
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr && &self._did_work_while_getting_sqe != nullptr
+//@ progress assumes(external_call_eventually_completes) eventually(sqe_available)
 type_0f1bebfe0059c434 contract_871e1be572d0ff1fdde7(type_e01c80310bf91c72& self);
 
 //@ target seastar::reactor_backend_uring_base::reset_preemption_monitor()

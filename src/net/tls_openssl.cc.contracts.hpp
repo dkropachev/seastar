@@ -2574,6 +2574,7 @@ type_ab24cb8636b93760 contract_ae41df8336889bf2671f(const type_9bb619e98e5215eb&
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases code
 type_ed1e8fd1683381ca contract_ae68a99b0795bc9b71c6();
 
 //@ target seastar::tls::openssl_session::is_resumed()

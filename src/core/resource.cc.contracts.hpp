@@ -118,6 +118,7 @@ type_1ccd4ff48d738a8a contract_0a16582229ad0dd5107b(type_150797a02c71892d this_c
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases tmp
 type_693c6c82e3b52ce2 contract_1367dc38f696eee501eb(type_0bfb1a438372d848 topology, type_693c6c82e3b52ce2 pu);
 
 //@ target seastar::resource::allocate_io_queues_without_topology(const seastar::resource::configuration &, const std::vector<seastar::resource::cpu> &)
@@ -313,6 +314,7 @@ void contract_a3c59da83e10b7cd60bf(type_8e6ef12561f5e14b& self);
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases lowest_subdir
 type_660ab51413dec25a contract_af0e7a92c552131d1464(type_fbf3814759ad43c1 lowest_subdir, type_71fc1fac5cd5e6f9 filename);
 
 //@ target seastar::resource::calculate_memory(const seastar::resource::configuration &, unsigned long, float)
@@ -337,6 +339,7 @@ type_1ccd4ff48d738a8a contract_b64ca57e18c71fb32767(type_8ca48f04df931450 c, typ
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases cur
 type_693c6c82e3b52ce2 contract_b708751caf986f923076(type_3aae8d91b24edc05 type, type_0bfb1a438372d848 topology, unsigned int cpu_id);
 
 //@ target seastar::resource::allocate_io_queues::(lambda at src/core/resource.cc:440:22)::operator()(unsigned int, unsigned int) const
@@ -386,6 +389,7 @@ type_41d311a605520fc7 contract_c520ed248b37de6ec389(type_4d3cf46a62378665 c);
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases numa_node
 type_5410c5e427b4bc54 contract_d52c31dc0ddb9ab2c6ca(type_0bfb1a438372d848 topo);
 
 //@ target seastar::resource::kernel_memory_reservation()

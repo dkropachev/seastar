@@ -227,6 +227,7 @@ void contract_464f61c12222f9433659(type_db493686c52fd80e& self, type_d66d420c8ce
 //@ throws false
 //@ modifies self
 //@ ensures &self._free_chunks == &old(self._free_chunks)
+//@ decreases _free_chunks
 void contract_500776a16d2914e36392(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::end() const noexcept
@@ -472,6 +473,7 @@ void contract_cb993a59905da0a368f1(type_db493686c52fd80e& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ ensures self._nchunks == old(self._nchunks) - 1 && self._front_chunk == nullptr && self._back_chunk == self._front_chunk
+//@ decreases _back_chunk
 void contract_cc95e223e6381ef21316(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::basic_iterator::basic_iterator<IsConst>(std::conditional<value-parameter-1-0, const seastar::chunked_fifo::chunk, seastar::chunked_fifo::chunk>::type *, unsigned long) noexcept

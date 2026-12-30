@@ -135,6 +135,7 @@ type_040e9493f6a119df contract_22338392a29d16f128b5(const type_97f7bae097832778&
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr && &self._channels != nullptr
+//@ decreases _next_anonymous_port
 type_936f3dea9fe4a373 contract_2c9fdae823cc89506010(type_a2b5708ae365379e& self, type_cdbb4f159e1ff906 addr);
 
 //@ target seastar::net::ipv4_udp::send(unsigned short, seastar::ipv4_addr, seastar::net::packet &&)

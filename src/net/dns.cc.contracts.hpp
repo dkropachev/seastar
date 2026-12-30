@@ -891,6 +891,7 @@ void contract_6ab08f527feff3eeb01d(type_a847c47663c50813& self) noexcept;
 //@ throws true
 //@ modifies start
 //@ ensures &result != nullptr
+//@ decreases reply
 type_2423a23157b700d4 contract_721aac44a046257b2d72(type_e4659a8b25df3a8c start);
 
 //@ target seastar::net::dns_resolver::impl::poll_sockets()
@@ -903,6 +904,7 @@ type_2423a23157b700d4 contract_721aac44a046257b2d72(type_e4659a8b25df3a8c start)
 //@ throws true
 //@ modifies self
 //@ ensures &self._socket_monitors == &old(self._socket_monitors)
+//@ decreases nr_fds - processed_fds
 void contract_722a318f753ab90cf5c8(type_078d33f816fc342f& self);
 
 //@ target seastar::net::dns_resolver::close()
@@ -1067,6 +1069,7 @@ void contract_90c20094a1b1121b3e26(type_290a3d3f7cb200c6& self, type_4595c433cdb
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases cname
 type_14c392022c34953f contract_93d54ac05b44a6169ccf(type_13559368e664b749 ai);
 
 //@ target seastar::net::dns_resolver::impl::dns_call::dns_call(seastar::net::dns_resolver::impl &)
@@ -1639,6 +1642,7 @@ int contract_f195ea33e32903c77f5a(const type_b7008b73c2c330a4& self, type_27a7a2
 //@ modifies from
 //@ modifies from_len
 //@ ensures &result != nullptr && &self._closed != nullptr
+//@ decreases indata
 type_5d211299914f66d1 contract_f302d30c2bbdf56d27b9(type_078d33f816fc342f& self, type_27a7a23e02a4e051 fd, type_bbccd59c2eb9b737 dst, type_1ccd4ff48d738a8a len, int flags, type_18ca5f0d3cbe59a0 from, type_177e66e690eb0f35 from_len);
 
 //@ target seastar::net::dns_resolver::impl::get_srv_records::(lambda at src/net/dns.cc:722:22)::operator()() const

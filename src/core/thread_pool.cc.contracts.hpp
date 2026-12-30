@@ -74,6 +74,7 @@ void contract_80d470131e820f5435b4(const type_dbb22f458ea03bfd& self);
 //@ throws true
 //@ modifies self
 //@ ensures &self._stopped == &old(self._stopped)
+//@ progress assumes(peer_eventually_signals_or_drops, external_call_eventually_completes) eventually(thread_pool_quiescent)
 void contract_f3f19489366da4df53e0(type_d62fb16eacaf6928& self, type_4f168b953a30da5c name);
 
 //@ target seastar::thread_pool::~thread_pool() noexcept

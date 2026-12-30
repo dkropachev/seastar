@@ -58,5 +58,6 @@ type_dcd3d31da154d878 contract_e5f288998df133df8acc(const type_c3811850d913976c&
 //@ ensures result == transient_transport_or_parse_error(ex)
 //@ throws false
 //@ modifies nothing
+//@ decreases ex
 bool contract_f587684280b113357e1c(type_57beb24ed10e6c79 ex);
 }

@@ -192,5 +192,6 @@ type_985ccee9f848aaa0 contract_e6706622acd1622650a7(const type_6ffdf1c69fab1900&
 //@ throws true
 //@ modifies self
 //@ ensures &result != nullptr && &self._query_params != nullptr
+//@ decreases _url.size() - curr
 type_4f168b953a30da5c contract_f908008f468d51b6a6cb(type_6ffdf1c69fab1900& self);
 }

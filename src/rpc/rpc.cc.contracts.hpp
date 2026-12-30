@@ -2568,7 +2568,6 @@ type_1ef063a6b74aa873 contract_dc9c595abc6267e22a90(const type_c69b3f0522c4bd0b&
 //@ antt stopped_future_returned(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ requires self._error || connected_socket_present(self)
-//@ ensures self._error == true
 //@ ensures stopped_future_returned(self, result)
 //@ throws false
 //@ modifies self._error

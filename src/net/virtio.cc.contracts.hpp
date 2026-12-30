@@ -538,6 +538,7 @@ type_71ba3d138b5ed6d0 contract_478851dbf53244cbffba(type_1ccd4ff48d738a8a size);
 //@ throws true
 //@ modifies self
 //@ ensures (result == true || result == false) && &self._used != nullptr
+//@ decreases id
 bool contract_4b06d787611247ef56b5(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::vring::setup()

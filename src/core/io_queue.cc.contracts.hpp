@@ -864,6 +864,7 @@ void contract_439040189e6e5cd0fcb9(type_54b34762911e343c& self) noexcept;
 //@ throws true
 //@ modifies nothing
 //@ ensures &self._config == &old(self._config)
+//@ decreases 64 - shift
 void contract_460802d117327116a3ed(const type_d9916410ec14ccff& self, unsigned int idx);
 
 //@ target seastar::internal::io_request::opname() const
@@ -1671,6 +1672,7 @@ void contract_928fe686b525f5df41bd(type_09e3e7199dca4daf& self, type_7714aee64e0
 //@ throws false
 //@ modifies nothing
 //@ ensures (result == true || result == false) && &self._plugged != nullptr
+//@ decreases e
 bool contract_93caca79847d44b8c669(const type_09e3e7199dca4daf& self) noexcept;
 
 //@ target seastar::io_desc_read_write::cancel() noexcept
@@ -2162,6 +2164,7 @@ void contract_c7539d2639dd43448d4d(type_09e194bd6e7e6e9b& self, type_b30614e9380
 //@ throws false
 //@ modifies nothing
 //@ ensures result == true || result == false
+//@ decreases e
 bool contract_c7ae25930cda5304790f(const type_09e3e7199dca4daf& self) noexcept;
 
 //@ target seastar::io_queue::find_or_create_class(seastar::scheduling_group)

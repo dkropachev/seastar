@@ -497,6 +497,7 @@ type_985ccee9f848aaa0 contract_9801e8afde6417e6d3ea(type_c2933827f012bbf9 range,
 //@ modifies stop_cond
 //@ modifies action
 //@ ensures &result != nullptr
+//@ progress assumes(runnable_eventually_polled, wake_eventually_delivered) eventually(loop_condition_reached)
 type_985ccee9f848aaa0 contract_9a462035e33a402614c4(type_8c80e4413a994041 stop_cond, type_97fe63f3d96e21ee action) noexcept;
 
 //@ target seastar::parallel_for_each_state::waiting_task() noexcept
@@ -607,6 +608,7 @@ type_929260ad9b9ea9fe contract_c467e0d9267ae3758a1b(type_729ae03d2206dadc& self)
 //@ throws false
 //@ modifies action
 //@ ensures &result != nullptr
+//@ progress assumes(runnable_eventually_polled, wake_eventually_delivered) eventually(repeat_quiescent)
 type_985ccee9f848aaa0 contract_d457e9e031e263727e13(type_fdd55a469517f1e2 action) noexcept;
 
 //@ target seastar::repeat::(lambda at include/seastar/core/loop.hh:131:20)::operator()() const noexcept

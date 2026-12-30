@@ -1022,6 +1022,7 @@ type_929260ad9b9ea9fe contract_a964278ca4e1c32eb845(const type_05cc7120dc156ea8&
 //@ throws false
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases end - p
 type_582783576891d328 contract_a9cadd447c320219fc17(type_944a8c1d9b091ec2 v);
 
 //@ target seastar::http::client::do_make_request::(lambda at src/http/client.cc:558:35)::operator()() const noexcept

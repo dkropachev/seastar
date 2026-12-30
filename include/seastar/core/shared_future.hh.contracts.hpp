@@ -159,6 +159,7 @@ void contract_1a1d2427275d2e76eb91(type_91095fbf14e5c3d1& self);
 //@ throws false
 //@ modifies self
 //@ ensures &self._original_future == &old(self._original_future)
+//@ decreases _peers.size()
 void contract_1cb96f5f8b7e85e4089d(type_1902911a0b74789e& self) noexcept;
 
 //@ target seastar::shared_promise::shared_promise<T...>(const seastar::shared_promise<T...> &)

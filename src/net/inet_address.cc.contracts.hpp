@@ -118,6 +118,7 @@ struct record_b603a640aa40e2527e77;
 //@ throws true
 //@ modifies nothing
 //@ ensures &result != nullptr
+//@ decreases addr.size()
 type_c1427d28277139ee contract_02431a8debbb4ccaaa05(type_ab24cb8636b93760 addr);
 
 //@ target seastar::socket_address::addr() const noexcept

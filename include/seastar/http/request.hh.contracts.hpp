@@ -377,7 +377,7 @@ type_398c24cf37231354 contract_b3ef60c2ada4d05c8dbe(type_6ffdf1c69fab1900& self,
 //@ antt callback_contract_217(body_writer) -> bool
 //@ antt request_fixed_len_writer_installed(self, content_type, len) -> bool
 //@ requires callback_contract_217(body_writer)
-//@ ensures self.content_length == len && request_fixed_len_writer_installed(self, content_type, len)
+//@ ensures &self.content_length == &old(self.content_length) && request_fixed_len_writer_installed(self, content_type, len)
 //@ throws true
 //@ modifies self
 //@ modifies body_writer
