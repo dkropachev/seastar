@@ -63,7 +63,7 @@ description = "Build-time generated Ragel/protoc code requiring explicit interfa
 [[entries]]
 id = "compiler/llvm-coroutine-lowering-and-halo"
 category = "optimizing-compiler-and-coroutine-lowering"
-title = "LLVM coroutine splitting (coro-split) and HALO elision"
+title = "Unverified LLVM coroutine splitting (coro-split) and HALO elision outside checked witnesses"
 boundary_kind = "unverified-toolchain"
 boundary_class = "unverified-tcb"
 target_patterns = [
@@ -72,12 +72,13 @@ target_patterns = [
     "seastar::coroutine::*",
     "seastar::internal::coroutine_traits_base::*",
 ]
-rationale = "Upstream LLVM coroutine lowering (coro-split) and Heap Allocation eLision Optimization (HALO) rewrite frame layout, suspension state machines, and frame lifetimes during middle-end optimization; source-level coroutine contracts do not establish soundness of unverified compiler lowering."
-strongest_achievable_guarantee = "Source-level coroutine contract verification conditional on explicit checked coroutine-lowering preservation evidence, or explicitly unsupported for unverified LLVM coro-split/HALO outputs."
+rationale = "First-party Seastar coroutine lowering harnesses (`contracts/harnesses/coro-lowering-probe.cc`, exercising `seastar::future<int>` + `seastar::coroutine::maybe_yield` with RAII locals across `co_await` at `-O2` and `-O3`) are directly verified pre-`coro-split` vs. post-`coro-split` and bound to ELF64 `.resume`/`.destroy` `.text` bytes via `contracts exec conc --source` (`CoroLoweringPreservationWitness`, dkropachev/cpp-contracts#598) for frame spill/reload type+offset preservation, strict LIFO destroy order across every suspension state index, and HALO frame-lifetime domination/non-escape. This boundary remains active for unverified coroutine TUs that do not yet carry a SHA-256-bound `CoroLoweringPreservationWitness`."
+strongest_achievable_guarantee = "Coroutines backed by a SHA-256-bound `CoroLoweringPreservationWitness` carry checked post-`coro-split` `-O2`/`-O3` and ELF64 `.resume`/`.destroy` preservation evidence; unverified coroutine TUs remain conditional on checked lowering evidence or unsupported."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#18",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#598",
 ]
 allowed_verdicts = [
     "conditional",
@@ -134,13 +135,13 @@ scope = "symbol-scoped"
 id = "coroutine_lowering_frame_preservation"
 category = "compiler_translation"
 description = "Coroutine frame splitting, suspension-point spills, and destruction order produced by the compiler preserve the source coroutine state-machine semantics."
-discharge_path = "Checked M2 translation/preservation verification of coroutine lowering passes or verified lowering pipeline."
+discharge_path = "Discharged per coroutine TU via `contracts exec conc --source` and `cpp_m2` `CoroLoweringPreservationWitness` (#598); remaining unverified coroutine TUs stay bounded here until validated."
 
 [[entries.required_assumptions]]
 id = "halo_elision_lifetime_soundness"
 category = "compiler_translation"
 description = "Any HALO frame-allocation elision preserves frame lifetime domination and never dangles across asynchronous suspension or cancellation."
-discharge_path = "Checked M2 codegen/escape-analysis validation or disabling unverified HALO elision."
+discharge_path = "Discharged per HALO-elided caller via CFG domination and non-escape checks in `CoroLoweringPreservationWitness` (#598); unverified HALO outputs stay bounded here."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -160,12 +161,13 @@ target_patterns = [
     "clang++:lto",
     "seastar::executable::ordinary_clang",
 ]
-rationale = "Upstream clang++ optimizing compilation (-O2/-O3, LTO) is an unverified optimizing compiler; a source proof never implies that an ordinary Clang-compiled Seastar binary preserves the verified contract without checked M2 translation evidence."
-strongest_achievable_guarantee = "Remains explicitly unsupported until replaced or discharged by checked M2 source-to-executable translation, codegen, and linkage evidence (#18, #201, #203, #205, #210)."
+rationale = "Upstream clang++ optimizing compilation (-O2/-O3, LTO) is an unverified optimizing compiler; while individual coroutine lowering harnesses (`contracts/harnesses/coro-lowering-probe.cc`) and M2-audited `-O2`/`-O3` symbols carry checked `CoroLoweringPreservationWitness` and ELF64 ABI/relocation evidence (#598), arbitrary whole-binary LTO and unverified optimization passes remain unverified and outside source-proof claims."
+strongest_achievable_guarantee = "Remains explicitly unsupported for ordinary unverified LTO / whole-binary Clang outputs outside checked M2 translation, coroutine-lowering, codegen, and linkage evidence (#18, #201, #203, #205, #210, #598)."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#18",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#598",
 ]
 allowed_verdicts = ["unsupported"]
 forbidden_verdicts = [
