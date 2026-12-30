@@ -122,6 +122,7 @@ extra_namespace_filters = [
     "sampler::",
     "YAML::",
     "lttng_ust_",
+    "io::prometheus::client::",
 ]
 generated_dependent_headers = [
     "seastar/core/prometheus.hh",
@@ -892,3 +893,38 @@ overload_candidate_column = 11
 error = "call to deleted function 'return_exception'"
 negative_probe = "#include <seastar/coroutine/exception.hh>\nvoid probe(std::exception_ptr p) {\n    (void) seastar::coroutine::return_exception(p);\n}\n"
 positive_probe = "#include <seastar/coroutine/exception.hh>\nvoid probe(std::exception_ptr p) {\n    (void) seastar::coroutine::return_exception_ptr(p);\n}\n"
+
+[[generated_sources]]
+generator = "ragel"
+generator_input = "src/http/chunk_parsers.rl"
+generated_path = "gen/include/seastar/http/chunk_parsers.hh"
+sidecar_path = "contracts/generated/chunk_parsers.hh.contracts.hpp"
+translation_unit_anchor = "src/http/httpd.cc"
+
+[[generated_sources]]
+generator = "ragel"
+generator_input = "src/http/request_parser.rl"
+generated_path = "gen/include/seastar/http/request_parser.hh"
+sidecar_path = "contracts/generated/request_parser.hh.contracts.hpp"
+translation_unit_anchor = "src/http/httpd.cc"
+
+[[generated_sources]]
+generator = "ragel"
+generator_input = "src/http/response_parser.rl"
+generated_path = "gen/include/seastar/http/response_parser.hh"
+sidecar_path = "contracts/generated/response_parser.hh.contracts.hpp"
+translation_unit_anchor = "src/http/client.cc"
+
+[[generated_sources]]
+generator = "protoc"
+generator_input = "src/proto/metrics2.proto"
+generated_path = "gen/src/proto/metrics2.pb.h"
+sidecar_path = "contracts/generated/metrics2.pb.h.contracts.hpp"
+translation_unit_anchor = "src/core/prometheus.cc"
+
+[[generated_sources]]
+generator = "protoc"
+generator_input = "src/proto/metrics2.proto"
+generated_path = "gen/src/proto/metrics2.pb.cc"
+sidecar_path = "contracts/generated/metrics2.pb.cc.contracts.hpp"
+
