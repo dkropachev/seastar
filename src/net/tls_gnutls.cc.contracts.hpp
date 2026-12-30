@@ -2379,6 +2379,7 @@ type_7694e3f8a31c3db3 contract_dbedd69caeb07e43246f(const type_054568a3bc0d204b&
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_dd2ff69c15dd0e4405db(type_f4b259a42d2a15e6& self);
 
 //@ target seastar::tls::session::wait_for_input::(lambda at src/net/tls_gnutls.cc:708:31)::operator()(seastar::temporary_buffer<char>) const

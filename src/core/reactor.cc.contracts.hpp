@@ -6338,6 +6338,7 @@ type_85e298c11cea490f contract_b59601b16af446405ae2(type_f61f75c62a397575& self,
 //@ ensures reactor_engine_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b5a2f5c594d571c2aa7c(type_677529163747b38a& self, unsigned int cpu_id);
 
 //@ target seastar::smp::configure::(lambda at src/core/reactor.cc:4649:26)::operator()() const
