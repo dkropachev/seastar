@@ -175,3 +175,49 @@ claim and assumptions. Each `gate_observation` covers the returned fields
 and the final gate count and flag. The second pass must check all 12
 receipts against the live inputs and match the clean matrix digest.
 The pilot checks leave the whole executable unproved.
+
+## Five-Axis Verification Coverage Scorecard
+
+Following `dkropachev/cpp-contracts/docs/verification-metrics.md`, Seastar
+tracks verification coverage along five orthogonal axes rather than a single
+headline percentage. Baseline measured offline against `contracts/verifier.rev`
+`96f60233628d3f6af69312567f553ad881a77775` (all 6 profiles: `c++23`/`c++26` ×
+`debug`/`dev`/`release`):
+
+| Axis | Metric | Current Seastar Value | Notes |
+| --- | --- | --- | --- |
+| **1. Breadth** | Definition / Inventory Coverage | **93.4%** source-only (`50,206 / 53,736`) / **~98.5%** w/ `--cmake-build-dir` (`~52,936 / 53,736`) | All 6 profiles examined (`unexamined-profile` = 0); remaining ~1.5% are bodyless declarations |
+| **2. Depth (L0)** | Declaration & Hygiene (`Kind::Declaration`) | **`2,568 / 53,736`** (`4.8%`) | 323 sidecars, 9,069 ready targets, 0 lint errors, 0 pending |
+| **2. Depth (L1)** | Exit / Cleanup / Boundary (`Kind::Exit`) | **`42,666 / 53,736`** (`79.4%`) | Dual-kernel `Cleanup.antt` + `External.antt` across all 6 profiles |
+| **2. Depth (L2)** | Concrete Spec Ratio *(anti-vanity)* | **`~737 / 9,069`** (`~8.1%`) | ~92% of sidecars still use opaque `//@ antt` placeholders |
+| **2. Depth (L3)** | Functional Source Contract (`Kind::SourceContract`) | **`1,644–1,746+ / 53,736`** (`3.1%`) | `4,804+` `member-equation` + `42` `finite-decision` |
+| **2. Depth (L4)** | Executable Preservation (`Kind::Preservation` / M2) | **`<1%`** (`production_projections` + pilots/bitfields/bitops) | 12 `align`/`gate` pilots + 12 replays, 6-profile `frame_header` bitfields, 6-profile `bitops.hh`/`byteorder.hh` PIE ELF64 envelopes |
+| **3. Progress** | Tier 0 + Tier 1 (`Kind::Progress`) | **`21,906 / 53,736`** (`40.8%`) | `3,528–3,593` Tier 0 acyclic + `76` Tier 1 C++20 coroutines per profile; `discharged_by_safety == false` |
+| **3. Progress** | Tier 2 Protocol Fair Progress & Omission Refutation | **`5/5`** protocols (**`9/9`** Büchi lassos, **`10/10`** `Temporal.antt` theorems) | `gate`, `semaphore`, `condition_variable`, `rpc`, `http`; 100% non-vacuous |
+| **4. Trust** | Dual-Kernel Axioms / Holes | **`0 / 0`** | `antt` + `antt-core --kernel both` |
+| **4. Trust** | Interprocedural Closure Ratio | **`~18.6%`** of exits (`1,321–1,329 / 7,007–7,155` per profile) | Tarjan SCC acyclic closure; remainder retain delegated-callee premises |
+| **4. Trust** | `#219` Boundaries & Verdict Cap | **`27`** canonical entries, max verdict `Conditional` | `unconditional_proved == false` |
+| **5. Integrity** | Replay Equivalence & CI Budgets | **`equivalence == true`**, cold `9.6s` / `3.87 GiB`, warm `25.3s` / `3.90 GiB` | Within `4 GiB` / `60s` budgets; warm cache hit rate stays ~0% until L3+L4 rise |
+
+Extract the current scorecard directly from a run's `verify-summary.json` and
+`matrix-summary.json`:
+
+```sh
+jq '{
+  checked_targets: .scoped_obligations.checked_targets,
+  total_targets: (.scoped_obligations.checked_targets + .scoped_obligations.missing_targets),
+  evidence_coverage: .scoped_obligations.evidence_coverage,
+  by_kind: .scoped_obligations.by_kind,
+  protocol_progress: {
+    protocols: .protocol_progress.protocol_count,
+    omission_lassos: .protocol_progress.omission_counterexample_total,
+    axioms_none: .protocol_progress.antt_receipt.dual_kernel.axioms_none_count,
+    discharged_by_safety: .protocol_progress.progress_discharged_by_safety
+  },
+  closure_c23_dev: .exit_reports["c++23-dev"].evidence.closure_summary,
+  equivalence: .equivalence.equivalent,
+  cold_elapsed_ms: .clean_elapsed_ms,
+  warm_elapsed_ms: .warm_elapsed_ms,
+  budget_checks: .gate_report.budget.checks
+}' build/seastar-verify/verify-summary.json
+```
