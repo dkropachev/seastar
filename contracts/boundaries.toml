@@ -1430,21 +1430,21 @@ note = "Parser state-machine safety does not guarantee peer delivery of complete
 [[entries]]
 id = "kernel/cpu-memory-ordering-and-asm"
 category = "kernel-hardware-and-low-level-runtime"
-title = "CPU/memory-ordering instructions, inline assembly, and systemwide barriers"
+title = "Hardware CPU memory-ordering silicon conformance and Linux systemwide membarrier IPIs"
 boundary_kind = "external-trusted-component"
 boundary_class = "unverified-tcb"
 target_patterns = [
     "user_assembly",
     "seastar::internal::systemwide_memory_barrier*",
     "seastar::internal::try_native_membarrier",
-    "seastar::util::spinlock::*",
     "seastar::smp_message_queue::*",
 ]
-rationale = "Inline assembly (pause/rdtsc/barriers), hardware atomic memory ordering, and OS membarrier/mprotect IPI synchronization depend on x86-64/ISA hardware memory models and Linux kernel IPI guarantees outside pure C++ source semantics."
-strongest_achievable_guarantee = "First-party cross-shard synchronization wrappers are conditional on explicit hardware memory-ordering and Linux membarrier/IPI contracts; user assembly remains unsupported in source-only proofs."
+rationale = "Compiled first-party x86-64 inline assembly and atomic/barrier helpers (internal::cpu_relax pause, util::spinlock xchg+pause, memory_prefaulter lock orb $0, and core/bitops.hh lzcnt/tzcnt/bsr) are directly verified from ELF64 .text bytes via `contracts exec x86 --asm-abi {barrier,atomic,bitop}` (AsmPreservationWitness, dkropachev/cpp-contracts#597). This boundary is narrowed strictly to hardware x86-64 silicon conformance (TSO/atomic execution) and Linux kernel sys_membarrier/madvise IPI semantics."
+strongest_achievable_guarantee = "First-party compiled barrier, atomic, and bitop ELF symbols carry SHA-256-bound AsmPreservationWitness receipts; cross-shard ordering remains conditional only on x86-64 hardware TSO/atomic silicon conformance and Linux membarrier/IPI contracts."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#597",
 ]
 allowed_verdicts = [
     "conditional",
@@ -1460,7 +1460,7 @@ scope = "whole-file"
 [[entries.sources]]
 path = "include/seastar/util/spinlock.hh"
 generated = false
-scope = "whole-file"
+scope = "symbol-scoped"
 
 [[entries.sources]]
 path = "src/core/smp.cc"
@@ -1475,8 +1475,8 @@ scope = "whole-file"
 [[entries.required_assumptions]]
 id = "cpu_memory_model_and_membarrier_contract"
 category = "hardware_dma_memory"
-description = "Target x86-64 CPU implements documented TSO/atomic visibility guarantees and Linux sys_membarrier/mprotect IPI barriers establish cross-core happens-before ordering."
-discharge_path = "Narrow via checked ISA-level machine-model proofs for assembly/barriers; CPU silicon conformance remains hardware TCB."
+description = "Target x86-64 CPU silicon implements documented TSO/atomic/fence instruction semantics for verified ELF64 barrier/atomic slices, and Linux sys_membarrier/madvise IPI barriers establish cross-core happens-before ordering."
+discharge_path = "First-party ELF64 instruction presence and ABI preservation are discharged by `contracts exec x86 --asm-abi` (#597); CPU silicon conformance and Linux kernel IPI delivery remain irreducible hardware/kernel TCB."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -1486,23 +1486,25 @@ note = "Memory-ordering safety does not guarantee spinlock acquisition or cross-
 [[entries]]
 id = "kernel/fiber-context-switching"
 category = "kernel-hardware-and-low-level-runtime"
-title = "Fiber stack allocation and low-level context switching (ucontext/setjmp)"
+title = "External glibc ucontext/setjmp primitives and kernel stack guard pages"
 boundary_kind = "external-trusted-component"
 boundary_class = "unverified-tcb"
 target_patterns = [
-    "seastar::thread_context::*",
-    "seastar::thread_impl::*",
     "seastar::jmp_buf_link::*",
-    "seastar::thread::*",
+    "seastar::thread_context::make_stack",
     "swapcontext",
+    "setcontext",
     "makecontext",
     "getcontext",
+    "_setjmp",
+    "longjmp",
 ]
-rationale = "Seastar cooperative threads allocate separate fiber stacks and switch registers/stack pointers via ucontext/setjmp/longjmp primitives whose non-local control transfer lies outside standard C++ abstract-machine semantics."
-strongest_achievable_guarantee = "Fiber scheduling wrappers are conditional on explicit stack-guard, ABI register-preservation, and context-switch contracts, or explicitly unsupported in source-only proofs."
+rationale = "First-party Seastar fiber context-switch entrypoints compiled from src/core/thread.cc (jmp_buf_link::{initial_switch_in,switch_in,switch_out} and thread_context::{setup,switch_in,switch_out,yield}) are directly verified from ELF64 .text bytes via `contracts exec x86 --asm-abi context-switch` (AsmPreservationWitness, dkropachev/cpp-contracts#597) for callee-saved GPR preservation, 16-byte System V stack alignment at every call/tail-call boundary, and zero red-zone corruption. This boundary is narrowed strictly to external glibc ucontext/setjmp/longjmp machine internals and Linux kernel mprotect stack-guard enforcement."
+strongest_achievable_guarantee = "First-party fiber switch wrappers carry SHA-256-bound ELF64 AsmPreservationWitness receipts; overall fiber context switching remains conditional only on external glibc ucontext/setjmp/longjmp ABI conformance and OS stack-guard/non-overflow bounds."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#597",
 ]
 allowed_verdicts = [
     "conditional",
@@ -1518,18 +1520,18 @@ scope = "symbol-scoped"
 [[entries.sources]]
 path = "include/seastar/core/thread_impl.hh"
 generated = false
-scope = "whole-file"
+scope = "symbol-scoped"
 
 [[entries.sources]]
 path = "src/core/thread.cc"
 generated = false
-scope = "whole-file"
+scope = "symbol-scoped"
 
 [[entries.required_assumptions]]
 id = "fiber_context_switch_abi_and_stack_contract"
 category = "os_kernel_syscall"
-description = "Platform ucontext/setjmp context switching preserves callee-saved registers, TLS/exception state, and stack alignment while fiber stacks remain within non-overflowing bounds."
-discharge_path = "Verify assembly/ISA-level context switch routine with explicit stack-bound proofs; OS guard-page behavior remains kernel TCB."
+description = "External glibc _setjmp/longjmp/getcontext/makecontext/setcontext/swapcontext routines preserve System V callee-saved registers, MXCSR/x87 control words, TLS/exception state, and stack alignment while OS mprotect guard pages bound fiber stacks."
+discharge_path = "First-party Seastar switch wrappers are discharged via `contracts exec x86 --asm-abi context-switch` (#597); replacing glibc ucontext/setjmp with a verified first-party assembly switch discharges the remaining register-save/restore boundary while OS guard pages remain kernel TCB."
 
 [entries.progress_policy]
 discharged_by_safety = false
