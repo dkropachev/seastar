@@ -24,6 +24,7 @@ struct type_d4ff23ae7cf91a39;
 //@ ensures task_handle_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._result.waiting_task())
 type_554dd0f36047a30b contract_1627176300ca50ba474a(type_b7d2b7e74cfd39c4& self) noexcept;
 
 //@ target seastar::lambda_task::get_future() noexcept
@@ -34,6 +35,7 @@ type_554dd0f36047a30b contract_1627176300ca50ba474a(type_b7d2b7e74cfd39c4& self)
 //@ ensures task_context_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._result.get_future())
 type_294510e3ffa8cd7a contract_6204aa95a51b19106119(type_b7d2b7e74cfd39c4& self) noexcept;
 
 //@ target seastar::lambda_task::run_and_dispose() noexcept
@@ -44,6 +46,7 @@ type_294510e3ffa8cd7a contract_6204aa95a51b19106119(type_b7d2b7e74cfd39c4& self)
 //@ ensures task_scheduling_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._func == &old(self._func)
 void contract_767c815ca418921a7bc6(type_b7d2b7e74cfd39c4& self) noexcept;
 
 //@ target seastar::lambda_task::lambda_task<Func>(seastar::scheduling_group, type-parameter-0-0 &&)
@@ -56,6 +59,7 @@ void contract_767c815ca418921a7bc6(type_b7d2b7e74cfd39c4& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures &self != nullptr
 void contract_9f7c7b364bad6037ae7d(type_b7d2b7e74cfd39c4& self, type_d4ff23ae7cf91a39 sg, type_4201cba68c0c3f34 func);
 
 //@ target seastar::lambda_task::lambda_task<Func>(seastar::scheduling_group, const type-parameter-0-0 &)
@@ -67,6 +71,7 @@ void contract_9f7c7b364bad6037ae7d(type_b7d2b7e74cfd39c4& self, type_d4ff23ae7cf
 //@ ensures task_sg_bound(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_ac3b9955c1fe05e1d687(type_b7d2b7e74cfd39c4& self, type_d4ff23ae7cf91a39 sg, type_16e8b678a209126c func);
 
 //@ target seastar::make_task(type-parameter-0-0 &&) noexcept
@@ -78,6 +83,7 @@ void contract_ac3b9955c1fe05e1d687(type_b7d2b7e74cfd39c4& self, type_d4ff23ae7cf
 //@ ensures task_handle_bound(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_7707cb575465b48a contract_b050fa234cac004fba32(type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::make_task(seastar::scheduling_group, type-parameter-0-0 &&) noexcept
@@ -89,5 +95,6 @@ type_7707cb575465b48a contract_b050fa234cac004fba32(type_4201cba68c0c3f34 func) 
 //@ ensures task_handle_bound(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_7707cb575465b48a contract_bda2e171ee0ed6d320aa(type_d4ff23ae7cf91a39 sg, type_4201cba68c0c3f34 func) noexcept;
 }

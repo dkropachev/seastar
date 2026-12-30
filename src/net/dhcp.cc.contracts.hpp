@@ -147,6 +147,8 @@ struct record_8bcc24e018caec6d5e3e;
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures &self == &old(self)
+//@ decreases p.len() - off
 void contract_127f6548d3d27734443b(type_7b02511bded8f1be& self, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::dhcp::impl::option::option(seastar::net::dhcp::impl::opt_type, unsigned char)
@@ -171,6 +173,7 @@ void contract_3923be18ce825c3ebdd9(type_b1fdd8710fd7cae0& self, type_c7d987dfe55
 //@ ensures dhcp_lease_exchange_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_8d79ee6876002313 contract_397b3c046f4d316c5d56(type_03ac0db68c142587& self, type_3c11e9aac9bab1d3 timeout);
 
 //@ target seastar::net::dhcp::impl::send_request(const seastar::net::dhcp::lease &)
@@ -184,6 +187,7 @@ type_8d79ee6876002313 contract_397b3c046f4d316c5d56(type_03ac0db68c142587& self,
 //@ ensures dhcp_lease_exchange_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._state != nullptr
 type_985ccee9f848aaa0 contract_3cc8462fef1a244278fa(type_0424b1a9cfe4bafc& self, type_30ae5087035e78d3 info);
 
 //@ target seastar::net::dhcp::impl::run(const seastar::net::dhcp::lease &, const std::chrono::duration<long, std::ratio<1, 1000000000>> &)
@@ -195,6 +199,7 @@ type_985ccee9f848aaa0 contract_3cc8462fef1a244278fa(type_0424b1a9cfe4bafc& self,
 //@ ensures dhcp_lease_exchange_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._result.get_future())
 type_ccbb85cb3d12fa7c contract_3d591637efaba77ab059(type_0424b1a9cfe4bafc& self, type_30ae5087035e78d3 l, type_3c11e9aac9bab1d3 timeout);
 
 //@ target seastar::net::dhcp::impl::run::(lambda at src/net/dhcp.cc:356:29)::operator()() const
@@ -205,6 +210,7 @@ type_ccbb85cb3d12fa7c contract_3d591637efaba77ab059(type_0424b1a9cfe4bafc& self,
 //@ ensures dhcp_lease_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._state == &old(self._state)
 void contract_42a9bf42b16bdf921fea(const type_3ef7370336e4a982& self);
 
 //@ target seastar::net::dhcp::renew(const seastar::net::dhcp::lease &, const std::chrono::duration<long, std::ratio<1, 1000000000>> &)
@@ -216,6 +222,7 @@ void contract_42a9bf42b16bdf921fea(const type_3ef7370336e4a982& self);
 //@ ensures dhcp_lease_exchange_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_8d79ee6876002313 contract_4561ff35d35deb6f1e74(type_03ac0db68c142587& self, type_30ae5087035e78d3 l, type_3c11e9aac9bab1d3 timeout);
 
 //@ target seastar::net::dhcp::impl::process_packet(seastar::net::packet, seastar::net::dhcp::impl::dhcp_payload *, unsigned long)
@@ -228,6 +235,7 @@ type_8d79ee6876002313 contract_4561ff35d35deb6f1e74(type_03ac0db68c142587& self,
 //@ throws true
 //@ modifies self
 //@ modifies dhp
+//@ ensures &result != nullptr && &self._retry_timer != nullptr
 type_985ccee9f848aaa0 contract_4ec73cc03dcc527e7faa(type_0424b1a9cfe4bafc& self, type_7426afc489d0eef9 p, type_61b19c3d7a7d1c6f dhp, type_1ccd4ff48d738a8a opt_off);
 
 //@ target seastar::net::dhcp::impl::handle(seastar::net::packet &, seastar::net::ip_hdr *, seastar::net::ethernet_address, bool &)
@@ -242,6 +250,7 @@ type_985ccee9f848aaa0 contract_4ec73cc03dcc527e7faa(type_0424b1a9cfe4bafc& self,
 //@ modifies p
 //@ modifies iph
 //@ modifies handled
+//@ ensures &result != nullptr && &self._state != nullptr
 type_985ccee9f848aaa0 contract_4f4f562e5c994960cec0(type_0424b1a9cfe4bafc& self, type_5ef4df33488df4df p, type_17f0015e3e529157 iph, type_34361a0304b4535c from, type_862449af40b15120 handled);
 
 //@ target seastar::net::dhcp::impl::requested_option::requested_option()
@@ -252,6 +261,7 @@ type_985ccee9f848aaa0 contract_4f4f562e5c994960cec0(type_0424b1a9cfe4bafc& self,
 //@ ensures dhcp_packet_wire_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_629e6cd207501bd896f1(type_ea1ed781f4e15195& self);
 
 //@ target seastar::net::dhcp::impl::type_option::type_option(seastar::net::dhcp::impl::msg_type)
@@ -273,6 +283,7 @@ void contract_79b452077706f22aa366(type_c00d3c30bf641ac6& self, type_47365469e2d
 //@ ensures dhcp_packet_wire_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_8fdaf800d5898988f503(type_7be31f78db775ecb& self, type_c7d987dfe5548180 t, type_b30614e938007035 v);
 
 //@ target seastar::net::dhcp::impl::dhcp_payload::adjust_endianness(type-parameter-0-0)
@@ -284,6 +295,7 @@ void contract_8fdaf800d5898988f503(type_7be31f78db775ecb& self, type_c7d987dfe55
 //@ ensures dhcp_packet_wire_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_912a56ec2fb7cd1eef51(type_637f3b576e819bea& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::dhcp::impl::dhcp_packet_base::adjust_endianness(type-parameter-0-0)
@@ -295,6 +307,7 @@ type_929260ad9b9ea9fe contract_912a56ec2fb7cd1eef51(type_637f3b576e819bea& self,
 //@ ensures dhcp_packet_wire_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_9130c32bbbee0fdf1249(type_5ee25fdea56217ab& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::dhcp::impl::log()
@@ -306,6 +319,7 @@ type_929260ad9b9ea9fe contract_9130c32bbbee0fdf1249(type_5ee25fdea56217ab& self,
 //@ ensures dhcp_lease_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_56fdc7cd5fc908c2 contract_981748913d411b0ad7a0(type_0424b1a9cfe4bafc& self);
 
 //@ target seastar::net::dhcp::impl::ip_info::set(seastar::net::dhcp::impl::opt_type, const seastar::net::ipv4_address &)
@@ -317,6 +331,7 @@ type_56fdc7cd5fc908c2 contract_981748913d411b0ad7a0(type_0424b1a9cfe4bafc& self)
 //@ ensures dhcp_lease_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_99b1bd346a2c1ef18e77(type_7b02511bded8f1be& self, type_c7d987dfe5548180 type, type_4498f487f183bfb2 ip);
 
 //@ target seastar::net::dhcp::impl::ip_option::ip_option(seastar::net::dhcp::impl::opt_type, const seastar::net::ipv4_address &)
@@ -327,6 +342,7 @@ void contract_99b1bd346a2c1ef18e77(type_7b02511bded8f1be& self, type_c7d987dfe55
 //@ ensures dhcp_packet_wire_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_9fce7171c4b36bb5fea9(type_bf370f042af0d72b& self, type_c7d987dfe5548180 t, type_4498f487f183bfb2 ip);
 
 //@ target seastar::net::dhcp::impl::send_discover(const seastar::net::ipv4_address &)
@@ -340,6 +356,7 @@ void contract_9fce7171c4b36bb5fea9(type_bf370f042af0d72b& self, type_c7d987dfe55
 //@ ensures dhcp_lease_exchange_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._xid != nullptr
 type_985ccee9f848aaa0 contract_a4db0deba009f9a7cebc(type_0424b1a9cfe4bafc& self, type_4498f487f183bfb2 ip);
 
 //@ target seastar::net::dhcp::dhcp(seastar::net::ipv4 &)
@@ -351,6 +368,7 @@ type_985ccee9f848aaa0 contract_a4db0deba009f9a7cebc(type_0424b1a9cfe4bafc& self,
 //@ throws true
 //@ modifies self
 //@ modifies ip
+//@ ensures self == ip
 void contract_a9001b6178d3a4a7be1b(type_03ac0db68c142587& self, type_0ed46903abab24f4 ip);
 
 //@ target seastar::net::dhcp::impl::send(type-parameter-0-0 &&)
@@ -365,6 +383,7 @@ void contract_a9001b6178d3a4a7be1b(type_03ac0db68c142587& self, type_0ed46903aba
 //@ throws true
 //@ modifies self
 //@ modifies pkt
+//@ ensures &result != nullptr && &self._xid != nullptr
 type_985ccee9f848aaa0 contract_ada0bd702412b953fae7(type_0424b1a9cfe4bafc& self, type_dc1ed78c45d9add3 pkt);
 
 //@ target seastar::net::dhcp::~dhcp() noexcept
@@ -376,6 +395,7 @@ type_985ccee9f848aaa0 contract_ada0bd702412b953fae7(type_0424b1a9cfe4bafc& self,
 //@ ensures dhcp_lease_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_aeca0a896c568f7529e1(type_03ac0db68c142587& self) noexcept;
 
 //@ target seastar::net::dhcp::impl::mtu_option::mtu_option(unsigned short)
@@ -386,6 +406,7 @@ void contract_aeca0a896c568f7529e1(type_03ac0db68c142587& self) noexcept;
 //@ ensures dhcp_packet_wire_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == v
 void contract_b8a50dd1ae2b6bbeb9f5(type_4c1a83e5abc258ff& self, type_44c2cb405a38bf24 v);
 
 //@ target seastar::net::dhcp::dhcp(seastar::net::dhcp &&) noexcept
@@ -397,6 +418,7 @@ void contract_b8a50dd1ae2b6bbeb9f5(type_4c1a83e5abc258ff& self, type_44c2cb405a3
 //@ throws false
 //@ modifies self
 //@ modifies v
+//@ ensures self == old(v)
 void contract_bea5ea723259f47c6b61(type_03ac0db68c142587& self, type_20e1cf34839fff3f v) noexcept;
 
 //@ target seastar::net::dhcp::impl::option_mark::option_mark(seastar::net::dhcp::impl::opt_type)
@@ -419,6 +441,7 @@ void contract_cbcdbc12f353a9381397(type_f6c59a409cfba38c& self, type_c7d987dfe55
 //@ ensures dhcp_lease_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_cc81a673dae20cfeac24(type_7b02511bded8f1be& self, type_c7d987dfe5548180 type, type_3e0c9256dc422d6e s);
 
 //@ target seastar::net::dhcp::impl::dhcp_header::adjust_endianness(type-parameter-0-0)
@@ -430,6 +453,7 @@ void contract_cc81a673dae20cfeac24(type_7b02511bded8f1be& self, type_c7d987dfe55
 //@ ensures dhcp_packet_wire_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d049ac38a16e29deff30(type_2acb553a9311d58c& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::dhcp::impl::impl(seastar::net::ipv4 &)
@@ -441,6 +465,7 @@ type_929260ad9b9ea9fe contract_d049ac38a16e29deff30(type_2acb553a9311d58c& self,
 //@ throws true
 //@ modifies self
 //@ modifies stack
+//@ ensures self == stack
 void contract_e847aa7c974db1c08bf8(type_0424b1a9cfe4bafc& self, type_0ed46903abab24f4 stack);
 
 //@ target seastar::net::dhcp::impl::run::(lambda at src/net/dhcp.cc:368:35)::operator()() const
@@ -451,6 +476,7 @@ void contract_e847aa7c974db1c08bf8(type_0424b1a9cfe4bafc& self, type_0ed46903aba
 //@ ensures dhcp_lease_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_eaf9e1d5d2a125b350f4(const type_87c9a324930e175e& self);
 
 //@ target seastar::net::dhcp::impl::handle::(lambda at src/net/dhcp.cc:346:33)::operator()()
@@ -462,6 +488,7 @@ void contract_eaf9e1d5d2a125b350f4(const type_87c9a324930e175e& self);
 //@ ensures dhcp_lease_exchange_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_ee443eb9884a23ec8fd3(type_a413872b42966f1b& self);
 
 //@ target seastar::net::dhcp::get_ipv4_filter()
@@ -473,5 +500,6 @@ type_985ccee9f848aaa0 contract_ee443eb9884a23ec8fd3(type_a413872b42966f1b& self)
 //@ ensures dhcp_lease_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._impl.get())
 type_e7c0f61d057bfee2 contract_ef27d43e77a0068cdc26(type_03ac0db68c142587& self);
 }

@@ -28,6 +28,7 @@ struct record_a2db77041c4e8894bd36;
 //@ ensures iterator_element_produced(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._i != nullptr
 type_929260ad9b9ea9fe contract_282148b50cb46d79ffef(type_d18c065690567440& self);
 
 //@ target seastar::transform_iterator::operator++()
@@ -38,6 +39,7 @@ type_929260ad9b9ea9fe contract_282148b50cb46d79ffef(type_d18c065690567440& self)
 //@ ensures iterator_advanced(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_3b82a2514053330d contract_7a7db89f73f3acf6a92b(type_d18c065690567440& self);
 
 //@ target seastar::transform_iterator::operator==(const seastar::transform_iterator<Iterator, Func> &) const
@@ -48,6 +50,7 @@ type_3b82a2514053330d contract_7a7db89f73f3acf6a92b(type_d18c065690567440& self)
 //@ ensures iterators_equal(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._i == x._i)
 bool contract_7f245fd252b2de4b4f9e(const type_d18c065690567440& self, type_1457275a44e965d8 x);
 
 //@ target seastar::transform_iterator::operator!=(const seastar::transform_iterator<Iterator, Func> &) const
@@ -58,6 +61,7 @@ bool contract_7f245fd252b2de4b4f9e(const type_d18c065690567440& self, type_14572
 //@ ensures iterators_unequal(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_96dccabe0689dfef90b9(const type_d18c065690567440& self, type_1457275a44e965d8 x);
 
 //@ target seastar::make_transform_iterator(type-parameter-0-0, type-parameter-0-1)
@@ -69,6 +73,7 @@ bool contract_96dccabe0689dfef90b9(const type_d18c065690567440& self, type_14572
 //@ ensures transform_iterator_created(i, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ceeaaf114225e9a8 contract_aea9781e112d79127268(type_b0b0485265ee5e78 i, type_ebf8a72359821bd9 f);
 
 //@ target seastar::transform_iterator::operator++(int)
@@ -79,6 +84,7 @@ type_ceeaaf114225e9a8 contract_aea9781e112d79127268(type_b0b0485265ee5e78 i, typ
 //@ ensures iterator_advanced(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._i == old(self._i) + 1
 type_ceeaaf114225e9a8 contract_c137e3da5ecffdf882ae(type_d18c065690567440& self, int arg0);
 
 //@ target seastar::transform_iterator::transform_iterator<Iterator, Func>(type-parameter-0-0, type-parameter-0-1)
@@ -90,5 +96,6 @@ type_ceeaaf114225e9a8 contract_c137e3da5ecffdf882ae(type_d18c065690567440& self,
 //@ ensures transform_iterator_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_e51e13fdd2d3caaac81b(type_d18c065690567440& self, type_b0b0485265ee5e78 i, type_ebf8a72359821bd9 f);
 }

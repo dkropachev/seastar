@@ -30,6 +30,7 @@ struct record_9d265e8d3ff241448e2f;
 //@ ensures mandatory_param_recorded(self, param)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_adfe796d2663354a contract_3845ed4729cdea0b5849(type_b7a57730a38a3dd1& self, type_ab24cb8636b93760 param);
 
 //@ target seastar::httpd::handler_base::handler_base()
@@ -40,6 +41,7 @@ type_adfe796d2663354a contract_3845ed4729cdea0b5849(type_b7a57730a38a3dd1& self,
 //@ ensures handler_base_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_40b52ba1649fd24a5614(type_b7a57730a38a3dd1& self);
 
 //@ target seastar::httpd::handler_base::handler_base(const seastar::httpd::handler_base &)
@@ -50,6 +52,7 @@ void contract_40b52ba1649fd24a5614(type_b7a57730a38a3dd1& self);
 //@ ensures handler_base_copied(self, arg0)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_49f915dccb8481044517(type_b7a57730a38a3dd1& self, type_72f512d09bcf3602 arg0);
 
 //@ target seastar::httpd::handler_base::verify_mandatory_params(const seastar::http::request &) const
@@ -60,6 +63,7 @@ void contract_49f915dccb8481044517(type_b7a57730a38a3dd1& self, type_72f512d09bc
 //@ ensures all_mandatory_query_params_present(self, req)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_52ede0a45db0f4ce2aa0(const type_b7a57730a38a3dd1& self, type_4cb33ad06c3dcdfe req);
 
 //@ target seastar::httpd::handler_base::~handler_base()
@@ -70,6 +74,7 @@ void contract_52ede0a45db0f4ce2aa0(const type_b7a57730a38a3dd1& self, type_4cb33
 //@ ensures handler_base_destroyed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_de920fa5c5be406d610a(type_b7a57730a38a3dd1& self);
 
 //@ target seastar::httpd::handler_base::handle(const seastar::basic_sstring<char, unsigned int, 15> &, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -83,5 +88,6 @@ void contract_de920fa5c5be406d610a(type_b7a57730a38a3dd1& self);
 //@ ensures http_handler_reply_future(self, path, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_e722aeef668fb9ce90dd(type_b7a57730a38a3dd1& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 }

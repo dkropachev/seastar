@@ -92,6 +92,7 @@ struct record_5566b9ba61d1a3a83913;
 //@ ensures map_reduce_fold_consistent(f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_1cbf4cd800a72aeeb4df(type_985ccee9f848aaa0 f, type_de182a125f877023 r);
 
 //@ target seastar::map_reduce::(lambda at include/seastar/core/map_reduce.hh:112:65)::operator()(type-parameter-1-0)
@@ -105,6 +106,7 @@ type_27fe7d8292d8c3ea contract_1cbf4cd800a72aeeb4df(type_985ccee9f848aaa0 f, typ
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2cf12260f3c86ff83f97(type_cd7251f0094071fa& self, type_929260ad9b9ea9fe f);
 
 //@ target seastar::reducer_traits::maybe_call_get(seastar::future<>, type-parameter-0-1)
@@ -115,6 +117,7 @@ type_929260ad9b9ea9fe contract_2cf12260f3c86ff83f97(type_cd7251f0094071fa& self,
 //@ ensures map_reduce_fold_consistent(f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_407f2b69a24a6bb72ada(type_985ccee9f848aaa0 f, type_de182a125f877023 r);
 
 //@ target seastar::reducer_with_get_traits::maybe_call_get::(lambda at include/seastar/core/map_reduce.hh:55:23)::operator()() const
@@ -128,6 +131,7 @@ type_27fe7d8292d8c3ea contract_407f2b69a24a6bb72ada(type_985ccee9f848aaa0 f, typ
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_46aa54f4df7d2bae5bd4(const type_09c62c1554116830& self);
 
 //@ target seastar::adder::operator()(const type-parameter-0-1 &)
@@ -139,6 +143,7 @@ type_929260ad9b9ea9fe contract_46aa54f4df7d2bae5bd4(const type_09c62c1554116830&
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._result == old(self._result) + (value)
 type_985ccee9f848aaa0 contract_5ba6adef86834fbcb917(type_4d46a273d9e26b2c& self, type_2a8825091890bb4f value);
 
 //@ target seastar::map_reduce(type-parameter-0-0 &&, type-parameter-0-1 &&, type-parameter-0-2, type-parameter-0-3)
@@ -153,6 +158,7 @@ type_985ccee9f848aaa0 contract_5ba6adef86834fbcb917(type_4d46a273d9e26b2c& self,
 //@ throws true
 //@ modifies range
 //@ modifies mapper
+//@ ensures &result != nullptr
 type_07dbc3983e5cb44f contract_6b29234b0055e40333cb(type_c2933827f012bbf9 range, type_61f9e509b09297ff mapper, type_1f397413e4399207 initial, type_42412678202e1041 reduce);
 
 //@ target seastar::adder::get() &&
@@ -164,6 +170,7 @@ type_07dbc3983e5cb44f contract_6b29234b0055e40333cb(type_c2933827f012bbf9 range,
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._result)
 type_6e7d50e84f4731ef contract_7d53e7442a758dd2a06f(type_4d46a273d9e26b2c& self);
 
 //@ target seastar::map_reduce(type-parameter-0-0, type-parameter-0-0, type-parameter-0-1 &&, type-parameter-0-2 &&)
@@ -180,6 +187,7 @@ type_6e7d50e84f4731ef contract_7d53e7442a758dd2a06f(type_4d46a273d9e26b2c& self)
 //@ throws true
 //@ modifies mapper
 //@ modifies r
+//@ ensures &result != nullptr
 type_b819190b54fa1bb1 contract_7f73afe9cff1f08ec2ab(type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end, type_61f9e509b09297ff mapper, type_2031c8ec355bd2e4 r);
 
 //@ target seastar::map_reduce(type-parameter-0-0, type-parameter-0-0, type-parameter-0-1 &&, type-parameter-0-2, type-parameter-0-3)
@@ -193,6 +201,7 @@ type_b819190b54fa1bb1 contract_7f73afe9cff1f08ec2ab(type_b0b0485265ee5e78 begin,
 //@ ensures map_reduce_fold_consistent(begin, result)
 //@ throws true
 //@ modifies mapper
+//@ ensures &result != nullptr
 type_07dbc3983e5cb44f contract_9a4419a992f07118844a(type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end, type_61f9e509b09297ff mapper, type_1f397413e4399207 initial, type_42412678202e1041 reduce);
 
 //@ target seastar::reducer_with_get_traits::maybe_call_get::(lambda at include/seastar/core/map_reduce.hh:57:25)::operator()(decltype(std::declval<type-parameter-0-0>().get())) const
@@ -206,6 +215,7 @@ type_07dbc3983e5cb44f contract_9a4419a992f07118844a(type_b0b0485265ee5e78 begin,
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (f)
 type_929260ad9b9ea9fe contract_a3488b55af8f4ae7aec2(const type_09b6f99e68b85c8b& self, type_27fe7d8292d8c3ea f);
 
 //@ target seastar::map_reduce::(lambda at include/seastar/core/map_reduce.hh:112:65)::operator()::(lambda at include/seastar/core/map_reduce.hh:113:37)::operator()(type-parameter-2-0)
@@ -219,6 +229,7 @@ type_929260ad9b9ea9fe contract_a3488b55af8f4ae7aec2(const type_09b6f99e68b85c8b&
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a7fc184099dceedd2424(type_df437720093daf88& self, type_929260ad9b9ea9fe rf);
 
 //@ target seastar::map_reduce::(lambda at include/seastar/core/map_reduce.hh:203:21)::operator()() const
@@ -232,6 +243,7 @@ type_929260ad9b9ea9fe contract_a7fc184099dceedd2424(type_df437720093daf88& self,
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_aab8a1d06be74cf43ddb(const type_9a247dbae15ebd2c& self);
 
 //@ target seastar::map_reduce::(lambda at include/seastar/core/map_reduce.hh:188:65)::operator()(type-parameter-1-0)
@@ -245,6 +257,7 @@ type_929260ad9b9ea9fe contract_aab8a1d06be74cf43ddb(const type_9a247dbae15ebd2c&
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c2ec76c08be1c99db670(type_86d4dfde1016ac4f& self, type_929260ad9b9ea9fe f);
 
 //@ target seastar::reducer_traits::maybe_call_get::(lambda at include/seastar/core/map_reduce.hh:67:23)::operator()() const
@@ -259,6 +272,7 @@ type_929260ad9b9ea9fe contract_c2ec76c08be1c99db670(type_86d4dfde1016ac4f& self,
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c6322c9f2ddf33db58b8(const type_f4148bbcb1760462& self);
 
 //@ target seastar::reducer_with_get_traits::maybe_call_get::(lambda at include/seastar/core/map_reduce.hh:45:23)::operator()()
@@ -272,6 +286,7 @@ type_929260ad9b9ea9fe contract_c6322c9f2ddf33db58b8(const type_f4148bbcb1760462&
 //@ ensures map_reduce_accumulator_valid(self) && map_reduce_fold_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d68bd0bb5d187232f8b1(type_d38ab7a8b9bd708c& self);
 
 //@ target seastar::reducer_with_get_traits::maybe_call_get(seastar::future<>, type-parameter-0-1)
@@ -282,5 +297,6 @@ type_929260ad9b9ea9fe contract_d68bd0bb5d187232f8b1(type_d38ab7a8b9bd708c& self)
 //@ ensures map_reduce_fold_consistent(f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_dab5fb04a0240250d5c8(type_985ccee9f848aaa0 f, type_de182a125f877023 r);
 }

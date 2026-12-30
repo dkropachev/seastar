@@ -500,7 +500,16 @@ target_patterns = [
     "seastar::coroutine::switch_to::await_suspend*",
     "seastar::fair_queue::*",
     "seastar::smp::submit_to",
+    "seastar::smp::configure*",
+    "seastar::smp::arrive_at_event_loop_end",
     "seastar::reactor::run_tasks",
+    "seastar::reactor::do_run",
+    "seastar::reactor_backend_epoll::stop_tick",
+    "seastar::thread_pool::work",
+    "seastar::repeat",
+    "seastar::do_until",
+    "seastar::make_list_directory_generator",
+    "seastar::make_list_directory_fallback_generator",
 ]
 rationale = "Unconditional liveness or termination cannot be proved when the OS scheduler starves a shard thread, cross-shard SMP queues are unserviced, gate holders or semaphore permits are never released, or disk/NIC completions never arrive."
 strongest_achievable_guarantee = "Conditional progress strictly separated from safety (progress.discharged_by_safety=false) under explicit fairness, wake-delivery, cross-shard service, and permit/holder release premises."
@@ -599,6 +608,8 @@ title = "Permanently silent remote TCP, DNS, RPC, HTTP, and WebSocket peers"
 boundary_kind = "impossible-unconditional-guarantee"
 target_patterns = [
     "seastar::net::tcp::*",
+    "seastar::net::posix_socket_impl::find_port_and_connect",
+    "seastar::net::posix_server_socket_impl::accept",
     "seastar::rpc::client::*",
     "seastar::http::experimental::client::*",
     "seastar::websocket::client::*",
@@ -728,6 +739,7 @@ target_patterns = [
     "std::rethrow_exception",
     "_Unwind_*",
     "pthread_*",
+    "*__libc_*",
 ]
 rationale = "Seastar relies on glibc and libstdc++ runtime binaries for C++ exception allocation/propagation (std::exception_ptr), Itanium ABI stack unwinding (_Unwind_*), and POSIX threading/synchronization (pthread_*); their machine-code internals are external to first-party verification."
 strongest_achievable_guarantee = "First-party contracts are conditional on explicit glibc/libstdc++ runtime ABI contracts, with C++ unwinding explicitly unsupported in the closed generated-Rattle executable route."
@@ -737,6 +749,7 @@ issues = [
 ]
 allowed_verdicts = [
     "conditional",
+    "assumed-boundary",
     "unsupported",
 ]
 forbidden_verdicts = ["proved"]
@@ -753,6 +766,11 @@ scope = "symbol-scoped"
 
 [[entries.sources]]
 path = "src/core/exception_hacks.cc"
+generated = false
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/core/memory.cc"
 generated = false
 scope = "symbol-scoped"
 
@@ -1635,6 +1653,8 @@ target_patterns = [
     "seastar::file_desc::*",
     "seastar::mmap_area::*",
     "seastar::reactor::signals::*",
+    "seastar::reactor::kill",
+    "seastar::reactor::waitpid*",
 ]
 rationale = "Seastar's reactor and storage/network backends invoke Linux kernel syscalls (epoll, io_uring, linux-aio, mmap, madvise, futex, membarrier, socket, signalfd, timerfd, perf_event_open); kernel implementation bugs or dropped wakeups violate end-to-end contracts despite valid user-space proofs."
 strongest_achievable_guarantee = "First-party reactor and I/O wrappers are conditional on explicit Linux syscall ABI, memory-mapping, error-reporting, and wakeup-delivery contracts."

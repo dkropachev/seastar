@@ -94,6 +94,7 @@ struct record_49527dedbf26c84e9ce1;
 //@ ensures sockaddr_relation(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_095d8ad6fcd8eedb3017(const type_70a118d48fbcf4e8& self, type_861fdf1b8597568f a) noexcept;
 
 //@ target seastar::socket_address::as_posix_sockaddr_in() const noexcept
@@ -176,6 +177,7 @@ type_bf77e8e4bf3b071a contract_9de7cbd073a79a80bb46(type_70a118d48fbcf4e8& self)
 //@ ensures net_hash_digest_deterministic(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_9e13943182ba89c63f90(const type_a4a02fc734856765& self, type_710fe8195dbb94c6 tr);
 
 //@ target seastar::ipv4_addr::is_ip_unspecified() const noexcept
@@ -309,6 +311,7 @@ void contract_d25989d1cb964b2f0628(type_69efb6940418955c& self, type_44c2cb405a3
 //@ ensures net_hash_digest_deterministic(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_d2949a9b770d3578653d(const type_c87281ccc57cd2e9& self, type_81494fab82db38eb arg0);
 
 //@ target seastar::operator==(const seastar::ipv4_addr &, const seastar::ipv4_addr &) noexcept

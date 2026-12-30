@@ -123,6 +123,7 @@ void contract_0231aa1f703267a91347(type_8139dbdddaa5db12& self, int protocol, ty
 //@ ensures posix_conntrack_load_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_b1bcf07f36014c2b contract_095dac972c3c4facbbba(type_bcf2c01fb99ee12e& self);
 
 //@ target seastar::net::conntrack::get_handle(unsigned int)
@@ -133,6 +134,7 @@ type_b1bcf07f36014c2b contract_095dac972c3c4facbbba(type_bcf2c01fb99ee12e& self)
 //@ ensures posix_conntrack_load_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._lb != nullptr
 type_c2a116aa910d147b contract_1fcf32bfa093d4bfc36d(type_5115125cafe00068& self, type_b1bcf07f36014c2b cpu);
 
 //@ target seastar::net::conntrack::closed_cpu(unsigned int)
@@ -143,6 +145,7 @@ type_c2a116aa910d147b contract_1fcf32bfa093d4bfc36d(type_5115125cafe00068& self,
 //@ ensures posix_conntrack_load_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._lb == &old(self._lb)
 void contract_2d2994cdacf742149774(type_5115125cafe00068& self, type_b1bcf07f36014c2b cpu);
 
 //@ target seastar::net::conntrack::get_handle()
@@ -153,6 +156,7 @@ void contract_2d2994cdacf742149774(type_5115125cafe00068& self, type_b1bcf07f360
 //@ ensures posix_conntrack_load_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._lb != nullptr
 type_c2a116aa910d147b contract_3cdb48e54694a1dceeb0(type_5115125cafe00068& self);
 
 //@ target seastar::net::conntrack::handle::handle(seastar::net::conntrack::handle &&)
@@ -164,6 +168,7 @@ type_c2a116aa910d147b contract_3cdb48e54694a1dceeb0(type_5115125cafe00068& self)
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_4df2bacd9fb64258a33c(type_373b73906b01bbe2& self, type_241b0fa02078697e arg0);
 
 //@ target seastar::internal::wrapped_iovecs::wrapped_iovecs(seastar::internal::wrapped_iovecs &&)
@@ -184,6 +189,7 @@ void contract_4e1b3caab6bd8835fb94(type_bf44d13be4625018& self, type_11c739ca87d
 //@ ensures posix_ap_dispatch_table_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_572961fe2c1977610bbf(type_55e5b59e63d794b5& self, type_5b6e4ed3726d3192 xfd, type_040e9493f6a119df xaddr, type_99d3fa1270ab30d2 cth, type_7b47188b57cddfbb addr_data_opt);
 
 //@ target seastar::net::conntrack::handle::operator=(const seastar::net::conntrack::handle &)
@@ -213,6 +219,7 @@ bool contract_64eb431197a44e57282d(const type_576059dc0e02e41d& self) noexcept;
 //@ ensures posix_conntrack_load_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_6c730e1db288fe8be597(type_5115125cafe00068& self);
 
 //@ target seastar::net::conntrack::handle::cpu()
@@ -233,6 +240,7 @@ type_b1bcf07f36014c2b contract_6cf21ebec94f4b2ed5e0(type_373b73906b01bbe2& self)
 //@ ensures posix_conntrack_load_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (cpu)
 type_b1bcf07f36014c2b contract_6ec0fed806b0b98773c9(type_bcf2c01fb99ee12e& self, type_b1bcf07f36014c2b cpu);
 
 //@ target seastar::net::conntrack::load_balancer::closed_cpu(unsigned int)
@@ -243,6 +251,7 @@ type_b1bcf07f36014c2b contract_6ec0fed806b0b98773c9(type_bcf2c01fb99ee12e& self,
 //@ ensures posix_conntrack_load_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._cpu_load == &old(self._cpu_load)
 void contract_73dc85d2047a6ce1fa18(type_bcf2c01fb99ee12e& self, type_b1bcf07f36014c2b cpu);
 
 //@ target seastar::net::posix_network_stack::has_per_core_namespace()
@@ -276,6 +285,7 @@ void contract_79960f446fb8511ac6a3(type_5c4715af940a6bf4& self, type_5b6e4ed3726
 //@ ensures posix_conntrack_load_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_7c06ffb0762b6e86055c(type_bcf2c01fb99ee12e& self);
 
 //@ target seastar::net::posix_ap_network_stack::create(const seastar::program_options::option_group &, std::pmr::polymorphic_allocator<char> *)
@@ -289,6 +299,7 @@ void contract_7c06ffb0762b6e86055c(type_bcf2c01fb99ee12e& self);
 //@ ensures posix_ap_dispatch_table_consistent(result)
 //@ throws true
 //@ modifies allocator
+//@ ensures &result != nullptr
 type_18a23002c6f6439f contract_8b43848a966fb1ad1cbd(type_689ef7b728e75496 opts, type_90f6edf57a3e65ba allocator);
 
 //@ target seastar::net::conntrack::handle::~handle() noexcept
@@ -300,6 +311,7 @@ type_18a23002c6f6439f contract_8b43848a966fb1ad1cbd(type_689ef7b728e75496 opts, 
 //@ ensures posix_conntrack_load_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._lb == &old(self._lb)
 void contract_985ffe1f473bc3dc6ee5(type_373b73906b01bbe2& self) noexcept;
 
 //@ target seastar::net::conntrack::handle::handle(const seastar::net::conntrack::handle &)
@@ -330,6 +342,7 @@ void contract_9d10c709b48cb661a802(type_373b73906b01bbe2& self, type_b1bcf07f360
 //@ ensures posix_conntrack_load_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_9fd489ba0682cafbc0d4(type_373b73906b01bbe2& self);
 
 //@ target seastar::internal::wrapped_iovecs::wrapped_iovecs()
@@ -340,6 +353,7 @@ void contract_9fd489ba0682cafbc0d4(type_373b73906b01bbe2& self);
 //@ ensures posix_iovec_batch_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_a18f2d50b90f8b171b20(type_bf44d13be4625018& self);
 
 //@ target seastar::net::posix_server_socket_impl::posix_server_socket_impl(int, seastar::socket_address, seastar::pollable_fd, seastar::server_socket::load_balancing_algorithm, unsigned int, bool, std::pmr::polymorphic_allocator<char> *)
@@ -364,6 +378,7 @@ void contract_ae9f68047bc07b5f9cc5(type_a86b706a32bafbba& self, int protocol, ty
 //@ ensures posix_fd_lifecycle_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == fd
 void contract_b07a9f6d423bd83d9bf6(type_576059dc0e02e41d& self, type_5b6e4ed3726d3192 fd);
 
 //@ target seastar::net::conntrack::handle::~handle::(lambda at include/seastar/net/posix-stack.hh:108:45)::operator()() const
@@ -375,6 +390,7 @@ void contract_b07a9f6d423bd83d9bf6(type_576059dc0e02e41d& self, type_5b6e4ed3726
 //@ ensures posix_conntrack_load_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_bcf4fc39d7dae2e6d3b6(const type_9f82531d7306ccf3& self);
 
 //@ target seastar::net::posix_ap_server_socket_impl::local_address() const
@@ -398,6 +414,7 @@ type_040e9493f6a119df contract_cc227493330e9c2ca849(const type_547922237fd97308&
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_6951f19c348b9d7f contract_ce20a45f249af502fe46(type_373b73906b01bbe2& self, type_241b0fa02078697e arg0);
 
 //@ target seastar::internal::wrapped_iovecs::wrapped_iovecs(const seastar::internal::wrapped_iovecs &)
@@ -420,5 +437,6 @@ void contract_ce896469e8b77cb6acac(type_bf44d13be4625018& self, type_95eb8a9fd80
 //@ ensures posix_io_future_live(result)
 //@ throws true
 //@ modifies allocator
+//@ ensures &result != nullptr
 type_18a23002c6f6439f contract_e88c4db15afd651a3dca(type_689ef7b728e75496 opts, type_90f6edf57a3e65ba allocator);
 }

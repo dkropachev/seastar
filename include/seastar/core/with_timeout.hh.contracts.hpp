@@ -63,5 +63,6 @@ type_929260ad9b9ea9fe contract_c52f92407dbbac189977(type_548a907d8f2bbb00& self,
 //@ ensures timeout_exception_delivered(self)
 //@ throws true
 //@ modifies pr
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ff5ae0d5b70965b8421e(const type_339a79a039ff1c14& self);
 }

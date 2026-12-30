@@ -24,6 +24,7 @@ struct record_3bb52fddd134a9b7c083;
 //@ ensures array_map_entry_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_05d90d639ce2e00b contract_480648044e62589fbb2f(type_5a60d458694087d7& self, type_1ccd4ff48d738a8a key);
 
 //@ target seastar::internal::array_map::array_map<Value, Max>(std::initializer_list<std::pair<unsigned long, type-parameter-0-0>>)
@@ -34,6 +35,7 @@ type_05d90d639ce2e00b contract_480648044e62589fbb2f(type_5a60d458694087d7& self,
 //@ ensures array_map_populated(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == i
 void contract_7564ac5969c07794e8f8(type_5a60d458694087d7& self, type_99aee6cc7a13681e i);
 
 //@ target seastar::internal::array_map::operator[](unsigned long)
@@ -45,6 +47,7 @@ void contract_7564ac5969c07794e8f8(type_5a60d458694087d7& self, type_99aee6cc7a1
 //@ ensures array_map_entry_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_05d90d639ce2e00b contract_d323c8b600a0eff2653c(type_5a60d458694087d7& self, type_1ccd4ff48d738a8a key);
 
 //@ target seastar::internal::array_map::operator[](unsigned long) const
@@ -57,5 +60,6 @@ type_05d90d639ce2e00b contract_d323c8b600a0eff2653c(type_5a60d458694087d7& self,
 //@ ensures array_map_entry_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_76bac9871fdda82c contract_ed43b7f08297da415f49(const type_5a60d458694087d7& self, type_1ccd4ff48d738a8a key);
 }

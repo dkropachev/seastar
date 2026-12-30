@@ -30,6 +30,7 @@ struct type_f0ffd8161a325a2a;
 //@ ensures path_description_populated(self, path, method, nickname, path_parameters, mandatory_params)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_031724a94d4fa2d2d316(type_e68c56ed3144cb96& self, type_ab24cb8636b93760 path, type_f0ffd8161a325a2a method, type_ab24cb8636b93760 nickname, type_b01cccf4a7bae01d path_parameters, type_e2326e1a132035bc mandatory_params);
 
 //@ target seastar::httpd::path_description::set(seastar::httpd::routes &, const std::function<seastar::json::json_return_type (const seastar::http::request &)> &) const
@@ -41,6 +42,7 @@ void contract_031724a94d4fa2d2d316(type_e68c56ed3144cb96& self, type_ab24cb8636b
 //@ ensures json_path_callback_bound_to_routes(self, _routes)
 //@ throws true
 //@ modifies _routes
+//@ ensures self == old(self)
 void contract_17fe1d8b4e637a94688b(const type_e68c56ed3144cb96& self, type_49332653a692f972 _routes, type_d9518d88ebf2372a f);
 
 //@ target seastar::httpd::path_description::set(seastar::httpd::routes &, seastar::httpd::handler_base *) const
@@ -53,6 +55,7 @@ void contract_17fe1d8b4e637a94688b(const type_e68c56ed3144cb96& self, type_49332
 //@ ensures path_handler_bound_to_routes(self, _routes, handler)
 //@ throws true
 //@ modifies _routes
+//@ ensures &self._routes == &old(self._routes)
 void contract_40a7405f8e5c03cb56a1(const type_e68c56ed3144cb96& self, type_49332653a692f972 _routes, type_85f085ca536e12c6 handler);
 
 //@ target seastar::httpd::path_description::path_description(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::httpd::operation_type, const seastar::basic_sstring<char, unsigned int, 15> &, const std::initializer_list<seastar::httpd::path_description::path_part> &, const std::vector<seastar::basic_sstring<char, unsigned int, 15>> &)
@@ -63,6 +66,7 @@ void contract_40a7405f8e5c03cb56a1(const type_e68c56ed3144cb96& self, type_49332
 //@ ensures path_description_populated(self, path, method, nickname, path_parameters, mandatory_params)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_4504ab55402163a03a31(type_e68c56ed3144cb96& self, type_ab24cb8636b93760 path, type_f0ffd8161a325a2a method, type_ab24cb8636b93760 nickname, type_9a0a2f224bbc5eeb path_parameters, type_e2326e1a132035bc mandatory_params);
 
 //@ target seastar::httpd::path_description::unset(seastar::httpd::routes &) const
@@ -73,6 +77,7 @@ void contract_4504ab55402163a03a31(type_e68c56ed3144cb96& self, type_ab24cb8636b
 //@ ensures path_handler_removed_from_routes(self, _routes)
 //@ throws false
 //@ modifies _routes
+//@ ensures &self._routes == &old(self._routes)
 void contract_613e7c7eb3086db8d6a3(const type_e68c56ed3144cb96& self, type_49332653a692f972 _routes);
 
 //@ target seastar::httpd::path_description::set(seastar::httpd::routes &, const std::function<seastar::future<seastar::json::json_return_type> (std::unique_ptr<seastar::http::request>)> &) const
@@ -84,5 +89,6 @@ void contract_613e7c7eb3086db8d6a3(const type_e68c56ed3144cb96& self, type_49332
 //@ ensures json_path_callback_bound_to_routes(self, _routes)
 //@ throws true
 //@ modifies _routes
+//@ ensures self == old(self)
 void contract_8422c625bc3151839615(const type_e68c56ed3144cb96& self, type_49332653a692f972 _routes, type_e862388a5a7e5239 f);
 }

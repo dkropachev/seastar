@@ -64,6 +64,7 @@ struct record_9bf1bdd6b9510d5ba281;
 //@ ensures buffer_queued_to_output(buf, result)
 //@ throws true
 //@ modifies buf
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_03446d4516f866081da8(const type_335296faaf7b57a3& self, type_7e2f108a392dad42 buf);
 
 //@ target seastar::experimental::websocket::basic_connection::connection_sink_impl::put(std::span<seastar::temporary_buffer<char>>)
@@ -74,6 +75,7 @@ type_929260ad9b9ea9fe contract_03446d4516f866081da8(const type_335296faaf7b57a3&
 //@ ensures span_buffers_queued(self, d, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1d172abe46c5d21607b0(type_ed60efdbc76d9edb& self, type_7733aff5b35b3512 d);
 
 //@ target seastar::experimental::websocket::exception::exception(std::basic_string_view<char>)
@@ -84,6 +86,7 @@ type_985ccee9f848aaa0 contract_1d172abe46c5d21607b0(type_ed60efdbc76d9edb& self,
 //@ ensures exception_message_copied(self, msg)
 //@ throws true
 //@ modifies self
+//@ ensures self == msg
 void contract_2c7e5ed69319e8df99cc(type_07bc11bdd32315bc& self, type_944a8c1d9b091ec2 msg);
 
 //@ target seastar::experimental::websocket::exception::what() const noexcept
@@ -94,6 +97,7 @@ void contract_2c7e5ed69319e8df99cc(type_07bc11bdd32315bc& self, type_944a8c1d9b0
 //@ ensures cstr_matches_message(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._msg.c_str())
 type_387c7058f6e8c669 contract_332c86e37b426a1176ff(const type_07bc11bdd32315bc& self) noexcept;
 
 //@ target seastar::experimental::websocket::basic_connection::connection_sink_impl::close()
@@ -104,6 +108,7 @@ type_387c7058f6e8c669 contract_332c86e37b426a1176ff(const type_07bc11bdd32315bc&
 //@ ensures eof_sentinel_pushed(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_37ade2605dce074db4cf(type_ed60efdbc76d9edb& self);
 
 //@ target seastar::experimental::websocket::basic_connection::basic_connection<is_client, text_frame>(seastar::connected_socket &&)
@@ -115,6 +120,7 @@ type_985ccee9f848aaa0 contract_37ade2605dce074db4cf(type_ed60efdbc76d9edb& self)
 //@ throws true
 //@ modifies self
 //@ modifies fd
+//@ ensures self == old(fd)
 void contract_51cd00a8fd8278fe39d2(type_d7a79b8fed04c211& self, type_030b7df3a951d024 fd);
 
 //@ target seastar::experimental::websocket::basic_connection::connection_source_impl::get()
@@ -125,6 +131,7 @@ void contract_51cd00a8fd8278fe39d2(type_d7a79b8fed04c211& self, type_030b7df3a95
 //@ ensures queue_pop_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_f78aaa1173e3e017 contract_b0b3f73dda833a89435b(type_d1f191a4e77044f6& self);
 
 //@ target seastar::experimental::websocket::basic_connection::connection_source_impl::close()
@@ -135,6 +142,7 @@ type_f78aaa1173e3e017 contract_b0b3f73dda833a89435b(type_d1f191a4e77044f6& self)
 //@ ensures eof_sentinel_pushed(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_b6014abe738d765c69f4(type_d1f191a4e77044f6& self);
 
 //@ target seastar::experimental::websocket::basic_connection::connection_source_impl::get::(lambda at include/seastar/websocket/common.hh:71:56)::operator()(seastar::future<seastar::temporary_buffer<char>>) const
@@ -145,6 +153,7 @@ type_985ccee9f848aaa0 contract_b6014abe738d765c69f4(type_d1f191a4e77044f6& self)
 //@ ensures popped_buffer_forwarded(f, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b970e9a0f5360009da77(const type_ef06f46907ce1d2a& self, type_f78aaa1173e3e017 f);
 
 //@ target seastar::experimental::websocket::basic_connection::connection_sink_impl::buffer_size() const noexcept
@@ -155,6 +164,7 @@ type_929260ad9b9ea9fe contract_b970e9a0f5360009da77(const type_ef06f46907ce1d2a&
 //@ ensures queue_max_size_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_d8d30668e9786a975fd3(const type_ed60efdbc76d9edb& self) noexcept;
 
 //@ target seastar::experimental::websocket::basic_connection::connection_sink_impl::connection_sink_impl(seastar::queue<seastar::temporary_buffer<char>> *)

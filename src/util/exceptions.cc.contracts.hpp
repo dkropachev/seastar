@@ -16,6 +16,7 @@ struct type_ddaeb94057014449;
 //@ ensures filesystem_error_constructed(what, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_97261438412b61c8 contract_10ff7809dbdcf7b527c3(type_ddaeb94057014449 what, type_4a3d975f48aa5d24 path1, type_4a3d975f48aa5d24 path2, int error);
 
 //@ target seastar::make_filesystem_error(const std::basic_string<char> &, std::filesystem::path, int)
@@ -26,5 +27,6 @@ type_97261438412b61c8 contract_10ff7809dbdcf7b527c3(type_ddaeb94057014449 what, 
 //@ ensures filesystem_error_constructed(what, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_97261438412b61c8 contract_b9040d2b78a2e33f8291(type_ddaeb94057014449 what, type_4a3d975f48aa5d24 path, int error);
 }

@@ -104,6 +104,7 @@ struct record_7c37ad49033dd52dc1c6;
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._token_bucket.limit())
 type_823d8a5e633d1df6 contract_0187d2e403a780f7be31(const type_d6be7c58298dc523& self) noexcept;
 
 //@ target seastar::io_queue::physical_block_size() const noexcept
@@ -131,6 +132,7 @@ type_887d57768957f86a contract_04a7fe8163fb7e131f4e(const type_54b34762911e343c&
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4f168b953a30da5c contract_098741df36648003f18a(const type_54b34762911e343c& self);
 
 //@ target seastar::io_throttler::token_bucket() noexcept
@@ -153,6 +155,7 @@ type_02d288a082d39be5 contract_0ff68c1547b3ce38bf99(type_d6be7c58298dc523& self)
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_a647701dd2032586 contract_17711b731a2e8c7f097f(const type_54b34762911e343c& self) noexcept;
 
 //@ target seastar::io_throttler::capacity_tokens(unsigned long) noexcept
@@ -163,6 +166,7 @@ type_a647701dd2032586 contract_17711b731a2e8c7f097f(const type_54b34762911e343c&
 //@ ensures io_queue_dispatch_consistent(cap, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 double contract_20daf638b3cda8e010ee(type_823d8a5e633d1df6 cap) noexcept;
 
 //@ target seastar::io_throttler::io_throttler(seastar::io_throttler &&)
@@ -194,6 +198,7 @@ type_40c752385518368a contract_4411277518d7ddd5f5dd(type_54b34762911e343c& self)
 //@ ensures io_queue_dispatch_consistent(tokens, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_823d8a5e633d1df6 contract_462eb67e789802681de2(double tokens) noexcept;
 
 //@ target seastar::io_throttler::capacity_duration(unsigned long) const noexcept
@@ -204,6 +209,7 @@ type_823d8a5e633d1df6 contract_462eb67e789802681de2(double tokens) noexcept;
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._token_bucket == old(self._token_bucket) && &result != nullptr
 type_bf60f3620a2b6d59 contract_6444b5b7710800890943(const type_d6be7c58298dc523& self, type_823d8a5e633d1df6 cap) noexcept;
 
 //@ target seastar::io_group::max_request_length(int) const noexcept
@@ -214,6 +220,7 @@ type_bf60f3620a2b6d59 contract_6444b5b7710800890943(const type_d6be7c58298dc523&
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_7dd249c89cab3a0d22f7(const type_3dfcb0e95ba82f04& self, int dnl_idx) noexcept;
 
 //@ target seastar::io_throttler::rate_limit_duration() const noexcept
@@ -224,6 +231,7 @@ type_1ccd4ff48d738a8a contract_7dd249c89cab3a0d22f7(const type_3dfcb0e95ba82f04&
 //@ ensures io_queue_budget_valid(self) && io_queue_dispatch_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._token_bucket == old(self._token_bucket) && &result != nullptr
 type_ee4b0443cc17cd54 contract_8359c80c6b7088dd0051(const type_d6be7c58298dc523& self) noexcept;
 
 //@ target seastar::io_queue::id() const noexcept
@@ -244,6 +252,7 @@ unsigned int contract_93c2ec56abcc31b605f4(const type_54b34762911e343c& self) no
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c84fff9aca30ef45df3b(type_3dfcb0e95ba82f04& self);
 
 //@ target seastar::io_throttler::token_bucket() const noexcept
@@ -265,5 +274,6 @@ type_9a670752c4250841 contract_ca874409b3377f381d1e(const type_d6be7c58298dc523&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_f0c4469c9f44f0096f2f(type_54b34762911e343c& self);
 }

@@ -78,6 +78,7 @@ bool contract_2e03357cbe5f3b46ceb9(type_da4da6e7a22c2376 x, type_da4da6e7a22c237
 //@ ensures format_spec_parsed(ctx, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_929260ad9b9ea9fe contract_3a84b5a9d38f35f888f3(type_091a848b8a7fbb1c& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, seastar::bool_class<Tag>)
@@ -88,6 +89,7 @@ type_929260ad9b9ea9fe contract_3a84b5a9d38f35f888f3(type_091a848b8a7fbb1c& self,
 //@ ensures streamed_bool_text(os, v, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_441190641e444c5a9561(type_62ef9f4c47e26107 os, type_da4da6e7a22c2376 v);
 
 //@ target seastar::operator!(seastar::bool_class<Tag>) noexcept
@@ -120,6 +122,7 @@ type_da4da6e7a22c2376 contract_6cd4e9fb4f88bcccac69(type_da4da6e7a22c2376 x, typ
 //@ ensures formatted_bool_value(v, ctx, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_875bbc26326d7941bd45(const type_091a848b8a7fbb1c& self, type_a46b7ac6a962d797 v, type_ce1f65fed5e4ddd1 ctx);
 
 //@ target seastar::bool_class::operator<=>(const seastar::bool_class<Tag> &) const noexcept
@@ -131,6 +134,7 @@ type_929260ad9b9ea9fe contract_875bbc26326d7941bd45(const type_091a848b8a7fbb1c&
 //@ ensures three_way_ordered(self, other, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_bd322bceddef7f6193eb(const type_a46b7ac6a962d797& self, type_bda0a2efd073a221 other) noexcept;
 
 //@ target seastar::bool_class::bool_class<Tag>(bool) noexcept

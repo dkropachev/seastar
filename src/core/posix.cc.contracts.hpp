@@ -36,6 +36,7 @@ struct type_f0398f5cedf1cbdc;
 //@ ensures posix_fd_lifecycle_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == func
 void contract_145df8eb4b04a543e949(type_afbbc9538f096e19& self, type_cfab180a19076155 func);
 
 //@ target seastar::posix_thread::posix_thread(seastar::posix_thread::attr, std::function<void ()>)
@@ -48,6 +49,7 @@ void contract_145df8eb4b04a543e949(type_afbbc9538f096e19& self, type_cfab180a190
 //@ ensures posix_fd_lifecycle_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._stack == a
 void contract_27c573ecaec3a601fb51(type_afbbc9538f096e19& self, type_2148952c2c47033e a, type_cfab180a19076155 func);
 
 //@ target seastar::file_desc::fdinfo() const noexcept
@@ -60,6 +62,7 @@ void contract_27c573ecaec3a601fb51(type_afbbc9538f096e19& self, type_2148952c2c4
 //@ ensures posix_fd_lifecycle_valid(self) && posix_fd_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_4f168b953a30da5c contract_38b5e33390a15bfca7cc(const type_30ebe34c8009f0db& self) noexcept;
 
 //@ target seastar::file_desc::temporary(seastar::basic_sstring<char, unsigned int, 15>)
@@ -71,6 +74,7 @@ type_4f168b953a30da5c contract_38b5e33390a15bfca7cc(const type_30ebe34c8009f0db&
 //@ ensures posix_fd_state_consistent(directory, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f0398f5cedf1cbdc contract_63a15701757c10c2c2f3(type_4f168b953a30da5c directory);
 
 //@ target seastar::mmap_deleter::operator()(void *) const
@@ -82,6 +86,7 @@ type_f0398f5cedf1cbdc contract_63a15701757c10c2c2f3(type_4f168b953a30da5c direct
 //@ ensures posix_fd_lifecycle_valid(self)
 //@ throws true
 //@ modifies ptr
+//@ ensures self == old(self)
 void contract_6aef7a3f73df47c0966f(const type_e27da3a502443390& self, type_bbccd59c2eb9b737 ptr);
 
 //@ target seastar::posix_thread::posix_thread(seastar::posix_thread &&)
@@ -107,6 +112,7 @@ void contract_6c6846f2327373d67067(type_afbbc9538f096e19& self, type_7548647b504
 //@ ensures posix_fd_lifecycle_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._valid == false
 void contract_72130ff1997ae0b511fd(type_afbbc9538f096e19& self);
 
 //@ target seastar::get_current_cpuset()
@@ -118,6 +124,7 @@ void contract_72130ff1997ae0b511fd(type_afbbc9538f096e19& self);
 //@ ensures posix_fd_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7a8988529585216e contract_90d4e27be15b6a65ea52();
 
 //@ target seastar::posix_thread::start_routine(void *) noexcept
@@ -129,6 +136,7 @@ type_7a8988529585216e contract_90d4e27be15b6a65ea52();
 //@ ensures posix_fd_state_consistent(arg, result)
 //@ throws false
 //@ modifies arg
+//@ ensures result == (nullptr)
 type_bbccd59c2eb9b737 contract_a2602e8547f41ee3e85b(type_bbccd59c2eb9b737 arg) noexcept;
 
 //@ target seastar::mmap_anonymous(void *, unsigned long, int, int)
@@ -140,6 +148,7 @@ type_bbccd59c2eb9b737 contract_a2602e8547f41ee3e85b(type_bbccd59c2eb9b737 arg) n
 //@ ensures posix_fd_state_consistent(addr, result)
 //@ throws true
 //@ modifies addr
+//@ ensures &result != nullptr
 type_6f12ebd6a8dab54e contract_a716da38d1422a292ce2(type_bbccd59c2eb9b737 addr, type_1ccd4ff48d738a8a length, int prot, int flags);
 
 //@ target seastar::posix_thread::~posix_thread() noexcept
@@ -150,6 +159,7 @@ type_6f12ebd6a8dab54e contract_a716da38d1422a292ce2(type_bbccd59c2eb9b737 addr, 
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._valid == &old(self._valid)
 void contract_c4baf9cc35369ebf399e(type_afbbc9538f096e19& self) noexcept;
 
 //@ target seastar::file_desc::inotify_init(int)
@@ -161,5 +171,6 @@ void contract_c4baf9cc35369ebf399e(type_afbbc9538f096e19& self) noexcept;
 //@ ensures posix_fd_state_consistent(flags, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f0398f5cedf1cbdc contract_e941cf78cfe270be53d1(int flags);
 }

@@ -109,6 +109,7 @@ struct record_66bdc1894aba065a5856;
 //@ ensures netdev_l3_dispatch_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == dev
 void contract_08f62c912e0b2956f5b0(type_10e5b55bb2ba4e3d& self, type_4785324ae55cb5d3 dev);
 
 //@ target seastar::net::qp::qp::(lambda at src/net/net.cc:137:44)::operator()() const
@@ -119,6 +120,7 @@ void contract_08f62c912e0b2956f5b0(type_10e5b55bb2ba4e3d& self, type_4785324ae55
 //@ ensures netdev_queue_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._tx_packetq.size())
 type_1ccd4ff48d738a8a contract_1884e611977d237e7b06(const type_4480425344f798bf& self);
 
 //@ target seastar::net::device::set_local_queue::(lambda at src/net/net.cc:244:26)::operator()() const
@@ -140,6 +142,7 @@ void contract_1f84963ce69c229b48a5(const type_dd096c92be0a6e4d& self);
 //@ ensures netdev_queue_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._sw_reta == &old(self._sw_reta)
 void contract_28619f34b456534798db(type_7f95cdfe858dc98e& self, type_d33a1dac3d2b9826 cpu_weights);
 
 //@ target seastar::net::interface::interface::(lambda at src/net/net.cc:267:49)::operator()()
@@ -150,6 +153,7 @@ void contract_28619f34b456534798db(type_7f95cdfe858dc98e& self, type_d33a1dac3d2
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._pkt_providers != nullptr
 type_c84ad95b93c84f8b contract_386b348b3fe0c6afd2b1(type_f79af103bef93720& self);
 
 //@ target seastar::ipv4_addr::ipv4_addr(const in_addr &, unsigned short) noexcept
@@ -171,6 +175,7 @@ void contract_452b435ccdd1488fecca(type_69efb6940418955c& self, type_e34b0752410
 //@ ensures netdev_queue_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_455de786fefe1fb679f5(type_7f95cdfe858dc98e& self, bool register_copy_stats, type_71fc1fac5cd5e6f9 port_name, type_0750fddd0372e139 qid);
 
 //@ target seastar::net::l3_protocol::l3_protocol(seastar::net::interface *, seastar::net::eth_protocol_num, std::function<std::optional<seastar::net::l3_protocol::l3packet> ()>)
@@ -183,6 +188,7 @@ void contract_455de786fefe1fb679f5(type_7f95cdfe858dc98e& self, bool register_co
 //@ throws true
 //@ modifies self
 //@ modifies netif
+//@ ensures self._netif == netif
 void contract_48fce6516be051446e5f(type_8d31da2ea4669952& self, type_d91d5f4676b0d8e5 netif, type_ae8a0befaccb8957 proto_num, type_47ba57bd99fab13b func);
 
 //@ target seastar::net::interface::hw_queues_count()
@@ -194,6 +200,7 @@ void contract_48fce6516be051446e5f(type_8d31da2ea4669952& self, type_d91d5f4676b
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_44c2cb405a38bf24 contract_64b1ed3fcb16c4ad0d77(type_10e5b55bb2ba4e3d& self);
 
 //@ target seastar::net::interface::interface::(lambda at src/net/net.cc:264:25)::operator()(seastar::net::packet) const
@@ -205,6 +212,7 @@ type_44c2cb405a38bf24 contract_64b1ed3fcb16c4ad0d77(type_10e5b55bb2ba4e3d& self)
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_66635da32e3b593c1780(const type_c1eb09a3b54e8e99& self, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::qp::configure_proxies::(lambda at src/net/net.cc:204:30)::operator()() const
@@ -215,6 +223,7 @@ type_985ccee9f848aaa0 contract_66635da32e3b593c1780(const type_c1eb09a3b54e8e99&
 //@ ensures netdev_queue_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._proxy_packetq != nullptr
 type_c84ad95b93c84f8b contract_680afa34d3257b19427d(const type_fc5b1a5874f929da& self);
 
 //@ target seastar::net::interface::dispatch_packet(seastar::net::packet)
@@ -226,6 +235,7 @@ type_c84ad95b93c84f8b contract_680afa34d3257b19427d(const type_fc5b1a5874f929da&
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._proto_map != nullptr
 type_985ccee9f848aaa0 contract_6cba889e3ac0415dcf97(type_10e5b55bb2ba4e3d& self, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::l3_protocol::receive(std::function<seastar::future<> (seastar::net::packet, seastar::net::ethernet_address)>, std::function<bool (seastar::net::forward_hash &, seastar::net::packet &, unsigned long)>)
@@ -241,6 +251,7 @@ type_985ccee9f848aaa0 contract_6cba889e3ac0415dcf97(type_10e5b55bb2ba4e3d& self,
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._netif != nullptr
 type_985ccee9f848aaa0 contract_6ce645b03fa13972cd2e(type_8d31da2ea4669952& self, type_072e8d4251556fab rx_fn, type_2b0716aabde5582e forward);
 
 //@ target seastar::ipv4_addr::ipv4_addr(const seastar::socket_address &) noexcept
@@ -251,6 +262,7 @@ type_985ccee9f848aaa0 contract_6ce645b03fa13972cd2e(type_8d31da2ea4669952& self,
 //@ ensures netdev_queue_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == sa
 void contract_76c4a7a0770b72f6beb8(type_69efb6940418955c& self, type_861fdf1b8597568f sa) noexcept;
 
 //@ target seastar::net::device::set_local_queue(std::unique_ptr<seastar::net::qp>)
@@ -262,6 +274,7 @@ void contract_76c4a7a0770b72f6beb8(type_69efb6940418955c& self, type_861fdf1b859
 //@ ensures netdev_queue_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._queues == &old(self._queues)
 void contract_78a965da12cf371fcf63(type_e70ecd4d731b7f2b& self, type_d8404e80baa96fda dev);
 
 //@ target seastar::net::qp::poll_tx()
@@ -273,6 +286,7 @@ void contract_78a965da12cf371fcf63(type_e70ecd4d731b7f2b& self, type_d8404e80baa
 //@ ensures netdev_queue_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures (result == true || result == false) && &self._tx_packetq != nullptr
 bool contract_8a4f40d9cc781c6f3954(type_7f95cdfe858dc98e& self);
 
 //@ target seastar::net::interface::hash2cpu(unsigned int)
@@ -284,6 +298,7 @@ bool contract_8a4f40d9cc781c6f3954(type_7f95cdfe858dc98e& self);
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 unsigned int contract_8a89ab0cb2e04772819a(type_10e5b55bb2ba4e3d& self, type_b30614e938007035 hash);
 
 //@ target seastar::net::qp::qp::(lambda at src/net/net.cc:107:81)::operator()() const
@@ -294,6 +309,7 @@ unsigned int contract_8a89ab0cb2e04772819a(type_10e5b55bb2ba4e3d& self, type_b30
 //@ ensures netdev_queue_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_90506cb8d9494761fc77(const type_6836715fc190564f& self);
 
 //@ target seastar::net::interface::register_l3(seastar::net::eth_protocol_num, std::function<seastar::future<> (seastar::net::packet, seastar::net::ethernet_address)>, std::function<bool (seastar::net::forward_hash &, seastar::net::packet &, unsigned long)>)
@@ -309,6 +325,7 @@ bool contract_90506cb8d9494761fc77(const type_6836715fc190564f& self);
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._proto_map != nullptr
 type_985ccee9f848aaa0 contract_94b9d8d1cf624e370559(type_10e5b55bb2ba4e3d& self, type_ae8a0befaccb8957 proto_num, type_072e8d4251556fab next, type_2b0716aabde5582e forward);
 
 //@ target seastar::net::interface::forward(unsigned int, seastar::net::packet)
@@ -320,6 +337,7 @@ type_985ccee9f848aaa0 contract_94b9d8d1cf624e370559(type_10e5b55bb2ba4e3d& self,
 //@ ensures netdev_l3_dispatch_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._dev == &old(self._dev)
 void contract_9da57b3c837cf47f91d6(type_10e5b55bb2ba4e3d& self, unsigned int cpuid, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::interface::rss_key() const
@@ -331,6 +349,7 @@ void contract_9da57b3c837cf47f91d6(type_10e5b55bb2ba4e3d& self, unsigned int cpu
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._dev == old(self._dev) && &result != nullptr
 type_c55e019f6ae6c1da contract_b1820a30cc17c5a0132d(const type_10e5b55bb2ba4e3d& self);
 
 //@ target seastar::ipv4_addr::ipv4_addr(const std::basic_string<char> &, unsigned short)
@@ -352,6 +371,7 @@ void contract_b49ff1421bef137c8e7b(type_69efb6940418955c& self, type_ddaeb940570
 //@ ensures netdev_queue_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == addr
 void contract_b512a559581f5ad42b0a(type_69efb6940418955c& self, type_ddaeb94057014449 addr);
 
 //@ target seastar::net::qp::configure_proxies(const std::map<unsigned int, float> &)
@@ -363,6 +383,7 @@ void contract_b512a559581f5ad42b0a(type_69efb6940418955c& self, type_ddaeb940570
 //@ ensures netdev_queue_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._proxy_packetq == &old(self._proxy_packetq)
 void contract_c4c8d28e567fa09738e3(type_7f95cdfe858dc98e& self, type_d33a1dac3d2b9826 cpu_weights);
 
 //@ target seastar::net::device::receive(std::function<seastar::future<> (seastar::net::packet)>)
@@ -376,6 +397,7 @@ void contract_c4c8d28e567fa09738e3(type_7f95cdfe858dc98e& self, type_d33a1dac3d2
 //@ ensures netdev_rx_tx_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._queues != nullptr
 type_985ccee9f848aaa0 contract_cdd6c5bff561bd5af328(type_e70ecd4d731b7f2b& self, type_386b2d4b4fb5eb5e next_packet);
 
 //@ target seastar::net::qp::~qp() noexcept
@@ -387,6 +409,7 @@ type_985ccee9f848aaa0 contract_cdd6c5bff561bd5af328(type_e70ecd4d731b7f2b& self,
 //@ ensures netdev_resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_cf4b014bf0d9c8fc6b63(type_7f95cdfe858dc98e& self) noexcept;
 
 //@ target seastar::ipv4_addr::ipv4_addr(const seastar::net::inet_address &, unsigned short)
@@ -397,6 +420,7 @@ void contract_cf4b014bf0d9c8fc6b63(type_7f95cdfe858dc98e& self) noexcept;
 //@ ensures netdev_queue_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_e76d321f93628566db47(type_69efb6940418955c& self, type_ecf3d7e2197327ed a, type_44c2cb405a38bf24 port);
 
 //@ target seastar::net::interface::forward::(lambda at src/net/net.cc:319:17)::operator()() const
@@ -407,6 +431,7 @@ void contract_e76d321f93628566db47(type_69efb6940418955c& self, type_ecf3d7e2197
 //@ ensures netdev_l3_dispatch_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_ecf42a5f5db698bc5519(const type_3c9d0608c1bc8afc& self);
 
 //@ target seastar::net::interface::forward::(lambda at src/net/net.cc:317:37)::operator()()
@@ -418,6 +443,7 @@ void contract_ecf42a5f5db698bc5519(const type_3c9d0608c1bc8afc& self);
 //@ ensures netdev_l3_dispatch_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._dev == &old(self._dev)
 void contract_f24aa895cdd1827110aa(type_88f2f6a19dca6e80& self);
 
 //@ target seastar::net::interface::dispatch_packet::(lambda at src/net/net.cc:331:58)::operator()() const
@@ -428,5 +454,6 @@ void contract_f24aa895cdd1827110aa(type_88f2f6a19dca6e80& self);
 //@ ensures netdev_l3_dispatch_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_fa923bd2dbb8f69f29e2(const type_a5a7bed24dc77a4a& self);
 }

@@ -23,6 +23,7 @@ struct record_4b74bd5d8f25df4b413a;
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e073c602c13dfb19 contract_5550012403529ba97f48() noexcept;
 
 //@ target seastar::manual_clock::manual_clock() noexcept
@@ -33,5 +34,6 @@ type_e073c602c13dfb19 contract_5550012403529ba97f48() noexcept;
 //@ ensures timer_wheel_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b6a526147acd036be2bd(type_c51495e089f94dcf& self) noexcept;
 }

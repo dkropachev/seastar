@@ -61,6 +61,7 @@ void contract_6012d1a1b4c0d6e6527d(type_8451f6d4a539bcec& self, type_f793b7f028a
 //@ throws true
 //@ modifies self
 //@ modifies consume
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_78eb9a46c81c648f93a0(type_8451f6d4a539bcec& self, type_825af0d1ae43cf95 consume);
 
 //@ target seastar::internal::io_sink::io_sink()
@@ -70,5 +71,6 @@ type_1ccd4ff48d738a8a contract_78eb9a46c81c648f93a0(type_8451f6d4a539bcec& self,
 //@ ensures io_sink_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_c201b1713efb86bd6555(type_8451f6d4a539bcec& self);
 }

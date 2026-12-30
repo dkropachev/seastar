@@ -34,6 +34,7 @@ type_ecd4f8bc83f1a27c contract_aa7a563863bd646d40fe(type_27d1cb2503a365a1& self)
 //@ ensures layered_file_delegate_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._memory_dma_alignment == self._underlying_file.memory_dma_alignment() && self._disk_read_dma_alignment == self._underlying_file.disk_read_dma_alignment() && self._disk_write_dma_alignment == self._underlying_file.disk_write_dma_alignment() && self._disk_overwrite_dma_alignment == self._underlying_file.disk_overwrite_dma_alignment()
 void contract_c63528b3c2ee61955f6a(type_27d1cb2503a365a1& self, type_3b9c358f36f0a31b underlying_file) noexcept;
 
 //@ target seastar::layered_file_impl::underlying_file() const noexcept

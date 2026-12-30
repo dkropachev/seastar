@@ -412,6 +412,7 @@ void contract_01faf6e7598694ce55cb(type_b26caec5adfaeb48& self);
 //@ ensures prometheus_exposition_consistent(t, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_944a8c1d9b091ec2 contract_03a0d4f3c286860056bf(type_655b75fced8d769b t);
 
 //@ target fmt::v11::formatter::format::(lambda at src/core/prometheus.cc:59:41)::operator()() const
@@ -425,6 +426,7 @@ type_944a8c1d9b091ec2 contract_03a0d4f3c286860056bf(type_655b75fced8d769b t);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_03bba987759d2d03173b(const type_33e3ca1f751a15a0& self);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::inserter_iterator::operator=(char) noexcept
@@ -437,6 +439,7 @@ type_929260ad9b9ea9fe contract_03bba987759d2d03173b(const type_33e3ca1f751a15a0&
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == c
 void contract_04abaade10d27ff9b37a(type_cb9e93f6615c0ed6& self, char c) noexcept;
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::size() const noexcept
@@ -450,6 +453,7 @@ void contract_04abaade10d27ff9b37a(type_cb9e93f6615c0ed6& self, char c) noexcept
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_0561f22e73ffc87b675f(const type_d94702c84ab2fd0e& self) noexcept;
 
 //@ target seastar::prometheus::metrics_handler::trim_asterisk(seastar::basic_sstring<char, unsigned int, 15> &)
@@ -463,6 +467,7 @@ type_1ccd4ff48d738a8a contract_0561f22e73ffc87b675f(const type_d94702c84ab2fd0e&
 //@ throws true
 //@ modifies self
 //@ modifies name
+//@ ensures result == true || result == false
 bool contract_06d505d4df8970b78f30(type_630b797818f425d1& self, type_91e08f15401c4201 name);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::buf_end() const noexcept
@@ -476,6 +481,7 @@ bool contract_06d505d4df8970b78f30(type_630b797818f425d1& self, type_91e08f15401
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_387c7058f6e8c669 contract_0b7de224ba94ae22ca7f(const type_d94702c84ab2fd0e& self) noexcept;
 
 //@ target seastar::prometheus::write_value_as_string::(lambda at src/core/prometheus.cc:872:47)::operator()() const
@@ -491,6 +497,7 @@ type_387c7058f6e8c669 contract_0b7de224ba94ae22ca7f(const type_d94702c84ab2fd0e&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7b4aed9149ed0958 contract_0b996fbdaa33c0ce56af(const type_509305899b4b7355& self);
 
 //@ target seastar::prometheus::metrics_families_per_shard::resize(unsigned long)
@@ -504,6 +511,7 @@ type_7b4aed9149ed0958 contract_0b996fbdaa33c0ce56af(const type_509305899b4b7355&
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._data == &old(self._data)
 void contract_0f5c0474e8103bde265f(type_021db8906166e7ad& self, type_1ccd4ff48d738a8a new_size);
 
 //@ target seastar::prometheus::metric_family::metric_family(const seastar::basic_sstring<char, unsigned int, 15> *, unsigned int, const seastar::metrics::impl::metric_family_info *, seastar::prometheus::metric_family_iterator &)
@@ -540,6 +548,7 @@ type_1f165c371559c9da contract_1198b4dad0ece8205810(type_cb9e93f6615c0ed6& self)
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._data.begin())
 type_c298f7b5e40a8494 contract_1349331cca6a8dee2b22(const type_021db8906166e7ad& self);
 
 //@ target seastar::prometheus::metrics_handler::make_filter::(lambda at src/core/prometheus.cc:1065:53)::operator()(const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &) const
@@ -555,6 +564,7 @@ type_c298f7b5e40a8494 contract_1349331cca6a8dee2b22(const type_021db8906166e7ad&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_15102ff312c017d7d868(const type_d950dfd661ec284d& self, type_a1d325978c7c4d57 labels);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::operator=(seastar::prometheus::(anonymous namespace)::fmt_buf &&)
@@ -579,6 +589,7 @@ type_b675045e2966e53a contract_162f787db8cb42f9c5f0(type_d94702c84ab2fd0e& self,
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1a6d2c8cb8d3149896b9(const type_b5d42a94e62ec3c9& self);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::back_insert_begin() noexcept
@@ -592,6 +603,7 @@ type_985ccee9f848aaa0 contract_1a6d2c8cb8d3149896b9(const type_b5d42a94e62ec3c9&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_0ea6c303391db741 contract_1bd42aa42b2a5eb0fca4(type_d94702c84ab2fd0e& self) noexcept;
 
 //@ target seastar::prometheus::metrics_families_per_shard::upper_bound::(lambda at src/core/prometheus.cc:789:36)::operator()(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::metrics::impl::metric_family_metadata &) const
@@ -605,6 +617,7 @@ type_0ea6c303391db741 contract_1bd42aa42b2a5eb0fca4(type_d94702c84ab2fd0e& self)
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_1d40a667ffe43e1e295d(const type_1b85b2f400115440& self, type_ab24cb8636b93760 a, type_57eec849e22f87f3 b);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::inserter_iterator::inserter_iterator(seastar::prometheus::(anonymous namespace)::fmt_buf &) noexcept
@@ -630,6 +643,7 @@ void contract_1d670e85181687dfa7ca(type_cb9e93f6615c0ed6& self, type_b675045e296
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_b675045e2966e53a contract_1ea6f36e1a995d420ffd(type_d94702c84ab2fd0e& self, type_944a8c1d9b091ec2 str);
 
 //@ target seastar::prometheus::write_value_as_string::(lambda at src/core/prometheus.cc:872:47)::operator()::FMT_COMPILE_STRING::operator basic_string_view() const
@@ -644,6 +658,7 @@ type_b675045e2966e53a contract_1ea6f36e1a995d420ffd(type_d94702c84ab2fd0e& self,
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_08366745554f3a64 contract_20a5436702b1dbface2e(const type_8b1cbf7e89f727d8& self);
 
 //@ target seastar::prometheus::write_name_and_labels(seastar::prometheus::(anonymous namespace)::fmt_buf &, std::basic_string_view<char>, type-parameter-0-1, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &, type-parameter-0-0)
@@ -657,6 +672,7 @@ type_08366745554f3a64 contract_20a5436702b1dbface2e(const type_8b1cbf7e89f727d8&
 //@ ensures prometheus_exposition_consistent(buf)
 //@ throws true
 //@ modifies buf
+//@ ensures &buf == &old(buf)
 void contract_21249591d38dad9e26dd(type_c37811e2964ab26c buf, type_944a8c1d9b091ec2 name, type_929260ad9b9ea9fe suffix, type_ad73f92b6b0b1986 labels, type_7825c8cbb430faa5 ctx, type_2e4aaf05df1cbfb3 extra);
 
 //@ target seastar::prometheus::metric_family_iterator::operator++(int)
@@ -669,6 +685,7 @@ void contract_21249591d38dad9e26dd(type_c37811e2964ab26c buf, type_944a8c1d9b091
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_0fc84672cf244c94 contract_22c3791c62b3848e8a5b(type_b26caec5adfaeb48& self, int arg0);
 
 //@ target seastar::prometheus::write_series(seastar::prometheus::(anonymous namespace)::fmt_buf &, std::basic_string_view<char>, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &, type-parameter-0-1, std::basic_string_view<char>, type-parameter-0-0)
@@ -682,6 +699,7 @@ type_0fc84672cf244c94 contract_22c3791c62b3848e8a5b(type_b26caec5adfaeb48& self,
 //@ ensures prometheus_exposition_consistent(buf)
 //@ throws true
 //@ modifies buf
+//@ ensures &buf == &old(buf)
 void contract_23e3f5a73c56a380d1a7(type_c37811e2964ab26c buf, type_944a8c1d9b091ec2 name, type_ad73f92b6b0b1986 labels, type_7825c8cbb430faa5 ctx, type_929260ad9b9ea9fe v, type_944a8c1d9b091ec2 suffix, type_2e4aaf05df1cbfb3 e);
 
 //@ target seastar::prometheus::metrics_handler::make_filter(const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::http::request &)
@@ -696,6 +714,7 @@ void contract_23e3f5a73c56a380d1a7(type_c37811e2964ab26c buf, type_944a8c1d9b091
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._true_function != nullptr
 type_c158afb3c2ebb2e0 contract_24c575968eeb5ac6b18d(type_630b797818f425d1& self, type_a1d325978c7c4d57 arg0, type_4cb33ad06c3dcdfe req);
 
 //@ target fmt::v11::formatter::format(const seastar::metrics::impl::metric_value &, type-parameter-0-0 &) const
@@ -708,6 +727,7 @@ type_c158afb3c2ebb2e0 contract_24c575968eeb5ac6b18d(type_630b797818f425d1& self,
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_28e0db8ef3c2abc3a447(const type_803d3f6d69db8509& self, type_302fb82dc2232d03 v, type_a4c6b434b99d02a7 ctx);
 
 //@ target seastar::prometheus::start(seastar::httpd::http_server_control &, seastar::prometheus::config)
@@ -719,6 +739,7 @@ type_929260ad9b9ea9fe contract_28e0db8ef3c2abc3a447(const type_803d3f6d69db8509&
 //@ ensures prometheus_exposition_consistent(http_server, result)
 //@ throws true
 //@ modifies http_server
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_295434f802229f97b6cf(type_2ba5fd31d12dd2ea http_server, type_b79606fb3afea5bd ctx);
 
 //@ target seastar::prometheus::write_histogram::(lambda at src/core/prometheus.cc:837:22)::operator()(type-parameter-0-0, std::basic_string_view<char>) const
@@ -734,6 +755,7 @@ type_985ccee9f848aaa0 contract_295434f802229f97b6cf(type_2ba5fd31d12dd2ea http_s
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2a3fd4a13b4cf193e64e(const type_79aaa989ef2fa8f9& self, type_929260ad9b9ea9fe v, type_944a8c1d9b091ec2 suffix);
 
 //@ target seastar::prometheus::write_context::write_protobuf_representation::(lambda at src/core/prometheus.cc:975:27)::operator()(seastar::prometheus::metric_family &)
@@ -750,6 +772,7 @@ type_929260ad9b9ea9fe contract_2a3fd4a13b4cf193e64e(const type_79aaa989ef2fa8f9&
 //@ throws true
 //@ modifies self
 //@ modifies metric_family
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_2a556f66b76c618033b4(type_5800b386a97dc005& self, type_dc377ccc9a39d2fb metric_family);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::pop_back()
@@ -764,6 +787,7 @@ type_359703216daf0222 contract_2a556f66b76c618033b4(type_5800b386a97dc005& self,
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._current == old(self._current) - 1
 void contract_2dfb815c9269ed1b77a5(type_d94702c84ab2fd0e& self);
 
 //@ target seastar::prometheus::metric_family_iterator::metadata() const
@@ -790,6 +814,7 @@ type_fe999610bfe5ea1b contract_3068708b912c430f491f(const type_b26caec5adfaeb48&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._data.end())
 type_c298f7b5e40a8494 contract_3d365d606756bf789741(const type_021db8906166e7ad& self);
 
 //@ target seastar::prometheus::get_map_value::(lambda at src/core/prometheus.cc:563:78)::operator()::(lambda at src/core/prometheus.cc:566:17)::operator()(type-parameter-1-0) const
@@ -803,6 +828,7 @@ type_c298f7b5e40a8494 contract_3d365d606756bf789741(const type_021db8906166e7ad&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_3f4fb919dacc81bf90ac(const type_8bbf4922bac04bbf& self, type_929260ad9b9ea9fe res);
 
 //@ target seastar::prometheus::metric_family_iterator::operator->()
@@ -832,6 +858,7 @@ type_f098fa4a40a56b4e contract_3f99851c51bc72460599(type_b26caec5adfaeb48& self)
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_40052d582ce958105742(const type_b588433be58e1267& self, type_004bf75262b961e7 value, type_004bf75262b961e7 value_info);
 
 //@ target seastar::prometheus::metric_family_iterator::operator*()
@@ -861,6 +888,7 @@ type_dc377ccc9a39d2fb contract_41ddfa13bcf8d3028535(type_b26caec5adfaeb48& self)
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_44721e11b29580e9bd53(const type_5cf3c363a2f7a93d& self);
 
 //@ target seastar::prometheus::write_histogram::(lambda at src/core/prometheus.cc:846:43)::operator()() const
@@ -876,6 +904,7 @@ void contract_44721e11b29580e9bd53(const type_5cf3c363a2f7a93d& self);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7b4aed9149ed0958 contract_4c08a226508735f1a490(const type_0102cfad8c0a6da6& self);
 
 //@ target seastar::prometheus::metric_family_iterator::end() const
@@ -888,6 +917,7 @@ type_7b4aed9149ed0958 contract_4c08a226508735f1a490(const type_0102cfad8c0a6da6&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._positions != nullptr
 bool contract_4cb941818fd9d846d916(const type_b26caec5adfaeb48& self);
 
 //@ target seastar::prometheus::details::make_family_filter::(lambda at src/core/prometheus.cc:897:12)::operator()(std::basic_string_view<char>) const
@@ -903,6 +933,7 @@ bool contract_4cb941818fd9d846d916(const type_b26caec5adfaeb48& self);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_4d28a322f7f0aa85bdff(const type_03aec45c441f8846& self, type_944a8c1d9b091ec2 family_name);
 
 //@ target seastar::prometheus::metrics_families_per_shard::upper_bound(const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -915,6 +946,7 @@ bool contract_4d28a322f7f0aa85bdff(const type_03aec45c441f8846& self, type_944a8
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_0fc84672cf244c94 contract_4f2525772d477e83c31a(const type_021db8906166e7ad& self, type_ab24cb8636b93760 family_name);
 
 //@ target seastar::prometheus::metric_family_iterator::metric_family_iterator(seastar::prometheus::metric_family_iterator &&)
@@ -928,6 +960,7 @@ type_0fc84672cf244c94 contract_4f2525772d477e83c31a(const type_021db8906166e7ad&
 //@ throws true
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_550c6a2e6c6f45d0e12b(type_b26caec5adfaeb48& self, type_737afb2a030fc4dd o);
 
 //@ target seastar::prometheus::metrics_families_per_shard::find_bound(const seastar::basic_sstring<char, unsigned int, 15> &, std::function<bool (const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::metrics::impl::metric_family_metadata &)>) const
@@ -942,6 +975,7 @@ void contract_550c6a2e6c6f45d0e12b(type_b26caec5adfaeb48& self, type_737afb2a030
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._data != nullptr
 type_0fc84672cf244c94 contract_573a4c8af34c1791e928(const type_021db8906166e7ad& self, type_ab24cb8636b93760 family_name, type_c3bc2b2d44320233 comp);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::fmt_buf()
@@ -953,6 +987,7 @@ type_0fc84672cf244c94 contract_573a4c8af34c1791e928(const type_021db8906166e7ad&
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._current != nullptr
 void contract_597f6c1628a16f677b6d(type_d94702c84ab2fd0e& self);
 
 //@ target seastar::prometheus::get_map_value::(lambda at src/core/prometheus.cc:563:78)::operator()::(lambda at src/core/prometheus.cc:564:36)::operator()() const
@@ -966,6 +1001,7 @@ void contract_597f6c1628a16f677b6d(type_d94702c84ab2fd0e& self);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_5a48ed62656ae0e6466d(const type_3a2b76f7923ff75c& self);
 
 //@ target seastar::prometheus::metric_family_iterator::metric_family_iterator(const seastar::prometheus::metrics_families_per_shard &, std::vector<unsigned long> &&)
@@ -977,6 +1013,7 @@ type_929260ad9b9ea9fe contract_5a48ed62656ae0e6466d(const type_3a2b76f7923ff75c&
 //@ throws true
 //@ modifies self
 //@ modifies positions
+//@ ensures &self != nullptr
 void contract_5a657e38fceb9acc3742(type_b26caec5adfaeb48& self, type_c23d1741699503a0 families, type_025ee3c6d77136aa positions);
 
 //@ target seastar::prometheus::metric_family::end() const
@@ -1002,6 +1039,7 @@ bool contract_5d34c760be65b3bd0af7(const type_e178e031ff80e335& self);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_5dc07c9a882064719eae(const type_b26caec5adfaeb48& self, type_6d4f20b999de86c9 o);
 
 //@ target seastar::prometheus::metrics_families_per_shard::lower_bound::(lambda at src/core/prometheus.cc:782:36)::operator()(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::metrics::impl::metric_family_metadata &) const
@@ -1015,6 +1053,7 @@ bool contract_5dc07c9a882064719eae(const type_b26caec5adfaeb48& self, type_6d4f2
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_5de8ed966915863a87e3(const type_08f69db3290bb4f0& self, type_ab24cb8636b93760 a, type_57eec849e22f87f3 b);
 
 //@ target seastar::prometheus::is_accept_protobuf(const std::basic_string<char> &)
@@ -1026,6 +1065,7 @@ bool contract_5de8ed966915863a87e3(const type_08f69db3290bb4f0& self, type_ab24c
 //@ ensures prometheus_exposition_consistent(accept, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_60ab4d34c8c63077689e(type_ddaeb94057014449 accept);
 
 //@ target seastar::prometheus::get_map_value::(lambda at src/core/prometheus.cc:563:78)::operator()(type-parameter-0-0) const
@@ -1039,6 +1079,7 @@ bool contract_60ab4d34c8c63077689e(type_ddaeb94057014449 accept);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_64061253b9ce54f7cc6b(const type_9a85fbd09a4f87c1& self, type_929260ad9b9ea9fe cpu);
 
 //@ target seastar::prometheus::details::make_family_filter(std::vector<seastar::prometheus::details::name_filter>, std::basic_string_view<char>)
@@ -1052,6 +1093,7 @@ type_929260ad9b9ea9fe contract_64061253b9ce54f7cc6b(const type_9a85fbd09a4f87c1&
 //@ ensures prometheus_exposition_consistent(filters, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_48f96c1d6827689b contract_66b89ab7a3f534bce3a4(type_a59588e09fa2ac23 filters, type_944a8c1d9b091ec2 prefix);
 
 //@ target seastar::prometheus::fill_old_type_histogram(const seastar::metrics::histogram &, io::prometheus::client::Histogram *)
@@ -1063,6 +1105,7 @@ type_48f96c1d6827689b contract_66b89ab7a3f534bce3a4(type_a59588e09fa2ac23 filter
 //@ ensures prometheus_exposition_consistent(h)
 //@ throws true
 //@ modifies mh
+//@ ensures &h == &old(h)
 void contract_6a73d71614423ec80bf6(type_954184a89ca04328 h, type_713c6ee70706b0ac mh);
 
 //@ target seastar::prometheus::details::test_access::write_body(seastar::prometheus::config, seastar::prometheus::details::write_body_args, seastar::output_stream<char> &&)
@@ -1079,6 +1122,7 @@ void contract_6a73d71614423ec80bf6(type_954184a89ca04328 h, type_713c6ee70706b0a
 //@ throws true
 //@ modifies self
 //@ modifies s
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_6ad61bcfea277e20f10f(type_674c6dc80a15dffd& self, type_b79606fb3afea5bd cfg, type_c5b69182efe38765 args, type_cb7be0da9468a035 s);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::fmt_buf(const seastar::prometheus::(anonymous namespace)::fmt_buf &)
@@ -1102,6 +1146,7 @@ void contract_6fc312bf72f5327473a1(type_d94702c84ab2fd0e& self, type_8aea5e6ae98
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_08366745554f3a64 contract_6ffd7c6714d87f04f7fb(const type_8e1cca166ca22eff& self);
 
 //@ target seastar::prometheus::metric_family::size() const
@@ -1129,6 +1174,7 @@ type_b30614e938007035 contract_7478cb0061261ec4a66a(const type_e178e031ff80e335&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7d64f79a568b880d contract_75bcbb9e1d6282a47614(const type_021db8906166e7ad& self, type_1ccd4ff48d738a8a n);
 
 //@ target seastar::prometheus::metric_family_iterator::metric_family_iterator(const seastar::prometheus::metric_family_iterator &)
@@ -1141,6 +1187,7 @@ type_7d64f79a568b880d contract_75bcbb9e1d6282a47614(const type_021db8906166e7ad&
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == o
 void contract_7986516695ce4140fc28(type_b26caec5adfaeb48& self, type_6d4f20b999de86c9 o);
 
 //@ target seastar::prometheus::metrics_handler::handle::(lambda at src/core/prometheus.cc:1096:69)::operator()(seastar::output_stream<char> &&) const
@@ -1154,6 +1201,7 @@ void contract_7986516695ce4140fc28(type_b26caec5adfaeb48& self, type_6d4f20b999d
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies s
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_7ab8ced7e9a0ff88e8c3(const type_637a2bbe34e7c907& self, type_cb7be0da9468a035 s);
 
 //@ target seastar::prometheus::add_label(io::prometheus::client::Metric *, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &)
@@ -1165,6 +1213,7 @@ type_985ccee9f848aaa0 contract_7ab8ced7e9a0ff88e8c3(const type_637a2bbe34e7c907&
 //@ ensures prometheus_exposition_consistent(mt, result)
 //@ throws true
 //@ modifies mt
+//@ ensures &result != nullptr
 type_d09f2b689da97f59 contract_7dc258286a563f840754(type_d09f2b689da97f59 mt, type_193ffb392206484f id, type_7825c8cbb430faa5 ctx);
 
 //@ target fmt::v11::formatter::format::(lambda at src/core/prometheus.cc:62:41)::operator()::FMT_COMPILE_STRING::operator basic_string_view() const
@@ -1177,6 +1226,7 @@ type_d09f2b689da97f59 contract_7dc258286a563f840754(type_d09f2b689da97f59 mt, ty
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_08366745554f3a64 contract_7deaa1758c0a909eca91(const type_6d4908d199903ff0& self);
 
 //@ target fmt::v11::formatter::format::(lambda at src/core/prometheus.cc:62:41)::operator()() const
@@ -1190,6 +1240,7 @@ type_08366745554f3a64 contract_7deaa1758c0a909eca91(const type_6d4908d199903ff0&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7f2979ef5057fdd10ee9(const type_1056c5dbf3917f3c& self);
 
 //@ target seastar::prometheus::metrics_handler::handle(const seastar::basic_sstring<char, unsigned int, 15> &, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -1202,6 +1253,7 @@ type_929260ad9b9ea9fe contract_7f2979ef5057fdd10ee9(const type_1056c5dbf3917f3c&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._ctx != nullptr
 type_30aded75bbbb1a38 contract_8018467e743fae3d5424(type_630b797818f425d1& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target fmt::v11::formatter::parse(fmt::parse_context<char> &)
@@ -1215,6 +1267,7 @@ type_30aded75bbbb1a38 contract_8018467e743fae3d5424(type_630b797818f425d1& self,
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_807d40db504022dd1b93(type_803d3f6d69db8509& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::inserter_iterator::operator++() noexcept
@@ -1240,6 +1293,7 @@ type_1f165c371559c9da contract_80bf5b7224a58979959a(type_cb9e93f6615c0ed6& self)
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._data.end())
 type_ef9baedff2f457dd contract_80dd65080696222ac127(type_021db8906166e7ad& self);
 
 //@ target seastar::prometheus::is_internal(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1251,6 +1305,7 @@ type_ef9baedff2f457dd contract_80dd65080696222ac127(type_021db8906166e7ad& self)
 //@ ensures prometheus_exposition_consistent(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_82ee3d56de7434c63852(type_ab24cb8636b93760 name);
 
 //@ target seastar::prometheus::fill_native_type_histogram(const seastar::metrics::histogram &, io::prometheus::client::Histogram *)
@@ -1262,6 +1317,7 @@ bool contract_82ee3d56de7434c63852(type_ab24cb8636b93760 name);
 //@ ensures prometheus_exposition_consistent(h)
 //@ throws true
 //@ modifies mh
+//@ ensures &h == &old(h)
 void contract_86f61f77c9b83d8e5cdd(type_954184a89ca04328 h, type_713c6ee70706b0ac mh);
 
 //@ target seastar::prometheus::metric_family_iterator::next()
@@ -1273,6 +1329,7 @@ void contract_86f61f77c9b83d8e5cdd(type_954184a89ca04328 h, type_713c6ee70706b0a
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._positions == &old(self._positions)
 void contract_8a802c59ee32152279ba(type_b26caec5adfaeb48& self);
 
 //@ target seastar::prometheus::metric_family_range::begin() const
@@ -1285,6 +1342,7 @@ void contract_8a802c59ee32152279ba(type_b26caec5adfaeb48& self);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._begin)
 type_0fc84672cf244c94 contract_8b8c029985d8313eda23(const type_fe085a5c585494fa& self);
 
 //@ target seastar::prometheus::metric_family_iterator::size() const
@@ -1311,6 +1369,7 @@ type_b30614e938007035 contract_8e652e6633c497b7125c(const type_b26caec5adfaeb48&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (true)
 bool contract_8fb349b5e4d2f8c89abc(const type_3be8ea32e31dd15a& self, type_a1d325978c7c4d57 arg0);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::realloc_buffer_and_append(char)
@@ -1326,6 +1385,7 @@ bool contract_8fb349b5e4d2f8c89abc(const type_3be8ea32e31dd15a& self, type_a1d32
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_62215705b0a713b1 contract_9018c9b74c80939e81cd(type_d94702c84ab2fd0e& self, char c);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::back()
@@ -1341,6 +1401,7 @@ type_62215705b0a713b1 contract_9018c9b74c80939e81cd(type_d94702c84ab2fd0e& self,
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._current != nullptr
 char contract_92ec928b724c15465d6c(type_d94702c84ab2fd0e& self);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::remaining() const noexcept
@@ -1354,6 +1415,7 @@ char contract_92ec928b724c15465d6c(type_d94702c84ab2fd0e& self);
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_9401ee7cbbe34dff3677(const type_d94702c84ab2fd0e& self) noexcept;
 
 //@ target seastar::prometheus::write_context::write_text_representation()
@@ -1368,6 +1430,7 @@ type_1ccd4ff48d738a8a contract_9401ee7cbbe34dff3677(const type_d94702c84ab2fd0e&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_985dab1bdeb56f0cfaca(type_113b9b4fc2725dea& self);
 
 //@ target seastar::prometheus::details::make_family_filter::(lambda at src/core/prometheus.cc:886:16)::operator()(std::basic_string_view<char>) const
@@ -1381,6 +1444,7 @@ type_985ccee9f848aaa0 contract_985dab1bdeb56f0cfaca(type_113b9b4fc2725dea& self)
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (true)
 bool contract_98fcea0e4103a96fda10(const type_392ab0339fe83eb3& self, type_944a8c1d9b091ec2 arg0);
 
 //@ target seastar::prometheus::metrics_families_per_shard::begin()
@@ -1393,6 +1457,7 @@ bool contract_98fcea0e4103a96fda10(const type_392ab0339fe83eb3& self, type_944a8
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._data.begin())
 type_ef9baedff2f457dd contract_a53b6a6670ffd6eeedb0(type_021db8906166e7ad& self);
 
 //@ target seastar::prometheus::write_context::write_protobuf_representation()
@@ -1407,6 +1472,7 @@ type_ef9baedff2f457dd contract_a53b6a6670ffd6eeedb0(type_021db8906166e7ad& self)
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a660d2093db2e46c8731(type_113b9b4fc2725dea& self);
 
 //@ target seastar::prometheus::write_context::write_text_representation::(lambda at src/core/prometheus.cc:919:27)::operator()::(lambda at src/core/prometheus.cc:929:42)::operator()(const seastar::metrics::impl::metric_value &, const seastar::metrics::impl::metric_series_metadata &)
@@ -1421,6 +1487,7 @@ type_985ccee9f848aaa0 contract_a660d2093db2e46c8731(type_113b9b4fc2725dea& self)
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a713f9dbbc3dac8dee1c(type_ad0bda3cff721fab& self, type_ab2a258a5a28e474 value, type_8a0b1132af244483 value_info);
 
 //@ target seastar::prometheus::write_histogram(seastar::prometheus::(anonymous namespace)::fmt_buf &, const seastar::prometheus::config &, std::basic_string_view<char>, const seastar::metrics::histogram &, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &) noexcept
@@ -1432,6 +1499,7 @@ void contract_a713f9dbbc3dac8dee1c(type_ad0bda3cff721fab& self, type_ab2a258a5a2
 //@ ensures prometheus_exposition_consistent(buf)
 //@ throws false
 //@ modifies buf
+//@ ensures &buf == &old(buf)
 void contract_a863cc653e16577d5e91(type_c37811e2964ab26c buf, type_7825c8cbb430faa5 ctx, type_944a8c1d9b091ec2 name, type_bba19084975e60ad h, type_ad73f92b6b0b1986 labels) noexcept;
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::operator=(const seastar::prometheus::(anonymous namespace)::fmt_buf &)
@@ -1453,6 +1521,7 @@ type_b675045e2966e53a contract_a882e3d73007c4fdc11a(type_d94702c84ab2fd0e& self,
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._current == &old(self._current)
 void contract_a8cb62252e0801b796dd(type_d94702c84ab2fd0e& self);
 
 //@ target seastar::prometheus::metric_family_iterator::metric_family_iterator(const seastar::prometheus::metrics_families_per_shard &, unsigned int)
@@ -1463,6 +1532,7 @@ void contract_a8cb62252e0801b796dd(type_d94702c84ab2fd0e& self);
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b249c36aa0f441fb50d6(type_b26caec5adfaeb48& self, type_c23d1741699503a0 families, unsigned int shards);
 
 //@ target seastar::prometheus::metric_family::foreach_metric(std::function<void (const seastar::metrics::impl::metric_value &, const seastar::metrics::impl::metric_series_metadata &)> &&)
@@ -1477,6 +1547,7 @@ void contract_b249c36aa0f441fb50d6(type_b26caec5adfaeb48& self, type_c23d1741699
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self._iterator_state == &old(self._iterator_state)
 void contract_b33863cbc6f681e19c36(type_e178e031ff80e335& self, type_5c83dfc3a7b2f598 f);
 
 //@ target seastar::prometheus::metrics_families_per_shard::lower_bound(const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -1489,6 +1560,7 @@ void contract_b33863cbc6f681e19c36(type_e178e031ff80e335& self, type_5c83dfc3a7b
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_0fc84672cf244c94 contract_b419f8ef24907dedff97(const type_021db8906166e7ad& self, type_ab24cb8636b93760 family_name);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::append(std::basic_string_view<char>)
@@ -1502,6 +1574,7 @@ type_0fc84672cf244c94 contract_b419f8ef24907dedff97(const type_021db8906166e7ad&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._current == old(self._current) + (str.size())
 type_b675045e2966e53a contract_b483f7651573f67f67d3(type_d94702c84ab2fd0e& self, type_944a8c1d9b091ec2 str);
 
 //@ target seastar::prometheus::metric_family::metric_family(const seastar::prometheus::metric_family &, seastar::prometheus::metric_family_iterator &)
@@ -1515,6 +1588,7 @@ type_b675045e2966e53a contract_b483f7651573f67f67d3(type_d94702c84ab2fd0e& self,
 //@ throws true
 //@ modifies self
 //@ modifies state
+//@ ensures &self != nullptr
 void contract_b79e0964e818b1689361(type_e178e031ff80e335& self, type_7225b7dccf989a58 info, type_1dbc391193870423 state);
 
 //@ target seastar::prometheus::metric_family_range::metric_family_range(const seastar::prometheus::metric_family_iterator &, const seastar::prometheus::metric_family_iterator &)
@@ -1525,6 +1599,7 @@ void contract_b79e0964e818b1689361(type_e178e031ff80e335& self, type_7225b7dccf9
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b82c643731a3ab09fcb0(type_fe085a5c585494fa& self, type_6d4f20b999de86c9 b, type_6d4f20b999de86c9 e);
 
 //@ target seastar::prometheus::write_summary::(lambda at src/core/prometheus.cc:853:22)::operator()(type-parameter-0-0, std::basic_string_view<char>) const
@@ -1540,6 +1615,7 @@ void contract_b82c643731a3ab09fcb0(type_fe085a5c585494fa& self, type_6d4f20b999d
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_bdb1dac959cf66af11e8(const type_dcb023d21abc25f2& self, type_929260ad9b9ea9fe v, type_944a8c1d9b091ec2 suffix);
 
 //@ target seastar::prometheus::metric_family::metric_family(const seastar::prometheus::metric_family &)
@@ -1562,6 +1638,7 @@ void contract_bebbd2c689febf1111c7(type_e178e031ff80e335& self, type_7225b7dccf9
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies s
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_bfdae1747045e082cab6(const type_df3a0dbb45f8c883& self, type_040f582c7cc5ea05 s);
 
 //@ target seastar::prometheus::fill_metric(io::prometheus::client::MetricFamily &, const seastar::metrics::impl::metric_value &, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const seastar::prometheus::config &)
@@ -1573,6 +1650,7 @@ type_985ccee9f848aaa0 contract_bfdae1747045e082cab6(const type_df3a0dbb45f8c883&
 //@ ensures prometheus_exposition_consistent(mf)
 //@ throws true
 //@ modifies mf
+//@ ensures &mf == &old(mf)
 void contract_c01f561426fe26b05f26(type_b1668ab9de8d1f3f mf, type_05d6bbfb8c01db04 c, type_193ffb392206484f id, type_7825c8cbb430faa5 ctx);
 
 //@ target seastar::prometheus::metric_family_range::end() const
@@ -1585,6 +1663,7 @@ void contract_c01f561426fe26b05f26(type_b1668ab9de8d1f3f mf, type_05d6bbfb8c01db
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._end)
 type_0fc84672cf244c94 contract_c0de35efb059c5e50270(const type_fe085a5c585494fa& self);
 
 //@ target seastar::prometheus::get_map_value()
@@ -1596,6 +1675,7 @@ type_0fc84672cf244c94 contract_c0de35efb059c5e50270(const type_fe085a5c585494fa&
 //@ ensures prometheus_exposition_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b537d9e7b2115377 contract_c17b1aa8e72a4dfb918d();
 
 //@ target seastar::prometheus::write_label(seastar::prometheus::(anonymous namespace)::fmt_buf &, std::basic_string_view<char>, std::basic_string_view<char>)
@@ -1609,6 +1689,7 @@ type_b537d9e7b2115377 contract_c17b1aa8e72a4dfb918d();
 //@ ensures prometheus_exposition_consistent(s)
 //@ throws true
 //@ modifies s
+//@ ensures &s == &old(s)
 void contract_c2fc9c5dd89b08b61de8(type_c37811e2964ab26c s, type_944a8c1d9b091ec2 key, type_944a8c1d9b091ec2 value);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::str() const
@@ -1622,6 +1703,7 @@ void contract_c2fc9c5dd89b08b61de8(type_c37811e2964ab26c s, type_944a8c1d9b091ec
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_944a8c1d9b091ec2 contract_c3abc0a06eabdbbe2db5(const type_d94702c84ab2fd0e& self);
 
 //@ target seastar::prometheus::metrics_families_per_shard::operator[](unsigned long)
@@ -1636,6 +1718,7 @@ type_944a8c1d9b091ec2 contract_c3abc0a06eabdbbe2db5(const type_d94702c84ab2fd0e&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_731dff65cdf39592 contract_c4e13d5992a3509550b6(type_021db8906166e7ad& self, type_1ccd4ff48d738a8a n);
 
 //@ target seastar::prometheus::metric_family::name() const
@@ -1660,6 +1743,7 @@ type_ab24cb8636b93760 contract_c93fc3da80f6b2e1f0e4(const type_e178e031ff80e335&
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == families
 void contract_c956ff38b4b5aabea513(type_fe085a5c585494fa& self, type_c23d1741699503a0 families);
 
 //@ target seastar::prometheus::metric_family_iterator::operator==(const seastar::prometheus::metric_family_iterator &) const
@@ -1672,6 +1756,7 @@ void contract_c956ff38b4b5aabea513(type_fe085a5c585494fa& self, type_c23d1741699
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_cb3697d27be51e11998c(const type_b26caec5adfaeb48& self, type_6d4f20b999de86c9 o);
 
 //@ target seastar::prometheus::metrics_handler::metrics_handler(seastar::prometheus::config)
@@ -1682,6 +1767,7 @@ bool contract_cb3697d27be51e11998c(const type_b26caec5adfaeb48& self, type_6d4f2
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == ctx
 void contract_cbc1eb718141ccbbef57(type_630b797818f425d1& self, type_b79606fb3afea5bd ctx);
 
 //@ target seastar::prometheus::write_summary::(lambda at src/core/prometheus.cc:866:49)::operator()::FMT_COMPILE_STRING::operator basic_string_view() const
@@ -1696,6 +1782,7 @@ void contract_cbc1eb718141ccbbef57(type_630b797818f425d1& self, type_b79606fb3af
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_08366745554f3a64 contract_d200f968602f0f17a877(const type_aa10d0cdd388f6dd& self);
 
 //@ target seastar::prometheus::get_range(const seastar::prometheus::metrics_families_per_shard &, const seastar::basic_sstring<char, unsigned int, 15> &, bool)
@@ -1707,6 +1794,7 @@ type_08366745554f3a64 contract_d200f968602f0f17a877(const type_aa10d0cdd388f6dd&
 //@ ensures prometheus_exposition_consistent(mf, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_6d79bdecf6550246 contract_d23659d313e801375290(type_c23d1741699503a0 mf, type_ab24cb8636b93760 metric_family_name, bool prefix);
 
 //@ target seastar::prometheus::metric_family::metadata() const
@@ -1735,6 +1823,7 @@ type_fe999610bfe5ea1b contract_d3de13cccafb91911e4d(const type_e178e031ff80e335&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_08366745554f3a64 contract_d4c137f8de5f4fc20aa7(const type_4b485bf0beba7daf& self);
 
 //@ target seastar::prometheus::add_prometheus_routes(seastar::httpd::http_server &, seastar::prometheus::config)
@@ -1746,6 +1835,7 @@ type_08366745554f3a64 contract_d4c137f8de5f4fc20aa7(const type_4b485bf0beba7daf&
 //@ ensures prometheus_exposition_consistent(server, result)
 //@ throws true
 //@ modifies server
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_d4cfac46e7204189fd1b(type_040f582c7cc5ea05 server, type_b79606fb3afea5bd ctx);
 
 //@ target seastar::prometheus::write_series::(lambda at src/core/prometheus.cc:827:45)::operator()() const
@@ -1761,6 +1851,7 @@ type_985ccee9f848aaa0 contract_d4cfac46e7204189fd1b(type_040f582c7cc5ea05 server
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_da9332063ac7a7b1f890(const type_b4259b863c448941& self);
 
 //@ target seastar::prometheus::write_value_as_string(seastar::prometheus::(anonymous namespace)::fmt_buf &, const seastar::metrics::impl::metric_value &) noexcept
@@ -1772,6 +1863,7 @@ type_929260ad9b9ea9fe contract_da9332063ac7a7b1f890(const type_b4259b863c448941&
 //@ ensures prometheus_exposition_consistent(s)
 //@ throws false
 //@ modifies s
+//@ ensures &s == &old(s)
 void contract_ded897ace8788ad4976a(type_c37811e2964ab26c s, type_ab2a258a5a28e474 value) noexcept;
 
 //@ target seastar::prometheus::metric_family::metric_family(seastar::prometheus::metric_family &&)
@@ -1793,6 +1885,7 @@ void contract_deeb4a63c2e41163f018(type_e178e031ff80e335& self, type_529a9a69f3f
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_08366745554f3a64 contract_dfe3d0949734b6c4d12c(const type_df87bb0122bf3078& self);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::data() const noexcept
@@ -1806,6 +1899,7 @@ type_08366745554f3a64 contract_dfe3d0949734b6c4d12c(const type_df87bb0122bf3078&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_387c7058f6e8c669 contract_e22eb977c912d59abc6c(const type_d94702c84ab2fd0e& self) noexcept;
 
 //@ target seastar::prometheus::metric_family::metric_family(seastar::prometheus::metric_family_iterator &)
@@ -1845,6 +1939,7 @@ type_ab24cb8636b93760 contract_e6ad15e15cf66965a04c(const type_b26caec5adfaeb48&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_1dbc391193870423 contract_e6f8236bbd505d1d1993(type_b26caec5adfaeb48& self);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::fmt_buf(seastar::prometheus::(anonymous namespace)::fmt_buf &&)
@@ -1865,6 +1960,7 @@ void contract_eae33b50f9379dd3b943(type_d94702c84ab2fd0e& self, type_3922c272751
 //@ ensures prometheus_exposition_consistent(buf)
 //@ throws false
 //@ modifies buf
+//@ ensures &buf == &old(buf)
 void contract_edee1b4485fbc210eaf4(type_c37811e2964ab26c buf, type_7825c8cbb430faa5 ctx, type_944a8c1d9b091ec2 name, type_bba19084975e60ad h, type_ad73f92b6b0b1986 labels) noexcept;
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::data() noexcept
@@ -1878,6 +1974,7 @@ void contract_edee1b4485fbc210eaf4(type_c37811e2964ab26c buf, type_7825c8cbb430f
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_95b6dac1fe486b61 contract_ee25ae7ddfc716cba955(type_d94702c84ab2fd0e& self) noexcept;
 
 //@ target seastar::prometheus::metrics_handler::write_body(seastar::prometheus::details::write_body_args, seastar::output_stream<char> &&)
@@ -1893,6 +1990,7 @@ type_95b6dac1fe486b61 contract_ee25ae7ddfc716cba955(type_d94702c84ab2fd0e& self)
 //@ throws true
 //@ modifies self
 //@ modifies out_stream
+//@ ensures &result != nullptr && &self._ctx != nullptr
 type_985ccee9f848aaa0 contract_ee9f088bbf494d84f294(type_630b797818f425d1& self, type_c5b69182efe38765 args, type_cb7be0da9468a035 out_stream);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::append(char) noexcept
@@ -1906,6 +2004,7 @@ type_985ccee9f848aaa0 contract_ee9f088bbf494d84f294(type_630b797818f425d1& self,
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_62215705b0a713b1 contract_ef52c31d7bf070b73793(type_d94702c84ab2fd0e& self, char c) noexcept;
 
 //@ target seastar::prometheus::metric_family_iterator::foreach_metric(std::function<void (const seastar::metrics::impl::metric_value &, const seastar::metrics::impl::metric_series_metadata &)> &&)
@@ -1920,6 +2019,7 @@ type_62215705b0a713b1 contract_ef52c31d7bf070b73793(type_d94702c84ab2fd0e& self,
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self._positions == &old(self._positions)
 void contract_efaad216390c06339197(type_b26caec5adfaeb48& self, type_5c83dfc3a7b2f598 f);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::append_slowpath(std::basic_string_view<char>)
@@ -1932,6 +2032,7 @@ void contract_efaad216390c06339197(type_b26caec5adfaeb48& self, type_5c83dfc3a7b
 //@ ensures prometheus_exporter_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_f2513eef049d3c476f7b(type_d94702c84ab2fd0e& self, type_944a8c1d9b091ec2 sv);
 
 //@ target seastar::prometheus::write_delimited_to(const google::protobuf::MessageLite &, google::protobuf::io::ZeroCopyOutputStream *)
@@ -1945,6 +2046,7 @@ void contract_f2513eef049d3c476f7b(type_d94702c84ab2fd0e& self, type_944a8c1d9b0
 //@ ensures prometheus_exposition_consistent(message, result)
 //@ throws true
 //@ modifies rawOutput
+//@ ensures result == true || result == false
 bool contract_f26f682bd8d45b3dc975(type_99f6d98f22cc9cb7 message, type_2f3a119c642f7d99 rawOutput);
 
 //@ target seastar::prometheus::write_summary::(lambda at src/core/prometheus.cc:866:49)::operator()() const
@@ -1960,6 +2062,7 @@ bool contract_f26f682bd8d45b3dc975(type_99f6d98f22cc9cb7 message, type_2f3a119c6
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7b4aed9149ed0958 contract_f9c750a4638f0c65097a(const type_58ffc8a5e092ef25& self);
 
 //@ target seastar::prometheus::(anonymous)::fmt_buf::inserter_iterator::operator++(int) noexcept
@@ -1973,6 +2076,7 @@ type_7b4aed9149ed0958 contract_f9c750a4638f0c65097a(const type_58ffc8a5e092ef25&
 //@ ensures prometheus_exporter_state_valid(self) && prometheus_exposition_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_0ea6c303391db741 contract_fc050eff904ff58ac9b6(type_cb9e93f6615c0ed6& self, int arg0) noexcept;
 
 //@ target seastar::prometheus::add_prometheus_routes(seastar::sharded<seastar::httpd::http_server> &, seastar::prometheus::config)
@@ -1984,5 +2088,6 @@ type_0ea6c303391db741 contract_fc050eff904ff58ac9b6(type_cb9e93f6615c0ed6& self,
 //@ ensures prometheus_exposition_consistent(server, result)
 //@ throws true
 //@ modifies server
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_fdc33603af5df480c5ed(type_7da11783638629d8 server, type_b79606fb3afea5bd ctx);
 }

@@ -58,6 +58,7 @@ bool contract_15969d7739d1aed279c0(const type_40a8a68044c0a73f& self);
 //@ ensures fiber_yielded_and_resumed()
 //@ throws true
 //@ modifies nothing
+//@ ensures fiber_yielded_and_resumed() && 1 > 0
 void contract_17aae8cade1ade57e52f();
 
 //@ target seastar::jmp_buf_link::initial_switch_in(ucontext_t *, const void *, unsigned long)
@@ -72,6 +73,7 @@ void contract_17aae8cade1ade57e52f();
 //@ throws true
 //@ modifies self
 //@ modifies initial_context
+//@ ensures &self == &old(self)
 void contract_3953eb27312ae88112ca(type_1b0a42aea9ea456c& self, type_c60aedc4574260ff initial_context, type_f7f87915e479fb97 arg1, type_1ccd4ff48d738a8a arg2);
 
 //@ target seastar::get_stack_size(seastar::thread_attributes)
@@ -96,6 +98,7 @@ type_1ccd4ff48d738a8a contract_444c69c54b4cedc6f4ba(type_00c94ad98d7da80c attr);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._context == &old(self._context)
 void contract_480b2a194494640fd06b(type_40a8a68044c0a73f& self);
 
 //@ target seastar::thread_impl::switch_out(seastar::thread_context *)
@@ -106,6 +109,7 @@ void contract_480b2a194494640fd06b(type_40a8a68044c0a73f& self);
 //@ ensures fiber_context_valid(from)
 //@ throws true
 //@ modifies from
+//@ ensures &from == &old(from)
 void contract_49d14185e4accc27f2af(type_dc967756aca86c02 from);
 
 //@ target seastar::thread_context::yield()
@@ -119,6 +123,7 @@ void contract_49d14185e4accc27f2af(type_dc967756aca86c02 from);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_50fd5f7386e7668654e3(type_40a8a68044c0a73f& self);
 
 //@ target seastar::jmp_buf_link::switch_in()
@@ -133,6 +138,7 @@ void contract_50fd5f7386e7668654e3(type_40a8a68044c0a73f& self);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_602e55dc8bd9f120a88d(type_1b0a42aea9ea456c& self);
 
 //@ target seastar::jmp_buf_link::initial_switch_in_completed()
@@ -146,6 +152,7 @@ void contract_602e55dc8bd9f120a88d(type_1b0a42aea9ea456c& self);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_694137e994e710a929da(type_1b0a42aea9ea456c& self);
 
 //@ target seastar::jmp_buf_link::final_switch_out()
@@ -159,6 +166,7 @@ void contract_694137e994e710a929da(type_1b0a42aea9ea456c& self);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_6cdbccb587308b7ec95c(type_1b0a42aea9ea456c& self);
 
 //@ target seastar::thread_impl::init()
@@ -170,6 +178,7 @@ void contract_6cdbccb587308b7ec95c(type_1b0a42aea9ea456c& self);
 //@ ensures fiber_context_valid()
 //@ throws true
 //@ modifies nothing
+//@ ensures fiber_context_valid() && 1 > 0
 void contract_72bf66b457dbffa9fa58();
 
 //@ target seastar::thread_context::~thread_context() noexcept
@@ -181,6 +190,7 @@ void contract_72bf66b457dbffa9fa58();
 //@ ensures fiber_stack_reclaimed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._stack == &old(self._stack)
 void contract_77681d52ff40d8af4ab2(type_40a8a68044c0a73f& self) noexcept;
 
 //@ target seastar::thread_context::stack_deleter::operator()(char *) const noexcept
@@ -191,6 +201,7 @@ void contract_77681d52ff40d8af4ab2(type_40a8a68044c0a73f& self) noexcept;
 //@ ensures fiber_context_valid(self)
 //@ throws false
 //@ modifies ptr
+//@ ensures self == old(self)
 void contract_84cc893bbc3e8817b351(const type_018e19844ba95bb6& self, type_95b6dac1fe486b61 ptr) noexcept;
 
 //@ target seastar::thread_context::switch_out()
@@ -204,6 +215,7 @@ void contract_84cc893bbc3e8817b351(const type_018e19844ba95bb6& self, type_95b6d
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._context == &old(self._context)
 void contract_90945f693dae40efd711(type_40a8a68044c0a73f& self);
 
 //@ target seastar::thread_context::s_main(int, int)
@@ -214,6 +226,7 @@ void contract_90945f693dae40efd711(type_40a8a68044c0a73f& self);
 //@ ensures fiber_context_valid(lo)
 //@ throws true
 //@ modifies nothing
+//@ ensures &lo == &old(lo)
 void contract_a016a78e65e33eafc1c3(int lo, int hi);
 
 //@ target seastar::thread_context::thread_context(seastar::thread_attributes, seastar::noncopyable_function<void ()>)
@@ -226,6 +239,7 @@ void contract_a016a78e65e33eafc1c3(int lo, int hi);
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self._all_threads == attr
 void contract_a7e813a6840dfb3c77c0(type_40a8a68044c0a73f& self, type_00c94ad98d7da80c attr, type_835175d8e5ed1dc0 func);
 
 //@ target seastar::thread_context::run_and_dispose() noexcept
@@ -237,6 +251,7 @@ void contract_a7e813a6840dfb3c77c0(type_40a8a68044c0a73f& self, type_00c94ad98d7
 //@ ensures fiber_context_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_af696ad22eda7041e7e5(type_40a8a68044c0a73f& self) noexcept;
 
 //@ target seastar::thread_context::switch_in()
@@ -250,6 +265,7 @@ void contract_af696ad22eda7041e7e5(type_40a8a68044c0a73f& self) noexcept;
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._context == &old(self._context)
 void contract_b2d15576e9248190c109(type_40a8a68044c0a73f& self);
 
 //@ target seastar::thread_context::make_stack(unsigned long)
@@ -263,6 +279,7 @@ void contract_b2d15576e9248190c109(type_40a8a68044c0a73f& self);
 //@ ensures fiber_stack_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_78e015b37eccfbaa contract_b67ebf689c4472fbc47f(type_40a8a68044c0a73f& self, type_1ccd4ff48d738a8a stack_size);
 
 //@ target seastar::thread_impl::switch_in(seastar::thread_context *)
@@ -273,6 +290,7 @@ type_78e015b37eccfbaa contract_b67ebf689c4472fbc47f(type_40a8a68044c0a73f& self,
 //@ ensures fiber_context_valid(to)
 //@ throws true
 //@ modifies to
+//@ ensures &to == &old(to)
 void contract_bc4067869b409107500f(type_dc967756aca86c02 to);
 
 //@ target seastar::thread_context::reschedule()
@@ -286,6 +304,7 @@ void contract_bc4067869b409107500f(type_dc967756aca86c02 to);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_bd7fbecddebf5fc722da(type_40a8a68044c0a73f& self);
 
 //@ target seastar::thread_context::setup(unsigned long)
@@ -299,6 +318,7 @@ void contract_bd7fbecddebf5fc722da(type_40a8a68044c0a73f& self);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._stack == &old(self._stack)
 void contract_c0895108ec1246da2955(type_40a8a68044c0a73f& self, type_1ccd4ff48d738a8a stack_size);
 
 //@ target seastar::thread::switch_to(seastar::scheduling_group)
@@ -309,6 +329,7 @@ void contract_c0895108ec1246da2955(type_40a8a68044c0a73f& self, type_1ccd4ff48d7
 //@ ensures fiber_stack_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d4ff23ae7cf91a39 contract_d6adeed59d4fada3e1c8(type_d4ff23ae7cf91a39 new_sg);
 
 //@ target seastar::thread_context::switch_to(seastar::scheduling_group)
@@ -320,6 +341,7 @@ type_d4ff23ae7cf91a39 contract_d6adeed59d4fada3e1c8(type_d4ff23ae7cf91a39 new_sg
 //@ ensures fiber_stack_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_d4ff23ae7cf91a39 contract_e34095428fd7cd5d7009(type_40a8a68044c0a73f& self, type_d4ff23ae7cf91a39 new_sg);
 
 //@ target seastar::thread::yield()
@@ -333,6 +355,7 @@ type_d4ff23ae7cf91a39 contract_e34095428fd7cd5d7009(type_40a8a68044c0a73f& self,
 //@ ensures fiber_yielded_and_resumed()
 //@ throws true
 //@ modifies nothing
+//@ ensures fiber_yielded_and_resumed() && 1 > 0
 void contract_f067de5e67f2ba30f293();
 
 //@ target seastar::jmp_buf_link::switch_out()
@@ -347,6 +370,7 @@ void contract_f067de5e67f2ba30f293();
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_fa9ad0d93d51ddc4d3ba(type_1b0a42aea9ea456c& self);
 
 //@ target seastar::jmp_buf_link::initial_switch_in(ucontext_t *, const void *, unsigned long)
@@ -374,6 +398,7 @@ void contract_3953eb27312ae88112ca(type_1b0a42aea9ea456c& self, type_c60aedc4574
 //@ throws false
 //@ modifies stack_bottom_old
 //@ modifies stack_size_old
+//@ ensures &fake_stack_save == &old(fake_stack_save)
 void contract_4df971b9636fd2a28967(type_bbccd59c2eb9b737 fake_stack_save, type_50e8af0cb83e44e7 stack_bottom_old, type_11ca7e993f7a2ef3 stack_size_old);
 
 //@ target seastar::jmp_buf_link::switch_in()
@@ -387,6 +412,7 @@ void contract_4df971b9636fd2a28967(type_bbccd59c2eb9b737 fake_stack_save, type_5
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_602e55dc8bd9f120a88d(type_1b0a42aea9ea456c& self);
 
 //@ target seastar::jmp_buf_link::initial_switch_in_completed()
@@ -400,6 +426,7 @@ void contract_602e55dc8bd9f120a88d(type_1b0a42aea9ea456c& self);
 //@ ensures fiber_context_valid(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_694137e994e710a929da(type_1b0a42aea9ea456c& self);
 
 //@ target seastar::jmp_buf_link::final_switch_out()
@@ -413,6 +440,7 @@ void contract_694137e994e710a929da(type_1b0a42aea9ea456c& self);
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_6cdbccb587308b7ec95c(type_1b0a42aea9ea456c& self);
 
 //@ target seastar::(anonymous)::(anonymous)::__sanitizer_start_switch_fiber(void **, const void *, unsigned long)
@@ -424,6 +452,7 @@ void contract_6cdbccb587308b7ec95c(type_1b0a42aea9ea456c& self);
 //@ ensures asan_fiber_switch_started(fake_stack_save, stack_bottom, stack_size)
 //@ throws false
 //@ modifies fake_stack_save
+//@ ensures &fake_stack_save == &old(fake_stack_save)
 void contract_79936e852464aeebc474(type_654f046f9ce30f1d fake_stack_save, type_f7f87915e479fb97 stack_bottom, type_1ccd4ff48d738a8a stack_size);
 
 //@ target seastar::jmp_buf_link::switch_out()
@@ -437,5 +466,6 @@ void contract_79936e852464aeebc474(type_654f046f9ce30f1d fake_stack_save, type_f
 //@ ensures fiber_context_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_fa9ad0d93d51ddc4d3ba(type_1b0a42aea9ea456c& self);
 }

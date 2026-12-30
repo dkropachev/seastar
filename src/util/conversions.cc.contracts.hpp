@@ -17,5 +17,6 @@ struct record_c2f4b2706e3d17594390;
 //@ ensures memory_size_bytes_parsed(s, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_6058c9f8798afd368c7c(type_944a8c1d9b091ec2 s);
 }

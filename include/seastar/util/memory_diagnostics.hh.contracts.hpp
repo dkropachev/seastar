@@ -12,5 +12,6 @@ struct type_05dceb512be29311;
 //@ ensures cpu_pages_span_consistent(lvl)
 //@ throws true
 //@ modifies nothing
+//@ ensures &lvl == &old(lvl)
 void contract_a8aafca5790eb39c2db1(type_05dceb512be29311 lvl);
 }

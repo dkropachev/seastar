@@ -71,6 +71,7 @@ bool contract_0aeaf40e287b8eaf3a4f(const type_05e1d7a3773dcf04& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0ef6d09067e742d627e5(type_05e1d7a3773dcf04& self);
 
 //@ target seastar::resource::io_queue_topology::~io_queue_topology()
@@ -81,6 +82,7 @@ void contract_0ef6d09067e742d627e5(type_05e1d7a3773dcf04& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8248e458a6e695f76490(type_8e6ef12561f5e14b& self);
 
 //@ target seastar::resource::io_queue_topology::io_queue_topology(const seastar::resource::io_queue_topology &)

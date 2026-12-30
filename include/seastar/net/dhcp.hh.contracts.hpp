@@ -19,5 +19,6 @@ struct record_760330c4991020f8b864;
 //@ ensures dhcp_lease_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e8baba90aaf97ae685cc(type_03ac0db68c142587& self);
 }

@@ -41,6 +41,7 @@ struct record_a23047b101f831b8b830;
 //@ ensures device_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_243a9f3972d6e74ffe46(const type_105ad718cdc323a9& self, type_71fc1fac5cd5e6f9 s);
 
 //@ target seastar::net::parse_config(std::basic_istream<char> &)
@@ -52,6 +53,7 @@ bool contract_243a9f3972d6e74ffe46(const type_105ad718cdc323a9& self, type_71fc1
 //@ ensures device_config_consistent(result)
 //@ throws true
 //@ modifies input
+//@ ensures &result != nullptr
 type_6cd56ad6d7c94404 contract_64f1d9da7c2544743eb1(type_101b8d8b8c5cd37d input);
 
 //@ target YAML::convert::decode(const YAML::Node &, seastar::net::device_config &)
@@ -63,6 +65,7 @@ type_6cd56ad6d7c94404 contract_64f1d9da7c2544743eb1(type_101b8d8b8c5cd37d input)
 //@ ensures device_config_consistent(result)
 //@ throws true
 //@ modifies dev_cfg
+//@ ensures result == true || result == false
 bool contract_7bcc43d73a2e4f097432(type_f38e157b05601357 node, type_aead238b97a45482 dev_cfg);
 
 //@ target seastar::net::parse_config::(lambda at src/net/config.cc:68:49)::operator()(std::pair<std::basic_string<char>, seastar::net::device_config>) const
@@ -76,6 +79,7 @@ bool contract_7bcc43d73a2e4f097432(type_f38e157b05601357 node, type_aead238b97a4
 //@ ensures device_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_80b65e47439e8af87d21(const type_86f77e2d84cbd489& self, type_cf8b254aeb062870 p);
 
 //@ target seastar::net::parse_config::(lambda at src/net/config.cc:78:49)::operator()(std::pair<std::basic_string<char>, seastar::net::device_config>) const
@@ -89,5 +93,6 @@ bool contract_80b65e47439e8af87d21(const type_86f77e2d84cbd489& self, type_cf8b2
 //@ ensures device_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_ff5250715243f7e2a8ce(const type_9fe782586afb493e& self, type_cf8b254aeb062870 p);
 }

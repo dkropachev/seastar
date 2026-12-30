@@ -42,6 +42,7 @@ struct record_0ff109226968cdc89bd5;
 //@ ensures kernel_uname_version_valid(self) && kernel_uname_query_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 int contract_137a0038ad296ab996fc(const type_aee2f2ea838adc36& self);
 
 //@ target seastar::internal::parse_uname::(lambda at src/core/uname.cc:96:20)::operator()(std::sub_match<const char *>) const
@@ -55,6 +56,7 @@ int contract_137a0038ad296ab996fc(const type_aee2f2ea838adc36& self);
 //@ ensures kernel_uname_version_valid(self) && kernel_uname_query_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_58aa0474478164db contract_171cc1b97ca258cce835(const type_198127e2c91c312f& self, type_a925aa2612cfdc59 sm);
 
 //@ target seastar::internal::cmp(const std::optional<int> &, const std::optional<int> &)
@@ -66,6 +68,7 @@ type_58aa0474478164db contract_171cc1b97ca258cce835(const type_198127e2c91c312f&
 //@ ensures kernel_uname_query_consistent(u1, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 int contract_17b25858e35d909bad25(type_af5c146a2fb1dfd7 u1, type_af5c146a2fb1dfd7 u2);
 
 //@ target seastar::internal::operator<<(std::basic_ostream<char> &, const seastar::internal::uname_t &)
@@ -77,6 +80,7 @@ int contract_17b25858e35d909bad25(type_af5c146a2fb1dfd7 u1, type_af5c146a2fb1dfd
 //@ ensures kernel_uname_query_consistent(os, result)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_5a581ff2d79351578ae9(type_62ef9f4c47e26107 os, type_712d355a004417ea u);
 
 //@ target seastar::internal::uname_t::same_as_or_descendant_of(const seastar::internal::uname_t &) const
@@ -89,6 +93,7 @@ type_62ef9f4c47e26107 contract_5a581ff2d79351578ae9(type_62ef9f4c47e26107 os, ty
 //@ ensures kernel_uname_version_valid(self) && kernel_uname_query_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_7bee434ee707c99dff58(const type_aee2f2ea838adc36& self, type_712d355a004417ea x);
 
 //@ target seastar::internal::uname_t::has_distro_extra(std::basic_string<char>) const
@@ -101,6 +106,7 @@ bool contract_7bee434ee707c99dff58(const type_aee2f2ea838adc36& self, type_712d3
 //@ ensures kernel_uname_version_valid(self) && kernel_uname_query_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_7cb5b26378b84e9e7871(const type_aee2f2ea838adc36& self, type_71fc1fac5cd5e6f9 extra);
 
 //@ target seastar::internal::uname_t::whitelisted(std::initializer_list<const char *>) const
@@ -113,6 +119,7 @@ bool contract_7cb5b26378b84e9e7871(const type_aee2f2ea838adc36& self, type_71fc1
 //@ ensures kernel_uname_version_valid(self) && kernel_uname_query_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_b37d864d9f00d2559b94(const type_aee2f2ea838adc36& self, type_22f3262efba13291 wl);
 
 //@ target seastar::internal::uname_t::whitelisted::(lambda at src/core/uname.cc:111:36)::operator()(const char *) const
@@ -126,6 +133,7 @@ bool contract_b37d864d9f00d2559b94(const type_aee2f2ea838adc36& self, type_22f32
 //@ ensures kernel_uname_version_valid(self) && kernel_uname_query_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_c9dc07a9b0f5375d74f0(const type_f0c27d361f9f41ae& self, type_387c7058f6e8c669 v);
 
 //@ target seastar::internal::parse_uname(const char *)
@@ -137,6 +145,7 @@ bool contract_c9dc07a9b0f5375d74f0(const type_f0c27d361f9f41ae& self, type_387c7
 //@ ensures kernel_uname_query_consistent(u, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_53d76c2330a777ef contract_cbc3b6a1b327ca49070b(type_387c7058f6e8c669 u);
 
 //@ target seastar::internal::kernel_uname()
@@ -148,5 +157,6 @@ type_53d76c2330a777ef contract_cbc3b6a1b327ca49070b(type_387c7058f6e8c669 u);
 //@ ensures kernel_uname_query_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_53d76c2330a777ef contract_d4a55a8e667a40326057();
 }

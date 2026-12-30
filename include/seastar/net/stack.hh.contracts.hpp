@@ -82,6 +82,7 @@ struct record_aed4b8cbbc490068634e;
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_b30614e938007035 contract_0a8314f8233dbb0e338f(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::network_interface_impl::supports_ipv6() const
@@ -93,6 +94,7 @@ type_b30614e938007035 contract_0a8314f8233dbb0e338f(const type_75979b8a2bf37da9&
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_0d696d86f435b139cee0(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::network_interface_impl::network_interface_impl()
@@ -103,6 +105,7 @@ bool contract_0d696d86f435b139cee0(const type_75979b8a2bf37da9& self);
 //@ ensures network_interface_info_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_1049ef0cd3bdd02db96e(type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::connected_socket_impl::get_sockopt(int, int, void *, unsigned long) const
@@ -114,6 +117,7 @@ void contract_1049ef0cd3bdd02db96e(type_75979b8a2bf37da9& self);
 //@ ensures socket_options_consistent(self, result)
 //@ throws true
 //@ modifies data
+//@ ensures &result != nullptr
 int contract_104af52a8a3ce0d23377(const type_0645b2ee717a61be& self, int level, int optname, type_bbccd59c2eb9b737 data, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::net::network_interface_impl::mtu() const
@@ -125,6 +129,7 @@ int contract_104af52a8a3ce0d23377(const type_0645b2ee717a61be& self, int level, 
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_b30614e938007035 contract_19a8d9b6919a971f59b7(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::connected_socket_impl::set_keepalive(bool)
@@ -136,6 +141,7 @@ type_b30614e938007035 contract_19a8d9b6919a971f59b7(const type_75979b8a2bf37da9&
 //@ ensures socket_options_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1aa29ba0e9f1acca0dc6(type_0645b2ee717a61be& self, bool keepalive);
 
 //@ target seastar::net::server_socket_impl::local_address() const
@@ -147,6 +153,7 @@ void contract_1aa29ba0e9f1acca0dc6(type_0645b2ee717a61be& self, bool keepalive);
 //@ ensures server_socket_accept_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_040e9493f6a119df contract_1bbfbec52906cd1944f4(const type_796021ecbbe0ebf2& self);
 
 //@ target seastar::net::socket_impl::set_reuseaddr(bool)
@@ -158,6 +165,7 @@ type_040e9493f6a119df contract_1bbfbec52906cd1944f4(const type_796021ecbbe0ebf2&
 //@ ensures socket_handle_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_25de512b6fdda1e31c6a(type_d7578903f9c0b7dd& self, bool reuseaddr);
 
 //@ target seastar::net::datagram_channel_impl::send(const seastar::socket_address &, std::span<seastar::temporary_buffer<char>>)
@@ -171,6 +179,7 @@ void contract_25de512b6fdda1e31c6a(type_d7578903f9c0b7dd& self, bool reuseaddr);
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_2d10754088de2b5f1421(type_176414d4fcd1989a& self, type_861fdf1b8597568f dst, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::net::network_interface_impl::is_virtual() const
@@ -182,6 +191,7 @@ type_985ccee9f848aaa0 contract_2d10754088de2b5f1421(type_176414d4fcd1989a& self,
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_2d3d5bac579156d0b609(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::connected_socket_impl::wait_input_shutdown()
@@ -195,6 +205,7 @@ bool contract_2d3d5bac579156d0b609(const type_75979b8a2bf37da9& self);
 //@ ensures connected_socket_stream_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_301380430f586a0d2062(type_0645b2ee717a61be& self);
 
 //@ target seastar::net::connected_socket_impl::get_keepalive() const
@@ -206,6 +217,7 @@ type_985ccee9f848aaa0 contract_301380430f586a0d2062(type_0645b2ee717a61be& self)
 //@ ensures socket_options_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_30d47cdd519910f6d651(const type_0645b2ee717a61be& self);
 
 //@ target seastar::net::socket_impl::shutdown()
@@ -217,6 +229,7 @@ bool contract_30d47cdd519910f6d651(const type_0645b2ee717a61be& self);
 //@ ensures socket_handle_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_32cf03a112ad76a3d636(type_d7578903f9c0b7dd& self);
 
 //@ target seastar::net::connected_socket_impl::~connected_socket_impl() noexcept
@@ -230,6 +243,7 @@ void contract_32cf03a112ad76a3d636(type_d7578903f9c0b7dd& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_354373c1cd05318c32a1(type_0645b2ee717a61be& self) noexcept;
 //@ target seastar::net::connected_socket_impl::set_keepalive_parameters(const std::variant<seastar::net::tcp_keepalive_params, seastar::net::sctp_keepalive_params> &)
 //@ bind {"canonical_signature": "void (const std::variant<seastar::net::tcp_keepalive_params, seastar::net::sctp_keepalive_params> &)", "id": "clang:4443fbe3764127653d5c60cc0ee2da35e38aa74c515b2d268649442eed39cd65", "owner": {"column": 18, "file": "include/seastar/net/stack.hh", "line": 43, "offset": 1421}, "ownership": "declaration", "profiles": {"c++23-debug": {"dependency_fingerprint": "190eaf72d42046a881eff9e244089953f23e356dd12a5214e9a3f27ce32bf6ba", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-dev": {"dependency_fingerprint": "e60d7afd4c129df6f2b3c08227152d94622c5b08923391d3d7fc9a7293e7e6a2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-release": {"dependency_fingerprint": "46993be2f0a6b6f6de36bdebb7f248ee414ade9ebad4da8bfcc91933dee56ce0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-debug": {"dependency_fingerprint": "7a2ca28db76d44f4a902b96350e6adb9f295b4dbe85dbf844efbb96eee4ae89c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-dev": {"dependency_fingerprint": "5e24c2fa3f62e1873f3073cd84da674a9d2701317e5698152c0b991c3bf53683", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-release": {"dependency_fingerprint": "a3f8e3e423c3b6cc1dfb73e2b20a1ef9729baa8d99aff59133abb5e3cb17aafd", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
@@ -240,6 +254,7 @@ void contract_354373c1cd05318c32a1(type_0645b2ee717a61be& self) noexcept;
 //@ ensures socket_options_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4443fbe3764127653d5c(type_0645b2ee717a61be& self, type_77b5b2341aeb296d arg0);
 
 //@ target seastar::net::connected_socket_impl::set_sockopt(int, int, const void *, unsigned long)
@@ -251,6 +266,7 @@ void contract_4443fbe3764127653d5c(type_0645b2ee717a61be& self, type_77b5b2341ae
 //@ ensures socket_options_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_44a1376b9734eee4ab98(type_0645b2ee717a61be& self, int level, int optname, type_f7f87915e479fb97 data, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::net::connected_socket_impl::remote_address() const noexcept
@@ -263,6 +279,7 @@ void contract_44a1376b9734eee4ab98(type_0645b2ee717a61be& self, int level, int o
 //@ ensures connected_socket_stream_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_040e9493f6a119df contract_458666f2a8f50ca74a02(const type_0645b2ee717a61be& self) noexcept;
 
 //@ target seastar::net::socket_impl::socket_impl(const seastar::net::socket_impl &)
@@ -285,6 +302,7 @@ void contract_4870807822571ce29aec(type_d7578903f9c0b7dd& self, type_48007e83808
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4959ca3522e210615ae1(type_d7578903f9c0b7dd& self) noexcept;
 //@ target seastar::net::socket_impl::socket_impl(seastar::net::socket_impl &&)
 //@ bind {"canonical_signature": "void (seastar::net::socket_impl &&)", "id": "clang:4d506403c9694bbbf9b55f5c4b20697f32ab4428371e8d1a2dd4ecbc3d4e25fb", "owner": {"column": 5, "file": "include/seastar/net/stack.hh", "line": 56, "offset": 2004}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "190eaf72d42046a881eff9e244089953f23e356dd12a5214e9a3f27ce32bf6ba", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-dev": {"dependency_fingerprint": "e60d7afd4c129df6f2b3c08227152d94622c5b08923391d3d7fc9a7293e7e6a2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-release": {"dependency_fingerprint": "46993be2f0a6b6f6de36bdebb7f248ee414ade9ebad4da8bfcc91933dee56ce0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-debug": {"dependency_fingerprint": "7a2ca28db76d44f4a902b96350e6adb9f295b4dbe85dbf844efbb96eee4ae89c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-dev": {"dependency_fingerprint": "5e24c2fa3f62e1873f3073cd84da674a9d2701317e5698152c0b991c3bf53683", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-release": {"dependency_fingerprint": "a3f8e3e423c3b6cc1dfb73e2b20a1ef9729baa8d99aff59133abb5e3cb17aafd", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
@@ -295,6 +313,7 @@ void contract_4959ca3522e210615ae1(type_d7578903f9c0b7dd& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_4d506403c9694bbbf9b5(type_d7578903f9c0b7dd& self, type_971c4ab2ac29ab4e arg0);
 
 //@ target seastar::net::connected_socket_impl::shutdown_input()
@@ -306,6 +325,7 @@ void contract_4d506403c9694bbbf9b5(type_d7578903f9c0b7dd& self, type_971c4ab2ac2
 //@ ensures connected_socket_stream_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4e4320f6fe6f1d0ec281(type_0645b2ee717a61be& self);
 
 //@ target seastar::net::connected_socket_impl::get_keepalive_parameters() const
@@ -317,6 +337,7 @@ void contract_4e4320f6fe6f1d0ec281(type_0645b2ee717a61be& self);
 //@ ensures socket_options_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_47b45862f093d5f0 contract_5492f1dfcc7b3f9c3e7b(const type_0645b2ee717a61be& self);
 
 //@ target seastar::net::connected_socket_impl::local_address() const noexcept
@@ -329,6 +350,7 @@ type_47b45862f093d5f0 contract_5492f1dfcc7b3f9c3e7b(const type_0645b2ee717a61be&
 //@ ensures connected_socket_stream_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_040e9493f6a119df contract_59fd5232b07b38c00e15(const type_0645b2ee717a61be& self) noexcept;
 
 //@ target seastar::net::datagram_channel_impl::~datagram_channel_impl() noexcept
@@ -342,6 +364,7 @@ type_040e9493f6a119df contract_59fd5232b07b38c00e15(const type_0645b2ee717a61be&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_61eaadf525e5c7469881(type_176414d4fcd1989a& self) noexcept;
 //@ target seastar::net::connected_socket_impl::set_nodelay(bool)
 //@ bind {"canonical_signature": "void (bool)", "id": "clang:6c2779ea41e9d394cd7b4ead09e118c7ef32f917de47c8559c0d91b3162c53d4", "owner": {"column": 18, "file": "include/seastar/net/stack.hh", "line": 39, "offset": 1235}, "ownership": "declaration", "profiles": {"c++23-debug": {"dependency_fingerprint": "190eaf72d42046a881eff9e244089953f23e356dd12a5214e9a3f27ce32bf6ba", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-dev": {"dependency_fingerprint": "e60d7afd4c129df6f2b3c08227152d94622c5b08923391d3d7fc9a7293e7e6a2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-release": {"dependency_fingerprint": "46993be2f0a6b6f6de36bdebb7f248ee414ade9ebad4da8bfcc91933dee56ce0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-debug": {"dependency_fingerprint": "7a2ca28db76d44f4a902b96350e6adb9f295b4dbe85dbf844efbb96eee4ae89c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-dev": {"dependency_fingerprint": "5e24c2fa3f62e1873f3073cd84da674a9d2701317e5698152c0b991c3bf53683", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-release": {"dependency_fingerprint": "a3f8e3e423c3b6cc1dfb73e2b20a1ef9729baa8d99aff59133abb5e3cb17aafd", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
@@ -352,6 +375,7 @@ void contract_61eaadf525e5c7469881(type_176414d4fcd1989a& self) noexcept;
 //@ ensures socket_options_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_6c2779ea41e9d394cd7b(type_0645b2ee717a61be& self, bool nodelay);
 
 //@ target seastar::net::connected_socket_impl::source()
@@ -363,6 +387,7 @@ void contract_6c2779ea41e9d394cd7b(type_0645b2ee717a61be& self, bool nodelay);
 //@ ensures connected_socket_stream_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_a39482eb72bd939a contract_729e017bee02951d327f(type_0645b2ee717a61be& self);
 
 //@ target seastar::net::server_socket_impl::accept()
@@ -376,6 +401,7 @@ type_a39482eb72bd939a contract_729e017bee02951d327f(type_0645b2ee717a61be& self)
 //@ ensures server_socket_accept_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_7c41511043f88008 contract_76eb2897b31f994cc925(type_796021ecbbe0ebf2& self);
 
 //@ target seastar::net::datagram_channel_impl::receive()
@@ -389,6 +415,7 @@ type_7c41511043f88008 contract_76eb2897b31f994cc925(type_796021ecbbe0ebf2& self)
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_9a16948310f63c96 contract_78fb8f5d3700f2513af1(type_176414d4fcd1989a& self);
 
 //@ target seastar::net::network_interface_impl::~network_interface_impl() noexcept
@@ -402,6 +429,7 @@ type_9a16948310f63c96 contract_78fb8f5d3700f2513af1(type_176414d4fcd1989a& self)
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_79b441ea9597b594661e(type_75979b8a2bf37da9& self) noexcept;
 //@ target seastar::net::server_socket_impl::~server_socket_impl() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:7bd3f94923e903bdda6bf5f72a77dde48acf138ac5fd26b8a1e8db16f7182300", "owner": {"column": 13, "file": "include/seastar/net/stack.hh", "line": 67, "offset": 2378}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "190eaf72d42046a881eff9e244089953f23e356dd12a5214e9a3f27ce32bf6ba", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-dev": {"dependency_fingerprint": "e60d7afd4c129df6f2b3c08227152d94622c5b08923391d3d7fc9a7293e7e6a2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-release": {"dependency_fingerprint": "46993be2f0a6b6f6de36bdebb7f248ee414ade9ebad4da8bfcc91933dee56ce0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-debug": {"dependency_fingerprint": "7a2ca28db76d44f4a902b96350e6adb9f295b4dbe85dbf844efbb96eee4ae89c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-dev": {"dependency_fingerprint": "5e24c2fa3f62e1873f3073cd84da674a9d2701317e5698152c0b991c3bf53683", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-release": {"dependency_fingerprint": "a3f8e3e423c3b6cc1dfb73e2b20a1ef9729baa8d99aff59133abb5e3cb17aafd", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
@@ -414,6 +442,7 @@ void contract_79b441ea9597b594661e(type_75979b8a2bf37da9& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7bd3f94923e903bdda6b(type_796021ecbbe0ebf2& self) noexcept;
 //@ target seastar::net::network_interface_impl::network_interface_impl(const seastar::net::network_interface_impl &)
 //@ bind {"canonical_signature": "void (const seastar::net::network_interface_impl &)", "id": "clang:7c0ffe0914945aa8cd583b54a2c85bc4f2c96111693f86469117730c81dbd117", "owner": {"column": 5, "file": "include/seastar/net/stack.hh", "line": 93, "offset": 3314}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "190eaf72d42046a881eff9e244089953f23e356dd12a5214e9a3f27ce32bf6ba", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-dev": {"dependency_fingerprint": "e60d7afd4c129df6f2b3c08227152d94622c5b08923391d3d7fc9a7293e7e6a2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++23-release": {"dependency_fingerprint": "46993be2f0a6b6f6de36bdebb7f248ee414ade9ebad4da8bfcc91933dee56ce0", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-debug": {"dependency_fingerprint": "7a2ca28db76d44f4a902b96350e6adb9f295b4dbe85dbf844efbb96eee4ae89c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-dev": {"dependency_fingerprint": "5e24c2fa3f62e1873f3073cd84da674a9d2701317e5698152c0b991c3bf53683", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}, "c++26-release": {"dependency_fingerprint": "a3f8e3e423c3b6cc1dfb73e2b20a1ef9729baa8d99aff59133abb5e3cb17aafd", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c194c1c54dd75f7aefa5409992020f0e62e1a4a2810c58952977acfd139e1cac"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
@@ -423,6 +452,7 @@ void contract_7bd3f94923e903bdda6b(type_796021ecbbe0ebf2& self) noexcept;
 //@ ensures network_interface_info_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_7c0ffe0914945aa8cd58(type_75979b8a2bf37da9& self, type_f99cc5a34e067d12 arg0);
 
 //@ target seastar::net::datagram_channel_impl::close()
@@ -434,6 +464,7 @@ void contract_7c0ffe0914945aa8cd58(type_75979b8a2bf37da9& self, type_f99cc5a34e0
 //@ ensures datagram_channel_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8b684daeca67a4a61025(type_176414d4fcd1989a& self);
 
 //@ target seastar::net::datagram_channel_impl::is_closed() const
@@ -445,6 +476,7 @@ void contract_8b684daeca67a4a61025(type_176414d4fcd1989a& self);
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_95ba7b386279bcd30d40(const type_176414d4fcd1989a& self);
 
 //@ target seastar::net::datagram_channel_impl::send(const seastar::socket_address &, const char *)
@@ -458,6 +490,7 @@ bool contract_95ba7b386279bcd30d40(const type_176414d4fcd1989a& self);
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_9ca6e3020c6801c512c2(type_176414d4fcd1989a& self, type_861fdf1b8597568f dst, type_387c7058f6e8c669 msg);
 
 //@ target seastar::net::network_interface_impl::display_name() const
@@ -469,6 +502,7 @@ type_985ccee9f848aaa0 contract_9ca6e3020c6801c512c2(type_176414d4fcd1989a& self,
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_a07058e0623f9622a3d7(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::network_interface_impl::is_loopback() const
@@ -480,6 +514,7 @@ type_ab24cb8636b93760 contract_a07058e0623f9622a3d7(const type_75979b8a2bf37da9&
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_b51c61bf262310f50de6(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::connected_socket_impl::shutdown_output()
@@ -491,6 +526,7 @@ bool contract_b51c61bf262310f50de6(const type_75979b8a2bf37da9& self);
 //@ ensures connected_socket_stream_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b705e7bfe70097b09b41(type_0645b2ee717a61be& self);
 
 //@ target seastar::net::datagram_channel_impl::shutdown_input()
@@ -502,6 +538,7 @@ void contract_b705e7bfe70097b09b41(type_0645b2ee717a61be& self);
 //@ ensures datagram_channel_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_bc8d36ee7b0f5ce3b411(type_176414d4fcd1989a& self);
 
 //@ target seastar::net::network_interface_impl::name() const
@@ -513,6 +550,7 @@ void contract_bc8d36ee7b0f5ce3b411(type_176414d4fcd1989a& self);
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_c08ffde6d4c4eb646768(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::connected_socket_impl::sink()
@@ -524,6 +562,7 @@ type_ab24cb8636b93760 contract_c08ffde6d4c4eb646768(const type_75979b8a2bf37da9&
 //@ ensures connected_socket_stream_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_fbf96404fc73b572 contract_c81592daf847a3ee0cb1(type_0645b2ee717a61be& self);
 
 //@ target seastar::net::socket_impl::get_reuseaddr() const
@@ -535,6 +574,7 @@ type_fbf96404fc73b572 contract_c81592daf847a3ee0cb1(type_0645b2ee717a61be& self)
 //@ ensures socket_handle_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_cc1d887c22076f606850(const type_d7578903f9c0b7dd& self);
 
 //@ target seastar::net::network_interface_impl::addresses() const
@@ -546,6 +586,7 @@ bool contract_cc1d887c22076f606850(const type_d7578903f9c0b7dd& self);
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_062512944050ae2e contract_d8902878780509af45ee(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::server_socket_impl::abort_accept()
@@ -557,6 +598,7 @@ type_062512944050ae2e contract_d8902878780509af45ee(const type_75979b8a2bf37da9&
 //@ ensures server_socket_accept_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_d8add1addc658703c6b0(type_796021ecbbe0ebf2& self);
 
 //@ target seastar::net::datagram_channel_impl::shutdown_output()
@@ -568,6 +610,7 @@ void contract_d8add1addc658703c6b0(type_796021ecbbe0ebf2& self);
 //@ ensures datagram_channel_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_d8af34064cbd12862702(type_176414d4fcd1989a& self);
 
 //@ target seastar::net::network_interface_impl::hardware_address() const
@@ -579,6 +622,7 @@ void contract_d8af34064cbd12862702(type_176414d4fcd1989a& self);
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cc07b584bb0c21f7 contract_d9c128206723e3db3aa8(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::socket_impl::socket_impl()
@@ -589,6 +633,7 @@ type_cc07b584bb0c21f7 contract_d9c128206723e3db3aa8(const type_75979b8a2bf37da9&
 //@ ensures socket_handle_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_d9e165e66acf6307c3f7(type_d7578903f9c0b7dd& self);
 
 //@ target seastar::net::network_interface_impl::is_up() const
@@ -600,6 +645,7 @@ void contract_d9e165e66acf6307c3f7(type_d7578903f9c0b7dd& self);
 //@ ensures network_interface_info_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_db275c4f489f20b0ed7e(const type_75979b8a2bf37da9& self);
 
 //@ target seastar::net::connected_socket_impl::get_nodelay() const
@@ -611,6 +657,7 @@ bool contract_db275c4f489f20b0ed7e(const type_75979b8a2bf37da9& self);
 //@ ensures socket_options_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_deada734019f6f62d3ba(const type_0645b2ee717a61be& self);
 
 //@ target seastar::net::datagram_channel_impl::local_address() const
@@ -622,6 +669,7 @@ bool contract_deada734019f6f62d3ba(const type_0645b2ee717a61be& self);
 //@ ensures datagram_channel_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_040e9493f6a119df contract_eeefcb58e9fc052ba491(const type_176414d4fcd1989a& self);
 
 //@ target seastar::net::socket_impl::connect(seastar::socket_address, seastar::socket_address, seastar::transport)
@@ -635,5 +683,6 @@ type_040e9493f6a119df contract_eeefcb58e9fc052ba491(const type_176414d4fcd1989a&
 //@ ensures socket_handle_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_f915dfa3a0f02d5f34a4(type_d7578903f9c0b7dd& self, type_040e9493f6a119df sa, type_040e9493f6a119df local, type_6694ea8075001f66 proto);
 }

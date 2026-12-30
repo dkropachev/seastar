@@ -92,6 +92,7 @@ struct record_02c384cf722739c98fef;
 //@ ensures pipe_read_buffer_allocated(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_5d82556cecb7d450 contract_0aab28c1c4832fef5090(type_76518164d28bd614& self);
 
 //@ target seastar::process::spawn(const std::filesystem::path &, seastar::spawn_parameters)
@@ -103,6 +104,7 @@ type_5d82556cecb7d450 contract_0aab28c1c4832fef5090(type_76518164d28bd614& self)
 //@ ensures child_process_spawned_future(pathname, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_445f7c0e85080ca2 contract_0ce14b2ba0088654862b(type_22a6ccb915dbb614 pathname, type_22f864b9fdd0a4a4 params);
 
 //@ target seastar::process::spawn(const std::filesystem::path &)
@@ -114,6 +116,7 @@ type_445f7c0e85080ca2 contract_0ce14b2ba0088654862b(type_22a6ccb915dbb614 pathna
 //@ ensures child_process_spawned_future(pathname, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_445f7c0e85080ca2 contract_0f05b9a40a6ae7bc70f7(type_22a6ccb915dbb614 pathname);
 
 //@ target seastar::(anonymous)::pipe_data_source_impl::get()
@@ -126,6 +129,7 @@ type_445f7c0e85080ca2 contract_0f05b9a40a6ae7bc70f7(type_22a6ccb915dbb614 pathna
 //@ throws true
 //@ modifies self._fd
 //@ modifies self._ba
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_c768435079fda568 contract_140ca1f95279b93b49d3(type_91fa00ec0009022d& self);
 
 //@ target seastar::process::process(seastar::process::create_tag, int, seastar::file_desc &&, seastar::file_desc &&, seastar::file_desc &&)
@@ -152,6 +156,7 @@ void contract_22abcf93cc167338a6c0(type_bc055ffeb7c1f4ef& self, type_e71dcc44d65
 //@ ensures pipe_fd_closed_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_292007b1478eb3f9da47(type_ad81d8f13b3804fb& self);
 
 //@ target seastar::process::terminate()
@@ -163,6 +168,7 @@ type_985ccee9f848aaa0 contract_292007b1478eb3f9da47(type_ad81d8f13b3804fb& self)
 //@ ensures sigterm_sent_to_child(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._pid == &old(self._pid)
 void contract_5040c8038079d8a2b786(type_bc055ffeb7c1f4ef& self);
 
 //@ target seastar::(anonymous)::pipe_data_source_impl::pipe_data_source_impl(seastar::pollable_fd)
@@ -174,6 +180,7 @@ void contract_5040c8038079d8a2b786(type_bc055ffeb7c1f4ef& self);
 //@ ensures pipe_source_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == fd
 void contract_5388a2597a8064853a0e(type_91fa00ec0009022d& self, type_5b6e4ed3726d3192 fd);
 
 //@ target seastar::(anonymous)::pipe_data_sink_impl::do_put::(lambda at src/util/process.cc:75:13)::operator()(unsigned long)
@@ -185,6 +192,7 @@ void contract_5388a2597a8064853a0e(type_91fa00ec0009022d& self, type_5b6e4ed3726
 //@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_6ca04f19ad2d29860cd5(type_68974460c9eba5ca& self, type_1ccd4ff48d738a8a written);
 
 //@ target seastar::process::spawn::(lambda at src/util/process.cc:143:13)::operator()(int, seastar::file_desc, seastar::file_desc, seastar::file_desc) const
@@ -196,6 +204,7 @@ type_359703216daf0222 contract_6ca04f19ad2d29860cd5(type_68974460c9eba5ca& self,
 //@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_fcfb25edcedb8f6e contract_6fae91f5e2ebce9dc9cc(const type_ebdf27894ec67c26& self, type_0ec70da439cabded pid, type_f0398f5cedf1cbdc stdin_pipe, type_f0398f5cedf1cbdc stdout_pipe, type_f0398f5cedf1cbdc stderr_pipe);
 
 //@ target seastar::(anonymous)::pipe_data_source_impl::from_fd(seastar::file_desc &&)
@@ -207,6 +216,7 @@ type_fcfb25edcedb8f6e contract_6fae91f5e2ebce9dc9cc(const type_ebdf27894ec67c26&
 //@ ensures pipe_impl_created_from_fd(fd, result)
 //@ throws true
 //@ modifies fd
+//@ ensures &result != nullptr
 type_fc4295a43cf456d1 contract_77c7f74fec689b822d14(type_949927527edc7373 fd);
 
 //@ target seastar::process::wait::(lambda at src/util/process.cc:121:40)::operator()(int) const
@@ -218,6 +228,7 @@ type_fc4295a43cf456d1 contract_77c7f74fec689b822d14(type_949927527edc7373 fd);
 //@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_df3d4ec5c186d3ec contract_8cd3d16e2ff6089e0105(const type_cc68d0aab092ab39& self, int wstatus);
 
 //@ target seastar::process::cout()
@@ -229,6 +240,7 @@ type_df3d4ec5c186d3ec contract_8cd3d16e2ff6089e0105(const type_cc68d0aab092ab39&
 //@ ensures child_stdout_stream_created(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._stdout != nullptr
 type_3088ab25720b884d contract_a75e020d7b5d8770b045(type_bc055ffeb7c1f4ef& self);
 
 //@ target seastar::(anonymous)::pipe_data_sink_impl::buffer_size() const noexcept
@@ -250,6 +262,7 @@ type_1ccd4ff48d738a8a contract_aeb1caa2cc52ca6749da(const type_ad81d8f13b3804fb&
 //@ ensures pipe_fd_closed_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_b2615eecf32643b93cf6(type_91fa00ec0009022d& self);
 
 //@ target seastar::process::cin()
@@ -261,6 +274,7 @@ type_985ccee9f848aaa0 contract_b2615eecf32643b93cf6(type_91fa00ec0009022d& self)
 //@ ensures child_stdin_stream_created(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._stdin != nullptr
 type_203259f2566547e0 contract_c65b190673db35f107d0(type_bc055ffeb7c1f4ef& self);
 
 //@ target seastar::process::kill()
@@ -272,6 +286,7 @@ type_203259f2566547e0 contract_c65b190673db35f107d0(type_bc055ffeb7c1f4ef& self)
 //@ ensures sigkill_sent_to_child(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._pid == &old(self._pid)
 void contract_c9e85ac6ab30892b61b0(type_bc055ffeb7c1f4ef& self);
 
 //@ target seastar::(anonymous)::pipe_data_sink_impl::put(std::span<seastar::temporary_buffer<char>>)
@@ -283,6 +298,7 @@ void contract_c9e85ac6ab30892b61b0(type_bc055ffeb7c1f4ef& self);
 //@ ensures pipe_buffers_written_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_cdc6066f4674d471d346(type_ad81d8f13b3804fb& self, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::process::cerr()
@@ -294,6 +310,7 @@ type_985ccee9f848aaa0 contract_cdc6066f4674d471d346(type_ad81d8f13b3804fb& self,
 //@ ensures child_stderr_stream_created(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._stderr != nullptr
 type_3088ab25720b884d contract_d115c1f22b2750d5dc0c(type_bc055ffeb7c1f4ef& self);
 
 //@ target seastar::process::wait()
@@ -305,6 +322,7 @@ type_3088ab25720b884d contract_d115c1f22b2750d5dc0c(type_bc055ffeb7c1f4ef& self)
 //@ ensures child_exit_status_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._pid != nullptr
 type_23f23e41a1976e68 contract_d5f1ecd5d63d7498b36e(type_bc055ffeb7c1f4ef& self);
 
 //@ target seastar::(anonymous)::pipe_data_sink_impl::do_put(seastar::temporary_buffer<char>)
@@ -316,6 +334,7 @@ type_23f23e41a1976e68 contract_d5f1ecd5d63d7498b36e(type_bc055ffeb7c1f4ef& self)
 //@ ensures pipe_buffer_written_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_dc95d77e7a66f5a76bda(type_ad81d8f13b3804fb& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::(anonymous)::pipe_data_sink_impl::pipe_data_sink_impl(seastar::file_desc &&)
@@ -328,6 +347,7 @@ type_985ccee9f848aaa0 contract_dc95d77e7a66f5a76bda(type_ad81d8f13b3804fb& self,
 //@ throws true
 //@ modifies self
 //@ modifies fd
+//@ ensures self == old(fd)
 void contract_def557def68be19eaaa0(type_ad81d8f13b3804fb& self, type_949927527edc7373 fd);
 
 //@ target seastar::(anonymous)::pipe_data_sink_impl::from_fd(seastar::file_desc &&)
@@ -339,6 +359,7 @@ void contract_def557def68be19eaaa0(type_ad81d8f13b3804fb& self, type_949927527ed
 //@ ensures pipe_impl_created_from_fd(fd, result)
 //@ throws true
 //@ modifies fd
+//@ ensures &result != nullptr
 type_737295d9438cb1ca contract_f00b940d04ae8fc890ce(type_949927527edc7373 fd);
 
 //@ target seastar::(anonymous)::pipe_data_sink_impl::put::(lambda at src/util/process.cc:87:51)::operator()(seastar::temporary_buffer<char> &&) const
@@ -350,5 +371,6 @@ type_737295d9438cb1ca contract_f00b940d04ae8fc890ce(type_949927527edc7373 fd);
 //@ ensures process_async_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies buf
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_fbaa914a1d0ae1223748(const type_ad715ad810a25000& self, type_7e2f108a392dad42 buf);
 }

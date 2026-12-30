@@ -20,6 +20,7 @@ struct type_d50fd9da2b02e7ea;
 //@ ensures prefix_segment_matched_or_npos(self, url, ind, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_5e7eb5376e8cee3290ad(type_d50fd9da2b02e7ea& self, type_ab24cb8636b93760 url, type_1ccd4ff48d738a8a ind, type_300d756dcabd4daf param);
 
 //@ target seastar::httpd::param_matcher::match(const seastar::basic_sstring<char, unsigned int, 15> &, unsigned long, seastar::httpd::parameters &)
@@ -30,6 +31,7 @@ type_1ccd4ff48d738a8a contract_5e7eb5376e8cee3290ad(type_d50fd9da2b02e7ea& self,
 //@ ensures param_segment_matched_or_npos(self, url, ind, param, result)
 //@ throws true
 //@ modifies param
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_796241990d2c47be7254(type_28e86060873681e2& self, type_ab24cb8636b93760 url, type_1ccd4ff48d738a8a ind, type_300d756dcabd4daf param);
 
 //@ target seastar::httpd::find_end_param(const seastar::basic_sstring<char, unsigned int, 15> &, unsigned long, bool)
@@ -40,5 +42,6 @@ type_1ccd4ff48d738a8a contract_796241990d2c47be7254(type_28e86060873681e2& self,
 //@ ensures param_end_offset_bounded(url, ind, entire_path, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_829b054781d886614526(type_ab24cb8636b93760 url, type_1ccd4ff48d738a8a ind, bool entire_path);
 }

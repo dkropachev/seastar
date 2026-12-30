@@ -192,6 +192,7 @@ struct record_9961c906407902bf6f1e;
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_07c9a2a676663514f851(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 
 //@ target seastar::metrics::make_current_bytes(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, seastar::basic_sstring<char, unsigned int, 15>)
@@ -203,6 +204,7 @@ type_8762fc93ba3f786a contract_07c9a2a676663514f851(type_8b7101587057245c name, 
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_07d38b0ccaa10068b877(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 
 //@ target fmt::v11::formatter::format(const seastar::metrics::impl::escaped_string &, type-parameter-0-0 &) const
@@ -213,6 +215,7 @@ type_8762fc93ba3f786a contract_07d38b0ccaa10068b877(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_0ab673ef65e443e46a18(const type_44487a9470899df1& self, type_f5a3a6cb1e65ad9a s, type_ce1f65fed5e4ddd1 ctx);
 
 //@ target seastar::metrics::impl::make_function::(lambda at include/seastar/core/metrics.hh:474:12)::operator()() const
@@ -226,6 +229,7 @@ type_929260ad9b9ea9fe contract_0ab673ef65e443e46a18(const type_44487a9470899df1&
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0ff80cd0f91199a80ec9(const type_d9aff11b1c2d15d2& self);
 
 //@ target seastar::metrics::collector::collector<T>(seastar::noncopyable_function<type-parameter-0-0 ()>)
@@ -239,6 +243,7 @@ type_929260ad9b9ea9fe contract_0ff80cd0f91199a80ec9(const type_d9aff11b1c2d15d2&
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == f
 void contract_13a56334f8253cfadc80(type_bacc88aa5deb3fd6& self, type_b19ab0ffcf2f4335 f);
 
 //@ target seastar::metrics::internal::collector_base::collect()
@@ -248,6 +253,7 @@ void contract_13a56334f8253cfadc80(type_bacc88aa5deb3fd6& self, type_b19ab0ffcf2
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1438ffe6024b9cfb3eee(type_5814b3ed68ab750a& self);
 
 //@ target seastar::metrics::make_histogram(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, type-parameter-0-0 &&)
@@ -259,6 +265,7 @@ void contract_1438ffe6024b9cfb3eee(type_5814b3ed68ab750a& self);
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_19de6eabaf1ee09af73e(type_8b7101587057245c name, type_c9046f7a37ad0ea7 d, type_dc1ed78c45d9add3 val);
 
 //@ target seastar::metrics::impl::escaped_string::escaped_string(const seastar::metrics::impl::escaped_string &)
@@ -269,6 +276,7 @@ type_8762fc93ba3f786a contract_19de6eabaf1ee09af73e(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_1be94de693b8798f0bc4(type_cb9e8fcefe61c53d& self, type_6f7b3a8de32f1e22 arg0);
 
 //@ target seastar::metrics::collector::reset() noexcept
@@ -279,6 +287,7 @@ void contract_1be94de693b8798f0bc4(type_cb9e8fcefe61c53d& self, type_6f7b3a8de32
 //@ ensures metric_definition_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._value == &old(self._value)
 void contract_20eec448574f6a6f0022(type_bacc88aa5deb3fd6& self) noexcept;
 
 //@ target seastar::metrics::make_histogram(seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
@@ -292,6 +301,7 @@ void contract_20eec448574f6a6f0022(type_bacc88aa5deb3fd6& self) noexcept;
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_216e09d30cee872d1ca1(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::impl::escaped_string::escaped_string()
@@ -301,6 +311,7 @@ type_8762fc93ba3f786a contract_216e09d30cee872d1ca1(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_22fd58c8bec325d51b5c(type_cb9e8fcefe61c53d& self);
 
 //@ target seastar::metrics::make_counter(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, type-parameter-0-0 &&)
@@ -312,6 +323,7 @@ void contract_22fd58c8bec325d51b5c(type_cb9e8fcefe61c53d& self);
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_2ac5b370c1ee024605f9(type_8b7101587057245c name, type_c9046f7a37ad0ea7 d, type_dc1ed78c45d9add3 val);
 
 //@ target seastar::metrics::impl::metric_value::metric_value(seastar::metrics::histogram &&, seastar::metrics::impl::data_type)
@@ -334,6 +346,7 @@ void contract_35c44293efdf48f58ded(type_110925a0e0b4a57c& self, type_019d30bb3d6
 //@ ensures metric_registration_consistent(val, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_461cf2d3326965cf contract_370f415843eab9e4df32(type_f6921085750cc129 val, type_1f6d8a95b4cacbe5 dt);
 
 //@ target seastar::metrics::description::str() const
@@ -353,6 +366,7 @@ type_ab24cb8636b93760 contract_395deb369d7d8098803d(const type_3da82e6333ca2f21&
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_3a98882d57a447cc511c(type_2e902b5c7cf94524& self);
 
 //@ target seastar::metrics::impl::metric_value::metric_value()
@@ -376,6 +390,7 @@ void contract_3df9f48be554dc30525c(type_110925a0e0b4a57c& self);
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_3e0a1cf2ec3040fa0a21(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::make_counter(seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
@@ -389,6 +404,7 @@ type_8762fc93ba3f786a contract_3e0a1cf2ec3040fa0a21(type_8b7101587057245c name, 
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_50d611b5ae9bb44d5922(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::internal::make_collected_definition::(lambda at include/seastar/core/metrics.hh:587:14)::operator()() const
@@ -402,6 +418,7 @@ type_8762fc93ba3f786a contract_50d611b5ae9bb44d5922(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_56f99c65ae6e1d1d6176(const type_f7553e19b04869cb& self);
 
 //@ target seastar::metrics::internal::collector_base::reset() noexcept
@@ -411,6 +428,7 @@ type_929260ad9b9ea9fe contract_56f99c65ae6e1d1d6176(const type_f7553e19b04869cb&
 //@ ensures metric_definition_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_574e8b23db2adcbeedd5(type_5814b3ed68ab750a& self) noexcept;
 
 //@ target seastar::metrics::impl::metric_groups_def::metric_groups_def(const seastar::metrics::impl::metric_groups_def &)
@@ -430,6 +448,7 @@ void contract_59c53d0af0cb13d08022(type_2e902b5c7cf94524& self, type_2943dffcbf8
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_5a6599bc493b2bfcb4dd(const type_cb9e8fcefe61c53d& self);
 
 //@ target seastar::metrics::impl::metric_groups_def::add_metric(seastar::basic_sstring<char, unsigned int, 15>, const seastar::metrics::metric_definition &)
@@ -440,6 +459,7 @@ type_ab24cb8636b93760 contract_5a6599bc493b2bfcb4dd(const type_cb9e8fcefe61c53d&
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_aeb5cc6d71fba46f contract_605322b062ee43de4142(type_2e902b5c7cf94524& self, type_5af8d5578e72358b name, type_4f8feedc7b37d681 md);
 
 //@ target seastar::metrics::impl::metric_groups_def::add_group(seastar::basic_sstring<char, unsigned int, 15>, const std::vector<seastar::metrics::metric_definition> &)
@@ -450,6 +470,7 @@ type_aeb5cc6d71fba46f contract_605322b062ee43de4142(type_2e902b5c7cf94524& self,
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_aeb5cc6d71fba46f contract_6341cebcd37f97bc8266(type_2e902b5c7cf94524& self, type_5af8d5578e72358b name, type_5881ae0698fb6c49 l);
 
 //@ target seastar::metrics::impl::escaped_string::escaped_string(seastar::metrics::impl::escaped_string &&)
@@ -461,6 +482,7 @@ type_aeb5cc6d71fba46f contract_6341cebcd37f97bc8266(type_2e902b5c7cf94524& self,
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_6ad0710e0c35bbba79aa(type_cb9e8fcefe61c53d& self, type_f241881727aea1a2 arg0);
 
 //@ target seastar::metrics::label_instance::label_instance(const seastar::basic_sstring<char, unsigned int, 15> &, type-parameter-0-0)
@@ -470,6 +492,7 @@ void contract_6ad0710e0c35bbba79aa(type_cb9e8fcefe61c53d& self, type_f241881727a
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_6fd2695d3f24bc7a28cb(type_e96b3c2407b82818& self, type_ab24cb8636b93760 key, type_e632b7095b0bf32c v);
 
 //@ target seastar::metrics::impl::escaped_string::value() const
@@ -493,6 +516,7 @@ type_ab24cb8636b93760 contract_73f982ce2e12551a7aab(const type_cb9e8fcefe61c53d&
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_76bf9328a601928171fe(type_8b7101587057245c name, type_e6cbbc7b646b4985 type, type_50c8fef85ff75018 c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::label::operator()(type-parameter-0-0) const
@@ -503,6 +527,7 @@ type_8762fc93ba3f786a contract_76bf9328a601928171fe(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_5e8c03a94c7835b8 contract_7a6ff9b85da7875c24ec(const type_6f489a92b102b367& self, type_e632b7095b0bf32c value);
 
 //@ target seastar::metrics::make_gauge(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, type-parameter-0-0 &&)
@@ -514,6 +539,7 @@ type_5e8c03a94c7835b8 contract_7a6ff9b85da7875c24ec(const type_6f489a92b102b367&
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_808a3865e6d779f267ad(type_8b7101587057245c name, type_c9046f7a37ad0ea7 d, type_dc1ed78c45d9add3 val);
 
 //@ target seastar::metrics::impl::metric_value::ui() const
@@ -524,6 +550,7 @@ type_8762fc93ba3f786a contract_808a3865e6d779f267ad(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (0)
 type_433ad827b46c52dd contract_81dc476bb5a3f4e0d91e(const type_110925a0e0b4a57c& self);
 
 //@ target seastar::metrics::make_collector(type-parameter-0-0)
@@ -537,6 +564,7 @@ type_433ad827b46c52dd contract_81dc476bb5a3f4e0d91e(const type_110925a0e0b4a57c&
 //@ ensures metric_registration_consistent(f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_3773433d3d8bf911 contract_88645231006b56e96a7d(type_f67ab10ad4e4c531 f);
 
 //@ target seastar::metrics::impl::metric_groups_def::add_group(seastar::basic_sstring<char, unsigned int, 15>, const std::initializer_list<seastar::metrics::metric_definition> &)
@@ -547,6 +575,7 @@ type_3773433d3d8bf911 contract_88645231006b56e96a7d(type_f67ab10ad4e4c531 f);
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_aeb5cc6d71fba46f contract_89a0d25f1f35b3bad44b(type_2e902b5c7cf94524& self, type_5af8d5578e72358b name, type_cabba7242930e41a l);
 
 //@ target seastar::metrics::make_summary(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, type-parameter-0-0 &&)
@@ -558,6 +587,7 @@ type_aeb5cc6d71fba46f contract_89a0d25f1f35b3bad44b(type_2e902b5c7cf94524& self,
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_89acb6029886a6be43b0(type_8b7101587057245c name, type_c9046f7a37ad0ea7 d, type_dc1ed78c45d9add3 val);
 
 //@ target seastar::metrics::impl::metric_value::metric_value(const seastar::metrics::histogram &, seastar::metrics::impl::data_type)
@@ -579,6 +609,7 @@ void contract_92ec15715c5482149602(type_110925a0e0b4a57c& self, type_59014d7219a
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_988d4d6c36663fdce59a(type_2e902b5c7cf94524& self, type_c7d4c25f6ec3099d arg0);
 
 //@ target seastar::metrics::impl::metric_value::i() const
@@ -589,6 +620,7 @@ void contract_988d4d6c36663fdce59a(type_2e902b5c7cf94524& self, type_c7d4c25f6ec
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (0)
 type_f4434026a8fc5bca contract_9b39380821ed2e2d9fb5(const type_110925a0e0b4a57c& self);
 
 //@ target seastar::metrics::impl::metric_value::operator+(const seastar::metrics::impl::metric_value &)
@@ -599,6 +631,7 @@ type_f4434026a8fc5bca contract_9b39380821ed2e2d9fb5(const type_110925a0e0b4a57c&
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_df13cb5fc0ae7b7b contract_9d0bdcf4542a8a4075ee(type_110925a0e0b4a57c& self, type_71d5fdc6f6edd374 c);
 
 //@ target seastar::metrics::impl::metric_value::is_empty() const noexcept
@@ -610,6 +643,7 @@ type_df13cb5fc0ae7b7b contract_9d0bdcf4542a8a4075ee(type_110925a0e0b4a57c& self,
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._type != nullptr
 bool contract_b6de6aeb48e6edc3e301(const type_110925a0e0b4a57c& self) noexcept;
 
 //@ target seastar::metrics::label::label(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -619,6 +653,7 @@ bool contract_b6de6aeb48e6edc3e301(const type_110925a0e0b4a57c& self) noexcept;
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == key
 void contract_b8b4e9b67ba43b44025d(type_6f489a92b102b367& self, type_ab24cb8636b93760 key);
 
 //@ target seastar::metrics::impl::metric_value::get_histogram() const
@@ -629,6 +664,7 @@ void contract_b8b4e9b67ba43b44025d(type_6f489a92b102b367& self, type_ab24cb8636b
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_59014d7219a41298 contract_b8dfcc716f007491bba2(const type_110925a0e0b4a57c& self);
 
 //@ target seastar::metrics::impl::metric_value::d() const
@@ -639,6 +675,7 @@ type_59014d7219a41298 contract_b8dfcc716f007491bba2(const type_110925a0e0b4a57c&
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 double contract_b9d9577dbb19634b9638(const type_110925a0e0b4a57c& self);
 
 //@ target seastar::metrics::make_summary(seastar::basic_sstring<char, unsigned int, 15>, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
@@ -652,6 +689,7 @@ double contract_b9d9577dbb19634b9638(const type_110925a0e0b4a57c& self);
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_bc11f0d2dbe9552264af(type_8b7101587057245c name, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::label_instance::key() const
@@ -662,6 +700,7 @@ type_8762fc93ba3f786a contract_bc11f0d2dbe9552264af(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._key)
 type_e05f8e3dd7ab6327 contract_bc44e4238321612d3a38(const type_e96b3c2407b82818& self);
 
 //@ target seastar::metrics::impl::metric_groups_def::~metric_groups_def()
@@ -672,6 +711,7 @@ type_e05f8e3dd7ab6327 contract_bc44e4238321612d3a38(const type_e96b3c2407b82818&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c4b9d5c40d46deae216b(type_2e902b5c7cf94524& self);
 
 //@ target seastar::metrics::impl::make_function(type-parameter-0-0, seastar::metrics::impl::data_type)
@@ -683,6 +723,7 @@ void contract_c4b9d5c40d46deae216b(type_2e902b5c7cf94524& self);
 //@ ensures metric_registration_consistent(val, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_461cf2d3326965cf contract_c7829b21607a41e8fcb9(type_e632b7095b0bf32c val, type_1f6d8a95b4cacbe5 dt);
 
 //@ target seastar::metrics::make_histogram(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, type-parameter-0-0 &&)
@@ -694,6 +735,7 @@ type_461cf2d3326965cf contract_c7829b21607a41e8fcb9(type_e632b7095b0bf32c val, t
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_cbd1b896efb270ebf862(type_8b7101587057245c name, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_dc1ed78c45d9add3 val);
 
 //@ target seastar::metrics::internal::collector_base::~collector_base()
@@ -704,6 +746,7 @@ type_8762fc93ba3f786a contract_cbd1b896efb270ebf862(type_8b7101587057245c name, 
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_d07562576212745ce779(type_5814b3ed68ab750a& self);
 
 //@ target seastar::metrics::impl::escaped_string::operator=(seastar::metrics::impl::escaped_string &&)
@@ -715,6 +758,7 @@ void contract_d07562576212745ce779(type_5814b3ed68ab750a& self);
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_7817b9c54bc114bd contract_d1d9617655f9ddf33666(type_cb9e8fcefe61c53d& self, type_f241881727aea1a2 arg0);
 
 //@ target seastar::metrics::make_counter(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, type-parameter-0-0 &&)
@@ -726,6 +770,7 @@ type_7817b9c54bc114bd contract_d1d9617655f9ddf33666(type_cb9e8fcefe61c53d& self,
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_d2360a00b4b5dbff97cc(type_8b7101587057245c name, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_dc1ed78c45d9add3 val);
 
 //@ target seastar::metrics::impl::make_function::(lambda at include/seastar/core/metrics.hh:467:12)::operator()() const
@@ -739,6 +784,7 @@ type_8762fc93ba3f786a contract_d2360a00b4b5dbff97cc(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d243bb1f100638646661(const type_6ab528c38c2f5297& self);
 
 //@ target seastar::metrics::make_gauge(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
@@ -750,6 +796,7 @@ type_929260ad9b9ea9fe contract_d243bb1f100638646661(const type_6ab528c38c2f5297&
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_d4de9904f0921cf208ff(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::make_counter(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
@@ -761,6 +808,7 @@ type_8762fc93ba3f786a contract_d4de9904f0921cf208ff(type_8b7101587057245c name, 
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_d6cc6fd22bed0f82de90(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::impl::metric_value::metric_value(double, seastar::metrics::impl::data_type)
@@ -781,6 +829,7 @@ void contract_d745a6a60b91d7670ae8(type_110925a0e0b4a57c& self, double d, type_1
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_d7efe19b78b189d9da32(const type_cb9e8fcefe61c53d& self, type_6f7b3a8de32f1e22 o);
 
 //@ target seastar::metrics::make_histogram(seastar::basic_sstring<char, unsigned int, 15>, type-parameter-0-0 &&, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
@@ -792,6 +841,7 @@ bool contract_d7efe19b78b189d9da32(const type_cb9e8fcefe61c53d& self, type_6f7b3
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_dfd36efe4a81b9b051f1(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::internal::make_collected_definition(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::metric_type, const seastar::lw_shared_ptr<seastar::metrics::collector<type-parameter-0-0>> &, type-parameter-0-1, seastar::metrics::description, std::vector<seastar::metrics::label_instance>)
@@ -805,6 +855,7 @@ type_8762fc93ba3f786a contract_dfd36efe4a81b9b051f1(type_8b7101587057245c name, 
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_e102686fbe4b949ffd45(type_8b7101587057245c name, type_e6cbbc7b646b4985 type, type_e4f42c6e47ebf70b c, type_54be5f95d16052f1 proj, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels);
 
 //@ target seastar::metrics::impl::metric_value::type() const
@@ -827,6 +878,7 @@ type_1f6d8a95b4cacbe5 contract_e4ab3e2abb732fc5b29c(const type_110925a0e0b4a57c&
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_e531eecdcfd6c48cbd04(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 
 //@ target seastar::metrics::impl::escaped_string::operator=(const seastar::metrics::impl::escaped_string &)
@@ -837,6 +889,7 @@ type_8762fc93ba3f786a contract_e531eecdcfd6c48cbd04(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_7817b9c54bc114bd contract_ed5637abed011cb481c6(type_cb9e8fcefe61c53d& self, type_6f7b3a8de32f1e22 arg0);
 
 //@ target seastar::metrics::label::name() const
@@ -858,6 +911,7 @@ type_ab24cb8636b93760 contract_f40ffd52abe378ced52f(const type_6f489a92b102b367&
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_f73a29509c1f60544494(type_8b7101587057245c name, type_dc1ed78c45d9add3 val, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_576bc9818afb3818 arg4);
 
 //@ target seastar::metrics::impl::escaped_string::operator<=>(const seastar::metrics::impl::escaped_string &) const
@@ -868,6 +922,7 @@ type_8762fc93ba3f786a contract_f73a29509c1f60544494(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_9f243ca193e2638f contract_f7ffddd8c196507cdc86(const type_cb9e8fcefe61c53d& self, type_6f7b3a8de32f1e22 o);
 
 //@ target seastar::metrics::make_gauge(seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::description, std::vector<seastar::metrics::label_instance>, type-parameter-0-0 &&)
@@ -879,6 +934,7 @@ type_9f243ca193e2638f contract_f7ffddd8c196507cdc86(const type_cb9e8fcefe61c53d&
 //@ ensures metric_registration_consistent(name, result)
 //@ throws true
 //@ modifies val
+//@ ensures &result != nullptr
 type_8762fc93ba3f786a contract_f9a695ead4470e181caa(type_8b7101587057245c name, type_c9046f7a37ad0ea7 d, type_9d4c5122af42a40f labels, type_dc1ed78c45d9add3 val);
 
 //@ target seastar::metrics::description::description(seastar::basic_sstring<char, unsigned int, 15>)
@@ -888,6 +944,7 @@ type_8762fc93ba3f786a contract_f9a695ead4470e181caa(type_8b7101587057245c name, 
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == s
 void contract_face949414b86ca96dce(type_3da82e6333ca2f21& self, type_4f168b953a30da5c s);
 
 //@ target seastar::metrics::collector::collect()
@@ -898,6 +955,7 @@ void contract_face949414b86ca96dce(type_3da82e6333ca2f21& self, type_4f168b953a3
 //@ ensures metric_definition_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._value == &old(self._value)
 void contract_fbf6b154a1d904485548(type_bacc88aa5deb3fd6& self);
 
 //@ target seastar::metrics::label_instance::value() const
@@ -908,5 +966,6 @@ void contract_fbf6b154a1d904485548(type_bacc88aa5deb3fd6& self);
 //@ ensures metric_definition_valid(self) && metric_registration_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._value)
 type_e05f8e3dd7ab6327 contract_fed8c9aa47bfafc6f429(const type_e96b3c2407b82818& self);
 }

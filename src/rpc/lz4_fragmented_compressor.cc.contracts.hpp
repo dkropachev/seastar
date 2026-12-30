@@ -82,6 +82,7 @@ type_387c7058f6e8c669 contract_367041d4334562a76686(const type_8c186a3cb10a352f&
 //@ ensures lz4_decode_stream_freed(stream)
 //@ throws false
 //@ modifies stream
+//@ ensures self == old(self)
 void contract_3f55040d5a18f6b38e8a(const type_b28951777fc6dfdc& self, type_16410c3ceccf1995 stream) noexcept;
 
 //@ target seastar::rpc::lz4_fragmented_compressor::name() const
@@ -92,6 +93,7 @@ void contract_3f55040d5a18f6b38e8a(const type_b28951777fc6dfdc& self, type_16410
 //@ ensures is_lz4_fragmented_name(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4f168b953a30da5c contract_6a828d27ef5485c07820(const type_ab229ac722883c27& self);
 
 //@ target seastar::rpc::lz4_fragmented_compressor::compress(unsigned long, seastar::rpc::snd_buf)
@@ -126,6 +128,7 @@ void contract_8a8393fcb927fb496d6a(const type_0cb74e6cb7cd6552& self, type_1ccd4
 //@ ensures is_lz4_fragmented_feature(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_a2a73056be52ee7bf654(const type_37120b52da6f33b0& self);
 
 //@ target seastar::rpc::(anonymous)::compression_stream_deleter::operator()(LZ4_stream_u *) const noexcept
@@ -137,6 +140,7 @@ type_ab24cb8636b93760 contract_a2a73056be52ee7bf654(const type_37120b52da6f33b0&
 //@ ensures lz4_stream_freed(stream)
 //@ throws false
 //@ modifies stream
+//@ ensures self == old(self)
 void contract_be84b7d3525fcf105051(const type_e39f2da5f8d3922d& self, type_7d5d82e6980d0721 stream) noexcept;
 
 //@ target seastar::rpc::lz4_fragmented_compressor::decompress::(lambda at src/rpc/lz4_fragmented_compressor.cc:233:21)::operator()(char *, unsigned long) const

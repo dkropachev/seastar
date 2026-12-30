@@ -31,6 +31,7 @@ struct record_e4eabfa93c84e6a8e91c;
 //@ ensures jsonable_serialized(obj, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (obj.to_json())
 type_4f168b953a30da5c contract_017d9253661da6ea1807(type_ef144b6552b9b5f7 obj);
 
 //@ target seastar::json::string_view_to_json(const std::basic_string_view<char> &)
@@ -41,6 +42,7 @@ type_4f168b953a30da5c contract_017d9253661da6ea1807(type_ef144b6552b9b5f7 obj);
 //@ ensures rfc8259_escaped_quoted_string(str, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_0556aeba7acd6d77016b(type_cbdd9d6f02dfac6b str);
 
 //@ target seastar::json::formatter::to_json(float)
@@ -52,6 +54,7 @@ type_4f168b953a30da5c contract_0556aeba7acd6d77016b(type_cbdd9d6f02dfac6b str);
 //@ ensures is_finite_float(f) && json_number_formatted_float(f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_093ed1f72965c038f4fe(float f);
 
 //@ target seastar::json::formatter::to_json(long)
@@ -62,6 +65,7 @@ type_4f168b953a30da5c contract_093ed1f72965c038f4fe(float f);
 //@ ensures json_integer_formatted(n, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_31325b19bda487d4e23b(long n);
 
 //@ target seastar::json::formatter::to_json(unsigned long)
@@ -72,6 +76,7 @@ type_4f168b953a30da5c contract_31325b19bda487d4e23b(long n);
 //@ ensures json_integer_formatted(l, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_3c3ebe381ebede622546(unsigned long l);
 
 //@ target seastar::json::formatter::to_json(bool)
@@ -82,6 +87,7 @@ type_4f168b953a30da5c contract_3c3ebe381ebede622546(unsigned long l);
 //@ ensures json_bool_literal(b, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_3c4faf15d898cde6b341(bool b);
 
 //@ target seastar::json::formatter::to_json(std::basic_string_view<char>)
@@ -92,6 +98,7 @@ type_4f168b953a30da5c contract_3c4faf15d898cde6b341(bool b);
 //@ ensures rfc8259_escaped_quoted_string(str, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_3da232e2ef0e4dc4556a(type_944a8c1d9b091ec2 str);
 
 //@ target seastar::json::formatter::to_json(const char *)
@@ -103,6 +110,7 @@ type_4f168b953a30da5c contract_3da232e2ef0e4dc4556a(type_944a8c1d9b091ec2 str);
 //@ ensures rfc8259_escaped_quoted_cstr(str, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_57452bc729312a763a27(type_387c7058f6e8c669 str);
 
 //@ target seastar::json::formatter::to_json(const tm &)
@@ -114,6 +122,7 @@ type_4f168b953a30da5c contract_57452bc729312a763a27(type_387c7058f6e8c669 str);
 //@ ensures rfc3339_quoted_timestamp(d, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_57c806df2a1521178732(type_84e64ce9c9a8bc75 d);
 
 //@ target seastar::json::formatter::begin(seastar::json::formatter::state)
@@ -124,6 +133,7 @@ type_4f168b953a30da5c contract_57c806df2a1521178732(type_84e64ce9c9a8bc75 d);
 //@ ensures json_container_open_token(s, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_89c7e1ca63b432ccf1f6(type_4ba69735ca53765e s);
 
 //@ target seastar::json::is_control_char(char)
@@ -144,6 +154,7 @@ bool contract_97f63d42e9fcf3e65e07(char c);
 //@ ensures is_finite_double(d) && json_number_formatted_double(d, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_a2f84964b3a08e0b8747(double d);
 
 //@ target seastar::json::formatter::to_json(const char *, unsigned long)
@@ -155,6 +166,7 @@ type_4f168b953a30da5c contract_a2f84964b3a08e0b8747(double d);
 //@ ensures rfc8259_escaped_quoted_slice(str, len, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_b1df7439709bb002ccbc(type_387c7058f6e8c669 str, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::json::needs_escaping::(lambda at src/json/formatter.cc:60:48)::operator()(char) const
@@ -184,6 +196,7 @@ bool contract_e5518a3a914c54dde1b7(type_cbdd9d6f02dfac6b str);
 //@ ensures json_container_close_token(s, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_e8cccbadb12ed31742ca(type_4ba69735ca53765e s);
 
 //@ target seastar::json::formatter::to_json(int)
@@ -194,6 +207,7 @@ type_4f168b953a30da5c contract_e8cccbadb12ed31742ca(type_4ba69735ca53765e s);
 //@ ensures json_integer_formatted(n, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_eee42b7cccbc18b832db(int n);
 
 //@ target seastar::json::formatter::to_json(unsigned int)
@@ -204,5 +218,6 @@ type_4f168b953a30da5c contract_eee42b7cccbc18b832db(int n);
 //@ ensures json_integer_formatted(n, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_ffd97341d279d72583ce(unsigned int n);
 }

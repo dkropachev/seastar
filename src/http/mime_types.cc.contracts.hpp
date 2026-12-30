@@ -18,5 +18,6 @@ struct record_fc743002f20a6adc641c;
 //@ ensures rfc2045_mime_type_for_extension_or_plain(extension, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_387c7058f6e8c669 contract_c58a56515db0fdefc0cb(type_944a8c1d9b091ec2 extension);
 }

@@ -143,6 +143,7 @@ struct record_a899cf625c8581c5b9cc;
 //@ ensures ws_server_read_continuation(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._read_buf.close())
 type_985ccee9f848aaa0 contract_0490b2f78705e2b951a7(const type_d7a2bbade2927749& self);
 
 //@ target seastar::experimental::websocket::server_connection::process()
@@ -158,6 +159,7 @@ type_985ccee9f848aaa0 contract_0490b2f78705e2b951a7(const type_d7a2bbade2927749&
 //@ ensures ws_server_session_joined(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1a87b6640e3616e706fb(type_dfa6a246da3eb2da& self);
 
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:61:35)::operator()::(lambda at src/websocket/server.cc:63:41)::operator()::(lambda at src/websocket/server.cc:64:44)::operator()() const
@@ -168,6 +170,7 @@ type_985ccee9f848aaa0 contract_1a87b6640e3616e706fb(type_dfa6a246da3eb2da& self)
 //@ ensures ws_shutdown_or_gate_error_logged(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_279bf0b0834f46fb842a(const type_182fdac01b0a5d5e& self);
 
 //@ target seastar::experimental::websocket::server::listen(seastar::socket_address, seastar::listen_options)
@@ -179,6 +182,7 @@ void contract_279bf0b0834f46fb842a(const type_182fdac01b0a5d5e& self);
 //@ ensures ws_listener_added_and_accepting(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._listeners == &old(self._listeners)
 void contract_3891c858abfab9532387(type_ca6cf4cb38bce79f& self, type_040e9493f6a119df addr, type_47127684de92f803 lo);
 
 //@ target seastar::experimental::websocket::server_connection::read_loop::(lambda at src/websocket/server.cc:160:45)::operator()::(lambda at src/websocket/server.cc:162:56)::operator()(std::__exception_ptr::exception_ptr)
@@ -189,6 +193,7 @@ void contract_3891c858abfab9532387(type_ca6cf4cb38bce79f& self, type_040e9493f6a
 //@ ensures ws_server_read_continuation(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._read_buf != nullptr
 type_359703216daf0222 contract_3d0b468c0c51e8819b0b(type_b1bb34fa6698c0c3& self, type_57beb24ed10e6c79 e);
 
 //@ target seastar::experimental::websocket::server_connection::~server_connection() noexcept
@@ -199,6 +204,7 @@ type_359703216daf0222 contract_3d0b468c0c51e8819b0b(type_b1bb34fa6698c0c3& self,
 //@ ensures server_connection_unlinked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._server == &old(self._server)
 void contract_5369eaf9c3e2135d8357(type_dfa6a246da3eb2da& self) noexcept;
 
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:69:30)::operator()(const std::system_error &) const
@@ -209,6 +215,7 @@ void contract_5369eaf9c3e2135d8357(type_dfa6a246da3eb2da& self) noexcept;
 //@ ensures ws_accept_system_error_handled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_a2a682365244dc6c contract_60e20c8f5ec9fe1f92f7(const type_942fc20d6f5de694& self, type_503d3ac50bcb6ad0 e);
 
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:61:35)::operator()::(lambda at src/websocket/server.cc:67:34)::operator()(const seastar::gate_closed_exception &) const
@@ -240,6 +247,7 @@ bool contract_70b8e822b240a2db9090(type_ca6cf4cb38bce79f& self, type_ddaeb940570
 //@ throws true
 //@ modifies self
 //@ modifies listener
+//@ ensures &result != nullptr && &self._task_gate != nullptr
 type_75930306cb672319 contract_75aef485b83c65eecd29(type_ca6cf4cb38bce79f& self, type_1a931f2b050f341c listener);
 
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:76:25)::operator()(std::__exception_ptr::exception_ptr) const
@@ -250,6 +258,7 @@ type_75930306cb672319 contract_75aef485b83c65eecd29(type_ca6cf4cb38bce79f& self,
 //@ ensures ws_accept_exception_logged_and_stopped(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_a2a682365244dc6c contract_7bd8da9069165bb8b400(const type_d9d2f5075338daa9& self, type_57beb24ed10e6c79 ex);
 
 //@ target seastar::experimental::websocket::server_connection::read_loop::(lambda at src/websocket/server.cc:160:45)::operator()::(lambda at src/websocket/server.cc:167:22)::operator()() const
@@ -260,6 +269,7 @@ type_a2a682365244dc6c contract_7bd8da9069165bb8b400(const type_d9d2f5075338daa9&
 //@ ensures ws_server_done_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._done)
 bool contract_7e1d1d8e300a1120e83c(const type_d77e540c4be39918& self);
 
 //@ target seastar::experimental::websocket::server::stop::(lambda at src/websocket/server.cc:91:39)::operator()() const
@@ -270,6 +280,7 @@ bool contract_7e1d1d8e300a1120e83c(const type_d77e540c4be39918& self);
 //@ ensures ws_stop_connection_drain(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._connections != nullptr
 type_985ccee9f848aaa0 contract_822d14df6ca038494fb8(const type_4f4d5818de2988ea& self);
 
 //@ target seastar::experimental::websocket::server_connection::read_loop::(lambda at src/websocket/server.cc:160:45)::operator()::(lambda at src/websocket/server.cc:162:56)::operator()::(lambda at src/websocket/server.cc:163:47)::operator()()
@@ -280,6 +291,7 @@ type_985ccee9f848aaa0 contract_822d14df6ca038494fb8(const type_4f4d5818de2988ea&
 //@ ensures ws_server_read_continuation(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_84763a7e7c9f81241209(type_7d91cd8fa04d72dc& self);
 
 //@ target seastar::experimental::websocket::server::stop::(lambda at src/websocket/server.cc:91:39)::operator()::(lambda at src/websocket/server.cc:92:48)::operator()(seastar::experimental::websocket::server_connection &) const
@@ -290,6 +302,7 @@ type_06ac888f7d20997f contract_84763a7e7c9f81241209(type_7d91cd8fa04d72dc& self)
 //@ ensures ws_stop_connection_drain(self, result)
 //@ throws true
 //@ modifies conn
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_9a68d90ed97ceaa11046(const type_2a6ef6a360615bd7& self, type_740b7f0420f967f9 conn);
 
 //@ target seastar::experimental::websocket::server::stop::(lambda at src/websocket/server.cc:91:39)::operator()::(lambda at src/websocket/server.cc:92:48)::operator()::(lambda at src/websocket/server.cc:93:54)::operator()(type-parameter-0-0) const
@@ -300,6 +313,7 @@ type_06ac888f7d20997f contract_9a68d90ed97ceaa11046(const type_2a6ef6a360615bd7&
 //@ ensures ws_shutdown_or_gate_error_handled(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_9ad2b7e8a455201e7aab(const type_e9ac3e2d319adda6& self, type_929260ad9b9ea9fe ignored);
 
 //@ target seastar::experimental::websocket::server::accept::(lambda at src/websocket/server.cc:57:30)::operator()(const seastar::gate_closed_exception &) const
@@ -324,6 +338,7 @@ void contract_a7393e907e3cb81f2f57(const type_9a72c5e4d5637da3& self, type_931c1
 //@ ensures ws_server_101_handshake_exchanged(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._http_parser != nullptr
 type_985ccee9f848aaa0 contract_ae94282f0df3f0794d71(type_dfa6a246da3eb2da& self);
 
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:61:35)::operator()::(lambda at src/websocket/server.cc:63:41)::operator()()
@@ -334,6 +349,7 @@ type_985ccee9f848aaa0 contract_ae94282f0df3f0794d71(type_dfa6a246da3eb2da& self)
 //@ ensures ws_server_connection_processed(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_b23f6d798b2c28a241ed(type_b07d87bdc4a90e11& self);
 
 //@ target seastar::experimental::websocket::server_connection::read_loop::(lambda at src/websocket/server.cc:160:45)::operator()::(lambda at src/websocket/server.cc:167:46)::operator()() const
@@ -344,6 +360,7 @@ type_06ac888f7d20997f contract_b23f6d798b2c28a241ed(type_b07d87bdc4a90e11& self)
 //@ ensures ws_server_read_continuation(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._done)
 type_985ccee9f848aaa0 contract_b9113655c6cc2257a94d(const type_4591e90788cfe27b& self);
 
 //@ target seastar::experimental::websocket::server_connection::process::(lambda at src/websocket/server.cc:107:93)::operator()(const std::__exception_ptr::exception_ptr &) const
@@ -354,6 +371,7 @@ type_985ccee9f848aaa0 contract_b9113655c6cc2257a94d(const type_4591e90788cfe27b&
 //@ ensures ws_shutdown_or_gate_error_logged(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_be02e6e076d7120727eb(const type_468fd8cb55ff99eb& self, type_d685256372b2927f e);
 
 //@ target seastar::experimental::websocket::server::accept_one::(lambda at src/websocket/server.cc:61:35)::operator()(seastar::accept_result) const
@@ -364,6 +382,7 @@ void contract_be02e6e076d7120727eb(const type_468fd8cb55ff99eb& self, type_d6852
 //@ ensures ws_accepted_connection_spawned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._task_gate != nullptr
 type_a2a682365244dc6c contract_d1ac579e4871736dda8a(const type_82ffdf04fa897886& self, type_cf005c2573ba07da ar);
 
 //@ target seastar::experimental::websocket::server_connection::on_new_connection()
@@ -374,6 +393,7 @@ type_a2a682365244dc6c contract_d1ac579e4871736dda8a(const type_82ffdf04fa897886&
 //@ ensures server_connection_linked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._server == &old(self._server)
 void contract_d7c320b2088491df5940(type_dfa6a246da3eb2da& self);
 
 //@ target seastar::experimental::websocket::server_connection::read_loop::(lambda at src/websocket/server.cc:160:45)::operator()() const
@@ -384,6 +404,7 @@ void contract_d7c320b2088491df5940(type_dfa6a246da3eb2da& self);
 //@ ensures ws_server_read_continuation(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._input != nullptr
 type_985ccee9f848aaa0 contract_d8826c8c2f336845ddb5(const type_2ad98e620afd035b& self);
 
 //@ target seastar::experimental::websocket::server::stop()
@@ -394,6 +415,7 @@ type_985ccee9f848aaa0 contract_d8826c8c2f336845ddb5(const type_2ad98e620afd035b&
 //@ ensures ws_server_stopped_and_drained(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._listeners != nullptr
 type_985ccee9f848aaa0 contract_db3de94bbf0f2ce6e2ec(type_ca6cf4cb38bce79f& self);
 
 //@ target seastar::experimental::websocket::server::register_handler(const std::basic_string<char> &, std::function<seastar::future<> (seastar::input_stream<char> &, seastar::output_stream<char> &)>)
@@ -405,6 +427,7 @@ type_985ccee9f848aaa0 contract_db3de94bbf0f2ce6e2ec(type_ca6cf4cb38bce79f& self)
 //@ ensures subprotocol_handler_registered(self, name)
 //@ throws true
 //@ modifies self
+//@ ensures &self._handlers == &old(self._handlers)
 void contract_e188a430a2b0fb8af8aa(type_ca6cf4cb38bce79f& self, type_ddaeb94057014449 name, type_f591d81230cca76e handler);
 
 //@ target seastar::experimental::websocket::server::accept::(lambda at src/websocket/server.cc:53:37)::operator()::(lambda at src/websocket/server.cc:54:23)::operator()() const
@@ -415,6 +438,7 @@ void contract_e188a430a2b0fb8af8aa(type_ca6cf4cb38bce79f& self, type_ddaeb940570
 //@ ensures ws_accept_one_invoked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_75930306cb672319 contract_e2edead67cf978a8f83e(const type_591f022b238ee40f& self);
 
 //@ target seastar::experimental::websocket::server::listen(seastar::socket_address)
@@ -426,6 +450,7 @@ type_75930306cb672319 contract_e2edead67cf978a8f83e(const type_591f022b238ee40f&
 //@ ensures ws_listener_added_and_accepting(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e89e63b9bdf1768469a6(type_ca6cf4cb38bce79f& self, type_040e9493f6a119df addr);
 
 //@ target seastar::experimental::websocket::server_connection::read_loop()
@@ -441,6 +466,7 @@ void contract_e89e63b9bdf1768469a6(type_ca6cf4cb38bce79f& self, type_040e9493f6a
 //@ ensures ws_server_read_loop_finished(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._input != nullptr
 type_985ccee9f848aaa0 contract_efdf4dbd1ea94e714ea8(type_dfa6a246da3eb2da& self);
 
 //@ target seastar::experimental::websocket::server::accept::(lambda at src/websocket/server.cc:53:37)::operator()() const
@@ -451,6 +477,7 @@ type_985ccee9f848aaa0 contract_efdf4dbd1ea94e714ea8(type_dfa6a246da3eb2da& self)
 //@ ensures ws_accept_repeat_loop_gated(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_f52a3372649a44779ec9(const type_4fd69b00b36ec15a& self);
 
 //@ target seastar::experimental::websocket::server::accept(seastar::server_socket &)
@@ -462,5 +489,6 @@ type_985ccee9f848aaa0 contract_f52a3372649a44779ec9(const type_4fd69b00b36ec15a&
 //@ throws true
 //@ modifies self
 //@ modifies listener
+//@ ensures &self._task_gate == &old(self._task_gate)
 void contract_f7749b000253c2671e9e(type_ca6cf4cb38bce79f& self, type_1a931f2b050f341c listener);
 }

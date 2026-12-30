@@ -31,6 +31,7 @@ struct record_ad8f19f39f2270a4a346;
 //@ ensures coroutine_scheduled_for_yield(h)
 //@ throws false
 //@ modifies h
+//@ ensures &self == &old(self)
 void contract_01b5a9c89c7f60826f2e(type_e5f652ceb08b956c& self, type_316ad1ecfa884f63 h, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::internal::maybe_yield_awaiter::await_resume()
@@ -63,5 +64,6 @@ bool contract_93d024098dfe5174487b(const type_e5f652ceb08b956c& self);
 //@ ensures yield_awaiter_created(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cbedcb9971504dae contract_f7a9a2015c9bdf003dfb(type_55032c3633db31b7& self);
 }

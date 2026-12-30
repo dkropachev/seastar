@@ -81,6 +81,7 @@ type_610b44a3e8daf23a contract_1e22f9363e6dfdfacbee(type_27dd6746ae3e9a76& self,
 //@ ensures is_lz4_name(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4f168b953a30da5c contract_55d0a285e638619bc554(const type_27dd6746ae3e9a76& self);
 
 //@ target seastar::rpc::reusable_buffer::prepare(const std::variant<std::vector<seastar::temporary_buffer<char>>, seastar::temporary_buffer<char>> &, unsigned long)
@@ -122,6 +123,7 @@ type_b4ab0996991c62f9 contract_652b0a945072605a5e39(type_27dd6746ae3e9a76& self,
 //@ ensures is_lz4_feature(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_86bfc1e496b2f17f3303(const type_360db336dcb46392& self);
 
 //@ target seastar::rpc::reusable_buffer::with_reserved(unsigned long, type-parameter-0-1 &&)

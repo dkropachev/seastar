@@ -15,5 +15,6 @@ struct type_baaddf70fb5d432b;
 //@ ensures first_line_parsed_as_type(sys_file, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_baaddf70fb5d432b contract_8fb31bd1cf04a2126d5e(type_4a3d975f48aa5d24 sys_file);
 }

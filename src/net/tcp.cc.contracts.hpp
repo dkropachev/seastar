@@ -44,6 +44,7 @@ struct type_f763e029319a9628;
 //@ ensures tcp_tcb_state_consistent(result)
 //@ throws true
 //@ modifies tcpv4
+//@ ensures &result != nullptr
 type_4ebfa24c2f2766ce contract_305c4d94a81cc163ddc9(type_d2dffead283493e8 tcpv4, type_44c2cb405a38bf24 port, type_47127684de92f803 opts);
 
 //@ target seastar::net::ipv4_tcp::ipv4_tcp(seastar::net::ipv4 &)
@@ -55,6 +56,7 @@ type_4ebfa24c2f2766ce contract_305c4d94a81cc163ddc9(type_d2dffead283493e8 tcpv4,
 //@ throws true
 //@ modifies self
 //@ modifies inet
+//@ ensures self == inet
 void contract_3b8e8f2340b5e8399471(type_a1b374bd3a1984cd& self, type_0ed46903abab24f4 inet);
 
 //@ target seastar::net::ipv4_tcp::received(seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)
@@ -66,6 +68,7 @@ void contract_3b8e8f2340b5e8399471(type_a1b374bd3a1984cd& self, type_0ed46903aba
 //@ ensures tcp_tcb_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._tcp == &old(self._tcp)
 void contract_596c7a7a73f8f4e94b36(type_a1b374bd3a1984cd& self, type_7426afc489d0eef9 p, type_7779c3ff5f793192 from, type_7779c3ff5f793192 to);
 
 //@ target seastar::net::tcp_option::get_size(bool, bool)
@@ -77,6 +80,7 @@ void contract_596c7a7a73f8f4e94b36(type_a1b374bd3a1984cd& self, type_7426afc489d
 //@ ensures tcp_option_wire_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_0750fddd0372e139 contract_5d0ade8dec8352485a26(type_54666bc7e7ed9fd8& self, bool syn_on, bool ack_on);
 
 //@ target seastar::net::tcp_option::parse(unsigned char *, unsigned char *)
@@ -90,6 +94,7 @@ type_0750fddd0372e139 contract_5d0ade8dec8352485a26(type_54666bc7e7ed9fd8& self,
 //@ modifies self
 //@ modifies beg1
 //@ modifies end1
+//@ ensures self._local_win_scale == 7
 void contract_85c830dd5e660214b5c1(type_54666bc7e7ed9fd8& self, type_2b22690f32c289ca beg1, type_2b22690f32c289ca end1);
 
 //@ target seastar::net::ipv4_tcp::~ipv4_tcp() noexcept
@@ -101,6 +106,7 @@ void contract_85c830dd5e660214b5c1(type_54666bc7e7ed9fd8& self, type_2b22690f32c
 //@ ensures tcp_tcb_resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_be1efe8c0153b6b783a0(type_a1b374bd3a1984cd& self) noexcept;
 
 //@ target seastar::net::ipv4_tcp::forward(seastar::net::forward_hash &, seastar::net::packet &, unsigned long)
@@ -114,6 +120,7 @@ void contract_be1efe8c0153b6b783a0(type_a1b374bd3a1984cd& self) noexcept;
 //@ modifies self
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures (result == true || result == false) && &self._tcp != nullptr
 bool contract_c80bb98ab5a5928a06f0(type_a1b374bd3a1984cd& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::tcp_option::fill(void *, const seastar::net::tcp_hdr *, unsigned char)
@@ -126,6 +133,8 @@ bool contract_c80bb98ab5a5928a06f0(type_a1b374bd3a1984cd& self, type_1909dd06fb1
 //@ throws true
 //@ modifies self
 //@ modifies h
+//@ ensures result >= 0
+//@ decreases size_max - size
 type_0750fddd0372e139 contract_cc3b060aaff9f8650c1f(type_54666bc7e7ed9fd8& self, type_bbccd59c2eb9b737 h, type_b1940ca9a80213a9 th, type_0750fddd0372e139 options_size);
 
 //@ target seastar::net::tcpv4_socket(seastar::net::tcp<seastar::net::ipv4_traits> &)
@@ -136,5 +145,6 @@ type_0750fddd0372e139 contract_cc3b060aaff9f8650c1f(type_54666bc7e7ed9fd8& self,
 //@ ensures tcp_tcb_state_consistent(result)
 //@ throws true
 //@ modifies tcpv4
+//@ ensures &result != nullptr
 type_f763e029319a9628 contract_edbfcfe5caa2e0b1dc5a(type_d2dffead283493e8 tcpv4);
 }

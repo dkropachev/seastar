@@ -134,6 +134,7 @@ struct record_3b6f551e9eea9de04e12;
 //@ ensures loop_step_consistent(result)
 //@ throws false
 //@ modifies action
+//@ ensures &result != nullptr
 type_53043713eed6725e contract_02584d5124ed98722bbc(type_97fe63f3d96e21ee action) noexcept;
 
 //@ target seastar::repeat_until_value::(lambda at include/seastar/core/loop.hh:254:18)::operator()() const noexcept
@@ -145,6 +146,7 @@ type_53043713eed6725e contract_02584d5124ed98722bbc(type_97fe63f3d96e21ee action
 //@ ensures loop_step_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_05e57975e76aa142d454(const type_d0c99f3fcb8283d0& self) noexcept;
 
 //@ target seastar::parallel_for_each(type-parameter-0-0, type-parameter-0-1, type-parameter-0-2 &&) noexcept
@@ -159,6 +161,7 @@ type_929260ad9b9ea9fe contract_05e57975e76aa142d454(const type_d0c99f3fcb8283d0&
 //@ throws false
 //@ modifies begin
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_0c4008216787a32719f4(type_b0b0485265ee5e78 begin, type_8ea9bd0d9810e449 end, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::do_for_each(type-parameter-0-0, type-parameter-0-1, type-parameter-0-2) noexcept
@@ -173,6 +176,7 @@ type_985ccee9f848aaa0 contract_0c4008216787a32719f4(type_b0b0485265ee5e78 begin,
 //@ throws false
 //@ modifies begin
 //@ modifies action
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_0f02ec788b306f1bbf12(type_b0b0485265ee5e78 begin, type_8ea9bd0d9810e449 end, type_97fe63f3d96e21ee action) noexcept;
 
 //@ target seastar::keep_doing(type-parameter-0-0) noexcept
@@ -184,6 +188,7 @@ type_985ccee9f848aaa0 contract_0f02ec788b306f1bbf12(type_b0b0485265ee5e78 begin,
 //@ ensures unbounded_repeat_dispatched(result)
 //@ throws false
 //@ modifies action
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1328dbbfdb85e1ec7fbf(type_97fe63f3d96e21ee action) noexcept;
 
 //@ target seastar::internal::do_for_each_state::run_and_dispose() noexcept
@@ -195,6 +200,7 @@ type_985ccee9f848aaa0 contract_1328dbbfdb85e1ec7fbf(type_97fe63f3d96e21ee action
 //@ ensures loop_iteration_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_1569ad753d16be78c1d8(type_8e01b1c8d5455484& self) noexcept;
 
 //@ target seastar::internal::do_for_each_state::waiting_task() noexcept
@@ -206,6 +212,7 @@ void contract_1569ad753d16be78c1d8(type_8e01b1c8d5455484& self) noexcept;
 //@ ensures loop_accumulator_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._pr.waiting_task())
 type_554dd0f36047a30b contract_18af35806bc5636faabc(type_8e01b1c8d5455484& self) noexcept;
 
 //@ target seastar::max_concurrent_for_each::(lambda at include/seastar/core/loop.hh:707:107)::operator()::(lambda at include/seastar/core/loop.hh:708:64)::operator()() const
@@ -217,6 +224,7 @@ type_554dd0f36047a30b contract_18af35806bc5636faabc(type_8e01b1c8d5455484& self)
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1fbabe464cbc83f12d25(const type_61c254454975dc88& self);
 
 //@ target seastar::internal::repeat_until_value_state::run_and_dispose() noexcept
@@ -228,6 +236,7 @@ type_929260ad9b9ea9fe contract_1fbabe464cbc83f12d25(const type_61c254454975dc88&
 //@ ensures loop_iteration_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_1fc5eb7b4e041aa72bbd(type_9b21c78fd45b632d& self) noexcept;
 
 //@ target seastar::max_concurrent_for_each::(lambda at include/seastar/core/loop.hh:707:107)::operator()::(lambda at include/seastar/core/loop.hh:723:21)::operator()() const
@@ -239,6 +248,7 @@ void contract_1fc5eb7b4e041aa72bbd(type_9b21c78fd45b632d& self) noexcept;
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_3c279e977e4a82be08ac(const type_c4aa8e9f183cbcfe& self);
 
 //@ target seastar::internal::iterator_range_estimate_vector_capacity(type-parameter-0-0, type-parameter-0-1)
@@ -261,6 +271,7 @@ type_1ccd4ff48d738a8a contract_423097073d7d8ee8e799(type_b0b0485265ee5e78 begin,
 //@ ensures repeat_until_value_promise_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._promise.get_future())
 type_a7666b1bde793549 contract_43b96a52b95975ef9a9f(type_9b21c78fd45b632d& self);
 
 //@ target seastar::repeat(const type-parameter-0-0 &) noexcept
@@ -281,6 +292,7 @@ type_985ccee9f848aaa0 contract_50d4922adac1383c812b(type_3e2151f3c4caa097 action
 //@ ensures loop_iteration_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_5a2e85fdb518ad6364e6(type_e38e98eea7870db9& self) noexcept;
 
 //@ target seastar::internal::repeater::get_future()
@@ -292,6 +304,7 @@ void contract_5a2e85fdb518ad6364e6(type_e38e98eea7870db9& self) noexcept;
 //@ ensures repeater_promise_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._promise.get_future())
 type_985ccee9f848aaa0 contract_605e6b637a83c44a0926(type_e38e98eea7870db9& self);
 
 //@ target seastar::internal::repeat_until_value_state::repeat_until_value_state<AsyncAction, T>(type-parameter-0-0)
@@ -304,6 +317,7 @@ type_985ccee9f848aaa0 contract_605e6b637a83c44a0926(type_e38e98eea7870db9& self)
 //@ throws true
 //@ modifies self
 //@ modifies action
+//@ ensures self == action
 void contract_645cd5fd6091c73a5229(type_9b21c78fd45b632d& self, type_97fe63f3d96e21ee action);
 
 //@ target seastar::internal::do_until_state::get_future()
@@ -315,6 +329,7 @@ void contract_645cd5fd6091c73a5229(type_9b21c78fd45b632d& self, type_97fe63f3d96
 //@ ensures do_until_promise_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._promise.get_future())
 type_985ccee9f848aaa0 contract_650ef3149ab2e4741719(type_35728a6b3fbb2ee3& self);
 
 //@ target seastar::internal::do_for_each_state::do_for_each_state<Iterator, Sentinel, AsyncAction>(type-parameter-0-0, type-parameter-0-1, type-parameter-0-2, seastar::future<> &&)
@@ -329,6 +344,7 @@ type_985ccee9f848aaa0 contract_650ef3149ab2e4741719(type_35728a6b3fbb2ee3& self)
 //@ modifies begin
 //@ modifies action
 //@ modifies first_unavailable
+//@ ensures &self != nullptr
 void contract_684be827d639e38fef9a(type_8e01b1c8d5455484& self, type_b0b0485265ee5e78 begin, type_8ea9bd0d9810e449 end, type_97fe63f3d96e21ee action, type_1e79b64ba5e3c121 first_unavailable);
 
 //@ target seastar::max_concurrent_for_each::(lambda at include/seastar/core/loop.hh:707:107)::operator()::(lambda at include/seastar/core/loop.hh:708:64)::operator()::(lambda at include/seastar/core/loop.hh:709:42)::operator()::(lambda at include/seastar/core/loop.hh:712:74)::operator()(seastar::future<>) const
@@ -340,6 +356,7 @@ void contract_684be827d639e38fef9a(type_8e01b1c8d5455484& self, type_b0b0485265e
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies fut
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_6ad59656e41f4f863881(const type_c726fb9e67b9956f& self, type_985ccee9f848aaa0 fut);
 
 //@ target seastar::internal::repeater::repeater<AsyncAction>(type-parameter-0-0 &&)
@@ -352,6 +369,7 @@ type_929260ad9b9ea9fe contract_6ad59656e41f4f863881(const type_c726fb9e67b9956f&
 //@ throws true
 //@ modifies self
 //@ modifies action
+//@ ensures self == old(action)
 void contract_7ac752d3c80855d7d107(type_e38e98eea7870db9& self, type_fdd55a469517f1e2 action);
 
 //@ target seastar::max_concurrent_for_each::(lambda at include/seastar/core/loop.hh:707:107)::operator()::(lambda at include/seastar/core/loop.hh:727:21)::operator()() const
@@ -363,6 +381,7 @@ void contract_7ac752d3c80855d7d107(type_e38e98eea7870db9& self, type_fdd55a46951
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7f4d0d6f7fbf10e07f1a(const type_4fb201091bd70d93& self);
 
 //@ target seastar::internal::do_for_each_impl(type-parameter-0-0, type-parameter-0-1, type-parameter-0-2)
@@ -377,6 +396,7 @@ type_929260ad9b9ea9fe contract_7f4d0d6f7fbf10e07f1a(const type_4fb201091bd70d93&
 //@ throws true
 //@ modifies begin
 //@ modifies action
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_8066c54efee2e89d5261(type_b0b0485265ee5e78 begin, type_8ea9bd0d9810e449 end, type_97fe63f3d96e21ee action);
 
 //@ target seastar::max_concurrent_for_each(type-parameter-0-0, type-parameter-0-1, unsigned long, type-parameter-0-2 &&) noexcept
@@ -391,6 +411,7 @@ type_985ccee9f848aaa0 contract_8066c54efee2e89d5261(type_b0b0485265ee5e78 begin,
 //@ throws false
 //@ modifies begin
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_81fad9b1796b5c7f2ac6(type_b0b0485265ee5e78 begin, type_8ea9bd0d9810e449 end, type_1ccd4ff48d738a8a max_concurrent, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::internal::do_until_state::do_until_state<StopCondition, AsyncAction>(type-parameter-0-0, type-parameter-0-1)
@@ -406,6 +427,7 @@ type_985ccee9f848aaa0 contract_81fad9b1796b5c7f2ac6(type_b0b0485265ee5e78 begin,
 //@ modifies self
 //@ modifies stop
 //@ modifies action
+//@ ensures &self != nullptr
 void contract_860b3221171a4da6a5f6(type_35728a6b3fbb2ee3& self, type_8c80e4413a994041 stop, type_97fe63f3d96e21ee action);
 
 //@ target seastar::internal::do_for_each_state::get_future()
@@ -417,6 +439,7 @@ void contract_860b3221171a4da6a5f6(type_35728a6b3fbb2ee3& self, type_8c80e4413a9
 //@ ensures do_for_each_promise_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._pr.get_future())
 type_985ccee9f848aaa0 contract_8b156464a31de19967a1(type_8e01b1c8d5455484& self);
 
 //@ target seastar::internal::repeat_until_value_state::waiting_task() noexcept
@@ -428,6 +451,7 @@ type_985ccee9f848aaa0 contract_8b156464a31de19967a1(type_8e01b1c8d5455484& self)
 //@ ensures loop_accumulator_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._promise.waiting_task())
 type_554dd0f36047a30b contract_8e5e96c26e9dcc3f401b(type_9b21c78fd45b632d& self) noexcept;
 
 //@ target seastar::internal::repeat_until_value_state::repeat_until_value_state<AsyncAction, T>(std::optional<type-parameter-0-1>, type-parameter-0-0)
@@ -440,6 +464,7 @@ type_554dd0f36047a30b contract_8e5e96c26e9dcc3f401b(type_9b21c78fd45b632d& self)
 //@ throws true
 //@ modifies self
 //@ modifies action
+//@ ensures self._state == st
 void contract_908632f5c67cc331c35c(type_9b21c78fd45b632d& self, type_697e63383cd469af st, type_97fe63f3d96e21ee action);
 
 //@ target seastar::max_concurrent_for_each(type-parameter-0-0 &&, unsigned long, type-parameter-0-1 &&) noexcept
@@ -454,6 +479,7 @@ void contract_908632f5c67cc331c35c(type_9b21c78fd45b632d& self, type_697e63383cd
 //@ throws false
 //@ modifies range
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_9801e8afde6417e6d3ea(type_c2933827f012bbf9 range, type_1ccd4ff48d738a8a max_concurrent, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::do_until(type-parameter-0-1, type-parameter-0-0) noexcept
@@ -470,6 +496,8 @@ type_985ccee9f848aaa0 contract_9801e8afde6417e6d3ea(type_c2933827f012bbf9 range,
 //@ throws false
 //@ modifies stop_cond
 //@ modifies action
+//@ ensures &result != nullptr
+//@ progress assumes(runnable_eventually_polled, wake_eventually_delivered) eventually(loop_condition_reached)
 type_985ccee9f848aaa0 contract_9a462035e33a402614c4(type_8c80e4413a994041 stop_cond, type_97fe63f3d96e21ee action) noexcept;
 
 //@ target seastar::parallel_for_each_state::waiting_task() noexcept
@@ -481,6 +509,7 @@ type_985ccee9f848aaa0 contract_9a462035e33a402614c4(type_8c80e4413a994041 stop_c
 //@ ensures loop_accumulator_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._result.waiting_task())
 type_554dd0f36047a30b contract_9edb97c32e375ac7f420(type_0f679aec83e832e2& self) noexcept;
 
 //@ target seastar::repeat(type-parameter-0-0 &) noexcept
@@ -501,6 +530,7 @@ type_985ccee9f848aaa0 contract_a2bdd1d5f9604fce0caa(type_976753f0d508992d action
 //@ ensures loop_accumulator_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._promise.waiting_task())
 type_554dd0f36047a30b contract_ac10e8295c69126fcce1(type_35728a6b3fbb2ee3& self) noexcept;
 
 //@ target seastar::internal::parallel_for_each_impl(type-parameter-0-0 &&, type-parameter-0-1 &&)
@@ -515,6 +545,7 @@ type_554dd0f36047a30b contract_ac10e8295c69126fcce1(type_35728a6b3fbb2ee3& self)
 //@ throws true
 //@ modifies range
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_b9832fce4b8c8ed37a78(type_c2933827f012bbf9 range, type_4201cba68c0c3f34 func);
 
 //@ target seastar::do_until::(lambda at include/seastar/core/loop.hh:361:20)::operator()() const noexcept
@@ -526,6 +557,7 @@ type_985ccee9f848aaa0 contract_b9832fce4b8c8ed37a78(type_c2933827f012bbf9 range,
 //@ ensures loop_step_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_bb852e87811f735c2509(const type_b4a1769c314a6b38& self) noexcept;
 
 //@ target seastar::max_concurrent_for_each::state::state(type-parameter-0-0, type-parameter-0-1, unsigned long, type-parameter-0-2)
@@ -550,6 +582,7 @@ void contract_be6712324f8d1de06bb8(type_6aa562dfe491eaf5& self, type_b0b0485265e
 //@ ensures loop_iteration_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_bf2c2245247f3323b980(type_35728a6b3fbb2ee3& self) noexcept;
 
 //@ target seastar::keep_doing::(lambda at include/seastar/core/loop.hh:383:19)::operator()()
@@ -560,6 +593,7 @@ void contract_bf2c2245247f3323b980(type_35728a6b3fbb2ee3& self) noexcept;
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c467e0d9267ae3758a1b(type_729ae03d2206dadc& self);
 
 //@ target seastar::repeat(type-parameter-0-0 &&) noexcept
@@ -573,6 +607,8 @@ type_929260ad9b9ea9fe contract_c467e0d9267ae3758a1b(type_729ae03d2206dadc& self)
 //@ ensures repeat_loop_dispatched(result)
 //@ throws false
 //@ modifies action
+//@ ensures &result != nullptr
+//@ progress assumes(runnable_eventually_polled, wake_eventually_delivered) eventually(repeat_quiescent)
 type_985ccee9f848aaa0 contract_d457e9e031e263727e13(type_fdd55a469517f1e2 action) noexcept;
 
 //@ target seastar::repeat::(lambda at include/seastar/core/loop.hh:131:20)::operator()() const noexcept
@@ -584,6 +620,7 @@ type_985ccee9f848aaa0 contract_d457e9e031e263727e13(type_fdd55a469517f1e2 action
 //@ ensures loop_step_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e9ba73541ebca3b197cf(const type_290d669c7651acf6& self) noexcept;
 
 //@ target seastar::keep_doing::(lambda at include/seastar/core/loop.hh:383:19)::operator()::(lambda at include/seastar/core/loop.hh:384:30)::operator()() const
@@ -594,6 +631,7 @@ type_929260ad9b9ea9fe contract_e9ba73541ebca3b197cf(const type_290d669c7651acf6&
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ea887fc04d89a538bf28(const type_f96be6a23696dcd2& self);
 
 //@ target seastar::max_concurrent_for_each::(lambda at include/seastar/core/loop.hh:707:107)::operator()::(lambda at include/seastar/core/loop.hh:708:64)::operator()::(lambda at include/seastar/core/loop.hh:709:42)::operator()() noexcept
@@ -605,6 +643,7 @@ type_929260ad9b9ea9fe contract_ea887fc04d89a538bf28(const type_f96be6a23696dcd2&
 //@ ensures loop_step_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_eded9db25eb056d67028(type_08af6c6ec453bfae& self) noexcept;
 
 //@ target seastar::parallel_for_each(type-parameter-0-0 &&, type-parameter-0-1 &&) noexcept
@@ -619,6 +658,7 @@ type_929260ad9b9ea9fe contract_eded9db25eb056d67028(type_08af6c6ec453bfae& self)
 //@ throws false
 //@ modifies range
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_ef1bf5448f11004ec282(type_c2933827f012bbf9 range, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::max_concurrent_for_each::(lambda at include/seastar/core/loop.hh:707:107)::operator()(state &) const
@@ -630,6 +670,7 @@ type_985ccee9f848aaa0 contract_ef1bf5448f11004ec282(type_c2933827f012bbf9 range,
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies s
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_efa33dba7fd92f454702(const type_0ec12bf646bda852& self, type_bb67c3e9779364ef s);
 
 //@ target seastar::max_concurrent_for_each::(lambda at include/seastar/core/loop.hh:707:107)::operator()::(lambda at include/seastar/core/loop.hh:708:29)::operator()() const
@@ -641,6 +682,7 @@ type_929260ad9b9ea9fe contract_efa33dba7fd92f454702(const type_0ec12bf646bda852&
 //@ ensures loop_step_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f1c7666490b9927244ab(const type_a4e80301870931f5& self);
 
 //@ target seastar::do_for_each(type-parameter-0-0 &, type-parameter-0-1) noexcept
@@ -655,6 +697,7 @@ type_929260ad9b9ea9fe contract_f1c7666490b9927244ab(const type_a4e80301870931f5&
 //@ throws false
 //@ modifies c
 //@ modifies action
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_f91ca91c659f7893cb47(type_6ace5a2ea5e4f937 c, type_97fe63f3d96e21ee action) noexcept;
 
 //@ target seastar::internal::repeater::waiting_task() noexcept
@@ -666,5 +709,6 @@ type_985ccee9f848aaa0 contract_f91ca91c659f7893cb47(type_6ace5a2ea5e4f937 c, typ
 //@ ensures loop_accumulator_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._promise.waiting_task())
 type_554dd0f36047a30b contract_fc3f8bff47d5db59e1ca(type_e38e98eea7870db9& self) noexcept;
 }

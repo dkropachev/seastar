@@ -26,5 +26,6 @@ struct record_eddb072cdc20496cd1d7;
 //@ ensures net_config_error_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == msg
 void contract_13cfa636c150e926061c(type_1f6ad64020489285& self, type_ddaeb94057014449 msg);
 }

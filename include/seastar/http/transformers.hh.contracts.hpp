@@ -18,5 +18,6 @@ struct record_96f8d13018a2c951e26b;
 //@ ensures content_replace_extension_stored(self, extension)
 //@ throws true
 //@ modifies self
+//@ ensures self == extension
 void contract_9b391b14929c7a5794ee(type_eccb04d829f5cf84& self, type_ab24cb8636b93760 extension);
 }

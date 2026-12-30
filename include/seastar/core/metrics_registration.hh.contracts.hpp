@@ -54,6 +54,7 @@ struct record_c24f4e9ae6c51ac276f1;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1ff4c3aa8a5107f60ce2(type_e65af7a8ef648bed& self);
 
 //@ target seastar::metrics::metric_groups::operator=(seastar::metrics::metric_groups &&)
@@ -67,6 +68,7 @@ void contract_1ff4c3aa8a5107f60ce2(type_e65af7a8ef648bed& self);
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_b6585a1b9418c5e1 contract_47e37016c9036516c9de(type_02700c1176e7a36d& self, type_8d123e7cac0b3e79 arg0);
 
 //@ target seastar::metrics::metric_group_definition::metric_group_definition(const seastar::metrics::metric_group_definition &)
@@ -89,6 +91,7 @@ void contract_65b01a728e7898c974aa(type_91027cd62d6055c4& self, type_91bc3090114
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_8725446e8882bc483705(type_02700c1176e7a36d& self, type_8d123e7cac0b3e79 arg0);
 
 //@ target seastar::metrics::metric_group::metric_group(const seastar::metrics::metric_group &)
@@ -111,6 +114,7 @@ void contract_abb477e2fd44b25f1d2d(type_20a68b8a4226856a& self, type_e02ef3779bf
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_e4c3a40e4a2cc29e contract_c1e0cd805787267982f5(type_20a68b8a4226856a& self, type_59e0ef05bf495aab arg0);
 
 //@ target seastar::metrics::metric_group_definition::~metric_group_definition()
@@ -121,6 +125,7 @@ type_e4c3a40e4a2cc29e contract_c1e0cd805787267982f5(type_20a68b8a4226856a& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_eabca98edb33bf225745(type_91027cd62d6055c4& self);
 
 //@ target seastar::metrics::metric_group::metric_group(seastar::metrics::metric_group &&)
@@ -134,5 +139,6 @@ void contract_eabca98edb33bf225745(type_91027cd62d6055c4& self);
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_f4229290fec67c7a1a6c(type_20a68b8a4226856a& self, type_59e0ef05bf495aab arg0);
 }

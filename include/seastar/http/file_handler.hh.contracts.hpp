@@ -48,6 +48,7 @@ struct record_7018d399c7acb7cca0cd;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_21fb58592eaf63f4e273(type_8438238c593474f6& self);
 
 //@ target seastar::httpd::file_transformer::file_transformer(seastar::httpd::file_transformer &&)
@@ -59,6 +60,7 @@ void contract_21fb58592eaf63f4e273(type_8438238c593474f6& self);
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_28ce393c86f5b58cd20c(type_8438238c593474f6& self, type_3b34548827274615 arg0);
 
 //@ target seastar::httpd::file_transformer::file_transformer()
@@ -69,6 +71,7 @@ void contract_28ce393c86f5b58cd20c(type_8438238c593474f6& self, type_3b345488272
 //@ ensures file_transformer_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_5b6489fe8c7d3e0c63be(type_8438238c593474f6& self);
 
 //@ target seastar::httpd::file_handler::file_handler(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::httpd::file_transformer *, bool)
@@ -92,6 +95,7 @@ void contract_81d1afa52658729974ed(type_344c71eeefc80a8b& self, type_ab24cb8636b
 //@ throws true
 //@ modifies self
 //@ modifies s
+//@ ensures &result != nullptr
 type_203259f2566547e0 contract_f510ae7a1b24ca39dea3(type_8438238c593474f6& self, type_c67d62215151c4ac req, type_ab24cb8636b93760 extension, type_cb7be0da9468a035 s);
 
 //@ target seastar::httpd::file_interaction_handler::file_interaction_handler(seastar::httpd::file_transformer *)

@@ -441,6 +441,7 @@ struct record_d0edee7c816a36e87212;
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_00dd81a8a7d09792d0b3(const type_6c1c01eb7535003d& self);
 
 //@ target seastar::file_impl::statat(std::basic_string_view<char>, int)
@@ -458,6 +459,7 @@ void contract_00dd81a8a7d09792d0b3(const type_6c1c01eb7535003d& self);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_a6ac043a537d323f contract_010c892b4812dd55caf4(type_3974de7c648a790b& self, type_944a8c1d9b091ec2 name, int flags);
 
 //@ target seastar::append_challenged_posix_file_impl::truncate::(lambda at src/core/file.cc:1108:9)::operator()::(lambda at src/core/file.cc:1109:59)::operator()()
@@ -474,6 +476,7 @@ type_a6ac043a537d323f contract_010c892b4812dd55caf4(type_3974de7c648a790b& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._committed_size == &old(self._committed_size)
 void contract_021888655fc0b1f3f0af(type_e910418fb3608a0b& self);
 
 //@ target seastar::file::mmap(unsigned long, seastar::mmap_prot, seastar::bool_class<seastar::mmap_private_tag>, unsigned long) noexcept
@@ -487,6 +490,7 @@ void contract_021888655fc0b1f3f0af(type_e910418fb3608a0b& self);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_04db1ba9ff655d48 contract_02cfad9badfc9380edc2(type_e462a81f8bacb6c1& self, type_1ccd4ff48d738a8a length, type_4173c9c6deb03aa5 prot, type_672a7ddcb220abb9 priv, type_1ccd4ff48d738a8a offset) noexcept;
 
 //@ target seastar::posix_file_handle_impl::~posix_file_handle_impl<FileImpl>()
@@ -498,6 +502,7 @@ type_04db1ba9ff655d48 contract_02cfad9badfc9380edc2(type_e462a81f8bacb6c1& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._refcount == &old(self._refcount)
 void contract_05fbccd347845d6a0db7(type_1b39495edf089070& self);
 
 //@ target seastar::blockdev_nowait_works(unsigned long)
@@ -513,6 +518,7 @@ void contract_05fbccd347845d6a0db7(type_1b39495edf089070& self);
 //@ ensures posix_file_io_consistent(device_id, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_08c530659f2afab936f5(type_1f8a0f0462616576 device_id);
 
 //@ target seastar::open_file_dma(std::basic_string_view<char>, seastar::open_flags) noexcept
@@ -526,6 +532,7 @@ bool contract_08c530659f2afab936f5(type_1f8a0f0462616576 device_id);
 //@ ensures posix_file_io_consistent(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_9e0817576868fb4b contract_092af682b7dcfc6aea73(type_944a8c1d9b091ec2 name, type_7c58b2f811625ce3 flags) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::write_dma::(lambda at src/core/file.cc:1035:9)::operator()::(lambda at src/core/file.cc:1036:90)::operator()(unsigned long) const
@@ -543,6 +550,7 @@ type_9e0817576868fb4b contract_092af682b7dcfc6aea73(type_944a8c1d9b091ec2 name, 
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cadb80c1d30df727 contract_092da56304c72bc16a04(const type_811071367f2e2139& self, type_1ccd4ff48d738a8a ret);
 
 //@ target seastar::posix_file_impl::discard::(lambda at src/core/file.cc:363:66)::operator()()
@@ -558,6 +566,7 @@ type_cadb80c1d30df727 contract_092da56304c72bc16a04(const type_811071367f2e2139&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_27439444ae5d7957 contract_09a358929e411537ce44(type_8205cd1c520cdb06& self);
 
 //@ target seastar::make_list_directory_fallback_generator::(lambda at src/core/file.cc:1666:24)::operator()() noexcept
@@ -570,6 +579,7 @@ type_27439444ae5d7957 contract_09a358929e411537ce44(type_8205cd1c520cdb06& self)
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_09c090dce98ca2f7bbb1(type_76117bf922993531& self) noexcept;
 
 //@ target seastar::posix_file_impl::read_directory(int, char *, unsigned long)
@@ -585,6 +595,7 @@ void contract_09c090dce98ca2f7bbb1(type_76117bf922993531& self) noexcept;
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws true
 //@ modifies buffer
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_0b44f3c26408f75464dd(int fd, type_95b6dac1fe486b61 buffer, type_1ccd4ff48d738a8a buffer_size);
 
 //@ target seastar::append_challenged_posix_file_impl::optimize_queue() noexcept
@@ -596,6 +607,7 @@ type_85e298c11cea490f contract_0b44f3c26408f75464dd(int fd, type_95b6dac1fe486b6
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._current_non_size_changing_ops == &old(self._current_non_size_changing_ops)
 void contract_0bcfa839be3c53db2800(type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::write_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -611,6 +623,7 @@ void contract_0bcfa839be3c53db2800(type_2a064dfd0c614938& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_0bfa68bf449f5b92a548(type_2a064dfd0c614938& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file_handle::file_handle(seastar::file_handle &&) noexcept
@@ -623,6 +636,7 @@ type_85e298c11cea490f contract_0bfa68bf449f5b92a548(type_2a064dfd0c614938& self,
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_0c1772a3c6b4fdeff163(type_1b97f52d0e03e154& self, type_2e5df67c08eeb5f1 x) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::flush() noexcept
@@ -637,6 +651,7 @@ void contract_0c1772a3c6b4fdeff163(type_1b97f52d0e03e154& self, type_2e5df67c08e
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._sloppy_size != nullptr
 type_985ccee9f848aaa0 contract_0cdaefc388f9ebb1dd6a(type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::file_impl::get_file_impl(seastar::file &)
@@ -648,6 +663,7 @@ type_985ccee9f848aaa0 contract_0cdaefc388f9ebb1dd6a(type_2a064dfd0c614938& self)
 //@ ensures posix_file_io_consistent(f, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr
 type_fb1b6500f7b69925 contract_0ec0732040367fc1e6d5(type_ecd4f8bc83f1a27c f);
 
 //@ target seastar::append_challenged_posix_file_impl::~append_challenged_posix_file_impl() noexcept
@@ -658,6 +674,7 @@ type_fb1b6500f7b69925 contract_0ec0732040367fc1e6d5(type_ecd4f8bc83f1a27c f);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._q == &old(self._q)
 void contract_0ec5be6f39f0b58b5cb1(type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::posix_file_impl::statat::(lambda at src/core/file.cc:292:66)::operator()() const
@@ -675,6 +692,7 @@ void contract_0ec5be6f39f0b58b5cb1(type_2a064dfd0c614938& self) noexcept;
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_dfe259881e574da2 contract_0f97db4b46e0faa21708(const type_d49b679a5a1a599d& self);
 
 //@ target seastar::file::dma_write_impl(unsigned long, const unsigned char *, unsigned long, seastar::io_intent *) noexcept
@@ -691,6 +709,7 @@ type_dfe259881e574da2 contract_0f97db4b46e0faa21708(const type_d49b679a5a1a599d&
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_85e298c11cea490f contract_0ffabbdc95a636e59f65(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd pos, type_4c644f441a548e30 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::dma_read_bulk(unsigned long, unsigned long, seastar::io_intent *) noexcept
@@ -706,6 +725,7 @@ type_85e298c11cea490f contract_0ffabbdc95a636e59f65(type_e462a81f8bacb6c1& self,
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._disk_read_dma_alignment != nullptr
 type_6919a0c366a19f97 contract_11210bac39d1172ab1b9(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd offset, type_1ccd4ff48d738a8a range_size, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::may_dispatch(const seastar::append_challenged_posix_file_impl::op &) const noexcept
@@ -718,6 +738,7 @@ type_6919a0c366a19f97 contract_11210bac39d1172ab1b9(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._current_size_changing_ops != nullptr
 bool contract_11563e4435c3db8ec232(const type_2a064dfd0c614938& self, type_42db88bd3be5a8ec candidate) noexcept;
 
 //@ target seastar::testing::make_append_challenged_posix_file(seastar::file_desc &, unsigned int, bool, std::optional<unsigned long>)
@@ -731,6 +752,7 @@ bool contract_11563e4435c3db8ec232(const type_2a064dfd0c614938& self, type_42db8
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws true
 //@ modifies fd
+//@ ensures &result != nullptr
 type_de1ec1a163080fab contract_13023898825b8c4b9b22(type_05bf07cce4e84009 fd, unsigned int concurrency, bool fsync_is_exclusive, type_582783576891d328 sloppy_size);
 
 //@ target seastar::posix_file_impl::discard(unsigned long, unsigned long) noexcept
@@ -743,6 +765,7 @@ type_de1ec1a163080fab contract_13023898825b8c4b9b22(type_05bf07cce4e84009 fd, un
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_13a3fc497708aa8d03a8(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd offset, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::posix_file_impl::ioctl(unsigned long, void *) noexcept
@@ -756,6 +779,7 @@ type_985ccee9f848aaa0 contract_13a3fc497708aa8d03a8(type_6498f4aa13ff7d34& self,
 //@ throws false
 //@ modifies self
 //@ modifies argp
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_6e1f58bafa395a4b contract_140fd21a6bab7294b22b(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd cmd, type_bbccd59c2eb9b737 argp) noexcept;
 
 //@ target seastar::file::set_lifetime_hint_impl(int, unsigned long) noexcept
@@ -767,6 +791,7 @@ type_6e1f58bafa395a4b contract_140fd21a6bab7294b22b(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_985ccee9f848aaa0 contract_1752a858c54da515ec41(type_e462a81f8bacb6c1& self, int op, type_433ad827b46c52dd hint) noexcept;
 
 //@ target seastar::filesystem_nowait_mode(bool, std::optional<bool>)
@@ -780,6 +805,7 @@ type_985ccee9f848aaa0 contract_1752a858c54da515ec41(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_io_consistent(fs_capable, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b8f4d563f294935b contract_198f20ed5e3ee2124b44(bool fs_capable, type_71696af2c7416eba cfg_override);
 
 //@ target seastar::file::set_inode_lifetime_hint(unsigned long) noexcept
@@ -791,6 +817,7 @@ type_b8f4d563f294935b contract_198f20ed5e3ee2124b44(bool fs_capable, type_71696a
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1cba6fb6fb53d8a3c577(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd hint) noexcept;
 
 //@ target seastar::posix_file_impl::mmap::(lambda at src/core/file.cc:400:66)::operator()() const
@@ -806,6 +833,7 @@ type_985ccee9f848aaa0 contract_1cba6fb6fb53d8a3c577(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_86ea8350abc2522d contract_1cf5bd97c7be21c07905(const type_f5efa3102a59879a& self);
 
 //@ target seastar::(anonymous)::filesystem_alignments(int, unsigned long, unsigned int, unsigned long)
@@ -817,6 +845,7 @@ type_86ea8350abc2522d contract_1cf5bd97c7be21c07905(const type_f5efa3102a59879a&
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0a7c505220a3c282 contract_1d91e305fd752da31006(int fd, type_1f8a0f0462616576 device_id, unsigned int block_size, unsigned long fs_type);
 
 //@ target seastar::make_list_directory_fallback_generator::(lambda at src/core/file.cc:1660:37)::operator()(seastar::directory_entry) const
@@ -832,6 +861,7 @@ type_0a7c505220a3c282 contract_1d91e305fd752da31006(int fd, type_1f8a0f046261657
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1e32d26b46b0e02ac420(const type_069d870d8db7546c& self, type_c7e088616c7f9ab9 de);
 
 //@ target seastar::append_challenged_posix_file_impl::read_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -847,6 +877,7 @@ type_985ccee9f848aaa0 contract_1e32d26b46b0e02ac420(const type_069d870d8db7546c&
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._logical_size != nullptr
 type_85e298c11cea490f contract_1fcb8f63c8c7c530d5a9(type_2a064dfd0c614938& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file_impl::mmap(unsigned long, seastar::mmap_prot, seastar::bool_class<seastar::mmap_private_tag>, unsigned long) noexcept
@@ -860,6 +891,7 @@ type_85e298c11cea490f contract_1fcb8f63c8c7c530d5a9(type_2a064dfd0c614938& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_04db1ba9ff655d48 contract_2009d09254e2900755f0(type_3974de7c648a790b& self, type_1ccd4ff48d738a8a length, type_4173c9c6deb03aa5 prot, type_672a7ddcb220abb9 priv, type_1ccd4ff48d738a8a offset) noexcept;
 
 //@ target seastar::posix_file_impl::fcntl::(lambda at src/core/file.cc:340:66)::operator()()
@@ -875,6 +907,7 @@ type_04db1ba9ff655d48 contract_2009d09254e2900755f0(type_3974de7c648a790b& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_27439444ae5d7957 contract_2239b117822c3a9b3a34(type_0e4822a8a32caef6& self);
 
 //@ target seastar::file::dma_read_impl(unsigned long, unsigned char *, unsigned long, seastar::io_intent *) noexcept
@@ -892,6 +925,7 @@ type_27439444ae5d7957 contract_2239b117822c3a9b3a34(type_0e4822a8a32caef6& self)
 //@ modifies self
 //@ modifies aligned_buffer
 //@ modifies intent
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_85e298c11cea490f contract_2286210f88a72e907c07(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd aligned_pos, type_2b22690f32c289ca aligned_buffer, type_1ccd4ff48d738a8a aligned_len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::fdatasync::fsync_io_desc::complete(unsigned long) noexcept
@@ -905,6 +939,7 @@ type_85e298c11cea490f contract_2286210f88a72e907c07(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._pr == &old(self._pr)
 void contract_23c0162f488921e894e8(type_24ecff48d0cc3f76& self, type_1ccd4ff48d738a8a res) noexcept;
 
 //@ target seastar::file_handle::operator=(seastar::file_handle &&) noexcept
@@ -917,6 +952,7 @@ void contract_23c0162f488921e894e8(type_24ecff48d0cc3f76& self, type_1ccd4ff48d7
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_99646623e446977b contract_247f36d16393ed230075(type_1b97f52d0e03e154& self, type_2e5df67c08eeb5f1 arg0) noexcept;
 
 //@ target seastar::file::get_inode_lifetime_hint() noexcept
@@ -928,6 +964,7 @@ type_99646623e446977b contract_247f36d16393ed230075(type_1b97f52d0e03e154& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_98144aca63b49392 contract_253413e757970ea64d98(type_e462a81f8bacb6c1& self) noexcept;
 
 //@ target seastar::posix_file_impl::list_directory::(lambda at src/core/file.cc:569:31)::operator()::(lambda at src/core/file.cc:571:34)::operator()() const
@@ -945,6 +982,7 @@ type_98144aca63b49392 contract_253413e757970ea64d98(type_e462a81f8bacb6c1& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_359703216daf0222 contract_28a25369d8e6b515c7d1(const type_09f0b29dd9f4ad4d& self);
 
 //@ target seastar::append_challenged_posix_file_impl::truncate_sync(unsigned long) noexcept
@@ -959,6 +997,7 @@ type_359703216daf0222 contract_28a25369d8e6b515c7d1(const type_09f0b29dd9f4ad4d&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 int contract_292341246bc6019a9ecf(type_2a064dfd0c614938& self, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::truncate::(lambda at src/core/file.cc:1108:9)::operator()()
@@ -976,6 +1015,7 @@ int contract_292341246bc6019a9ecf(type_2a064dfd0c614938& self, type_433ad827b46c
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._committed_size != nullptr
 type_359703216daf0222 contract_2b7cb023c5181733d252(type_99cde444ddc2f2c6& self);
 
 //@ target seastar::posix_file_impl::fdatasync(bool, int, seastar::internal::io_sink &)
@@ -991,6 +1031,7 @@ type_359703216daf0222 contract_2b7cb023c5181733d252(type_99cde444ddc2f2c6& self)
 //@ ensures posix_file_io_consistent(with_aio, result)
 //@ throws true
 //@ modifies sink
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_2d0dd376648db0aacd93(bool with_aio, int fd, type_40c752385518368a sink);
 
 //@ target seastar::posix_file_impl::truncate::(lambda at src/core/file.cc:306:66)::operator()() const
@@ -1008,6 +1049,7 @@ type_985ccee9f848aaa0 contract_2d0dd376648db0aacd93(bool with_aio, int fd, type_
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_27439444ae5d7957 contract_315a2398005763670775(const type_e55981c97b4ec0f5& self);
 
 //@ target seastar::posix_file_impl::posix_file_impl(int, seastar::open_flags, seastar::file_open_options, unsigned long, const seastar::internal::fs_info &)
@@ -1020,6 +1062,7 @@ type_27439444ae5d7957 contract_315a2398005763670775(const type_e55981c97b4ec0f5&
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._device_id == fd
 void contract_3404937ba169340f0752(type_6498f4aa13ff7d34& self, int fd, type_7c58b2f811625ce3 f, type_29f0399a6ef9d0b8 options, type_1f8a0f0462616576 device_id, type_013cd8eacd44e624 fsi);
 
 //@ target seastar::append_challenged_posix_file_impl::read_dma::(lambda at src/core/file.cc:980:29)::operator()() const
@@ -1037,6 +1080,7 @@ void contract_3404937ba169340f0752(type_6498f4aa13ff7d34& self, int fd, type_7c5
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_348af9f573cd556f8993(const type_4fa8779afb3f5026& self);
 
 //@ target seastar::posix_file_impl::stat::(lambda at src/core/file.cc:278:66)::operator()() const
@@ -1054,6 +1098,7 @@ type_1ccd4ff48d738a8a contract_348af9f573cd556f8993(const type_4fa8779afb3f5026&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_dfe259881e574da2 contract_34e5e24e1efa441361fa(const type_6d58ccdcbb69831f& self);
 
 //@ target seastar::(anonymous)::blkdev_alignments(int, unsigned long)
@@ -1065,6 +1110,7 @@ type_dfe259881e574da2 contract_34e5e24e1efa441361fa(const type_6d58ccdcbb69831f&
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0a7c505220a3c282 contract_3608943a82fd0d3fccab(int fd, type_1f8a0f0462616576 device_id);
 
 //@ target seastar::posix_file_real_impl::write_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -1080,6 +1126,7 @@ type_0a7c505220a3c282 contract_3608943a82fd0d3fccab(int fd, type_1f8a0f046261657
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_3654ecb0d146e0173674(type_bf4a836266e0ed25& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::open_directory(std::basic_string_view<char>) noexcept
@@ -1093,6 +1140,7 @@ type_85e298c11cea490f contract_3654ecb0d146e0173674(type_bf4a836266e0ed25& self,
 //@ ensures posix_file_io_consistent(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_9e0817576868fb4b contract_37c3a373ffe853beb081(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::file::close() noexcept
@@ -1108,6 +1156,7 @@ type_9e0817576868fb4b contract_37c3a373ffe853beb081(type_944a8c1d9b091ec2 name) 
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_985ccee9f848aaa0 contract_391ac0faed118d5d047b(type_e462a81f8bacb6c1& self) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::truncate_to_logical_size()
@@ -1123,6 +1172,7 @@ type_985ccee9f848aaa0 contract_391ac0faed118d5d047b(type_e462a81f8bacb6c1& self)
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._logical_size == &old(self._logical_size)
 void contract_3ac6c880b10644ae7035(type_2a064dfd0c614938& self);
 
 //@ target seastar::file::stat() noexcept
@@ -1138,6 +1188,7 @@ void contract_3ac6c880b10644ae7035(type_2a064dfd0c614938& self);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_a6ac043a537d323f contract_3b60fd93e24ddf73afe5(type_e462a81f8bacb6c1& self) noexcept;
 
 //@ target seastar::file::dma_read_bulk_impl(unsigned long, unsigned long, seastar::io_intent *) noexcept
@@ -1154,6 +1205,7 @@ type_a6ac043a537d323f contract_3b60fd93e24ddf73afe5(type_e462a81f8bacb6c1& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_6919a0c366a19f97 contract_3c609294b3d54edda9fd(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd offset, type_1ccd4ff48d738a8a range_size, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::reactor::read_directory(int, char *, unsigned long)
@@ -1172,6 +1224,7 @@ type_6919a0c366a19f97 contract_3c609294b3d54edda9fd(type_e462a81f8bacb6c1& self,
 //@ throws true
 //@ modifies self
 //@ modifies buffer
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_3daf61004091a3047799(type_8cf4ffed8189d470& self, int fd, type_95b6dac1fe486b61 buffer, type_1ccd4ff48d738a8a buffer_size);
 
 //@ target seastar::file::dma_read_exactly_impl(unsigned long, unsigned long, seastar::io_intent *) noexcept
@@ -1188,6 +1241,7 @@ type_85e298c11cea490f contract_3daf61004091a3047799(type_8cf4ffed8189d470& self,
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_6919a0c366a19f97 contract_3e0e5d53c1eda6ceeac1(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd pos, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_handle_impl::to_file() &&
@@ -1203,6 +1257,7 @@ type_6919a0c366a19f97 contract_3e0e5d53c1eda6ceeac1(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._fd == -1 && self._refcount == nullptr
 type_fbeaed8669cf204d contract_3ebccdf85249d7784f09(type_1b39495edf089070& self);
 
 //@ target seastar::posix_file_real_impl::read_dma(unsigned long, void *, unsigned long, seastar::io_intent *) noexcept
@@ -1219,6 +1274,7 @@ type_fbeaed8669cf204d contract_3ebccdf85249d7784f09(type_1b39495edf089070& self)
 //@ modifies self
 //@ modifies buffer
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_3fd4b3455133319ca425(type_bf4a836266e0ed25& self, type_433ad827b46c52dd pos, type_bbccd59c2eb9b737 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::close::(lambda at src/core/file.cc:435:34)::operator()() const noexcept
@@ -1234,6 +1290,7 @@ type_85e298c11cea490f contract_3fd4b3455133319ca425(type_bf4a836266e0ed25& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27439444ae5d7957 contract_409d124a0a731c0ab3f9(const type_00beaca52d787c78& self) noexcept;
 
 //@ target seastar::posix_file_impl::do_dup()
@@ -1248,6 +1305,7 @@ type_27439444ae5d7957 contract_409d124a0a731c0ab3f9(const type_00beaca52d787c78&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._open_flags != nullptr
 type_96590feb49c8d8d0 contract_414a6b364419b0c23303(type_6498f4aa13ff7d34& self);
 
 //@ target seastar::blockdev_file_impl::read_dma(unsigned long, void *, unsigned long, seastar::io_intent *) noexcept
@@ -1264,6 +1322,7 @@ type_96590feb49c8d8d0 contract_414a6b364419b0c23303(type_6498f4aa13ff7d34& self)
 //@ modifies self
 //@ modifies buffer
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_42c4640b36956b640b97(type_4359207ee0df8971& self, type_433ad827b46c52dd pos, type_bbccd59c2eb9b737 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::blockdev_file_impl::write_dma(unsigned long, const void *, unsigned long, seastar::io_intent *) noexcept
@@ -1279,6 +1338,7 @@ type_85e298c11cea490f contract_42c4640b36956b640b97(type_4359207ee0df8971& self,
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_432e803462e1266cf579(type_4359207ee0df8971& self, type_433ad827b46c52dd pos, type_f7f87915e479fb97 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file_impl::experimental_list_directory()
@@ -1294,6 +1354,7 @@ type_85e298c11cea490f contract_432e803462e1266cf579(type_4359207ee0df8971& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_885d1bd1ee3eb52b contract_43d7e7449114f1b8c7aa(type_3974de7c648a790b& self);
 
 //@ target seastar::file_handle::operator=(const seastar::file_handle &)
@@ -1307,6 +1368,7 @@ type_885d1bd1ee3eb52b contract_43d7e7449114f1b8c7aa(type_3974de7c648a790b& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == x
 type_99646623e446977b contract_44842e2479bd9fce8270(type_1b97f52d0e03e154& self, type_a1b85e0a39c8709e x);
 
 //@ target seastar::file::ioctl(unsigned long, void *) noexcept
@@ -1321,6 +1383,7 @@ type_99646623e446977b contract_44842e2479bd9fce8270(type_1b97f52d0e03e154& self,
 //@ throws false
 //@ modifies self
 //@ modifies argp
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_6e1f58bafa395a4b contract_44da3493b25658210764(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd cmd, type_bbccd59c2eb9b737 argp) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::close() noexcept
@@ -1335,6 +1398,7 @@ type_6e1f58bafa395a4b contract_44da3493b25658210764(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._closing_state != nullptr
 type_985ccee9f848aaa0 contract_48d7017daf35fd2f51a4(type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::internal::alignments::validated() const
@@ -1347,6 +1411,7 @@ type_985ccee9f848aaa0 contract_48d7017daf35fd2f51a4(type_2a064dfd0c614938& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result == &self
 type_7699cafa55c7362b contract_4acaf5956b3cdb4ac97a(const type_27affa271ba0b294& self);
 
 //@ target seastar::file_impl::fcntl(int, unsigned long) noexcept
@@ -1360,6 +1425,7 @@ type_7699cafa55c7362b contract_4acaf5956b3cdb4ac97a(const type_27affa271ba0b294&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_6e1f58bafa395a4b contract_4c513680dc290bcdcb09(type_3974de7c648a790b& self, int op, type_acd88a2345108354 arg) noexcept;
 
 //@ target seastar::posix_file_impl::posix_file_impl(int, seastar::open_flags, std::atomic<unsigned int> *, unsigned long, unsigned int, unsigned int, unsigned int, unsigned int, seastar::nowait_mode, bool, bool)
@@ -1373,6 +1439,7 @@ type_6e1f58bafa395a4b contract_4c513680dc290bcdcb09(type_3974de7c648a790b& self,
 //@ throws true
 //@ modifies self
 //@ modifies refcount
+//@ ensures self._memory_dma_alignment == memory_dma_alignment && self._disk_read_dma_alignment == disk_read_dma_alignment && self._disk_write_dma_alignment == disk_write_dma_alignment && self._disk_overwrite_dma_alignment == disk_overwrite_dma_alignment
 void contract_4fc5418915b52de3dbe2(type_6498f4aa13ff7d34& self, int fd, type_7c58b2f811625ce3 f, type_d271966feebde3b2 refcount, type_1f8a0f0462616576 device_id, type_b30614e938007035 memory_dma_alignment, type_b30614e938007035 disk_read_dma_alignment, type_b30614e938007035 disk_write_dma_alignment, type_b30614e938007035 disk_overwrite_dma_alignment, type_b8f4d563f294935b nowait_works, bool durable, bool aio_fdatasync);
 
 //@ target seastar::file_impl::ioctl_short(unsigned long, void *) noexcept
@@ -1387,6 +1454,7 @@ void contract_4fc5418915b52de3dbe2(type_6498f4aa13ff7d34& self, int fd, type_7c5
 //@ throws false
 //@ modifies self
 //@ modifies argp
+//@ ensures &result != nullptr
 type_6e1f58bafa395a4b contract_50108a03d3f4b0758a22(type_3974de7c648a790b& self, type_433ad827b46c52dd cmd, type_bbccd59c2eb9b737 argp) noexcept;
 
 //@ target seastar::file::discard(unsigned long, unsigned long) noexcept
@@ -1400,6 +1468,7 @@ type_6e1f58bafa395a4b contract_50108a03d3f4b0758a22(type_3974de7c648a790b& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_985ccee9f848aaa0 contract_509b25133c64e2e940f5(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd offset, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::write_dma::(lambda at src/core/file.cc:1052:9)::operator()::(lambda at src/core/file.cc:1053:93)::operator()(unsigned long) const
@@ -1417,6 +1486,7 @@ type_985ccee9f848aaa0 contract_509b25133c64e2e940f5(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cadb80c1d30df727 contract_50d305d1320c20ddd52a(const type_c5cf96b1fb3f01b9& self, type_1ccd4ff48d738a8a ret);
 
 //@ target seastar::blockdev_file_impl::write_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -1432,6 +1502,7 @@ type_cadb80c1d30df727 contract_50d305d1320c20ddd52a(const type_c5cf96b1fb3f01b9&
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_52ad838c333283e24c5c(type_4359207ee0df8971& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::dispatch(seastar::append_challenged_posix_file_impl::op &) noexcept
@@ -1444,6 +1515,7 @@ type_85e298c11cea490f contract_52ad838c333283e24c5c(type_4359207ee0df8971& self,
 //@ throws false
 //@ modifies self
 //@ modifies candidate
+//@ ensures &self._current_size_changing_ops == &old(self._current_size_changing_ops)
 void contract_5477393eb432004a0475(type_2a064dfd0c614938& self, type_9d091f07a890be99 candidate) noexcept;
 
 //@ target seastar::posix_file_real_impl::write_dma(unsigned long, const void *, unsigned long, seastar::io_intent *) noexcept
@@ -1459,6 +1531,7 @@ void contract_5477393eb432004a0475(type_2a064dfd0c614938& self, type_9d091f07a89
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_54fc98db5fa988224378(type_bf4a836266e0ed25& self, type_433ad827b46c52dd pos, type_f7f87915e479fb97 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file::close::(lambda at src/core/file.cc:1473:40)::operator()(std::__exception_ptr::exception_ptr) const
@@ -1475,6 +1548,7 @@ type_85e298c11cea490f contract_54fc98db5fa988224378(type_bf4a836266e0ed25& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_5c2454c0b566e33ecd61(const type_863bcc667abc5ba5& self, type_57beb24ed10e6c79 ex);
 
 //@ target seastar::blockdev_file_impl::truncate(unsigned long) noexcept
@@ -1489,6 +1563,7 @@ void contract_5c2454c0b566e33ecd61(const type_863bcc667abc5ba5& self, type_57beb
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_5e3a8de82f4f072477a1(type_4359207ee0df8971& self, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::file_mapping::flush::(lambda at src/core/file.cc:1199:66)::operator()() const
@@ -1506,6 +1581,7 @@ type_985ccee9f848aaa0 contract_5e3a8de82f4f072477a1(type_4359207ee0df8971& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27439444ae5d7957 contract_5eb9346dcf27ae026406(const type_541049ddc350617c& self);
 
 //@ target seastar::file_mapping::~file_mapping() noexcept
@@ -1517,6 +1593,7 @@ type_27439444ae5d7957 contract_5eb9346dcf27ae026406(const type_541049ddc350617c&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._addr == &old(self._addr)
 void contract_5f0bdcbaaddaa81b359a(type_ab4811415c4ae1e2& self) noexcept;
 
 //@ target seastar::posix_file_impl::list_directory::(lambda at src/core/file.cc:569:31)::operator()::(lambda at src/core/file.cc:570:24)::operator()() const
@@ -1534,6 +1611,7 @@ void contract_5f0bdcbaaddaa81b359a(type_ab4811415c4ae1e2& self) noexcept;
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_6151ebdcf8bc78154881(const type_e83e08bf87194d08& self);
 
 //@ target seastar::append_challenged_posix_file_impl::read_dma::(lambda at src/core/file.cc:1000:29)::operator()() const
@@ -1551,6 +1629,7 @@ bool contract_6151ebdcf8bc78154881(const type_e83e08bf87194d08& self);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_6342ebdc1d70d8b61e14(const type_67da96cf2445f8fb& self);
 
 //@ target seastar::append_challenged_posix_file_impl::dup()
@@ -1565,6 +1644,7 @@ type_1ccd4ff48d738a8a contract_6342ebdc1d70d8b61e14(const type_67da96cf2445f8fb&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (nullptr)
 type_96590feb49c8d8d0 contract_63e5d472a93ba8fdb1a0(type_2a064dfd0c614938& self);
 
 //@ target seastar::append_challenged_posix_file_impl::write_dma(unsigned long, const void *, unsigned long, seastar::io_intent *) noexcept
@@ -1580,6 +1660,7 @@ type_96590feb49c8d8d0 contract_63e5d472a93ba8fdb1a0(type_2a064dfd0c614938& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_63eb517035717318c9db(type_2a064dfd0c614938& self, type_433ad827b46c52dd pos, type_f7f87915e479fb97 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_real_impl::read_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -1595,6 +1676,7 @@ type_85e298c11cea490f contract_63eb517035717318c9db(type_2a064dfd0c614938& self,
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_649c9113beea4fe8cb67(type_bf4a836266e0ed25& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::do_write_dma(unsigned long, const void *, unsigned long, seastar::io_intent *) noexcept
@@ -1610,6 +1692,7 @@ type_85e298c11cea490f contract_649c9113beea4fe8cb67(type_bf4a836266e0ed25& self,
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_85e298c11cea490f contract_65de152a69d72186d64f(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_f7f87915e479fb97 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file_mapping::flush() noexcept
@@ -1625,6 +1708,7 @@ type_85e298c11cea490f contract_65de152a69d72186d64f(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._addr != nullptr
 type_985ccee9f848aaa0 contract_672d38e921711d9bb84c(type_ab4811415c4ae1e2& self) noexcept;
 
 //@ target seastar::blockdev_file_impl::read_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -1640,6 +1724,7 @@ type_985ccee9f848aaa0 contract_672d38e921711d9bb84c(type_ab4811415c4ae1e2& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_688c2c25e4117b6659dc(type_4359207ee0df8971& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::truncate(unsigned long) noexcept
@@ -1654,6 +1739,7 @@ type_85e298c11cea490f contract_688c2c25e4117b6659dc(type_4359207ee0df8971& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_697bd303a936b3f9d63b(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::posix_file_impl::close::(lambda at src/core/file.cc:439:30)::operator()::(lambda at src/core/file.cc:442:78)::operator()() const
@@ -1671,6 +1757,7 @@ type_985ccee9f848aaa0 contract_697bd303a936b3f9d63b(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27439444ae5d7957 contract_6de9c6c0d0289ab740ab(const type_17cc6ce07ec8ac1e& self);
 
 //@ target seastar::append_challenged_posix_file_impl::read_dma::(lambda at src/core/file.cc:1022:9)::operator()()
@@ -1688,6 +1775,7 @@ type_27439444ae5d7957 contract_6de9c6c0d0289ab740ab(const type_17cc6ce07ec8ac1e&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_6e950087f676adf1df88(type_4275f45a66e1fc9c& self);
 
 //@ target seastar::posix_file_impl::do_write_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -1703,6 +1791,7 @@ type_85e298c11cea490f contract_6e950087f676adf1df88(type_4275f45a66e1fc9c& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._disk_write_dma_alignment != nullptr
 type_85e298c11cea490f contract_72d9969cbfc0634b22a4(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::close::(lambda at src/core/file.cc:1132:41)::operator()() const
@@ -1719,6 +1808,7 @@ type_85e298c11cea490f contract_72d9969cbfc0634b22a4(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._logical_size == &old(self._logical_size)
 void contract_73bf45af15e533b46e4b(const type_307515a1c1b3961f& self);
 
 //@ target seastar::posix_file_impl::list_directory::(lambda at src/core/file.cc:592:13)::operator()() const
@@ -1735,6 +1825,7 @@ void contract_73bf45af15e533b46e4b(const type_307515a1c1b3961f& self);
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_75894b9c63880ae1a36d(const type_99e1de437ce20984& self);
 
 //@ target seastar::append_challenged_posix_file_impl::write_dma::(lambda at src/core/file.cc:1035:9)::operator()() const
@@ -1752,6 +1843,7 @@ void contract_75894b9c63880ae1a36d(const type_99e1de437ce20984& self);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0734f0ae552d80ca contract_76cd0fe1c8cc0b9002e0(const type_7c85be832640bbff& self);
 
 //@ target seastar::(anonymous)::query_device_alignment_info(int, unsigned long)
@@ -1763,6 +1855,7 @@ type_0734f0ae552d80ca contract_76cd0fe1c8cc0b9002e0(const type_7c85be832640bbff&
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8d1624983909eedd contract_771401fcff7bdfe53a0b(int fd, type_1f8a0f0462616576 device_id);
 
 //@ target seastar::file::flush() noexcept
@@ -1778,6 +1871,7 @@ type_8d1624983909eedd contract_771401fcff7bdfe53a0b(int fd, type_1f8a0f046261657
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_985ccee9f848aaa0 contract_775213574146b65ba507(type_e462a81f8bacb6c1& self) noexcept;
 
 //@ target seastar::file::dma_read_impl(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -1794,6 +1888,7 @@ type_985ccee9f848aaa0 contract_775213574146b65ba507(type_e462a81f8bacb6c1& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_85e298c11cea490f contract_778647554af8cb766fb8(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file_handle::to_file() &&
@@ -1807,6 +1902,7 @@ type_85e298c11cea490f contract_778647554af8cb766fb8(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_3b9c358f36f0a31b contract_78351085f8e1cd04b9ce(type_1b97f52d0e03e154& self);
 
 //@ target seastar::posix_file_impl::fcntl(int, unsigned long) noexcept
@@ -1819,6 +1915,7 @@ type_3b9c358f36f0a31b contract_78351085f8e1cd04b9ce(type_1b97f52d0e03e154& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_6e1f58bafa395a4b contract_78719cfe92836803f553(type_6498f4aa13ff7d34& self, int op, type_acd88a2345108354 arg) noexcept;
 
 //@ target seastar::posix_file_impl::fdatasync::(lambda at src/core/file.cc:267:66)::operator()() const
@@ -1836,6 +1933,7 @@ type_6e1f58bafa395a4b contract_78719cfe92836803f553(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27439444ae5d7957 contract_7b97a2d6ca92cfeb428e(const type_aeb7352b5e31c043& self);
 
 //@ target seastar::append_challenged_posix_file_impl::must_run_alone(const seastar::append_challenged_posix_file_impl::op &) const noexcept
@@ -1848,6 +1946,7 @@ type_27439444ae5d7957 contract_7b97a2d6ca92cfeb428e(const type_aeb7352b5e31c043&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._fsync_is_exclusive != nullptr
 bool contract_7bea8fc3e3eb73851e5d(const type_2a064dfd0c614938& self, type_42db88bd3be5a8ec candidate) noexcept;
 
 //@ target seastar::file::fcntl_short(int, unsigned long) noexcept
@@ -1861,6 +1960,7 @@ bool contract_7bea8fc3e3eb73851e5d(const type_2a064dfd0c614938& self, type_42db8
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_6e1f58bafa395a4b contract_835c3574e871f2e71a5b(type_e462a81f8bacb6c1& self, int op, type_acd88a2345108354 arg) noexcept;
 
 //@ target seastar::posix_file_impl::statat(std::basic_string_view<char>, int) noexcept
@@ -1875,6 +1975,7 @@ type_6e1f58bafa395a4b contract_835c3574e871f2e71a5b(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_a6ac043a537d323f contract_845b63bcf4efc70e500d(type_6498f4aa13ff7d34& self, type_944a8c1d9b091ec2 name, int flags) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::size_changing(const seastar::append_challenged_posix_file_impl::op &) const noexcept
@@ -1887,6 +1988,7 @@ type_a6ac043a537d323f contract_845b63bcf4efc70e500d(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_85160e690e37240345cf(const type_2a064dfd0c614938& self, type_42db88bd3be5a8ec candidate) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::close::(lambda at src/core/file.cc:1136:21)::operator()(seastar::future<>) const
@@ -1904,6 +2006,7 @@ bool contract_85160e690e37240345cf(const type_2a064dfd0c614938& self, type_42db8
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._closing_state != nullptr
 type_06ac888f7d20997f contract_862ef2fcf989984c623c(const type_a01632662d754d25& self, type_985ccee9f848aaa0 f);
 
 //@ target seastar::file_impl::fcntl_short(int, unsigned long) noexcept
@@ -1917,6 +2020,7 @@ type_06ac888f7d20997f contract_862ef2fcf989984c623c(const type_a01632662d754d25&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_6e1f58bafa395a4b contract_8c91f02cfd46961b6992(type_3974de7c648a790b& self, int op, type_acd88a2345108354 arg) noexcept;
 
 //@ target seastar::file_handle::to_file() const &
@@ -1930,6 +2034,7 @@ type_6e1f58bafa395a4b contract_8c91f02cfd46961b6992(type_3974de7c648a790b& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_3b9c358f36f0a31b contract_8c9c67d0b612238fa691(const type_1b97f52d0e03e154& self);
 
 //@ target seastar::append_challenged_posix_file_impl::stat() noexcept
@@ -1944,6 +2049,7 @@ type_3b9c358f36f0a31b contract_8c9c67d0b612238fa691(const type_1b97f52d0e03e154&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._logical_size != nullptr
 type_a6ac043a537d323f contract_8d5dfc1670e85c40346c(type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::posix_file_real_impl::dup()
@@ -1958,6 +2064,7 @@ type_a6ac043a537d323f contract_8d5dfc1670e85c40346c(type_2a064dfd0c614938& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_96590feb49c8d8d0 contract_8e629978cee42f70bf54(type_bf4a836266e0ed25& self);
 
 //@ target seastar::file::statat(std::basic_string_view<char>, int) noexcept
@@ -1973,6 +2080,7 @@ type_96590feb49c8d8d0 contract_8e629978cee42f70bf54(type_bf4a836266e0ed25& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_a6ac043a537d323f contract_8efa8b2aa0034ec144a5(type_e462a81f8bacb6c1& self, type_944a8c1d9b091ec2 name, int flags) noexcept;
 
 //@ target seastar::reactor::fdatasync(int) noexcept
@@ -1988,6 +2096,7 @@ type_a6ac043a537d323f contract_8efa8b2aa0034ec144a5(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._cfg != nullptr
 type_985ccee9f848aaa0 contract_90a31a98c31685624a7c(type_8cf4ffed8189d470& self, int fd) noexcept;
 
 //@ target seastar::file::allocate(unsigned long, unsigned long) noexcept
@@ -1999,6 +2108,7 @@ type_985ccee9f848aaa0 contract_90a31a98c31685624a7c(type_8cf4ffed8189d470& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_985ccee9f848aaa0 contract_93673fad835c499f1a65(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd position, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::file_handle::file_handle(const seastar::file_handle &)
@@ -2012,6 +2122,7 @@ type_985ccee9f848aaa0 contract_93673fad835c499f1a65(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == x
 void contract_94048a4df748a1cb072f(type_1b97f52d0e03e154& self, type_a1b85e0a39c8709e x);
 
 //@ target seastar::posix_file_impl::ioctl::(lambda at src/core/file.cc:317:66)::operator()()
@@ -2027,6 +2138,7 @@ void contract_94048a4df748a1cb072f(type_1b97f52d0e03e154& self, type_a1b85e0a39c
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_27439444ae5d7957 contract_958d263f143e2c6ab7ff(type_a1bd6dcb103512b2& self);
 
 //@ target seastar::posix_file_impl::allocate::(lambda at src/core/file.cc:381:66)::operator()()
@@ -2042,6 +2154,7 @@ type_27439444ae5d7957 contract_958d263f143e2c6ab7ff(type_a1bd6dcb103512b2& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_27439444ae5d7957 contract_97da10dce056a89f576d(type_12d9dff319a5b8da& self);
 
 //@ target seastar::make_list_directory_fallback_generator::(lambda at src/core/file.cc:1663:39)::operator()() const
@@ -2057,6 +2170,7 @@ type_27439444ae5d7957 contract_97da10dce056a89f576d(type_12d9dff319a5b8da& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_98db75b6a468f8e8ad63(const type_40520fa68839759e& self);
 
 //@ target seastar::file::dma_write_impl(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -2073,6 +2187,7 @@ type_985ccee9f848aaa0 contract_98db75b6a468f8e8ad63(const type_40520fa68839759e&
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_85e298c11cea490f contract_9c3c3898afa8e0f2afd6(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file::file(seastar::file_handle &&) noexcept
@@ -2085,6 +2200,7 @@ type_85e298c11cea490f contract_9c3c3898afa8e0f2afd6(type_e462a81f8bacb6c1& self,
 //@ throws false
 //@ modifies self
 //@ modifies handle
+//@ ensures self == old(handle)
 void contract_9df33ba81e74677d1a5d(type_e462a81f8bacb6c1& self, type_f3594afcce333ea2 handle) noexcept;
 
 //@ target seastar::file::truncate(unsigned long) noexcept
@@ -2100,6 +2216,7 @@ void contract_9df33ba81e74677d1a5d(type_e462a81f8bacb6c1& self, type_f3594afcce3
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_985ccee9f848aaa0 contract_9df9e624a235a8db5c5f(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::allocate(unsigned long, unsigned long) noexcept
@@ -2112,6 +2229,7 @@ type_985ccee9f848aaa0 contract_9df9e624a235a8db5c5f(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a1350ecdf813e95ae174(type_2a064dfd0c614938& self, type_433ad827b46c52dd position, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::blockdev_file_impl::allocate(unsigned long, unsigned long) noexcept
@@ -2124,6 +2242,7 @@ type_985ccee9f848aaa0 contract_a1350ecdf813e95ae174(type_2a064dfd0c614938& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a27b668aeb24e6ace377(type_4359207ee0df8971& self, type_433ad827b46c52dd position, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::internal::query_statx_mem_align(int)
@@ -2139,6 +2258,7 @@ type_985ccee9f848aaa0 contract_a27b668aeb24e6ace377(type_4359207ee0df8971& self,
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_582783576891d328 contract_a4b478b81a34d53752bf(int fd);
 
 //@ target seastar::file::fcntl(int, unsigned long) noexcept
@@ -2152,6 +2272,7 @@ type_582783576891d328 contract_a4b478b81a34d53752bf(int fd);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_6e1f58bafa395a4b contract_a552f0e56e8360f4f1bf(type_e462a81f8bacb6c1& self, int op, type_acd88a2345108354 arg) noexcept;
 
 //@ target seastar::make_list_directory_fallback_generator(seastar::file_impl &)
@@ -2165,6 +2286,8 @@ type_6e1f58bafa395a4b contract_a552f0e56e8360f4f1bf(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_io_consistent(me, result)
 //@ throws true
 //@ modifies me
+//@ ensures &result != nullptr
+//@ progress assumes(runnable_eventually_polled, wake_eventually_delivered) eventually(directory_exhausted)
 type_885d1bd1ee3eb52b contract_a751348e63d3bf232efe(type_1857ff3032fc988f me);
 
 //@ target seastar::open_file_dma(std::basic_string_view<char>, seastar::open_flags, seastar::file_open_options) noexcept
@@ -2178,6 +2301,7 @@ type_885d1bd1ee3eb52b contract_a751348e63d3bf232efe(type_1857ff3032fc988f me);
 //@ ensures posix_file_io_consistent(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_9e0817576868fb4b contract_a7e10a0518681b49e7dc(type_944a8c1d9b091ec2 name, type_7c58b2f811625ce3 flags, type_29f0399a6ef9d0b8 options) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::flush::(lambda at src/core/file.cc:1071:13)::operator()() const
@@ -2195,6 +2319,7 @@ type_9e0817576868fb4b contract_a7e10a0518681b49e7dc(type_944a8c1d9b091ec2 name, 
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._logical_size != nullptr
 type_985ccee9f848aaa0 contract_a808da403abb9ecde89c(const type_02cb717089de9412& self);
 
 //@ target seastar::posix_file_impl::~posix_file_impl() noexcept
@@ -2205,6 +2330,7 @@ type_985ccee9f848aaa0 contract_a808da403abb9ecde89c(const type_02cb717089de9412&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._refcount == &old(self._refcount)
 void contract_a8877d67e7cd5a4ab228(type_6498f4aa13ff7d34& self) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::allocate::(lambda at src/core/file.cc:1088:13)::operator()() const
@@ -2220,6 +2346,7 @@ void contract_a8877d67e7cd5a4ab228(type_6498f4aa13ff7d34& self) noexcept;
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a9b3f4454e3a5c694641(const type_867e5d974309622d& self);
 
 //@ target seastar::file::dup()
@@ -2235,6 +2362,7 @@ type_985ccee9f848aaa0 contract_a9b3f4454e3a5c694641(const type_867e5d974309622d&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_1b97f52d0e03e154 contract_acaee8c49c7ff5c36ec3(type_e462a81f8bacb6c1& self);
 
 //@ target seastar::file_mapping::unmap::(lambda at src/core/file.cc:1189:66)::operator()() const
@@ -2248,6 +2376,7 @@ type_1b97f52d0e03e154 contract_acaee8c49c7ff5c36ec3(type_e462a81f8bacb6c1& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27439444ae5d7957 contract_ad26393b1fe6d100733e(const type_13c7329ef678e03b& self);
 
 //@ target seastar::posix_file_impl::fdatasync::fsync_io_desc::get_future()
@@ -2264,6 +2393,7 @@ type_27439444ae5d7957 contract_ad26393b1fe6d100733e(const type_13c7329ef678e03b&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._pr.get_future())
 type_985ccee9f848aaa0 contract_adf76bddc90d8ae8f165(type_24ecff48d0cc3f76& self);
 
 //@ target seastar::file::ioctl_short(unsigned long, void *) noexcept
@@ -2278,6 +2408,7 @@ type_985ccee9f848aaa0 contract_adf76bddc90d8ae8f165(type_24ecff48d0cc3f76& self)
 //@ throws false
 //@ modifies self
 //@ modifies argp
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_6e1f58bafa395a4b contract_ae219b6a2d101ee0d5e9(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd cmd, type_bbccd59c2eb9b737 argp) noexcept;
 
 //@ target seastar::posix_file_impl::read_directory::(lambda at src/core/file.cc:507:66)::operator()() const
@@ -2295,6 +2426,7 @@ type_6e1f58bafa395a4b contract_ae219b6a2d101ee0d5e9(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_be27e18e8c56f815 contract_af8e9ee78eb4cd68fcdf(const type_e75c68c6fa4cc22b& self);
 
 //@ target seastar::append_challenged_posix_file_impl::write_dma::(lambda at src/core/file.cc:1052:9)::operator()()
@@ -2312,6 +2444,7 @@ type_be27e18e8c56f815 contract_af8e9ee78eb4cd68fcdf(const type_e75c68c6fa4cc22b&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_0734f0ae552d80ca contract_b0235cef34523e5b0637(type_6c082098cf1524e1& self);
 
 //@ target seastar::file::experimental_list_directory()
@@ -2327,6 +2460,7 @@ type_0734f0ae552d80ca contract_b0235cef34523e5b0637(type_6c082098cf1524e1& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_885d1bd1ee3eb52b contract_b3b2a164808138ee3336(type_e462a81f8bacb6c1& self);
 
 //@ target seastar::posix_file_impl::list_directory::(lambda at src/core/file.cc:569:31)::operator()::(lambda at src/core/file.cc:571:34)::operator()::(lambda at src/core/file.cc:573:73)::operator()(type-parameter-0-0) const
@@ -2344,6 +2478,7 @@ type_885d1bd1ee3eb52b contract_b3b2a164808138ee3336(type_e462a81f8bacb6c1& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b3b4eaa8b5cf21c0fef7(const type_9a4d90fbe5a3db16& self, type_929260ad9b9ea9fe size);
 
 //@ target seastar::posix_file_impl::mmap(unsigned long, seastar::mmap_prot, seastar::bool_class<seastar::mmap_private_tag>, unsigned long) noexcept
@@ -2356,6 +2491,7 @@ type_929260ad9b9ea9fe contract_b3b4eaa8b5cf21c0fef7(const type_9a4d90fbe5a3db16&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_04db1ba9ff655d48 contract_b53a53ff265a74a5bdb3(type_6498f4aa13ff7d34& self, type_1ccd4ff48d738a8a length, type_4173c9c6deb03aa5 prot, type_672a7ddcb220abb9 priv, type_1ccd4ff48d738a8a offset) noexcept;
 
 //@ target seastar::file::size() const noexcept
@@ -2367,6 +2503,7 @@ type_04db1ba9ff655d48 contract_b53a53ff265a74a5bdb3(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._file_impl == old(self._file_impl) && &result != nullptr
 type_98144aca63b49392 contract_b726852d85d90c959e3b(const type_e462a81f8bacb6c1& self) noexcept;
 
 //@ target seastar::posix_file_impl::list_directory(std::function<seastar::future<> (seastar::directory_entry)>)
@@ -2385,6 +2522,7 @@ type_98144aca63b49392 contract_b726852d85d90c959e3b(const type_e462a81f8bacb6c1&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_38e9051dd6cafcab contract_b9254d4013dd5ac141c9(type_6498f4aa13ff7d34& self, type_ec05c965f280e08d next);
 
 //@ target seastar::posix_file_impl::close::(lambda at src/core/file.cc:451:24)::operator()(seastar::syscall_result<int>) const
@@ -2401,6 +2539,7 @@ type_38e9051dd6cafcab contract_b9254d4013dd5ac141c9(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_b9d925fcb2e4bc94c186(const type_d2bbaba34f926e90& self, type_27439444ae5d7957 sr);
 
 //@ target seastar::xfs_concurrency_from_kernel_version()
@@ -2412,6 +2551,7 @@ void contract_b9d925fcb2e4bc94c186(const type_d2bbaba34f926e90& self, type_27439
 //@ ensures posix_file_io_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_bd1061a2f0e050ec0d69();
 
 //@ target seastar::append_challenged_posix_file_impl::truncate(unsigned long) noexcept
@@ -2426,6 +2566,7 @@ unsigned int contract_bd1061a2f0e050ec0d69();
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._committed_size != nullptr
 type_985ccee9f848aaa0 contract_bef4636414e49cd66fcb(type_2a064dfd0c614938& self, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::blockdev_file_impl::size() noexcept
@@ -2438,6 +2579,7 @@ type_985ccee9f848aaa0 contract_bef4636414e49cd66fcb(type_2a064dfd0c614938& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_98144aca63b49392 contract_c292add25d195b6101cb(type_4359207ee0df8971& self) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::commit_size(unsigned long) noexcept
@@ -2449,6 +2591,7 @@ type_98144aca63b49392 contract_c292add25d195b6101cb(type_4359207ee0df8971& self)
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._committed_size == &old(self._committed_size)
 void contract_c61908c55de47a3adafb(type_2a064dfd0c614938& self, type_433ad827b46c52dd size) noexcept;
 
 //@ target seastar::file::list_directory(std::function<seastar::future<> (seastar::directory_entry)>)
@@ -2466,6 +2609,7 @@ void contract_c61908c55de47a3adafb(type_2a064dfd0c614938& self, type_433ad827b46
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_38e9051dd6cafcab contract_c6a9605e0766ea3b7150(type_e462a81f8bacb6c1& self, type_ec05c965f280e08d next);
 
 //@ target seastar::append_challenged_posix_file_impl::read_dma(unsigned long, void *, unsigned long, seastar::io_intent *) noexcept
@@ -2482,6 +2626,7 @@ type_38e9051dd6cafcab contract_c6a9605e0766ea3b7150(type_e462a81f8bacb6c1& self,
 //@ modifies self
 //@ modifies buffer
 //@ modifies intent
+//@ ensures &result != nullptr && &self._logical_size != nullptr
 type_85e298c11cea490f contract_c8884a5253fadfb61dcc(type_2a064dfd0c614938& self, type_433ad827b46c52dd pos, type_bbccd59c2eb9b737 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file_impl::ioctl(unsigned long, void *) noexcept
@@ -2496,6 +2641,7 @@ type_85e298c11cea490f contract_c8884a5253fadfb61dcc(type_2a064dfd0c614938& self,
 //@ throws false
 //@ modifies self
 //@ modifies argp
+//@ ensures &result != nullptr
 type_6e1f58bafa395a4b contract_c9c3d0d1ad125d7d6863(type_3974de7c648a790b& self, type_433ad827b46c52dd cmd, type_bbccd59c2eb9b737 argp) noexcept;
 
 //@ target seastar::make_file_impl(int, seastar::file_open_options, int, stat) noexcept
@@ -2509,6 +2655,7 @@ type_6e1f58bafa395a4b contract_c9c3d0d1ad125d7d6863(type_3974de7c648a790b& self,
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7895522d551e2118 contract_cbb0057e61747a5780b2(int fd, type_29f0399a6ef9d0b8 options, int flags, type_91cef7714ece08fd st) noexcept;
 
 //@ target seastar::posix_file_impl::read_maybe_eof(unsigned long, unsigned long, seastar::io_intent *)
@@ -2526,6 +2673,7 @@ type_7895522d551e2118 contract_cbb0057e61747a5780b2(int fd, type_29f0399a6ef9d0b
 //@ throws true
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._memory_dma_alignment != nullptr
 type_6919a0c366a19f97 contract_cc674e820abbff2ba0a4(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent);
 
 //@ target seastar::posix_file_impl::list_directory::(lambda at src/core/file.cc:594:25)::operator()(std::__exception_ptr::exception_ptr) const
@@ -2540,6 +2688,7 @@ type_6919a0c366a19f97 contract_cc674e820abbff2ba0a4(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_d4bdb38b9c54aa1d19f7(const type_aed0171df65b297d& self, type_57beb24ed10e6c79 ignored);
 
 //@ target seastar::posix_file_impl::allocate(unsigned long, unsigned long) noexcept
@@ -2552,6 +2701,7 @@ void contract_d4bdb38b9c54aa1d19f7(const type_aed0171df65b297d& self, type_57beb
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_da11b08c2bf60f839f61(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd position, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::posix_file_impl::close::(lambda at src/core/file.cc:439:30)::operator()() const noexcept
@@ -2567,6 +2717,7 @@ type_985ccee9f848aaa0 contract_da11b08c2bf60f839f61(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ddc845c721d40dd8 contract_ddda25aede5df1fcd9ec(const type_a69c55252767d6e5& self) noexcept;
 
 //@ target seastar::posix_file_impl::list_directory::(lambda at src/core/file.cc:569:31)::operator()() const
@@ -2584,6 +2735,7 @@ type_ddc845c721d40dd8 contract_ddda25aede5df1fcd9ec(const type_a69c55252767d6e5&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_de3a453a4a927025aeeb(const type_e3e0a42ab1736476& self);
 
 //@ target seastar::make_list_directory_fallback_generator::(lambda at src/core/file.cc:1666:24)::operator()::(lambda at src/core/file.cc:1668:69)::operator()(std::__exception_ptr::exception_ptr) const
@@ -2596,6 +2748,7 @@ type_985ccee9f848aaa0 contract_de3a453a4a927025aeeb(const type_e3e0a42ab1736476&
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_e084ab875d02c7a90dfa(const type_ec149d2617365acc& self, type_57beb24ed10e6c79 ignored);
 
 //@ target seastar::blockdev_file_impl::dup()
@@ -2612,6 +2765,7 @@ void contract_e084ab875d02c7a90dfa(const type_ec149d2617365acc& self, type_57beb
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_96590feb49c8d8d0 contract_e1f79dcd0392db643980(type_4359207ee0df8971& self);
 
 //@ target seastar::append_challenged_posix_file_impl::process_queue() noexcept
@@ -2623,6 +2777,7 @@ type_96590feb49c8d8d0 contract_e1f79dcd0392db643980(type_4359207ee0df8971& self)
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._q == &old(self._q)
 void contract_e21271568dd6f30a818f(type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::may_quit() const noexcept
@@ -2635,6 +2790,7 @@ void contract_e21271568dd6f30a818f(type_2a064dfd0c614938& self) noexcept;
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._closing_state != nullptr
 bool contract_e2fc9b95e09a1dcb3f68(const type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::blockdev_file_impl::discard(unsigned long, unsigned long) noexcept
@@ -2649,6 +2805,7 @@ bool contract_e2fc9b95e09a1dcb3f68(const type_2a064dfd0c614938& self) noexcept;
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_985ccee9f848aaa0 contract_e304d094b1d33de16cd7(type_4359207ee0df8971& self, type_433ad827b46c52dd offset, type_433ad827b46c52dd length) noexcept;
 
 //@ target seastar::posix_file_handle_impl::clone() const
@@ -2664,6 +2821,7 @@ type_985ccee9f848aaa0 contract_e304d094b1d33de16cd7(type_4359207ee0df8971& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_96590feb49c8d8d0 contract_e531be73a5a54e45a0d5(const type_1b39495edf089070& self);
 
 //@ target seastar::posix_file_impl::configure_io_lengths() noexcept
@@ -2675,6 +2833,7 @@ type_96590feb49c8d8d0 contract_e531be73a5a54e45a0d5(const type_1b39495edf089070&
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._io_queue == &old(self._io_queue)
 void contract_e578f14ebbec37637899(type_6498f4aa13ff7d34& self) noexcept;
 
 //@ target seastar::posix_file_impl::fcntl_short(int, unsigned long) noexcept
@@ -2687,6 +2846,7 @@ void contract_e578f14ebbec37637899(type_6498f4aa13ff7d34& self) noexcept;
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_6e1f58bafa395a4b contract_e7c5f84cb7da049e3d31(type_6498f4aa13ff7d34& self, int op, type_acd88a2345108354 arg) noexcept;
 
 //@ target seastar::blockdev_file_impl::size::(lambda at src/core/file.cc:463:66)::operator()() const
@@ -2702,6 +2862,7 @@ type_6e1f58bafa395a4b contract_e7c5f84cb7da049e3d31(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_2aae14d589431d09 contract_e8209c632aa10660b12a(const type_9dbadb3c9d2eb580& self);
 
 //@ target seastar::posix_file_impl::do_read_dma(unsigned long, void *, unsigned long, seastar::io_intent *) noexcept
@@ -2718,6 +2879,7 @@ type_2aae14d589431d09 contract_e8209c632aa10660b12a(const type_9dbadb3c9d2eb580&
 //@ modifies self
 //@ modifies buffer
 //@ modifies intent
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_85e298c11cea490f contract_e8dc240c976b9cc642f8(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_bbccd59c2eb9b737 buffer, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::file::get_lifetime_hint_impl(int) noexcept
@@ -2729,6 +2891,7 @@ type_85e298c11cea490f contract_e8dc240c976b9cc642f8(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._file_impl != nullptr
 type_98144aca63b49392 contract_e8e546db1ffa69a2f55a(type_e462a81f8bacb6c1& self, int op) noexcept;
 
 //@ target seastar::posix_file_impl::ioctl_short(unsigned long, void *) noexcept
@@ -2742,6 +2905,7 @@ type_98144aca63b49392 contract_e8e546db1ffa69a2f55a(type_e462a81f8bacb6c1& self,
 //@ throws false
 //@ modifies self
 //@ modifies argp
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_6e1f58bafa395a4b contract_e97938cf47450a1d37b6(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd cmd, type_bbccd59c2eb9b737 argp) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::close::(lambda at src/core/file.cc:1136:21)::operator()::(lambda at src/core/file.cc:1140:49)::operator()() const
@@ -2758,6 +2922,7 @@ type_6e1f58bafa395a4b contract_e97938cf47450a1d37b6(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._closing_state == &old(self._closing_state)
 void contract_ea5f7ef0236402d8b941(const type_c2bfbbed50cdbcf5& self);
 
 //@ target seastar::file_impl::dup()
@@ -2773,6 +2938,7 @@ void contract_ea5f7ef0236402d8b941(const type_c2bfbbed50cdbcf5& self);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_96590feb49c8d8d0 contract_ed96cba46a9074a8a871(type_3974de7c648a790b& self);
 
 //@ target seastar::append_challenged_posix_file_impl::append_challenged_posix_file_impl(int, seastar::open_flags, seastar::file_open_options, const seastar::internal::fs_info &, unsigned long)
@@ -2785,6 +2951,7 @@ type_96590feb49c8d8d0 contract_ed96cba46a9074a8a871(type_3974de7c648a790b& self)
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._committed_size == self._logical_size
 void contract_edb2e5e5680f464cdd46(type_2a064dfd0c614938& self, int fd, type_7c58b2f811625ce3 f, type_29f0399a6ef9d0b8 options, type_013cd8eacd44e624 fsi, type_1f8a0f0462616576 device_id);
 
 //@ target seastar::make_file_impl::(lambda at src/core/file.cc:1398:42)::operator()(statfs) const
@@ -2802,6 +2969,7 @@ void contract_edb2e5e5680f464cdd46(type_2a064dfd0c614938& self, int fd, type_7c5
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7895522d551e2118 contract_eebbbe029ea53408f437(const type_72dd16c62011e355& self, type_b7c9ae2430f824a6 sfs);
 
 //@ target seastar::append_challenged_posix_file_impl::appending_write(const seastar::append_challenged_posix_file_impl::op &) const noexcept
@@ -2816,6 +2984,7 @@ type_7895522d551e2118 contract_eebbbe029ea53408f437(const type_72dd16c62011e355&
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._committed_size != nullptr
 bool contract_f23ddf513bd5cf960f90(const type_2a064dfd0c614938& self, type_42db88bd3be5a8ec candidate) noexcept;
 
 //@ target seastar::posix_file_impl::size() noexcept
@@ -2828,6 +2997,7 @@ bool contract_f23ddf513bd5cf960f90(const type_2a064dfd0c614938& self, type_42db8
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_98144aca63b49392 contract_f39ed1f6668109d18bad(type_6498f4aa13ff7d34& self) noexcept;
 
 //@ target seastar::posix_file_impl::do_read_dma(unsigned long, std::vector<iovec>, seastar::io_intent *) noexcept
@@ -2843,6 +3013,7 @@ type_98144aca63b49392 contract_f39ed1f6668109d18bad(type_6498f4aa13ff7d34& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr && &self._disk_read_dma_alignment != nullptr
 type_85e298c11cea490f contract_f65fb10483d5367527ab(type_6498f4aa13ff7d34& self, type_433ad827b46c52dd pos, type_8f9bb811b8368a7c iov, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::size() noexcept
@@ -2855,6 +3026,7 @@ type_85e298c11cea490f contract_f65fb10483d5367527ab(type_6498f4aa13ff7d34& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._logical_size != nullptr
 type_98144aca63b49392 contract_f661bd63e42bbdad5f53(type_2a064dfd0c614938& self) noexcept;
 
 //@ target seastar::file_mapping::unmap() noexcept
@@ -2866,6 +3038,7 @@ type_98144aca63b49392 contract_f661bd63e42bbdad5f53(type_2a064dfd0c614938& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._addr != nullptr
 type_985ccee9f848aaa0 contract_f7ad189b48df71a3de19(type_ab4811415c4ae1e2& self) noexcept;
 
 //@ target seastar::posix_file_impl::close() noexcept
@@ -2880,6 +3053,7 @@ type_985ccee9f848aaa0 contract_f7ad189b48df71a3de19(type_ab4811415c4ae1e2& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures self._fd == -1 && self._refcount == nullptr
 type_985ccee9f848aaa0 contract_f85dc08bd3397d254c12(type_6498f4aa13ff7d34& self) noexcept;
 
 //@ target seastar::posix_file_impl::stat() noexcept
@@ -2894,6 +3068,7 @@ type_985ccee9f848aaa0 contract_f85dc08bd3397d254c12(type_6498f4aa13ff7d34& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_a6ac043a537d323f contract_f892d69899149298a57a(type_6498f4aa13ff7d34& self) noexcept;
 
 //@ target seastar::file::dma_read_impl(unsigned long, unsigned long, seastar::io_intent *) noexcept
@@ -2910,6 +3085,7 @@ type_a6ac043a537d323f contract_f892d69899149298a57a(type_6498f4aa13ff7d34& self)
 //@ throws false
 //@ modifies self
 //@ modifies intent
+//@ ensures &result != nullptr
 type_6919a0c366a19f97 contract_f8b190bd39f74844e7d7(type_e462a81f8bacb6c1& self, type_433ad827b46c52dd pos, type_1ccd4ff48d738a8a len, type_833b12ef15f54f1b intent) noexcept;
 
 //@ target seastar::posix_file_impl::experimental_list_directory()
@@ -2926,6 +3102,7 @@ type_6919a0c366a19f97 contract_f8b190bd39f74844e7d7(type_e462a81f8bacb6c1& self,
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_885d1bd1ee3eb52b contract_fb5b95516e7754b0e9c3(type_6498f4aa13ff7d34& self);
 
 //@ target seastar::make_list_directory_generator(int)
@@ -2939,6 +3116,8 @@ type_885d1bd1ee3eb52b contract_fb5b95516e7754b0e9c3(type_6498f4aa13ff7d34& self)
 //@ ensures posix_file_io_consistent(fd, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
+//@ progress assumes(runnable_eventually_polled, external_call_eventually_completes) eventually(directory_exhausted)
 type_885d1bd1ee3eb52b contract_fbed942c09083c0259b4(int fd);
 
 //@ target seastar::append_challenged_posix_file_impl::enqueue_op(seastar::append_challenged_posix_file_impl::op &&)
@@ -2953,6 +3132,7 @@ type_885d1bd1ee3eb52b contract_fbed942c09083c0259b4(int fd);
 //@ throws true
 //@ modifies self
 //@ modifies op
+//@ ensures &self._q == &old(self._q)
 void contract_fcc0466a357ec8886d7f(type_2a064dfd0c614938& self, type_7e0c1585b18cb685 op);
 
 //@ target seastar::posix_file_impl::flush() noexcept
@@ -2967,6 +3147,7 @@ void contract_fcc0466a357ec8886d7f(type_2a064dfd0c614938& self, type_7e0c1585b18
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._durable != nullptr
 type_985ccee9f848aaa0 contract_fcf8dcb0f4db52cac589(type_6498f4aa13ff7d34& self) noexcept;
 
 //@ target seastar::append_challenged_posix_file_impl::read_dma::(lambda at src/core/file.cc:990:9)::operator()()
@@ -2984,6 +3165,7 @@ type_985ccee9f848aaa0 contract_fcf8dcb0f4db52cac589(type_6498f4aa13ff7d34& self)
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_85e298c11cea490f contract_fd161d0bbfef74622268(type_8dddb58cd12204bd& self);
 
 //@ target seastar::dirent_type(const seastar::internal::linux_abi::linux_dirent64 &)
@@ -2995,6 +3177,7 @@ type_85e298c11cea490f contract_fd161d0bbfef74622268(type_8dddb58cd12204bd& self)
 //@ ensures posix_file_io_consistent(de, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7f0edb6980f32fdc contract_fd4244f9d6eca6f6c515(type_7033f4caa241bdef de);
 
 //@ target seastar::blockdev_file_impl::discard::(lambda at src/core/file.cc:784:66)::operator()()
@@ -3012,6 +3195,7 @@ type_7f0edb6980f32fdc contract_fd4244f9d6eca6f6c515(type_7033f4caa241bdef de);
 //@ ensures posix_file_impl_state_valid(self) && posix_file_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_27439444ae5d7957 contract_fdc59892ce4aefdf01d5(type_6d370f816b6f325c& self);
 
 //@ target seastar::posix_file_impl::fdatasync::fsync_io_desc::set_exception(std::__exception_ptr::exception_ptr) noexcept
@@ -3025,5 +3209,6 @@ type_27439444ae5d7957 contract_fdc59892ce4aefdf01d5(type_6d370f816b6f325c& self)
 //@ ensures posix_file_impl_state_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._pr == &old(self._pr)
 void contract_ff974dfbe59ed07cd558(type_24ecff48d0cc3f76& self, type_57beb24ed10e6c79 eptr) noexcept;
 }

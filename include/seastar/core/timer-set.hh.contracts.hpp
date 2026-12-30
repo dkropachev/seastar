@@ -64,6 +64,7 @@ bool contract_156cd52f2b2c834f069e(type_47c24e3b06e9b21c& self, type_5a452c01b84
 //@ ensures timer_clock_reading_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_e073c602c13dfb19 contract_2b7fb0662805166b3ba8(type_47c24e3b06e9b21c& self) noexcept;
 
 //@ target seastar::timer_set::clear() noexcept
@@ -77,6 +78,7 @@ type_e073c602c13dfb19 contract_2b7fb0662805166b3ba8(type_47c24e3b06e9b21c& self)
 //@ ensures timer_wheel_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._non_empty_buckets == &old(self._non_empty_buckets)
 void contract_3059611d0998859757f0(type_47c24e3b06e9b21c& self) noexcept;
 
 //@ target seastar::timer_set::empty() const noexcept
@@ -104,6 +106,7 @@ bool contract_37a5953c2a19abfb8392(const type_47c24e3b06e9b21c& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies expired_timers
+//@ ensures &self == &old(self)
 void contract_602ea77e9d094325a0dc(type_47c24e3b06e9b21c& self, type_f41bcc287686e6e5 expired_timers) noexcept;
 
 //@ target seastar::timer_set::get_timestamp(type-parameter-0-0::time_point) noexcept
@@ -115,6 +118,7 @@ void contract_602ea77e9d094325a0dc(type_47c24e3b06e9b21c& self, type_f41bcc28768
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_6386af7252a5ee75 contract_76fbf2d9abb738f54902(type_e073c602c13dfb19 _time_point) noexcept;
 
 //@ target seastar::timer_set::get_index(type-parameter-0-0::duration::rep) const noexcept
@@ -143,6 +147,7 @@ int contract_95b6b888836c70320e8c(const type_47c24e3b06e9b21c& self, type_6386af
 //@ modifies self
 //@ modifies timer
 //@ modifies expired
+//@ ensures &self == &old(self)
 void contract_967e358a8a90135ba3dd(type_47c24e3b06e9b21c& self, type_5a452c01b8421074 timer, type_f41bcc287686e6e5 expired) noexcept;
 
 //@ target seastar::timer_set::get_timestamp(type-parameter-0-0 &) noexcept
@@ -154,6 +159,7 @@ void contract_967e358a8a90135ba3dd(type_47c24e3b06e9b21c& self, type_5a452c01b84
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies timer
+//@ ensures &result != nullptr
 type_6386af7252a5ee75 contract_9dcfe20dcb7e06e89e25(type_5a452c01b8421074 timer) noexcept;
 
 //@ target seastar::timer_set::get_next_timeout() const noexcept
@@ -167,6 +173,7 @@ type_6386af7252a5ee75 contract_9dcfe20dcb7e06e89e25(type_5a452c01b8421074 timer)
 //@ ensures timer_clock_reading_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._last == old(self._last) && &result != nullptr
 type_e073c602c13dfb19 contract_abb1ff33fb161a9c8a12(const type_47c24e3b06e9b21c& self) noexcept;
 
 //@ target seastar::timer_set::get_last_non_empty_bucket() const noexcept
@@ -203,6 +210,7 @@ int contract_d650b5d04a9fb0464fc3(const type_47c24e3b06e9b21c& self, type_5a452c
 //@ ensures timer_wheel_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_d94c3d323c9a51d436b1(type_47c24e3b06e9b21c& self) noexcept;
 
 //@ target seastar::timer_set::remove(type-parameter-0-0 &) noexcept
@@ -217,6 +225,7 @@ void contract_d94c3d323c9a51d436b1(type_47c24e3b06e9b21c& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies timer
+//@ ensures &self._buckets == &old(self._buckets)
 void contract_e8357c00b715692c9320(type_47c24e3b06e9b21c& self, type_5a452c01b8421074 timer) noexcept;
 
 //@ target seastar::timer_set::~timer_set<Timer, link>()
@@ -227,6 +236,7 @@ void contract_e8357c00b715692c9320(type_47c24e3b06e9b21c& self, type_5a452c01b84
 //@ ensures timer_wheel_unlinked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._buckets == &old(self._buckets)
 void contract_edc6b9663fa34186cbf4(type_47c24e3b06e9b21c& self);
 
 //@ target seastar::timer_set::expire(type-parameter-0-0::time_point) noexcept
@@ -240,5 +250,6 @@ void contract_edc6b9663fa34186cbf4(type_47c24e3b06e9b21c& self);
 //@ ensures timer_clock_reading_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._last != nullptr
 type_86c6bd1995707a41 contract_f225af63036792aeaeea(type_47c24e3b06e9b21c& self, type_e073c602c13dfb19 now) noexcept;
 }

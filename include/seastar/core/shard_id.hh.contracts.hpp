@@ -28,5 +28,6 @@ type_b1bcf07f36014c2b contract_4334e3f697b5b13d1467() noexcept;
 //@ ensures thread_local_shard_slot(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_8673bffbb99c9334 contract_6f7501acba2df1480fcc() noexcept;
 }

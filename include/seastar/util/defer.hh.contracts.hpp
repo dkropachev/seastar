@@ -52,6 +52,7 @@ void contract_65b12243de7c3262cf24(type_1fd56bcdbac4e491& self, type_75e065314c9
 //@ ensures !result_cancelled(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_d9aac878ee1a276f contract_7de2d6bef1d6b42e705f(type_4201cba68c0c3f34 func);
 
 //@ target seastar::deferred_action::~deferred_action<Func>()
@@ -64,6 +65,7 @@ type_d9aac878ee1a276f contract_7de2d6bef1d6b42e705f(type_4201cba68c0c3f34 func);
 //@ ensures invoked_exactly_once_iff_active(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._cancelled == &old(self._cancelled)
 void contract_9782a75e02be675da586(type_1fd56bcdbac4e491& self);
 
 //@ target seastar::deferred_action::deferred_action<Func>(const seastar::deferred_action<Func> &)

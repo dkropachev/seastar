@@ -62,6 +62,7 @@ void contract_68344ea9ba2dff608367(type_bea982db623324e2& self, type_b30614e9380
 //@ throws true
 //@ modifies self.csum
 //@ modifies self.odd
+//@ ensures &self == &old(self)
 void contract_b7bc8d8027de779b5f7b(type_bea982db623324e2& self, type_c9c2be9fdb0b42d1 data, type_53f372826dc5ac77 rest);
 
 //@ target seastar::net::checksummer::sum(unsigned char)

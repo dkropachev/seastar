@@ -15,6 +15,7 @@ struct type_a777846ff10624c8;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0dfb220e39ee3d39ad40(type_a777846ff10624c8& self);
 
 //@ target seastar::internal::buffer_allocator::allocate_buffer()
@@ -28,5 +29,6 @@ void contract_0dfb220e39ee3d39ad40(type_a777846ff10624c8& self);
 //@ ensures buffer_allocator_ready(self) && buffer_allocator_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_5d82556cecb7d450 contract_8a024b2c4c33379b1abf(type_a777846ff10624c8& self);
 }

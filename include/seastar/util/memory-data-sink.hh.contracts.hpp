@@ -38,6 +38,7 @@ type_1ccd4ff48d738a8a contract_07203bd52057d949e36f(const type_03fe33015f48512f&
 //@ throws true
 //@ modifies self
 //@ modifies bufs
+//@ ensures &result != nullptr && &self._container != nullptr
 type_985ccee9f848aaa0 contract_15a3b253d302c16b6ee4(type_03fe33015f48512f& self, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::util::basic_memory_data_sink::basic_memory_data_sink<Container, DefaultBufferSize>(type-parameter-0-0 &, unsigned long)
@@ -63,6 +64,7 @@ void contract_280cd77b67b252aa8419(type_03fe33015f48512f& self, type_0d942a7eeca
 //@ ensures memory_sink_valid(self) && ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_72625897f591ad834bd1(type_03fe33015f48512f& self);
 
 //@ target seastar::util::append_buffers(template-parameter-0-0<seastar::temporary_buffer<char>> &, std::span<seastar::temporary_buffer<char>>)
@@ -77,6 +79,7 @@ type_985ccee9f848aaa0 contract_72625897f591ad834bd1(type_03fe33015f48512f& self)
 //@ throws true
 //@ modifies c
 //@ modifies bufs
+//@ ensures &c == &old(c)
 void contract_828a41dcb6ca075a27ca(type_4f1ee35b6f33e0b3 c, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::util::basic_memory_data_sink::close()
@@ -88,5 +91,6 @@ void contract_828a41dcb6ca075a27ca(type_4f1ee35b6f33e0b3 c, type_7733aff5b35b351
 //@ ensures memory_sink_valid(self) && ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_c71ae272b1a8b4ba7e90(type_03fe33015f48512f& self);
 }

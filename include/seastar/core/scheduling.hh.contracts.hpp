@@ -125,6 +125,7 @@ bool contract_08f509c0269dbeb26478(const type_3b9f09396f520326& self) noexcept;
 //@ ensures scheduling_group_config_consistent(result)
 //@ throws true
 //@ modifies args
+//@ ensures &result != nullptr
 type_d1f17e921f7e143b contract_13659125f4694b5be1cd(type_9b7635f2196232e7 args);
 
 //@ target seastar::internal::scheduling_group_from_index(unsigned int) noexcept
@@ -197,6 +198,7 @@ bool contract_271b6ef2d32d516b49c3(const type_d42adfcd97de517f& self, type_6cb0c
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_31ecf066467961c85501(type_1a54b25f689a8c04& self, type_ecb58ad15fa27804 arg0) noexcept;
 
 //@ target seastar::scheduling_group_key_config::scheduling_group_key_config()
@@ -207,6 +209,7 @@ void contract_31ecf066467961c85501(type_1a54b25f689a8c04& self, type_ecb58ad15fa
 //@ ensures scheduling_group_slot_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_357a0ba9dc595ddb5b33(type_d3854f1a77de5219& self);
 
 //@ target seastar::make_scheduling_group_key_config::(lambda at include/seastar/core/scheduling.hh:287:24)::operator()(void *) const
@@ -217,6 +220,7 @@ void contract_357a0ba9dc595ddb5b33(type_d3854f1a77de5219& self);
 //@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
 //@ modifies p
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_442d74126aa1fc9bfbf4(const type_1ccc0beb709f1c32& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::scheduling_supergroup::is_root() const noexcept
@@ -248,6 +252,7 @@ type_d4ff23ae7cf91a39 contract_596bc733a8c01d0a039e() noexcept;
 //@ ensures scheduling_group_specific_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_af9308d669e26926 contract_6ec2ef154d0fc5d1b7d9() noexcept;
 
 //@ target seastar::scheduling_supergroup::scheduling_supergroup(unsigned int) noexcept
@@ -297,6 +302,7 @@ unsigned int contract_7dace7710f0d2d3b94e8(type_d4ff23ae7cf91a39 sg) noexcept;
 //@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
 //@ modifies p
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_85e89a9bc57a4a351362(const type_fe9afa4123618167& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::scheduling_group::active() const noexcept
@@ -342,6 +348,7 @@ type_1ccd4ff48d738a8a contract_a7c5f3241021849fcbe5(const type_32550820fcd94d40&
 //@ ensures scheduling_group_slot_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == type_info
 void contract_b11d17e4010453b22d74(type_d3854f1a77de5219& self, type_df950e19c51dabc9 type_info);
 
 //@ target seastar::make_scheduling_group_key_config::(lambda at include/seastar/core/scheduling.hh:290:23)::operator()(void *) const
@@ -352,6 +359,7 @@ void contract_b11d17e4010453b22d74(type_d3854f1a77de5219& self, type_df950e19c51
 //@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
 //@ modifies p
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b5ac141a77b34c454c38(const type_6dcc13d778979e1f& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::internal::apply_constructor(void *, type-parameter-0-1, std::integer_sequence<unsigned long, value-parameter-0-2...>)
@@ -363,6 +371,7 @@ type_929260ad9b9ea9fe contract_b5ac141a77b34c454c38(const type_6dcc13d778979e1f&
 //@ throws true
 //@ modifies pre_alocated_mem
 //@ modifies args
+//@ ensures &pre_alocated_mem == &old(pre_alocated_mem)
 void contract_be69802ab2e0c68c7d73(type_bbccd59c2eb9b737 pre_alocated_mem, type_f136ee78c33b641a args, type_14964722af1c82ca arg2);
 
 //@ target seastar::scheduling_supergroup::index() const noexcept
@@ -403,6 +412,7 @@ type_d4ff23ae7cf91a39 contract_d7719e24ea3499197398() noexcept;
 //@ ensures scheduling_group_slot_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_e270393f7084352fa9fb(type_1a54b25f689a8c04& self, type_53473949bf285909 arg0) noexcept;
 
 //@ target seastar::scheduling_group::operator!=(seastar::scheduling_group) const noexcept

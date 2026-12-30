@@ -31,6 +31,7 @@ struct record_6330a992fd225cb48eda;
 //@ throws false
 //@ modifies self
 //@ modifies b
+//@ ensures self == old(b)
 void contract_07c1e67547d19918faa4(type_a7114571b69d48b0& self, type_ebd61ac08a0b09a8 b) noexcept;
 
 //@ target seastar::util::temporary_buffer_data_source::temporary_buffer_data_source(seastar::temporary_buffer<char> &&) noexcept
@@ -42,6 +43,7 @@ void contract_07c1e67547d19918faa4(type_a7114571b69d48b0& self, type_ebd61ac08a0
 //@ throws false
 //@ modifies self._buf
 //@ modifies b
+//@ ensures self == old(b)
 void contract_2b56c9a8fe2f33e36267(type_29ec416684723491& self, type_7e2f108a392dad42 b) noexcept;
 
 //@ target seastar::util::as_input_stream(template-parameter-0-0<seastar::temporary_buffer<char>> &&)
@@ -52,6 +54,7 @@ void contract_2b56c9a8fe2f33e36267(type_29ec416684723491& self, type_7e2f108a392
 //@ ensures input_stream_wraps_memory_source(result)
 //@ throws true
 //@ modifies bufs
+//@ ensures &result != nullptr
 type_3088ab25720b884d contract_6614655669c67ac0ac4a(type_f47d24701a229aff bufs);
 
 //@ target seastar::util::temporary_buffer_data_source::get()
@@ -62,6 +65,7 @@ type_3088ab25720b884d contract_6614655669c67ac0ac4a(type_f47d24701a229aff bufs);
 //@ ensures next_chunk_or_eof_ready_future(self, result)
 //@ throws false
 //@ modifies self._buf
+//@ ensures &result != nullptr && &self._buf != nullptr
 type_c768435079fda568 contract_8935f5198e568a4118c2(type_29ec416684723491& self);
 
 //@ target seastar::util::basic_memory_data_source::get()
@@ -72,6 +76,7 @@ type_c768435079fda568 contract_8935f5198e568a4118c2(type_29ec416684723491& self)
 //@ ensures next_chunk_or_eof_ready_future(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._cur != nullptr
 type_c768435079fda568 contract_bc6bca40ed8b408eca1b(type_a7114571b69d48b0& self);
 
 //@ target seastar::util::as_input_stream(seastar::temporary_buffer<char> &&)
@@ -82,5 +87,6 @@ type_c768435079fda568 contract_bc6bca40ed8b408eca1b(type_a7114571b69d48b0& self)
 //@ ensures input_stream_wraps_memory_source(result)
 //@ throws true
 //@ modifies buf
+//@ ensures &result != nullptr
 type_3088ab25720b884d contract_f86dc87cc7644a6f0885(type_7e2f108a392dad42 buf);
 }

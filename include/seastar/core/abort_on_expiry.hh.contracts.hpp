@@ -26,6 +26,7 @@ struct record_d3a975e5136132e0f40e;
 //@ ensures abort_expiry_handle_valid(self) && abort_expiry_signal_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._as != nullptr
 type_929260ad9b9ea9fe contract_35b499b2b3f915630ce8(const type_a746235753c32adf& self);
 
 //@ target seastar::abort_on_expiry::abort_on_expiry<Clock>(type-parameter-0-0::time_point)
@@ -36,6 +37,7 @@ type_929260ad9b9ea9fe contract_35b499b2b3f915630ce8(const type_a746235753c32adf&
 //@ ensures abort_expiry_handle_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == timeout
 void contract_644a03e1fc7c3e0b60b2(type_a9efcd8f7e9784a5& self, type_e073c602c13dfb19 timeout);
 
 //@ target seastar::abort_on_expiry::abort_on_expiry<Clock>(seastar::abort_on_expiry<Clock> &&)

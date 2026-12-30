@@ -22,6 +22,7 @@ struct type_e632b7095b0bf32c;
 //@ ensures byteorder_encoding_exact(p)
 //@ throws false
 //@ modifies p
+//@ ensures &p == &old(p)
 void contract_03cc848b29a148dd3af4(type_95b6dac1fe486b61 p, type_e632b7095b0bf32c datum) noexcept;
 
 //@ target seastar::cpu_to_le(type-parameter-0-0) noexcept
@@ -33,6 +34,7 @@ void contract_03cc848b29a148dd3af4(type_95b6dac1fe486b61 p, type_e632b7095b0bf32
 //@ ensures byteorder_encoding_exact(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_196aba374057ed1c98ce(type_e632b7095b0bf32c x) noexcept;
 
 //@ target seastar::le_to_cpu(const seastar::unaligned<type-parameter-0-0> &) noexcept
@@ -44,6 +46,7 @@ type_e632b7095b0bf32c contract_196aba374057ed1c98ce(type_e632b7095b0bf32c x) noe
 //@ ensures byteorder_encoding_exact(v, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_2b9a9454af262772a688(type_4fb3255cbd63fb1d v) noexcept;
 
 //@ target seastar::read_be(const char *) noexcept
@@ -54,6 +57,7 @@ type_e632b7095b0bf32c contract_2b9a9454af262772a688(type_4fb3255cbd63fb1d v) noe
 //@ ensures byteorder_encoding_exact(p, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_3e7c89db608e8e1b5ef1(type_387c7058f6e8c669 p) noexcept;
 
 //@ target seastar::cpu_to_be(type-parameter-0-0) noexcept
@@ -65,6 +69,7 @@ type_e632b7095b0bf32c contract_3e7c89db608e8e1b5ef1(type_387c7058f6e8c669 p) noe
 //@ ensures byteorder_encoding_exact(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_4f01659b6e01ea3af2c5(type_e632b7095b0bf32c x) noexcept;
 
 //@ target seastar::le_to_cpu(type-parameter-0-0) noexcept
@@ -76,6 +81,7 @@ type_e632b7095b0bf32c contract_4f01659b6e01ea3af2c5(type_e632b7095b0bf32c x) noe
 //@ ensures byteorder_encoding_exact(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_522fb16602bb5cadc01f(type_e632b7095b0bf32c x) noexcept;
 
 //@ target seastar::produce_be(char *&, type-parameter-0-0) noexcept
@@ -86,6 +92,7 @@ type_e632b7095b0bf32c contract_522fb16602bb5cadc01f(type_e632b7095b0bf32c x) noe
 //@ ensures byteorder_encoding_exact(p)
 //@ throws false
 //@ modifies p
+//@ ensures &p == &old(p)
 void contract_8f5fdd748039148b0dd8(type_667b016281d359fe p, type_e632b7095b0bf32c datum) noexcept;
 
 //@ target seastar::read_le(const char *) noexcept
@@ -96,6 +103,7 @@ void contract_8f5fdd748039148b0dd8(type_667b016281d359fe p, type_e632b7095b0bf32
 //@ ensures byteorder_encoding_exact(p, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_937d85694c09f15bb2e4(type_387c7058f6e8c669 p) noexcept;
 
 //@ target seastar::consume_be(const char *&) noexcept
@@ -106,6 +114,7 @@ type_e632b7095b0bf32c contract_937d85694c09f15bb2e4(type_387c7058f6e8c669 p) noe
 //@ ensures byteorder_encoding_exact(p, result)
 //@ throws false
 //@ modifies p
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_9bbe234d11687817c81f(type_5f107698b4f108a9 p) noexcept;
 
 //@ target seastar::write_be(char *, type-parameter-0-0) noexcept
@@ -116,6 +125,7 @@ type_e632b7095b0bf32c contract_9bbe234d11687817c81f(type_5f107698b4f108a9 p) noe
 //@ ensures byteorder_encoding_exact(p)
 //@ throws false
 //@ modifies p
+//@ ensures &p == &old(p)
 void contract_9f3ab4ece2454b05fa12(type_95b6dac1fe486b61 p, type_e632b7095b0bf32c datum) noexcept;
 
 //@ target seastar::cpu_to_le(const seastar::unaligned<type-parameter-0-0> &) noexcept
@@ -127,6 +137,7 @@ void contract_9f3ab4ece2454b05fa12(type_95b6dac1fe486b61 p, type_e632b7095b0bf32
 //@ ensures byteorder_encoding_exact(v, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_a8355e6e27a4fdc51d06(type_4fb3255cbd63fb1d v) noexcept;
 
 //@ target seastar::be_to_cpu(type-parameter-0-0) noexcept
@@ -138,5 +149,6 @@ type_e632b7095b0bf32c contract_a8355e6e27a4fdc51d06(type_4fb3255cbd63fb1d v) noe
 //@ ensures byteorder_encoding_exact(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_cb49f0321db9d308df43(type_e632b7095b0bf32c x) noexcept;
 }

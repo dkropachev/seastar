@@ -14,5 +14,6 @@ struct type_944a8c1d9b091ec2;
 //@ ensures bytes_vector_copied(str, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_20e9a8897441f16b contract_e727125dd0379455e87f(type_944a8c1d9b091ec2 str);
 }

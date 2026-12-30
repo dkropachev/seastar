@@ -80,6 +80,7 @@ struct record_6502d5b243267b8c04c5;
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8aa3d9b834e5fd90 contract_01baaed37d1e57f9564d(const type_db493686c52fd80e& self) noexcept;
 
 //@ target seastar::chunked_fifo::pop_front() noexcept
@@ -92,6 +93,7 @@ type_8aa3d9b834e5fd90 contract_01baaed37d1e57f9564d(const type_db493686c52fd80e&
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._front_chunk == &old(self._front_chunk)
 void contract_05ebdf0da58beb5ff868(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::reserve(unsigned long)
@@ -104,6 +106,7 @@ void contract_05ebdf0da58beb5ff868(type_908eec9c8cc1fe4c& self) noexcept;
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._nfree_chunks == old(self._nfree_chunks) + 1
 void contract_097ebbc1f6cb3382ae49(type_908eec9c8cc1fe4c& self, type_1ccd4ff48d738a8a n);
 
 //@ target seastar::chunked_fifo::chunked_fifo<T, items_per_chunk, save_free_chunks>(seastar::chunked_fifo<T, items_per_chunk, save_free_chunks> &&) noexcept
@@ -116,6 +119,7 @@ void contract_097ebbc1f6cb3382ae49(type_908eec9c8cc1fe4c& self, type_1ccd4ff48d7
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_1ff5e5523a3a20a394b0(type_908eec9c8cc1fe4c& self, type_f24b1656dd8f2d3d x) noexcept;
 
 //@ target seastar::chunked_fifo::emplace_back(type-parameter-1-0 &&...)
@@ -128,6 +132,7 @@ void contract_1ff5e5523a3a20a394b0(type_908eec9c8cc1fe4c& self, type_f24b1656dd8
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._back_chunk == &old(self._back_chunk)
 void contract_25986a9b4946ed7c3a65(type_908eec9c8cc1fe4c& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::chunked_fifo::basic_iterator::operator++(int) noexcept
@@ -139,6 +144,7 @@ void contract_25986a9b4946ed7c3a65(type_908eec9c8cc1fe4c& self, type_7d8e6edaa97
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_74a648055f1fd00b contract_2d44d04f82eca4fe36df(type_db493686c52fd80e& self, int arg0) noexcept;
 
 //@ target seastar::chunked_fifo::basic_iterator::basic_iterator<IsConst>(const seastar::chunked_fifo::basic_iterator<value-parameter-2-0> &) noexcept
@@ -150,6 +156,7 @@ type_74a648055f1fd00b contract_2d44d04f82eca4fe36df(type_db493686c52fd80e& self,
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == o
 void contract_3318f98270d63982be94(type_db493686c52fd80e& self, type_3a93e652d6d247bc o) noexcept;
 
 //@ target seastar::chunked_fifo::empty() const noexcept
@@ -173,6 +180,7 @@ bool contract_35242c02d017fc7af27f(const type_908eec9c8cc1fe4c& self) noexcept;
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._front_chunk == old(self._front_chunk) && &result != nullptr
 type_e22a93b8c27cd2d5 contract_37eb87fbbaba9e263684(const type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::clear() noexcept
@@ -183,6 +191,7 @@ type_e22a93b8c27cd2d5 contract_37eb87fbbaba9e263684(const type_908eec9c8cc1fe4c&
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3eace9f91d3da4ddf077(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::~chunked_fifo<T, items_per_chunk, save_free_chunks>()
@@ -194,6 +203,7 @@ void contract_3eace9f91d3da4ddf077(type_908eec9c8cc1fe4c& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_44ed304512857b49d07e(type_908eec9c8cc1fe4c& self);
 
 //@ target seastar::chunked_fifo::basic_iterator::basic_iterator<IsConst>(std::conditional<value-parameter-1-0, const seastar::chunked_fifo::chunk, seastar::chunked_fifo::chunk>::type *) noexcept
@@ -205,6 +215,7 @@ void contract_44ed304512857b49d07e(type_908eec9c8cc1fe4c& self);
 //@ throws false
 //@ modifies self
 //@ modifies c
+//@ ensures self == c
 void contract_464f61c12222f9433659(type_db493686c52fd80e& self, type_d66d420c8ce07205 c) noexcept;
 
 //@ target seastar::chunked_fifo::shrink_to_fit() noexcept
@@ -215,6 +226,8 @@ void contract_464f61c12222f9433659(type_db493686c52fd80e& self, type_d66d420c8ce
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._free_chunks == &old(self._free_chunks)
+//@ decreases _free_chunks
 void contract_500776a16d2914e36392(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::end() const noexcept
@@ -227,6 +240,7 @@ void contract_500776a16d2914e36392(type_908eec9c8cc1fe4c& self) noexcept;
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_e22a93b8c27cd2d5 contract_5c8ffe1754c4692f7036(const type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::basic_iterator::operator++() noexcept
@@ -238,6 +252,7 @@ type_e22a93b8c27cd2d5 contract_5c8ffe1754c4692f7036(const type_908eec9c8cc1fe4c&
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures self._item_index == old(self._item_index) + 1
 type_bc6f5aba89ad10a9 contract_6299a565085027b25858(type_db493686c52fd80e& self) noexcept;
 
 //@ target seastar::chunked_fifo::mask(unsigned long) noexcept
@@ -249,6 +264,7 @@ type_bc6f5aba89ad10a9 contract_6299a565085027b25858(type_db493686c52fd80e& self)
 //@ ensures chunked_fifo_order_consistent(idx, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_62cf347cbc067df5412c(type_1ccd4ff48d738a8a idx) noexcept;
 
 //@ target seastar::chunked_fifo::back() const noexcept
@@ -263,6 +279,7 @@ type_1ccd4ff48d738a8a contract_62cf347cbc067df5412c(type_1ccd4ff48d738a8a idx) n
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f48c1a6649c43dd contract_64446b96738ced2967c5(const type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::maybe_item::~maybe_item()
@@ -273,6 +290,7 @@ type_1f48c1a6649c43dd contract_64446b96738ced2967c5(const type_908eec9c8cc1fe4c&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_6d11b91ddd7e178c4f0a(type_e6292ca004e737f4& self);
 
 //@ target seastar::chunked_fifo::front_chunk_delete() noexcept
@@ -283,6 +301,7 @@ void contract_6d11b91ddd7e178c4f0a(type_e6292ca004e737f4& self);
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._free_chunks == self._front_chunk && self._nfree_chunks == old(self._nfree_chunks) + 1 && self._nchunks == old(self._nchunks) - 1
 void contract_6e5933874f34387e64d7(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::ensure_room_back()
@@ -293,6 +312,7 @@ void contract_6e5933874f34387e64d7(type_908eec9c8cc1fe4c& self) noexcept;
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._back_chunk == &old(self._back_chunk)
 void contract_6f81e167fe70a87ded1c(type_908eec9c8cc1fe4c& self);
 
 //@ target seastar::chunked_fifo::front() const noexcept
@@ -307,6 +327,7 @@ void contract_6f81e167fe70a87ded1c(type_908eec9c8cc1fe4c& self);
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_700226d77ada9ee8e6af(const type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::size() const noexcept
@@ -319,6 +340,7 @@ type_f6921085750cc129 contract_700226d77ada9ee8e6af(const type_908eec9c8cc1fe4c&
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_8461caee9b071e94cb5e(const type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::chunked_fifo<T, items_per_chunk, save_free_chunks>(const seastar::chunked_fifo<T, items_per_chunk, save_free_chunks> &)
@@ -330,6 +352,7 @@ type_1ccd4ff48d738a8a contract_8461caee9b071e94cb5e(const type_908eec9c8cc1fe4c&
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == rhs
 void contract_8d1b7c29a2473bbc6297(type_908eec9c8cc1fe4c& self, type_e6cc95c5ba9e9b04 rhs);
 
 //@ target seastar::chunked_fifo::push_back(const type-parameter-0-0 &)
@@ -342,6 +365,7 @@ void contract_8d1b7c29a2473bbc6297(type_908eec9c8cc1fe4c& self, type_e6cc95c5ba9
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._back_chunk == &old(self._back_chunk)
 void contract_930d190d3f275da81b02(type_908eec9c8cc1fe4c& self, type_1f48c1a6649c43dd data);
 
 //@ target seastar::chunked_fifo::back() noexcept
@@ -355,6 +379,7 @@ void contract_930d190d3f275da81b02(type_908eec9c8cc1fe4c& self, type_1f48c1a6649
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_9416edf786952fbdcbf1(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::operator=(const seastar::chunked_fifo<T, items_per_chunk, save_free_chunks> &)
@@ -366,6 +391,7 @@ type_f6921085750cc129 contract_9416edf786952fbdcbf1(type_908eec9c8cc1fe4c& self)
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == rhs
 type_a5eae20cefae36b6 contract_9871f80891df6a1256c3(type_908eec9c8cc1fe4c& self, type_e6cc95c5ba9e9b04 rhs);
 
 //@ target seastar::chunked_fifo::basic_iterator::operator!=(const seastar::chunked_fifo::basic_iterator<IsConst> &) const noexcept
@@ -378,6 +404,7 @@ type_a5eae20cefae36b6 contract_9871f80891df6a1256c3(type_908eec9c8cc1fe4c& self,
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_9f48454a20097fd4e614(const type_db493686c52fd80e& self, type_ec649ef3a7cd6ef8 o) noexcept;
 
 //@ target seastar::chunked_fifo::operator==(const seastar::chunked_fifo<T, items_per_chunk, save_free_chunks> &) const
@@ -389,6 +416,7 @@ bool contract_9f48454a20097fd4e614(const type_db493686c52fd80e& self, type_ec649
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_b65eddda0a0e2afadf57(const type_908eec9c8cc1fe4c& self, type_e6cc95c5ba9e9b04 rhs);
 
 //@ target seastar::chunked_fifo::chunk::size() const
@@ -400,6 +428,7 @@ bool contract_b65eddda0a0e2afadf57(const type_908eec9c8cc1fe4c& self, type_e6cc9
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_ba4ccb648a58782efd00(const type_850c4690b65d5c4c& self);
 
 //@ target seastar::chunked_fifo::end() noexcept
@@ -411,6 +440,7 @@ type_1ccd4ff48d738a8a contract_ba4ccb648a58782efd00(const type_850c4690b65d5c4c&
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_70d93fd84ea65dba contract_c35760c43cbb90cfba4f(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::nfree_chunks() const noexcept
@@ -442,6 +472,8 @@ void contract_cb993a59905da0a368f1(type_db493686c52fd80e& self) noexcept;
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._nchunks == old(self._nchunks) - 1 && self._front_chunk == nullptr && self._back_chunk == self._front_chunk
+//@ decreases _back_chunk
 void contract_cc95e223e6381ef21316(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::basic_iterator::basic_iterator<IsConst>(std::conditional<value-parameter-1-0, const seastar::chunked_fifo::chunk, seastar::chunked_fifo::chunk>::type *, unsigned long) noexcept
@@ -466,6 +498,7 @@ void contract_e681a0e5c5f417bc7169(type_db493686c52fd80e& self, type_d66d420c8ce
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_a5eae20cefae36b6 contract_e96cb92e93ee05ae90d3(type_908eec9c8cc1fe4c& self, type_f24b1656dd8f2d3d x) noexcept;
 
 //@ target seastar::chunked_fifo::chunked_fifo<T, items_per_chunk, save_free_chunks>() noexcept
@@ -489,6 +522,7 @@ void contract_f1b922010786529a54fa(type_908eec9c8cc1fe4c& self) noexcept;
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_e22a93b8c27cd2d5 contract_f2879527e374f69889a5(const type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::back_chunk_new()
@@ -499,6 +533,7 @@ type_e22a93b8c27cd2d5 contract_f2879527e374f69889a5(const type_908eec9c8cc1fe4c&
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._nfree_chunks == old(self._nfree_chunks) - 1
 void contract_f319da40d90d9691f02f(type_908eec9c8cc1fe4c& self);
 
 //@ target seastar::chunked_fifo::cbegin() const noexcept
@@ -511,6 +546,7 @@ void contract_f319da40d90d9691f02f(type_908eec9c8cc1fe4c& self);
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._front_chunk == old(self._front_chunk) && &result != nullptr
 type_e22a93b8c27cd2d5 contract_f6f67eceb45c162a5c4e(const type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::push_back(type-parameter-0-0 &&)
@@ -524,6 +560,7 @@ type_e22a93b8c27cd2d5 contract_f6f67eceb45c162a5c4e(const type_908eec9c8cc1fe4c&
 //@ throws true
 //@ modifies self
 //@ modifies data
+//@ ensures &self._back_chunk == &old(self._back_chunk)
 void contract_f6fb5deaf2b730d247a1(type_908eec9c8cc1fe4c& self, type_dc1ed78c45d9add3 data);
 
 //@ target seastar::chunked_fifo::basic_iterator::operator==(const seastar::chunked_fifo::basic_iterator<IsConst> &) const noexcept
@@ -546,6 +583,7 @@ bool contract_f8246fa76086437dd98d(const type_db493686c52fd80e& self, type_ec649
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_f84f20baf4983348429b(type_e6292ca004e737f4& self) noexcept;
 
 //@ target seastar::chunked_fifo::begin() noexcept
@@ -557,6 +595,7 @@ void contract_f84f20baf4983348429b(type_e6292ca004e737f4& self) noexcept;
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._front_chunk != nullptr
 type_70d93fd84ea65dba contract_f9a94d45870b0e933bac(type_908eec9c8cc1fe4c& self) noexcept;
 
 //@ target seastar::chunked_fifo::basic_iterator::operator->() const noexcept
@@ -571,6 +610,7 @@ type_70d93fd84ea65dba contract_f9a94d45870b0e933bac(type_908eec9c8cc1fe4c& self)
 //@ ensures chunked_fifo_chain_valid(self) && chunked_fifo_order_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._chunk == old(self._chunk) && &result != nullptr
 type_50892c69470cb2ac contract_fca7664e1c56e91f0f8b(const type_db493686c52fd80e& self) noexcept;
 
 //@ target seastar::chunked_fifo::pop_front_n(unsigned long) noexcept
@@ -581,5 +621,6 @@ type_50892c69470cb2ac contract_fca7664e1c56e91f0f8b(const type_db493686c52fd80e&
 //@ ensures chunked_fifo_chain_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._front_chunk == &old(self._front_chunk)
 void contract_ff1397ae9c3c2f72ce65(type_908eec9c8cc1fe4c& self, type_1ccd4ff48d738a8a n) noexcept;
 }

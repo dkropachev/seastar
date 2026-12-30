@@ -31,6 +31,7 @@ bool contract_136d627b8bcd8a5f894e(const type_af70a7f01ec5546b& self, type_ab24c
 //@ ensures param_key_present(self, key) && param_value_returned(self, key, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_32b93502713659711dd3(const type_af70a7f01ec5546b& self, type_ab24cb8636b93760 key);
 
 //@ target seastar::httpd::parameters::operator[](const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -42,6 +43,7 @@ type_ab24cb8636b93760 contract_32b93502713659711dd3(const type_af70a7f01ec5546b&
 //@ ensures param_key_present_with_slash(self, key) && param_stripped_value_returned(self, key, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4f168b953a30da5c contract_3828a909bcfc600f9ea7(const type_af70a7f01ec5546b& self, type_ab24cb8636b93760 key);
 
 //@ target seastar::httpd::parameters::at(const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -53,6 +55,7 @@ type_4f168b953a30da5c contract_3828a909bcfc600f9ea7(const type_af70a7f01ec5546b&
 //@ ensures param_key_present(self, key) && param_value_returned(self, key, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_48d64e04a1ff53e8a827(const type_af70a7f01ec5546b& self, type_ab24cb8636b93760 key);
 
 //@ target seastar::httpd::parameters::set(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -63,6 +66,7 @@ type_ab24cb8636b93760 contract_48d64e04a1ff53e8a827(const type_af70a7f01ec5546b&
 //@ ensures param_entry_stored(self, key, value)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_56454dc80171e4bbeb28(type_af70a7f01ec5546b& self, type_ab24cb8636b93760 key, type_ab24cb8636b93760 value);
 
 //@ target seastar::httpd::parameters::clear()
@@ -73,6 +77,7 @@ void contract_56454dc80171e4bbeb28(type_af70a7f01ec5546b& self, type_ab24cb8636b
 //@ ensures params_map_empty(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a32dcb98b3847c43307b(type_af70a7f01ec5546b& self);
 
 //@ target seastar::httpd::parameters::get_decoded_param(const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -83,5 +88,6 @@ void contract_a32dcb98b3847c43307b(type_af70a7f01ec5546b& self);
 //@ ensures param_path_decoded_or_empty(self, key, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_f6227ef3b3ebf25e9240(const type_af70a7f01ec5546b& self, type_ab24cb8636b93760 key);
 }

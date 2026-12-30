@@ -28,6 +28,7 @@ struct record_7bb5ac0506d88ae4c104;
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._promise == &old(self._promise)
 void contract_1b296076b1b30ecca6fa(type_324108028faeb34b& self);
 
 //@ target seastar::syscall_work_queue::work()
@@ -39,6 +40,7 @@ void contract_1b296076b1b30ecca6fa(type_324108028faeb34b& self);
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3cac72098ca8c5bb5b80(type_ecdd2cfd2f97f96c& self);
 
 //@ target seastar::syscall_work_queue::work_item_returning::process()
@@ -49,6 +51,7 @@ void contract_3cac72098ca8c5bb5b80(type_ecdd2cfd2f97f96c& self);
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._result == &old(self._result)
 void contract_3fa8909bd2442c72c2cf(type_324108028faeb34b& self);
 
 //@ target seastar::syscall_work_queue::work_item_returning::get_future()
@@ -59,6 +62,7 @@ void contract_3fa8909bd2442c72c2cf(type_324108028faeb34b& self);
 //@ ensures syscall_wq_future_queued(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._promise.get_future())
 type_a7666b1bde793549 contract_4ae382e92b4aabdd0082(type_324108028faeb34b& self);
 
 //@ target seastar::syscall_work_queue::work_item::~work_item() noexcept
@@ -71,6 +75,7 @@ type_a7666b1bde793549 contract_4ae382e92b4aabdd0082(type_324108028faeb34b& self)
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4c78a68a98c040e1a6d7(type_cf95aacd471f29aa& self) noexcept;
 //@ target seastar::syscall_work_queue::work_item::set_exception(std::__exception_ptr::exception_ptr)
 //@ bind {"canonical_signature": "void (std::__exception_ptr::exception_ptr)", "id": "clang:601d585ea3d287fb09db2b378258b754c32d57194f965991da43099e192801d0", "owner": {"column": 22, "file": "src/core/syscall_work_queue.hh", "line": 45, "offset": 1527}, "ownership": "declaration", "profiles": {"c++23-debug": {"dependency_fingerprint": "d2ed23b50ffb498b924a039077441a177450e9a081f034a4c832915ff0ae4728", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "b2fb99d97e3cf36d3e5c3cbb384c5d1c1f47e4f0c9736def10b49e9e8781a288"}, "c++23-dev": {"dependency_fingerprint": "83a488b6e31f2de0e20d27440e13a278c4a7cf2657633ca8f17f459d92588c1b", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "b2fb99d97e3cf36d3e5c3cbb384c5d1c1f47e4f0c9736def10b49e9e8781a288"}, "c++23-release": {"dependency_fingerprint": "41a69c587a9f6a8ca755e2d71bc1273506842bcfcad8b09674ebbc9424f60781", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "b2fb99d97e3cf36d3e5c3cbb384c5d1c1f47e4f0c9736def10b49e9e8781a288"}, "c++26-debug": {"dependency_fingerprint": "4bac4067971f22beee3cbc75a4e2cd769735d6caf39dbccd99bec543a6712b44", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "b2fb99d97e3cf36d3e5c3cbb384c5d1c1f47e4f0c9736def10b49e9e8781a288"}, "c++26-dev": {"dependency_fingerprint": "2cabf547148136a1782e5d05f216ec3a226528425092c6a976f5a12114698117", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "b2fb99d97e3cf36d3e5c3cbb384c5d1c1f47e4f0c9736def10b49e9e8781a288"}, "c++26-release": {"dependency_fingerprint": "f0bb5576077e812985e32598ee0468dbb3c106540a4d50565ad5e7ac07197433", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "b2fb99d97e3cf36d3e5c3cbb384c5d1c1f47e4f0c9736def10b49e9e8781a288"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
@@ -80,6 +85,7 @@ void contract_4c78a68a98c040e1a6d7(type_cf95aacd471f29aa& self) noexcept;
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_601d585ea3d287fb09db(type_cf95aacd471f29aa& self, type_57beb24ed10e6c79 arg0);
 
 //@ target seastar::syscall_work_queue::submit(seastar::noncopyable_function<type-parameter-0-0 ()>) noexcept
@@ -94,6 +100,7 @@ void contract_601d585ea3d287fb09db(type_cf95aacd471f29aa& self, type_57beb24ed10
 //@ throws false
 //@ modifies self
 //@ modifies func
+//@ ensures &result != nullptr
 type_a7666b1bde793549 contract_695b7f939790e61e4e71(type_ecdd2cfd2f97f96c& self, type_b19ab0ffcf2f4335 func) noexcept;
 
 //@ target seastar::syscall_work_queue::work_item_returning::work_item_returning<T>(seastar::noncopyable_function<type-parameter-0-0 ()>)
@@ -106,6 +113,7 @@ type_a7666b1bde793549 contract_695b7f939790e61e4e71(type_ecdd2cfd2f97f96c& self,
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self == func
 void contract_6db19b7f59055100c07b(type_324108028faeb34b& self, type_b19ab0ffcf2f4335 func);
 
 //@ target seastar::syscall_work_queue::work_item::process()
@@ -116,6 +124,7 @@ void contract_6db19b7f59055100c07b(type_324108028faeb34b& self, type_b19ab0ffcf2
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_743b3d2fde5acb799c7a(type_cf95aacd471f29aa& self);
 
 //@ target seastar::syscall_work_queue::work_item_returning::set_exception(std::__exception_ptr::exception_ptr)
@@ -126,6 +135,7 @@ void contract_743b3d2fde5acb799c7a(type_cf95aacd471f29aa& self);
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._promise == &old(self._promise)
 void contract_7e8f81870e99f238d227(type_324108028faeb34b& self, type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::syscall_work_queue::work_item::complete()
@@ -136,5 +146,6 @@ void contract_7e8f81870e99f238d227(type_324108028faeb34b& self, type_57beb24ed10
 //@ ensures syscall_wq_spsc_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8e1e9b805b3dc7e8e641(type_cf95aacd471f29aa& self);
 }

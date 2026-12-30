@@ -16,6 +16,7 @@ struct type_71fc1fac5cd5e6f9;
 //@ ensures eth_mac_octets_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_34361a0304b4535c contract_3090f90a590730918ed3(type_71fc1fac5cd5e6f9 addr);
 
 //@ target seastar::net::operator<<(std::basic_ostream<char> &, seastar::net::ethernet_address)
@@ -26,5 +27,6 @@ type_34361a0304b4535c contract_3090f90a590730918ed3(type_71fc1fac5cd5e6f9 addr);
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_8672360efd60285f10f1(type_62ef9f4c47e26107 os, type_34361a0304b4535c ea);
 }

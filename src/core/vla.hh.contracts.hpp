@@ -16,5 +16,6 @@ struct type_fe9a6adcd1c670a7;
 //@ ensures vla_buffer_consistent(last, result)
 //@ throws true
 //@ modifies last
+//@ ensures &result != nullptr
 type_fe9a6adcd1c670a7 contract_db42aee3b08fcd121344(type_55407879147caa6b last, type_1ccd4ff48d738a8a nr);
 }

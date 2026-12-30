@@ -33,6 +33,7 @@ struct type_e03cf6cc182728f5;
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_985ccee9f848aaa0 contract_026f02bf22ee56364433(type_6f618bd2c1f2485b& self, type_365ac57228d6edfc timeout);
 
 //@ target seastar::basic_rwlock::hold_write_lock(seastar::abort_source &)
@@ -47,6 +48,7 @@ type_985ccee9f848aaa0 contract_026f02bf22ee56364433(type_6f618bd2c1f2485b& self,
 //@ throws true
 //@ modifies self
 //@ modifies as
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_e03cf6cc182728f5 contract_1563ba910cd654bc554a(type_6f618bd2c1f2485b& self, type_a0f3a240a5977b35 as);
 
 //@ target seastar::basic_rwlock::basic_rwlock<Clock>()
@@ -57,6 +59,7 @@ type_e03cf6cc182728f5 contract_1563ba910cd654bc554a(type_6f618bd2c1f2485b& self,
 //@ ensures rwlock_exclusion_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_18315286998bafcd3143(type_6f618bd2c1f2485b& self);
 
 //@ target seastar::basic_rwlock::locked() const
@@ -70,6 +73,7 @@ void contract_18315286998bafcd3143(type_6f618bd2c1f2485b& self);
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._sem != nullptr
 bool contract_1c6f61270fe473faa792(const type_6f618bd2c1f2485b& self);
 
 //@ target seastar::rwlock_for_read::unlock()
@@ -82,6 +86,7 @@ bool contract_1c6f61270fe473faa792(const type_6f618bd2c1f2485b& self);
 //@ ensures rwlock_exclusion_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_2f1e4ba7d5b5d23083d2(type_c05e5ef0a60bab0b& self);
 
 //@ target seastar::basic_rwlock::try_hold_write_lock() noexcept
@@ -95,6 +100,7 @@ void contract_2f1e4ba7d5b5d23083d2(type_c05e5ef0a60bab0b& self);
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_0bfed7ed34a87bbb contract_3329e930f17c1bb02e0a(type_6f618bd2c1f2485b& self) noexcept;
 
 //@ target seastar::rwlock_for_read::lock()
@@ -108,6 +114,7 @@ type_0bfed7ed34a87bbb contract_3329e930f17c1bb02e0a(type_6f618bd2c1f2485b& self)
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_38d73f1179b7c5274f71(type_c05e5ef0a60bab0b& self);
 
 //@ target seastar::basic_rwlock::try_read_lock()
@@ -121,6 +128,7 @@ type_985ccee9f848aaa0 contract_38d73f1179b7c5274f71(type_c05e5ef0a60bab0b& self)
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._sem.try_wait())
 bool contract_4f922da14752624f7567(type_6f618bd2c1f2485b& self);
 
 //@ target seastar::rwlock_for_write::lock()
@@ -134,6 +142,7 @@ bool contract_4f922da14752624f7567(type_6f618bd2c1f2485b& self);
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_5494594d8651865e4054(type_2a61d295009ee18b& self);
 
 //@ target seastar::basic_rwlock::read_lock(seastar::basic_semaphore<seastar::semaphore_default_exception_factory, type-parameter-0-0>::time_point)
@@ -147,6 +156,7 @@ type_985ccee9f848aaa0 contract_5494594d8651865e4054(type_2a61d295009ee18b& self)
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_985ccee9f848aaa0 contract_6cba894f865027a2abf2(type_6f618bd2c1f2485b& self, type_365ac57228d6edfc timeout);
 
 //@ target seastar::basic_rwlock::read_lock(seastar::abort_source &)
@@ -161,6 +171,7 @@ type_985ccee9f848aaa0 contract_6cba894f865027a2abf2(type_6f618bd2c1f2485b& self,
 //@ throws true
 //@ modifies self
 //@ modifies as
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_985ccee9f848aaa0 contract_6cfae1705d253a802650(type_6f618bd2c1f2485b& self, type_a0f3a240a5977b35 as);
 
 //@ target seastar::basic_rwlock::try_write_lock()
@@ -174,6 +185,7 @@ type_985ccee9f848aaa0 contract_6cfae1705d253a802650(type_6f618bd2c1f2485b& self,
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures (result == true || result == false) && &self._sem != nullptr
 bool contract_6d21be12c8583fe400a2(type_6f618bd2c1f2485b& self);
 
 //@ target seastar::basic_rwlock::for_write()
@@ -187,6 +199,7 @@ bool contract_6d21be12c8583fe400a2(type_6f618bd2c1f2485b& self);
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result == &self
 type_730ade7fa5b1644f contract_6f5b8237fd1dba0b69c7(type_6f618bd2c1f2485b& self);
 
 //@ target seastar::basic_rwlock::read_unlock()
@@ -198,6 +211,7 @@ type_730ade7fa5b1644f contract_6f5b8237fd1dba0b69c7(type_6f618bd2c1f2485b& self)
 //@ ensures rwlock_exclusion_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._sem == &old(self._sem)
 void contract_817e1fc6dc83c8af7c9c(type_6f618bd2c1f2485b& self);
 
 //@ target seastar::basic_rwlock::hold_read_lock(seastar::abort_source &)
@@ -212,6 +226,7 @@ void contract_817e1fc6dc83c8af7c9c(type_6f618bd2c1f2485b& self);
 //@ throws true
 //@ modifies self
 //@ modifies as
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_e03cf6cc182728f5 contract_8a9ef2c898b83e18b189(type_6f618bd2c1f2485b& self, type_a0f3a240a5977b35 as);
 
 //@ target seastar::basic_rwlock::hold_read_lock(seastar::basic_semaphore<seastar::semaphore_default_exception_factory, type-parameter-0-0>::time_point)
@@ -225,6 +240,7 @@ type_e03cf6cc182728f5 contract_8a9ef2c898b83e18b189(type_6f618bd2c1f2485b& self,
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_e03cf6cc182728f5 contract_8acb0336e1806abb2219(type_6f618bd2c1f2485b& self, type_365ac57228d6edfc timeout);
 
 //@ target seastar::basic_rwlock::hold_write_lock(seastar::basic_semaphore<seastar::semaphore_default_exception_factory, type-parameter-0-0>::time_point)
@@ -238,6 +254,7 @@ type_e03cf6cc182728f5 contract_8acb0336e1806abb2219(type_6f618bd2c1f2485b& self,
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_e03cf6cc182728f5 contract_8d6e848a7d0172408a02(type_6f618bd2c1f2485b& self, type_365ac57228d6edfc timeout);
 
 //@ target seastar::basic_rwlock::for_read()
@@ -251,6 +268,7 @@ type_e03cf6cc182728f5 contract_8d6e848a7d0172408a02(type_6f618bd2c1f2485b& self,
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result == &self
 type_902421b3960676dd contract_9bbb87a969fc63af1173(type_6f618bd2c1f2485b& self);
 
 //@ target seastar::rwlock_for_write::unlock()
@@ -263,6 +281,7 @@ type_902421b3960676dd contract_9bbb87a969fc63af1173(type_6f618bd2c1f2485b& self)
 //@ ensures rwlock_exclusion_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c94a0f793cb0b9f28b4b(type_2a61d295009ee18b& self);
 
 //@ target seastar::basic_rwlock::write_unlock()
@@ -274,6 +293,7 @@ void contract_c94a0f793cb0b9f28b4b(type_2a61d295009ee18b& self);
 //@ ensures rwlock_exclusion_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._sem == &old(self._sem)
 void contract_dc2e41ed7d7289dbc847(type_6f618bd2c1f2485b& self);
 
 //@ target seastar::basic_rwlock::try_hold_read_lock() noexcept
@@ -287,6 +307,7 @@ void contract_dc2e41ed7d7289dbc847(type_6f618bd2c1f2485b& self);
 //@ ensures rwlock_exclusion_valid(self) && rwlock_lock_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_0bfed7ed34a87bbb contract_f82af7355395ab620630(type_6f618bd2c1f2485b& self) noexcept;
 
 //@ target seastar::basic_rwlock::write_lock(seastar::abort_source &)
@@ -301,5 +322,6 @@ type_0bfed7ed34a87bbb contract_f82af7355395ab620630(type_6f618bd2c1f2485b& self)
 //@ throws true
 //@ modifies self
 //@ modifies as
+//@ ensures &result != nullptr && &self._sem != nullptr
 type_985ccee9f848aaa0 contract_fde8bb6317093451d12b(type_6f618bd2c1f2485b& self, type_a0f3a240a5977b35 as);
 }

@@ -69,6 +69,7 @@ struct record_4a8ce3bb44b4d5244e4b;
 //@ ensures scheduling_group_table_valid(ptr)
 //@ throws false
 //@ modifies ptr
+//@ ensures &ptr == &old(ptr)
 void contract_09ceb4ca9a499f1b8768(type_bbccd59c2eb9b737 ptr) noexcept;
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::~specific_val() noexcept
@@ -79,6 +80,7 @@ void contract_09ceb4ca9a499f1b8768(type_bbccd59c2eb9b737 ptr) noexcept;
 //@ ensures scheduling_group_slot_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_21539cd2a9b401c9c3b8(type_20a071beb45a0b61& self) noexcept;
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::get()
@@ -89,6 +91,7 @@ void contract_21539cd2a9b401c9c3b8(type_20a071beb45a0b61& self) noexcept;
 //@ ensures scheduling_group_specific_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_bbccd59c2eb9b737 contract_25313dd6b7b7366c5539(type_20a071beb45a0b61& self);
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::specific_val()
@@ -99,6 +102,7 @@ type_bbccd59c2eb9b737 contract_25313dd6b7b7366c5539(type_20a071beb45a0b61& self)
 //@ ensures scheduling_group_slot_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_3884394df412a6bc3914(type_20a071beb45a0b61& self);
 
 //@ target seastar::scheduling_group_get_specific(seastar::scheduling_group, seastar::scheduling_group_key)
@@ -109,6 +113,7 @@ void contract_3884394df412a6bc3914(type_20a071beb45a0b61& self);
 //@ ensures scheduling_group_specific_bound(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_42a17cf6520d57bfe697(type_d4ff23ae7cf91a39 sg, type_7cb35f18b14d6799 key);
 
 //@ target seastar::reduce_scheduling_group_specific::(lambda at include/seastar/core/scheduling_specific.hh:239:19)::operator()(seastar::internal::scheduling_group_specific_thread_local_data::per_scheduling_group &) const
@@ -119,6 +124,7 @@ type_f6921085750cc129 contract_42a17cf6520d57bfe697(type_d4ff23ae7cf91a39 sg, ty
 //@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
 //@ modifies psg
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_5def748735c0e97fadb2(const type_cfc068e58e1c457a& self, type_0bb5462c54048b00 psg);
 
 //@ target seastar::map_reduce_scheduling_group_specific::(lambda at include/seastar/core/scheduling_specific.hh:205:27)::operator()(seastar::internal::scheduling_group_specific_thread_local_data::per_scheduling_group &) const
@@ -130,6 +136,7 @@ type_929260ad9b9ea9fe contract_5def748735c0e97fadb2(const type_cfc068e58e1c457a&
 //@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
 //@ modifies psg
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_710fe9723dc3f42308c9(const type_525cc48963b7afd2& self, type_0bb5462c54048b00 psg);
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::operator=(const seastar::internal::scheduling_group_specific_thread_local_data::specific_val &)
@@ -155,6 +162,7 @@ type_8fd9cd42edf66b97 contract_719eb90202c8a348b2d1(type_20a071beb45a0b61& self,
 //@ throws true
 //@ modifies mapper
 //@ modifies reducer
+//@ ensures &result != nullptr
 type_7d52b1dd3aeccdfd contract_7800cc90f42131fbac1f(type_fa74caa35389659b mapper, type_f4eb72a6d9703d80 reducer, type_1f397413e4399207 initial_val, type_7cb35f18b14d6799 key);
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::operator=(seastar::internal::scheduling_group_specific_thread_local_data::specific_val &&)
@@ -166,6 +174,7 @@ type_7d52b1dd3aeccdfd contract_7800cc90f42131fbac1f(type_fa74caa35389659b mapper
 //@ throws true
 //@ modifies self
 //@ modifies other
+//@ ensures &result == &self && self == old(other)
 type_8fd9cd42edf66b97 contract_96fc2dde9bd39eab1e8a(type_20a071beb45a0b61& self, type_df14d1b62703a593 other);
 
 //@ target seastar::scheduling_group_get_specific(seastar::scheduling_group_key) noexcept
@@ -176,6 +185,7 @@ type_8fd9cd42edf66b97 contract_96fc2dde9bd39eab1e8a(type_20a071beb45a0b61& self,
 //@ ensures scheduling_group_specific_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_99703d1069a8729f6264(type_7cb35f18b14d6799 key) noexcept;
 
 //@ target seastar::reduce_scheduling_group_specific(type-parameter-0-1, type-parameter-0-2, seastar::scheduling_group_key)
@@ -187,6 +197,7 @@ type_f6921085750cc129 contract_99703d1069a8729f6264(type_7cb35f18b14d6799 key) n
 //@ ensures scheduling_group_update_scheduled(result)
 //@ throws true
 //@ modifies reducer
+//@ ensures &result != nullptr
 type_7d52b1dd3aeccdfd contract_aa25b278c86219d7bcc3(type_f4eb72a6d9703d80 reducer, type_1f397413e4399207 initial_val, type_7cb35f18b14d6799 key);
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::specific_val(seastar::internal::scheduling_group_specific_thread_local_data::specific_val &&)
@@ -198,6 +209,7 @@ type_7d52b1dd3aeccdfd contract_aa25b278c86219d7bcc3(type_f4eb72a6d9703d80 reduce
 //@ throws true
 //@ modifies self
 //@ modifies other
+//@ ensures self == old(other)
 void contract_ab930358dcd9f2c0bdf4(type_20a071beb45a0b61& self, type_df14d1b62703a593 other);
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::specific_val(std::unique_ptr<void, void (*)(void *) noexcept> &&, const seastar::lw_shared_ptr<seastar::scheduling_group_key_config> &)
@@ -209,6 +221,7 @@ void contract_ab930358dcd9f2c0bdf4(type_20a071beb45a0b61& self, type_df14d1b6270
 //@ throws true
 //@ modifies self
 //@ modifies valp_
+//@ ensures &self != nullptr
 void contract_b1b234ce510d4324fff5(type_20a071beb45a0b61& self, type_63818019a6593be5 valp_, type_438a6b6e6e8ca7a0 cfg_);
 
 //@ target seastar::internal::get_scheduling_group_specific_thread_local_data() noexcept
@@ -219,6 +232,7 @@ void contract_b1b234ce510d4324fff5(type_20a071beb45a0b61& self, type_63818019a65
 //@ ensures scheduling_group_specific_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27479e7b6d5d362b contract_b9fd4a9e6fffaa074477() noexcept;
 
 //@ target seastar::internal::scheduling_group_get_specific_ptr(seastar::scheduling_group, seastar::scheduling_group_key) noexcept
@@ -229,6 +243,7 @@ type_27479e7b6d5d362b contract_b9fd4a9e6fffaa074477() noexcept;
 //@ ensures scheduling_group_specific_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_bee918a61d6dd41e3127(type_d4ff23ae7cf91a39 sg, type_7cb35f18b14d6799 key) noexcept;
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::per_scheduling_group::rename()
@@ -239,6 +254,7 @@ type_20a548915dd456af contract_bee918a61d6dd41e3127(type_d4ff23ae7cf91a39 sg, ty
 //@ ensures scheduling_group_table_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c0c0ca6a4ed3e5dcaf4f(type_5a954a796db196ff& self);
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::rename()
@@ -249,6 +265,7 @@ void contract_c0c0ca6a4ed3e5dcaf4f(type_5a954a796db196ff& self);
 //@ ensures scheduling_group_table_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e5877124b32a9d7df6df(type_20a071beb45a0b61& self);
 
 //@ target seastar::internal::scheduling_group_specific_thread_local_data::specific_val::specific_val(const seastar::internal::scheduling_group_specific_thread_local_data::specific_val &)
@@ -268,5 +285,6 @@ void contract_ef25d61fe4c9f31c18e3(type_20a071beb45a0b61& self, type_4f28ea94350
 //@ ensures scheduling_group_specific_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2209493f2f27503f contract_fd496af9fd092d825573() noexcept;
 }

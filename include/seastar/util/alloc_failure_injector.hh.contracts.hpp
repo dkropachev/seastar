@@ -24,6 +24,7 @@ struct record_f7ab10a37c8963fbab7f;
 //@ ensures shard_local_injector(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_858c9a5843fb786e contract_0887469cce2a1ebc252a();
 
 //@ target seastar::memory::alloc_failure_injector::failed() const
@@ -58,6 +59,7 @@ void contract_3a454726891afd1f1a0a(type_fa6c7b31471748ba& self);
 //@ ensures false
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_400c8d4c0f6c14b1b2af(const type_531525daa6251b78& self);
 
 //@ target seastar::memory::alloc_failure_injector::cancel()

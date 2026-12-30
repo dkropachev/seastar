@@ -43,6 +43,7 @@ struct record_a9a66fca251a9a39b9e8;
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_7a422f9c9fd4a627fa26(type_6f9738d4fd21dfa4& self, type_1bfcbec4fde3cad2 arg0);
 
 //@ target seastar::prometheus::config::~config()
@@ -53,6 +54,7 @@ void contract_7a422f9c9fd4a627fa26(type_6f9738d4fd21dfa4& self, type_1bfcbec4fde
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c52b0802eb759a9b6295(type_6f9738d4fd21dfa4& self);
 
 //@ target seastar::prometheus::config::config(const seastar::prometheus::config &)
@@ -65,6 +67,7 @@ void contract_c52b0802eb759a9b6295(type_6f9738d4fd21dfa4& self);
 //@ ensures prometheus_exporter_config_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_de38ed7aa63fed7a1489(type_6f9738d4fd21dfa4& self, type_7825c8cbb430faa5 arg0);
 
 //@ target seastar::prometheus::config::config()
@@ -75,5 +78,6 @@ void contract_de38ed7aa63fed7a1489(type_6f9738d4fd21dfa4& self, type_7825c8cbb43
 //@ ensures prometheus_exporter_config_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_edff8b8b624f7b0dbb91(type_6f9738d4fd21dfa4& self);
 }

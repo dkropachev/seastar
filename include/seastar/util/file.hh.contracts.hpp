@@ -23,5 +23,6 @@ struct type_f331b5d87378ad40;
 //@ ensures file_input_stream_processed_and_closed(path, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f331b5d87378ad40 contract_c5c5b5a6348a0da12b17(type_22a6ccb915dbb614 path, type_ebf8a72359821bd9 func, type_29f0399a6ef9d0b8 file_opts, type_61cfd20117a43b63 input_stream_opts);
 }

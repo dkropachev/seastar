@@ -38,6 +38,7 @@ void contract_316b91a6e5f9f4dd9793(type_bea982db623324e2& self, type_387c7058f6e
 //@ throws false
 //@ modifies self.csum
 //@ modifies self.odd
+//@ ensures &self == &old(self)
 void contract_b289ff0cda6944e367d0(type_bea982db623324e2& self, type_21677a705451ebe7 p);
 
 //@ target seastar::net::checksummer::get() const

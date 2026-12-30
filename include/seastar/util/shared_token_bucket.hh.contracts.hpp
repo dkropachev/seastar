@@ -73,7 +73,7 @@ struct record_633c5dc838fe88e66fc8;
 //@ bind {"canonical_signature": "void ()", "id": "clang:0372f93fc45cfa0889d24b2dbb0f5d049aad314f79775ee4e35d72560f486b70", "owner": {"column": 9, "file": "include/seastar/util/shared_token_bucket.hh", "line": 483, "offset": 19009}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "d1d10a5448698ee3e742b87505267e9e46b406c54f92aa31c90f97febfda0254", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "de6cd5a230a2da74d3dad39db8e3e3ec1ad6b18917272e9b6c201df99531ab34"}, "c++23-dev": {"dependency_fingerprint": "a4b0db6b53fc0b2997ef21d1059374248604cf94dd6895f6acdbd6fdd671e1a5", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "de6cd5a230a2da74d3dad39db8e3e3ec1ad6b18917272e9b6c201df99531ab34"}, "c++23-release": {"dependency_fingerprint": "1652b224f5ff48c5b4947961d17410b71e90b6f0826c16d7ea516edf5ad5ee17", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "de6cd5a230a2da74d3dad39db8e3e3ec1ad6b18917272e9b6c201df99531ab34"}, "c++26-debug": {"dependency_fingerprint": "c5734c8744c7e13b2bf91a2b1342a7554031c2010d39657176964888b2ba36e0", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "de6cd5a230a2da74d3dad39db8e3e3ec1ad6b18917272e9b6c201df99531ab34"}, "c++26-dev": {"dependency_fingerprint": "c984327ae523c7ace001a0e396f9e0f4ed49f4ce231e18fb5eb875b4f1debf7e", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "de6cd5a230a2da74d3dad39db8e3e3ec1ad6b18917272e9b6c201df99531ab34"}, "c++26-release": {"dependency_fingerprint": "b3faa3f310b4593f9022719a2df6acb31be7b77993d87d58aea248f0db865840", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "de6cd5a230a2da74d3dad39db8e3e3ec1ad6b18917272e9b6c201df99531ab34"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_nothrow_copy_constructible_v", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}, {"children": [{"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@N@internal@CT@supports_wrapping_arithmetics", "spelling": "supports_wrapping_arithmetics", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ConceptSpecializationExpr", "type": "bool"}], "kind": "BinaryOperator", "spelling": "&&", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "shard_aware_token_bucket<T, Period, Clock>", "kind": "ClassTemplate", "name": "shard_aware_token_bucket", "usr": "c:@N@seastar@N@internal@ST>3#T#T#T@shard_aware_token_bucket"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ requires true
-//@ ensures self._active == false
+//@ ensures &self._active == &old(self._active)
 //@ throws false
 //@ modifies self
 void contract_0372f93fc45cfa0889d2(type_a42f4064bb8c1e5d& self);
@@ -86,6 +86,7 @@ void contract_0372f93fc45cfa0889d2(type_a42f4064bb8c1e5d& self);
 //@ ensures bucket_head_refunded(self, tokens)
 //@ throws false
 //@ modifies self
+//@ ensures &self._rovers == &old(self._rovers)
 void contract_08e8488b6279a2550193(type_99c643e5042ae7d2& self, type_e632b7095b0bf32c tokens) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::local_publisher::local_publisher(seastar::internal::shard_aware_token_bucket::local_publisher &&)
@@ -106,6 +107,7 @@ void contract_09a39ba3d87f656f084d(type_9f55e5f3b766bb99& self, type_2ea7182b8c6
 //@ ensures bucket_accumulated_in_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._replenish_rate != nullptr
 type_e632b7095b0bf32c contract_09b788086859cd2e5daa(const type_99c643e5042ae7d2& self, type_83bd538030ea1eaf delta) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::tokens::tokens(type-parameter-0-0) noexcept
@@ -116,6 +118,7 @@ type_e632b7095b0bf32c contract_09b788086859cd2e5daa(const type_99c643e5042ae7d2&
 //@ ensures token_bucket_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == burst_limit
 void contract_09fa49f832613872a51d(type_f555baafc6c71939& self, type_e632b7095b0bf32c burst_limit) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::accumulated(type-parameter-0-0, std::chrono::duration<double, type-parameter-0-1>) noexcept
@@ -126,6 +129,7 @@ void contract_09fa49f832613872a51d(type_f555baafc6c71939& self, type_e632b7095b0
 //@ ensures computed_accumulated(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_0d322c690ab03e127777(type_e632b7095b0bf32c rate, type_bf60f3620a2b6d59 delta) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::grab(type-parameter-0-0) noexcept
@@ -136,6 +140,7 @@ type_e632b7095b0bf32c contract_0d322c690ab03e127777(type_e632b7095b0bf32c rate, 
 //@ ensures bucket_grab_result(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._rovers != nullptr
 type_e632b7095b0bf32c contract_11c0f2c85a0aa634293a(type_99c643e5042ae7d2& self, type_e632b7095b0bf32c tokens) noexcept;
 
 //@ target seastar::internal::rovers::max_extra(type-parameter-0-0) const noexcept
@@ -147,6 +152,7 @@ type_e632b7095b0bf32c contract_11c0f2c85a0aa634293a(type_99c643e5042ae7d2& self,
 //@ ensures bucket_max_extra_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_e632b7095b0bf32c contract_1497c5859797015ec321(const type_d6d1686928e1bbb2& self, type_e632b7095b0bf32c arg0) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::local_publisher::bucket() const noexcept
@@ -187,6 +193,7 @@ void contract_1f707d0d13b89d7deef2(type_a42f4064bb8c1e5d& self) noexcept;
 //@ ensures bucket_ceil_released(self, tokens)
 //@ throws false
 //@ modifies self
+//@ ensures &self._rovers == &old(self._rovers)
 void contract_23649ba96be65a8ea9dd(type_99c643e5042ae7d2& self, type_e632b7095b0bf32c tokens) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::local_publisher::flush() noexcept
@@ -197,6 +204,7 @@ void contract_23649ba96be65a8ea9dd(type_99c643e5042ae7d2& self, type_e632b7095b0
 //@ ensures pending_demand_flushed_to_bucket(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._pending == &old(self._pending)
 void contract_257f15cd17acf9e8883d(type_9f55e5f3b766bb99& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::update_demand(type-parameter-0-0) noexcept
@@ -207,6 +215,7 @@ void contract_257f15cd17acf9e8883d(type_9f55e5f3b766bb99& self) noexcept;
 //@ ensures consumer_demand_reassigned(self, new_demand)
 //@ throws false
 //@ modifies self
+//@ ensures &self._active == &old(self._active)
 void contract_2a87a915a248666566f6(type_a42f4064bb8c1e5d& self, type_e632b7095b0bf32c new_demand) noexcept;
 
 //@ target seastar::internal::rovers::rovers<T, capped_release::no>(type-parameter-0-0) noexcept
@@ -217,6 +226,7 @@ void contract_2a87a915a248666566f6(type_a42f4064bb8c1e5d& self, type_e632b7095b0
 //@ ensures token_bucket_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_2c4d0e6c9f572490fe2e(type_64dbce1868f98ae7& self, type_e632b7095b0bf32c arg0) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::tokens::full() const noexcept
@@ -228,6 +238,7 @@ void contract_2c4d0e6c9f572490fe2e(type_64dbce1868f98ae7& self, type_e632b7095b0
 //@ ensures bucket_full_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._available >= self._burst_limit)
 bool contract_2e89470271f03928dfef(const type_f555baafc6c71939& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::accrued() noexcept
@@ -238,6 +249,7 @@ bool contract_2e89470271f03928dfef(const type_f555baafc6c71939& self) noexcept;
 //@ ensures bucket_accrued_result(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._active != nullptr
 type_e632b7095b0bf32c contract_317d6fa3740f4f140192(type_a42f4064bb8c1e5d& self) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::rate_cast(const std::chrono::duration<type-parameter-1-0, type-parameter-1-1>) noexcept
@@ -248,6 +260,7 @@ type_e632b7095b0bf32c contract_317d6fa3740f4f140192(type_a42f4064bb8c1e5d& self)
 //@ ensures computed_rate_cast(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_37efb797c6389b8e3b0b(type_83bd538030ea1eaf delta) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::shard_aware_token_bucket<T, Period, Clock>(type-parameter-0-0, type-parameter-0-0, type-parameter-0-0, bool, type-parameter-0-2::duration) noexcept
@@ -258,6 +271,7 @@ type_929260ad9b9ea9fe contract_37efb797c6389b8e3b0b(type_83bd538030ea1eaf delta)
 //@ ensures token_bucket_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_3c28546b250a5c1d16ee(type_4204f3d1183cb929& self, type_e632b7095b0bf32c rate, type_e632b7095b0bf32c burst_limit, type_e632b7095b0bf32c threshold, bool add_replenish_offset, type_dadd7c5160741ab7 tau) noexcept;
 
 //@ target seastar::internal::fetch_add(std::atomic<unsigned long> &, unsigned long) noexcept
@@ -268,6 +282,7 @@ void contract_3c28546b250a5c1d16ee(type_4204f3d1183cb929& self, type_e632b7095b0
 //@ ensures atomic_fetch_add_219(a, b, result)
 //@ throws false
 //@ modifies a
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_4c79425149ce9177898e(type_2d691ca294e25afc a, type_433ad827b46c52dd b) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::tokens::drain() noexcept
@@ -278,6 +293,7 @@ type_433ad827b46c52dd contract_4c79425149ce9177898e(type_2d691ca294e25afc a, typ
 //@ ensures bucket_drain_result(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._available != nullptr
 type_e632b7095b0bf32c contract_4c91d04b22054fd0ec6b(type_f555baafc6c71939& self) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::limit() const noexcept
@@ -289,6 +305,7 @@ type_e632b7095b0bf32c contract_4c91d04b22054fd0ec6b(type_f555baafc6c71939& self)
 //@ ensures bucket_limit_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._replenish_limit)
 type_e632b7095b0bf32c contract_531b5a4f4315f1326a98(const type_99c643e5042ae7d2& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::deactivate() noexcept
@@ -309,6 +326,7 @@ void contract_590b789e1b6102452df6(type_a42f4064bb8c1e5d& self) noexcept;
 //@ ensures bucket_tokens_generated_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._tokens_generated == old(self._tokens_generated) && &result != nullptr
 type_e632b7095b0bf32c contract_59b094e2a592f871936a(const type_4204f3d1183cb929& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::bucket() const noexcept
@@ -320,6 +338,7 @@ type_e632b7095b0bf32c contract_59b094e2a592f871936a(const type_4204f3d1183cb929&
 //@ ensures bucket_bucket_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._publisher.bucket())
 type_9a5f6537e853ccd3 contract_5a122c183419a357e0c7(const type_a42f4064bb8c1e5d& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::threshold() const noexcept
@@ -331,6 +350,7 @@ type_9a5f6537e853ccd3 contract_5a122c183419a357e0c7(const type_a42f4064bb8c1e5d&
 //@ ensures bucket_threshold_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._threshold)
 type_e632b7095b0bf32c contract_5e68a082bd47e31335f1(const type_4204f3d1183cb929& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::tau_tokens() const noexcept
@@ -342,6 +362,7 @@ type_e632b7095b0bf32c contract_5e68a082bd47e31335f1(const type_4204f3d1183cb929&
 //@ ensures bucket_tau_tokens_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._tau_tokens)
 type_e632b7095b0bf32c contract_6d395e1d83d8d18b00d2(const type_4204f3d1183cb929& self) noexcept;
 
 //@ target seastar::internal::rovers::max_extra(type-parameter-0-0) const noexcept
@@ -353,6 +374,7 @@ type_e632b7095b0bf32c contract_6d395e1d83d8d18b00d2(const type_4204f3d1183cb929&
 //@ ensures bucket_max_extra_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_e632b7095b0bf32c contract_6f11b44981409f805259(const type_64dbce1868f98ae7& self, type_e632b7095b0bf32c limit) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::demand() const noexcept
@@ -364,6 +386,7 @@ type_e632b7095b0bf32c contract_6f11b44981409f805259(const type_64dbce1868f98ae7&
 //@ ensures bucket_demand_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._demand)
 type_e632b7095b0bf32c contract_742c865e7820e69ab9be(const type_a42f4064bb8c1e5d& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::rate() const noexcept
@@ -375,6 +398,7 @@ type_e632b7095b0bf32c contract_742c865e7820e69ab9be(const type_a42f4064bb8c1e5d&
 //@ ensures bucket_rate_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._rate)
 type_e632b7095b0bf32c contract_768724550198cef3cf68(const type_4204f3d1183cb929& self) noexcept;
 
 //@ target seastar::internal::rovers::release(type-parameter-0-0)
@@ -407,6 +431,7 @@ void contract_79a9f991c15249f76a1a(type_9f55e5f3b766bb99& self, type_9a5f6537e85
 //@ ensures bucket_duration_for_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._replenish_rate == old(self._replenish_rate) && &result != nullptr
 type_bf60f3620a2b6d59 contract_79cf1db84eacbfa6395e(const type_99c643e5042ae7d2& self, type_e632b7095b0bf32c tokens) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::head() const noexcept
@@ -418,6 +443,7 @@ type_bf60f3620a2b6d59 contract_79cf1db84eacbfa6395e(const type_99c643e5042ae7d2&
 //@ ensures bucket_head_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._rovers == old(self._rovers) && &result != nullptr
 type_e632b7095b0bf32c contract_7b4760c672ebb8e4c6f3(const type_99c643e5042ae7d2& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::accumulated_in(type-parameter-0-2::duration) const noexcept
@@ -429,6 +455,7 @@ type_e632b7095b0bf32c contract_7b4760c672ebb8e4c6f3(const type_99c643e5042ae7d2&
 //@ ensures bucket_accumulated_in_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._rate != nullptr
 type_e632b7095b0bf32c contract_80070af681dbbfcc4f5c(const type_4204f3d1183cb929& self, type_dadd7c5160741ab7 delta) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::local_publisher::local_publisher(const seastar::internal::shard_aware_token_bucket::local_publisher &)
@@ -448,6 +475,7 @@ void contract_8ae04084f86da5216bab(type_9f55e5f3b766bb99& self, type_e709e694f62
 //@ ensures token_bucket_replenished(self, now)
 //@ throws false
 //@ modifies self
+//@ ensures &self._replenished == &old(self._replenished)
 void contract_905e7fa4efb872681a2b(type_99c643e5042ae7d2& self, type_4f3ee10fbd59071e now) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::is_active() const noexcept
@@ -469,6 +497,7 @@ bool contract_90b1fbad00ab2d9f546c(const type_a42f4064bb8c1e5d& self) noexcept;
 //@ ensures bucket_tail_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._rovers == old(self._rovers) && &result != nullptr
 type_e632b7095b0bf32c contract_9a87b8c003ee9d50f1da(const type_99c643e5042ae7d2& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::tokens::try_consume(type-parameter-0-0) noexcept
@@ -479,6 +508,7 @@ type_e632b7095b0bf32c contract_9a87b8c003ee9d50f1da(const type_99c643e5042ae7d2&
 //@ ensures bucket_try_consume_result(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures (result == true || result == false) && &self._available != nullptr
 bool contract_9df806c8d336d34a521c(type_f555baafc6c71939& self, type_e632b7095b0bf32c cost) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::rate_cast(const std::chrono::duration<type-parameter-1-0, type-parameter-1-1>) noexcept
@@ -489,6 +519,7 @@ bool contract_9df806c8d336d34a521c(type_f555baafc6c71939& self, type_e632b7095b0
 //@ ensures computed_rate_cast(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a7d21c3e98c6bf430241(type_83bd538030ea1eaf d) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::replenished_ts() const noexcept
@@ -500,6 +531,7 @@ type_929260ad9b9ea9fe contract_a7d21c3e98c6bf430241(type_83bd538030ea1eaf d) noe
 //@ ensures bucket_replenished_ts_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._replenished)
 type_4f3ee10fbd59071e contract_ab7ec095866a6a31fdad(const type_99c643e5042ae7d2& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::consumer(seastar::internal::shard_aware_token_bucket::consumer &&)
@@ -520,6 +552,7 @@ void contract_b476c866b73914a38ad6(type_a42f4064bb8c1e5d& self, type_541a81c5ec5
 //@ ensures clamped_signed_diff(a, b, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_b4a5c09e1b39ef5d8a28(type_d3328de5b619ccb5 a, type_d3328de5b619ccb5 b) noexcept;
 
 //@ target seastar::internal::rovers::rovers<T, capped_release::yes>(type-parameter-0-0) noexcept
@@ -530,6 +563,7 @@ type_433ad827b46c52dd contract_b4a5c09e1b39ef5d8a28(type_d3328de5b619ccb5 a, typ
 //@ ensures token_bucket_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == limit
 void contract_b860559b7540a59848fc(type_d6d1686928e1bbb2& self, type_e632b7095b0bf32c limit) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::limit() const noexcept
@@ -541,6 +575,7 @@ void contract_b860559b7540a59848fc(type_d6d1686928e1bbb2& self, type_e632b7095b0
 //@ ensures bucket_limit_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._burst_limit)
 type_e632b7095b0bf32c contract_baeaeb04bd9d87f41e52(const type_4204f3d1183cb929& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::local_publisher::apply(std::make_signed<type-parameter-0-0>::type) noexcept
@@ -551,6 +586,7 @@ type_e632b7095b0bf32c contract_baeaeb04bd9d87f41e52(const type_4204f3d1183cb929&
 //@ ensures pending_demand_delta_accumulated(self, delta)
 //@ throws false
 //@ modifies self
+//@ ensures self._pending == old(self._pending) + (delta)
 void contract_bc2a042134426fef73ac(type_9f55e5f3b766bb99& self, type_884ffe78a7aea5ac delta) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::tokens::available() const noexcept
@@ -562,6 +598,7 @@ void contract_bc2a042134426fef73ac(type_9f55e5f3b766bb99& self, type_884ffe78a7a
 //@ ensures bucket_available_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._available)
 type_e632b7095b0bf32c contract_c778d7f4e6ee6aaeacc5(const type_f555baafc6c71939& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::total_demand() const noexcept
@@ -573,6 +610,7 @@ type_e632b7095b0bf32c contract_c778d7f4e6ee6aaeacc5(const type_f555baafc6c71939&
 //@ ensures bucket_total_demand_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._total_demand == old(self._total_demand) && &result != nullptr
 type_e632b7095b0bf32c contract_d4e3d2a285d09a678b0e(const type_4204f3d1183cb929& self) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::rate() const noexcept
@@ -584,6 +622,7 @@ type_e632b7095b0bf32c contract_d4e3d2a285d09a678b0e(const type_4204f3d1183cb929&
 //@ ensures bucket_rate_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._replenish_rate)
 type_e632b7095b0bf32c contract_d6e9ee639cf9c6c51e50(const type_99c643e5042ae7d2& self) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::update_rate(type-parameter-0-0) noexcept
@@ -594,6 +633,7 @@ type_e632b7095b0bf32c contract_d6e9ee639cf9c6c51e50(const type_99c643e5042ae7d2&
 //@ ensures replenish_rate_clamped_and_stored(self, rate)
 //@ throws false
 //@ modifies self
+//@ ensures &self._replenish_rate == &old(self._replenish_rate)
 void contract_dc2456b5fdf4bec9c84d(type_99c643e5042ae7d2& self, type_e632b7095b0bf32c rate) noexcept;
 
 //@ target seastar::internal::rovers::release(type-parameter-0-0)
@@ -604,6 +644,7 @@ void contract_dc2456b5fdf4bec9c84d(type_99c643e5042ae7d2& self, type_e632b7095b0
 //@ ensures rover_ceil_incremented(self, tokens)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_dd7d6cebc964b05c6718(type_d6d1686928e1bbb2& self, type_e632b7095b0bf32c tokens);
 
 //@ target seastar::internal::shard_aware_token_bucket::duration_for(type-parameter-0-0) const noexcept
@@ -615,6 +656,7 @@ void contract_dd7d6cebc964b05c6718(type_d6d1686928e1bbb2& self, type_e632b7095b0
 //@ ensures bucket_duration_for_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._rate == old(self._rate) && &result != nullptr
 type_bf60f3620a2b6d59 contract_dedce0a273bedfd5b6ca(const type_4204f3d1183cb929& self, type_e632b7095b0bf32c tokens) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::deficiency(type-parameter-0-0) const noexcept
@@ -626,6 +668,7 @@ type_bf60f3620a2b6d59 contract_dedce0a273bedfd5b6ca(const type_4204f3d1183cb929&
 //@ ensures bucket_deficiency_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_e632b7095b0bf32c contract_ec5d443b1593532f7461(const type_99c643e5042ae7d2& self, type_e632b7095b0bf32c from) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::tokens::refill(type-parameter-0-0) noexcept
@@ -636,6 +679,7 @@ type_e632b7095b0bf32c contract_ec5d443b1593532f7461(const type_99c643e5042ae7d2&
 //@ ensures bucket_refill_result(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._available != nullptr
 type_e632b7095b0bf32c contract_ed9fe65a0f8f214a27bb(type_f555baafc6c71939& self, type_e632b7095b0bf32c amount) noexcept;
 
 //@ target seastar::internal::shared_token_bucket::shared_token_bucket<T, Period, Capped, Clock>(type-parameter-0-0, type-parameter-0-0, type-parameter-0-0, bool) noexcept
@@ -646,6 +690,7 @@ type_e632b7095b0bf32c contract_ed9fe65a0f8f214a27bb(type_f555baafc6c71939& self,
 //@ ensures token_bucket_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._replenish_limit == rate
 void contract_f0e8fd2aab4e8d2f15b2(type_99c643e5042ae7d2& self, type_e632b7095b0bf32c rate, type_e632b7095b0bf32c limit, type_e632b7095b0bf32c threshold, bool add_replenish_iffset) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::consumer::consumer(seastar::internal::shard_aware_token_bucket::local_publisher &, type-parameter-0-0) noexcept
@@ -669,6 +714,7 @@ void contract_f25c5ab5c5b1c9be37bc(type_a42f4064bb8c1e5d& self, type_709b9b98a52
 //@ ensures bucket_threshold_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._replenish_threshold)
 type_e632b7095b0bf32c contract_f4812ebc11f9e1f6583c(const type_99c643e5042ae7d2& self) noexcept;
 
 //@ target seastar::internal::shard_aware_token_bucket::replenish(type-parameter-0-2::time_point) noexcept
@@ -679,5 +725,6 @@ type_e632b7095b0bf32c contract_f4812ebc11f9e1f6583c(const type_99c643e5042ae7d2&
 //@ ensures shard_aware_tokens_replenished(self, now)
 //@ throws false
 //@ modifies self
+//@ ensures &self._last_replenished == &old(self._last_replenished)
 void contract_f7465e0f9a96064f4f6d(type_4204f3d1183cb929& self, type_4f3ee10fbd59071e now) noexcept;
 }

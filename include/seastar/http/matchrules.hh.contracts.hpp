@@ -28,6 +28,7 @@ struct record_6a19a05430721ddae363;
 //@ ensures str_matcher_appended(self, str)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_07e430daa89de9f7 contract_4c4d7ebdc27909d9178d(type_53e9b29f81d19e8d& self, type_ab24cb8636b93760 str);
 
 //@ target seastar::httpd::match_rule::get(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::httpd::parameters &)
@@ -39,6 +40,7 @@ type_07e430daa89de9f7 contract_4c4d7ebdc27909d9178d(type_53e9b29f81d19e8d& self,
 //@ throws true
 //@ modifies self
 //@ modifies params
+//@ ensures &result != nullptr && &self._match_list != nullptr
 type_85f085ca536e12c6 contract_69bd4334c2d731f0bdb9(type_53e9b29f81d19e8d& self, type_ab24cb8636b93760 url, type_300d756dcabd4daf params);
 
 //@ target seastar::httpd::match_rule::add_param(const seastar::basic_sstring<char, unsigned int, 15> &, bool)
@@ -49,6 +51,7 @@ type_85f085ca536e12c6 contract_69bd4334c2d731f0bdb9(type_53e9b29f81d19e8d& self,
 //@ ensures param_matcher_appended(self, str, fullpath)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_07e430daa89de9f7 contract_c4cf712249d4ad7455d5(type_53e9b29f81d19e8d& self, type_ab24cb8636b93760 str, bool fullpath);
 
 //@ target seastar::httpd::match_rule::~match_rule() noexcept
@@ -59,6 +62,7 @@ type_07e430daa89de9f7 contract_c4cf712249d4ad7455d5(type_53e9b29f81d19e8d& self,
 //@ ensures match_rule_children_freed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._match_list == &old(self._match_list)
 void contract_c9c3ec1a5121b70c2c9e(type_53e9b29f81d19e8d& self) noexcept;
 
 //@ target seastar::httpd::match_rule::add_matcher(seastar::httpd::matcher *)
@@ -70,6 +74,7 @@ void contract_c9c3ec1a5121b70c2c9e(type_53e9b29f81d19e8d& self) noexcept;
 //@ ensures matcher_appended_to_rule(self, match)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_07e430daa89de9f7 contract_d194de71641116afa1ce(type_53e9b29f81d19e8d& self, type_530adf8544299264 match);
 
 //@ target seastar::httpd::match_rule::match_rule(seastar::httpd::handler_base *)

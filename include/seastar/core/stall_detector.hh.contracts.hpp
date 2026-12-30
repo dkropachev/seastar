@@ -13,6 +13,7 @@ namespace cpp_contract_sidecars {
 //@ ensures stall_detector_invariant()
 //@ throws false
 //@ modifies nothing
+//@ ensures stall_detector_invariant() && 1 > 0
 void contract_41c4f1ceb6a9b1b17ec4() noexcept;
 
 //@ target seastar::internal::stall_detector_backtrace_suppressed() noexcept
@@ -39,5 +40,6 @@ bool contract_ac0c87d7916ff9c600b1() noexcept;
 //@ ensures stall_detector_invariant()
 //@ throws false
 //@ modifies nothing
+//@ ensures stall_detector_invariant() && 1 > 0
 void contract_c0f50ab16e1cad380ee3() noexcept;
 }

@@ -66,6 +66,7 @@ struct record_97e50c2a2cf8e6292f7d;
 //@ ensures route_dispatched_or_404_json_reply(self, path, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._general_handler != nullptr
 type_30aded75bbbb1a38 contract_03b61ba9a654094f019e(type_c07274d089ce4d78& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::routes::~routes() noexcept
@@ -76,6 +77,7 @@ type_30aded75bbbb1a38 contract_03b61ba9a654094f019e(type_c07274d089ce4d78& self,
 //@ ensures all_route_handlers_and_rules_deleted(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._map == &old(self._map)
 void contract_08294fd4061e3e2daf8a(type_c07274d089ce4d78& self) noexcept;
 
 //@ target seastar::httpd::routes::drop(seastar::httpd::operation_type, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -87,6 +89,7 @@ void contract_08294fd4061e3e2daf8a(type_c07274d089ce4d78& self) noexcept;
 //@ ensures exact_handler_removed_or_null(self, type, url, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._map != nullptr
 type_85f085ca536e12c6 contract_24b713fa0fc492bbcf6a(type_c07274d089ce4d78& self, type_f0ffd8161a325a2a type, type_ab24cb8636b93760 url);
 
 //@ target seastar::httpd::delete_rule_from(seastar::httpd::operation_type, type-parameter-0-1 &, type-parameter-0-0 &)
@@ -98,6 +101,7 @@ type_85f085ca536e12c6 contract_24b713fa0fc492bbcf6a(type_c07274d089ce4d78& self,
 //@ ensures removed_entry_or_null(type, key, map, result)
 //@ throws false
 //@ modifies map
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2cf0def3184af67555e2(type_f0ffd8161a325a2a type, type_fab8c2d0dcaebf0e key, type_56b8b5ca2165401b map);
 
 //@ target seastar::httpd::routes::add_default_handler(seastar::httpd::handler_base *)
@@ -118,6 +122,7 @@ type_49332653a692f972 contract_30d95161555e657d77bd(type_c07274d089ce4d78& self,
 //@ ensures route_alias_cloned_from_existing(self, old_path, new_path)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3b86fe855473c209aff0(type_c07274d089ce4d78& self, type_223831836d6470d3 old_path, type_223831836d6470d3 new_path);
 
 //@ target seastar::httpd::routes::routes::(lambda at src/http/routes.cc:34:37)::operator()(std::__exception_ptr::exception_ptr)
@@ -128,6 +133,7 @@ void contract_3b86fe855473c209aff0(type_c07274d089ce4d78& self, type_223831836d6
 //@ ensures exception_reply_dispatched(self, eptr, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_6db90a3dbed9829e contract_4fd647bcb3a2d4464ee9(type_9a0e29f034ec5438& self, type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::httpd::routes::exception_reply(std::__exception_ptr::exception_ptr)
@@ -139,6 +145,7 @@ type_6db90a3dbed9829e contract_4fd647bcb3a2d4464ee9(type_9a0e29f034ec5438& self,
 //@ ensures non_null_json_error_reply(self, eptr, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._exceptions != nullptr
 type_6db90a3dbed9829e contract_50a17723efc25a0acc7a(type_c07274d089ce4d78& self, type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::httpd::rule_registration::rule_registration(seastar::httpd::routes &, seastar::httpd::match_rule &, seastar::httpd::operation_type)
@@ -152,6 +159,7 @@ type_6db90a3dbed9829e contract_50a17723efc25a0acc7a(type_c07274d089ce4d78& self,
 //@ throws true
 //@ modifies self
 //@ modifies rs
+//@ ensures self._routes == rs
 void contract_5d300e7d24af0b869541(type_56a87b45955f141e& self, type_49332653a692f972 rs, type_07e430daa89de9f7 rule, type_f0ffd8161a325a2a op);
 
 //@ target seastar::httpd::rule_registration::~rule_registration() noexcept
@@ -162,6 +170,7 @@ void contract_5d300e7d24af0b869541(type_56a87b45955f141e& self, type_49332653a69
 //@ ensures raii_rule_unregistered(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._routes == &old(self._routes)
 void contract_5ff81bf0e6ce2619fdee(type_56a87b45955f141e& self) noexcept;
 
 //@ target seastar::httpd::routes::get_handler(seastar::httpd::operation_type, const seastar::basic_sstring<char, unsigned int, 15> &, seastar::httpd::parameters &)
@@ -173,6 +182,7 @@ void contract_5ff81bf0e6ce2619fdee(type_56a87b45955f141e& self) noexcept;
 //@ ensures exact_then_rule_then_default_handler(self, type, url, params, result)
 //@ throws true
 //@ modifies params
+//@ ensures &result != nullptr && &self._rules != nullptr
 type_85f085ca536e12c6 contract_7219b4a03381a87034e1(type_c07274d089ce4d78& self, type_f0ffd8161a325a2a type, type_ab24cb8636b93760 url, type_300d756dcabd4daf params);
 
 //@ target seastar::httpd::handler_registration::handler_registration(seastar::httpd::routes &, seastar::httpd::handler_base &, const seastar::basic_sstring<char, unsigned int, 15> &, seastar::httpd::operation_type)
@@ -186,6 +196,7 @@ type_85f085ca536e12c6 contract_7219b4a03381a87034e1(type_c07274d089ce4d78& self,
 //@ throws true
 //@ modifies self
 //@ modifies rs
+//@ ensures self._routes == rs
 void contract_79e58dbc06f8441b928c(type_cbedd567c9c62c6f& self, type_49332653a692f972 rs, type_adfe796d2663354a h, type_ab24cb8636b93760 url, type_f0ffd8161a325a2a op);
 
 //@ target seastar::httpd::routes::normalize_url(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -196,6 +207,7 @@ void contract_79e58dbc06f8441b928c(type_cbedd567c9c62c6f& self, type_49332653a69
 //@ ensures trailing_slash_stripped_when_len_ge_2(url, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_7e77d50cbecd6b19c2ac(type_c07274d089ce4d78& self, type_ab24cb8636b93760 url);
 
 //@ target seastar::httpd::routes::del_cookie(unsigned long, seastar::httpd::operation_type)
@@ -207,6 +219,7 @@ type_4f168b953a30da5c contract_7e77d50cbecd6b19c2ac(type_c07274d089ce4d78& self,
 //@ ensures rule_removed_by_cookie_or_null(self, cookie, type, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._rules != nullptr
 type_92ca82e4b8cf4571 contract_870c8e187abbb247d905(type_c07274d089ce4d78& self, type_7ee4b60af3c0efce cookie, type_f0ffd8161a325a2a type);
 
 //@ target seastar::httpd::routes::add(seastar::httpd::operation_type, const seastar::httpd::url &, seastar::httpd::handler_base *)
@@ -231,6 +244,7 @@ type_49332653a692f972 contract_89edd72f02c4678d7987(type_c07274d089ce4d78& self,
 //@ ensures exception_serialized_to_json(e, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_71fc1fac5cd5e6f9 contract_8e914e8eb83cf1f1ab94(type_004bf75262b961e7 e);
 
 //@ target seastar::httpd::routes::put(seastar::httpd::operation_type, const seastar::basic_sstring<char, unsigned int, 15> &, seastar::httpd::handler_base *)
@@ -244,6 +258,7 @@ type_71fc1fac5cd5e6f9 contract_8e914e8eb83cf1f1ab94(type_004bf75262b961e7 e);
 //@ ensures exact_handler_inserted_unique(self, type, url, handler)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_49332653a692f972 contract_a8f717ddcd3f69443960(type_c07274d089ce4d78& self, type_f0ffd8161a325a2a type, type_ab24cb8636b93760 url, type_85f085ca536e12c6 handler);
 
 //@ target seastar::httpd::handler_registration::~handler_registration() noexcept
@@ -254,6 +269,7 @@ type_49332653a692f972 contract_a8f717ddcd3f69443960(type_c07274d089ce4d78& self,
 //@ ensures raii_exact_handler_unregistered(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._routes == &old(self._routes)
 void contract_cb8b5c521f2983cd4d69(type_cbedd567c9c62c6f& self) noexcept;
 
 //@ target seastar::httpd::routes::routes()

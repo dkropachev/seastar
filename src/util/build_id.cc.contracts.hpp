@@ -28,6 +28,7 @@ struct record_9d1f678d3bec4d72135e;
 //@ ensures elf_build_id_note_located(info, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_9beb8cdc7fb473f9 contract_4cba7526ecc91f3444a2(type_73b2543ef20e4b18 info);
 
 //@ target seastar::internal::build_id::get() const
@@ -51,6 +52,7 @@ type_387c7058f6e8c669 contract_8397205721305abe41c7(const type_fbe0145e7a88fe49&
 //@ ensures process_build_id_returned(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_387c7058f6e8c669 contract_b00c594d1a4abdf053ef();
 
 //@ target seastar::internal::callback(dl_phdr_info *, unsigned long, void *)
@@ -64,6 +66,7 @@ type_387c7058f6e8c669 contract_b00c594d1a4abdf053ef();
 //@ ensures phdr_build_id_scanned(info, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 int contract_c9157fe871971e751164(type_73b2543ef20e4b18 info, type_1ccd4ff48d738a8a size, type_bbccd59c2eb9b737 data);
 
 //@ target seastar::internal::build_id::build_id()
@@ -75,5 +78,6 @@ int contract_c9157fe871971e751164(type_73b2543ef20e4b18 info, type_1ccd4ff48d738
 //@ ensures build_id_loaded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_f23e727ab9a21fdd92be(type_fbe0145e7a88fe49& self);
 }

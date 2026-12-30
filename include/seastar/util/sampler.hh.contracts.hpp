@@ -30,6 +30,7 @@ struct record_b060fe958fd9a1420425;
 //@ ensures sampler_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_1cef50fef37ecd004dff(type_b7a56c61657d4e5c& self);
 
 //@ target sampler::disable_sampling_temporarily::disable_sampling_temporarily()
@@ -40,6 +41,7 @@ void contract_1cef50fef37ecd004dff(type_b7a56c61657d4e5c& self);
 //@ ensures sampling_paused(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_36855c35ac56265f4037(type_4918d949d8d13064& self);
 
 //@ target sampler::definitely_sample(unsigned long)
@@ -50,6 +52,7 @@ void contract_36855c35ac56265f4037(type_4918d949d8d13064& self);
 //@ ensures forced_sample_recorded(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == true || result == false
 bool contract_60e9524f03466dea1782(type_b7a56c61657d4e5c& self, type_1ccd4ff48d738a8a alloc_size);
 
 //@ target sampler::set_sampling_interval(unsigned long)
@@ -60,6 +63,7 @@ bool contract_60e9524f03466dea1782(type_b7a56c61657d4e5c& self, type_1ccd4ff48d7
 //@ ensures sampling_interval_configured(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_636a9270c9a50672ad7c(type_b7a56c61657d4e5c& self, type_433ad827b46c52dd sampling_interval);
 
 //@ target sampler::maybe_sample(unsigned long)
@@ -70,6 +74,7 @@ void contract_636a9270c9a50672ad7c(type_b7a56c61657d4e5c& self, type_433ad827b46
 //@ ensures sample_countdown_decremented(self, alloc_size, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == true || result == false
 bool contract_6cf5f8d187480a5b6b52(type_b7a56c61657d4e5c& self, type_1ccd4ff48d738a8a alloc_size);
 
 //@ target sampler::next_sampling_interval()
@@ -80,6 +85,7 @@ bool contract_6cf5f8d187480a5b6b52(type_b7a56c61657d4e5c& self, type_1ccd4ff48d7
 //@ ensures geometric_sample_interval_drawn(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_f4434026a8fc5bca contract_70e3c85994dbad22c6e5(type_b7a56c61657d4e5c& self);
 
 //@ target sampler::disable_sampling_temporarily::disable_sampling_temporarily(sampler &)
@@ -91,6 +97,7 @@ type_f4434026a8fc5bca contract_70e3c85994dbad22c6e5(type_b7a56c61657d4e5c& self)
 //@ throws true
 //@ modifies self
 //@ modifies sampler
+//@ ensures self == sampler
 void contract_93214c5875a422c4fe7f(type_4918d949d8d13064& self, type_51899cf031369a1b sampler);
 
 //@ target sampler::sample_size(unsigned long) const
@@ -102,6 +109,7 @@ void contract_93214c5875a422c4fe7f(type_4918d949d8d13064& self, type_51899cf0313
 //@ ensures estimated_sample_size_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_961bddd96e7beb5841f9(const type_b7a56c61657d4e5c& self, type_1ccd4ff48d738a8a allocation_size);
 
 //@ target sampler::reset_interval_to_next_sample(unsigned long)
@@ -112,6 +120,7 @@ type_1ccd4ff48d738a8a contract_961bddd96e7beb5841f9(const type_b7a56c61657d4e5c&
 //@ ensures next_sample_interval_reset(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_bee394bae223bff014eb(type_b7a56c61657d4e5c& self, type_1ccd4ff48d738a8a alloc_size);
 
 //@ target sampler::sampling_interval() const
@@ -132,6 +141,7 @@ type_433ad827b46c52dd contract_c1434128e6e3c4d1710a(const type_b7a56c61657d4e5c&
 //@ ensures sampling_state_restored(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_cb28ad4965d14806d0ac(type_4918d949d8d13064& self) noexcept;
 
 //@ target sampler::pause_sampling()
@@ -142,5 +152,6 @@ void contract_cb28ad4965d14806d0ac(type_4918d949d8d13064& self) noexcept;
 //@ ensures sampling_pause_guard_created(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_af628331825d4a98 contract_ed25c50ae953b9683999(type_b7a56c61657d4e5c& self);
 }

@@ -1,0 +1,78 @@
+{
+  "breadth": {
+    "checked_targets": 53736,
+    "declared_profiles": 6,
+    "definition_coverage_pct": 100.0,
+    "examined_profiles": 6,
+    "implemented_definitions": 50770,
+    "inventory_coverage_pct": 100.0,
+    "missing_targets": 0,
+    "total_targets": 53736,
+    "unexamined_profiles": 0
+  },
+  "depth": {
+    "l0_declaration_only": 2966,
+    "l1_exits": 50770,
+    "l1_ownership": 84,
+    "l1_source_safety": 42,
+    "l2_concrete_implementable_pct": 100.0,
+    "l2_spec_richness": {
+      "concrete_functional": 8887,
+      "deleted_compile_time": 182,
+      "opaque_placeholder": 0,
+      "pending": 0,
+      "throws_or_decl_only": 0,
+      "total_targets": 9069
+    },
+    "l3_finite_decisions": 42,
+    "l3_member_equations": 5088,
+    "l3_source_contracts": 50770,
+    "l4_matrix_extra_checks": {
+      "bitfield_getter_profiles": 6,
+      "bitops_and_byteorder_profiles": 6,
+      "frame_header_method_profiles": 6
+    },
+    "l4_matrix_pilots": 12,
+    "l4_matrix_replayed_receipts": 12,
+    "l4_preservation_only": 0,
+    "l4_production_projections": 0,
+    "l4_source_and_preservation": 50770
+  },
+  "fingerprint": "f7c85c738374298ec2fbe4717b0151b532ac5ea5b1e76249aae639b3f2792317",
+  "integrity": {
+    "all_timing_and_memory_budgets_passed": true,
+    "cold_elapsed_ms": 13847.404,
+    "cold_peak_memory_kib": 4143872,
+    "replay_equivalent": true,
+    "warm_cache_hit_rate": 1.0,
+    "warm_elapsed_ms": 16047.926,
+    "warm_peak_memory_kib": 4143872
+  },
+  "kind": "verification-coverage-scorecard",
+  "language": "cpp",
+  "progress": {
+    "discharged_by_safety": false,
+    "tier0_and_tier1_progress_facts": 50770,
+    "tier0_per_profile_min": 8209,
+    "tier1_per_profile_min": 134,
+    "tier2_antt_theorems": 34,
+    "tier2_omission_lassos": 31,
+    "tier2_protocols": 17
+  },
+  "project_name": "seastar",
+  "schema_version": 1,
+  "source_revision": "2075ad5e5f70d94c8439976d66ba76fc01faa598",
+  "trust": {
+    "allow_axioms_used": false,
+    "allow_holes_used": false,
+    "boundary_entry_count": 27,
+    "boundary_violation_count": 0,
+    "closure_closed_acyclic_min": 8328,
+    "closure_closed_concurrent_protocol_min": 26,
+    "closure_closed_well_founded_min": 7,
+    "closure_ratio_pct": 100.0,
+    "overall_verdict": "conditional",
+    "unconditional_proved": false,
+    "whole_project_complete": true
+  }
+}

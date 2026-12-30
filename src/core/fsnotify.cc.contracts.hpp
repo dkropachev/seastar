@@ -76,6 +76,7 @@ struct record_1211efd1008cb770df99;
 //@ ensures fsnotify_watch_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_057380edb6bc086a4fa0(type_251ccd7b01b95372& self);
 
 //@ target seastar::experimental::fsnotifier::impl::wait::(lambda at src/core/fsnotify.cc:73:19)::operator()(unsigned long) const
@@ -91,6 +92,7 @@ void contract_057380edb6bc086a4fa0(type_251ccd7b01b95372& self);
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c734a9a7b881e755 contract_08eece0e38dfb3397e3d(const type_9a941c954a44dbd2& self, type_1ccd4ff48d738a8a n);
 
 //@ target seastar::experimental::fsnotifier::impl::impl()
@@ -101,6 +103,7 @@ type_c734a9a7b881e755 contract_08eece0e38dfb3397e3d(const type_9a941c954a44dbd2&
 //@ ensures fsnotify_watch_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_097d9c25d2afdc8f3861(type_110865c384aefc84& self);
 
 //@ target seastar::experimental::fsnotifier::fsnotifier(seastar::experimental::fsnotifier &&)
@@ -114,6 +117,7 @@ void contract_097d9c25d2afdc8f3861(type_110865c384aefc84& self);
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_1e410048cbb7a49ecd0d(type_251ccd7b01b95372& self, type_44f65bad43869c3f arg0);
 
 //@ target seastar::experimental::fsnotifier::create_watch(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::experimental::fsnotifier::flags)
@@ -126,6 +130,7 @@ void contract_1e410048cbb7a49ecd0d(type_251ccd7b01b95372& self, type_44f65bad438
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_e61da85dcca98544 contract_224a152a7e147b4fb2eb(type_251ccd7b01b95372& self, type_ab24cb8636b93760 path, type_2934fb49d6b38ade events);
 
 //@ target seastar::experimental::fsnotifier::watch::~watch() noexcept
@@ -136,6 +141,7 @@ type_e61da85dcca98544 contract_224a152a7e147b4fb2eb(type_251ccd7b01b95372& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_2a3d90b77b0ea22fb19d(type_80eb4418d1ecdd03& self) noexcept;
 
 //@ target seastar::experimental::fsnotifier::watch::release()
@@ -148,6 +154,7 @@ void contract_2a3d90b77b0ea22fb19d(type_80eb4418d1ecdd03& self) noexcept;
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._token)
 type_65c0b4933387b651 contract_40b7a28363d8842344cb(type_80eb4418d1ecdd03& self);
 
 //@ target seastar::experimental::fsnotifier::wait() const
@@ -162,6 +169,7 @@ type_65c0b4933387b651 contract_40b7a28363d8842344cb(type_80eb4418d1ecdd03& self)
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_f86d215af4f719d1 contract_585a26d30537a3ff6d5c(const type_251ccd7b01b95372& self);
 
 //@ target seastar::experimental::fsnotifier::impl::active() const
@@ -174,6 +182,7 @@ type_f86d215af4f719d1 contract_585a26d30537a3ff6d5c(const type_251ccd7b01b95372&
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._fd != nullptr
 bool contract_6cd25aa1de68af01d2ae(const type_110865c384aefc84& self);
 
 //@ target seastar::experimental::fsnotifier::impl::shutdown::(lambda at src/core/fsnotify.cc:103:54)::operator()(int) const
@@ -186,6 +195,7 @@ bool contract_6cd25aa1de68af01d2ae(const type_110865c384aefc84& self);
 //@ ensures fsnotify_watch_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_6cff35946afa1187a80c(const type_b92767816d581de2& self, type_e0bc05c199d19d92 t);
 
 //@ target seastar::experimental::fsnotifier::active() const
@@ -198,6 +208,7 @@ void contract_6cff35946afa1187a80c(const type_b92767816d581de2& self, type_e0bc0
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._impl != nullptr
 bool contract_77273872bee047504021(const type_251ccd7b01b95372& self);
 
 //@ target seastar::experimental::fsnotifier::impl::my_poll_fd::operator int() const
@@ -210,6 +221,7 @@ bool contract_77273872bee047504021(const type_251ccd7b01b95372& self);
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 int contract_7aeabaa77a832b3bd758(const type_abdd99b21b98f2c1& self);
 
 //@ target seastar::experimental::fsnotifier::impl::remove_watch(int)
@@ -221,6 +233,7 @@ int contract_7aeabaa77a832b3bd758(const type_abdd99b21b98f2c1& self);
 //@ ensures fsnotify_watch_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._fd == &old(self._fd)
 void contract_8bd101b98d8dc21d1469(type_110865c384aefc84& self, type_e0bc05c199d19d92 token);
 
 //@ target seastar::experimental::fsnotifier::operator=(seastar::experimental::fsnotifier &&)
@@ -234,6 +247,7 @@ void contract_8bd101b98d8dc21d1469(type_110865c384aefc84& self, type_e0bc05c199d
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_0ce1dec2779b8cc3 contract_926815c7eac678b6b486(type_251ccd7b01b95372& self, type_44f65bad43869c3f arg0);
 
 //@ target seastar::experimental::fsnotifier::watch::watch(seastar::experimental::fsnotifier::watch &&) noexcept
@@ -247,6 +261,7 @@ type_0ce1dec2779b8cc3 contract_926815c7eac678b6b486(type_251ccd7b01b95372& self,
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_9a753a57b0aa5984f083(type_80eb4418d1ecdd03& self, type_7e3a141db2b131d1 arg0) noexcept;
 
 //@ target seastar::experimental::fsnotifier::create_watch::(lambda at src/core/fsnotify.cc:138:51)::operator()(int) const
@@ -260,6 +275,7 @@ void contract_9a753a57b0aa5984f083(type_80eb4418d1ecdd03& self, type_7e3a141db2b
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_baed831623943be3 contract_9b8e7986e2f318debea4(const type_75a968348599b38b& self, type_e0bc05c199d19d92 token);
 
 //@ target seastar::experimental::fsnotifier::watch::operator=(seastar::experimental::fsnotifier::watch &&) noexcept
@@ -273,6 +289,7 @@ type_baed831623943be3 contract_9b8e7986e2f318debea4(const type_75a968348599b38b&
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_5248d6aa3ea16e45 contract_9c8e05d55e9905e2866a(type_80eb4418d1ecdd03& self, type_7e3a141db2b131d1 arg0) noexcept;
 
 //@ target seastar::experimental::fsnotifier::fsnotifier()
@@ -283,6 +300,7 @@ type_5248d6aa3ea16e45 contract_9c8e05d55e9905e2866a(type_80eb4418d1ecdd03& self,
 //@ ensures fsnotify_watch_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_af3b1733b84f767a7cf3(type_251ccd7b01b95372& self);
 
 //@ target seastar::experimental::fsnotifier::impl::create_watch(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::experimental::fsnotifier::flags)
@@ -295,6 +313,7 @@ void contract_af3b1733b84f767a7cf3(type_251ccd7b01b95372& self);
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_a95d6af5fb5d6b3c contract_b9f84a2425340ff3d8fb(type_110865c384aefc84& self, type_ab24cb8636b93760 path, type_2934fb49d6b38ade events);
 
 //@ target seastar::experimental::fsnotifier::~fsnotifier() noexcept
@@ -305,6 +324,7 @@ type_a95d6af5fb5d6b3c contract_b9f84a2425340ff3d8fb(type_110865c384aefc84& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_cd05bb5a76eca1b4a239(type_251ccd7b01b95372& self) noexcept;
 
 //@ target seastar::experimental::fsnotifier::impl::wait()
@@ -319,6 +339,7 @@ void contract_cd05bb5a76eca1b4a239(type_251ccd7b01b95372& self) noexcept;
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_f86d215af4f719d1 contract_cf9a807169cf2a277544(type_110865c384aefc84& self);
 
 //@ target seastar::experimental::fsnotifier::impl::shutdown()
@@ -330,6 +351,7 @@ type_f86d215af4f719d1 contract_cf9a807169cf2a277544(type_110865c384aefc84& self)
 //@ ensures fsnotify_watch_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e5a3835dacaf38f9a052(type_110865c384aefc84& self);
 
 //@ target seastar::experimental::fsnotifier::watch::watch(seastar::shared_ptr<seastar::experimental::fsnotifier::impl>, int)

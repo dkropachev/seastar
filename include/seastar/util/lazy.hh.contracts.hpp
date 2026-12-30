@@ -47,6 +47,7 @@ struct type_de6d0e3f7bfcbec9;
 //@ ensures lazy_value_streamed(os, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_33cd669b88011000b944(type_62ef9f4c47e26107 os, type_165761f0237c9d02 lf);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, seastar::lazy_eval<type-parameter-0-0> &&)
@@ -59,6 +60,7 @@ type_62ef9f4c47e26107 contract_33cd669b88011000b944(type_62ef9f4c47e26107 os, ty
 //@ throws true
 //@ modifies os
 //@ modifies lf
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_3b15d9047e5cab0ccb40(type_62ef9f4c47e26107 os, type_40acc8bd8444f94c lf);
 
 //@ target seastar::lazy_eval::lazy_eval<Func>(type-parameter-0-0 &&)
@@ -71,6 +73,7 @@ type_62ef9f4c47e26107 contract_3b15d9047e5cab0ccb40(type_62ef9f4c47e26107 os, ty
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures self == old(f)
 void contract_6de0bf73ae5b373f904c(type_de6d0e3f7bfcbec9& self, type_4201cba68c0c3f34 f);
 
 //@ target seastar::lazy_deref_wrapper::lazy_deref_wrapper<T>(const type-parameter-0-0 &)
@@ -81,6 +84,7 @@ void contract_6de0bf73ae5b373f904c(type_de6d0e3f7bfcbec9& self, type_4201cba68c0
 //@ ensures lazy_pointer_wrapped(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == p
 void contract_7186afc53117ec407ffd(type_3bace80a71afa1d2& self, type_1f48c1a6649c43dd p);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, seastar::lazy_deref_wrapper<type-parameter-0-0>)
@@ -91,6 +95,7 @@ void contract_7186afc53117ec407ffd(type_3bace80a71afa1d2& self, type_1f48c1a6649
 //@ ensures lazy_value_streamed(os, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_73f4c3c872e17644d80f(type_62ef9f4c47e26107 os, type_d6bb6fb2471fbede ld);
 
 //@ target seastar::lazy_eval::operator()() const
@@ -102,6 +107,7 @@ type_62ef9f4c47e26107 contract_73f4c3c872e17644d80f(type_62ef9f4c47e26107 os, ty
 //@ ensures lazy_thunk_evaluated(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_795420adc2e17e0ef8ad(const type_de6d0e3f7bfcbec9& self);
 
 //@ target seastar::lazy_eval::operator()()
@@ -113,6 +119,7 @@ type_929260ad9b9ea9fe contract_795420adc2e17e0ef8ad(const type_de6d0e3f7bfcbec9&
 //@ ensures lazy_thunk_evaluated(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_90827fcc5fe86e2236a4(type_de6d0e3f7bfcbec9& self);
 
 //@ target seastar::value_of(type-parameter-1-0 &&)
@@ -124,6 +131,7 @@ type_929260ad9b9ea9fe contract_90827fcc5fe86e2236a4(type_de6d0e3f7bfcbec9& self)
 //@ ensures lazy_eval_created(func, result)
 //@ throws true
 //@ modifies func
+//@ ensures &result != nullptr
 type_da004ac04b3a1856 contract_910197d52fa19e928ad6(type_86447d6afb9f22e4 func);
 
 //@ target fmt::v11::formatter::format(const seastar::lazy_eval<type-parameter-0-0> &, type-parameter-1-0 &) const
@@ -135,6 +143,7 @@ type_da004ac04b3a1856 contract_910197d52fa19e928ad6(type_86447d6afb9f22e4 func);
 //@ ensures lazy_value_formatted(self, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_be0eeef58ceb41e702ea(const type_8e9fc8932558bc19& self, type_55eab80acfeea05f lf, type_ce1f65fed5e4ddd1 ctx);
 
 //@ target fmt::v11::formatter::format(const seastar::lazy_deref_wrapper<type-parameter-0-0> &, type-parameter-1-0 &) const
@@ -145,6 +154,7 @@ type_929260ad9b9ea9fe contract_be0eeef58ceb41e702ea(const type_8e9fc8932558bc19&
 //@ ensures lazy_value_formatted(self, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_d841c48005636a43495e(const type_bb941dadd5863297& self, type_83bc55e0dc7614c2 ld, type_ce1f65fed5e4ddd1 ctx);
 
 //@ target seastar::value_of(type-parameter-0-0 &&)
@@ -156,6 +166,7 @@ type_929260ad9b9ea9fe contract_d841c48005636a43495e(const type_bb941dadd5863297&
 //@ ensures lazy_eval_created(func, result)
 //@ throws true
 //@ modifies func
+//@ ensures &result != nullptr
 type_cb60a3b96cccf0f8 contract_e7bc0c246d3217b45c68(type_4201cba68c0c3f34 func);
 
 //@ target seastar::lazy_deref(const type-parameter-0-0 &)
@@ -166,6 +177,7 @@ type_cb60a3b96cccf0f8 contract_e7bc0c246d3217b45c68(type_4201cba68c0c3f34 func);
 //@ ensures lazy_deref_wrapper_created(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d6bb6fb2471fbede contract_f8d60348317836b3689e(type_1f48c1a6649c43dd p);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, seastar::lazy_eval<type-parameter-0-0> &)
@@ -178,5 +190,6 @@ type_d6bb6fb2471fbede contract_f8d60348317836b3689e(type_1f48c1a6649c43dd p);
 //@ throws true
 //@ modifies os
 //@ modifies lf
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_f9dea209e7f8be5a912c(type_62ef9f4c47e26107 os, type_d950349839b061eb lf);
 }

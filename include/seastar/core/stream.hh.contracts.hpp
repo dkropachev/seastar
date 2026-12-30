@@ -63,6 +63,7 @@ struct record_4032d1c985b31ad60ef4;
 //@ ensures async_stream_subscription_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._done == &old(self._done)
 void contract_011e42026c1cd595b7b3(type_c2eef827fa941fd8& self);
 
 //@ target seastar::subscription::subscription<T...>(seastar::stream<type-parameter-0-0...> *)
@@ -119,6 +120,7 @@ void contract_7642884590c7ae0cda34(type_c2eef827fa941fd8& self, type_e96ec5e540b
 //@ ensures async_stream_subscription_valid(self) && async_stream_delivery_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_712027955e4d86d6 contract_7b26b84507136f8036d5(type_c2eef827fa941fd8& self, type_77ccae0cc3b73cc6 next);
 
 //@ target seastar::stream::stream<T...>(const seastar::stream<T...> &)
@@ -140,6 +142,7 @@ void contract_80bbb3dea87074191c34(type_c2eef827fa941fd8& self, type_e96ec5e540b
 //@ ensures async_stream_subscription_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._stream == &old(self._stream)
 void contract_8e438be1860c75914ace(type_400a63f8fa8628c1& self, type_77ccae0cc3b73cc6 next);
 
 //@ target seastar::stream::listen()
@@ -151,6 +154,7 @@ void contract_8e438be1860c75914ace(type_400a63f8fa8628c1& self, type_77ccae0cc3b
 //@ ensures async_stream_subscription_valid(self) && async_stream_delivery_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_712027955e4d86d6 contract_afe9837af882ea48c838(type_c2eef827fa941fd8& self);
 
 //@ target seastar::stream::stream<T...>()
@@ -161,6 +165,7 @@ type_712027955e4d86d6 contract_afe9837af882ea48c838(type_c2eef827fa941fd8& self)
 //@ ensures async_stream_subscription_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b58e636ac6beb86098f7(type_c2eef827fa941fd8& self);
 
 //@ target seastar::subscription::done()
@@ -172,6 +177,7 @@ void contract_b58e636ac6beb86098f7(type_c2eef827fa941fd8& self);
 //@ ensures async_stream_subscription_valid(self) && async_stream_delivery_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._done)
 type_985ccee9f848aaa0 contract_b9b0c65d66d5c8cba261(type_400a63f8fa8628c1& self);
 
 //@ target seastar::stream::start(seastar::noncopyable_function<seastar::future<void> (type-parameter-0-0...)>)
@@ -184,6 +190,7 @@ type_985ccee9f848aaa0 contract_b9b0c65d66d5c8cba261(type_400a63f8fa8628c1& self)
 //@ ensures async_stream_subscription_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._next == next
 void contract_ed8a511b7b597673faf1(type_c2eef827fa941fd8& self, type_77ccae0cc3b73cc6 next);
 
 //@ target seastar::stream::set_exception(type-parameter-1-0)
@@ -194,6 +201,7 @@ void contract_ed8a511b7b597673faf1(type_c2eef827fa941fd8& self, type_77ccae0cc3b
 //@ ensures async_stream_subscription_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._done == &old(self._done)
 void contract_ef283318f669cdf23f00(type_c2eef827fa941fd8& self, type_a9f51566bd6705f7 ex);
 
 //@ target seastar::stream::produce::(lambda at include/seastar/core/stream.hh:163:29)::operator()(type-parameter-1-0 &&) const
@@ -205,6 +213,7 @@ void contract_ef283318f669cdf23f00(type_c2eef827fa941fd8& self, type_a9f51566bd6
 //@ ensures async_stream_subscription_valid(self) && async_stream_delivery_consistent(self, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr && &self._done != nullptr
 type_929260ad9b9ea9fe contract_f204a3440512211f5da8(const type_3b6b03b71319dcca& self, type_7ca62bf08eed9b77 f);
 
 //@ target seastar::stream::started()
@@ -216,6 +225,7 @@ type_929260ad9b9ea9fe contract_f204a3440512211f5da8(const type_3b6b03b71319dcca&
 //@ ensures async_stream_subscription_valid(self) && async_stream_delivery_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._ready.get_future())
 type_985ccee9f848aaa0 contract_f9f1b71499f24a16a8a4(type_c2eef827fa941fd8& self);
 
 //@ target seastar::stream::produce(type-parameter-0-0...)
@@ -227,6 +237,7 @@ type_985ccee9f848aaa0 contract_f9f1b71499f24a16a8a4(type_c2eef827fa941fd8& self)
 //@ ensures async_stream_subscription_valid(self) && async_stream_delivery_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._next != nullptr
 type_985ccee9f848aaa0 contract_fe88a3a36785b6b38380(type_c2eef827fa941fd8& self, type_53f372826dc5ac77 data);
 
 //@ target seastar::stream::operator=(seastar::stream<T...> &&)

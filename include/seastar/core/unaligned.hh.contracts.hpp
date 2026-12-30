@@ -26,6 +26,7 @@ struct record_01400d895395a504677b;
 //@ ensures unaligned_storage_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == x
 void contract_4a5d6d6e87f8c7e4199b(type_ec75796685d681ad& self, type_e632b7095b0bf32c x) noexcept;
 
 //@ target seastar::unaligned::operator type-parameter-0-0() const noexcept
@@ -38,6 +39,7 @@ void contract_4a5d6d6e87f8c7e4199b(type_ec75796685d681ad& self, type_e632b7095b0
 //@ ensures unaligned_storage_valid(self) && unaligned_access_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_e632b7095b0bf32c contract_4c90ed478da474d4b69a(const type_ec75796685d681ad& self) noexcept;
 
 //@ target seastar::unaligned::operator=(const type-parameter-0-0 &) noexcept
@@ -49,6 +51,7 @@ type_e632b7095b0bf32c contract_4c90ed478da474d4b69a(const type_ec75796685d681ad&
 //@ ensures unaligned_storage_valid(self) && unaligned_access_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == x
 type_d8256d463092795c contract_a7ea70adabaf14c12d19(type_ec75796685d681ad& self, type_1f48c1a6649c43dd x) noexcept;
 
 //@ target seastar::unaligned::unaligned<T>() noexcept
@@ -59,5 +62,6 @@ type_d8256d463092795c contract_a7ea70adabaf14c12d19(type_ec75796685d681ad& self,
 //@ ensures unaligned_storage_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b1b5ff6e4e3195ed04b3(type_ec75796685d681ad& self) noexcept;
 }

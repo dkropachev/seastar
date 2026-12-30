@@ -26,6 +26,7 @@ struct record_8dba4bb07126d21e0ad7;
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures &self == &old(self)
 void contract_8385f348f89e68d51fa2(type_f2558a3fc8ff3815& self, type_bbccd59c2eb9b737 p);
 
 //@ target seastar::allocate_aligned_buffer(unsigned long, unsigned long)
@@ -37,5 +38,6 @@ void contract_8385f348f89e68d51fa2(type_f2558a3fc8ff3815& self, type_bbccd59c2eb
 //@ ensures aligned_allocation_consistent(size, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_357a3812db63c3a8 contract_a14f6c2d6a153f5f7082(type_1ccd4ff48d738a8a size, type_1ccd4ff48d738a8a align);
 }

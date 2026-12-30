@@ -38,6 +38,7 @@ struct record_aa66213f5ba502b1448d;
 //@ ensures fsnotify_event_consistent(a)
 //@ throws true
 //@ modifies a
+//@ ensures &a == &old(a)
 void contract_228956950f1f00036f01(type_e9fc0bc2770f070c a, type_c2af959089c12ac7 b);
 
 //@ target seastar::experimental::operator&(seastar::experimental::fsnotifier::flags, seastar::experimental::fsnotifier::flags)
@@ -48,6 +49,7 @@ void contract_228956950f1f00036f01(type_e9fc0bc2770f070c a, type_c2af959089c12ac
 //@ ensures fsnotify_event_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c2af959089c12ac7 contract_33dfc221c7c8bcb95ce7(type_c2af959089c12ac7 a, type_c2af959089c12ac7 b);
 
 //@ target seastar::experimental::fsnotifier::operator bool() const
@@ -58,6 +60,7 @@ type_c2af959089c12ac7 contract_33dfc221c7c8bcb95ce7(type_c2af959089c12ac7 a, typ
 //@ ensures fsnotify_watch_state_valid(self) && fsnotify_event_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_34dd781d9ceab2b11eed(const type_251ccd7b01b95372& self);
 
 //@ target seastar::experimental::fsnotifier::watch::token() const
@@ -78,6 +81,7 @@ type_e0bc05c199d19d92 contract_5039b1e6c352516014e7(const type_80eb4418d1ecdd03&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_5b07cd55198971b84c76(type_251ccd7b01b95372& self);
 
 //@ target seastar::experimental::operator&=(seastar::experimental::fsnotifier::flags &, seastar::experimental::fsnotifier::flags)
@@ -88,6 +92,7 @@ void contract_5b07cd55198971b84c76(type_251ccd7b01b95372& self);
 //@ ensures fsnotify_event_consistent(a)
 //@ throws true
 //@ modifies a
+//@ ensures &a == &old(a)
 void contract_85aa2a07aac8540c902b(type_e9fc0bc2770f070c a, type_c2af959089c12ac7 b);
 
 //@ target seastar::experimental::fsnotifier::watch::~watch()
@@ -98,6 +103,7 @@ void contract_85aa2a07aac8540c902b(type_e9fc0bc2770f070c a, type_c2af959089c12ac
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_894d5a91d92d51b4d116(type_80eb4418d1ecdd03& self);
 
 //@ target seastar::experimental::operator|(seastar::experimental::fsnotifier::flags, seastar::experimental::fsnotifier::flags)
@@ -108,6 +114,7 @@ void contract_894d5a91d92d51b4d116(type_80eb4418d1ecdd03& self);
 //@ ensures fsnotify_event_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c2af959089c12ac7 contract_d8e3ed4d579c10bbe079(type_c2af959089c12ac7 a, type_c2af959089c12ac7 b);
 
 //@ target seastar::experimental::fsnotifier::watch::operator int() const

@@ -17,6 +17,7 @@ struct type_b924d86cbe3e26d0;
 //@ ensures crypto_digest_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_86fa2bf7abd8d254 contract_34c86610f1ff862d6f3f();
 
 //@ target seastar::internal::crypto::set_provider(std::unique_ptr<seastar::internal::crypto::crypto_provider>)
@@ -27,6 +28,7 @@ type_86fa2bf7abd8d254 contract_34c86610f1ff862d6f3f();
 //@ ensures crypto_digest_consistent(p)
 //@ throws true
 //@ modifies nothing
+//@ ensures &p == &old(p)
 void contract_449353b3f39d63336a06(type_b924d86cbe3e26d0 p);
 
 //@ target seastar::internal::crypto::make_md5_hasher()
@@ -37,5 +39,6 @@ void contract_449353b3f39d63336a06(type_b924d86cbe3e26d0 p);
 //@ ensures crypto_digest_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2741dc601ba60ee3 contract_dc29d13f7e94f359f580();
 }
