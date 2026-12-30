@@ -53,6 +53,7 @@ struct record_2b65e2be9b406c120620;
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_1682e5af36bb37c4 contract_01bbb012a34d78136642(type_18be1724ab778c00& self, double v);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::find_bucket_index(unsigned long) const
@@ -64,6 +65,7 @@ type_1682e5af36bb37c4 contract_01bbb012a34d78136642(type_18be1724ab778c00& self,
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_44c2cb405a38bf24 contract_0b28820e9ba288bd132d(const type_18be1724ab778c00& self, type_433ad827b46c52dd val);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::min() const
@@ -75,6 +77,7 @@ type_44c2cb405a38bf24 contract_0b28820e9ba288bd132d(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_0bdda915d6cd11d2b7ca(const type_18be1724ab778c00& self);
 
 //@ target seastar::metrics::internal::time_estimated_histogram::add(const type-parameter-0-0 &)
@@ -84,6 +87,7 @@ type_433ad827b46c52dd contract_0bdda915d6cd11d2b7ca(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_163337e0ebe085d45e20(type_d22307c0a4583ad0& self, type_1f48c1a6649c43dd latency);
 
 //@ target seastar::metrics::internal::time_estimated_histogram::merge(const seastar::metrics::internal::time_estimated_histogram &)
@@ -94,6 +98,7 @@ void contract_163337e0ebe085d45e20(type_d22307c0a4583ad0& self, type_1f48c1a6649
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_9ba4059fa17667ec contract_16d874da2d4e1555a501(type_d22307c0a4583ad0& self, type_cf3ab02a3fad3843 b);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::max() const
@@ -105,6 +110,7 @@ type_9ba4059fa17667ec contract_16d874da2d4e1555a501(type_d22307c0a4583ad0& self,
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_1a0fd89d0d19d7dbb107(const type_18be1724ab778c00& self);
 
 //@ target seastar::metrics::internal::base_estimated_histogram_merge(seastar::metrics::internal::approximate_exponential_histogram<value-parameter-0-0, value-parameter-0-1, value-parameter-0-2>, const seastar::metrics::internal::approximate_exponential_histogram<value-parameter-0-0, value-parameter-0-1, value-parameter-0-2> &)
@@ -115,6 +121,7 @@ type_433ad827b46c52dd contract_1a0fd89d0d19d7dbb107(const type_18be1724ab778c00&
 //@ ensures histogram_sample_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_10c4708d2374ff35 contract_2321c3bd89f1be195387(type_10c4708d2374ff35 a, type_ba5cd34fab1f55d0 b);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::operator[](unsigned long) noexcept
@@ -128,6 +135,7 @@ type_10c4708d2374ff35 contract_2321c3bd89f1be195387(type_10c4708d2374ff35 a, typ
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0300fcf1776d9918 contract_2638419361712621d06a(type_18be1724ab778c00& self, type_1ccd4ff48d738a8a b) noexcept;
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::count() const
@@ -139,6 +147,7 @@ type_0300fcf1776d9918 contract_2638419361712621d06a(type_18be1724ab778c00& self,
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_2c5647cf585870c80a3b(const type_18be1724ab778c00& self);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::size() const
@@ -151,6 +160,7 @@ type_433ad827b46c52dd contract_2c5647cf585870c80a3b(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_3fba897a761db000c25b(const type_18be1724ab778c00& self);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::get_schema() const noexcept
@@ -163,6 +173,7 @@ type_1ccd4ff48d738a8a contract_3fba897a761db000c25b(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_0d918970938c8528 contract_4aa743b7fbdba74098fa(const type_18be1724ab778c00& self) noexcept;
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::clear()
@@ -173,6 +184,7 @@ type_0d918970938c8528 contract_4aa743b7fbdba74098fa(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._buckets == &old(self._buckets)
 void contract_4c3fef44fb059508a446(type_18be1724ab778c00& self);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::mean() const
@@ -184,6 +196,7 @@ void contract_4c3fef44fb059508a446(type_18be1724ab778c00& self);
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_4fdf2250339b0108e2e8(const type_18be1724ab778c00& self);
 
 //@ target seastar::metrics::internal::time_estimated_histogram::add_micro(unsigned long)
@@ -193,6 +206,7 @@ type_433ad827b46c52dd contract_4fdf2250339b0108e2e8(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_584062f22670092de3f4(type_d22307c0a4583ad0& self, type_433ad827b46c52dd n);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::min_as_native_histogram_id() const noexcept
@@ -205,6 +219,7 @@ void contract_584062f22670092de3f4(type_d22307c0a4583ad0& self, type_433ad827b46
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_0d918970938c8528 contract_7317eb84c7e80cff98ed(const type_18be1724ab778c00& self) noexcept;
 
 //@ target seastar::metrics::internal::time_estimated_histogram_merge(seastar::metrics::internal::time_estimated_histogram, const seastar::metrics::internal::time_estimated_histogram &)
@@ -215,6 +230,7 @@ type_0d918970938c8528 contract_7317eb84c7e80cff98ed(const type_18be1724ab778c00&
 //@ ensures histogram_sample_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8680b993996651ed contract_774860f4d07d2e728139(type_8680b993996651ed a, type_cf3ab02a3fad3843 b);
 
 //@ target seastar::metrics::internal::merge(seastar::metrics::internal::approximate_exponential_histogram<value-parameter-1-0, value-parameter-1-1, value-parameter-1-2>, const seastar::metrics::internal::approximate_exponential_histogram<value-parameter-1-0, value-parameter-1-1, value-parameter-1-2> &)
@@ -225,6 +241,7 @@ type_8680b993996651ed contract_774860f4d07d2e728139(type_8680b993996651ed a, typ
 //@ ensures histogram_sample_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ac12e7fb1cc114db contract_782beed736cb80e31cdf(type_ac12e7fb1cc114db a, type_101e2c9d76a01b63 b);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::merge(const seastar::metrics::internal::approximate_exponential_histogram<Min, Max, Precision> &)
@@ -236,6 +253,7 @@ type_ac12e7fb1cc114db contract_782beed736cb80e31cdf(type_ac12e7fb1cc114db a, typ
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_1682e5af36bb37c4 contract_7996e48a35f54cd337d9(type_18be1724ab778c00& self, type_acc0ed7e3aea3266 b);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::get(unsigned long) const
@@ -250,6 +268,7 @@ type_1682e5af36bb37c4 contract_7996e48a35f54cd337d9(type_18be1724ab778c00& self,
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_9eb31d5ae6f88bb66909(const type_18be1724ab778c00& self, type_1ccd4ff48d738a8a bucket);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::quantile(float) const
@@ -261,6 +280,7 @@ type_433ad827b46c52dd contract_9eb31d5ae6f88bb66909(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_a886fd463532dd85f248(const type_18be1724ab778c00& self, float quantile);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::add(unsigned long)
@@ -271,6 +291,7 @@ type_433ad827b46c52dd contract_a886fd463532dd85f248(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._buckets == &old(self._buckets)
 void contract_b5ef98e0972aa1fb5e1e(type_18be1724ab778c00& self, type_433ad827b46c52dd n);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::to_metrics_histogram() const noexcept
@@ -282,6 +303,7 @@ void contract_b5ef98e0972aa1fb5e1e(type_18be1724ab778c00& self, type_433ad827b46
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_46545ffdf3b7e634 contract_ceda5b0a888118c99a44(const type_18be1724ab778c00& self) noexcept;
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::approximate_exponential_histogram<Min, Max, Precision>()
@@ -292,6 +314,7 @@ type_46545ffdf3b7e634 contract_ceda5b0a888118c99a44(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_d88a9ae40921fe29b6cf(type_18be1724ab778c00& self);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::get_bucket_upper_limit(unsigned short) const
@@ -303,6 +326,7 @@ void contract_d88a9ae40921fe29b6cf(type_18be1724ab778c00& self);
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_d91336d2a7f1ce8ab831(const type_18be1724ab778c00& self, type_44c2cb405a38bf24 bucket_id);
 
 //@ target seastar::metrics::internal::approximate_exponential_histogram::get_bucket_lower_limit(unsigned short) const
@@ -314,5 +338,6 @@ type_433ad827b46c52dd contract_d91336d2a7f1ce8ab831(const type_18be1724ab778c00&
 //@ ensures histogram_buckets_monotonic(self) && histogram_sample_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_d9c319c41ae357d7f927(const type_18be1724ab778c00& self, type_44c2cb405a38bf24 bucket_id);
 }

@@ -183,6 +183,7 @@ void contract_0115ee1a4cc8887a175c(type_0cce51095c4fd430& self, type_1ccd4ff48d7
 //@ throws false
 //@ modifies self
 //@ modifies units
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_01d791a36f3e9b75c1de(type_e9758135be8fe414& self, type_929260ad9b9ea9fe units);
 
 //@ target seastar::basic_semaphore::available_units() const noexcept
@@ -247,6 +248,7 @@ type_1ccd4ff48d738a8a contract_0d980338b506a3b40469(const type_0cce51095c4fd430&
 //@ ensures semaphore_units_kept_until_finally(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0de2a01d246ccfbed767(const type_1c8d237065a524cf& self);
 
 //@ target seastar::basic_semaphore::wake_waiters() noexcept
@@ -274,6 +276,7 @@ void contract_0dfc276e5a429faa84e1(type_0cce51095c4fd430& self) noexcept;
 //@ ensures returns_captured_units(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0fca43ec96fb7e266a0b(const type_d45d5d73b5cfd55e& self);
 
 //@ target seastar::basic_semaphore::get_timeout_exception()
@@ -285,6 +288,7 @@ type_929260ad9b9ea9fe contract_0fca43ec96fb7e266a0b(const type_d45d5d73b5cfd55e&
 //@ ensures nonnull_exception_ptr(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_57beb24ed10e6c79 contract_12d0a213142976f8c1b9(type_0cce51095c4fd430& self);
 
 //@ target seastar::with_semaphore::(lambda at include/seastar/core/semaphore.hh:814:48)::operator()(type-parameter-1-0)
@@ -297,6 +301,7 @@ type_57beb24ed10e6c79 contract_12d0a213142976f8c1b9(type_0cce51095c4fd430& self)
 //@ throws false
 //@ modifies self
 //@ modifies units
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_158677ea5d03118e24f9(type_602550d815fc51b2& self, type_929260ad9b9ea9fe units);
 
 //@ target seastar::basic_semaphore::expiry_handler::operator()(seastar::basic_semaphore::entry &, const std::optional<std::__exception_ptr::exception_ptr> &) noexcept
@@ -308,6 +313,7 @@ type_929260ad9b9ea9fe contract_158677ea5d03118e24f9(type_602550d815fc51b2& self,
 //@ ensures entry_failed_with_timeout_or_abort(e, ex)
 //@ throws false
 //@ modifies e.pr
+//@ ensures &self == &old(self)
 void contract_20b17ff7129be16525fc(type_793af46d44595f26& self, type_4279a82e717c14f9 e, type_bf664c6bd016d746 ex) noexcept;
 
 //@ target seastar::get_units(seastar::basic_semaphore<type-parameter-0-0, type-parameter-0-1> &, unsigned long, seastar::basic_semaphore<type-parameter-0-0, type-parameter-0-1>::duration) noexcept
@@ -321,6 +327,7 @@ void contract_20b17ff7129be16525fc(type_793af46d44595f26& self, type_4279a82e717
 //@ ensures progress_conditional_on_permit_release_or_timer_and_fairness(sem, timeout, result)
 //@ throws false
 //@ modifies sem
+//@ ensures &result != nullptr
 type_ecaf846a6b02e3ae contract_2666ca2569a998c2f2d2(type_83459cd1bc486308 sem, type_1ccd4ff48d738a8a units, type_5ef4d7b1a50e572f timeout) noexcept;
 
 //@ target seastar::basic_semaphore::entry::entry(seastar::promise<> &&, unsigned long) noexcept
@@ -363,6 +370,7 @@ void contract_2fcbbdc7248245fa77ec(type_2d972405b8fde442& self) noexcept;
 //@ ensures progress_conditional_on_permit_release_timer_callback_and_fairness(sem, timeout, func, result)
 //@ throws false
 //@ modifies sem
+//@ ensures &result != nullptr
 type_ffae53cce9faeb4a contract_302c0be5474493f6723a(type_83459cd1bc486308 sem, type_1ccd4ff48d738a8a units, type_5ef4d7b1a50e572f timeout, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::internal::has_aborted::check(decltype(&type-parameter-1-0::aborted))
@@ -398,6 +406,7 @@ bool contract_3a8438a0aad27338a876(const type_0cce51095c4fd430& self, type_1ccd4
 //@ throws false
 //@ modifies sem
 //@ modifies as
+//@ ensures &result != nullptr
 type_ecaf846a6b02e3ae contract_4006b9b32a0eea4f4f42(type_83459cd1bc486308 sem, type_1ccd4ff48d738a8a units, type_a0f3a240a5977b35 as) noexcept;
 
 //@ target seastar::get_units(seastar::basic_semaphore<type-parameter-0-0, type-parameter-0-1> &, unsigned long) noexcept
@@ -411,6 +420,7 @@ type_ecaf846a6b02e3ae contract_4006b9b32a0eea4f4f42(type_83459cd1bc486308 sem, t
 //@ ensures progress_conditional_on_permit_release_and_fairness(sem, result)
 //@ throws false
 //@ modifies sem
+//@ ensures &result != nullptr
 type_ecaf846a6b02e3ae contract_4869f27bc4707e37d255(type_83459cd1bc486308 sem, type_1ccd4ff48d738a8a units) noexcept;
 
 //@ target seastar::semaphore_units::release() noexcept
@@ -504,6 +514,7 @@ void contract_5dcdb336cf6bd2f2357c(type_2d972405b8fde442& self, type_d65500d929f
 //@ ensures returns_captured_units(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_608a2eddb94ad5899df9(const type_6bc0b3c94eccfa6d& self);
 
 //@ target seastar::try_get_units(seastar::basic_semaphore<type-parameter-0-0, type-parameter-0-1> &, unsigned long) noexcept
@@ -534,6 +545,7 @@ type_0a0fea9f264dfe6c contract_6cf2555f8d880b1c338e(type_83459cd1bc486308 sem, t
 //@ ensures progress_conditional_on_permit_release_or_timer_and_fairness(sem, timeout, result)
 //@ throws false
 //@ modifies sem
+//@ ensures &result != nullptr
 type_ecaf846a6b02e3ae contract_6da6d21eacf02d84c9bf(type_83459cd1bc486308 sem, type_1ccd4ff48d738a8a units, type_a09b55a06ffaee8b timeout) noexcept;
 
 //@ target seastar::basic_semaphore::wait(seastar::abort_source &, unsigned long) noexcept
@@ -565,6 +577,7 @@ type_985ccee9f848aaa0 contract_6dbcd0ad52566c8ef840(type_0cce51095c4fd430& self,
 //@ ensures eligible_waiters_woken(self)
 //@ throws false
 //@ modifies self.sem
+//@ ensures &self == &old(self)
 void contract_6f25619031d0fcbb762b(type_793af46d44595f26& self) noexcept;
 
 //@ target seastar::basic_semaphore::has_available_units(unsigned long) const noexcept
@@ -618,6 +631,7 @@ type_34a716495c93597b contract_7b3291bf33c27b64f60b(type_2d972405b8fde442& self,
 //@ ensures progress_conditional_on_permit_release_callback_and_fairness(sem, func, result)
 //@ throws false
 //@ modifies sem
+//@ ensures &result != nullptr
 type_ffae53cce9faeb4a contract_83b6a8f7e90e8624cf5e(type_83459cd1bc486308 sem, type_1ccd4ff48d738a8a units, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::semaphore_units::operator=(seastar::semaphore_units<ExceptionFactory, Clock> &&) noexcept
@@ -713,6 +727,7 @@ void contract_a757a24927586e3832c5(type_e39cf68028c45eca& self) noexcept;
 //@ ensures nonnull_exception_ptr(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_57beb24ed10e6c79 contract_ae986612e36599270d30(type_0cce51095c4fd430& self);
 
 //@ target seastar::semaphore_units::~semaphore_units<ExceptionFactory, Clock>() noexcept
@@ -751,6 +766,7 @@ bool contract_b1ecd659aa0034862bba(type_0cce51095c4fd430& self, type_1ccd4ff48d7
 //@ ensures returns_captured_units(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b26e9495dade4a15143e(const type_8d7c3d040b3ee072& self);
 
 //@ target seastar::basic_semaphore::max_counter() noexcept
@@ -785,6 +801,7 @@ type_1ccd4ff48d738a8a contract_b65d61bce3348f9508a4(type_2d972405b8fde442& self,
 //@ ensures semaphore_units_kept_until_finally(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b693b404bb0f608ec22d(const type_f049e3e8dd57b43f& self);
 
 //@ target seastar::get_units::(lambda at include/seastar/core/semaphore.hh:705:37)::operator()() const
@@ -795,6 +812,7 @@ type_929260ad9b9ea9fe contract_b693b404bb0f608ec22d(const type_f049e3e8dd57b43f&
 //@ ensures returns_captured_units(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c22e6cbec6eaccea3cfd(const type_ad772cbfa5dd09f2& self);
 
 //@ target seastar::semaphore_units::operator bool() const noexcept

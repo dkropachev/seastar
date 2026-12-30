@@ -48,6 +48,7 @@ type_f6921085750cc129 contract_36ab82e594a4b0608cb5(const type_6b0fdd4c9f92c2a1&
 //@ ensures reference_wrapper_created(object, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f775e9ae1de725ea contract_4d2a96b52cd2b0fabdd6(type_1f48c1a6649c43dd object) noexcept;
 
 //@ target seastar::cref(const type-parameter-1-0 &) noexcept
@@ -58,6 +59,7 @@ type_f775e9ae1de725ea contract_4d2a96b52cd2b0fabdd6(type_1f48c1a6649c43dd object
 //@ ensures reference_wrapper_created(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e121f1143f4ea219 contract_a5c5028e152f2d6ede32(type_ffb25757e8a9703e arg0) noexcept;
 
 //@ target seastar::reference_wrapper::reference_wrapper<T>(type-parameter-0-0 &) noexcept
@@ -69,6 +71,7 @@ type_e121f1143f4ea219 contract_a5c5028e152f2d6ede32(type_ffb25757e8a9703e arg0) 
 //@ throws false
 //@ modifies self
 //@ modifies object
+//@ ensures self == object
 void contract_cd149ae2c9a9d638469a(type_6b0fdd4c9f92c2a1& self, type_f6921085750cc129 object) noexcept;
 
 //@ target seastar::ref(type-parameter-1-0 &) noexcept
@@ -79,6 +82,7 @@ void contract_cd149ae2c9a9d638469a(type_6b0fdd4c9f92c2a1& self, type_f6921085750
 //@ ensures reference_wrapper_created(arg0, result)
 //@ throws false
 //@ modifies arg0
+//@ ensures &result != nullptr
 type_98663fb41e8240ac contract_e273eac76dcf4c5deed9(type_5bca46048808151b arg0) noexcept;
 
 //@ target seastar::ref(type-parameter-0-0 &) noexcept
@@ -89,5 +93,6 @@ type_98663fb41e8240ac contract_e273eac76dcf4c5deed9(type_5bca46048808151b arg0) 
 //@ ensures reference_wrapper_created(object, result)
 //@ throws false
 //@ modifies object
+//@ ensures &result != nullptr
 type_4af515847cc3c102 contract_f08f5832ea3f078c6f02(type_f6921085750cc129 object) noexcept;
 }

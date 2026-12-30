@@ -27,6 +27,7 @@ struct type_bbccd59c2eb9b737;
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_09000c5aba69cfd4cc76(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_cb_seastar_reactor___task_start(unsigned int, const char *)
@@ -38,6 +39,7 @@ void contract_09000c5aba69cfd4cc76(type_95b6dac1fe486b61 provider_name, type_95b
 //@ ensures lttng_tracepoint_consistent(sched_group_id)
 //@ throws true
 //@ modifies nothing
+//@ ensures &sched_group_id == &old(sched_group_id)
 void contract_2795e8c79de4a7f84868(type_b30614e938007035 sched_group_id, type_387c7058f6e8c669 sched_group_name);
 
 //@ target lttng_ust_tracepoint_register_seastar_reactor___run_tasks_end(char *, char *, void (*)(), void *)
@@ -53,6 +55,7 @@ void contract_2795e8c79de4a7f84868(type_b30614e938007035 sched_group_id, type_38
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_2ac40a25aeb77494b882(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_register_seastar_reactor___task_start(char *, char *, void (*)(), void *)
@@ -68,6 +71,7 @@ void contract_2ac40a25aeb77494b882(type_95b6dac1fe486b61 provider_name, type_95b
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_2b70b78ef21eb3390436(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_register_seastar_reactor___task_end(char *, char *, void (*)(), void *)
@@ -83,6 +87,7 @@ void contract_2b70b78ef21eb3390436(type_95b6dac1fe486b61 provider_name, type_95b
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_437b1a8b47dbd04c109b(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_unregister_seastar_reactor___run_tasks_end(char *, char *, void (*)(), void *)
@@ -98,6 +103,7 @@ void contract_437b1a8b47dbd04c109b(type_95b6dac1fe486b61 provider_name, type_95b
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_4bc8768c5ef15104fe89(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_unregister_seastar_reactor___task_end(char *, char *, void (*)(), void *)
@@ -113,6 +119,7 @@ void contract_4bc8768c5ef15104fe89(type_95b6dac1fe486b61 provider_name, type_95b
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_6ae3e14a19e01a9598a5(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_cb_seastar_reactor___task_end(unsigned int, unsigned long)
@@ -124,6 +131,7 @@ void contract_6ae3e14a19e01a9598a5(type_95b6dac1fe486b61 provider_name, type_95b
 //@ ensures lttng_tracepoint_consistent(sched_group_id)
 //@ throws true
 //@ modifies nothing
+//@ ensures &sched_group_id == &old(sched_group_id)
 void contract_6b39760fc1c84ca2139a(type_b30614e938007035 sched_group_id, type_433ad827b46c52dd tasks_processed);
 
 //@ target lttng_ust_tracepoint_cb_seastar_reactor___run_tasks_end()
@@ -135,6 +143,7 @@ void contract_6b39760fc1c84ca2139a(type_b30614e938007035 sched_group_id, type_43
 //@ ensures lttng_tracepoint_consistent()
 //@ throws true
 //@ modifies nothing
+//@ ensures lttng_tracepoint_consistent() && 1 > 0
 void contract_7e68314c55b79a0a872d();
 
 //@ target lttng_ust_tracepoint_unregister_seastar_reactor___task_start(char *, char *, void (*)(), void *)
@@ -150,6 +159,7 @@ void contract_7e68314c55b79a0a872d();
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_c78e46907bdf551d8b3f(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_register_seastar_reactor___run_tasks_start(char *, char *, void (*)(), void *)
@@ -165,6 +175,7 @@ void contract_c78e46907bdf551d8b3f(type_95b6dac1fe486b61 provider_name, type_95b
 //@ modifies provider_name
 //@ modifies event_name
 //@ modifies data
+//@ ensures &provider_name == &old(provider_name)
 void contract_f32a6475ad5971576fac(type_95b6dac1fe486b61 provider_name, type_95b6dac1fe486b61 event_name, type_48212e4505979347 func, type_bbccd59c2eb9b737 data);
 
 //@ target lttng_ust_tracepoint_cb_seastar_reactor___run_tasks_start()
@@ -176,5 +187,6 @@ void contract_f32a6475ad5971576fac(type_95b6dac1fe486b61 provider_name, type_95b
 //@ ensures lttng_tracepoint_consistent()
 //@ throws true
 //@ modifies nothing
+//@ ensures lttng_tracepoint_consistent() && 1 > 0
 void contract_f6565650e59d375cdb6e();
 }

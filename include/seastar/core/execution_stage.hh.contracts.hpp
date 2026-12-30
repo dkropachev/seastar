@@ -114,6 +114,7 @@ struct record_1baeafe24f198001cb57;
 //@ ensures stage_batch_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0d05ebb4514228b9b87b(type_f4e8bc7735a60a5d& self);
 
 //@ target seastar::inheriting_concrete_execution_stage::make_stage_for_group::(lambda at include/seastar/core/execution_stage.hh:371:33)::operator()(type-parameter-0-1...) const
@@ -124,6 +125,7 @@ void contract_0d05ebb4514228b9b87b(type_f4e8bc7735a60a5d& self);
 //@ ensures stage_stats_consistent(self, result)
 //@ throws true
 //@ modifies args
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_132650b6633c56d25425(const type_505e31e8c1271774& self, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::internal::unwrap_for_es(seastar::internal::reference_wrapper_for_es<type-parameter-0-0>)
@@ -134,6 +136,7 @@ type_929260ad9b9ea9fe contract_132650b6633c56d25425(const type_505e31e8c1271774&
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ce06db581f9dbe54 contract_1a213f4df99ea1ee9c69(type_9ee46ba772b51d61 ref);
 
 //@ target seastar::inheriting_concrete_execution_stage::inheriting_concrete_execution_stage<ReturnType, Args...>(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::noncopyable_function<type-parameter-0-0 (type-parameter-0-1...)>)
@@ -146,6 +149,7 @@ type_ce06db581f9dbe54 contract_1a213f4df99ea1ee9c69(type_9ee46ba772b51d61 ref);
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self != nullptr
 void contract_2727c8bcfbf2d5c99801(type_0dafd1e79bc3aa0f& self, type_ab24cb8636b93760 name, type_b2763e6b1dcc2cdb f);
 
 //@ target seastar::internal::concrete_execution_stage_base::unwrap::(lambda at include/seastar/core/execution_stage.hh:234:41)::operator()(type-parameter-1-0 &&) const
@@ -156,6 +160,7 @@ void contract_2727c8bcfbf2d5c99801(type_0dafd1e79bc3aa0f& self, type_ab24cb8636b
 //@ ensures stage_stats_consistent(self, result)
 //@ throws true
 //@ modifies obj
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_28076c80dfbbb7a54287(const type_3c93045f53a66fd3& self, type_7ca62bf08eed9b77 obj);
 
 //@ target seastar::make_execution_stage(const seastar::basic_sstring<char, unsigned int, 15> &, type-parameter-0-0 (type-parameter-0-1::*)(type-parameter-0-2...) const)
@@ -166,6 +171,7 @@ type_929260ad9b9ea9fe contract_28076c80dfbbb7a54287(const type_3c93045f53a66fd3&
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies fn
+//@ ensures &result != nullptr
 type_70cfe544b1611072 contract_2dbbd657355fd0a4870e(type_ab24cb8636b93760 name, type_b21e603d120cbd02 fn);
 
 //@ target seastar::internal::concrete_execution_stage_base::work_item::work_item(seastar::internal::concrete_execution_stage_base::work_item &)
@@ -197,6 +203,7 @@ void contract_4546a6a39b2896103228(type_f4e8bc7735a60a5d& self);
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies fn
+//@ ensures &result != nullptr
 type_f48c97572a267e3b contract_542eb35b0bae23a424c7(type_ab24cb8636b93760 name, type_d4ff23ae7cf91a39 sg, type_2d34853def2b6c04 fn);
 
 //@ target seastar::make_execution_stage(const seastar::basic_sstring<char, unsigned int, 15> &, type-parameter-0-0 (type-parameter-0-1::*)(type-parameter-0-2...))
@@ -207,6 +214,7 @@ type_f48c97572a267e3b contract_542eb35b0bae23a424c7(type_ab24cb8636b93760 name, 
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies fn
+//@ ensures &result != nullptr
 type_f48c97572a267e3b contract_56dcd5bf75c0c7411955(type_ab24cb8636b93760 name, type_2d34853def2b6c04 fn);
 
 //@ target seastar::make_execution_stage(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::scheduling_group, type-parameter-0-0 (type-parameter-0-1::*)(type-parameter-0-2...) const)
@@ -217,6 +225,7 @@ type_f48c97572a267e3b contract_56dcd5bf75c0c7411955(type_ab24cb8636b93760 name, 
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies fn
+//@ ensures &result != nullptr
 type_70cfe544b1611072 contract_585cb7e19af909cb65ba(type_ab24cb8636b93760 name, type_d4ff23ae7cf91a39 sg, type_b21e603d120cbd02 fn);
 
 //@ target seastar::execution_stage::do_flush() noexcept
@@ -252,6 +261,7 @@ bool contract_6414e8538362944d8b49(const type_f4e8bc7735a60a5d& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self != nullptr
 void contract_6bb83fe1f947714000a5(type_d3417253d583143f& self, type_ab24cb8636b93760 name, type_b2763e6b1dcc2cdb f);
 
 //@ target seastar::make_execution_stage(const seastar::basic_sstring<char, unsigned int, 15> &, type-parameter-0-0 &&)
@@ -263,6 +273,7 @@ void contract_6bb83fe1f947714000a5(type_d3417253d583143f& self, type_ab24cb8636b
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies fn
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_74bd8366b9f325961902(type_ab24cb8636b93760 name, type_1e8ae285ff735659 fn);
 
 //@ target seastar::inheriting_concrete_execution_stage::make_stage_for_group(seastar::scheduling_group)
@@ -273,6 +284,7 @@ type_929260ad9b9ea9fe contract_74bd8366b9f325961902(type_ab24cb8636b93760 name, 
 //@ ensures stage_stats_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._function != nullptr
 type_9389f99657a56daf contract_7707df1b8dabcbd00baa(type_0dafd1e79bc3aa0f& self, type_d4ff23ae7cf91a39 sg);
 
 //@ target seastar::internal::execution_stage_manager::execution_stage_manager(seastar::internal::execution_stage_manager &&)
@@ -293,6 +305,7 @@ void contract_77c80a24d4557395210d(type_d0c1e60f733bfe33& self, type_5634327905d
 //@ throws true
 //@ modifies self
 //@ modifies args
+//@ ensures self == args
 void contract_824e42d5e0999d53b507(type_2d3049038e42a6e9& self, type_d6ef219f2d207276 args);
 
 //@ target seastar::execution_stage::execution_stage(const seastar::execution_stage &)
@@ -312,6 +325,7 @@ void contract_84bc75acd40bb2e12c88(type_f4e8bc7735a60a5d& self, type_5b156ecfd12
 //@ ensures stage_unregistered_and_empty(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_96c97d7cc621b5f5d2f8(type_f4e8bc7735a60a5d& self);
 
 //@ target seastar::make_execution_stage(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::scheduling_group, type-parameter-0-0 &&)
@@ -323,6 +337,7 @@ void contract_96c97d7cc621b5f5d2f8(type_f4e8bc7735a60a5d& self);
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies fn
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a0cb60861816d4aa1834(type_ab24cb8636b93760 name, type_d4ff23ae7cf91a39 sg, type_1e8ae285ff735659 fn);
 
 //@ target seastar::execution_stage::get_scheduling_group() const noexcept
@@ -344,6 +359,7 @@ type_d4ff23ae7cf91a39 contract_adc5c94013e0b9529f4c(const type_f4e8bc7735a60a5d&
 //@ ensures stage_batch_queue_empty(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b04f269ce76168fa1478(type_d0c1e60f733bfe33& self);
 
 //@ target seastar::internal::reference_wrapper_for_es::reference_wrapper_for_es<T>(seastar::reference_wrapper<type-parameter-0-0>) noexcept
@@ -354,6 +370,7 @@ void contract_b04f269ce76168fa1478(type_d0c1e60f733bfe33& self);
 //@ ensures stage_batch_queue_empty(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == rw
 void contract_b9db4d188a74fcbae1c1(type_344041bfe62521dd& self, type_4af515847cc3c102 rw) noexcept;
 
 //@ target seastar::inheriting_concrete_execution_stage::per_group_stage_type::format_name(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::scheduling_group)
@@ -364,6 +381,7 @@ void contract_b9db4d188a74fcbae1c1(type_344041bfe62521dd& self, type_4af515847cc
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_bacb786231dd79d95f62(type_ab24cb8636b93760 name, type_d4ff23ae7cf91a39 sg);
 
 //@ target seastar::inheriting_concrete_execution_stage::per_group_stage_type::update_name()
@@ -374,6 +392,7 @@ type_4f168b953a30da5c contract_bacb786231dd79d95f62(type_ab24cb8636b93760 name, 
 //@ ensures stage_batch_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._name == &old(self._name)
 void contract_bc199545c1c8ee86a634(type_9b93a9cf0b7363e4& self);
 
 //@ target seastar::internal::concrete_execution_stage_base::do_flush() noexcept
@@ -387,6 +406,7 @@ void contract_bc199545c1c8ee86a634(type_9b93a9cf0b7363e4& self);
 //@ ensures stage_batch_queue_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._queue == &old(self._queue)
 void contract_c6140a9f0d37df05c9fc(type_d3417253d583143f& self) noexcept;
 
 //@ target seastar::execution_stage::name() const noexcept
@@ -409,6 +429,7 @@ type_ab24cb8636b93760 contract_c7806ce33588cde01c63(const type_f4e8bc7735a60a5d&
 //@ throws true
 //@ modifies self
 //@ modifies args
+//@ ensures self._empty == false
 type_407ddf95ec74eb5b contract_c8e65eab9b12e5d7fb19(type_d3417253d583143f& self, type_d6ef219f2d207276 args);
 
 //@ target seastar::inheriting_concrete_execution_stage::per_group_stage_type::per_group_stage_type(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::noncopyable_function<type-parameter-0-0 (type-parameter-0-1...)>)
@@ -421,6 +442,7 @@ type_407ddf95ec74eb5b contract_c8e65eab9b12e5d7fb19(type_d3417253d583143f& self,
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self != nullptr
 void contract_caa009936c1cf624b56e(type_9b93a9cf0b7363e4& self, type_ab24cb8636b93760 name, type_b2763e6b1dcc2cdb f);
 
 //@ target seastar::inheriting_concrete_execution_stage::get_stats() const noexcept
@@ -431,6 +453,7 @@ void contract_caa009936c1cf624b56e(type_9b93a9cf0b7363e4& self, type_ab24cb8636b
 //@ ensures stage_stats_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._stage_for_group != nullptr
 type_5db3ccc7d8bd864b contract_cbb4a33f5dc16d895282(const type_0dafd1e79bc3aa0f& self) noexcept;
 
 //@ target seastar::internal::concrete_execution_stage_base::concrete_execution_stage_base<ReturnType, Args...>(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::scheduling_group, seastar::noncopyable_function<type-parameter-0-0 (type-parameter-0-1...)>)
@@ -443,6 +466,7 @@ type_5db3ccc7d8bd864b contract_cbb4a33f5dc16d895282(const type_0dafd1e79bc3aa0f&
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures self._queue == name
 void contract_cd347b27c78051867e49(type_d3417253d583143f& self, type_ab24cb8636b93760 name, type_d4ff23ae7cf91a39 sg, type_b2763e6b1dcc2cdb f);
 
 //@ target seastar::execution_stage::get_stats() const noexcept
@@ -464,6 +488,7 @@ type_bf7c30114fa9892c contract_d46dd3a0c26f5328a837(const type_f4e8bc7735a60a5d&
 //@ throws true
 //@ modifies self
 //@ modifies args
+//@ ensures &result != nullptr && &self._stage_for_group != nullptr
 type_407ddf95ec74eb5b contract_d6d7314161bbe67d9bf0(type_0dafd1e79bc3aa0f& self, type_d6ef219f2d207276 args);
 
 //@ target seastar::internal::unwrap_for_es(type-parameter-0-0 &&)
@@ -474,6 +499,7 @@ type_407ddf95ec74eb5b contract_d6d7314161bbe67d9bf0(type_0dafd1e79bc3aa0f& self,
 //@ ensures stage_stats_consistent(result)
 //@ throws true
 //@ modifies object
+//@ ensures result == (object)
 type_a91851aa8f0c9321 contract_d7eccfb5560e482314aa(type_dc1ed78c45d9add3 object);
 
 //@ target seastar::inheriting_concrete_execution_stage::per_group_stage_type::per_group_stage_type(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::scheduling_group, seastar::noncopyable_function<type-parameter-0-0 (type-parameter-0-1...)>)
@@ -486,6 +512,7 @@ type_a91851aa8f0c9321 contract_d7eccfb5560e482314aa(type_dc1ed78c45d9add3 object
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self != nullptr
 void contract_de4e24a8c939f48986c3(type_9b93a9cf0b7363e4& self, type_ab24cb8636b93760 base_name, type_d4ff23ae7cf91a39 sg, type_b2763e6b1dcc2cdb f);
 
 //@ target seastar::internal::concrete_execution_stage_base::work_item::work_item(seastar::internal::concrete_execution_stage_base::work_item &&)
@@ -507,6 +534,7 @@ void contract_e2a699c44a329822ac8d(type_2d3049038e42a6e9& self, type_4013bdbc7bf
 //@ throws true
 //@ modifies self
 //@ modifies in
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_eecf4cf4cbe63ead8666(type_d3417253d583143f& self, type_11d7799cc369daf8 in);
 
 //@ target seastar::internal::execution_stage_manager::execution_stage_manager(const seastar::internal::execution_stage_manager &)

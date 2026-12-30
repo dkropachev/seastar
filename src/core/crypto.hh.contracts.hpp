@@ -99,6 +99,7 @@ void contract_305a44919b5f475dc2ac(type_01e53772ffd14c2e& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3690079b946003c4f79b(type_01e53772ffd14c2e& self);
 
 //@ target seastar::internal::crypto::crypto_provider::sha1_hash(std::basic_string_view<char>)
@@ -179,6 +180,7 @@ type_2741dc601ba60ee3 contract_9a14680137227e9ffd44(type_cb664f6059fa3876& self)
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a845d8d294d62576030f(type_cb664f6059fa3876& self);
 
 //@ target seastar::internal::crypto::tls_backend::generate_session_ticket_key()

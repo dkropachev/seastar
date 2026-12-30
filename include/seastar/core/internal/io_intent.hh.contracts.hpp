@@ -55,6 +55,7 @@ void contract_13c95e0b5d8dee5a7488(type_5fd2dda766384e8d& self) noexcept;
 //@ ensures io_intent_ref_valid(self) && io_intent_cancellation_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._intent != nullptr
 bool contract_87362ae1e73d4f9cb2e7(const type_ad3fc1182f9e9d86& self) noexcept;
 
 //@ target seastar::internal::intent_reference::intent_reference(seastar::internal::intent_reference &&) noexcept
@@ -66,6 +67,7 @@ bool contract_87362ae1e73d4f9cb2e7(const type_ad3fc1182f9e9d86& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_9041a404ab8f1a4f5d4c(type_ad3fc1182f9e9d86& self, type_7311d225898f2bcf o) noexcept;
 
 //@ target seastar::internal::cancellable_queue::link::~link() noexcept
@@ -76,6 +78,7 @@ void contract_9041a404ab8f1a4f5d4c(type_ad3fc1182f9e9d86& self, type_7311d225898
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._ref == &old(self._ref)
 void contract_99080432b4709f691d48(type_71e1c703f844a987& self) noexcept;
 
 //@ target seastar::internal::cancellable_queue::link::maybe_dequeue() noexcept
@@ -85,6 +88,7 @@ void contract_99080432b4709f691d48(type_71e1c703f844a987& self) noexcept;
 //@ ensures io_intent_ref_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._ref == &old(self._ref)
 void contract_9bc7cfaf7bfbd46cdcdc(type_71e1c703f844a987& self) noexcept;
 
 //@ target seastar::internal::intent_reference::operator=(seastar::internal::intent_reference &&) noexcept
@@ -96,6 +100,7 @@ void contract_9bc7cfaf7bfbd46cdcdc(type_71e1c703f844a987& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &result == &self && self == old(o)
 type_9d959fceaa84877d contract_a72d5c5d5a7d8faf8213(type_ad3fc1182f9e9d86& self, type_7311d225898f2bcf o) noexcept;
 
 //@ target seastar::internal::cancellable_queue::~cancellable_queue()
@@ -106,6 +111,7 @@ type_9d959fceaa84877d contract_a72d5c5d5a7d8faf8213(type_ad3fc1182f9e9d86& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b117a52e41ee03006889(type_5fd2dda766384e8d& self);
 
 //@ target seastar::internal::intent_reference::on_cancel() noexcept
@@ -115,6 +121,7 @@ void contract_b117a52e41ee03006889(type_5fd2dda766384e8d& self);
 //@ ensures io_intent_ref_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._intent == &old(self._intent)
 void contract_ca492eed1ec0888b4360(type_ad3fc1182f9e9d86& self) noexcept;
 
 //@ target seastar::internal::cancellable_queue::link::link() noexcept
@@ -144,5 +151,6 @@ void contract_ea36d5e0d814df56ce4d(type_5fd2dda766384e8d& self, type_f932637e24f
 //@ throws false
 //@ modifies self
 //@ modifies cq
+//@ ensures &self == &old(self)
 void contract_f74b7db70e798a04dc19(type_71e1c703f844a987& self, type_2fa75577d4923de4 cq) noexcept;
 }

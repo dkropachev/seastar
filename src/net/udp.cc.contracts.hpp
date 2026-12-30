@@ -84,6 +84,7 @@ struct record_10532bffdda234534547;
 //@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._packetq != nullptr
 type_ecfd3686438a5f82 contract_00842a6a9e6560c2dc06(const type_b55ed4ac8e46a066& self);
 
 //@ target seastar::net::ipv4_udp::forward(seastar::net::forward_hash &, seastar::net::packet &, unsigned long)
@@ -97,6 +98,7 @@ type_ecfd3686438a5f82 contract_00842a6a9e6560c2dc06(const type_b55ed4ac8e46a066&
 //@ modifies self
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures result == true || result == false
 bool contract_06e53a01a6a735531b75(type_a2b5708ae365379e& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::shutdown_input()
@@ -108,6 +110,7 @@ bool contract_06e53a01a6a735531b75(type_a2b5708ae365379e& self, type_1909dd06fb1
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_1fd3c62819ceda4929f0(type_97f7bae097832778& self);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::local_address() const
@@ -119,6 +122,7 @@ void contract_1fd3c62819ceda4929f0(type_97f7bae097832778& self);
 //@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._proto == old(self._proto) && &result != nullptr
 type_040e9493f6a119df contract_22338392a29d16f128b5(const type_97f7bae097832778& self);
 
 //@ target seastar::net::ipv4_udp::make_channel(seastar::ipv4_addr)
@@ -130,6 +134,7 @@ type_040e9493f6a119df contract_22338392a29d16f128b5(const type_97f7bae097832778&
 //@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._channels != nullptr
 type_936f3dea9fe4a373 contract_2c9fdae823cc89506010(type_a2b5708ae365379e& self, type_cdbb4f159e1ff906 addr);
 
 //@ target seastar::net::ipv4_udp::send(unsigned short, seastar::ipv4_addr, seastar::net::packet &&)
@@ -142,6 +147,7 @@ type_936f3dea9fe4a373 contract_2c9fdae823cc89506010(type_a2b5708ae365379e& self,
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures &self._inet == &old(self._inet)
 void contract_3c3f11d22c2392857264(type_a2b5708ae365379e& self, type_44c2cb405a38bf24 src_port, type_cdbb4f159e1ff906 dst, type_9b974e237aec34c7 p);
 
 //@ target seastar::net::ipv4_udp_impl::native_datagram::get_src()
@@ -153,6 +159,7 @@ void contract_3c3f11d22c2392857264(type_a2b5708ae365379e& self, type_44c2cb405a3
 //@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._src)
 type_040e9493f6a119df contract_41e6c33bdd81b82599eb(type_64eed8556512eb6b& self);
 
 //@ target seastar::net::ipv4_udp_impl::native_datagram::get_buffers()
@@ -164,6 +171,7 @@ type_040e9493f6a119df contract_41e6c33bdd81b82599eb(type_64eed8556512eb6b& self)
 //@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._bufs)
 type_7733aff5b35b3512 contract_49eca88a2bbafe139feb(type_64eed8556512eb6b& self);
 
 //@ target seastar::net::ipv4_udp_impl::native_datagram::get_dst()
@@ -175,6 +183,7 @@ type_7733aff5b35b3512 contract_49eca88a2bbafe139feb(type_64eed8556512eb6b& self)
 //@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._dst)
 type_040e9493f6a119df contract_5567dc174fbb786f5149(type_64eed8556512eb6b& self);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::native_channel(seastar::net::ipv4_udp &, seastar::net::ipv4_udp::registration, seastar::lw_shared_ptr<seastar::net::udp_channel_state>)
@@ -198,6 +207,7 @@ void contract_6037ec7287ce4e744332(type_97f7bae097832778& self, type_a1f4b99c3cc
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._closed == true
 void contract_6126e797995f84708f25(type_97f7bae097832778& self);
 
 //@ target seastar::net::ipv4_udp_impl::to_ipv4_addr(seastar::net::ipv4_address, unsigned short)
@@ -208,6 +218,7 @@ void contract_6126e797995f84708f25(type_97f7bae097832778& self);
 //@ ensures udp_channel_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cdbb4f159e1ff906 contract_63be391b98b219256b9b(type_7779c3ff5f793192 a, type_44c2cb405a38bf24 port);
 
 //@ target seastar::net::ipv4_udp::ipv4_udp(seastar::net::ipv4 &)
@@ -219,6 +230,7 @@ type_cdbb4f159e1ff906 contract_63be391b98b219256b9b(type_7779c3ff5f793192 a, typ
 //@ throws true
 //@ modifies self
 //@ modifies inet
+//@ ensures self == inet
 void contract_6b54d2ec6413e1969cc0(type_a2b5708ae365379e& self, type_0ed46903abab24f4 inet);
 
 //@ target seastar::net::ipv4_udp_impl::native_datagram::get_dst_port()
@@ -242,6 +254,7 @@ type_44c2cb405a38bf24 contract_6ddea1e75618b10b0afb(type_64eed8556512eb6b& self)
 //@ ensures udp_channel_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._closed == &old(self._closed)
 void contract_7a299d2de919bdf2501a(type_97f7bae097832778& self) noexcept;
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::send::(lambda at src/net/udp.cc:111:55)::operator()()
@@ -252,6 +265,7 @@ void contract_7a299d2de919bdf2501a(type_97f7bae097832778& self) noexcept;
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_7d0d5e5f648ddef04985(type_d1f797c10064b3b2& self);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::receive()
@@ -265,6 +279,7 @@ void contract_7d0d5e5f648ddef04985(type_d1f797c10064b3b2& self);
 //@ ensures udp_datagram_io_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._state != nullptr
 type_9a16948310f63c96 contract_94d7880858aece8f7bef(type_97f7bae097832778& self);
 
 //@ target seastar::net::ipv4_udp::send::(lambda at src/net/udp.cc:201:46)::operator()(seastar::net::ethernet_address)
@@ -275,6 +290,7 @@ type_9a16948310f63c96 contract_94d7880858aece8f7bef(type_97f7bae097832778& self)
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._packetq == &old(self._packetq)
 void contract_9ece4236d4cade8918bd(type_a8653ff532731c7e& self, type_34361a0304b4535c e_dst);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::send::(lambda at src/net/udp.cc:111:55)::operator()::(lambda at src/net/udp.cc:112:51)::operator()() const
@@ -285,6 +301,7 @@ void contract_9ece4236d4cade8918bd(type_a8653ff532731c7e& self, type_34361a0304b
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_a699807e4566d06df484(const type_58854f63e138c56a& self);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::is_closed() const
@@ -310,6 +327,7 @@ bool contract_b14ae2686543607e2675(const type_97f7bae097832778& self);
 //@ ensures udp_datagram_io_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_ccaaebd98188e86177ff(type_97f7bae097832778& self, type_861fdf1b8597568f dst, type_387c7058f6e8c669 msg);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::shutdown_output()
@@ -321,6 +339,7 @@ type_985ccee9f848aaa0 contract_ccaaebd98188e86177ff(type_97f7bae097832778& self,
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_e71d75732b970761811a(type_97f7bae097832778& self);
 
 //@ target seastar::net::ipv4_udp_impl::native_channel::send(const seastar::socket_address &, std::span<seastar::temporary_buffer<char>>)
@@ -334,6 +353,7 @@ void contract_e71d75732b970761811a(type_97f7bae097832778& self);
 //@ ensures udp_datagram_io_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._state != nullptr
 type_985ccee9f848aaa0 contract_e8e95c8d7a1ef8706581(type_97f7bae097832778& self, type_861fdf1b8597568f dst, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::net::ipv4_udp_impl::native_datagram::native_datagram(seastar::net::ipv4_address, seastar::net::ipv4_address, seastar::net::packet)
@@ -344,6 +364,7 @@ type_985ccee9f848aaa0 contract_e8e95c8d7a1ef8706581(type_97f7bae097832778& self,
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._bufs == _p.release()
 void contract_f0f22b336861903761eb(type_64eed8556512eb6b& self, type_7779c3ff5f793192 src, type_7779c3ff5f793192 dst, type_7426afc489d0eef9 _p);
 
 //@ target seastar::net::ipv4_udp::next_port(unsigned short)
@@ -355,6 +376,7 @@ void contract_f0f22b336861903761eb(type_64eed8556512eb6b& self, type_7779c3ff5f7
 //@ ensures udp_channel_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_44c2cb405a38bf24 contract_f523d1e6a55ac84fa0d2(type_a2b5708ae365379e& self, type_44c2cb405a38bf24 port);
 
 //@ target seastar::net::ipv4_udp::received(seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)
@@ -366,5 +388,6 @@ type_44c2cb405a38bf24 contract_f523d1e6a55ac84fa0d2(type_a2b5708ae365379e& self,
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._channels == &old(self._channels)
 void contract_fd32a7ff285753d86c13(type_a2b5708ae365379e& self, type_7426afc489d0eef9 p, type_7779c3ff5f793192 from, type_7779c3ff5f793192 to);
 }

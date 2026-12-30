@@ -16,6 +16,7 @@ struct type_e632b7095b0bf32c;
 //@ ensures alignment_bounds_consistent(v, result)
 //@ throws true
 //@ modifies v
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_52e83966572af3cee318(type_20a548915dd456af v, type_1ccd4ff48d738a8a align);
 
 //@ target seastar::align_down(type-parameter-0-0 *, unsigned long)
@@ -26,6 +27,7 @@ type_20a548915dd456af contract_52e83966572af3cee318(type_20a548915dd456af v, typ
 //@ ensures alignment_bounds_consistent(v, result)
 //@ throws true
 //@ modifies v
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_6e73b531b4e099d62e1c(type_20a548915dd456af v, type_1ccd4ff48d738a8a align);
 
 //@ target seastar::align_up(type-parameter-0-0, type-parameter-0-0)
@@ -36,6 +38,7 @@ type_20a548915dd456af contract_6e73b531b4e099d62e1c(type_20a548915dd456af v, typ
 //@ ensures alignment_bounds_consistent(v, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_a727c4725ad30ffd274e(type_e632b7095b0bf32c v, type_e632b7095b0bf32c align);
 
 //@ target seastar::align_down(type-parameter-0-0, type-parameter-0-0)
@@ -46,5 +49,6 @@ type_e632b7095b0bf32c contract_a727c4725ad30ffd274e(type_e632b7095b0bf32c v, typ
 //@ ensures alignment_bounds_consistent(v, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_ef23e1feae64323dea2d(type_e632b7095b0bf32c v, type_e632b7095b0bf32c align);
 }

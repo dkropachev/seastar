@@ -241,6 +241,7 @@ type_ddaeb94057014449 contract_0abf54260f36a4a63eda(const type_503cf96d1e0e6748&
 //@ ensures selection_candidate_applied(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._defaulted == defaulted
 type_c3ae540b3b5904f1 contract_0ba17f5cb52930b72874(type_894d6840d5ecfcce& self, type_71fc1fac5cd5e6f9 candidate_name, bool defaulted);
 
 //@ target seastar::program_options::value::value(seastar::program_options::option_group &, std::basic_string<char>, std::basic_string<char>)
@@ -253,6 +254,7 @@ type_c3ae540b3b5904f1 contract_0ba17f5cb52930b72874(type_894d6840d5ecfcce& self,
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures &self != nullptr
 void contract_0f75a5b82a8b7476cb0f(type_2fdd3e98986982c9& self, type_08a9c780344f99fc group, type_71fc1fac5cd5e6f9 name, type_71fc1fac5cd5e6f9 description);
 
 //@ target seastar::program_options::options_mutator::visit_value(std::basic_string<char> &)
@@ -276,6 +278,7 @@ bool contract_0fbf3db4a0e92a415fb3(type_d85068d03bf269c4& self, type_3c067184272
 //@ ensures option_described(self)
 //@ throws true
 //@ modifies descriptor
+//@ ensures self == old(self)
 void contract_11a880023e7bb2a2cf4b(const type_2fdd3e98986982c9& self, type_e51830403edac4e6 descriptor);
 
 //@ target seastar::program_options::options_mutator::visit_value(seastar::logger_timestamp_style &)
@@ -300,6 +303,7 @@ bool contract_13d389cc5bd399389572(type_d85068d03bf269c4& self, type_0e910230143
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures &self != nullptr
 void contract_15a4e99d11045f82ae90(type_610cf709b0feafc1& self, type_08a9c780344f99fc group, type_71fc1fac5cd5e6f9 name, type_697e63383cd469af default_value, type_71fc1fac5cd5e6f9 description);
 
 //@ target seastar::program_options::selection_value::select_candidate(std::basic_string<char>)
@@ -311,6 +315,7 @@ void contract_15a4e99d11045f82ae90(type_610cf709b0feafc1& self, type_08a9c780344
 //@ ensures selection_candidate_selected(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_c3ae540b3b5904f1 contract_17f1120648fded094392(type_894d6840d5ecfcce& self, type_71fc1fac5cd5e6f9 candidate_name);
 
 //@ target seastar::program_options::option_group::operator=(seastar::program_options::option_group &&)
@@ -364,6 +369,7 @@ type_e356e6523c0de644 contract_2aa0b6b9bdba973db594(type_503cf96d1e0e6748& self,
 //@ throws true
 //@ modifies self
 //@ modifies mutator
+//@ ensures &self._selected_candidate == &old(self._selected_candidate)
 void contract_2f833cf01f526ba7c1da(type_894d6840d5ecfcce& self, type_5bd0a3ef5c26a1a8 mutator);
 
 //@ target seastar::program_options::option_group::values()
@@ -387,6 +393,7 @@ type_7a852d522483c0df contract_33f7a200cbdd6dcbb1dd(type_a7cb5b214c3dd74d& self)
 //@ ensures default_selection_candidate_selected(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_c3ae540b3b5904f1 contract_3619f19f48061e475000(type_894d6840d5ecfcce& self, type_71fc1fac5cd5e6f9 candidate_name);
 
 //@ target seastar::program_options::options_descriptor::visit_group_start(const std::basic_string<char> &, bool)
@@ -409,6 +416,7 @@ bool contract_379f2aa30818bdf3f83e(type_f629c8e8bef1e4a9& self, type_ddaeb940570
 //@ ensures option_value_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._value.value())
 type_1f48c1a6649c43dd contract_380d95791c415000e7e5(const type_610cf709b0feafc1& self);
 
 //@ target seastar::program_options::value::defaulted() const
@@ -490,6 +498,7 @@ void contract_527d79a572193e2e2020(type_f629c8e8bef1e4a9& self, type_b56401d630a
 //@ ensures selected_candidate_group_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._candidates == old(self._candidates) && &result != nullptr
 type_b64f9000743c0c1b contract_55875639a4bd15633c40(const type_894d6840d5ecfcce& self);
 
 //@ target seastar::program_options::basic_value::operator=(const seastar::program_options::basic_value &)
@@ -510,6 +519,7 @@ type_e356e6523c0de644 contract_576f379cbe5a2db682ed(type_503cf96d1e0e6748& self,
 //@ ensures option_default_value_stored(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_58ba9815c1216b583682(type_610cf709b0feafc1& self, type_e632b7095b0bf32c value);
 
 //@ target seastar::program_options::basic_value::used() const
@@ -532,6 +542,7 @@ bool contract_592bb2774583f22e6f94(const type_503cf96d1e0e6748& self);
 //@ ensures option_engaged_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._selected_candidate != nullptr
 bool contract_5d6a8961ff9e0c2c6674(const type_894d6840d5ecfcce& self);
 
 //@ target seastar::program_options::value::do_mutate(seastar::program_options::options_mutator &)
@@ -544,6 +555,7 @@ bool contract_5d6a8961ff9e0c2c6674(const type_894d6840d5ecfcce& self);
 //@ throws true
 //@ modifies self
 //@ modifies mutator
+//@ ensures self._defaulted == false
 void contract_60b9d4b6c579f817e51d(type_610cf709b0feafc1& self, type_5bd0a3ef5c26a1a8 mutator);
 
 //@ target seastar::program_options::options_mutator::visit_value(int &)
@@ -568,6 +580,7 @@ bool contract_645598c49353688e7d5e(type_d85068d03bf269c4& self, type_d88a715a88c
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures &self != nullptr
 void contract_6569ca16e46c123f5106(type_894d6840d5ecfcce& self, type_08a9c780344f99fc group, type_71fc1fac5cd5e6f9 name, type_ba159dbf9d2f740f candidates, type_71fc1fac5cd5e6f9 description);
 
 //@ target seastar::program_options::option_group::values() const
@@ -593,6 +606,7 @@ type_39aa8a699b2ce49a contract_6a789a5d359feb205ced(const type_a7cb5b214c3dd74d&
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures &self != nullptr
 void contract_6d4ebe2756a0f1f95e41(type_894d6840d5ecfcce& self, type_08a9c780344f99fc group, type_71fc1fac5cd5e6f9 name, type_febe1d741b49e5a9 arg2);
 
 //@ target seastar::program_options::options_descriptor::visit_value(const unsigned int *)
@@ -626,6 +640,7 @@ bool contract_78b471577630a6e83731(type_d85068d03bf269c4& self);
 //@ ensures option_value_stored(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._value == value && self._defaulted == defaulted
 void contract_7c6dbba73d823cd492b2(type_610cf709b0feafc1& self, type_e632b7095b0bf32c value, bool defaulted);
 
 //@ target seastar::program_options::selection_value::get_selected_candidate_name() const
@@ -637,6 +652,7 @@ void contract_7c6dbba73d823cd492b2(type_610cf709b0feafc1& self, type_e632b7095b0
 //@ ensures selected_candidate_name_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ddaeb94057014449 contract_7c7e0a8ee8f11991f8dd(const type_894d6840d5ecfcce& self);
 
 //@ target seastar::program_options::selection_value::find_candidate::(lambda at include/seastar/util/program-options.hh:563:67)::operator()(const type-parameter-1-0 &) const
@@ -648,6 +664,7 @@ type_ddaeb94057014449 contract_7c7e0a8ee8f11991f8dd(const type_894d6840d5ecfcce&
 //@ ensures option_entry_matched_or_inserted(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7cb5f0e50ce248cd935a(const type_dbc3799f91622d1e& self, type_004bf75262b961e7 candidate);
 
 //@ target seastar::program_options::options_descriptor::visit_value(const double *)
@@ -670,6 +687,7 @@ void contract_7d0b132fdac0dfc15566(type_f629c8e8bef1e4a9& self, type_4b7a0b3fc47
 //@ ensures option_explicit_value_stored(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7eaf8f93c61f972a10da(type_610cf709b0feafc1& self, type_e632b7095b0bf32c value);
 
 //@ target seastar::program_options::value::operator bool() const
@@ -682,6 +700,7 @@ void contract_7eaf8f93c61f972a10da(type_610cf709b0feafc1& self, type_e632b7095b0
 //@ ensures option_engaged_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._value != nullptr
 bool contract_7f73a0cd133fce705002(const type_610cf709b0feafc1& self);
 
 //@ target seastar::program_options::basic_value::name() const
@@ -707,6 +726,7 @@ type_ddaeb94057014449 contract_816712270cf8c0773b8f(const type_503cf96d1e0e6748&
 //@ throws true
 //@ modifies self
 //@ modifies mutator
+//@ ensures &self._set == &old(self._set)
 void contract_82e61494f6a8c2251afd(type_2fdd3e98986982c9& self, type_5bd0a3ef5c26a1a8 mutator);
 
 //@ target seastar::program_options::selection_value::defaulted() const
@@ -742,6 +762,7 @@ void contract_85fce39d0fdc7d753831(const type_503cf96d1e0e6748& self, type_e5183
 //@ ensures string_maps_equal(lhs, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_89ef72a1bd83c50904c1(type_8e5c6ed4899c3770 lhs, type_8e5c6ed4899c3770 rhs);
 
 //@ target seastar::program_options::value::get_value()
@@ -753,6 +774,7 @@ bool contract_89ef72a1bd83c50904c1(type_8e5c6ed4899c3770 lhs, type_8e5c6ed4899c3
 //@ ensures option_value_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._value.value())
 type_f6921085750cc129 contract_8d31ed17d4f3d88fc5d9(type_610cf709b0feafc1& self);
 
 //@ target seastar::program_options::basic_value::basic_value(const seastar::program_options::basic_value &)
@@ -829,6 +851,7 @@ bool contract_a4aec3a9d140a7b05160(type_f629c8e8bef1e4a9& self, type_ddaeb940570
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures &self != nullptr
 void contract_a7694d50df157614b093(type_610cf709b0feafc1& self, type_08a9c780344f99fc group, type_71fc1fac5cd5e6f9 name, type_febe1d741b49e5a9 arg2);
 
 //@ target seastar::program_options::options_mutator::visit_value(std::set<unsigned int> &)
@@ -884,6 +907,7 @@ void contract_aee79f491a01a55c6e30(type_f629c8e8bef1e4a9& self, type_7834b38b574
 //@ ensures option_engaged_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (!(self._values.empty()))
 bool contract_afddd04f3743fa81375e(const type_a7cb5b214c3dd74d& self);
 
 //@ target seastar::program_options::selection_value::find_candidate(const std::basic_string<char> &)
@@ -895,6 +919,7 @@ bool contract_afddd04f3743fa81375e(const type_a7cb5b214c3dd74d& self);
 //@ ensures selection_candidate_index_found(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_b38062e09c4eca0d6222(type_894d6840d5ecfcce& self, type_ddaeb94057014449 candidate_name);
 
 //@ target seastar::program_options::selection_value::get_selected_candidate() const
@@ -906,6 +931,7 @@ type_1ccd4ff48d738a8a contract_b38062e09c4eca0d6222(type_894d6840d5ecfcce& self,
 //@ ensures selected_candidate_value_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_b603311e2d4ced675639(const type_894d6840d5ecfcce& self);
 
 //@ target seastar::program_options::value::operator bool() const
@@ -918,6 +944,7 @@ type_f6921085750cc129 contract_b603311e2d4ced675639(const type_894d6840d5ecfcce&
 //@ ensures option_engaged_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._set != nullptr
 bool contract_bc026191cd02d67194c9(const type_2fdd3e98986982c9& self);
 
 //@ target seastar::program_options::value::unset_value()
@@ -929,6 +956,7 @@ bool contract_bc026191cd02d67194c9(const type_2fdd3e98986982c9& self);
 //@ ensures option_value_cleared(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._set == false
 void contract_bf658a872a80c2f4d007(type_2fdd3e98986982c9& self);
 
 //@ target seastar::program_options::basic_value::~basic_value()
@@ -940,6 +968,7 @@ void contract_bf658a872a80c2f4d007(type_2fdd3e98986982c9& self);
 //@ ensures option_node_unlinked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c1e7d26329a27fae71a7(type_503cf96d1e0e6748& self);
 
 //@ target seastar::program_options::basic_value::do_mutate(seastar::program_options::options_mutator &)
@@ -963,6 +992,7 @@ void contract_c3b91cf8c2a27f9ec4b0(type_503cf96d1e0e6748& self, type_5bd0a3ef5c2
 //@ ensures selected_candidate_group_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._candidates != nullptr
 type_c3ae540b3b5904f1 contract_c4477035cac373df18fd(type_894d6840d5ecfcce& self);
 
 //@ target seastar::program_options::options_descriptor::visit_value(const std::unordered_map<seastar::basic_sstring<char, unsigned int, 15>, seastar::log_level> *)
@@ -996,6 +1026,7 @@ void contract_ca1bced935eb4aa0e10a(type_f629c8e8bef1e4a9& self, type_45f203612fd
 //@ ensures selection_candidate_names_returned(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._candidates == old(self._candidates) && &result != nullptr
 type_39c8b7f8eea1cf85 contract_caac65721f98685e5d58(const type_894d6840d5ecfcce& self);
 
 //@ target seastar::program_options::option_group::name() const
@@ -1020,6 +1051,7 @@ type_ddaeb94057014449 contract_cd75c9a57e9fb4d3acc9(const type_a7cb5b214c3dd74d&
 //@ ensures option_described(self)
 //@ throws true
 //@ modifies descriptor
+//@ ensures &self._value == &old(self._value)
 void contract_d200b482b8b803505db1(const type_610cf709b0feafc1& self, type_e51830403edac4e6 descriptor);
 
 //@ target seastar::program_options::options_mutator::visit_group_start(const std::basic_string<char> &, bool)
@@ -1042,6 +1074,7 @@ bool contract_d2cae2ead408d997c910(type_d85068d03bf269c4& self, type_ddaeb940570
 //@ ensures option_node_unlinked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_d2f5ccde48e9d96207eb(type_a7cb5b214c3dd74d& self);
 
 //@ target seastar::program_options::options_descriptor::visit_value(const int *)
@@ -1075,6 +1108,7 @@ void contract_d5daf2d7d07761308511(type_f629c8e8bef1e4a9& self, type_3a69ee37a3f
 //@ ensures option_explicit_value_stored(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._set == true
 void contract_d825071c85c120ac6a9d(type_2fdd3e98986982c9& self);
 
 //@ target seastar::program_options::value::value(seastar::program_options::option_group &, std::basic_string<char>, seastar::program_options::unused)
@@ -1087,6 +1121,7 @@ void contract_d825071c85c120ac6a9d(type_2fdd3e98986982c9& self);
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures &self != nullptr
 void contract_d96191ca26a75dc605f9(type_2fdd3e98986982c9& self, type_08a9c780344f99fc group, type_71fc1fac5cd5e6f9 name, type_febe1d741b49e5a9 arg2);
 
 //@ target seastar::program_options::selection_value::selection_value<T>(seastar::program_options::option_group &, std::basic_string<char>, std::vector<seastar::program_options::selection_value::candidate, std::allocator<seastar::program_options::selection_value::candidate>>, std::basic_string<char>, std::basic_string<char>)
@@ -1099,6 +1134,7 @@ void contract_d96191ca26a75dc605f9(type_2fdd3e98986982c9& self, type_08a9c780344
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures &self != nullptr
 void contract_dae4e11babc9932fb4d0(type_894d6840d5ecfcce& self, type_08a9c780344f99fc group, type_71fc1fac5cd5e6f9 name, type_ba159dbf9d2f740f candidates, type_71fc1fac5cd5e6f9 default_candidate, type_71fc1fac5cd5e6f9 description);
 
 //@ target seastar::program_options::options_mutator::visit_value(bool &)
@@ -1123,6 +1159,7 @@ bool contract_dc66ae5f2421d8e41cda(type_d85068d03bf269c4& self, type_862449af40b
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_dc8199763852fff9dae8(type_610cf709b0feafc1& self, type_27e933ffdd554e09 arg0);
 
 //@ target seastar::program_options::options_descriptor::visit_group_end()
@@ -1177,6 +1214,7 @@ void contract_e9e74e9b438d3ae9f1b7(type_f629c8e8bef1e4a9& self, type_c58e302d572
 //@ ensures string_maps_unequal(lhs, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_f69f04d7b1bd4c6f487e(type_8e5c6ed4899c3770 lhs, type_8e5c6ed4899c3770 rhs);
 
 //@ target seastar::program_options::options_mutator::visit_value(float &)
@@ -1212,5 +1250,6 @@ bool contract_fd1d2e35a9d9f88fb477(type_d85068d03bf269c4& self, type_85be694cb12
 //@ ensures option_described(self)
 //@ throws true
 //@ modifies descriptor
+//@ ensures self == old(self)
 void contract_fe1f2cf0bb10dc5077cc(const type_894d6840d5ecfcce& self, type_e51830403edac4e6 descriptor);
 }

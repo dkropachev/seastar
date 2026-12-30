@@ -151,6 +151,7 @@ struct record_3aa22018ce0f07baf97d;
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inet != nullptr
 type_f7fce41c4d82fb92 contract_0ff40a54da3bafcd6e02(type_7ed3d92f5ce24cb3& self, type_861fdf1b8597568f local);
 
 //@ target seastar::net::native_network_stack::native_network_interface::addresses() const
@@ -174,6 +175,7 @@ type_062512944050ae2e contract_136d7c4e1e3fc2481b14(const type_202e197e62416b12&
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_1e3b139ae0391c912a2b(const type_202e197e62416b12& self);
 
 //@ target seastar::net::native_network_stack::socket()
@@ -185,6 +187,7 @@ type_ab24cb8636b93760 contract_1e3b139ae0391c912a2b(const type_202e197e62416b12&
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inet != nullptr
 type_40ec4ff542bfab13 contract_24e3cdc95f028fe36099(type_7ed3d92f5ce24cb3& self);
 
 //@ target seastar::net::create_native_net_device::(lambda at src/net/native-stack.cc:111:33)::operator()() const
@@ -198,6 +201,7 @@ type_40ec4ff542bfab13 contract_24e3cdc95f028fe36099(type_7ed3d92f5ce24cb3& self)
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_2af35a510152752fde02(const type_ed59e31dcd41a788& self);
 
 //@ target seastar::net::native_network_stack::native_network_interface::index() const
@@ -221,6 +225,7 @@ type_b30614e938007035 contract_3bdcd9dd75edcdfb8f44(const type_202e197e62416b12&
 //@ ensures native_stack_socket_consistent(l2, l3)
 //@ throws true
 //@ modifies nothing
+//@ ensures &l2 == &old(l2)
 void contract_4397982d328edea1a244(type_34361a0304b4535c l2, type_7779c3ff5f793192 l3);
 
 //@ target seastar::net::create_native_net_device::(lambda at src/net/native-stack.cc:133:50)::operator()() const
@@ -234,6 +239,7 @@ void contract_4397982d328edea1a244(type_34361a0304b4535c l2, type_7779c3ff5f7931
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_4a729765041fde02e99f(const type_ee5e1a38f1f372cd& self);
 
 //@ target seastar::net::native_network_stack::listen(seastar::socket_address, seastar::listen_options)
@@ -245,6 +251,7 @@ void contract_4a729765041fde02e99f(const type_ee5e1a38f1f372cd& self);
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inet != nullptr
 type_4ebfa24c2f2766ce contract_4b50d637ecf9dc168910(type_7ed3d92f5ce24cb3& self, type_040e9493f6a119df sa, type_47127684de92f803 opts);
 
 //@ target seastar::net::native_network_stack::run_dhcp(bool, const seastar::net::dhcp::lease &)
@@ -258,6 +265,7 @@ type_4ebfa24c2f2766ce contract_4b50d637ecf9dc168910(type_7ed3d92f5ce24cb3& self,
 //@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inet != nullptr
 type_985ccee9f848aaa0 contract_4fcb814d482ea2f3b6be(type_7ed3d92f5ce24cb3& self, bool is_renew, type_ce5b0245e3a16322 res);
 
 //@ target seastar::net::native_network_stack::run_dhcp::(lambda at src/net/native-stack.cc:249:13)::operator()::(lambda at src/net/native-stack.cc:251:25)::operator()(std::optional<seastar::net::dhcp::lease>) const
@@ -271,6 +279,7 @@ type_985ccee9f848aaa0 contract_4fcb814d482ea2f3b6be(type_7ed3d92f5ce24cb3& self,
 //@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_514c0f71c4bf0b08684f(const type_fcaa34d5d21994b4& self, type_6eca05c328bc21b7 lease);
 
 //@ target seastar::net::native_network_stack::on_dhcp::(lambda at src/net/native-stack.cc:276:37)::operator()() const
@@ -284,6 +293,7 @@ type_359703216daf0222 contract_514c0f71c4bf0b08684f(const type_fcaa34d5d21994b4&
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_53c1a5979d6d30f70a7f(const type_bdb24c021563b95a& self);
 
 //@ target seastar::net::native_network_stack::create(const seastar::program_options::option_group &)
@@ -297,6 +307,7 @@ void contract_53c1a5979d6d30f70a7f(const type_bdb24c021563b95a& self);
 //@ ensures native_stack_io_future_live(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_18a23002c6f6439f contract_577da8e74725564a433f(type_689ef7b728e75496 opts);
 
 //@ target seastar::net::native_network_stack::initialize::(lambda at src/net/native-stack.cc:298:45)::operator()() const
@@ -310,6 +321,7 @@ type_18a23002c6f6439f contract_577da8e74725564a433f(type_689ef7b728e75496 opts);
 //@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._dhcp != nullptr
 type_a28c9f55b1dbcabc contract_579f6bdd26fa1e0ee1f7(const type_1557c20bdeb247c0& self);
 
 //@ target seastar::net::native_network_stack::native_network_interface::native_network_interface(const seastar::net::native_network_stack::native_network_interface &)
@@ -321,6 +333,7 @@ type_a28c9f55b1dbcabc contract_579f6bdd26fa1e0ee1f7(const type_1557c20bdeb247c0&
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_5c9f7519b78223e8b3e5(type_202e197e62416b12& self, type_6044c0867decf5c4 arg0);
 
 //@ target seastar::net::native_network_stack::native_network_interface::native_network_interface(const seastar::net::native_network_stack &)
@@ -332,6 +345,7 @@ void contract_5c9f7519b78223e8b3e5(type_202e197e62416b12& self, type_6044c0867de
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == stack
 void contract_63cc2ef15fa1b5b50464(type_202e197e62416b12& self, type_6ef5f92955bd20ad stack);
 
 //@ target seastar::net::native_network_stack::initialize()
@@ -345,6 +359,7 @@ void contract_63cc2ef15fa1b5b50464(type_202e197e62416b12& self, type_6ef5f92955b
 //@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._dhcp != nullptr
 type_985ccee9f848aaa0 contract_6984ae26d037a46ef377(type_7ed3d92f5ce24cb3& self);
 
 //@ target seastar::net::native_network_stack::native_network_interface::name() const
@@ -356,6 +371,7 @@ type_985ccee9f848aaa0 contract_6984ae26d037a46ef377(type_7ed3d92f5ce24cb3& self)
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ab24cb8636b93760 contract_6c15e1534e6b7b9f59ad(const type_202e197e62416b12& self);
 
 //@ target seastar::net::create_native_stack(const seastar::net::native_stack_options &, std::shared_ptr<seastar::net::device>)
@@ -367,6 +383,7 @@ type_ab24cb8636b93760 contract_6c15e1534e6b7b9f59ad(const type_202e197e62416b12&
 //@ ensures native_stack_socket_consistent(opts, dev)
 //@ throws true
 //@ modifies nothing
+//@ ensures &opts == &old(opts)
 void contract_70646e0068d62fd688d5(type_5a97e0d28bfa6b19 opts, type_4785324ae55cb5d3 dev);
 
 //@ target seastar::net::native_network_stack::native_network_stack(const seastar::net::native_stack_options &, std::shared_ptr<seastar::net::device>)
@@ -378,6 +395,7 @@ void contract_70646e0068d62fd688d5(type_5a97e0d28bfa6b19 opts, type_4785324ae55c
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._netif == opts
 void contract_712ad9496f46cd34814d(type_7ed3d92f5ce24cb3& self, type_5a97e0d28bfa6b19 opts, type_4785324ae55cb5d3 dev);
 
 //@ target seastar::net::create_native_net_device::(lambda at src/net/native-stack.cc:133:50)::operator()::(lambda at src/net/native-stack.cc:135:39)::operator()() const
@@ -391,6 +409,7 @@ void contract_712ad9496f46cd34814d(type_7ed3d92f5ce24cb3& self, type_5a97e0d28bf
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_7567384a7d3024f8e08d(const type_6fafe660382a71a3& self);
 
 //@ target seastar::net::create_native_net_device(const seastar::net::native_stack_options &)
@@ -402,6 +421,7 @@ void contract_7567384a7d3024f8e08d(const type_6fafe660382a71a3& self);
 //@ ensures native_stack_socket_consistent(opts)
 //@ throws true
 //@ modifies nothing
+//@ ensures &opts == &old(opts)
 void contract_75b5d36410ce56e927ab(type_5a97e0d28bfa6b19 opts);
 
 //@ target seastar::net::native_network_stack::native_network_interface::is_loopback() const
@@ -437,6 +457,7 @@ bool contract_7ddc13a5829a20b5ad57(const type_202e197e62416b12& self);
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8c7dea4ef9a1a39b1622(type_7ed3d92f5ce24cb3& self, unsigned int scheduling_group_id);
 
 //@ target seastar::net::native_network_stack::has_per_core_namespace()
@@ -472,6 +493,7 @@ bool contract_94afbd2b7637cf3049a5(const type_202e197e62416b12& self);
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_9756674ee29e505a69f3(const type_7a56e7fe9cffea33& self);
 
 //@ target seastar::net::native_network_stack::network_interfaces()
@@ -483,6 +505,7 @@ void contract_9756674ee29e505a69f3(const type_7a56e7fe9cffea33& self);
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inet != nullptr
 type_f446694c3e1b2df3 contract_990e37b0cdbe9e0a29cf(type_7ed3d92f5ce24cb3& self);
 
 //@ target seastar::net::native_network_stack::on_dhcp::(lambda at src/net/native-stack.cc:285:21)::operator()() const
@@ -494,6 +517,7 @@ type_f446694c3e1b2df3 contract_990e37b0cdbe9e0a29cf(type_7ed3d92f5ce24cb3& self)
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._config == &old(self._config)
 void contract_9d295fbadda0c03ef60c(const type_97a94930f8e3e1b2& self);
 
 //@ target seastar::net::create_native_net_device::(lambda at src/net/native-stack.cc:126:17)::operator()() const
@@ -505,6 +529,7 @@ void contract_9d295fbadda0c03ef60c(const type_97a94930f8e3e1b2& self);
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_a668efbde9fffcf2a252(const type_053c37b649fcce9c& self);
 
 //@ target seastar::net::native_network_stack::run_dhcp::(lambda at src/net/native-stack.cc:249:13)::operator()::(lambda at src/net/native-stack.cc:256:20)::operator()() const
@@ -527,6 +552,7 @@ void contract_a94cf76c3b9f0e501eaa(const type_1892d2a802b45b9b& self);
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_49d4843163a72a45 contract_a98ae2cd9d3af57c94f1(type_7ed3d92f5ce24cb3& self, unsigned int scheduling_group_id);
 
 //@ target seastar::net::native_network_stack::run_dhcp::(lambda at src/net/native-stack.cc:249:13)::operator()::(lambda at src/net/native-stack.cc:251:25)::operator()::(lambda at src/net/native-stack.cc:252:39)::operator()() const
@@ -538,6 +564,7 @@ type_49d4843163a72a45 contract_a98ae2cd9d3af57c94f1(type_7ed3d92f5ce24cb3& self,
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_c451e8fa6169e33420d1(const type_eb8aba54162d3e4f& self);
 
 //@ target seastar::net::native_network_stack::native_network_interface::is_virtual() const
@@ -561,6 +588,7 @@ bool contract_ca36c7fdaea283e584fc(const type_202e197e62416b12& self);
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_cdf173876009f3ea0dba(type_bb41ec67678fea58& self);
 
 //@ target seastar::net::native_network_stack::on_dhcp(std::optional<seastar::net::dhcp::lease>, bool)
@@ -574,6 +602,7 @@ void contract_cdf173876009f3ea0dba(type_bb41ec67678fea58& self);
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._inet == &old(self._inet)
 void contract_d3c753c8d8cb412335d7(type_7ed3d92f5ce24cb3& self, type_6eca05c328bc21b7 lease, bool is_renew);
 
 //@ target seastar::net::native_network_stack::run_dhcp::(lambda at src/net/native-stack.cc:246:31)::operator()() const
@@ -585,6 +614,7 @@ void contract_d3c753c8d8cb412335d7(type_7ed3d92f5ce24cb3& self, type_6eca05c328b
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_d752c88b7393e30d0718(const type_5aec98f8d1e6982e& self);
 
 //@ target seastar::net::native_network_stack::native_network_interface::hardware_address() const
@@ -596,6 +626,7 @@ void contract_d752c88b7393e30d0718(const type_5aec98f8d1e6982e& self);
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._hardware_address)
 type_cc07b584bb0c21f7 contract_db85f5307da31181b901(const type_202e197e62416b12& self);
 
 //@ target seastar::net::native_network_stack::run_dhcp::(lambda at src/net/native-stack.cc:249:13)::operator()()
@@ -609,6 +640,7 @@ type_cc07b584bb0c21f7 contract_db85f5307da31181b901(const type_202e197e62416b12&
 //@ ensures native_stack_io_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_ef4452512c1b9cd73049(type_c1ccbe67bbce2d8f& self);
 
 //@ target seastar::net::native_network_stack::arp_learn(seastar::net::ethernet_address, seastar::net::ipv4_address)
@@ -620,6 +652,7 @@ type_06ac888f7d20997f contract_ef4452512c1b9cd73049(type_c1ccbe67bbce2d8f& self)
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._inet == &old(self._inet)
 void contract_f1208c253738cfdeb879(type_7ed3d92f5ce24cb3& self, type_34361a0304b4535c l2, type_7779c3ff5f793192 l3);
 
 //@ target seastar::net::register_native_stack()
@@ -631,6 +664,7 @@ void contract_f1208c253738cfdeb879(type_7ed3d92f5ce24cb3& self, type_34361a0304b
 //@ ensures native_stack_socket_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1464486d0a2eb564 contract_f22618c22895643b13eb();
 
 //@ target seastar::net::native_network_stack::native_network_interface::mtu() const
@@ -642,6 +676,7 @@ type_1464486d0a2eb564 contract_f22618c22895643b13eb();
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_b30614e938007035 contract_f3072233e762799b776e(const type_202e197e62416b12& self);
 
 //@ target seastar::net::native_network_stack::set_ipv4_packet_filter(seastar::net::ip_packet_filter *)
@@ -654,6 +689,7 @@ type_b30614e938007035 contract_f3072233e762799b776e(const type_202e197e62416b12&
 //@ throws true
 //@ modifies self
 //@ modifies filter
+//@ ensures &self._inet == &old(self._inet)
 void contract_f61e1a9868aea7c001d4(type_7ed3d92f5ce24cb3& self, type_6c9b4f83a72aceaa filter);
 
 //@ target seastar::net::arp_learn::(lambda at src/net/native-stack.cc:316:30)::operator()() const
@@ -665,6 +701,7 @@ void contract_f61e1a9868aea7c001d4(type_7ed3d92f5ce24cb3& self, type_6c9b4f83a72
 //@ ensures native_stack_socket_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_fd273b948e9d2f9c434b(const type_9bafb88e8a282715& self);
 
 //@ target seastar::net::native_network_stack::make_unbound_datagram_channel(unsigned short)
@@ -676,5 +713,6 @@ void contract_fd273b948e9d2f9c434b(const type_9bafb88e8a282715& self);
 //@ ensures native_stack_socket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inet != nullptr
 type_f7fce41c4d82fb92 contract_ff75e93f9c08d6faa0f3(type_7ed3d92f5ce24cb3& self, type_9e6e358ea5daa087 family);
 }

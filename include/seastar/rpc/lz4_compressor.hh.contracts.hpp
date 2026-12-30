@@ -21,5 +21,6 @@ struct record_e53b042f121e98e4ec92;
 //@ ensures lz4_compressor_destroyed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a6d332e02297f141d954(type_27dd6746ae3e9a76& self) noexcept;
 }

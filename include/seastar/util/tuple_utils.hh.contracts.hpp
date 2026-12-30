@@ -32,6 +32,7 @@ struct type_fa4ba3fa143e590d;
 //@ ensures tuple_unwrapped(t, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_00f4fb507d3b72fec381(type_8878563b985d610d t);
 
 //@ target seastar::internal::tuple_map_helper(type-parameter-0-0 &&, type-parameter-0-1 &&, std::integer_sequence<unsigned long, value-parameter-0-2...> &&)
@@ -45,6 +46,7 @@ type_e632b7095b0bf32c contract_00f4fb507d3b72fec381(type_8878563b985d610d t);
 //@ modifies t
 //@ modifies f
 //@ modifies arg2
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_34dc0dbf69bff3b38fbf(type_b1dc66b5853de58d t, type_836fbc38468fd683 f, type_ed7ec0b032605644 arg2);
 
 //@ target seastar::tuple_for_each(std::tuple<type-parameter-0-1...> &&, type-parameter-0-0 &&)
@@ -57,6 +59,7 @@ type_929260ad9b9ea9fe contract_34dc0dbf69bff3b38fbf(type_b1dc66b5853de58d t, typ
 //@ throws true
 //@ modifies t
 //@ modifies f
+//@ ensures &t == &old(t)
 void contract_466f2d6484555e8e13e5(type_ee9d7db7472d25b1 t, type_1e8ae285ff735659 f);
 
 //@ target seastar::tuple_map(const std::tuple<type-parameter-0-1...> &, type-parameter-0-0 &&)
@@ -68,6 +71,7 @@ void contract_466f2d6484555e8e13e5(type_ee9d7db7472d25b1 t, type_1e8ae285ff73565
 //@ ensures tuple_elements_mapped(t, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_4b48928f84fb6b9a8c8d(type_8cd335a4a43e2bcc t, type_1e8ae285ff735659 f);
 
 //@ target seastar::tuple_for_each(const std::tuple<type-parameter-0-1...> &, type-parameter-0-0 &&)
@@ -79,6 +83,7 @@ type_929260ad9b9ea9fe contract_4b48928f84fb6b9a8c8d(type_8cd335a4a43e2bcc t, typ
 //@ ensures tuple_elements_visited(t)
 //@ throws true
 //@ modifies f
+//@ ensures &t == &old(t)
 void contract_51254c6f09cc99b6ddd8(type_8cd335a4a43e2bcc t, type_1e8ae285ff735659 f);
 
 //@ target seastar::tuple_filter_by_type(std::tuple<type-parameter-0-1...> &&)
@@ -89,6 +94,7 @@ void contract_51254c6f09cc99b6ddd8(type_8cd335a4a43e2bcc t, type_1e8ae285ff73565
 //@ ensures tuple_elements_filtered_by_type(t, result)
 //@ throws true
 //@ modifies t
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_73fd1bfbab1e95137195(type_ee9d7db7472d25b1 t);
 
 //@ target seastar::tuple_filter_by_type(const std::tuple<type-parameter-0-1...> &)
@@ -99,6 +105,7 @@ type_929260ad9b9ea9fe contract_73fd1bfbab1e95137195(type_ee9d7db7472d25b1 t);
 //@ ensures tuple_elements_filtered_by_type(t, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7610f3105b285ebc68a8(type_8cd335a4a43e2bcc t);
 
 //@ target seastar::internal::tuple_for_each_helper(type-parameter-0-0 &&, type-parameter-0-1 &&, std::integer_sequence<unsigned long, value-parameter-0-2...> &&)
@@ -112,6 +119,7 @@ type_929260ad9b9ea9fe contract_7610f3105b285ebc68a8(type_8cd335a4a43e2bcc t);
 //@ modifies t
 //@ modifies f
 //@ modifies arg2
+//@ ensures &t == &old(t)
 void contract_7c096d6d4e4f39144a1c(type_b1dc66b5853de58d t, type_1e8ae285ff735659 f, type_ed7ec0b032605644 arg2);
 
 //@ target seastar::internal::tuple_filter_helper(type-parameter-0-0 &&, std::integer_sequence<unsigned long, value-parameter-0-1...> &&)
@@ -123,6 +131,7 @@ void contract_7c096d6d4e4f39144a1c(type_b1dc66b5853de58d t, type_1e8ae285ff73565
 //@ throws true
 //@ modifies t
 //@ modifies arg1
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7d2624c82d166ebe86d5(type_b1dc66b5853de58d t, type_ed7ec0b032605644 arg1);
 
 //@ target seastar::tuple_for_each(std::tuple<type-parameter-0-1...> &, type-parameter-0-0 &&)
@@ -135,6 +144,7 @@ type_929260ad9b9ea9fe contract_7d2624c82d166ebe86d5(type_b1dc66b5853de58d t, typ
 //@ throws true
 //@ modifies t
 //@ modifies f
+//@ ensures &t == &old(t)
 void contract_aa8884dabd635093d9f5(type_fa4ba3fa143e590d t, type_1e8ae285ff735659 f);
 
 //@ target seastar::internal::untuple(type-parameter-0-0)
@@ -145,6 +155,7 @@ void contract_aa8884dabd635093d9f5(type_fa4ba3fa143e590d t, type_1e8ae285ff73565
 //@ ensures tuple_unwrapped(t, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (t)
 type_f136ee78c33b641a contract_c0a728e90f959d09bbad(type_f136ee78c33b641a t);
 
 //@ target seastar::tuple_map(std::tuple<type-parameter-0-1...> &&, type-parameter-0-0 &&)
@@ -157,5 +168,6 @@ type_f136ee78c33b641a contract_c0a728e90f959d09bbad(type_f136ee78c33b641a t);
 //@ throws true
 //@ modifies t
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e3a5cc83e88941c99df7(type_ee9d7db7472d25b1 t, type_1e8ae285ff735659 f);
 }

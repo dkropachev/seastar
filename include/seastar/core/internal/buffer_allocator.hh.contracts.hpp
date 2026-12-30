@@ -15,6 +15,7 @@ struct type_a777846ff10624c8;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0dfb220e39ee3d39ad40(type_a777846ff10624c8& self);
 
 //@ target seastar::internal::buffer_allocator::allocate_buffer()

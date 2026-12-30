@@ -114,6 +114,7 @@ bool contract_0232fb240cce6767a985(type_083139c6d3850621& self) noexcept;
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1f2236ce74ba26f074b5(const type_627b260765006654& self);
 
 //@ target seastar::shared_mutex::shared_mutex(seastar::shared_mutex &&)
@@ -126,6 +127,7 @@ type_929260ad9b9ea9fe contract_1f2236ce74ba26f074b5(const type_627b260765006654&
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_289159f91bfc47f05605(type_083139c6d3850621& self, type_802fa8154be9ed09 arg0);
 
 //@ target seastar::with_lock(seastar::shared_mutex &, type-parameter-0-0 &&) noexcept
@@ -140,6 +142,7 @@ void contract_289159f91bfc47f05605(type_083139c6d3850621& self, type_802fa8154be
 //@ throws false
 //@ modifies sm
 //@ modifies func
+//@ ensures &result != nullptr
 type_ffae53cce9faeb4a contract_3317d49829e532f4005d(type_2aac24bf900343d1 sm, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::with_shared::(lambda at include/seastar/core/shared_mutex.hh:168:34)::operator()()
@@ -153,6 +156,7 @@ type_ffae53cce9faeb4a contract_3317d49829e532f4005d(type_2aac24bf900343d1 sm, ty
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_33b16662b1d7825d34fa(type_75a2e58a1c0cef0c& self);
 
 //@ target seastar::shared_mutex::operator=(seastar::shared_mutex &&)
@@ -165,6 +169,7 @@ type_929260ad9b9ea9fe contract_33b16662b1d7825d34fa(type_75a2e58a1c0cef0c& self)
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_2aac24bf900343d1 contract_3ede9f9a7a20f52de462(type_083139c6d3850621& self, type_802fa8154be9ed09 arg0);
 
 //@ target seastar::shared_mutex::operator=(const seastar::shared_mutex &)
@@ -187,6 +192,7 @@ void contract_3f1eb04ad8e730a9fd87(type_083139c6d3850621& self, type_b511005f03f
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_45368f9cda0a11eff3fb(const type_3ede7f04669b83e6& self);
 
 //@ target seastar::with_shared(seastar::shared_mutex &, type-parameter-0-0 &&) noexcept
@@ -201,6 +207,7 @@ type_929260ad9b9ea9fe contract_45368f9cda0a11eff3fb(const type_3ede7f04669b83e6&
 //@ throws false
 //@ modifies sm
 //@ modifies func
+//@ ensures &result != nullptr
 type_ffae53cce9faeb4a contract_4efcae14358d6431095e(type_2aac24bf900343d1 sm, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::with_shared::(lambda at include/seastar/core/shared_mutex.hh:182:50)::operator()::(lambda at include/seastar/core/shared_mutex.hh:185:24)::operator()() const
@@ -214,6 +221,7 @@ type_ffae53cce9faeb4a contract_4efcae14358d6431095e(type_2aac24bf900343d1 sm, ty
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_5949ef9f8bd28f7cfcad(const type_8ee18af36394877d& self);
 
 //@ target seastar::shared_mutex::unlock_shared() noexcept
@@ -237,6 +245,7 @@ void contract_773c2ab1d79145930c54(type_083139c6d3850621& self) noexcept;
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7d2668d25062d0d2cb70(const type_10e673c8282511e8& self);
 
 //@ target seastar::shared_mutex::lock() noexcept
@@ -263,6 +272,7 @@ type_985ccee9f848aaa0 contract_8129c3cb6cd65107c4e0(type_083139c6d3850621& self)
 //@ throws false
 //@ modifies sm
 //@ modifies func
+//@ ensures &result != nullptr
 type_ffae53cce9faeb4a contract_9b5e7fbd0dd66aff0b34(type_2aac24bf900343d1 sm, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::shared_mutex::shared_mutex()
@@ -287,6 +297,7 @@ void contract_a08549efa153aee22744(type_083139c6d3850621& self);
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a60433f050356305f99d(type_9c50504a19ace789& self);
 
 //@ target seastar::shared_mutex::lock_shared() noexcept
@@ -312,6 +323,7 @@ type_985ccee9f848aaa0 contract_b00d4312c67a267cc7a1(type_083139c6d3850621& self)
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b69ff0de0f0fec165163(const type_cb6bfdfb3c34dac4& self);
 
 //@ target seastar::with_lock::(lambda at include/seastar/core/shared_mutex.hh:224:50)::operator()(type-parameter-0-0 &) const
@@ -327,6 +339,7 @@ type_929260ad9b9ea9fe contract_b69ff0de0f0fec165163(const type_cb6bfdfb3c34dac4&
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies func
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_bb79686cd6ebc2268e02(const type_ebd7ec1e6ba6adc0& self, type_f64cd93dbe26b424 func);
 
 //@ target seastar::with_shared::(lambda at include/seastar/core/shared_mutex.hh:182:50)::operator()(type-parameter-0-0 &) const
@@ -342,6 +355,7 @@ type_929260ad9b9ea9fe contract_bb79686cd6ebc2268e02(const type_ebd7ec1e6ba6adc0&
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies func
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ce55da78d3be7d0a6100(const type_fbc7fd17763b316a& self, type_f64cd93dbe26b424 func);
 
 //@ target seastar::shared_mutex::shared_mutex(const seastar::shared_mutex &)
@@ -372,6 +386,7 @@ void contract_e30d2753eada1211083b(type_083139c6d3850621& self) noexcept;
 //@ ensures shared_mutex_lock_consistent(t, result)
 //@ throws true
 //@ modifies t
+//@ ensures &result != nullptr
 type_598bf1586a90a82a contract_e6d18794eea2d0dce6fe(type_f6921085750cc129 t);
 
 //@ target seastar::shared_mutex::waiter::waiter(seastar::promise<> &&, bool)
@@ -397,6 +412,7 @@ void contract_e944f9c8abef7fd2b251(type_2545f6e8ae4b0247& self, type_e6dd41e4bc8
 //@ throws false
 //@ modifies sm
 //@ modifies func
+//@ ensures &result != nullptr
 type_ffae53cce9faeb4a contract_ec99041761f6ef030406(type_2aac24bf900343d1 sm, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::shared_mutex::wake() noexcept
@@ -407,6 +423,7 @@ type_ffae53cce9faeb4a contract_ec99041761f6ef030406(type_2aac24bf900343d1 sm, ty
 //@ ensures shared_mutex_exclusion_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._waiters == &old(self._waiters)
 void contract_edc9efe407cb868c8d40(type_083139c6d3850621& self) noexcept;
 
 //@ target seastar::get_shared_lock(type-parameter-0-0 &)
@@ -418,6 +435,7 @@ void contract_edc9efe407cb868c8d40(type_083139c6d3850621& self) noexcept;
 //@ ensures shared_mutex_lock_consistent(t, result)
 //@ throws true
 //@ modifies t
+//@ ensures &result != nullptr
 type_5862974efd5645d6 contract_ef0c9c98d5d4c4560f64(type_f6921085750cc129 t);
 
 //@ target seastar::shared_mutex::try_lock_shared() noexcept
@@ -442,5 +460,6 @@ bool contract_f6d7ac11dd8b481094bb(type_083139c6d3850621& self) noexcept;
 //@ ensures shared_mutex_exclusion_valid(self) && shared_mutex_lock_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_fad393c57f807e12e3a0(const type_22313d719fa1afef& self);
 }

@@ -38,6 +38,7 @@ struct record_84b173716f27b353a018;
 //@ ensures timer_wheel_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == dur
 void contract_0bfbfd7699a5c1c301ad(type_489ec71307d89d9e& self, type_ae7a9f48a0116de6 dur);
 
 //@ target seastar::sleep::sleeper::sleeper::(lambda at include/seastar/core/sleep.hh:49:19)::operator()() const
@@ -49,6 +50,7 @@ void contract_0bfbfd7699a5c1c301ad(type_489ec71307d89d9e& self, type_ae7a9f48a01
 //@ ensures timer_clock_reading_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_172046eec8a3b51f248f(const type_0cad7230c90f911d& self);
 
 //@ target seastar::sleep::(lambda at include/seastar/core/sleep.hh:56:24)::operator()() const
@@ -60,6 +62,7 @@ type_929260ad9b9ea9fe contract_172046eec8a3b51f248f(const type_0cad7230c90f911d&
 //@ ensures timer_clock_reading_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_92312bceea1cf5c1c31d(const type_30a5d5f31f904963& self);
 
 //@ target seastar::sleep(std::chrono::duration<type-parameter-0-1, type-parameter-0-2>)
@@ -71,6 +74,7 @@ type_929260ad9b9ea9fe contract_92312bceea1cf5c1c31d(const type_30a5d5f31f904963&
 //@ ensures timer_deadline_future_armed(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a4bda28896ce48d70324(type_ae7a9f48a0116de6 dur);
 
 //@ target seastar::sleep_aborted::what() const noexcept

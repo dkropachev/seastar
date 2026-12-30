@@ -59,6 +59,7 @@ struct record_e3699e429a892fe022b1;
 //@ ensures string_map_option_validated(out)
 //@ throws true
 //@ modifies out
+//@ ensures &out == &old(out)
 void contract_102936f4aecb9432967a(type_1363a5976f40e4c0 out, type_3a69ee37a3f9745a in, type_8baf06cacc58a69b arg2, int arg3);
 
 //@ target seastar::program_options::validate::(lambda at src/util/program-options.cc:54:44)::operator()(std::basic_string<char>, std::basic_string<char>) const
@@ -70,6 +71,7 @@ void contract_102936f4aecb9432967a(type_1363a5976f40e4c0 out, type_3a69ee37a3f97
 //@ ensures option_entry_matched_or_inserted(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_2ac5dd39d2a5dce24341(const type_433ddbdbcc3f6768& self, type_71fc1fac5cd5e6f9 k, type_71fc1fac5cd5e6f9 v);
 
 //@ target seastar::program_options::basic_value::basic_value(seastar::program_options::basic_value &&)
@@ -82,6 +84,7 @@ void contract_2ac5dd39d2a5dce24341(const type_433ddbdbcc3f6768& self, type_71fc1
 //@ throws true
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_3b5ee56ec1137cfc6212(type_503cf96d1e0e6748& self, type_31772d1903ebb46a o);
 
 //@ target seastar::program_options::basic_value::describe(seastar::program_options::options_descriptor &) const
@@ -93,6 +96,7 @@ void contract_3b5ee56ec1137cfc6212(type_503cf96d1e0e6748& self, type_31772d1903e
 //@ ensures option_group_described(self)
 //@ throws true
 //@ modifies descriptor
+//@ ensures self == old(self)
 void contract_46c79eb25c686c975bf9(const type_503cf96d1e0e6748& self, type_e51830403edac4e6 descriptor);
 
 //@ target seastar::program_options::basic_value::mutate(seastar::program_options::options_mutator &)
@@ -105,6 +109,7 @@ void contract_46c79eb25c686c975bf9(const type_503cf96d1e0e6748& self, type_e5183
 //@ throws true
 //@ modifies self
 //@ modifies mutator
+//@ ensures &self._name == &old(self._name)
 void contract_4cadc5f2526e2d3be8de(type_503cf96d1e0e6748& self, type_5bd0a3ef5c26a1a8 mutator);
 
 //@ target seastar::program_options::operator>>::(lambda at src/util/program-options.cc:77:42)::operator()(std::basic_string<char>, std::basic_string<char>) const
@@ -116,6 +121,7 @@ void contract_4cadc5f2526e2d3be8de(type_503cf96d1e0e6748& self, type_5bd0a3ef5c2
 //@ ensures option_entry_matched_or_inserted(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_5745a980f32b6fda04d1(const type_44e18d667608a4a9& self, type_71fc1fac5cd5e6f9 k, type_71fc1fac5cd5e6f9 v);
 
 //@ target seastar::program_options::option_group::option_group(seastar::program_options::option_group &&)
@@ -128,6 +134,7 @@ void contract_5745a980f32b6fda04d1(const type_44e18d667608a4a9& self, type_71fc1
 //@ throws true
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_68298e912ce3ecd48a94(type_a7cb5b214c3dd74d& self, type_7ebdde478cea8c28 o);
 
 //@ target seastar::program_options::operator<<(std::basic_ostream<char> &, const seastar::program_options::string_map &)
@@ -139,6 +146,7 @@ void contract_68298e912ce3ecd48a94(type_a7cb5b214c3dd74d& self, type_7ebdde478ce
 //@ ensures string_map_streamed(os, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_7f22a143f8c1d57ebf6d(type_62ef9f4c47e26107 os, type_8e5c6ed4899c3770 ss);
 
 //@ target seastar::program_options::basic_value::basic_value(seastar::program_options::option_group &, bool, std::basic_string<char>, std::basic_string<char>)
@@ -151,6 +159,7 @@ type_62ef9f4c47e26107 contract_7f22a143f8c1d57ebf6d(type_62ef9f4c47e26107 os, ty
 //@ throws true
 //@ modifies self
 //@ modifies group
+//@ ensures self._group == group
 void contract_8cf90302b6e721f91096(type_503cf96d1e0e6748& self, type_08a9c780344f99fc group, bool used, type_71fc1fac5cd5e6f9 name, type_71fc1fac5cd5e6f9 description);
 
 //@ target seastar::program_options::option_group::mutate(seastar::program_options::options_mutator &)
@@ -163,6 +172,7 @@ void contract_8cf90302b6e721f91096(type_503cf96d1e0e6748& self, type_08a9c780344
 //@ throws true
 //@ modifies self
 //@ modifies mutator
+//@ ensures &self._name == &old(self._name)
 void contract_91b4e277d97894c6eca2(type_a7cb5b214c3dd74d& self, type_5bd0a3ef5c26a1a8 mutator);
 
 //@ target seastar::program_options::option_group::option_group(seastar::program_options::option_group *, std::basic_string<char>)
@@ -174,6 +184,7 @@ void contract_91b4e277d97894c6eca2(type_a7cb5b214c3dd74d& self, type_5bd0a3ef5c2
 //@ ensures option_group_registered(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._parent == parent
 void contract_c72fc2309375a3eea4f2(type_a7cb5b214c3dd74d& self, type_c3ae540b3b5904f1 parent, type_71fc1fac5cd5e6f9 name);
 
 //@ target seastar::program_options::option_group::option_group(seastar::program_options::option_group *, std::basic_string<char>, seastar::program_options::unused)
@@ -185,6 +196,7 @@ void contract_c72fc2309375a3eea4f2(type_a7cb5b214c3dd74d& self, type_c3ae540b3b5
 //@ ensures option_group_registered(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._parent == parent
 void contract_cae12bfdf75200acfbb5(type_a7cb5b214c3dd74d& self, type_c3ae540b3b5904f1 parent, type_71fc1fac5cd5e6f9 name, type_febe1d741b49e5a9 arg2);
 
 //@ target seastar::program_options::option_group::describe(seastar::program_options::options_descriptor &) const
@@ -196,6 +208,7 @@ void contract_cae12bfdf75200acfbb5(type_a7cb5b214c3dd74d& self, type_c3ae540b3b5
 //@ ensures option_group_described(self)
 //@ throws true
 //@ modifies descriptor
+//@ ensures self == old(self)
 void contract_d34c18d94e64deff0417(const type_a7cb5b214c3dd74d& self, type_e51830403edac4e6 descriptor);
 
 //@ target seastar::program_options::get_or_default(const seastar::program_options::string_map &, const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -207,6 +220,7 @@ void contract_d34c18d94e64deff0417(const type_a7cb5b214c3dd74d& self, type_e5183
 //@ ensures map_value_or_default_returned(ss, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_e978f6a5b2028d6644ed(type_8e5c6ed4899c3770 ss, type_ab24cb8636b93760 key, type_ab24cb8636b93760 def);
 
 //@ target seastar::program_options::operator>>(std::basic_istream<char> &, seastar::program_options::string_map &)
@@ -219,5 +233,6 @@ type_4f168b953a30da5c contract_e978f6a5b2028d6644ed(type_8e5c6ed4899c3770 ss, ty
 //@ throws true
 //@ modifies is
 //@ modifies ss
+//@ ensures result == (is)
 type_101b8d8b8c5cd37d contract_ea0f011e835e0d38a4fa(type_101b8d8b8c5cd37d is, type_8d3a1920ebaf7394 ss);
 }

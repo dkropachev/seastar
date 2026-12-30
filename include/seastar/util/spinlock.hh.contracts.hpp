@@ -26,6 +26,7 @@ void contract_0ca7676f798e9d3ec997(type_87cde6c2de014878& self, type_2ed28762d9e
 //@ ensures !locked(self)
 //@ throws false
 //@ modifies self._busy
+//@ ensures &self._busy == &old(self._busy)
 void contract_624a3169dd95ea15f352(type_87cde6c2de014878& self) noexcept;
 
 //@ target seastar::util::spinlock::spinlock()
@@ -36,6 +37,7 @@ void contract_624a3169dd95ea15f352(type_87cde6c2de014878& self) noexcept;
 //@ ensures !locked(self)
 //@ throws false
 //@ modifies self._busy
+//@ ensures &self != nullptr
 void contract_78fc7f6e43a1c9439ef0(type_87cde6c2de014878& self);
 
 //@ target seastar::util::spinlock::lock() noexcept
@@ -49,6 +51,7 @@ void contract_78fc7f6e43a1c9439ef0(type_87cde6c2de014878& self);
 //@ ensures locked(self)
 //@ throws false
 //@ modifies self._busy
+//@ ensures &self._busy == &old(self._busy)
 void contract_93612b571a4c5c6222be(type_87cde6c2de014878& self) noexcept;
 
 //@ target seastar::util::spinlock::try_lock() noexcept
@@ -72,6 +75,7 @@ bool contract_b4cd992189299fd45daf(type_87cde6c2de014878& self) noexcept;
 //@ ensures !locked(self)
 //@ throws false
 //@ modifies self._busy
+//@ ensures &self._busy == &old(self._busy)
 void contract_e2011948a3272c020093(type_87cde6c2de014878& self) noexcept;
 
 //@ target seastar::internal::cpu_relax()
@@ -82,5 +86,6 @@ void contract_e2011948a3272c020093(type_87cde6c2de014878& self) noexcept;
 //@ ensures cpu_memory_ordering_219()
 //@ throws false
 //@ modifies nothing
+//@ ensures cpu_memory_ordering_219() && 1 > 0
 void contract_ff54d735aa3be3ae2d8e();
 }

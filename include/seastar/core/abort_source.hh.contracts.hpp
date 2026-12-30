@@ -159,6 +159,7 @@ type_387c7058f6e8c669 contract_5e5b2adae8f4ea5f18ff(const type_07d369a713a088ae&
 //@ ensures default_exception_stable(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_57beb24ed10e6c79 contract_672fcdafb77e06ea0f9e(const type_7456275cf07e6a53& self) noexcept;
 
 //@ target seastar::abort_source::~abort_source()
@@ -169,6 +170,7 @@ type_57beb24ed10e6c79 contract_672fcdafb77e06ea0f9e(const type_7456275cf07e6a53&
 //@ ensures subscriptions_empty(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_680b8349e9773115b2b9(type_7456275cf07e6a53& self);
 
 //@ target seastar::abort_source::abort_requested_exception_ptr() const noexcept
@@ -217,6 +219,7 @@ void contract_a713dc88105508395973(type_7456275cf07e6a53& self, type_57beb24ed10
 //@ ensures invoked_once(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_aa2a7e00a88133083596(const type_fb4e3fb6f3cb68dc& self, type_bf664c6bd016d746 arg0) noexcept;
 
 //@ target seastar::abort_source::do_request_abort(std::optional<std::__exception_ptr::exception_ptr>) noexcept

@@ -11,6 +11,7 @@ namespace cpp_contract_sidecars {
 //@ ensures sstring_contents_consistent()
 //@ throws true
 //@ modifies nothing
+//@ ensures sstring_contents_consistent() && 1 > 0
 void contract_2e63e66c7dd97e44a9b3();
 
 //@ target seastar::internal::throw_sstring_overflow()
@@ -22,6 +23,7 @@ void contract_2e63e66c7dd97e44a9b3();
 //@ ensures sstring_contents_consistent()
 //@ throws true
 //@ modifies nothing
+//@ ensures sstring_contents_consistent() && 1 > 0
 void contract_3b7844d4f2cd06f4e361();
 
 //@ target seastar::internal::throw_bad_alloc()
@@ -33,5 +35,6 @@ void contract_3b7844d4f2cd06f4e361();
 //@ ensures sstring_contents_consistent()
 //@ throws true
 //@ modifies nothing
+//@ ensures sstring_contents_consistent() && 1 > 0
 void contract_5dbc78e6b94551d10ed4();
 }

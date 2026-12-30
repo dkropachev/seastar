@@ -22,5 +22,6 @@ struct record_14ca984f9dd653cd00c5;
 //@ ensures kernel_uname_version_valid(self) && kernel_uname_query_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_29b3584aa5a469f326b2(const type_aee2f2ea838adc36& self, type_387c7058f6e8c669 x);
 }

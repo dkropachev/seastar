@@ -31,6 +31,7 @@ type_a8666f4c9db56459 contract_8b6e8ebb88a80ebbfbe0(type_338283102d359e71& self,
 //@ ensures parsed_payload_moved_out(self, result)
 //@ throws false
 //@ modifies self._result
+//@ ensures result == (self._result)
 type_1d3ef1d405687887 contract_359207d9ef02c8faf589(type_338283102d359e71& self);
 
 //@ target seastar::experimental::websocket::websocket_parser::opcode() const
@@ -42,5 +43,6 @@ type_1d3ef1d405687887 contract_359207d9ef02c8faf589(type_338283102d359e71& self)
 //@ ensures opcode_from_header_or_invalid(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._header == old(self._header) && &result != nullptr
 type_3d6f61ea9e3853e1 contract_a13b402f11ae90c29c9c(const type_338283102d359e71& self);
 }

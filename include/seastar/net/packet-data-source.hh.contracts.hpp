@@ -24,6 +24,7 @@ struct record_430fd623c49936c71de4;
 //@ ensures packet_data_source_stream_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._mds.get())
 type_c768435079fda568 contract_1ff0cec4862c1640caf7(type_ff08bb2c64b157ca& self);
 
 //@ target seastar::net::as_input_stream(seastar::net::packet &&)
@@ -34,6 +35,7 @@ type_c768435079fda568 contract_1ff0cec4862c1640caf7(type_ff08bb2c64b157ca& self)
 //@ ensures packet_data_source_stream_valid(result)
 //@ throws true
 //@ modifies p
+//@ ensures &result != nullptr
 type_3088ab25720b884d contract_2bb8d2544853e7069056(type_9b974e237aec34c7 p);
 
 //@ target seastar::net::packet_data_source::packet_data_source(seastar::net::packet &&)
@@ -45,5 +47,6 @@ type_3088ab25720b884d contract_2bb8d2544853e7069056(type_9b974e237aec34c7 p);
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures self == old(p)
 void contract_85cca87c9e6ee6fc0e53(type_ff08bb2c64b157ca& self, type_b957893d59a230bb p);
 }

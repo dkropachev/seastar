@@ -54,6 +54,7 @@ struct record_8a5ee1bd6002f54fc011;
 //@ ensures true
 //@ throws false
 //@ modifies nothing
+//@ ensures zero_args_byteorder_noop() && 1 > 0
 void contract_082c96a3c97b91b6db71();
 
 //@ target seastar::net::ntoh(const type-parameter-0-0 &)
@@ -64,6 +65,7 @@ void contract_082c96a3c97b91b6db71();
 //@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_0aea493937924783058e(type_1f48c1a6649c43dd x);
 
 //@ target seastar::net::ntoh(signed char)
@@ -84,6 +86,7 @@ type_5713cb131243ab67 contract_0b5a142c8feb5829eb9b(type_5713cb131243ab67 x);
 //@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_18d75b2f332c07674c03(type_1f48c1a6649c43dd x);
 
 //@ target seastar::net::ntoh::(lambda at include/seastar/net/byteorder.hh:114:27)::operator()(type-parameter-1-0 &&...) const
@@ -94,6 +97,7 @@ type_e632b7095b0bf32c contract_18d75b2f332c07674c03(type_1f48c1a6649c43dd x);
 //@ ensures packed_scalar_endian_converted(self, result)
 //@ throws true
 //@ modifies what
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1d9f386adf69ce1a5981(const type_eafc32cc1386cc1f& self, type_3067a2e5b5bbe643 what);
 
 //@ target seastar::net::operator<<(std::basic_ostream<char> &, const seastar::unaligned<type-parameter-0-0> &)
@@ -104,6 +108,7 @@ type_929260ad9b9ea9fe contract_1d9f386adf69ce1a5981(const type_eafc32cc1386cc1f&
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_23a29d1e4c9be2e37f32(type_62ef9f4c47e26107 os, type_f6ce8f2f2568a1ce v);
 
 //@ target seastar::net::hton(unsigned short)
@@ -115,6 +120,7 @@ type_62ef9f4c47e26107 contract_23a29d1e4c9be2e37f32(type_62ef9f4c47e26107 os, ty
 //@ ensures endian_swap_16_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_44c2cb405a38bf24 contract_275bc5e6fc8cb5ed50cf(type_44c2cb405a38bf24 x);
 
 //@ target seastar::net::ntoh_inplace()
@@ -127,6 +133,7 @@ type_44c2cb405a38bf24 contract_275bc5e6fc8cb5ed50cf(type_44c2cb405a38bf24 x);
 //@ ensures true
 //@ throws false
 //@ modifies nothing
+//@ ensures zero_args_byteorder_noop() && 1 > 0
 void contract_2b2cbd07f7f3af3f2c21();
 
 //@ target seastar::net::hton(unsigned char)
@@ -148,6 +155,7 @@ type_0750fddd0372e139 contract_2dffd22bd1ecaab26fff(type_0750fddd0372e139 x);
 //@ ensures endian_swap_16_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_807c8adab639ba06 contract_37ba8f19fbda5f40c9c8(type_807c8adab639ba06 x);
 
 //@ target seastar::net::hton(const seastar::unaligned<type-parameter-0-0> &)
@@ -158,6 +166,7 @@ type_807c8adab639ba06 contract_37ba8f19fbda5f40c9c8(type_807c8adab639ba06 x);
 //@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_4401048d1822aba8c8fc(type_f6ce8f2f2568a1ce x);
 
 //@ target seastar::net::ntoh(const seastar::unaligned<type-parameter-0-0> &)
@@ -168,6 +177,7 @@ type_e632b7095b0bf32c contract_4401048d1822aba8c8fc(type_f6ce8f2f2568a1ce x);
 //@ ensures packed_scalar_endian_converted(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e632b7095b0bf32c contract_4b38ca8a241f44beeb6f(type_f6ce8f2f2568a1ce x);
 
 //@ target seastar::net::ntoh(int)
@@ -179,6 +189,7 @@ type_e632b7095b0bf32c contract_4b38ca8a241f44beeb6f(type_f6ce8f2f2568a1ce x);
 //@ ensures endian_swap_32_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0d918970938c8528 contract_53d67d81cd927d659e45(type_0d918970938c8528 x);
 
 //@ target seastar::net::ntoh(unsigned short)
@@ -190,6 +201,7 @@ type_0d918970938c8528 contract_53d67d81cd927d659e45(type_0d918970938c8528 x);
 //@ ensures endian_swap_16_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_44c2cb405a38bf24 contract_66129592cb6233be728c(type_44c2cb405a38bf24 x);
 
 //@ target seastar::net::ntoh(unsigned int)
@@ -201,6 +213,7 @@ type_44c2cb405a38bf24 contract_66129592cb6233be728c(type_44c2cb405a38bf24 x);
 //@ ensures endian_swap_32_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_b30614e938007035 contract_6e1e2c99545b3a4fac28(type_b30614e938007035 x);
 
 //@ target seastar::net::ntoh()
@@ -213,6 +226,7 @@ type_b30614e938007035 contract_6e1e2c99545b3a4fac28(type_b30614e938007035 x);
 //@ ensures true
 //@ throws false
 //@ modifies nothing
+//@ ensures zero_args_byteorder_noop() && 1 > 0
 void contract_7947e6f9cab25da6288e();
 
 //@ target seastar::htonq(unsigned long)
@@ -224,6 +238,7 @@ void contract_7947e6f9cab25da6288e();
 //@ ensures endian_swap_64_bijection(v, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_7f9a5553aa721528c791(type_433ad827b46c52dd v);
 
 //@ target seastar::net::hton(short)
@@ -235,6 +250,7 @@ type_433ad827b46c52dd contract_7f9a5553aa721528c791(type_433ad827b46c52dd v);
 //@ ensures endian_swap_16_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_807c8adab639ba06 contract_8150b99682a0c64c8b70(type_807c8adab639ba06 x);
 
 //@ target seastar::net::ntoh(unsigned long)
@@ -246,6 +262,7 @@ type_807c8adab639ba06 contract_8150b99682a0c64c8b70(type_807c8adab639ba06 x);
 //@ ensures endian_swap_64_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_851c8f8d632e08cc80c6(type_433ad827b46c52dd x);
 
 //@ target seastar::net::ntoh(unsigned char)
@@ -267,6 +284,7 @@ type_0750fddd0372e139 contract_8a50406d4d24dc2db353(type_0750fddd0372e139 x);
 //@ throws true
 //@ modifies first
 //@ modifies rest
+//@ ensures &first == &old(first)
 void contract_8b39d41aa2083827bd38(type_6f1016a40ea7fb7a first, type_ee0712f48009f41d rest);
 
 //@ target seastar::net::hton(signed char)
@@ -288,6 +306,7 @@ type_5713cb131243ab67 contract_8d8ae271c9d583a1ff59(type_5713cb131243ab67 x);
 //@ ensures endian_swap_64_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_8fe3da86c6e371305926(type_433ad827b46c52dd x);
 
 //@ target seastar::net::ntoh(long)
@@ -299,6 +318,7 @@ type_433ad827b46c52dd contract_8fe3da86c6e371305926(type_433ad827b46c52dd x);
 //@ ensures endian_swap_64_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f4434026a8fc5bca contract_9e1c006581e01ffa5fe4(type_f4434026a8fc5bca x);
 
 //@ target seastar::ntohq(unsigned long)
@@ -310,6 +330,7 @@ type_f4434026a8fc5bca contract_9e1c006581e01ffa5fe4(type_f4434026a8fc5bca x);
 //@ ensures endian_swap_64_bijection(v, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_bf29e1b7fb09db32e8a8(type_433ad827b46c52dd v);
 
 //@ target seastar::net::hton_inplace(type-parameter-0-0 &, type-parameter-0-1 &...)
@@ -321,6 +342,7 @@ type_433ad827b46c52dd contract_bf29e1b7fb09db32e8a8(type_433ad827b46c52dd v);
 //@ throws true
 //@ modifies first
 //@ modifies rest
+//@ ensures &first == &old(first)
 void contract_c47a9c9ba96410fd3d59(type_6f1016a40ea7fb7a first, type_ee0712f48009f41d rest);
 
 //@ target seastar::net::hton(int)
@@ -332,6 +354,7 @@ void contract_c47a9c9ba96410fd3d59(type_6f1016a40ea7fb7a first, type_ee0712f4800
 //@ ensures endian_swap_32_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0d918970938c8528 contract_c634f25c24898bea2fa8(type_0d918970938c8528 x);
 
 //@ target seastar::net::hton(unsigned int)
@@ -343,6 +366,7 @@ type_0d918970938c8528 contract_c634f25c24898bea2fa8(type_0d918970938c8528 x);
 //@ ensures endian_swap_32_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_b30614e938007035 contract_dd058a9e77acffc7140a(type_b30614e938007035 x);
 
 //@ target seastar::net::hton(long)
@@ -354,6 +378,7 @@ type_b30614e938007035 contract_dd058a9e77acffc7140a(type_b30614e938007035 x);
 //@ ensures endian_swap_64_bijection(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f4434026a8fc5bca contract_e21db84745de764f0109(type_f4434026a8fc5bca x);
 
 //@ target seastar::net::hton()
@@ -366,6 +391,7 @@ type_f4434026a8fc5bca contract_e21db84745de764f0109(type_f4434026a8fc5bca x);
 //@ ensures true
 //@ throws false
 //@ modifies nothing
+//@ ensures zero_args_byteorder_noop() && 1 > 0
 void contract_fce834ed795b743f149d();
 
 //@ target seastar::net::hton::(lambda at include/seastar/net/byteorder.hh:122:27)::operator()(type-parameter-1-0 &&...) const
@@ -376,5 +402,6 @@ void contract_fce834ed795b743f149d();
 //@ ensures packed_scalar_endian_converted(self, result)
 //@ throws true
 //@ modifies what
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ff1ef007d82a33dcca90(const type_4552f30abc23a2ab& self, type_3067a2e5b5bbe643 what);
 }

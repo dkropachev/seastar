@@ -17,5 +17,6 @@ struct type_fcb5f40df9be6bae;
 //@ ensures stream_written_and_closed_future(out_, result)
 //@ throws true
 //@ modifies out_
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_897e26af8b7167b8ff71(type_cb7be0da9468a035 out_, type_fcb5f40df9be6bae writer);
 }

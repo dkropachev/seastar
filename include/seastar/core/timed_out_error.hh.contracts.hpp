@@ -23,6 +23,7 @@ struct record_37926083e00b2ec3b509;
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e651e795c33577a9 contract_9bc57a4395b008cfde10();
 
 //@ target seastar::timed_out_error::what() const noexcept

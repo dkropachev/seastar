@@ -36,6 +36,7 @@ struct type_f0d0d78a55001ca3;
 //@ throws false
 //@ modifies fut
 //@ modifies coroutine_task
+//@ ensures &fut == &old(fut)
 void contract_4c75344f332d1cee569b(type_317fd255be764ecc fut, type_40dcd7366c1ca8fd coroutine_task);
 
 //@ target seastar::internal::try_future_awaiter::try_future_awaiter<CheckPreempt, T>(seastar::internal::try_future_awaiter<CheckPreempt, T> &&)
@@ -60,6 +61,7 @@ void contract_4d91bff91e1c7d9ed9b3(type_f0d0d78a55001ca3& self, type_ac0a1137224
 //@ ensures awaiter_resumed_or_destroyed_coroutine(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._future == &old(self._future)
 void contract_4ed6e8ae100b41d59ec3(type_f0d0d78a55001ca3& self) noexcept;
 
 //@ target seastar::internal::try_future_awaiter::waiting_task() noexcept
@@ -96,6 +98,7 @@ bool contract_6fb8cc3b45e3f188ae8f(const type_f0d0d78a55001ca3& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies f
+//@ ensures self == old(f)
 void contract_9306acaf0c8bce88ed4c(type_f0d0d78a55001ca3& self, type_b348fb3658d3e1a8 f) noexcept;
 
 //@ target seastar::coroutine::try_future_without_preemption_check(seastar::future<type-parameter-0-0> &&) noexcept
@@ -107,6 +110,7 @@ void contract_9306acaf0c8bce88ed4c(type_f0d0d78a55001ca3& self, type_b348fb3658d
 //@ ensures try_future_no_preempt_awaiter_wraps_future(result, f)
 //@ throws false
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b835a8a03c091361d94c(type_b348fb3658d3e1a8 f) noexcept;
 
 //@ target seastar::internal::try_future_awaiter::await_resume()
@@ -122,6 +126,7 @@ type_929260ad9b9ea9fe contract_b835a8a03c091361d94c(type_b348fb3658d3e1a8 f) noe
 //@ ensures wrapped_future_result_consumed(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._future != nullptr
 type_e632b7095b0bf32c contract_e5124d5a4cd7bffe6989(type_f0d0d78a55001ca3& self);
 
 //@ target seastar::internal::try_future_awaiter::await_suspend(std::coroutine_handle<type-parameter-1-0>) noexcept
@@ -140,6 +145,7 @@ type_e632b7095b0bf32c contract_e5124d5a4cd7bffe6989(type_f0d0d78a55001ca3& self)
 //@ throws false
 //@ modifies self
 //@ modifies hndl
+//@ ensures &self._resume_or_destroy == &old(self._resume_or_destroy)
 void contract_ee40595b06352139a39d(type_f0d0d78a55001ca3& self, type_b14640abceeef68b hndl) noexcept;
 
 //@ target seastar::coroutine::try_future(seastar::future<type-parameter-0-0> &&) noexcept
@@ -151,6 +157,7 @@ void contract_ee40595b06352139a39d(type_f0d0d78a55001ca3& self, type_b14640abcee
 //@ ensures try_future_awaiter_wraps_future(result, f)
 //@ throws false
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f5c872b89d459d6d8ce2(type_b348fb3658d3e1a8 f) noexcept;
 
 //@ target seastar::internal::try_future_awaiter::try_future_awaiter<CheckPreempt, T>(const seastar::internal::try_future_awaiter<CheckPreempt, T> &)

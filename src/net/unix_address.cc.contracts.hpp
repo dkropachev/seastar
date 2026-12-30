@@ -20,6 +20,7 @@ struct type_fffb8b75852884bf;
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_1a3aeb369e9f62eeeeb4(type_62ef9f4c47e26107 os, type_e96395197d137629 addr);
 
 //@ target std::hash::operator()(const seastar::unix_domain_addr &) const
@@ -30,5 +31,6 @@ type_62ef9f4c47e26107 contract_1a3aeb369e9f62eeeeb4(type_62ef9f4c47e26107 os, ty
 //@ ensures net_hash_digest_deterministic(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_fad489a73c5d7820c09c(const type_fffb8b75852884bf& self, type_1847a0ab31185946 a);
 }

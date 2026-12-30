@@ -72,6 +72,7 @@ unsigned long contract_1884ddd5c5be92f6d337(const type_9d79e0694831d4af& self) n
 //@ ensures idle_pool_count(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._pool.size())
 unsigned int contract_2541329a420ec1b34a94(const type_9d79e0694831d4af& self) noexcept;
 
 //@ target seastar::http::client_stats::operator[](seastar::httpd::operation_type)
@@ -83,6 +84,7 @@ unsigned int contract_2541329a420ec1b34a94(const type_9d79e0694831d4af& self) no
 //@ ensures method_stats_slot_returned(self, method, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_af5d9d908f4398e0 contract_2d5c0cba6c9f11be4cd5(type_54b4cb56060f6aed& self, type_f1bcdc6ec647db31 method);
 
 //@ target seastar::http::client::get_stats() const noexcept
@@ -104,6 +106,7 @@ type_27183be05e944419 contract_619080d8d992e31e4eeb(const type_9d79e0694831d4af&
 //@ ensures method_stats_slot_returned(self, method, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_32291575dd8461ad contract_681646f3a937ae93c7b9(const type_54b4cb56060f6aed& self, type_f1bcdc6ec647db31 method);
 
 //@ target seastar::http::internal::client_ref::client_ref(const seastar::http::internal::client_ref &)

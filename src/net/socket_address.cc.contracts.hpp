@@ -48,6 +48,7 @@ void contract_075cbaf61d6e059f76fc(type_70a118d48fbcf4e8& self) noexcept;
 //@ ensures sockaddr_family_and_len_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == addr
 void contract_0a2bc42e5277857fec7b(type_70a118d48fbcf4e8& self, type_88741dd30a482a5e addr) noexcept;
 
 //@ target seastar::adjusted_path_length(const seastar::socket_address &) noexcept
@@ -58,6 +59,7 @@ void contract_0a2bc42e5277857fec7b(type_70a118d48fbcf4e8& self, type_88741dd30a4
 //@ ensures sockaddr_family_and_len_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 int contract_134f70578b20a8860fa6(type_861fdf1b8597568f a) noexcept;
 
 //@ target seastar::socket_address::is_unspecified() const noexcept
@@ -80,6 +82,7 @@ bool contract_136231fa750e5f465b8a(const type_70a118d48fbcf4e8& self) noexcept;
 //@ ensures sockaddr_family_and_len_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == s
 void contract_1a42ce9f478b220b0cae(type_70a118d48fbcf4e8& self, type_e96395197d137629 s) noexcept;
 
 //@ target seastar::socket_address::operator==(const seastar::socket_address &) const noexcept
@@ -91,6 +94,7 @@ void contract_1a42ce9f478b220b0cae(type_70a118d48fbcf4e8& self, type_e96395197d1
 //@ ensures sockaddr_relation(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_207045e58e6fe80935a4(const type_70a118d48fbcf4e8& self, type_861fdf1b8597568f a) noexcept;
 
 //@ target seastar::socket_address::socket_address(unsigned short) noexcept
@@ -101,6 +105,7 @@ bool contract_207045e58e6fe80935a4(const type_70a118d48fbcf4e8& self, type_861fd
 //@ ensures sockaddr_family_and_len_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == p
 void contract_2de9c0e29580396fa8b6(type_70a118d48fbcf4e8& self, type_44c2cb405a38bf24 p) noexcept;
 
 //@ target seastar::socket_address::socket_address(unsigned int, unsigned short) noexcept
@@ -111,6 +116,7 @@ void contract_2de9c0e29580396fa8b6(type_70a118d48fbcf4e8& self, type_44c2cb405a3
 //@ ensures sockaddr_family_and_len_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_3a8aaee69c3667afc8d6(type_70a118d48fbcf4e8& self, type_b30614e938007035 ipv4, type_44c2cb405a38bf24 p) noexcept;
 
 //@ target seastar::socket_address::socket_address(const seastar::net::inet_address &, unsigned short) noexcept
@@ -121,6 +127,7 @@ void contract_3a8aaee69c3667afc8d6(type_70a118d48fbcf4e8& self, type_b30614e9380
 //@ ensures sockaddr_family_and_len_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_4df29697ba772aac4a55(type_70a118d48fbcf4e8& self, type_ecf3d7e2197327ed a, type_44c2cb405a38bf24 p) noexcept;
 
 //@ target std::hash::operator()(const seastar::socket_address &) const
@@ -131,6 +138,7 @@ void contract_4df29697ba772aac4a55(type_70a118d48fbcf4e8& self, type_ecf3d7e2197
 //@ ensures net_hash_digest_deterministic(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_64d720e48d3e52cdb7de(const type_85959cb3f29379e2& self, type_5db6a8d822242201 a);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, const seastar::socket_address &)
@@ -141,6 +149,7 @@ type_1ccd4ff48d738a8a contract_64d720e48d3e52cdb7de(const type_85959cb3f29379e2&
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_a214f8f4ed8352641327(type_62ef9f4c47e26107 os, type_861fdf1b8597568f a);
 
 //@ target seastar::socket_address::socket_address(seastar::ipv4_addr) noexcept
@@ -163,6 +172,7 @@ void contract_b42581e5e2f565eb2127(type_70a118d48fbcf4e8& self, type_cdbb4f159e1
 //@ ensures sockaddr_family_and_len_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_71fc1fac5cd5e6f9 contract_cbcb0f19447fb804332c(type_861fdf1b8597568f sa);
 
 //@ target seastar::socket_address::socket_address(const seastar::ipv6_addr &, unsigned int) noexcept

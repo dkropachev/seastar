@@ -96,6 +96,7 @@ void contract_091a2fd72012fb38e706(type_2dab588fe1f7eac7& self, type_bc67a0e5974
 //@ ensures ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_0a930ec1f6a9fe57a61d(type_3525bca7f24b1758& self);
 
 //@ target seastar::httpd::internal::chunked_source_impl::chunk_parser::operator()::(lambda at include/seastar/http/internal/content_source.hh:180:67)::operator()(seastar::consumption_result<char>) const
@@ -107,6 +108,7 @@ type_985ccee9f848aaa0 contract_0a930ec1f6a9fe57a61d(type_3525bca7f24b1758& self)
 //@ ensures ragel_chunk_size_and_ext_parsed(self, res, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._size_and_ext_parser != nullptr
 type_68d8140456349ed4 contract_0f498d7900d74430ead7(const type_238f2f6ab91b6b3f& self, type_56021ebae7994816 res);
 
 //@ target seastar::httpd::internal::content_length_source_impl::get()
@@ -145,6 +147,7 @@ void contract_148695e869a2eb4c5dd5(type_3525bca7f24b1758& self, type_bc67a0e5974
 //@ ensures chunked_body_fragment_read(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inp != nullptr
 type_c768435079fda568 contract_16dc582e83d189e5c34d(type_3525bca7f24b1758& self);
 
 //@ target seastar::httpd::internal::close_delimited_source_impl::get()
@@ -156,6 +159,7 @@ type_c768435079fda568 contract_16dc582e83d189e5c34d(type_3525bca7f24b1758& self)
 //@ ensures close_delimited_chunk_read(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._inp.read())
 type_c768435079fda568 contract_3d849d21c22e40445e39(type_67c527e7d55ea824& self);
 
 //@ target seastar::httpd::internal::close_delimited_source_impl::close_delimited_source_impl(seastar::input_stream<char> &)
@@ -174,6 +178,7 @@ void contract_784beb9ae55e4885a340(type_67c527e7d55ea824& self, type_bc67a0e5974
 //@ ensures short_body_rejected_or_remaining_decremented(self, tmp_buf, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._remaining_bytes != nullptr
 type_5520c6cc2c2eeb4b contract_8813a4f43d20922154b6(const type_b737975fb56735dc& self, type_5d82556cecb7d450 tmp_buf);
 
 //@ target seastar::httpd::internal::content_length_source_impl::skip(unsigned long)
@@ -197,6 +202,7 @@ type_c768435079fda568 contract_94fcfd3825080a56acf4(type_2dab588fe1f7eac7& self,
 //@ ensures ragel_chunk_trailer_parsed(self, res, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._end_of_request == true && self._remaining_bytes == 0
 type_68d8140456349ed4 contract_9dc0bec4a71f0d6703b4(const type_3438d844679309ec& self, type_56021ebae7994816 res);
 
 //@ target seastar::httpd::internal::close_delimited_source_impl::close()
@@ -207,6 +213,7 @@ type_68d8140456349ed4 contract_9dc0bec4a71f0d6703b4(const type_3438d844679309ec&
 //@ ensures ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a2f167c97b80c6d04467(type_67c527e7d55ea824& self);
 
 //@ target seastar::httpd::internal::chunked_source_impl::get::(lambda at include/seastar/http/internal/content_source.hh:285:42)::operator()()
@@ -217,6 +224,7 @@ type_985ccee9f848aaa0 contract_a2f167c97b80c6d04467(type_67c527e7d55ea824& self)
 //@ ensures chunk_buffer_extracted(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._chunk.buf())
 type_5d82556cecb7d450 contract_a5ae389e921c16ccfd6f(type_dd70da567e922eae& self);
 
 //@ target seastar::httpd::internal::content_length_source_impl::skip::(lambda at include/seastar/http/internal/content_source.hh:85:43)::operator()() const
@@ -227,6 +235,7 @@ type_5d82556cecb7d450 contract_a5ae389e921c16ccfd6f(type_dd70da567e922eae& self)
 //@ ensures skipped_bytes_accounted(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._remaining_bytes != nullptr
 type_5d82556cecb7d450 contract_b9603b42c647bc07e9d6(const type_c25520ce0edef82f& self);
 
 //@ target seastar::httpd::internal::content_length_source_impl::content_length_source_impl(seastar::input_stream<char> &, unsigned long)
@@ -246,6 +255,7 @@ void contract_b99c1cc75a8cfa990125(type_2dab588fe1f7eac7& self, type_bc67a0e5974
 //@ ensures ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_bc36da85536ff058fda6(type_2dab588fe1f7eac7& self);
 
 //@ target seastar::httpd::internal::chunked_source_impl::chunk_parser::operator()(seastar::temporary_buffer<char>)
@@ -258,6 +268,7 @@ type_985ccee9f848aaa0 contract_bc36da85536ff058fda6(type_2dab588fe1f7eac7& self)
 //@ ensures rfc9112_chunk_parse_step(self, data, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._end_of_request == true && self._remaining_bytes == 0
 type_43a9ca62cdc56dd4 contract_c6cebe070fbff219bd9e(type_169cfbefb0995a9b& self, type_5d82556cecb7d450 data);
 
 //@ target seastar::httpd::internal::chunked_source_impl::chunk_parser::chunk_parser(std::unordered_map<seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>> &, std::unordered_map<seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>> &, unsigned long &)
@@ -292,5 +303,6 @@ type_5d82556cecb7d450 contract_e49e120d6bed924f5016(type_169cfbefb0995a9b& self)
 //@ ensures chunked_source_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._builtin_remaining_bytes == inp
 void contract_f7b1adda99cabb0c4412(type_3525bca7f24b1758& self, type_bc67a0e5974f87f0 inp, type_950589f64a847103 chunk_extensions, type_950589f64a847103 trailing_headers);
 }

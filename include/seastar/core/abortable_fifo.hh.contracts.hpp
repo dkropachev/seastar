@@ -95,6 +95,7 @@ void contract_2f86bab67911688225ff(type_b51cbc1d6c424dc1& self) noexcept;
 //@ ensures abortable_fifo_queue_valid(self) && abortable_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_355d6c821cb294e58c29(const type_b51cbc1d6c424dc1& self) noexcept;
 
 //@ target seastar::internal::abortable_fifo::push_back(const type-parameter-0-0 &)
@@ -107,6 +108,7 @@ bool contract_355d6c821cb294e58c29(const type_b51cbc1d6c424dc1& self) noexcept;
 //@ ensures abortable_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._size == &old(self._size)
 void contract_3de68f2efd18b05cf533(type_b51cbc1d6c424dc1& self, type_1f48c1a6649c43dd payload);
 
 //@ target seastar::internal::abortable_fifo::push_back(type-parameter-0-0 &&)
@@ -120,6 +122,7 @@ void contract_3de68f2efd18b05cf533(type_b51cbc1d6c424dc1& self, type_1f48c1a6649
 //@ throws true
 //@ modifies self
 //@ modifies payload
+//@ ensures &self._size == &old(self._size)
 void contract_40ba883103108630ff62(type_b51cbc1d6c424dc1& self, type_dc1ed78c45d9add3 payload);
 
 //@ target seastar::internal::abortable_fifo::front() noexcept
@@ -133,6 +136,7 @@ void contract_40ba883103108630ff62(type_b51cbc1d6c424dc1& self, type_dc1ed78c45d
 //@ ensures abortable_fifo_queue_valid(self) && abortable_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_4268ab5b809f1745e922(type_b51cbc1d6c424dc1& self) noexcept;
 
 //@ target seastar::internal::abortable_fifo::push_back(type-parameter-0-0 &&, seastar::abort_source &)
@@ -147,6 +151,7 @@ type_f6921085750cc129 contract_4268ab5b809f1745e922(type_b51cbc1d6c424dc1& self)
 //@ modifies self
 //@ modifies payload
 //@ modifies as
+//@ ensures &self._size == &old(self._size)
 void contract_426fbe651a054e49a2eb(type_b51cbc1d6c424dc1& self, type_dc1ed78c45d9add3 payload, type_a0f3a240a5977b35 as);
 
 //@ target seastar::internal::abortable_fifo::empty() const noexcept
@@ -179,6 +184,7 @@ void contract_474e31cb2f947a00a52e(type_b51cbc1d6c424dc1& self, type_368c4426062
 //@ ensures abortable_fifo_queue_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_553b6b85113ff57c8a7f(type_1b7d7e173b34ab7a& self, type_53f372826dc5ac77 arg0) noexcept;
 
 //@ target seastar::internal::abortable_fifo::entry::entry(const type-parameter-0-0 &)
@@ -188,6 +194,7 @@ void contract_553b6b85113ff57c8a7f(type_1b7d7e173b34ab7a& self, type_53f372826dc
 //@ ensures abortable_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == payload_
 void contract_5794e5dcf643a03187fc(type_7e13b5530c87a22f& self, type_1f48c1a6649c43dd payload_);
 
 //@ target seastar::internal::abortable_fifo::make_back_abortable::(lambda at include/seastar/core/abortable_fifo.hh:258:24)::operator()(const std::optional<std::__exception_ptr::exception_ptr> &) const noexcept
@@ -200,6 +207,7 @@ void contract_5794e5dcf643a03187fc(type_7e13b5530c87a22f& self, type_1f48c1a6649
 //@ ensures abortable_fifo_queue_valid(self) && abortable_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_582fcd34a731153d8b83(const type_f12e22182bcea073& self, type_bf664c6bd016d746 ex_opt) noexcept;
 
 //@ target seastar::internal::abortable_fifo::abortable_fifo<T, OnAbort>(seastar::internal::abortable_fifo<T, OnAbort> &&) noexcept
@@ -212,6 +220,7 @@ type_929260ad9b9ea9fe contract_582fcd34a731153d8b83(const type_f12e22182bcea073&
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_5a105ff06b877cd06abf(type_b51cbc1d6c424dc1& self, type_b6a4739359929666 o) noexcept;
 
 //@ target seastar::internal::abortable_fifo::entry::entry(type-parameter-0-0 &&)
@@ -222,6 +231,7 @@ void contract_5a105ff06b877cd06abf(type_b51cbc1d6c424dc1& self, type_b6a47393599
 //@ throws true
 //@ modifies self
 //@ modifies payload_
+//@ ensures self == old(payload_)
 void contract_617f8a8f90a7de6269f8(type_7e13b5530c87a22f& self, type_dc1ed78c45d9add3 payload_);
 
 //@ target seastar::internal::abortable_fifo::front() const noexcept
@@ -236,6 +246,7 @@ void contract_617f8a8f90a7de6269f8(type_7e13b5530c87a22f& self, type_dc1ed78c45d
 //@ ensures abortable_fifo_queue_valid(self) && abortable_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f48c1a6649c43dd contract_66484a33db8a6da39f29(const type_b51cbc1d6c424dc1& self) noexcept;
 
 //@ target seastar::internal::abortable_fifo::pop_front() noexcept
@@ -248,6 +259,7 @@ type_1f48c1a6649c43dd contract_66484a33db8a6da39f29(const type_b51cbc1d6c424dc1&
 //@ ensures abortable_fifo_queue_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._front == &old(self._front)
 void contract_6cc309261af425a83daf(type_b51cbc1d6c424dc1& self) noexcept;
 
 //@ target seastar::internal::abortable_fifo::emplace_back(type-parameter-1-0 &&...)
@@ -261,6 +273,7 @@ void contract_6cc309261af425a83daf(type_b51cbc1d6c424dc1& self) noexcept;
 //@ ensures abortable_fifo_queue_valid(self) && abortable_fifo_lifecycle_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._size == 1
 type_f6921085750cc129 contract_766196c41fa24cf11f25(type_b51cbc1d6c424dc1& self, type_19209b8ac883d2aa args);
 
 //@ target seastar::internal::abortable_fifo::size() const noexcept
@@ -280,6 +293,7 @@ type_1ccd4ff48d738a8a contract_8e5931a2b03c767b2faf(const type_b51cbc1d6c424dc1&
 //@ ensures abortable_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_940dfb09a05e4c33531d(type_7e13b5530c87a22f& self);
 
 //@ target seastar::internal::abortable_fifo::reserve(unsigned long)
@@ -292,6 +306,7 @@ void contract_940dfb09a05e4c33531d(type_7e13b5530c87a22f& self);
 //@ ensures abortable_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._list == &old(self._list)
 void contract_a5e034dc469e51894dbc(type_b51cbc1d6c424dc1& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::internal::abortable_fifo::make_back_abortable(seastar::abort_source &)
@@ -305,6 +320,7 @@ void contract_a5e034dc469e51894dbc(type_b51cbc1d6c424dc1& self, type_1ccd4ff48d7
 //@ throws true
 //@ modifies self
 //@ modifies as
+//@ ensures &self._front == &old(self._front)
 void contract_b2152b93c14ffe987c5e(type_b51cbc1d6c424dc1& self, type_a0f3a240a5977b35 as);
 
 //@ target seastar::internal::abortable_fifo::entry::entry(type-parameter-0-0, seastar::internal::abortable_fifo<T, OnAbort> &, seastar::abort_source &)
@@ -316,6 +332,7 @@ void contract_b2152b93c14ffe987c5e(type_b51cbc1d6c424dc1& self, type_a0f3a240a59
 //@ modifies self
 //@ modifies ef
 //@ modifies as
+//@ ensures &self != nullptr
 void contract_bd89d695a04bb1c05201(type_7e13b5530c87a22f& self, type_e632b7095b0bf32c payload_, type_12904030f0aacec5 ef, type_a0f3a240a5977b35 as);
 
 //@ target seastar::internal::abortable_fifo::entry::entry::(lambda at include/seastar/core/abortable_fifo.hh:80:36)::operator()(const std::optional<std::__exception_ptr::exception_ptr> &) const noexcept
@@ -328,6 +345,7 @@ void contract_bd89d695a04bb1c05201(type_7e13b5530c87a22f& self, type_e632b7095b0
 //@ ensures abortable_fifo_queue_valid(self) && abortable_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c9ada242966a80c83d92(const type_9d47801bc5582f07& self, type_bf664c6bd016d746 ex_opt) noexcept;
 
 //@ target seastar::internal::abortable_fifo::drop_expired_front() noexcept
@@ -338,6 +356,7 @@ type_929260ad9b9ea9fe contract_c9ada242966a80c83d92(const type_9d47801bc5582f07&
 //@ ensures abortable_fifo_queue_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._list == &old(self._list)
 void contract_cf8a254c51803aa09a1d(type_b51cbc1d6c424dc1& self) noexcept;
 
 //@ target seastar::internal::abortable_fifo::operator=(seastar::internal::abortable_fifo<T, OnAbort> &&) noexcept
@@ -350,6 +369,7 @@ void contract_cf8a254c51803aa09a1d(type_b51cbc1d6c424dc1& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &result == &self && self == old(o)
 type_12904030f0aacec5 contract_f54a8a091cc0ab022854(type_b51cbc1d6c424dc1& self, type_b6a4739359929666 o) noexcept;
 
 //@ target seastar::internal::abortable_fifo::expire(seastar::internal::abortable_fifo::entry &, const std::optional<std::__exception_ptr::exception_ptr> &) noexcept
@@ -361,5 +381,6 @@ type_12904030f0aacec5 contract_f54a8a091cc0ab022854(type_b51cbc1d6c424dc1& self,
 //@ throws false
 //@ modifies self
 //@ modifies e
+//@ ensures self._size == old(self._size) - 1
 void contract_fa886a90cc128a8539a4(type_b51cbc1d6c424dc1& self, type_4279a82e717c14f9 e, type_bf664c6bd016d746 ex_opt) noexcept;
 }

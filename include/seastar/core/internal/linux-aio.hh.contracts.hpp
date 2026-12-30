@@ -44,6 +44,7 @@ struct record_61ebc87338d0d89a1b81;
 //@ ensures aio_iocb_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b0c9bc538bc53959 contract_0043eac0291cbee996e4(int fd, type_b30614e938007035 events);
 
 //@ target seastar::internal::set_nowait(seastar::internal::linux_abi::iocb &, bool)
@@ -55,6 +56,7 @@ type_b0c9bc538bc53959 contract_0043eac0291cbee996e4(int fd, type_b30614e93800703
 //@ ensures aio_ring_invariant(iocb)
 //@ throws true
 //@ modifies iocb
+//@ ensures &iocb == &old(iocb)
 void contract_342cd69df2facb56aaf2(type_b2ac9812657275a6 iocb, bool nowait);
 
 //@ target seastar::internal::set_eventfd_notification(seastar::internal::linux_abi::iocb &, int)
@@ -68,6 +70,7 @@ void contract_342cd69df2facb56aaf2(type_b2ac9812657275a6 iocb, bool nowait);
 //@ ensures aio_ring_invariant(iocb)
 //@ throws true
 //@ modifies iocb
+//@ ensures &iocb == &old(iocb)
 void contract_372339014681b2483842(type_b2ac9812657275a6 iocb, int eventfd);
 
 //@ target seastar::internal::set_user_data(seastar::internal::linux_abi::iocb &, void *)
@@ -80,6 +83,7 @@ void contract_372339014681b2483842(type_b2ac9812657275a6 iocb, int eventfd);
 //@ throws true
 //@ modifies iocb
 //@ modifies data
+//@ ensures &iocb == &old(iocb)
 void contract_5069b7c50633f545143c(type_b2ac9812657275a6 iocb, type_bbccd59c2eb9b737 data);
 
 //@ target seastar::internal::get_user_data(const seastar::internal::linux_abi::io_event &) noexcept
@@ -91,6 +95,7 @@ void contract_5069b7c50633f545143c(type_b2ac9812657275a6 iocb, type_bbccd59c2eb9
 //@ ensures aio_iocb_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_5daa53f3551b9063a701(type_2eb60109f5cd7f29 ev) noexcept;
 
 //@ target seastar::internal::make_readv_iocb(int, unsigned long, const iovec *, unsigned long)
@@ -102,6 +107,7 @@ type_20a548915dd456af contract_5daa53f3551b9063a701(type_2eb60109f5cd7f29 ev) no
 //@ ensures aio_iocb_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b0c9bc538bc53959 contract_679a4aa3724b98dcae8f(int fd, type_433ad827b46c52dd offset, type_196ec764fcdb91b0 iov, type_1ccd4ff48d738a8a niov);
 
 //@ target seastar::internal::get_user_data(const seastar::internal::linux_abi::iocb &) noexcept
@@ -113,6 +119,7 @@ type_b0c9bc538bc53959 contract_679a4aa3724b98dcae8f(int fd, type_433ad827b46c52d
 //@ ensures aio_iocb_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_6c68d9a9cf657ae415ed(type_88973e004b132cb1 iocb) noexcept;
 
 //@ target seastar::internal::make_write_iocb(int, unsigned long, const void *, unsigned long)
@@ -124,6 +131,7 @@ type_20a548915dd456af contract_6c68d9a9cf657ae415ed(type_88973e004b132cb1 iocb) 
 //@ ensures aio_iocb_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b0c9bc538bc53959 contract_a955b15969a163c7af98(int fd, type_433ad827b46c52dd offset, type_f7f87915e479fb97 buffer, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::internal::make_read_iocb(int, unsigned long, void *, unsigned long)
@@ -135,6 +143,7 @@ type_b0c9bc538bc53959 contract_a955b15969a163c7af98(int fd, type_433ad827b46c52d
 //@ ensures aio_iocb_consistent(result)
 //@ throws true
 //@ modifies buffer
+//@ ensures &result != nullptr
 type_b0c9bc538bc53959 contract_ae8e6e495f23ba723b79(int fd, type_433ad827b46c52dd offset, type_bbccd59c2eb9b737 buffer, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::internal::get_iocb(const seastar::internal::linux_abi::io_event &)
@@ -146,6 +155,7 @@ type_b0c9bc538bc53959 contract_ae8e6e495f23ba723b79(int fd, type_433ad827b46c52d
 //@ ensures aio_iocb_bound(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8da86e314aea559e contract_aeef1feb707d4a910c29(type_2eb60109f5cd7f29 ev);
 
 //@ target seastar::internal::make_fdsync_iocb(int)
@@ -157,6 +167,7 @@ type_8da86e314aea559e contract_aeef1feb707d4a910c29(type_2eb60109f5cd7f29 ev);
 //@ ensures aio_iocb_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b0c9bc538bc53959 contract_d708b2c2c6d967d6c244(int fd);
 
 //@ target seastar::internal::make_writev_iocb(int, unsigned long, const iovec *, unsigned long)
@@ -168,5 +179,6 @@ type_b0c9bc538bc53959 contract_d708b2c2c6d967d6c244(int fd);
 //@ ensures aio_iocb_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b0c9bc538bc53959 contract_dbdd2c57d8ae5096e887(int fd, type_433ad827b46c52dd offset, type_196ec764fcdb91b0 iov, type_1ccd4ff48d738a8a niov);
 }

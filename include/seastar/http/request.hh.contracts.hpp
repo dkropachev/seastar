@@ -76,6 +76,7 @@ struct record_63787a3541484fe4ec61;
 //@ ensures request_destroyed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0a074328f951a1ac15d8(type_6ffdf1c69fab1900& self);
 
 //@ target seastar::http::request::get_path_param(const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -86,6 +87,7 @@ void contract_0a074328f951a1ac15d8(type_6ffdf1c69fab1900& self);
 //@ ensures decoded_path_param_returned(self, key, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4f168b953a30da5c contract_0b64f3ae340bbcd843c5(const type_6ffdf1c69fab1900& self, type_ab24cb8636b93760 key);
 
 //@ target seastar::http::internal::deprecated_content(seastar::http::request &) noexcept
@@ -116,6 +118,7 @@ void contract_17de503daaac56d13052(type_6ffdf1c69fab1900& self);
 //@ ensures request_query_param_assigned(self, key, values)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_398c24cf37231354 contract_28589a2754ec5bb25c59(type_6ffdf1c69fab1900& self, type_944a8c1d9b091ec2 key, type_f7bd05b652c1244d values);
 
 //@ target seastar::http::request::request(seastar::http::request &&)
@@ -127,6 +130,7 @@ type_398c24cf37231354 contract_28589a2754ec5bb25c59(type_6ffdf1c69fab1900& self,
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_34a5063542601bce0871(type_6ffdf1c69fab1900& self, type_008c3d0d14ed8abe arg0);
 
 //@ target seastar::http::request::get_client_address() const
@@ -149,6 +153,7 @@ type_861fdf1b8597568f contract_381229c6f19d17c7fb00(const type_6ffdf1c69fab1900&
 //@ throws true
 //@ modifies self
 //@ modifies body_writer
+//@ ensures &self == &old(self)
 void contract_3f8abb5a75a96c0d9c50(type_6ffdf1c69fab1900& self, type_ab24cb8636b93760 content_type, type_40a49cc430ede7c9 body_writer);
 
 //@ target seastar::http::request::has_query_param(std::basic_string_view<char>) const
@@ -188,6 +193,7 @@ type_5f87f35a4a3ae1ce contract_546a678b45b1778daba9(const type_6ffdf1c69fab1900&
 //@ ensures request_header_or_empty(self, name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._headers != nullptr
 type_4f168b953a30da5c contract_5711ee3055ace41ff56e(const type_6ffdf1c69fab1900& self, type_ab24cb8636b93760 name);
 
 //@ target fmt::v11::formatter::parse(type-parameter-0-0 &)
@@ -198,6 +204,7 @@ type_4f168b953a30da5c contract_5711ee3055ace41ff56e(const type_6ffdf1c69fab1900&
 //@ ensures fmt_parse_begin_returned(ctx, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (ctx.begin())
 type_929260ad9b9ea9fe contract_5c7c3418c08c34cf9bd4(type_10bcbff28332ac27& self, type_a8d6bf13df1e60d0 ctx);
 
 //@ target seastar::http::request::is_form_post() const
@@ -218,6 +225,7 @@ bool contract_5d7089a36304da50f3d8(const type_6ffdf1c69fab1900& self);
 //@ ensures request_content_type_header_set(self, mime)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_60ec54204d4b68dcaa28(type_6ffdf1c69fab1900& self, type_ab24cb8636b93760 mime);
 
 //@ target seastar::http::request::set_content_type(std::basic_string_view<char>)
@@ -228,6 +236,7 @@ void contract_60ec54204d4b68dcaa28(type_6ffdf1c69fab1900& self, type_ab24cb8636b
 //@ ensures request_content_type_header_set(self, content_type)
 //@ throws true
 //@ modifies self
+//@ ensures &self._headers == &old(self._headers)
 void contract_629a3d1e6d1f774bba2e(type_6ffdf1c69fab1900& self, type_944a8c1d9b091ec2 content_type);
 
 //@ target fmt::v11::formatter::format(const seastar::http::request &, type-parameter-0-0 &) const
@@ -238,6 +247,7 @@ void contract_629a3d1e6d1f774bba2e(type_6ffdf1c69fab1900& self, type_944a8c1d9b0
 //@ ensures http_request_formatted(rq, ctx, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_911cfba67ea125683f97(const type_10bcbff28332ac27& self, type_2752c88e53e43a34 rq, type_ce1f65fed5e4ddd1 ctx);
 
 //@ target seastar::http::request::set_content_type()
@@ -248,6 +258,7 @@ type_929260ad9b9ea9fe contract_911cfba67ea125683f97(const type_10bcbff28332ac27&
 //@ ensures request_content_type_header_set(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_9cf651b2007005cf11ca(type_6ffdf1c69fab1900& self);
 
 //@ target seastar::http::request::set_query_param(std::basic_string_view<char>, std::vector<seastar::basic_sstring<char, unsigned int, 15>>)
@@ -258,6 +269,7 @@ void contract_9cf651b2007005cf11ca(type_6ffdf1c69fab1900& self);
 //@ ensures request_query_param_assigned(self, key, values)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_398c24cf37231354 contract_9f11f16729b278763c6c(type_6ffdf1c69fab1900& self, type_944a8c1d9b091ec2 key, type_8058c07b401f272c values);
 
 //@ target seastar::http::request::get_query_param_array(std::basic_string_view<char>) const
@@ -268,6 +280,7 @@ type_398c24cf37231354 contract_9f11f16729b278763c6c(type_6ffdf1c69fab1900& self,
 //@ ensures query_param_vector_or_empty(self, key, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e2326e1a132035bc contract_a897a23be01eb40b9c8b(const type_6ffdf1c69fab1900& self, type_944a8c1d9b091ec2 key);
 
 //@ target seastar::http::request::is_multi_part() const
@@ -290,6 +303,7 @@ bool contract_a8d29d087259a5c0c520(const type_6ffdf1c69fab1900& self);
 //@ throws true
 //@ modifies self
 //@ modifies out
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a9d4b4336f95162a0f40(type_e05e9506d09cc529& self, type_cb7be0da9468a035 out);
 
 //@ target seastar::http::request::should_keep_alive() const
@@ -310,6 +324,7 @@ bool contract_aa776ee0d62ac6716c7e(const type_6ffdf1c69fab1900& self);
 //@ ensures full_request_url_built(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._url == old(self._url) && &result != nullptr
 type_4f168b953a30da5c contract_ae6cfdf727ee4cfb75d8(const type_6ffdf1c69fab1900& self);
 
 //@ target seastar::http::request::operator=(seastar::http::request &&)
@@ -321,6 +336,7 @@ type_4f168b953a30da5c contract_ae6cfdf727ee4cfb75d8(const type_6ffdf1c69fab1900&
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_398c24cf37231354 contract_aebbe246aa056fdd0150(type_6ffdf1c69fab1900& self, type_008c3d0d14ed8abe arg0);
 
 //@ target seastar::http::request::get_server_address() const
@@ -341,6 +357,7 @@ type_861fdf1b8597568f contract_afb3c29d2d2b22355b8a(const type_6ffdf1c69fab1900&
 //@ ensures returns_protocol_name(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4f168b953a30da5c contract_b0cbc954cc24d4d5acd5(const type_6ffdf1c69fab1900& self);
 
 //@ target seastar::http::request::set_query_param(std::basic_string_view<char>, std::basic_string_view<char>)
@@ -351,6 +368,7 @@ type_4f168b953a30da5c contract_b0cbc954cc24d4d5acd5(const type_6ffdf1c69fab1900&
 //@ ensures request_query_param_assigned(self, key, value)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_398c24cf37231354 contract_b3ef60c2ada4d05c8dbe(type_6ffdf1c69fab1900& self, type_944a8c1d9b091ec2 key, type_944a8c1d9b091ec2 value);
 
 //@ target seastar::http::request::write_body(const seastar::basic_sstring<char, unsigned int, 15> &, unsigned long, type-parameter-0-0 &&)
@@ -373,6 +391,7 @@ void contract_cd85f3ec29d0700171a6(type_6ffdf1c69fab1900& self, type_ab24cb8636b
 //@ ensures request_query_params_replaced(self, params)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_398c24cf37231354 contract_d1dfecab8f6af0bb5672(type_6ffdf1c69fab1900& self, type_9b38e48111248df4 params);
 
 //@ target seastar::http::request::write_body::(lambda at include/seastar/http/request.hh:353:34)::operator()(seastar::output_stream<char> &&)
@@ -385,6 +404,7 @@ type_398c24cf37231354 contract_d1dfecab8f6af0bb5672(type_6ffdf1c69fab1900& self,
 //@ throws true
 //@ modifies self
 //@ modifies out
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_ed2b3b1cac10a3affd0a(type_d8006566a4f5cfd8& self, type_cb7be0da9468a035 out);
 
 //@ target seastar::http::request::get_query_param(std::basic_string_view<char>, std::basic_string_view<char>) const
@@ -395,5 +415,6 @@ type_985ccee9f848aaa0 contract_ed2b3b1cac10a3affd0a(type_d8006566a4f5cfd8& self,
 //@ ensures query_param_last_or_default(self, key, default_value, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._query_params != nullptr
 type_4f168b953a30da5c contract_fe47cd0678c590f077a2(const type_6ffdf1c69fab1900& self, type_944a8c1d9b091ec2 key, type_944a8c1d9b091ec2 default_value);
 }

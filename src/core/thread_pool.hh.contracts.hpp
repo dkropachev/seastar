@@ -39,6 +39,7 @@ struct record_d403b31dd035e678eba1;
 //@ ensures syscall_thread_pool_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._main_thread_idle == &old(self._main_thread_idle)
 void contract_16df07a0e28e6cb06af9(type_d62fb16eacaf6928& self);
 
 //@ target seastar::thread_pool::~thread_pool()
@@ -49,6 +50,7 @@ void contract_16df07a0e28e6cb06af9(type_d62fb16eacaf6928& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1f082fe7bc304e134f70(type_d62fb16eacaf6928& self);
 
 //@ target seastar::thread_pool::count(seastar::internal::thread_pool_submit_reason) const
@@ -63,6 +65,7 @@ void contract_1f082fe7bc304e134f70(type_d62fb16eacaf6928& self);
 //@ ensures syscall_thread_pool_valid(self) && syscall_thread_pool_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_273f840bfda94d3dffac(const type_d62fb16eacaf6928& self, type_96cb8650cb13744c r);
 
 //@ target seastar::internal::submit_metrics::record_reason(seastar::internal::thread_pool_submit_reason)
@@ -76,6 +79,7 @@ type_433ad827b46c52dd contract_273f840bfda94d3dffac(const type_d62fb16eacaf6928&
 //@ ensures syscall_thread_pool_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._counters == &old(self._counters)
 void contract_326d369a3191c1ecde32(type_af46e2d4cec0aa60& self, type_88a68c9c9678aacc reason);
 
 //@ target seastar::thread_pool::submit(seastar::internal::thread_pool_submit_reason, type-parameter-0-1) noexcept
@@ -92,6 +96,7 @@ void contract_326d369a3191c1ecde32(type_af46e2d4cec0aa60& self, type_88a68c9c967
 //@ ensures syscall_thread_pool_valid(self) && syscall_thread_pool_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_a7666b1bde793549 contract_54cd76d5f12bcb88bcc4(type_d62fb16eacaf6928& self, type_96cb8650cb13744c reason, type_ebf8a72359821bd9 func) noexcept;
 
 //@ target seastar::thread_pool::complete()
@@ -106,6 +111,7 @@ type_a7666b1bde793549 contract_54cd76d5f12bcb88bcc4(type_d62fb16eacaf6928& self,
 //@ ensures syscall_thread_pool_valid(self) && syscall_thread_pool_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 unsigned int contract_860bfc8cd81912a2e6e6(type_d62fb16eacaf6928& self);
 
 //@ target seastar::internal::submit_metrics::count_for(seastar::internal::thread_pool_submit_reason) const
@@ -120,6 +126,7 @@ unsigned int contract_860bfc8cd81912a2e6e6(type_d62fb16eacaf6928& self);
 //@ ensures syscall_thread_pool_valid(self) && syscall_thread_pool_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_a243cc6dd3b0e6014fa9(const type_af46e2d4cec0aa60& self, type_88a68c9c9678aacc reason);
 
 //@ target seastar::thread_pool::enter_interrupt_mode()
@@ -133,5 +140,6 @@ type_433ad827b46c52dd contract_a243cc6dd3b0e6014fa9(const type_af46e2d4cec0aa60&
 //@ ensures syscall_thread_pool_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._main_thread_idle == &old(self._main_thread_idle)
 void contract_e5ba1bedcf531430ea76(type_d62fb16eacaf6928& self);
 }

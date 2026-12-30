@@ -48,6 +48,7 @@ type_554dd0f36047a30b contract_0911a9631cba01043c7e(type_570fa1f70c1e8b45& self)
 //@ ensures continuation_rearmed_on_back_future(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_19900664ad2edadbc4e7(type_570fa1f70c1e8b45& self) noexcept;
 
 //@ target seastar::coroutine::parallel_for_each::parallel_for_each<Func>(type-parameter-1-0 &&, type-parameter-1-1 &&) noexcept
@@ -67,6 +68,7 @@ void contract_19900664ad2edadbc4e7(type_570fa1f70c1e8b45& self) noexcept;
 //@ modifies self
 //@ modifies range
 //@ modifies func
+//@ ensures &self != nullptr
 void contract_19939b56e5c4013e55c3(type_570fa1f70c1e8b45& self, type_c2933827f012bbf9 range, type_45804177b17c7213 func) noexcept;
 
 //@ target seastar::coroutine::parallel_for_each::resume_or_set_callback() noexcept
@@ -82,6 +84,7 @@ void contract_19939b56e5c4013e55c3(type_570fa1f70c1e8b45& self, type_c2933827f01
 //@ ensures all_consumed_and_resumed_or_callback_rearmed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._waiting_task == &old(self._waiting_task)
 void contract_22ecf0b245c00eed31e2(type_570fa1f70c1e8b45& self) noexcept;
 
 //@ target seastar::coroutine::parallel_for_each::consume_next() noexcept
@@ -93,6 +96,7 @@ void contract_22ecf0b245c00eed31e2(type_570fa1f70c1e8b45& self) noexcept;
 //@ ensures ready_tail_futures_drained_and_exception_captured(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures (result == true || result == false) && &self._futures != nullptr
 bool contract_2571ff4ee65ac7472a52(type_570fa1f70c1e8b45& self) noexcept;
 
 //@ target seastar::coroutine::parallel_for_each::run_and_dispose() noexcept
@@ -108,6 +112,7 @@ bool contract_2571ff4ee65ac7472a52(type_570fa1f70c1e8b45& self) noexcept;
 //@ ensures failure_recorded_and_next_step_dispatched(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_265948b301e7d802a81c(type_570fa1f70c1e8b45& self) noexcept;
 
 //@ target seastar::coroutine::parallel_for_each::await_suspend(std::coroutine_handle<type-parameter-1-0>, std::source_location) noexcept
@@ -124,6 +129,7 @@ void contract_265948b301e7d802a81c(type_570fa1f70c1e8b45& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies h
+//@ ensures self._when_ready == h
 void contract_456ad1bd98cd7f5ad3cc(type_570fa1f70c1e8b45& self, type_316ad1ecfa884f63 h, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::parallel_for_each::await_resume() const
@@ -137,6 +143,7 @@ void contract_456ad1bd98cd7f5ad3cc(type_570fa1f70c1e8b45& self, type_316ad1ecfa8
 //@ ensures all_invocations_succeeded(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_501080933548559f879a(const type_570fa1f70c1e8b45& self);
 
 //@ target seastar::coroutine::parallel_for_each::await_ready() const noexcept
@@ -168,6 +175,7 @@ bool contract_540916a7b4d6b185a17e(const type_570fa1f70c1e8b45& self) noexcept;
 //@ modifies self
 //@ modifies begin
 //@ modifies func
+//@ ensures self._func == begin
 void contract_c700d611f8071009f705(type_570fa1f70c1e8b45& self, type_b0b0485265ee5e78 begin, type_8ea9bd0d9810e449 end, type_45804177b17c7213 func) noexcept;
 
 //@ target seastar::coroutine::<deduction guide for parallel_for_each>(type-parameter-0-0, type-parameter-0-1, type-parameter-0-2 &&)

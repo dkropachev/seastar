@@ -204,6 +204,7 @@ struct record_74dbd63f8fded0403809;
 //@ throws false
 //@ modifies self
 //@ modifies other
+//@ ensures &result == &self && self == old(other)
 type_7b56a4bbdf9a4721 contract_01f03d5914c1ba6ee148(type_19d78436d3a4dde2& self, type_b25e0beeffd809b6 other) noexcept;
 
 //@ target seastar::memory_output_stream::write_substream(unsigned long)
@@ -215,6 +216,7 @@ type_7b56a4bbdf9a4721 contract_01f03d5914c1ba6ee148(type_19d78436d3a4dde2& self,
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_067320ebdcdbaf42 contract_04013470168d802b66e6(type_084e88991e02a1b2& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_output_stream::size::(lambda at include/seastar/core/simple-stream.hh:334:28)::operator()(type-parameter-1-0 &) const
@@ -226,6 +228,7 @@ type_067320ebdcdbaf42 contract_04013470168d802b66e6(type_084e88991e02a1b2& self,
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures result == (stream.size())
 type_929260ad9b9ea9fe contract_052cf555369abfd2ce79(const type_965966f0b2486e4c& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::fragmented_memory_output_stream::to_input_stream() const
@@ -237,6 +240,7 @@ type_929260ad9b9ea9fe contract_052cf555369abfd2ce79(const type_965966f0b2486e4c&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._it == old(self._it) && &result != nullptr
 type_1dde388d96624271 contract_07cd50efc8c83548f0f7(const type_08d0d035580e7d88& self);
 
 //@ target seastar::fragmented_memory_input_stream::first_fragment_data() const
@@ -248,6 +252,7 @@ type_1dde388d96624271 contract_07cd50efc8c83548f0f7(const type_08d0d035580e7d88&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._current.begin())
 type_387c7058f6e8c669 contract_08014f344b7b34a9fd4b(const type_dd4228c4ee72809a& self);
 
 //@ target seastar::fragmented_memory_output_stream::size() const
@@ -269,6 +274,7 @@ type_1ccd4ff48d738a8a contract_09fc3f800cc97cd1f503(const type_08d0d035580e7d88&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0a186568cb9a642c64f2(const type_5c4de7a9be3e35d4& self, type_929260ad9b9ea9fe bv);
 
 //@ target seastar::fragmented_memory_output_stream::for_each_fragment_slowpath(unsigned long, type-parameter-1-0 &&)
@@ -282,6 +288,7 @@ type_929260ad9b9ea9fe contract_0a186568cb9a642c64f2(const type_5c4de7a9be3e35d4&
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self._it == old(self._it) + 1
 void contract_0aa178a0a48c302769b8(type_08d0d035580e7d88& self, type_1ccd4ff48d738a8a size, type_f95baf9dcabb1d90 func);
 
 //@ target seastar::memory_input_stream::read_substream::(lambda at include/seastar/core/simple-stream.hh:594:28)::operator()(type-parameter-1-0 &) const
@@ -293,6 +300,7 @@ void contract_0aa178a0a48c302769b8(type_08d0d035580e7d88& self, type_1ccd4ff48d7
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_ed9cfca1c7efdee7 contract_0dcd386ddfae2d371b8c(const type_e52b01d2d935b1e6& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::simple_memory_input_stream::read_substream(unsigned long)
@@ -303,6 +311,7 @@ type_ed9cfca1c7efdee7 contract_0dcd386ddfae2d371b8c(const type_e52b01d2d935b1e6&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._size != nullptr
 type_a7a39b72f29718e6 contract_0e22c85f620cc3a6e7a5(type_800ccc0dfdaff6db& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_input_stream::memory_input_stream<Iterator>(const seastar::memory_input_stream<Iterator> &) noexcept
@@ -314,6 +323,7 @@ type_a7a39b72f29718e6 contract_0e22c85f620cc3a6e7a5(type_800ccc0dfdaff6db& self,
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == other
 void contract_0e8c9627d94e286b0c47(type_19d78436d3a4dde2& self, type_73c0f8e73c1b5c17 other) noexcept;
 
 //@ target seastar::simple_memory_input_stream::simple_memory_input_stream(const char *, unsigned long)
@@ -333,6 +343,7 @@ void contract_100a3660f4004be6f0e3(type_800ccc0dfdaff6db& self, type_387c7058f6e
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1256701c25baa7e029a0(type_19d78436d3a4dde2& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_output_stream::to_input_stream() const
@@ -344,6 +355,7 @@ void contract_1256701c25baa7e029a0(type_19d78436d3a4dde2& self, type_1ccd4ff48d7
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_ed9cfca1c7efdee7 contract_129274d27b46b2f38d72(const type_084e88991e02a1b2& self);
 
 //@ target seastar::memory_input_stream::size::(lambda at include/seastar/core/simple-stream.hh:616:28)::operator()(type-parameter-1-0 &) const
@@ -355,6 +367,7 @@ type_ed9cfca1c7efdee7 contract_129274d27b46b2f38d72(const type_084e88991e02a1b2&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures result == (stream.size())
 type_929260ad9b9ea9fe contract_15755efb77864e94a224(const type_62d3d779e2c90143& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::memory_input_stream::skip::(lambda at include/seastar/core/simple-stream.hh:587:21)::operator()(type-parameter-1-0 &) const
@@ -366,6 +379,7 @@ type_929260ad9b9ea9fe contract_15755efb77864e94a224(const type_62d3d779e2c90143&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1a0ca934a98c7ba7b28d(const type_1d825da7e4cb88e5& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::memory_output_stream::memory_output_stream<type-parameter-0-0>()
@@ -387,6 +401,7 @@ void contract_1c2686f92119b42caae6(type_084e88991e02a1b2& self);
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._p == old(self._p) && &result != nullptr
 type_641fa0e7970c377b contract_1d16b233efcd4087b7e4(const type_00a253eef48989ac& self);
 
 //@ target seastar::memory_output_stream::memory_output_stream<type-parameter-0-0>(seastar::memory_output_stream<type-parameter-0-0> &&) noexcept
@@ -399,6 +414,7 @@ type_641fa0e7970c377b contract_1d16b233efcd4087b7e4(const type_00a253eef48989ac&
 //@ throws false
 //@ modifies self
 //@ modifies other
+//@ ensures self == old(other)
 void contract_23ae0f664a3a708db880(type_084e88991e02a1b2& self, type_342ba697856e9e1d other) noexcept;
 
 //@ target seastar::with_serialized_stream(type-parameter-1-0 &, type-parameter-1-1 &&)
@@ -411,6 +427,7 @@ void contract_23ae0f664a3a708db880(type_084e88991e02a1b2& self, type_342ba697856
 //@ throws true
 //@ modifies stream
 //@ modifies visitor
+//@ ensures &result != nullptr
 type_a91851aa8f0c9321 contract_24c72d1c26c4954b3b73(type_a79ebbe57f594b0a stream, type_285baec847f3ea01 visitor);
 
 //@ target seastar::fragmented_memory_output_stream::fill::(lambda at include/seastar/core/simple-stream.hh:192:33)::operator()(seastar::simple_memory_output_stream) const
@@ -422,6 +439,7 @@ type_a91851aa8f0c9321 contract_24c72d1c26c4954b3b73(type_a79ebbe57f594b0a stream
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2daf59e1846de66a14dc(const type_5330d8c29c9e5ce1& self, type_a7a39b72f29718e6 fragment);
 
 //@ target seastar::memory_output_stream::~memory_output_stream<type-parameter-0-0>()
@@ -433,6 +451,7 @@ type_929260ad9b9ea9fe contract_2daf59e1846de66a14dc(const type_5330d8c29c9e5ce1&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._is_simple == &old(self._is_simple)
 void contract_2f01bfdfb1e3deb89721(type_084e88991e02a1b2& self);
 
 //@ target seastar::memory_input_stream::memory_input_stream<Iterator>(seastar::fragmented_memory_input_stream<type-parameter-0-0>)
@@ -488,6 +507,7 @@ void contract_3d863ce36258c0e3bc5f(type_dd4228c4ee72809a& self, type_b0b0485265e
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_3df61be9e1594d687778(const type_27e73fee168ea286& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::simple_memory_input_stream::begin() const
@@ -509,6 +529,7 @@ type_387c7058f6e8c669 contract_3ee81070558e0e442c53(const type_800ccc0dfdaff6db&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_067320ebdcdbaf42 contract_3fc174ae7d4ae2e5e433(const type_ef259d4e96222180& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::fragmented_memory_input_stream::copy_to(type-parameter-1-0 &)
@@ -520,6 +541,7 @@ type_067320ebdcdbaf42 contract_3fc174ae7d4ae2e5e433(const type_ef259d4e96222180&
 //@ throws true
 //@ modifies self
 //@ modifies out
+//@ ensures &self._size == &old(self._size)
 void contract_4a409d794c2abc9cfab4(type_dd4228c4ee72809a& self, type_7209af6c6178f944 out);
 
 //@ target seastar::memory_input_stream::operator=(const seastar::memory_input_stream<Iterator> &) noexcept
@@ -531,6 +553,7 @@ void contract_4a409d794c2abc9cfab4(type_dd4228c4ee72809a& self, type_7209af6c617
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == other
 type_7b56a4bbdf9a4721 contract_4dabffe41abb8fcc3e59(type_19d78436d3a4dde2& self, type_73c0f8e73c1b5c17 other) noexcept;
 
 //@ target seastar::simple_memory_input_stream::skip(unsigned long)
@@ -540,6 +563,7 @@ type_7b56a4bbdf9a4721 contract_4dabffe41abb8fcc3e59(type_19d78436d3a4dde2& self,
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._size == old(self._size) - (size)
 void contract_4f0d47726a50c3f27e54(type_800ccc0dfdaff6db& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_input_stream::memory_input_stream<Iterator>(seastar::memory_input_stream<Iterator> &&) noexcept
@@ -552,6 +576,7 @@ void contract_4f0d47726a50c3f27e54(type_800ccc0dfdaff6db& self, type_1ccd4ff48d7
 //@ throws false
 //@ modifies self
 //@ modifies other
+//@ ensures self == old(other)
 void contract_4f15599464e017c76eef(type_19d78436d3a4dde2& self, type_b25e0beeffd809b6 other) noexcept;
 
 //@ target seastar::memory_input_stream::with_stream(type-parameter-1-0 &&) const
@@ -565,6 +590,7 @@ void contract_4f15599464e017c76eef(type_19d78436d3a4dde2& self, type_b25e0beeffd
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies visitor
+//@ ensures self._is_simple == old(self._is_simple) && &result != nullptr
 type_a91851aa8f0c9321 contract_4f311edcc6688230773f(const type_19d78436d3a4dde2& self, type_285baec847f3ea01 visitor);
 
 //@ target seastar::memory_output_stream::write::(lambda at include/seastar/core/simple-stream.hh:320:21)::operator()(type-parameter-1-0 &) const
@@ -576,6 +602,7 @@ type_a91851aa8f0c9321 contract_4f311edcc6688230773f(const type_19d78436d3a4dde2&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_52f65bb43cf38f7e16f3(const type_77d4b0be77839b40& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::memory_input_stream::memory_input_stream<Iterator>(seastar::simple_memory_input_stream)
@@ -599,6 +626,7 @@ void contract_53db1aab95b32c0a559d(type_19d78436d3a4dde2& self, type_a7a39b72f29
 //@ throws false
 //@ modifies self
 //@ modifies other
+//@ ensures &result == &self && self == old(other)
 type_3d812f4e962f20d8 contract_543c0454edaa96f51aa8(type_084e88991e02a1b2& self, type_342ba697856e9e1d other) noexcept;
 
 //@ target seastar::memory_input_stream::~memory_input_stream<Iterator>()
@@ -610,6 +638,7 @@ type_3d812f4e962f20d8 contract_543c0454edaa96f51aa8(type_084e88991e02a1b2& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._is_simple == &old(self._is_simple)
 void contract_5bde3d85b2f013a2f307(type_19d78436d3a4dde2& self);
 
 //@ target seastar::simple_memory_output_stream::write_substream(unsigned long)
@@ -620,6 +649,7 @@ void contract_5bde3d85b2f013a2f307(type_19d78436d3a4dde2& self);
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._size != nullptr
 type_7276af15db7243d8 contract_5c9f85b37f387ee88363(type_00a253eef48989ac& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_output_stream::write(const char *, unsigned long)
@@ -629,6 +659,7 @@ type_7276af15db7243d8 contract_5c9f85b37f387ee88363(type_00a253eef48989ac& self,
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._size == &old(self._size)
 void contract_603206c21bad37576c11(type_00a253eef48989ac& self, type_387c7058f6e8c669 p, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_input_stream::read_substream(unsigned long)
@@ -640,6 +671,7 @@ void contract_603206c21bad37576c11(type_00a253eef48989ac& self, type_387c7058f6e
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_ed9cfca1c7efdee7 contract_6494657db9e96630b877(type_19d78436d3a4dde2& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_output_stream::fill(char, unsigned long)
@@ -649,6 +681,7 @@ type_ed9cfca1c7efdee7 contract_6494657db9e96630b877(type_19d78436d3a4dde2& self,
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._size == &old(self._size)
 void contract_67b6c52ccf12af7980fa(type_00a253eef48989ac& self, char c, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_input_stream::simple_memory_input_stream()
@@ -670,6 +703,7 @@ void contract_6b10fe21502f9b77c80a(type_800ccc0dfdaff6db& self);
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7042a1f13350d02c51e9(const type_9cf24b18eff2dc57& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::fragmented_memory_output_stream::fill(char, unsigned long)
@@ -680,6 +714,7 @@ type_929260ad9b9ea9fe contract_7042a1f13350d02c51e9(const type_9cf24b18eff2dc57&
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_722a7472534eda3245af(type_08d0d035580e7d88& self, char c, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_output_stream::size() const
@@ -701,6 +736,7 @@ type_1ccd4ff48d738a8a contract_72be2da98ef0098b03aa(const type_00a253eef48989ac&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._it)
 type_b0b0485265ee5e78 contract_73128d625c16eb2f3f7e(const type_dd4228c4ee72809a& self);
 
 //@ target seastar::fragmented_memory_output_stream::write(const char *, unsigned long)
@@ -711,6 +747,7 @@ type_b0b0485265ee5e78 contract_73128d625c16eb2f3f7e(const type_dd4228c4ee72809a&
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_735fd5c09d3cea574de2(type_08d0d035580e7d88& self, type_387c7058f6e8c669 p, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::fragmented_memory_input_stream::for_each_fragment_slowpath(unsigned long, type-parameter-1-0 &&)
@@ -724,6 +761,7 @@ void contract_735fd5c09d3cea574de2(type_08d0d035580e7d88& self, type_387c7058f6e
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self._it == old(self._it) + 1
 void contract_74bc72fb7f8c8b809626(type_dd4228c4ee72809a& self, type_1ccd4ff48d738a8a size, type_d195815f41e9791b func);
 
 //@ target seastar::with_serialized_stream(type-parameter-0-0 &, type-parameter-0-1 &&)
@@ -736,6 +774,7 @@ void contract_74bc72fb7f8c8b809626(type_dd4228c4ee72809a& self, type_1ccd4ff48d7
 //@ throws true
 //@ modifies stream
 //@ modifies visitor
+//@ ensures &result != nullptr
 type_a91851aa8f0c9321 contract_785ba797f0d298c115d8(type_a79ebbe57f594b0a stream, type_285baec847f3ea01 visitor);
 
 //@ target seastar::fragmented_memory_input_stream::for_each_fragment(unsigned long, type-parameter-1-0 &&)
@@ -749,6 +788,7 @@ type_a91851aa8f0c9321 contract_785ba797f0d298c115d8(type_a79ebbe57f594b0a stream
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures &self._size == &old(self._size)
 void contract_789e9938701e422fe8d8(type_dd4228c4ee72809a& self, type_1ccd4ff48d738a8a size, type_4201cba68c0c3f34 func);
 
 //@ target seastar::with_serialized_stream(type-parameter-0-0 &, type-parameter-0-1 &&)
@@ -761,6 +801,7 @@ void contract_789e9938701e422fe8d8(type_dd4228c4ee72809a& self, type_1ccd4ff48d7
 //@ throws true
 //@ modifies stream
 //@ modifies visitor
+//@ ensures &result != nullptr
 type_a91851aa8f0c9321 contract_7bb75a536dcea06a7f89(type_a79ebbe57f594b0a stream, type_285baec847f3ea01 visitor);
 
 //@ target seastar::fragmented_memory_input_stream::copy_to::(lambda at include/seastar/core/simple-stream.hh:463:34)::operator()(type-parameter-2-0) const
@@ -772,6 +813,7 @@ type_a91851aa8f0c9321 contract_7bb75a536dcea06a7f89(type_a79ebbe57f594b0a stream
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7cd226fb0bf02b9b805d(const type_6c3de62c5e60e94a& self, type_929260ad9b9ea9fe bv);
 
 //@ target seastar::fragmented_memory_input_stream::skip::(lambda at include/seastar/core/simple-stream.hh:443:33)::operator()(type-parameter-1-0) const
@@ -784,6 +826,7 @@ type_929260ad9b9ea9fe contract_7cd226fb0bf02b9b805d(const type_6c3de62c5e60e94a&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_82f1876ab1c2a8ce35ae(const type_186d1c2c2f5169b9& self, type_929260ad9b9ea9fe arg0);
 
 //@ target seastar::fragmented_memory_input_stream::skip(unsigned long)
@@ -794,6 +837,7 @@ type_929260ad9b9ea9fe contract_82f1876ab1c2a8ce35ae(const type_186d1c2c2f5169b9&
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8407f13f1a6e8738dcaf(type_dd4228c4ee72809a& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_input_stream::copy_to(type-parameter-0-0 &) const
@@ -803,6 +847,7 @@ void contract_8407f13f1a6e8738dcaf(type_dd4228c4ee72809a& self, type_1ccd4ff48d7
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies out
+//@ ensures self == old(self)
 void contract_8a72ed988562779b4001(const type_800ccc0dfdaff6db& self, type_7209af6c6178f944 out);
 
 //@ target seastar::memory_output_stream::to_input_stream::(lambda at include/seastar/core/simple-stream.hh:641:9)::operator()(const seastar::fragmented_memory_output_stream<type-parameter-0-0> &) const
@@ -814,6 +859,7 @@ void contract_8a72ed988562779b4001(const type_800ccc0dfdaff6db& self, type_7209a
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (ostream.to_input_stream())
 type_ed9cfca1c7efdee7 contract_9141b8dd4b15b08ade37(const type_f7679b4284d1c913& self, type_1c397b3efca619de ostream);
 
 //@ target seastar::fragmented_memory_output_stream::skip::(lambda at include/seastar/core/simple-stream.hh:168:33)::operator()(type-parameter-1-0) const
@@ -826,6 +872,7 @@ type_ed9cfca1c7efdee7 contract_9141b8dd4b15b08ade37(const type_f7679b4284d1c913&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_925500c8509d96fc6027(const type_13bfe5a6856fc133& self, type_929260ad9b9ea9fe arg0);
 
 //@ target seastar::fragmented_memory_input_stream::read(char *, unsigned long)
@@ -837,6 +884,7 @@ type_929260ad9b9ea9fe contract_925500c8509d96fc6027(const type_13bfe5a6856fc133&
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures &self == &old(self)
 void contract_93f51007d15e7046e5c0(type_dd4228c4ee72809a& self, type_95b6dac1fe486b61 p, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_output_stream::operator=(const seastar::memory_output_stream<type-parameter-0-0> &) noexcept
@@ -848,6 +896,7 @@ void contract_93f51007d15e7046e5c0(type_dd4228c4ee72809a& self, type_95b6dac1fe4
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == other
 type_3d812f4e962f20d8 contract_967204459c6de55527f4(type_084e88991e02a1b2& self, type_edeabb63f7184573 other) noexcept;
 
 //@ target seastar::simple_memory_input_stream::read(char *, unsigned long)
@@ -858,6 +907,7 @@ type_3d812f4e962f20d8 contract_967204459c6de55527f4(type_084e88991e02a1b2& self,
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures &self._size == &old(self._size)
 void contract_99ef484d5f8c7c5c8c49(type_800ccc0dfdaff6db& self, type_95b6dac1fe486b61 p, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_input_stream::with_stream(type-parameter-1-0 &&)
@@ -872,6 +922,7 @@ void contract_99ef484d5f8c7c5c8c49(type_800ccc0dfdaff6db& self, type_95b6dac1fe4
 //@ throws true
 //@ modifies self
 //@ modifies visitor
+//@ ensures &result != nullptr && &self._is_simple != nullptr
 type_a91851aa8f0c9321 contract_9f062a187141d49cd05e(type_19d78436d3a4dde2& self, type_285baec847f3ea01 visitor);
 
 //@ target seastar::memory_input_stream::copy_to(type-parameter-1-0 &)
@@ -883,6 +934,7 @@ type_a91851aa8f0c9321 contract_9f062a187141d49cd05e(type_19d78436d3a4dde2& self,
 //@ throws true
 //@ modifies self
 //@ modifies out
+//@ ensures &self == &old(self)
 void contract_a1426c74253b8278a98f(type_19d78436d3a4dde2& self, type_7209af6c6178f944 out);
 
 //@ target seastar::fragmented_memory_input_stream::read::(lambda at include/seastar/core/simple-stream.hh:456:33)::operator()(type-parameter-1-0) const
@@ -894,6 +946,7 @@ void contract_a1426c74253b8278a98f(type_19d78436d3a4dde2& self, type_7209af6c617
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a2920b0dc86ffc6d5b2a(const type_88bc12ab00d1e983& self, type_929260ad9b9ea9fe bv);
 
 //@ target seastar::fragmented_memory_input_stream::read_substream(unsigned long)
@@ -905,6 +958,7 @@ type_929260ad9b9ea9fe contract_a2920b0dc86ffc6d5b2a(const type_88bc12ab00d1e983&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._size != nullptr
 type_53774a602191430f contract_a4fa7d58013674762bc0(type_dd4228c4ee72809a& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_output_stream::skip(unsigned long)
@@ -915,6 +969,7 @@ type_53774a602191430f contract_a4fa7d58013674762bc0(type_dd4228c4ee72809a& self,
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_ac4df800792432f05a63(type_084e88991e02a1b2& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_output_stream::simple_memory_output_stream()
@@ -924,6 +979,7 @@ void contract_ac4df800792432f05a63(type_084e88991e02a1b2& self, type_1ccd4ff48d7
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_ae34c051e2625c206910(type_00a253eef48989ac& self);
 
 //@ target seastar::fragmented_memory_output_stream::write_substream(unsigned long)
@@ -935,6 +991,7 @@ void contract_ae34c051e2625c206910(type_00a253eef48989ac& self);
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._size != nullptr
 type_067320ebdcdbaf42 contract_ae4ab6aad0dc9fde2a0b(type_08d0d035580e7d88& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_output_stream::skip(unsigned long)
@@ -944,6 +1001,7 @@ type_067320ebdcdbaf42 contract_ae4ab6aad0dc9fde2a0b(type_08d0d035580e7d88& self,
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._size == old(self._size) - (size)
 void contract_af4c4743eec43b9e7e47(type_00a253eef48989ac& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_output_stream::with_stream(type-parameter-1-0 &&) const
@@ -957,6 +1015,7 @@ void contract_af4c4743eec43b9e7e47(type_00a253eef48989ac& self, type_1ccd4ff48d7
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies visitor
+//@ ensures self._is_simple == old(self._is_simple) && &result != nullptr
 type_a91851aa8f0c9321 contract_b19843bede5df910628d(const type_084e88991e02a1b2& self, type_285baec847f3ea01 visitor);
 
 //@ target seastar::memory_output_stream::size() const
@@ -968,6 +1027,7 @@ type_a91851aa8f0c9321 contract_b19843bede5df910628d(const type_084e88991e02a1b2&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_b60ade14bc1cae61a2e2(const type_084e88991e02a1b2& self);
 
 //@ target seastar::memory_output_stream::skip::(lambda at include/seastar/core/simple-stream.hh:306:21)::operator()(type-parameter-1-0 &) const
@@ -979,6 +1039,7 @@ type_1ccd4ff48d738a8a contract_b60ade14bc1cae61a2e2(const type_084e88991e02a1b2&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b6162c93641abd58a508(const type_f993cca6f9eb5930& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::memory_output_stream::write(const char *, unsigned long)
@@ -989,6 +1050,7 @@ type_929260ad9b9ea9fe contract_b6162c93641abd58a508(const type_f993cca6f9eb5930&
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b7728de84ecf95884adb(type_084e88991e02a1b2& self, type_387c7058f6e8c669 p, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::fragmented_memory_output_stream::fragmented_memory_output_stream<Iterator>()
@@ -999,6 +1061,7 @@ void contract_b7728de84ecf95884adb(type_084e88991e02a1b2& self, type_387c7058f6e
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b7a3e1eaeefb6f117c14(type_08d0d035580e7d88& self);
 
 //@ target seastar::fragmented_memory_output_stream::fragmented_memory_output_stream<Iterator>(type-parameter-0-0, seastar::simple_memory_output_stream, unsigned long)
@@ -1020,6 +1083,7 @@ void contract_babc92487be91d41384e(type_08d0d035580e7d88& self, type_b0b0485265e
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_bf355b58b8add5f376de(type_08d0d035580e7d88& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_output_stream::memory_output_stream<type-parameter-0-0>(seastar::fragmented_memory_output_stream<type-parameter-0-0>)
@@ -1052,6 +1116,7 @@ void contract_c436f75fa1f9635d4fcd(type_7e49b699dfba2e89& self, type_387c7058f6e
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == other
 void contract_c5435819708c7d042626(type_084e88991e02a1b2& self, type_edeabb63f7184573 other) noexcept;
 
 //@ target seastar::memory_input_stream::size() const
@@ -1063,6 +1128,7 @@ void contract_c5435819708c7d042626(type_084e88991e02a1b2& self, type_edeabb63f71
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_c75636475d718a262b94(const type_19d78436d3a4dde2& self);
 
 //@ target seastar::memory_input_stream::read::(lambda at include/seastar/core/simple-stream.hh:601:21)::operator()(type-parameter-1-0 &) const
@@ -1074,6 +1140,7 @@ type_1ccd4ff48d738a8a contract_c75636475d718a262b94(const type_19d78436d3a4dde2&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies stream
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ccb65309b4338ed1f8d6(const type_53f24ab703466925& self, type_a4c6b434b99d02a7 stream);
 
 //@ target seastar::memory_output_stream::to_input_stream::(lambda at include/seastar/core/simple-stream.hh:638:9)::operator()(const seastar::simple_memory_output_stream &) const
@@ -1085,6 +1152,7 @@ type_929260ad9b9ea9fe contract_ccb65309b4338ed1f8d6(const type_53f24ab703466925&
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (ostream.to_input_stream())
 type_ed9cfca1c7efdee7 contract_d6bf33b0651c20014130(const type_a69ab382689b813e& self, type_a5075f8eca8f2c78 ostream);
 
 //@ target seastar::simple_memory_input_stream::size() const
@@ -1116,6 +1184,7 @@ type_1ccd4ff48d738a8a contract_db1befe9be6576b570b2(const type_7e49b699dfba2e89&
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures &self == &old(self)
 void contract_e5a134001c0f053f5230(type_19d78436d3a4dde2& self, type_95b6dac1fe486b61 p, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::simple_memory_output_stream::begin()
@@ -1149,6 +1218,7 @@ type_1ccd4ff48d738a8a contract_e86fb75d62c6da0c983b(const type_dd4228c4ee72809a&
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures &self._size == &old(self._size)
 void contract_e91972def1dd9fa2dac4(type_08d0d035580e7d88& self, type_1ccd4ff48d738a8a size, type_4201cba68c0c3f34 func);
 
 //@ target seastar::fragmented_memory_input_stream::first_fragment_size() const
@@ -1160,6 +1230,7 @@ void contract_e91972def1dd9fa2dac4(type_08d0d035580e7d88& self, type_1ccd4ff48d7
 //@ ensures simple_stream_cursor_bounded(self) && simple_stream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._current.size())
 type_1ccd4ff48d738a8a contract_edf7f3e6f3d613aa8199(const type_dd4228c4ee72809a& self);
 
 //@ target seastar::memory_output_stream::with_stream(type-parameter-1-0 &&)
@@ -1174,6 +1245,7 @@ type_1ccd4ff48d738a8a contract_edf7f3e6f3d613aa8199(const type_dd4228c4ee72809a&
 //@ throws true
 //@ modifies self
 //@ modifies visitor
+//@ ensures &result != nullptr && &self._is_simple != nullptr
 type_a91851aa8f0c9321 contract_f6386d0adbc25c40cee1(type_084e88991e02a1b2& self, type_285baec847f3ea01 visitor);
 
 //@ target seastar::fragmented_memory_output_stream::fragmented_memory_output_stream<Iterator>(type-parameter-0-0, unsigned long)
@@ -1195,6 +1267,7 @@ void contract_f6f291419b7c636e5260(type_08d0d035580e7d88& self, type_b0b0485265e
 //@ ensures simple_stream_cursor_bounded(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_f8a29ff14f68334c15bd(type_084e88991e02a1b2& self, char c, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::memory_output_stream::memory_output_stream<type-parameter-0-0>(seastar::simple_memory_output_stream)

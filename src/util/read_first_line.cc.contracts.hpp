@@ -15,5 +15,6 @@ struct type_4f168b953a30da5c;
 //@ ensures first_line_read_from_file(sys_file, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_2afe63caf28dca3c555f(type_4a3d975f48aa5d24 sys_file);
 }

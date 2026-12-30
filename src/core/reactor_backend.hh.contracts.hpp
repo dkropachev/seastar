@@ -167,6 +167,7 @@ void contract_0e035b043f95bfaa7638(type_7da642d9eaa01a8a& self, type_b1bcf07f360
 //@ ensures backend_io_ring_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == name
 void contract_0ff5cb73589302aa0b7c(type_bdbe534927145fa0& self, type_71fc1fac5cd5e6f9 name);
 
 //@ target seastar::reactor_backend::read_some(seastar::pollable_fd_state &, seastar::internal::buffer_allocator *)
@@ -243,6 +244,7 @@ type_73c1c9376cfe3ae6 contract_27c7d429308fdb1923c7(type_bce5463dbe7a26ef& self)
 //@ ensures aio_thread_pool_ref(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._storage_context.aio_thread_pool())
 type_73c1c9376cfe3ae6 contract_2db8dfb9da11244fd529(type_c141f34497b5dd6c& self) noexcept;
 
 //@ target seastar::reactor_backend::accept(seastar::pollable_fd_state &)
@@ -313,6 +315,7 @@ type_85e298c11cea490f contract_457bde8b1025c3135cc4(type_bce5463dbe7a26ef& self,
 //@ ensures backend_io_ring_closed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4889812bbca5162cd34e(type_7da642d9eaa01a8a& self);
 
 //@ target seastar::reactor_backend::wait_and_process_events(const __sigset_t *)
@@ -336,6 +339,7 @@ void contract_4a50851a1b5e24e4b693(type_bce5463dbe7a26ef& self, type_2435e48d667
 //@ ensures aio_thread_pool_ref(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._storage_context.aio_thread_pool())
 type_73c1c9376cfe3ae6 contract_4c2fefc5001cffbc9c9f(type_f3ab21023c883a82& self) noexcept;
 
 //@ target seastar::reactor_backend::start_handling_signal()
@@ -406,6 +410,7 @@ void contract_6ac529bfc2e6bb3ac418(type_bce5463dbe7a26ef& self, type_705a4c6dc97
 //@ ensures backend_io_ring_closed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_70cc5a7879042600f130(type_bce5463dbe7a26ef& self) noexcept;
 
 //@ target seastar::reactor_backend::signal_received(int, siginfo_t *, void *)
@@ -472,6 +477,7 @@ bool contract_8657159bc4c18c5052de(type_bce5463dbe7a26ef& self);
 //@ ensures backend_completion_bound(result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_88df26bbbdd554b2de19(type_62ef9f4c47e26107 os, type_fdd24b9ed4c520e5 rbs);
 
 //@ target seastar::reactor_backend::read(seastar::pollable_fd_state &, void *, unsigned long)
@@ -615,6 +621,7 @@ void contract_cedfa704595ee12b2dba(type_bce5463dbe7a26ef& self);
 //@ ensures aio_thread_pool_ref(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._aio_thread_pool.get())
 type_73c1c9376cfe3ae6 contract_d007a4d3e322df65886d(type_a6a687016202432f& self) noexcept;
 
 //@ target seastar::reactor_backend::readable_or_writeable(seastar::pollable_fd_state &)

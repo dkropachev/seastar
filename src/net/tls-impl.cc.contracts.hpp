@@ -428,6 +428,7 @@ struct record_77b4996edc11cc75bd9b;
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_009dae1af18e887e80d5(type_7090d8b4d7118dc3& self, type_040d068a90c2ed73 arg0) noexcept;
 
 //@ target seastar::tls::format_as(seastar::tls::subject_alt_name_type)
@@ -438,6 +439,7 @@ void contract_009dae1af18e887e80d5(type_7090d8b4d7118dc3& self, type_040d068a90c
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_944a8c1d9b091ec2 contract_026f4be48726cd2b8b91(type_72907c2705f14bc7 type);
 
 //@ target seastar::tls::certificate_credentials::set_x509_key(const std::basic_string_view<char> &, const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -449,6 +451,7 @@ type_944a8c1d9b091ec2 contract_026f4be48726cd2b8b91(type_72907c2705f14bc7 type);
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_03dd09b34427ad951301(type_68a5b401db2401e4& self, type_5fbf8d2ec570bdf5 cert, type_5fbf8d2ec570bdf5 key, type_729757cd22cb5083 fmt);
 
 //@ target seastar::read_fully::(lambda at src/net/tls-impl.cc:43:53)::operator()::(lambda at src/net/tls-impl.cc:44:38)::operator()::(lambda at src/net/tls-impl.cc:52:24)::operator()() const
@@ -462,6 +465,7 @@ void contract_03dd09b34427ad951301(type_68a5b401db2401e4& self, type_5fbf8d2ec57
 //@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_04f173fa94c342645e73(const type_9f9a7660a24e9a99& self);
 
 //@ target seastar::tls::socket(seastar::shared_ptr<seastar::tls::certificate_credentials>, seastar::tls::tls_options)
@@ -472,6 +476,7 @@ type_985ccee9f848aaa0 contract_04f173fa94c342645e73(const type_9f9a7660a24e9a99&
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_47dd56c2c7a7f7aa contract_060b83200ee0eb4ded33(type_30ae71ef45a0632a cred, type_584512d2cffeafd0 options);
 
 //@ target seastar::tls::credentials_builder::set_minimum_tls_version(seastar::tls::tls_version)
@@ -483,6 +488,7 @@ type_47dd56c2c7a7f7aa contract_060b83200ee0eb4ded33(type_30ae71ef45a0632a cred, 
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._min_tls_version == v
 void contract_0624040cd49593e7792d(type_b2c1fe9fa6fc5e7c& self, type_042d39995d6802a0 v);
 
 //@ target seastar::tls::credentials_builder::rebuild(seastar::tls::server_credentials &) const
@@ -494,6 +500,7 @@ void contract_0624040cd49593e7792d(type_b2c1fe9fa6fc5e7c& self, type_042d39995d6
 //@ ensures tls_credentials_state_consistent(self, creds)
 //@ throws true
 //@ modifies creds
+//@ ensures &self == &old(self)
 void contract_0752bc086a756aac0587(const type_b2c1fe9fa6fc5e7c& self, type_9970667826893719 creds);
 
 //@ target seastar::tls::certificate_credentials::set_dn_verification_callback(seastar::noncopyable_function<void (seastar::tls::session_type, seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>)>)
@@ -505,6 +512,7 @@ void contract_0752bc086a756aac0587(const type_b2c1fe9fa6fc5e7c& self, type_99706
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_07871549aa82598cf5aa(type_68a5b401db2401e4& self, type_555d1e6f6a1c3e60 cb);
 
 //@ target seastar::tls::credentials_builder::enable_server_precedence()
@@ -528,6 +536,7 @@ void contract_0c78ae0d6a9e73c8d87c(type_b2c1fe9fa6fc5e7c& self);
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies s
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_0d82c0f8432eca14c03f(type_343349bd9dfb257e cred, type_030b7df3a951d024 s);
 
 //@ target seastar::tls::server_credentials::server_credentials(seastar::tls::server_credentials &&) noexcept
@@ -539,6 +548,7 @@ type_50e3faf4a69f6531 contract_0d82c0f8432eca14c03f(type_343349bd9dfb257e cred, 
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_11733782414572b36c5b(type_8709d3238b576320& self, type_24b7173f5a92f3aa arg0) noexcept;
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::rebuild::(lambda at src/net/tls-impl.cc:547:17)::operator()(const std::basic_string_view<char> &, seastar::x509_simple &) const
@@ -549,6 +559,7 @@ void contract_11733782414572b36c5b(type_8709d3238b576320& self, type_24b7173f5a9
 //@ ensures tls_reloadable_creds_consistent(self, info)
 //@ throws true
 //@ modifies info
+//@ ensures &self == &old(self)
 void contract_11b7551dd6f87124ef26(const type_2c2028f9d66ec702& self, type_181cd2cea60575ca arg0, type_7d62a70119ac6fa9 info);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::start()
@@ -560,6 +571,7 @@ void contract_11b7551dd6f87124ef26(const type_2c2028f9d66ec702& self, type_181cd
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_12a1dc147ddb270f1fc2(type_a90c5d2063fcdf32& self);
 
 //@ target seastar::tls::get_selected_alpn_protocol(seastar::connected_socket &)
@@ -573,6 +585,7 @@ void contract_12a1dc147ddb270f1fc2(type_a90c5d2063fcdf32& self);
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_09207c0cd4735739 contract_12b0060271a841cf9054(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::abstract_credentials::set_x509_trust_file::(lambda at src/net/tls-impl.cc:67:50)::operator()(seastar::temporary_buffer<char>) const
@@ -583,6 +596,7 @@ type_09207c0cd4735739 contract_12b0060271a841cf9054(type_aaac520695b64977 socket
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_13929080f5add4790230(const type_0e1b132ebd8a60b9& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::tls::credentials_builder::enable_tls_renegotiation()
@@ -609,6 +623,7 @@ void contract_1eaca318d87a3992a660(type_b2c1fe9fa6fc5e7c& self);
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &result != nullptr
 type_fa13d270810da455 contract_1f40c8d395bfc71402b7(type_cf12d005a37bffdf& self, type_ecd4f8bc83f1a27c f);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::add_watch::(lambda at src/net/tls-impl.cc:609:60)::operator()(seastar::experimental::fsnotifier::watch) const
@@ -619,6 +634,7 @@ type_fa13d270810da455 contract_1f40c8d395bfc71402b7(type_cf12d005a37bffdf& self,
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._watches != nullptr
 type_e0bc05c199d19d92 contract_1fbc402771e3988080e4(const type_bc7f44fc13014327& self, type_819f87d06874ca51 w);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::detach()
@@ -630,6 +646,7 @@ type_e0bc05c199d19d92 contract_1fbc402771e3988080e4(const type_bc7f44fc13014327&
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._creds == nullptr
 void contract_21506c1da4e2335753b5(type_a90c5d2063fcdf32& self);
 
 //@ target seastar::tls::connect(seastar::shared_ptr<seastar::tls::certificate_credentials>, seastar::socket_address, seastar::tls::tls_options)
@@ -643,6 +660,7 @@ void contract_21506c1da4e2335753b5(type_a90c5d2063fcdf32& self);
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_2298a34c50e7b69a1eaa(type_30ae71ef45a0632a cred, type_040e9493f6a119df sa, type_584512d2cffeafd0 options);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::add_dir_watch(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -654,6 +672,7 @@ type_50e3faf4a69f6531 contract_2298a34c50e7b69a1eaa(type_30ae71ef45a0632a cred, 
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_65c0b4933387b651 contract_2604c1a05b92d1756413(type_a90c5d2063fcdf32& self, type_ab24cb8636b93760 filename);
 
 //@ target seastar::tls::credentials_builder::build_server_credentials() const
@@ -665,6 +684,7 @@ type_65c0b4933387b651 contract_2604c1a05b92d1756413(type_a90c5d2063fcdf32& self,
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_d4053fce68326543 contract_2610b24bc12de70ef512(const type_b2c1fe9fa6fc5e7c& self);
 
 //@ target seastar::tls::credentials_builder::apply_to::(lambda at src/net/tls-impl.cc:354:9)::operator()(const std::basic_string_view<char> &, const seastar::pkcs12_simple &) const
@@ -675,6 +695,7 @@ type_d4053fce68326543 contract_2610b24bc12de70ef512(const type_b2c1fe9fa6fc5e7c&
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_28c29a465a3313b5243b(const type_93bff90da8ee6984& self, type_181cd2cea60575ca arg0, type_3834869616040588 info);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::init::(lambda at src/net/tls-impl.cc:484:24)::operator()() const
@@ -695,6 +716,7 @@ void contract_2aa7420932b4c745898e(const type_ddd48ed95d62a03b& self);
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_2adc6c3208f2855b95da(type_62ef9f4c47e26107 os, type_1da8d54e47d916f5 v);
 
 //@ target seastar::tls::server_credentials::set_client_auth(seastar::tls::client_auth)
@@ -706,6 +728,7 @@ type_62ef9f4c47e26107 contract_2adc6c3208f2855b95da(type_62ef9f4c47e26107 os, ty
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_2d29e1c13b376ca83146(type_8709d3238b576320& self, type_b49bef50e8fbfe15 ca);
 
 //@ target seastar::tls::credentials_builder::build_reloadable_certificate_credentials(std::function<void (const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr)>, std::optional<std::chrono::duration<long, std::ratio<1, 1000>>>) const
@@ -719,6 +742,7 @@ void contract_2d29e1c13b376ca83146(type_8709d3238b576320& self, type_b49bef50e8f
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f953b616ef86b768 contract_2d51573d7692d701ebb0(const type_b2c1fe9fa6fc5e7c& self, type_ac0bee762485f1c1 cb, type_571671a2c22f87ed tolerance);
 
 //@ target seastar::tls::credentials_builder::build_reloadable_server_credentials(std::function<void (const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr)>, std::optional<std::chrono::duration<long, std::ratio<1, 1000>>>) const
@@ -732,6 +756,7 @@ type_f953b616ef86b768 contract_2d51573d7692d701ebb0(const type_b2c1fe9fa6fc5e7c&
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c1cefed8ff0832af contract_2de559e0973124bd4e22(const type_b2c1fe9fa6fc5e7c& self, type_ac0bee762485f1c1 cb, type_571671a2c22f87ed tolerance);
 
 //@ target seastar::tls::certificate_credentials::set_enable_certificate_verification(bool)
@@ -743,6 +768,7 @@ type_c1cefed8ff0832af contract_2de559e0973124bd4e22(const type_b2c1fe9fa6fc5e7c&
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_2fb289cd259c898a3e55(type_68a5b401db2401e4& self, bool enable);
 
 //@ target seastar::tls::credentials_builder::rebuild(seastar::tls::certificate_credentials &) const
@@ -754,6 +780,7 @@ void contract_2fb289cd259c898a3e55(type_68a5b401db2401e4& self, bool enable);
 //@ ensures tls_credentials_state_consistent(self, creds)
 //@ throws true
 //@ modifies creds
+//@ ensures &self == &old(self)
 void contract_3353c27d63055636bce8(const type_b2c1fe9fa6fc5e7c& self, type_9b99a8964ee2c8bd creds);
 
 //@ target seastar::tls::certificate_credentials::set_minimum_tls_version(seastar::tls::tls_version)
@@ -765,6 +792,7 @@ void contract_3353c27d63055636bce8(const type_b2c1fe9fa6fc5e7c& self, type_9b99a
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_34cad464c28b3266213a(type_68a5b401db2401e4& self, type_042d39995d6802a0 v);
 
 //@ target seastar::tls::reloadable_credentials::reloadable_credentials<Base>(seastar::tls::credentials_builder, std::function<seastar::future<> (const seastar::tls::credentials_builder &, const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr)>, type-parameter-0-0, std::chrono::duration<long, std::ratio<1, 1000>>)
@@ -778,6 +806,7 @@ void contract_34cad464c28b3266213a(type_68a5b401db2401e4& self, type_042d39995d6
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_391aaf86774a57fd64fb(type_7f136842d0202a14& self, type_f3addbc561d63a92 builder, type_76af941d89bf89bb cb, type_7b47361aad19bb48 b, type_430d12652768da8a delay);
 
 //@ target seastar::tls::abstract_credentials::set_x509_crl_file(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format)
@@ -789,6 +818,7 @@ void contract_391aaf86774a57fd64fb(type_7f136842d0202a14& self, type_f3addbc561d
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_3d4474fe03f9b1d98cf7(type_55f3c50e439f933c& self, type_ab24cb8636b93760 crlfile, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::listen(seastar::shared_ptr<seastar::tls::server_credentials>, seastar::socket_address, seastar::listen_options)
@@ -799,6 +829,7 @@ type_985ccee9f848aaa0 contract_3d4474fe03f9b1d98cf7(type_55f3c50e439f933c& self,
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4ebfa24c2f2766ce contract_3d72944d8c486901b967(type_343349bd9dfb257e creds, type_040e9493f6a119df sa, type_47127684de92f803 opts);
 
 //@ target seastar::tls::credentials_builder::set_dh_level(seastar::tls::dh_params::level)
@@ -810,6 +841,7 @@ type_4ebfa24c2f2766ce contract_3d72944d8c486901b967(type_343349bd9dfb257e creds,
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_3d800a2a4cee91f7940c(type_b2c1fe9fa6fc5e7c& self, type_990c9902e615d631 level);
 
 //@ target seastar::tls::credentials_builder::set_x509_trust_file::(lambda at src/net/tls-impl.cc:142:50)::operator()(seastar::file_result) const
@@ -820,6 +852,7 @@ void contract_3d800a2a4cee91f7940c(type_b2c1fe9fa6fc5e7c& self, type_990c9902e61
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_407d33f064d378d38a76(const type_521bcef4d355b9ae& self, type_4b36547d5efa18ff f);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::rebuild(const std::vector<seastar::experimental::fsnotifier::event> &)
@@ -831,6 +864,7 @@ void contract_407d33f064d378d38a76(const type_521bcef4d355b9ae& self, type_4b365
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._watches == &old(self._watches)
 void contract_419674340204c22c52d6(type_a90c5d2063fcdf32& self, type_64644ff7c2cb5b63 events);
 
 //@ target seastar::tls::get_cipher_suite(seastar::connected_socket &)
@@ -844,6 +878,7 @@ void contract_419674340204c22c52d6(type_a90c5d2063fcdf32& self, type_64644ff7c2c
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_8926c7518452d94b contract_4585a859d19f2a9d171a(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::operator<<(std::basic_ostream<char> &, const seastar::tls::subject_alt_name &)
@@ -854,6 +889,7 @@ type_8926c7518452d94b contract_4585a859d19f2a9d171a(type_aaac520695b64977 socket
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_46f72f56cd4313ae5e10(type_62ef9f4c47e26107 os, type_92a06189f07f1a94 a);
 
 //@ target seastar::tls::dh_params::~dh_params() noexcept
@@ -865,6 +901,7 @@ type_62ef9f4c47e26107 contract_46f72f56cd4313ae5e10(type_62ef9f4c47e26107 os, ty
 //@ ensures tls_dh_params_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4884616e1dfd5b8ef4e6(type_7090d8b4d7118dc3& self) noexcept;
 
 //@ target seastar::tls::reloadable_credentials::rebuild(const seastar::tls::credentials_builder &)
@@ -876,6 +913,7 @@ void contract_4884616e1dfd5b8ef4e6(type_7090d8b4d7118dc3& self) noexcept;
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4b4e3edce0b2f7d443ab(type_7f136842d0202a14& self, type_63502eaf7d0ec8a3 arg0);
 
 //@ target seastar::tls::server_credentials::set_alpn_protocols(const std::vector<seastar::basic_sstring<char, unsigned int, 15>> &)
@@ -887,6 +925,7 @@ void contract_4b4e3edce0b2f7d443ab(type_7f136842d0202a14& self, type_63502eaf7d0
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_4eb8e75ff2dc904580b8(type_8709d3238b576320& self, type_e2326e1a132035bc protocols);
 
 //@ target seastar::tls::reloadable_credentials_base::rebuild(const seastar::tls::credentials_builder &)
@@ -910,6 +949,7 @@ void contract_4fbf8c19b6012d77cedc(type_2bc9ebce8a66c595& self, type_63502eaf7d0
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_dca42431b92a6c04 contract_51c48aeeb477cef62230(type_8709d3238b576320& self, type_24b7173f5a92f3aa arg0) noexcept;
 
 //@ target seastar::tls::credentials_builder::set_simple_pkcs12(const std::basic_string_view<char> &, seastar::tls::x509_crt_format, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -921,6 +961,7 @@ type_dca42431b92a6c04 contract_51c48aeeb477cef62230(type_8709d3238b576320& self,
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_520c4d25fd31d32cb53c(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt, type_ab24cb8636b93760 password);
 
 //@ target seastar::read_fully::(lambda at src/net/tls-impl.cc:43:53)::operator()::(lambda at src/net/tls-impl.cc:44:38)::operator()::(lambda at src/net/tls-impl.cc:45:34)::operator()::(lambda at src/net/tls-impl.cc:46:65)::operator()(seastar::temporary_buffer<char>)
@@ -931,6 +972,7 @@ void contract_520c4d25fd31d32cb53c(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec57
 //@ ensures tls_session_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_4b36547d5efa18ff contract_52962c11041ee416d3e1(type_b9b46d7ffa59ff00& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::on_success()
@@ -942,6 +984,7 @@ type_4b36547d5efa18ff contract_52962c11041ee416d3e1(type_b9b46d7ffa59ff00& self,
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._files == &old(self._files)
 void contract_54a88d28aed602e09011(type_a90c5d2063fcdf32& self);
 
 //@ target seastar::tls::credentials_builder::build_reloadable_certificate_credentials::(lambda at src/net/tls-impl.cc:677:31)::operator()() const
@@ -953,6 +996,7 @@ void contract_54a88d28aed602e09011(type_a90c5d2063fcdf32& self);
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_bb7c523ffaa07e85 contract_56e71bae794eb31859a3(const type_3033260461cecc08& self);
 
 //@ target seastar::tls::reloadable_credentials::rebuild(const seastar::tls::credentials_builder &)
@@ -964,6 +1008,7 @@ type_bb7c523ffaa07e85 contract_56e71bae794eb31859a3(const type_3033260461cecc08&
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_58bf1af4e6e22604295c(type_b54baaae2f541e27& self, type_63502eaf7d0ec8a3 builder);
 
 //@ target seastar::tls::dh_params::dh_params(const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -974,6 +1019,7 @@ void contract_58bf1af4e6e22604295c(type_b54baaae2f541e27& self, type_63502eaf7d0
 //@ ensures tls_dh_params_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_58eb3454b781286c2faf(type_7090d8b4d7118dc3& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::server_credentials::server_credentials()
@@ -984,6 +1030,7 @@ void contract_58eb3454b781286c2faf(type_7090d8b4d7118dc3& self, type_5fbf8d2ec57
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_5ad3c2ac98037e63d9fb(type_8709d3238b576320& self);
 
 //@ target seastar::read_fully(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -997,6 +1044,7 @@ void contract_5ad3c2ac98037e63d9fb(type_8709d3238b576320& self);
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1348a35aabec1982 contract_5b68750eb49c80936bdd(type_ab24cb8636b93760 name, type_ab24cb8636b93760 what);
 
 //@ target seastar::tls::credentials_builder::set_x509_crl_file::(lambda at src/net/tls-impl.cc:148:49)::operator()(seastar::file_result) const
@@ -1007,6 +1055,7 @@ type_1348a35aabec1982 contract_5b68750eb49c80936bdd(type_ab24cb8636b93760 name, 
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_5beff8428ffa3d8efce5(const type_e2534db97b4f1d9e& self, type_4b36547d5efa18ff f);
 
 //@ target seastar::tls::credentials_builder::set_priority_string(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1018,6 +1067,7 @@ void contract_5beff8428ffa3d8efce5(const type_e2534db97b4f1d9e& self, type_4b365
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._priority == prio
 void contract_628a74b758d345860518(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b93760 prio);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::rebuild::(lambda at src/net/tls-impl.cc:550:17)::operator()(const std::basic_string_view<char> &, seastar::x509_key &) const
@@ -1028,6 +1078,7 @@ void contract_628a74b758d345860518(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b
 //@ ensures tls_reloadable_creds_consistent(self, info)
 //@ throws true
 //@ modifies info
+//@ ensures &self == &old(self)
 void contract_63195d2fa6ee76496df8(const type_488d34da8eb72bd8& self, type_181cd2cea60575ca arg0, type_0d8c620f03e2c2b4 info);
 
 //@ target seastar::tls::connect::(lambda at src/net/tls-impl.cc:733:45)::operator()(seastar::connected_socket)
@@ -1041,6 +1092,7 @@ void contract_63195d2fa6ee76496df8(const type_488d34da8eb72bd8& self, type_181cd
 //@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_64bf51f6f0f5b5e29afa(type_a8bbd125245d80eb& self, type_74c219ca701bddd2 s);
 
 //@ target seastar::tls::certificate_credentials::set_maximum_tls_version(seastar::tls::tls_version)
@@ -1052,6 +1104,7 @@ type_50e3faf4a69f6531 contract_64bf51f6f0f5b5e29afa(type_a8bbd125245d80eb& self,
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_66b8005aab1907fa933b(type_68a5b401db2401e4& self, type_042d39995d6802a0 v);
 
 //@ target seastar::tls::credentials_builder::apply_to(seastar::tls::certificate_credentials &) const
@@ -1063,6 +1116,7 @@ void contract_66b8005aab1907fa933b(type_68a5b401db2401e4& self, type_042d39995d6
 //@ ensures tls_credentials_state_consistent(self, creds)
 //@ throws true
 //@ modifies creds
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_6737c7356c3478eb6346(const type_b2c1fe9fa6fc5e7c& self, type_9b99a8964ee2c8bd creds);
 
 //@ target seastar::tls::certificate_credentials::set_priority_string(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1074,6 +1128,7 @@ void contract_6737c7356c3478eb6346(const type_b2c1fe9fa6fc5e7c& self, type_9b99a
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_68c11578990d163f2af7(type_68a5b401db2401e4& self, type_ab24cb8636b93760 prio);
 
 //@ target seastar::tls::credentials_builder::set_simple_pkcs12_file::(lambda at src/net/tls-impl.cc:162:55)::operator()(seastar::file_result) const
@@ -1084,6 +1139,7 @@ void contract_68c11578990d163f2af7(type_68a5b401db2401e4& self, type_ab24cb8636b
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_68ce018e86a9147cdb09(const type_2424ab70d5dd736e& self, type_4b36547d5efa18ff f);
 
 //@ target seastar::tls::dh_params::from_file(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format)
@@ -1095,6 +1151,7 @@ void contract_68ce018e86a9147cdb09(const type_2424ab70d5dd736e& self, type_4b365
 //@ ensures tls_dh_params_valid(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_af80cac4e5e58927 contract_6e67ad53fd12708e35e9(type_ab24cb8636b93760 filename, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::run::(lambda at src/net/tls-impl.cc:501:45)::operator()()
@@ -1105,6 +1162,7 @@ type_af80cac4e5e58927 contract_6e67ad53fd12708e35e9(type_ab24cb8636b93760 filena
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_6eb99954f5a9badd15c4(type_727e9a39a47b9be7& self);
 
 //@ target seastar::tls::credentials_builder::set_x509_crl_file(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format)
@@ -1116,6 +1174,7 @@ void contract_6eb99954f5a9badd15c4(type_727e9a39a47b9be7& self);
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_985ccee9f848aaa0 contract_74908aed1e0cf3898455(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b93760 crlfile, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::listen(seastar::shared_ptr<seastar::tls::server_credentials>, seastar::server_socket)
@@ -1126,6 +1185,7 @@ type_985ccee9f848aaa0 contract_74908aed1e0cf3898455(type_b2c1fe9fa6fc5e7c& self,
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4ebfa24c2f2766ce contract_76bb227394edba373ab3(type_343349bd9dfb257e creds, type_4ebfa24c2f2766ce ss);
 
 //@ target seastar::tls::abstract_credentials::set_x509_key_file::(lambda at src/net/tls-impl.cc:81:52)::operator()::(lambda at src/net/tls-impl.cc:82:48)::operator()(seastar::temporary_buffer<char>) const
@@ -1136,6 +1196,7 @@ type_4ebfa24c2f2766ce contract_76bb227394edba373ab3(type_343349bd9dfb257e creds,
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_76bea681cfb526aeb7b2(const type_cfd4bc40a8e6593e& self, type_5d82556cecb7d450 buf2);
 
 //@ target seastar::tls::credentials_builder::build_reloadable_server_credentials::(lambda at src/net/tls-impl.cc:697:48)::operator()(const seastar::tls::credentials_builder &, const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr) const
@@ -1147,6 +1208,7 @@ void contract_76bea681cfb526aeb7b2(const type_cfd4bc40a8e6593e& self, type_5d825
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_79f86ba708e44faefdcb(const type_6780e7088dfe123d& self, type_63502eaf7d0ec8a3 arg0, type_186e0eccb17fb89a files, type_57beb24ed10e6c79 p);
 
 //@ target seastar::tls::certificate_credentials::set_system_trust()
@@ -1158,6 +1220,7 @@ type_06ac888f7d20997f contract_79f86ba708e44faefdcb(const type_6780e7088dfe123d&
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_985ccee9f848aaa0 contract_7bab117f3bc9cc0904da(type_68a5b401db2401e4& self);
 
 //@ target seastar::tls::server_credentials::set_session_resume_mode(seastar::tls::session_resume_mode)
@@ -1169,6 +1232,7 @@ type_985ccee9f848aaa0 contract_7bab117f3bc9cc0904da(type_68a5b401db2401e4& self)
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_7c54026e42f6a64dac0f(type_8709d3238b576320& self, type_453c537fd738f93f m);
 
 //@ target seastar::tls::abstract_credentials::set_x509_key_file::(lambda at src/net/tls-impl.cc:81:52)::operator()(seastar::temporary_buffer<char>) const
@@ -1180,6 +1244,7 @@ void contract_7c54026e42f6a64dac0f(type_8709d3238b576320& self, type_453c537fd73
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_7c6578ab07e56eb64c9b(const type_2885f199114dad74& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::tls::reloadable_credentials_base::reloadable_credentials_base(seastar::tls::credentials_builder, std::function<seastar::future<> (const seastar::tls::credentials_builder &, const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr)>, std::chrono::duration<long, std::ratio<1, 1000>>)
@@ -1193,6 +1258,7 @@ type_359703216daf0222 contract_7c6578ab07e56eb64c9b(const type_2885f199114dad74&
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._builder == builder
 void contract_7d79c8bbc4803fbc77c3(type_2bc9ebce8a66c595& self, type_f3addbc561d63a92 builder, type_76af941d89bf89bb cb, type_430d12652768da8a delay);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::do_callback(std::__exception_ptr::exception_ptr)
@@ -1204,6 +1270,7 @@ void contract_7d79c8bbc4803fbc77c3(type_2bc9ebce8a66c595& self, type_f3addbc561d
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7f0130f4fa9c85355fd4(type_a90c5d2063fcdf32& self, type_57beb24ed10e6c79 ep);
 
 //@ target seastar::tls::certificate_credentials::certificate_credentials(seastar::tls::certificate_credentials &&) noexcept
@@ -1215,6 +1282,7 @@ void contract_7f0130f4fa9c85355fd4(type_a90c5d2063fcdf32& self, type_57beb24ed10
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_7f23a51a6a756baad893(type_68a5b401db2401e4& self, type_0b566bda9f7c8f6c arg0) noexcept;
 
 //@ target seastar::tls::credentials_builder::apply_to::(lambda at src/net/tls-impl.cc:351:9)::operator()(const std::basic_string_view<char> &, const seastar::x509_key &) const
@@ -1225,6 +1293,7 @@ void contract_7f23a51a6a756baad893(type_68a5b401db2401e4& self, type_0b566bda9f7
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_8042b4e9798b0020e6f9(const type_fdc568ab928edda6& self, type_181cd2cea60575ca arg0, type_df374e3cb6901c9d info);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::init::(lambda at src/net/tls-impl.cc:479:50)::operator()(type-parameter-0-0 &) const
@@ -1235,6 +1304,7 @@ void contract_8042b4e9798b0020e6f9(const type_fdc568ab928edda6& self, type_181cd
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_81bc1dafb07a540cb785(const type_d9e951256c3c9ffe& self, type_a4c6b434b99d02a7 f);
 
 //@ target seastar::tls::dh_params::from_file::(lambda at src/net/tls-impl.cc:112:55)::operator()(seastar::temporary_buffer<char>) const
@@ -1246,6 +1316,7 @@ type_929260ad9b9ea9fe contract_81bc1dafb07a540cb785(const type_d9e951256c3c9ffe&
 //@ ensures tls_dh_params_valid(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_eea5ff84614ade6b contract_827bf79a51effa1b54ac(const type_8bc7a0c970c04472& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::tls::get_alt_name_information(seastar::connected_socket &, std::unordered_set<seastar::tls::subject_alt_name_type>)
@@ -1259,6 +1330,7 @@ type_eea5ff84614ade6b contract_827bf79a51effa1b54ac(const type_8bc7a0c970c04472&
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_b63fdb16f2e3aeff contract_83f6e2a9f9a28a98858a(type_aaac520695b64977 socket, type_f8554b4c08570874 types);
 
 //@ target seastar::tls::error_category()
@@ -1269,6 +1341,7 @@ type_b63fdb16f2e3aeff contract_83f6e2a9f9a28a98858a(type_aaac520695b64977 socket
 //@ ensures tls_error_category_valid(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2bfab4b64deb2dda contract_84708d72f7deb31d4a61();
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::start::(lambda at src/net/tls-impl.cc:488:75)::operator()() const
@@ -1289,6 +1362,7 @@ void contract_848a77d453b86b8bb55c(const type_82935c4b6035e15b& self);
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._all_files == &old(self._all_files)
 void contract_84cb3ed9f951b36cf7d7(const type_764d8aa865d11de5& self, type_181cd2cea60575ca arg0, type_df374e3cb6901c9d info);
 
 //@ target seastar::tls::credentials_builder::set_x509_key_file::(lambda at src/net/tls-impl.cc:154:52)::operator()(seastar::file_result) const
@@ -1300,6 +1374,7 @@ void contract_84cb3ed9f951b36cf7d7(const type_764d8aa865d11de5& self, type_181cd
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_359703216daf0222 contract_855abfef304022b6ca7f(const type_44d0b9b1aca3dc0d& self, type_4b36547d5efa18ff cf);
 
 //@ target seastar::tls::credentials_builder::set_x509_key_file::(lambda at src/net/tls-impl.cc:154:52)::operator()::(lambda at src/net/tls-impl.cc:155:48)::operator()(seastar::file_result) const
@@ -1310,6 +1385,7 @@ type_359703216daf0222 contract_855abfef304022b6ca7f(const type_44d0b9b1aca3dc0d&
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_887d8b183f41373186e5(const type_4d84bb10f6ef3b65& self, type_4b36547d5efa18ff kf);
 
 //@ target seastar::tls::get_session_resume_data(seastar::connected_socket &)
@@ -1323,6 +1399,7 @@ void contract_887d8b183f41373186e5(const type_4d84bb10f6ef3b65& self, type_4b365
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_a6b530bf20f7fb35 contract_8893bf7a48119637bd74(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::credentials_builder::set_x509_trust_file(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format)
@@ -1334,6 +1411,7 @@ type_a6b530bf20f7fb35 contract_8893bf7a48119637bd74(type_aaac520695b64977 socket
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_985ccee9f848aaa0 contract_8b04167d25386cde002e(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b93760 cafile, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::init::(lambda at src/net/tls-impl.cc:475:17)::operator()(const std::basic_string_view<char> &, const seastar::pkcs12_simple &) const
@@ -1344,6 +1422,7 @@ type_985ccee9f848aaa0 contract_8b04167d25386cde002e(type_b2c1fe9fa6fc5e7c& self,
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._all_files == &old(self._all_files)
 void contract_8bcb5d3306b619f6c559(const type_03352a4b1dda1f50& self, type_181cd2cea60575ca arg0, type_3834869616040588 info);
 
 //@ target seastar::tls::credentials_builder::set_system_trust()
@@ -1355,6 +1434,7 @@ void contract_8bcb5d3306b619f6c559(const type_03352a4b1dda1f50& self, type_181cd
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_985ccee9f848aaa0 contract_90f7702bd47bcded7748(type_b2c1fe9fa6fc5e7c& self);
 
 //@ target seastar::tls::abstract_credentials::set_simple_pkcs12_file(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1366,6 +1446,7 @@ type_985ccee9f848aaa0 contract_90f7702bd47bcded7748(type_b2c1fe9fa6fc5e7c& self)
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_975bec970bb3f74ad519(type_55f3c50e439f933c& self, type_ab24cb8636b93760 pkcs12file, type_729757cd22cb5083 fmt, type_ab24cb8636b93760 password);
 
 //@ target seastar::tls::get_protocol_version(seastar::connected_socket &)
@@ -1379,6 +1460,7 @@ type_985ccee9f848aaa0 contract_975bec970bb3f74ad519(type_55f3c50e439f933c& self,
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_8926c7518452d94b contract_9764dd0f4bc522391105(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::run()
@@ -1390,6 +1472,7 @@ type_8926c7518452d94b contract_9764dd0f4bc522391105(type_aaac520695b64977 socket
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._creds == &old(self._creds)
 void contract_976e2945ed70167d78b7(type_a90c5d2063fcdf32& self);
 
 //@ target seastar::tls::certificate_credentials::enable_tls_renegotiation()
@@ -1401,6 +1484,7 @@ void contract_976e2945ed70167d78b7(type_a90c5d2063fcdf32& self);
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_98eb1ab6e76e60f72de4(type_68a5b401db2401e4& self);
 
 //@ target seastar::tls::force_rehandshake(seastar::connected_socket &)
@@ -1414,6 +1498,7 @@ void contract_98eb1ab6e76e60f72de4(type_68a5b401db2401e4& self);
 //@ ensures tls_handshake_state_consistent(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_99a831a83bfc8fd1ea8f(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::check_session_is_resumed(seastar::connected_socket &)
@@ -1425,6 +1510,7 @@ type_985ccee9f848aaa0 contract_99a831a83bfc8fd1ea8f(type_aaac520695b64977 socket
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_dcd3d31da154d878 contract_9aa1eddf17003e0d06d7(type_aaac520695b64977 socket);
 
 //@ target seastar::to_buffer(const seastar::temporary_buffer<char> &)
@@ -1435,6 +1521,7 @@ type_dcd3d31da154d878 contract_9aa1eddf17003e0d06d7(type_aaac520695b64977 socket
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_9578fbcb244d9f32 contract_9ce93ba24389e3802dbb(type_e02f9d713de142a4 buf);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::rebuild::(lambda at src/net/tls-impl.cc:554:17)::operator()(const std::basic_string_view<char> &, seastar::pkcs12_simple &) const
@@ -1445,6 +1532,7 @@ type_9578fbcb244d9f32 contract_9ce93ba24389e3802dbb(type_e02f9d713de142a4 buf);
 //@ ensures tls_reloadable_creds_consistent(self, info)
 //@ throws true
 //@ modifies info
+//@ ensures &self == &old(self)
 void contract_9d3c71ba876bf4f7b09a(const type_32a8dd4d6bc97ced& self, type_181cd2cea60575ca arg0, type_ad5b1dea75452607 info);
 
 //@ target seastar::tls::credentials_builder::set_x509_crl(const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -1456,6 +1544,7 @@ void contract_9d3c71ba876bf4f7b09a(const type_32a8dd4d6bc97ced& self, type_181cd
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_9d769e732003633f4e95(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::server_credentials::server_credentials(const seastar::tls::dh_params &)
@@ -1466,6 +1555,7 @@ void contract_9d769e732003633f4e95(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec57
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == dh
 void contract_9f6a4178fb9ffa2879b9(type_8709d3238b576320& self, type_9955d54dcff5c283 dh);
 
 //@ target seastar::tls::certificate_credentials::enable_server_precedence()
@@ -1477,6 +1567,7 @@ void contract_9f6a4178fb9ffa2879b9(type_8709d3238b576320& self, type_9955d54dcff
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_a2b68a8d15d32c792bb3(type_68a5b401db2401e4& self);
 
 //@ target seastar::tls::get_dn_information(seastar::connected_socket &)
@@ -1490,6 +1581,7 @@ void contract_a2b68a8d15d32c792bb3(type_68a5b401db2401e4& self);
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_1037f5e0490113bb contract_a3da08418a5e1def6886(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::credentials_builder::set_alpn_protocols(const std::vector<seastar::basic_sstring<char, unsigned int, 15>> &)
@@ -1501,6 +1593,7 @@ type_1037f5e0490113bb contract_a3da08418a5e1def6886(type_aaac520695b64977 socket
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._alpn_protocols == protocols
 void contract_a48a1f8f8f571a200fb8(type_b2c1fe9fa6fc5e7c& self, type_e2326e1a132035bc protocols);
 
 //@ target seastar::tls::credentials_builder::set_maximum_tls_version(seastar::tls::tls_version)
@@ -1512,6 +1605,7 @@ void contract_a48a1f8f8f571a200fb8(type_b2c1fe9fa6fc5e7c& self, type_e2326e1a132
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._max_tls_version == v
 void contract_a5be56b2fd1feb65ad9d(type_b2c1fe9fa6fc5e7c& self, type_042d39995d6802a0 v);
 
 //@ target seastar::tls::credentials_builder::set_session_resume_mode(seastar::tls::session_resume_mode)
@@ -1523,6 +1617,7 @@ void contract_a5be56b2fd1feb65ad9d(type_b2c1fe9fa6fc5e7c& self, type_042d39995d6
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._session_resume_mode == m
 void contract_ab417fceb5525bfa1475(type_b2c1fe9fa6fc5e7c& self, type_453c537fd738f93f m);
 
 //@ target seastar::tls::reloadable_credentials::rebuild(const seastar::tls::credentials_builder &)
@@ -1534,6 +1629,7 @@ void contract_ab417fceb5525bfa1475(type_b2c1fe9fa6fc5e7c& self, type_453c537fd73
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_af12eb53affd545b10c7(type_a7feaf751f6b45ba& self, type_63502eaf7d0ec8a3 builder);
 
 //@ target seastar::tls::dh_params::dh_params(seastar::tls::dh_params::level)
@@ -1544,6 +1640,7 @@ void contract_af12eb53affd545b10c7(type_a7feaf751f6b45ba& self, type_63502eaf7d0
 //@ ensures tls_dh_params_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == lvl
 void contract_b360e876fd09642c8d3d(type_7090d8b4d7118dc3& self, type_0081779c287d567d lvl);
 
 //@ target seastar::tls::credentials_builder::build_reloadable_server_credentials(std::function<seastar::future<> (const seastar::tls::credentials_builder &, const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr)>, std::optional<std::chrono::duration<long, std::ratio<1, 1000>>>) const
@@ -1557,6 +1654,7 @@ void contract_b360e876fd09642c8d3d(type_7090d8b4d7118dc3& self, type_0081779c287
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c1cefed8ff0832af contract_b4bb916dcf95d1864252(const type_b2c1fe9fa6fc5e7c& self, type_76af941d89bf89bb cb, type_571671a2c22f87ed tolerance);
 
 //@ target seastar::tls::reloadable_credentials_base::init()
@@ -1568,6 +1666,7 @@ type_c1cefed8ff0832af contract_b4bb916dcf95d1864252(const type_b2c1fe9fa6fc5e7c&
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._builder != nullptr
 type_985ccee9f848aaa0 contract_b50ecada1704fab4a3f1(type_2bc9ebce8a66c595& self);
 
 //@ target seastar::read_fully::(lambda at src/net/tls-impl.cc:56:25)::operator()(std::__exception_ptr::exception_ptr) const
@@ -1581,6 +1680,7 @@ type_985ccee9f848aaa0 contract_b50ecada1704fab4a3f1(type_2bc9ebce8a66c595& self)
 //@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1348a35aabec1982 contract_b58753785541bae470fa(const type_7bdc9c75fd783bff& self, type_57beb24ed10e6c79 ep);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::init()
@@ -1592,6 +1692,7 @@ type_1348a35aabec1982 contract_b58753785541bae470fa(const type_7bdc9c75fd783bff&
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_985ccee9f848aaa0 contract_b62af87f5dce7ecd3e3b(type_a90c5d2063fcdf32& self);
 
 //@ target seastar::tls::reloadable_credentials_base::~reloadable_credentials_base() noexcept
@@ -1603,6 +1704,7 @@ type_985ccee9f848aaa0 contract_b62af87f5dce7ecd3e3b(type_a90c5d2063fcdf32& self)
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._builder == &old(self._builder)
 void contract_b88fb12e4e1de28b750b(type_2bc9ebce8a66c595& self) noexcept;
 
 //@ target seastar::get_tls_socket(seastar::connected_socket &)
@@ -1613,6 +1715,7 @@ void contract_b88fb12e4e1de28b750b(type_2bc9ebce8a66c595& self) noexcept;
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_2bd30d58b240503b contract_b9e1b45a2351041f4d99(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::format_as(seastar::tls::tls_version)
@@ -1623,6 +1726,7 @@ type_2bd30d58b240503b contract_b9e1b45a2351041f4d99(type_aaac520695b64977 socket
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_944a8c1d9b091ec2 contract_ba545d94514112e18fc7(type_042d39995d6802a0 v);
 
 //@ target seastar::tls::credentials_builder::set_cipher_string(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1634,6 +1738,7 @@ type_944a8c1d9b091ec2 contract_ba545d94514112e18fc7(type_042d39995d6802a0 v);
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._cipher_string == s
 void contract_bb3197bcf0b4c532208f(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b93760 s);
 
 //@ target seastar::tls::credentials_builder::set_ciphersuites(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1645,6 +1750,7 @@ void contract_bb3197bcf0b4c532208f(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._ciphersuites == s
 void contract_c112bfa51695e04ff4b8(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b93760 s);
 
 //@ target seastar::tls::abstract_credentials::set_x509_crl_file::(lambda at src/net/tls-impl.cc:74:49)::operator()(seastar::temporary_buffer<char>) const
@@ -1655,6 +1761,7 @@ void contract_c112bfa51695e04ff4b8(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_c184a044aa666e1d7547(const type_de2ba5de9b622415& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::tls::credentials_builder::set_simple_pkcs12_file(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1666,6 +1773,7 @@ void contract_c184a044aa666e1d7547(const type_de2ba5de9b622415& self, type_5d825
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_985ccee9f848aaa0 contract_c27a9fa2f05994356f38(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b93760 pkcs12file, type_729757cd22cb5083 fmt, type_ab24cb8636b93760 password);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::rebuild::(lambda at src/net/tls-impl.cc:567:63)::operator()(type-parameter-0-0 &) const
@@ -1676,6 +1784,7 @@ type_985ccee9f848aaa0 contract_c27a9fa2f05994356f38(type_b2c1fe9fa6fc5e7c& self,
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies p
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c2bce5da76e21fb9fee3(const type_7f12ebf34e6b3b29& self, type_a4c6b434b99d02a7 p);
 
 //@ target seastar::tls::certificate_credentials::set_cipher_string(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1687,6 +1796,7 @@ type_929260ad9b9ea9fe contract_c2bce5da76e21fb9fee3(const type_7f12ebf34e6b3b29&
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_c64e0e3d962243732efd(type_68a5b401db2401e4& self, type_ab24cb8636b93760 s);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::reloading_builder(seastar::tls::credentials_builder, std::function<seastar::future<> (const seastar::tls::credentials_builder &, const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr)>, seastar::tls::reloadable_credentials_base *, std::chrono::duration<long, std::ratio<1, 1000>>)
@@ -1715,6 +1825,7 @@ void contract_cb2f7f789b548d497ef3(type_a90c5d2063fcdf32& self, type_f3addbc561d
 //@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_b407d68046ed31ba contract_cb3070ac472466181f72(type_b565022cd1a51cf1& self, type_3b9c358f36f0a31b f);
 
 //@ target seastar::tls::certificate_credentials::set_simple_pkcs12(const std::basic_string_view<char> &, seastar::tls::x509_crt_format, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1726,6 +1837,7 @@ type_b407d68046ed31ba contract_cb3070ac472466181f72(type_b565022cd1a51cf1& self,
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_cb8ffaa06d4ced240066(type_68a5b401db2401e4& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt, type_ab24cb8636b93760 password);
 
 //@ target seastar::tls::certificate_credentials::set_ciphersuites(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -1737,6 +1849,7 @@ void contract_cb8ffaa06d4ced240066(type_68a5b401db2401e4& self, type_5fbf8d2ec57
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_cc6b155e3728c1b6cdd9(type_68a5b401db2401e4& self, type_ab24cb8636b93760 s);
 
 //@ target seastar::tls::get_peer_certificate_chain(seastar::connected_socket &)
@@ -1750,6 +1863,7 @@ void contract_cc6b155e3728c1b6cdd9(type_68a5b401db2401e4& self, type_ab24cb8636b
 //@ ensures tls_x509_cert_valid(result)
 //@ throws true
 //@ modifies socket
+//@ ensures &result != nullptr
 type_393c22a8c0ffed63 contract_ccd74f00061d6a98751d(type_aaac520695b64977 socket);
 
 //@ target seastar::tls::certificate_credentials::set_x509_crl(const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -1761,6 +1875,7 @@ type_393c22a8c0ffed63 contract_ccd74f00061d6a98751d(type_aaac520695b64977 socket
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_cf722763b98cc9a430c3(type_68a5b401db2401e4& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::certificate_credentials::set_x509_trust(const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -1772,6 +1887,7 @@ void contract_cf722763b98cc9a430c3(type_68a5b401db2401e4& self, type_5fbf8d2ec57
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_d039e059dd2aaab13479(type_68a5b401db2401e4& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::credentials_builder::set_x509_trust(const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -1783,6 +1899,7 @@ void contract_d039e059dd2aaab13479(type_68a5b401db2401e4& self, type_5fbf8d2ec57
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_d3feab196750d05a73e2(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec570bdf5 b, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::abstract_credentials::set_x509_trust_file(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format)
@@ -1794,6 +1911,7 @@ void contract_d3feab196750d05a73e2(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec57
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_d44dc6a19ec9577520b6(type_55f3c50e439f933c& self, type_ab24cb8636b93760 cafile, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::credentials_builder::set_x509_key_file(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format)
@@ -1805,6 +1923,7 @@ type_985ccee9f848aaa0 contract_d44dc6a19ec9577520b6(type_55f3c50e439f933c& self,
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._blobs != nullptr
 type_985ccee9f848aaa0 contract_d662bc1656ffe94a65c5(type_b2c1fe9fa6fc5e7c& self, type_ab24cb8636b93760 cf, type_ab24cb8636b93760 kf, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::certificate_credentials::operator=(seastar::tls::certificate_credentials &&) noexcept
@@ -1817,6 +1936,7 @@ type_985ccee9f848aaa0 contract_d662bc1656ffe94a65c5(type_b2c1fe9fa6fc5e7c& self,
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_66e94ad263b9159e contract_d68ee37782376f530dbc(type_68a5b401db2401e4& self, type_0b566bda9f7c8f6c arg0) noexcept;
 
 //@ target seastar::tls::credentials_builder::build_reloadable_server_credentials::(lambda at src/net/tls-impl.cc:684:31)::operator()() const
@@ -1828,6 +1948,7 @@ type_66e94ad263b9159e contract_d68ee37782376f530dbc(type_68a5b401db2401e4& self,
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_30bf4944e75697e6 contract_d99fb78ed0ce3d753334(const type_e874e608af167db4& self);
 
 //@ target seastar::tls::dh_params::operator=(seastar::tls::dh_params &&) noexcept
@@ -1840,6 +1961,7 @@ type_30bf4944e75697e6 contract_d99fb78ed0ce3d753334(const type_e874e608af167db4&
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_775aa8e9ae392b52 contract_dccaac3e03bf568ca46c(type_7090d8b4d7118dc3& self, type_040d068a90c2ed73 arg0) noexcept;
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::rebuild::(lambda at src/net/tls-impl.cc:532:33)::operator()(const seastar::basic_sstring<char, unsigned int, 15> &, std::basic_string<char> &) const
@@ -1850,6 +1972,7 @@ type_775aa8e9ae392b52 contract_dccaac3e03bf568ca46c(type_7090d8b4d7118dc3& self,
 //@ ensures tls_reloadable_creds_consistent(self, dst)
 //@ throws true
 //@ modifies dst
+//@ ensures &self._files == &old(self._files)
 void contract_dffcbfeadffa51477110(const type_60664a3f2fb59eee& self, type_ab24cb8636b93760 filename, type_350b86692159efa3 dst);
 
 //@ target seastar::tls::credentials_builder::build_reloadable_certificate_credentials::(lambda at src/net/tls-impl.cc:690:53)::operator()(const seastar::tls::credentials_builder &, const std::unordered_set<seastar::basic_sstring<char, unsigned int, 15>> &, std::__exception_ptr::exception_ptr) const
@@ -1861,6 +1984,7 @@ void contract_dffcbfeadffa51477110(const type_60664a3f2fb59eee& self, type_ab24c
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_e131cab83af275ef6085(const type_06e7452f350b864f& self, type_63502eaf7d0ec8a3 arg0, type_186e0eccb17fb89a files, type_57beb24ed10e6c79 p);
 
 //@ target seastar::tls::server_credentials::server_credentials(seastar::shared_ptr<seastar::tls::dh_params>)
@@ -1871,6 +1995,7 @@ type_06ac888f7d20997f contract_e131cab83af275ef6085(const type_06e7452f350b864f&
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == dh
 void contract_e2ed72ece7896102919a(type_8709d3238b576320& self, type_e2ca0bdfb5a1c608 dh);
 
 //@ target seastar::tls::abstract_credentials::set_simple_pkcs12_file::(lambda at src/net/tls-impl.cc:91:55)::operator()(seastar::temporary_buffer<char>) const
@@ -1881,6 +2006,7 @@ void contract_e2ed72ece7896102919a(type_8709d3238b576320& self, type_e2ca0bdfb5a
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_e4c1654589f0de18f299(const type_5c43836c82828c80& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::tls::connect::(lambda at src/net/tls-impl.cc:727:38)::operator()(seastar::connected_socket)
@@ -1894,6 +2020,7 @@ void contract_e4c1654589f0de18f299(const type_5c43836c82828c80& self, type_5d825
 //@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_e92493ddc8608ac56d23(type_a81828a9adf31ba8& self, type_74c219ca701bddd2 s);
 
 //@ target seastar::tls::credentials_builder::build_certificate_credentials() const
@@ -1905,6 +2032,7 @@ type_50e3faf4a69f6531 contract_e92493ddc8608ac56d23(type_a81828a9adf31ba8& self,
 //@ ensures tls_credentials_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_304aad0170910911 contract_e97b115bad7c8d4a0489(const type_b2c1fe9fa6fc5e7c& self);
 
 //@ target seastar::tls::backend_name()
@@ -1915,6 +2043,7 @@ type_304aad0170910911 contract_e97b115bad7c8d4a0489(const type_b2c1fe9fa6fc5e7c&
 //@ ensures tls_session_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_387c7058f6e8c669 contract_ee08c09e380696fc4db9();
 
 //@ target seastar::read_fully::(lambda at src/net/tls-impl.cc:43:53)::operator()::(lambda at src/net/tls-impl.cc:44:38)::operator()::(lambda at src/net/tls-impl.cc:45:34)::operator()(stat)
@@ -1928,6 +2057,7 @@ type_387c7058f6e8c669 contract_ee08c09e380696fc4db9();
 //@ ensures tls_record_io_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_f97faec0841c0844 contract_f11b7fe43ee6e7b1eac3(type_77f9ca02fed91bed& self, type_91cef7714ece08fd s);
 
 //@ target seastar::tls::abstract_credentials::set_x509_key_file(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &, seastar::tls::x509_crt_format)
@@ -1939,6 +2069,7 @@ type_f97faec0841c0844 contract_f11b7fe43ee6e7b1eac3(type_77f9ca02fed91bed& self,
 //@ ensures tls_x509_cert_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_f2a80476e2459d5f6a76(type_55f3c50e439f933c& self, type_ab24cb8636b93760 cf, type_ab24cb8636b93760 kf, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::wrap_client(seastar::shared_ptr<seastar::tls::certificate_credentials>, seastar::connected_socket &&, seastar::tls::tls_options)
@@ -1950,6 +2081,7 @@ type_985ccee9f848aaa0 contract_f2a80476e2459d5f6a76(type_55f3c50e439f933c& self,
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies s
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_f2bd30c1690863767812(type_30ae71ef45a0632a cred, type_030b7df3a951d024 s, type_584512d2cffeafd0 options);
 
 //@ target seastar::tls::credentials_builder::set_x509_key(const std::basic_string_view<char> &, const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -1961,6 +2093,7 @@ type_50e3faf4a69f6531 contract_f2bd30c1690863767812(type_30ae71ef45a0632a cred, 
 //@ ensures tls_x509_cert_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._blobs == &old(self._blobs)
 void contract_f2f096d802eb57b88cd4(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec570bdf5 cert, type_5fbf8d2ec570bdf5 key, type_729757cd22cb5083 fmt);
 
 //@ target seastar::tls::credentials_builder::apply_to::(lambda at src/net/tls-impl.cc:344:9)::operator()(const std::basic_string_view<char> &, const seastar::x509_simple &) const
@@ -1971,6 +2104,7 @@ void contract_f2f096d802eb57b88cd4(type_b2c1fe9fa6fc5e7c& self, type_5fbf8d2ec57
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_f330d395b23a2e062634(const type_f50b1b9392f30943& self, type_181cd2cea60575ca key, type_4b01fc0cf3b22367 info);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::add_watch(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::experimental::fsnotifier::flags)
@@ -1982,6 +2116,7 @@ void contract_f330d395b23a2e062634(const type_f50b1b9392f30943& self, type_181cd
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._fsn != nullptr
 type_a95d6af5fb5d6b3c contract_f722ec92bca8e089e782(type_a90c5d2063fcdf32& self, type_ab24cb8636b93760 filename, type_c2af959089c12ac7 flags);
 
 //@ target seastar::tls::operator<<(std::basic_ostream<char> &, seastar::tls::subject_alt_name_type)
@@ -1992,6 +2127,7 @@ type_a95d6af5fb5d6b3c contract_f722ec92bca8e089e782(type_a90c5d2063fcdf32& self,
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_fa7e3dfcdfed418330b4(type_62ef9f4c47e26107 os, type_72907c2705f14bc7 type);
 
 //@ target seastar::tls::reloadable_credentials_base::reloading_builder::init::(lambda at src/net/tls-impl.cc:468:17)::operator()(const std::basic_string_view<char> &, const seastar::x509_simple &) const
@@ -2002,6 +2138,7 @@ type_62ef9f4c47e26107 contract_fa7e3dfcdfed418330b4(type_62ef9f4c47e26107 os, ty
 //@ ensures tls_reloadable_creds_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._all_files == &old(self._all_files)
 void contract_fc38c46586e5cdf4cc58(const type_f1e2a212615ea729& self, type_181cd2cea60575ca arg0, type_4b01fc0cf3b22367 info);
 
 //@ target seastar::tls::certificate_credentials::~certificate_credentials() noexcept
@@ -2013,6 +2150,7 @@ void contract_fc38c46586e5cdf4cc58(const type_f1e2a212615ea729& self, type_181cd
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_fc571b6f6e6bb8f37262(type_68a5b401db2401e4& self) noexcept;
 
 //@ target seastar::tls::certificate_credentials::certificate_credentials()
@@ -2023,6 +2161,7 @@ void contract_fc571b6f6e6bb8f37262(type_68a5b401db2401e4& self) noexcept;
 //@ ensures tls_credentials_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_fe14a22c3dc8fb127dff(type_68a5b401db2401e4& self);
 
 //@ target seastar::tls::connect(seastar::shared_ptr<seastar::tls::certificate_credentials>, seastar::socket_address, seastar::socket_address, seastar::tls::tls_options)
@@ -2036,6 +2175,7 @@ void contract_fe14a22c3dc8fb127dff(type_68a5b401db2401e4& self);
 //@ ensures tls_record_io_future_live(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_50e3faf4a69f6531 contract_ff11e87af204f7b3569c(type_30ae71ef45a0632a cred, type_040e9493f6a119df sa, type_040e9493f6a119df local, type_584512d2cffeafd0 options);
 
 //@ target seastar::tls::credentials_builder::set_client_auth(seastar::tls::client_auth)
@@ -2061,5 +2201,6 @@ void contract_ff6f9e5a8c606a796b2b(type_b2c1fe9fa6fc5e7c& self, type_b49bef50e8f
 //@ ensures tls_reloadable_creds_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f953b616ef86b768 contract_ffa78065cedfdd63472b(const type_b2c1fe9fa6fc5e7c& self, type_76af941d89bf89bb cb, type_571671a2c22f87ed tolerance);
 }

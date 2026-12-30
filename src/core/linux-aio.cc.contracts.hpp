@@ -46,6 +46,7 @@ bool contract_18826bd62c768c0c0000(type_7b40174db635ce5f ring);
 //@ ensures aio_iocb_bound(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5ce6b8b74761dca5 contract_3684fd20f4c802dc0a5a(type_a84bf3c702da6c0e io_context);
 
 //@ target seastar::internal::io_pgetevents(unsigned long, long, long, seastar::internal::linux_abi::io_event *, const timespec *, const __sigset_t *, bool)
@@ -92,6 +93,7 @@ int contract_755df3a792324530ddbc(int nr_events, type_e71f8b9e71292241 io_contex
 //@ ensures aio_ring_invariant(nr)
 //@ throws true
 //@ modifies io_context
+//@ ensures &nr == &old(nr)
 void contract_93b99fef3ba3655e7a79(type_1ccd4ff48d738a8a nr, type_63ac982f30cbf550 io_context);
 
 //@ target seastar::internal::try_reap_events(unsigned long, long, long, seastar::internal::linux_abi::io_event *, const timespec *, bool)

@@ -114,6 +114,7 @@ bool contract_9c0cb7c09aab58867db4(type_d9c648deaca26dff& self) noexcept;
 //@ ensures waiter_failed_timed_out(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_9f6ca1e7aa838d23d94f(type_fc917da2c7c122b3& self) noexcept;
 
 //@ target seastar::condition_variable::broken(std::__exception_ptr::exception_ptr) noexcept

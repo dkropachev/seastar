@@ -18,6 +18,7 @@ struct type_caaf764665b5d7e5;
 //@ ensures iovec_total_bytes_summed(iov, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_027b7493596affd2c02b(type_32f498ab9b0e424d iov);
 
 //@ target seastar::internal::iovec_trim_front(std::span<iovec>, unsigned long)
@@ -28,6 +29,7 @@ type_1ccd4ff48d738a8a contract_027b7493596affd2c02b(type_32f498ab9b0e424d iov);
 //@ ensures iovec_prefix_trimmed(iov, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4a31c5d54042ba6e contract_6a4e4f170ed7f94912f5(type_4a31c5d54042ba6e iov, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::internal::iovec_len(const iovec *, unsigned long)
@@ -39,5 +41,6 @@ type_4a31c5d54042ba6e contract_6a4e4f170ed7f94912f5(type_4a31c5d54042ba6e iov, t
 //@ ensures iovec_total_bytes_summed(begin, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_e209b2224bef2def510d(type_caaf764665b5d7e5 begin, type_1ccd4ff48d738a8a len);
 }

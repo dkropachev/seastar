@@ -142,6 +142,7 @@ type_bbccd59c2eb9b737 contract_15e25432b6a9f9fae597(type_1ccd4ff48d738a8a size, 
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == nr_frags
 void contract_175301577f4a76408bb7(type_938cc457593b24aa& self, type_1ccd4ff48d738a8a nr_frags);
 
 //@ target seastar::net::packet::frag(unsigned int) noexcept
@@ -167,6 +168,7 @@ type_29c789fa140112ff contract_17820c1efafe6c2e6ff7(type_938cc457593b24aa& self,
 //@ modifies self
 //@ modifies x
 //@ modifies del
+//@ ensures &self != nullptr
 void contract_1bf3fdf0aaf5e34c6998(type_938cc457593b24aa& self, type_7587669ca42e19e8 frag, type_89ea52150545c5da del, type_9b974e237aec34c7 x);
 
 //@ target seastar::net::packet::operator=(seastar::net::packet &&) noexcept
@@ -178,6 +180,7 @@ void contract_1bf3fdf0aaf5e34c6998(type_938cc457593b24aa& self, type_7587669ca42
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_5ef4df33488df4df contract_23ab2077a53b64154204(type_938cc457593b24aa& self, type_9b974e237aec34c7 x) noexcept;
 
 //@ target seastar::net::packet::linearize()
@@ -189,6 +192,7 @@ type_5ef4df33488df4df contract_23ab2077a53b64154204(type_938cc457593b24aa& self,
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self._impl
+//@ ensures &self == &old(self)
 void contract_25fe275dfac9a05bcd05(type_938cc457593b24aa& self);
 
 //@ target seastar::net::packet::impl::operator delete(void *, unsigned long) noexcept
@@ -199,6 +203,7 @@ void contract_25fe275dfac9a05bcd05(type_938cc457593b24aa& self);
 //@ ensures packet_storage_reclaimed(ptr)
 //@ throws false
 //@ modifies ptr
+//@ ensures &ptr == &old(ptr)
 void contract_2ba94c718980793795e8(type_bbccd59c2eb9b737 ptr, type_1ccd4ff48d738a8a arg1) noexcept;
 
 //@ target seastar::net::packet::impl::allocate_if_needed(std::unique_ptr<seastar::net::packet::impl>, unsigned long)
@@ -210,6 +215,7 @@ void contract_2ba94c718980793795e8(type_bbccd59c2eb9b737 ptr, type_1ccd4ff48d738
 //@ ensures packet_impl_invariants_preserved(old, result)
 //@ throws true
 //@ modifies old
+//@ ensures &result != nullptr
 type_b46b5d055067f573 contract_2d30aadf3e23b509cc3b(type_b46b5d055067f573 old, type_1ccd4ff48d738a8a extra_frags);
 
 //@ target seastar::net::packet::release()
@@ -221,6 +227,7 @@ type_b46b5d055067f573 contract_2d30aadf3e23b509cc3b(type_b46b5d055067f573 old, t
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws true
 //@ modifies self._impl
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_8aca86d60f5eabfb contract_3225a7585c283d963a96(type_938cc457593b24aa& self);
 
 //@ target seastar::net::packet::share()
@@ -244,6 +251,7 @@ type_7426afc489d0eef9 contract_3333eb9f7f532750db51(type_938cc457593b24aa& self)
 //@ ensures packet_impl_invariants_preserved(old, result)
 //@ throws true
 //@ modifies old
+//@ ensures &result != nullptr
 type_b46b5d055067f573 contract_3392c11017c5d63f8e98(type_caf3b9ce2672b705 old);
 
 //@ target seastar::net::packet::packet::(lambda at include/seastar/net/packet.hh:415:31)::operator()(const seastar::net::fragment &) const
@@ -254,6 +262,7 @@ type_b46b5d055067f573 contract_3392c11017c5d63f8e98(type_caf3b9ce2672b705 old);
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_3627d30acda252ab9e81(const type_1cb2e2a425535e3d& self, type_5f857ffe02f77fbe frag);
 
 //@ target seastar::net::packet::reset() noexcept
@@ -264,6 +273,7 @@ type_929260ad9b9ea9fe contract_3627d30acda252ab9e81(const type_1cb2e2a425535e3d&
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_367d04443149b8029a6c(type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::fragments() const noexcept
@@ -276,6 +286,7 @@ void contract_367d04443149b8029a6c(type_938cc457593b24aa& self) noexcept;
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_b45d8bfc2f975ceb contract_38b768d4f6fc706dca2c(const type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::operator bool() const noexcept
@@ -287,6 +298,7 @@ type_b45d8bfc2f975ceb contract_38b768d4f6fc706dca2c(const type_938cc457593b24aa&
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._impl != nullptr
 bool contract_3cc575d3926911614bad(const type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::impl::operator delete(void *) noexcept
@@ -297,6 +309,7 @@ bool contract_3cc575d3926911614bad(const type_938cc457593b24aa& self) noexcept;
 //@ ensures packet_storage_reclaimed(ptr)
 //@ throws false
 //@ modifies ptr
+//@ ensures &ptr == &old(ptr)
 void contract_3f3bcc815a796ca2cc69(type_bbccd59c2eb9b737 ptr) noexcept;
 
 //@ target seastar::net::packet::impl::copy(seastar::net::packet::impl *, unsigned long)
@@ -310,6 +323,7 @@ void contract_3f3bcc815a796ca2cc69(type_bbccd59c2eb9b737 ptr) noexcept;
 //@ ensures packet_impl_invariants_preserved(old, result)
 //@ throws true
 //@ modifies old
+//@ ensures &result != nullptr
 type_b46b5d055067f573 contract_4152b08fdc3d62cf1c6a(type_caf3b9ce2672b705 old, type_1ccd4ff48d738a8a nr);
 
 //@ target seastar::net::packet::packet(seastar::net::fragment, seastar::net::packet &&)
@@ -322,6 +336,7 @@ type_b46b5d055067f573 contract_4152b08fdc3d62cf1c6a(type_caf3b9ce2672b705 old, t
 //@ throws true
 //@ modifies self
 //@ modifies x
+//@ ensures self._impl == frag
 void contract_417c97fb2768cdfdded0(type_938cc457593b24aa& self, type_7587669ca42e19e8 frag, type_9b974e237aec34c7 x);
 
 //@ target seastar::net::packet::packet(seastar::net::packet &&, seastar::deleter)
@@ -335,6 +350,7 @@ void contract_417c97fb2768cdfdded0(type_938cc457593b24aa& self, type_7587669ca42
 //@ modifies self
 //@ modifies x
 //@ modifies d
+//@ ensures self._impl == x
 void contract_450f41fc8d9f2582069c(type_938cc457593b24aa& self, type_9b974e237aec34c7 x, type_89ea52150545c5da d);
 
 //@ target seastar::net::packet::release_into(type-parameter-0-0 &&)
@@ -349,6 +365,7 @@ void contract_450f41fc8d9f2582069c(type_938cc457593b24aa& self, type_9b974e237ae
 //@ throws true
 //@ modifies self._impl
 //@ modifies func
+//@ ensures &self._impl == &old(self._impl)
 void contract_4d7db2186aa248ed0133(type_938cc457593b24aa& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::net::packet::packet(seastar::net::packet &&, seastar::net::fragment, seastar::deleter)
@@ -362,6 +379,7 @@ void contract_4d7db2186aa248ed0133(type_938cc457593b24aa& self, type_4201cba68c0
 //@ modifies self
 //@ modifies x
 //@ modifies d
+//@ ensures self._impl == x
 void contract_51b9a100c0878829a6bf(type_938cc457593b24aa& self, type_9b974e237aec34c7 x, type_7587669ca42e19e8 frag, type_89ea52150545c5da d);
 
 //@ target seastar::net::packet::packet(const char *, unsigned long)
@@ -372,6 +390,7 @@ void contract_51b9a100c0878829a6bf(type_938cc457593b24aa& self, type_9b974e237ae
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_560cea249141dc289143(type_938cc457593b24aa& self, type_387c7058f6e8c669 data, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::net::packet::fragment_array() const noexcept
@@ -384,6 +403,7 @@ void contract_560cea249141dc289143(type_938cc457593b24aa& self, type_387c7058f6e
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_f6642ae788e89730 contract_5694873fc51437a1eaa3(const type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::nr_frags() const noexcept
@@ -406,6 +426,7 @@ unsigned int contract_57b7f3dbf59349223946(const type_938cc457593b24aa& self) no
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._impl == frag
 void contract_5a1b8bd8300c5efd893f(type_938cc457593b24aa& self, type_732c537639ef385a frag, type_89ea52150545c5da d);
 
 //@ target seastar::net::packet::packet()
@@ -416,6 +437,7 @@ void contract_5a1b8bd8300c5efd893f(type_938cc457593b24aa& self, type_732c537639e
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_6211b9697f4de52a9d42(type_938cc457593b24aa& self);
 
 //@ target seastar::net::packet::release::(lambda at include/seastar/net/packet.hh:306:22)::operator()(seastar::temporary_buffer<char> &&) const
@@ -426,6 +448,7 @@ void contract_6211b9697f4de52a9d42(type_938cc457593b24aa& self);
 //@ ensures packet_buffer_invariants_preserved(self, frag)
 //@ throws true
 //@ modifies frag
+//@ ensures &self == &old(self)
 void contract_63b43ad0da5253a30de5(const type_5f61b14c1ab3a2ca& self, type_7e2f108a392dad42 frag);
 
 //@ target seastar::net::packet::reserve(int)
@@ -437,6 +460,7 @@ void contract_63b43ad0da5253a30de5(const type_5f61b14c1ab3a2ca& self, type_7e2f1
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self._impl
+//@ ensures &self._impl == &old(self._impl)
 void contract_6782b072cd750380ed78(type_938cc457593b24aa& self, int n_frags);
 
 //@ target seastar::net::packet::packet::(lambda at include/seastar/net/packet.hh:430:64)::operator()() const
@@ -447,6 +471,7 @@ void contract_6782b072cd750380ed78(type_938cc457593b24aa& self, int n_frags);
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_6bdde7b3db0c273c3670(const type_cbfb795a3b89021e& self);
 
 //@ target seastar::net::packet::len() const noexcept
@@ -481,6 +506,7 @@ void contract_73709ff020e4a6faee1d(type_39b11dc5a86f8d64& self, type_1ccd4ff48d7
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._impl == frag
 void contract_74565009c5dc693040c6(type_938cc457593b24aa& self, type_7587669ca42e19e8 frag, type_89ea52150545c5da d);
 
 //@ target seastar::net::packet::pseudo_vector::operator[](unsigned long) noexcept
@@ -492,6 +518,7 @@ void contract_74565009c5dc693040c6(type_938cc457593b24aa& self, type_7587669ca42
 //@ ensures packet_frag_slot_ref(self, idx, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_29c789fa140112ff contract_789953469ed9525eb111(type_1de1d3f3d37e3b87& self, type_1ccd4ff48d738a8a idx) noexcept;
 
 //@ target seastar::net::packet::packet::(lambda at include/seastar/net/packet.hh:476:17)::operator()() const
@@ -515,6 +542,7 @@ void contract_8563eba30f2792fd17dd(const type_47bd62385820d565& self);
 //@ modifies self
 //@ modifies x
 //@ modifies buf
+//@ ensures &self != nullptr
 void contract_8734d1919dfd0bc89ca0(type_938cc457593b24aa& self, type_9b974e237aec34c7 x, type_5d82556cecb7d450 buf);
 
 //@ target seastar::net::packet::impl::unuse_internal_data()
@@ -540,6 +568,7 @@ void contract_89983ef2ca99f4278586(type_39b11dc5a86f8d64& self);
 //@ ensures packet_offload_metadata_synced(self)
 //@ throws false
 //@ modifies self._impl
+//@ ensures &self._impl == &old(self._impl)
 void contract_9038f90a653953d80e7e(type_938cc457593b24aa& self, type_176eead63bd0d515 oi) noexcept;
 
 //@ target seastar::net::packet::pseudo_vector::end() noexcept
@@ -561,6 +590,7 @@ type_f6642ae788e89730 contract_9179c94ce232451a8ec4(type_1de1d3f3d37e3b87& self)
 //@ throws false
 //@ modifies self
 //@ modifies impl
+//@ ensures self == old(impl)
 void contract_91c38ce917a3a2db9767(type_938cc457593b24aa& self, type_7d1dfecced80d05e impl) noexcept;
 
 //@ target seastar::net::packet::impl::fragments() noexcept
@@ -571,6 +601,7 @@ void contract_91c38ce917a3a2db9767(type_938cc457593b24aa& self, type_7d1dfecced8
 //@ ensures packet_impl_invariants_preserved(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._frags != nullptr
 type_b45d8bfc2f975ceb contract_96b1bffed918e5c1bf19(type_39b11dc5a86f8d64& self) noexcept;
 
 //@ target seastar::net::packet::set_rss_hash(unsigned int) noexcept
@@ -582,6 +613,7 @@ type_b45d8bfc2f975ceb contract_96b1bffed918e5c1bf19(type_39b11dc5a86f8d64& self)
 //@ ensures packet_offload_metadata_synced(self, result)
 //@ throws false
 //@ modifies self._impl
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_887d57768957f86a contract_972649432139073f7bff(type_938cc457593b24aa& self, type_b30614e938007035 hash) noexcept;
 
 //@ target seastar::net::packet::trim_back(unsigned long) noexcept
@@ -630,6 +662,7 @@ type_f6642ae788e89730 contract_a85f5144183a874cc745(type_1de1d3f3d37e3b87& self)
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == buf
 void contract_aaef4062f72947141364(type_938cc457593b24aa& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::net::packet::prepend_header(unsigned long)
@@ -641,6 +674,7 @@ void contract_aaef4062f72947141364(type_938cc457593b24aa& self, type_5d82556cecb
 //@ ensures packet_header_prepended(self, extra_size, result)
 //@ throws true
 //@ modifies self._impl
+//@ ensures &result != nullptr
 type_42f2f3d199316cda contract_ab8fcc3c760bec410d68(type_938cc457593b24aa& self, type_1ccd4ff48d738a8a extra_size);
 
 //@ target seastar::net::packet::get_header(unsigned long)
@@ -665,6 +699,7 @@ type_42f2f3d199316cda contract_ac25443c7d62f7fff285(type_938cc457593b24aa& self,
 //@ throws true
 //@ modifies self
 //@ modifies x
+//@ ensures self._impl == x
 void contract_ae08c86057bd29440c5a(type_938cc457593b24aa& self, type_9b974e237aec34c7 x, type_7587669ca42e19e8 frag);
 
 //@ target seastar::net::packet::rss_hash() const noexcept
@@ -677,6 +712,7 @@ void contract_ae08c86057bd29440c5a(type_938cc457593b24aa& self, type_9b974e237ae
 //@ ensures packet_offload_metadata_synced(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_887d57768957f86a contract_b213ff5e33fd9a4995e8(const type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::impl::impl(seastar::net::fragment, unsigned long)
@@ -702,6 +738,7 @@ void contract_b33baf0c1e839fbcb744(type_39b11dc5a86f8d64& self, type_7587669ca42
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_b9135144dfb7d58f6f1e(const type_05d97d8691166d6a& self);
 
 //@ target seastar::net::packet::memory() const noexcept
@@ -714,6 +751,7 @@ void contract_b9135144dfb7d58f6f1e(const type_05d97d8691166d6a& self);
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_bf2e8a80c99a81f5cbbd(const type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::pseudo_vector::pseudo_vector(seastar::net::fragment *, unsigned long) noexcept
@@ -736,6 +774,7 @@ void contract_c341963acb47a26aa475(type_1de1d3f3d37e3b87& self, type_f6642ae788e
 //@ ensures packet_offload_metadata_synced(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5bf71c539d8efec1 contract_ca467167b4c412f73072(type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::share(unsigned long, unsigned long)
@@ -759,6 +798,7 @@ type_7426afc489d0eef9 contract_ca531bd0f27e33286fab(type_938cc457593b24aa& self,
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == bufs
 void contract_cd49a86345eb481b56d5(type_938cc457593b24aa& self, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::net::packet::prepend_uninitialized_header::(lambda at include/seastar/net/packet.hh:607:21)::operator()() const
@@ -780,6 +820,7 @@ void contract_cf40d31111b8dbafe85a(const type_c1ba2fc1b38717db& self);
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws true
 //@ modifies self._impl
+//@ ensures (result == true || result == false) && &self._impl != nullptr
 bool contract_d09e5a7c5ce5e9f127a6(type_938cc457593b24aa& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::net::packet::append(seastar::net::packet &&)
@@ -805,6 +846,7 @@ void contract_d0abf824e8af3d861fcc(type_938cc457593b24aa& self, type_9b974e237ae
 //@ ensures packet_buffer_invariants_preserved(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7426afc489d0eef9 contract_d1c80f03bd3c5cfa7e39(type_387c7058f6e8c669 data, type_1ccd4ff48d738a8a len) noexcept;
 
 //@ target seastar::net::packet::get_offload_info() const noexcept
@@ -817,6 +859,7 @@ type_7426afc489d0eef9 contract_d1c80f03bd3c5cfa7e39(type_387c7058f6e8c669 data, 
 //@ ensures packet_offload_metadata_synced(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_176eead63bd0d515 contract_d4844fb3b591d6b2dc68(const type_938cc457593b24aa& self) noexcept;
 
 //@ target seastar::net::packet::impl::using_internal_data() const noexcept
@@ -838,6 +881,7 @@ bool contract_d8e590cc6633a900f43b(const type_39b11dc5a86f8d64& self) noexcept;
 //@ ensures packet_impl_invariants_preserved(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b46b5d055067f573 contract_d98ee31ef5a16cd4b255(type_1ccd4ff48d738a8a nr_frags);
 
 //@ target seastar::net::packet::packet(type-parameter-0-0, type-parameter-0-0, seastar::deleter)
@@ -848,6 +892,7 @@ type_b46b5d055067f573 contract_d98ee31ef5a16cd4b255(type_1ccd4ff48d738a8a nr_fra
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._impl == begin
 void contract_da4652bf23f769487a8e(type_938cc457593b24aa& self, type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end, type_89ea52150545c5da del);
 
 //@ target seastar::net::packet::make_null_packet() noexcept
@@ -858,6 +903,7 @@ void contract_da4652bf23f769487a8e(type_938cc457593b24aa& self, type_b0b0485265e
 //@ ensures packet_buffer_invariants_preserved(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7426afc489d0eef9 contract_e82f72a1ac4921b0dd32() noexcept;
 
 //@ target seastar::net::packet::impl::impl(const seastar::net::packet::impl &)
@@ -877,6 +923,7 @@ void contract_ed2e1a6ffbf5ca9e4db9(type_39b11dc5a86f8d64& self, type_0ec17517c72
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == frag
 void contract_efa5ce9c645a1b3fc13e(type_938cc457593b24aa& self, type_7587669ca42e19e8 frag);
 
 //@ target seastar::net::packet::frag(unsigned int) const noexcept
@@ -900,6 +947,7 @@ type_7587669ca42e19e8 contract_f02368deacccf9b24cd4(const type_938cc457593b24aa&
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_f603fe6c2a29eca1c23c(type_938cc457593b24aa& self, type_9b974e237aec34c7 x) noexcept;
 
 //@ target seastar::net::packet::get_header(unsigned long, unsigned long)

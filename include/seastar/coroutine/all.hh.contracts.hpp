@@ -64,6 +64,7 @@ struct record_73e7bf4c680ea0a753de;
 //@ ensures all_exceptions_drained_and_none_failed(futures)
 //@ throws any_future_failed_and_all_exceptions_drained(futures)
 //@ modifies futures
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0f20fbf558bc29581f0f(const type_1835343813ce99f4& self, type_97a78d7f30bf16ed futures);
 
 //@ target seastar::coroutine::all::intermediate_task::run_and_dispose() noexcept
@@ -75,6 +76,7 @@ type_929260ad9b9ea9fe contract_0f20fbf558bc29581f0f(const type_1835343813ce99f4&
 //@ ensures intermediate_task_resolved_destroyed_and_next_processed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_249b4f0ab34c6bf1326a(type_87247cb8d500b5ed& self) noexcept;
 
 //@ target seastar::coroutine::all::awaiter::await_suspend(std::coroutine_handle<type-parameter-1-0>, std::source_location)
@@ -92,6 +94,7 @@ void contract_249b4f0ab34c6bf1326a(type_87247cb8d500b5ed& self) noexcept;
 //@ modifies self.when_ready
 //@ modifies self._continuation_storage
 //@ modifies self.state
+//@ ensures &self == &old(self)
 void contract_3b086f950de22a2da9f3(type_3d41b6ea678325e9& self, type_b14640abceeef68b h, type_60ce8a633809b33c sl);
 
 //@ target seastar::coroutine::all::awaiter::await_ready() const
@@ -116,6 +119,7 @@ bool contract_4f6b939f59dd466c860c(const type_3d41b6ea678325e9& self);
 //@ ensures all_futures_launched(self, funcs)
 //@ throws false
 //@ modifies self
+//@ ensures self == old(funcs)
 void contract_51286b2c7fa3ffbe2527(type_8cc8287139f9baec& self, type_f0b1bcc0ec7c46ce funcs);
 
 //@ target seastar::coroutine::<deduction guide for all>(type-parameter-0-0 &&, type-parameter-0-1 &&...)
@@ -147,6 +151,7 @@ void contract_7d3208003d4ccb48c532(type_3d41b6ea678325e9& self, type_8e4b7f04d2c
 //@ ensures non_void_values_extracted_and_captured_futures_consumed(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7e4fb5686648b88264be(const type_3fbbec0899cb6043& self, type_e2d674099f3499c2 arg0);
 
 //@ target seastar::coroutine::all::operator co_await()
@@ -158,6 +163,7 @@ type_929260ad9b9ea9fe contract_7e4fb5686648b88264be(const type_3fbbec0899cb6043&
 //@ ensures awaiter_references_all(result, self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_765e666014356378 contract_ce841adfcd112c2246fc(type_8cc8287139f9baec& self);
 
 //@ target seastar::coroutine::all::intermediate_task::intermediate_task<idx>(seastar::coroutine::all::awaiter &)
@@ -179,6 +185,7 @@ void contract_d0841abb6eaf574866f1(type_87247cb8d500b5ed& self, type_6909194ae71
 //@ ensures result_equals_all_available(result, futures)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d6b4ca6ae867192e516d(const type_21654299e3cfb217& self, type_d63d2bd2fa422386 futures);
 
 //@ target seastar::coroutine::all::awaiter::process()
@@ -193,6 +200,7 @@ type_929260ad9b9ea9fe contract_d6b4ca6ae867192e516d(const type_21654299e3cfb217&
 //@ throws false
 //@ modifies self._continuation_storage
 //@ modifies self.state
+//@ ensures &self._continuation_storage == &old(self._continuation_storage)
 void contract_f692c6a7474e0efe44ac(type_3d41b6ea678325e9& self);
 
 //@ target seastar::coroutine::all::awaiter::await_resume()
@@ -207,5 +215,6 @@ void contract_f692c6a7474e0efe44ac(type_3d41b6ea678325e9& self);
 //@ ensures non_void_values_extracted(self, result)
 //@ throws any_future_failed_and_all_exceptions_drained(self)
 //@ modifies self.state
+//@ ensures &result != nullptr
 type_d359107657b46c61 contract_f8b5d88466d8d5c66c84(type_3d41b6ea678325e9& self);
 }

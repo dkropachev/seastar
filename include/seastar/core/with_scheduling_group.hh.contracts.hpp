@@ -26,6 +26,7 @@ struct record_5efa0b96897763daf2ee;
 //@ ensures scheduling_group_config_consistent(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_34985f962016cc5fa177(type_d4ff23ae7cf91a39 sg, type_ebf8a72359821bd9 func) noexcept;
 
 //@ target seastar::with_scheduling_group(seastar::scheduling_group, type-parameter-0-0, type-parameter-0-1 &&...) noexcept
@@ -52,5 +53,6 @@ type_929260ad9b9ea9fe contract_620b51360ac12e85cafe(type_d4ff23ae7cf91a39 sg, ty
 //@ ensures scheduling_group_config_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_fff047cc25511dcc9068(type_12ec59e7e8475e65& self);
 }

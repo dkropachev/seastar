@@ -50,6 +50,7 @@ type_0750fddd0372e139 contract_8f71e778164fdafc298e(type_b024cea85010daf3& self)
 //@ ensures payload_unmasked_with_key(self, p, n)
 //@ throws false
 //@ modifies p
+//@ ensures &self._masking_key == &old(self._masking_key)
 void contract_777c56fc39d571ac2672(type_338283102d359e71& self, type_1dfeafcc4c61174f p, type_1ccd4ff48d738a8a n);
 
 //@ target seastar::experimental::websocket::frame_header::get_rsv1()
@@ -126,6 +127,7 @@ void contract_289db85c6e2759127a6a(type_b024cea85010daf3& self, type_387c7058f6e
 //@ ensures continue_consuming_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27f8a0edb7418b0c contract_fe2a6b2c1cb892019f98();
 
 //@ target seastar::experimental::websocket::websocket_parser::is_valid()
@@ -166,6 +168,7 @@ bool contract_9a62602c4cab78368986(type_338283102d359e71& self);
 //@ ensures stop_consuming_future(data, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27f8a0edb7418b0c contract_e83f3e34fb75244a359b(type_d504d781618248ea data);
 
 //@ target seastar::experimental::websocket::frame_header::get_length()

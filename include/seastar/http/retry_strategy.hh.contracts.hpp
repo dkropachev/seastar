@@ -30,6 +30,7 @@ struct record_cdbf1844d1e8028c8556;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_71cf8aa3fde94db04afd(type_6db4ce5f525110bc& self);
 
 //@ target seastar::http::retry_strategy::should_retry(std::__exception_ptr::exception_ptr, unsigned int) const

@@ -18,6 +18,7 @@ struct type_dcd3d31da154d878;
 //@ ensures retry_bounded_by_max_retries(self, error, attempted_retries, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._max_retries == old(self._max_retries) && &result != nullptr
 type_dcd3d31da154d878 contract_3630b5050700a1e27f51(const type_2331b9b24a6cc5c5& self, type_57beb24ed10e6c79 error, unsigned int attempted_retries);
 
 //@ target seastar::http::default_retry_strategy::default_retry_strategy()
@@ -46,6 +47,7 @@ void contract_8e9ae5aea989348cae91(type_2331b9b24a6cc5c5& self, unsigned int max
 //@ ensures always_false_retry_future(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (false)
 type_dcd3d31da154d878 contract_e5f288998df133df8acc(const type_c3811850d913976c& self, type_57beb24ed10e6c79 error, unsigned int arg1);
 
 //@ target seastar::http::is_retryable_exception(std::__exception_ptr::exception_ptr)

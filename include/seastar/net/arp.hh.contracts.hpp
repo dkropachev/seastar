@@ -90,6 +90,7 @@ struct record_3a37d9335a1e3e96b56c;
 //@ ensures arp_error_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_14cc34765dd019e4421f(type_0ac338842b2cf5b8& self);
 
 //@ target seastar::net::arp_for::received(seastar::net::packet)
@@ -103,6 +104,7 @@ void contract_14cc34765dd019e4421f(type_0ac338842b2cf5b8& self);
 //@ ensures arp_resolution_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_19ee4bb3f2910097d898(type_cf66316e759307c7& self, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::arp_for::lookup(const type-parameter-0-0::address_type &)
@@ -116,6 +118,7 @@ type_985ccee9f848aaa0 contract_19ee4bb3f2910097d898(type_cf66316e759307c7& self,
 //@ ensures arp_resolution_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._table != nullptr
 type_2651374fbb2ef9c7 contract_36c13aa12fcae48d583e(type_cf66316e759307c7& self, type_12ce136012660cfa paddr);
 
 //@ target seastar::net::arp_timeout_error::arp_timeout_error()
@@ -126,6 +129,7 @@ type_2651374fbb2ef9c7 contract_36c13aa12fcae48d583e(type_cf66316e759307c7& self,
 //@ ensures arp_error_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_46b0ac78b055dd176193(type_33e67ec9da877966& self);
 
 //@ target seastar::net::arp_for::arp_hdr::write(char *) const
@@ -137,6 +141,7 @@ void contract_46b0ac78b055dd176193(type_33e67ec9da877966& self);
 //@ ensures arp_header_wire_valid(self, p)
 //@ throws true
 //@ modifies p
+//@ ensures self == old(self)
 void contract_4d575d72751d9c1f3fcc(const type_f9633da2ce50d995& self, type_95b6dac1fe486b61 p);
 
 //@ target seastar::net::arp_for_protocol::received(seastar::net::packet)
@@ -162,6 +167,7 @@ type_985ccee9f848aaa0 contract_4f238cc495638e4c504e(type_e2c3feca5e7bd991& self,
 //@ ensures arp_table_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._arp.l2self())
 type_659a633aa76f08e4 contract_5c4137927aa4008533cf(const type_cf66316e759307c7& self) noexcept;
 
 //@ target seastar::net::arp_for::make_query_packet(type-parameter-0-0::address_type)
@@ -173,6 +179,7 @@ type_659a633aa76f08e4 contract_5c4137927aa4008533cf(const type_cf66316e759307c7&
 //@ ensures arp_table_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._l3self != nullptr
 type_7426afc489d0eef9 contract_6f478a750a4c6ad9f699(type_cf66316e759307c7& self, type_9674d005d70bc17a paddr);
 
 //@ target seastar::net::arp_for::send_query(const type-parameter-0-0::address_type &)
@@ -186,6 +193,7 @@ type_7426afc489d0eef9 contract_6f478a750a4c6ad9f699(type_cf66316e759307c7& self,
 //@ ensures arp_resolution_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_746c49c3881f51d61e0c(type_cf66316e759307c7& self, type_12ce136012660cfa paddr);
 
 //@ target seastar::net::arp_for::arp_hdr::read(const char *)
@@ -196,6 +204,7 @@ type_985ccee9f848aaa0 contract_746c49c3881f51d61e0c(type_cf66316e759307c7& self,
 //@ ensures arp_header_wire_valid(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ac91de5c66b87d56 contract_858c97aaabb14f3d34ab(type_387c7058f6e8c669 p);
 
 //@ target seastar::net::arp_for::lookup::(lambda at include/seastar/net/arp.hh:224:41)::operator()() const
@@ -206,6 +215,7 @@ type_ac91de5c66b87d56 contract_858c97aaabb14f3d34ab(type_387c7058f6e8c669 p);
 //@ ensures arp_table_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_8c24582a13e2f311739d(const type_007e3c4dcc89c5c4& self);
 
 //@ target seastar::net::arp_for::arp_hdr::size()
@@ -216,6 +226,7 @@ type_929260ad9b9ea9fe contract_8c24582a13e2f311739d(const type_007e3c4dcc89c5c4&
 //@ ensures arp_header_wire_valid(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_a057ee201ce80bb7b90a();
 
 //@ target seastar::net::arp_for::send(seastar::net::ethernet_address, seastar::net::packet)
@@ -227,6 +238,7 @@ type_1ccd4ff48d738a8a contract_a057ee201ce80bb7b90a();
 //@ ensures arp_table_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._arp == &old(self._arp)
 void contract_a258b0a5170e292370c0(type_cf66316e759307c7& self, type_659a633aa76f08e4 to, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::arp::arp_hdr::read(const char *)
@@ -237,6 +249,7 @@ void contract_a258b0a5170e292370c0(type_cf66316e759307c7& self, type_659a633aa76
 //@ ensures arp_header_wire_valid(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ac91de5c66b87d56 contract_a47603bf412ea44a7c3d(type_387c7058f6e8c669 p);
 
 //@ target seastar::net::arp_for_protocol::forward(seastar::net::forward_hash &, seastar::net::packet &, unsigned long)
@@ -250,6 +263,7 @@ type_ac91de5c66b87d56 contract_a47603bf412ea44a7c3d(type_387c7058f6e8c669 p);
 //@ modifies self
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures result == (false)
 bool contract_a8f542111548d895c9d1(type_e2c3feca5e7bd991& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::arp_for::learn(seastar::net::ethernet_address, type-parameter-0-0::address_type)
@@ -261,6 +275,7 @@ bool contract_a8f542111548d895c9d1(type_e2c3feca5e7bd991& self, type_1909dd06fb1
 //@ ensures arp_table_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._table == &old(self._table)
 void contract_cbd8748e4a89f2872e1f(type_cf66316e759307c7& self, type_659a633aa76f08e4 hwaddr, type_9674d005d70bc17a paddr);
 
 //@ target seastar::net::arp_for::arp_for<L3>(seastar::net::arp &)
@@ -272,6 +287,7 @@ void contract_cbd8748e4a89f2872e1f(type_cf66316e759307c7& self, type_659a633aa76
 //@ throws true
 //@ modifies self
 //@ modifies a
+//@ ensures self == a
 void contract_daa76526b9f12a505b50(type_cf66316e759307c7& self, type_177f005b7421a06f a);
 
 //@ target seastar::net::arp::arp_hdr::size()
@@ -292,6 +308,7 @@ type_1ccd4ff48d738a8a contract_db4d77ba7c7803869c22();
 //@ ensures arp_error_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == msg
 void contract_de3888912bf06a5bfddd(type_36da21d171a58dd8& self, type_ddaeb94057014449 msg);
 
 //@ target seastar::net::arp_for::handle_request(seastar::net::arp_for::arp_hdr *)
@@ -306,6 +323,7 @@ void contract_de3888912bf06a5bfddd(type_36da21d171a58dd8& self, type_ddaeb940570
 //@ throws true
 //@ modifies self
 //@ modifies ah
+//@ ensures &result != nullptr && &self._l3self != nullptr
 type_985ccee9f848aaa0 contract_df9e297d7d6f4a8b18ca(type_cf66316e759307c7& self, type_97e870fa4cd2217a ah);
 
 //@ target seastar::net::arp_for::set_self_addr(type-parameter-0-0::address_type)
@@ -317,6 +335,7 @@ type_985ccee9f848aaa0 contract_df9e297d7d6f4a8b18ca(type_cf66316e759307c7& self,
 //@ ensures arp_table_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._l3self == addr
 void contract_e49054c723da654fb489(type_cf66316e759307c7& self, type_9674d005d70bc17a addr);
 
 //@ target seastar::net::arp::l2self() const noexcept
@@ -329,6 +348,7 @@ void contract_e49054c723da654fb489(type_cf66316e759307c7& self, type_9674d005d70
 //@ ensures arp_table_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._netif == old(self._netif) && &result != nullptr
 type_34361a0304b4535c contract_ee32517c9cad1f825ea2(const type_379602454f1ce21f& self) noexcept;
 
 //@ target seastar::net::arp_for_protocol::~arp_for_protocol()
@@ -340,6 +360,7 @@ type_34361a0304b4535c contract_ee32517c9cad1f825ea2(const type_379602454f1ce21f&
 //@ ensures arp_table_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_fe8bba1859619a4c10b9(type_e2c3feca5e7bd991& self);
 
 //@ target seastar::net::arp_for::run()
@@ -351,5 +372,6 @@ void contract_fe8bba1859619a4c10b9(type_e2c3feca5e7bd991& self);
 //@ ensures arp_table_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_fffec0d1fcaa9b398163(type_cf66316e759307c7& self);
 }

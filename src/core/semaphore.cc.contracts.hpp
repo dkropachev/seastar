@@ -40,6 +40,7 @@ struct type_f9b40377a38f0d8f;
 //@ ensures formatted_or_empty(self, msg)
 //@ throws false
 //@ modifies self._msg
+//@ ensures self == msg
 void contract_053b19fcfd053398ac3b(type_216afd7702a6e835& self, type_944a8c1d9b091ec2 msg) noexcept;
 
 //@ target seastar::semaphore_aborted::what() const noexcept
@@ -59,6 +60,7 @@ type_387c7058f6e8c669 contract_0cbc3fce84c8c050a583(const type_82eedc555ad9dacd&
 //@ ensures created_from_name(result, self)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_998223d77244a080 contract_2443c47d1696f0795354(const type_01588a7e4b84033d& self) noexcept;
 
 //@ target seastar::named_semaphore_exception_factory::timeout() const noexcept
@@ -69,6 +71,7 @@ type_998223d77244a080 contract_2443c47d1696f0795354(const type_01588a7e4b84033d&
 //@ ensures created_from_name(result, self)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_7e78ab1cf5ad526b contract_2573f8bc5bfe53b1c201(const type_01588a7e4b84033d& self) noexcept;
 
 //@ target seastar::semaphore_default_exception_factory::aborted() noexcept
@@ -79,6 +82,7 @@ type_7e78ab1cf5ad526b contract_2573f8bc5bfe53b1c201(const type_01588a7e4b84033d&
 //@ ensures default_semaphore_aborted_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_caa902d69a7023f0 contract_29bfeb020bb6afbe6d8b() noexcept;
 
 //@ target seastar::named_semaphore_timed_out::what() const noexcept
@@ -89,6 +93,7 @@ type_caa902d69a7023f0 contract_29bfeb020bb6afbe6d8b() noexcept;
 //@ ensures cstr_nonnull(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._msg == old(self._msg) && &result != nullptr
 type_387c7058f6e8c669 contract_2de17a0d7351a5fc6986(const type_00f99ff476c21b5e& self) noexcept;
 
 //@ target seastar::semaphore_timed_out::what() const noexcept
@@ -117,6 +122,7 @@ type_387c7058f6e8c669 contract_411c68195f4e33ef37e0(const type_3f520ad72f03223b&
 //@ ensures formatted_or_empty(self, msg)
 //@ throws false
 //@ modifies self._msg
+//@ ensures self == msg
 void contract_47b8381e703a2920b518(type_00f99ff476c21b5e& self, type_944a8c1d9b091ec2 msg) noexcept;
 
 //@ target seastar::semaphore_default_exception_factory::broken() noexcept
@@ -127,6 +133,7 @@ void contract_47b8381e703a2920b518(type_00f99ff476c21b5e& self, type_944a8c1d9b0
 //@ ensures default_broken_semaphore_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f9b40377a38f0d8f contract_4f11bf4c1f4bdee9106b() noexcept;
 
 //@ target seastar::named_semaphore_aborted::what() const noexcept
@@ -137,6 +144,7 @@ type_f9b40377a38f0d8f contract_4f11bf4c1f4bdee9106b() noexcept;
 //@ ensures cstr_nonnull(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._msg == old(self._msg) && &result != nullptr
 type_387c7058f6e8c669 contract_51ebef4f7c034de2c408(const type_3c3aee24acaf97df& self) noexcept;
 
 //@ target seastar::named_semaphore_exception_factory::broken() const noexcept
@@ -147,6 +155,7 @@ type_387c7058f6e8c669 contract_51ebef4f7c034de2c408(const type_3c3aee24acaf97df&
 //@ ensures created_from_name(result, self)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_9554249a7d8add4d contract_743e3a12e91f1870895e(const type_01588a7e4b84033d& self) noexcept;
 
 //@ target seastar::broken_named_semaphore::what() const noexcept
@@ -157,6 +166,7 @@ type_9554249a7d8add4d contract_743e3a12e91f1870895e(const type_01588a7e4b84033d&
 //@ ensures cstr_nonnull(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._msg == old(self._msg) && &result != nullptr
 type_387c7058f6e8c669 contract_aedc00fc888a9655b4f8(const type_216afd7702a6e835& self) noexcept;
 
 //@ target seastar::named_semaphore_aborted::named_semaphore_aborted(std::basic_string_view<char>) noexcept
@@ -167,6 +177,7 @@ type_387c7058f6e8c669 contract_aedc00fc888a9655b4f8(const type_216afd7702a6e835&
 //@ ensures formatted_or_empty(self, msg)
 //@ throws false
 //@ modifies self._msg
+//@ ensures self == msg
 void contract_cff43d517161e37a1697(type_3c3aee24acaf97df& self, type_944a8c1d9b091ec2 msg) noexcept;
 
 //@ target seastar::semaphore_default_exception_factory::timeout() noexcept
@@ -177,5 +188,6 @@ void contract_cff43d517161e37a1697(type_3c3aee24acaf97df& self, type_944a8c1d9b0
 //@ ensures default_semaphore_timeout_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7f93c52e362550c2 contract_e5c78604f2017469cfa9() noexcept;
 }

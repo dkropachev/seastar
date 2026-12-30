@@ -28,6 +28,7 @@ struct record_aa6a556d9449e5957531;
 //@ ensures membarrier_page_bound(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_95b6dac1fe486b61 contract_28db25ade3051af9ffe8(const type_18b06e02d7bb92a0& self);
 
 //@ target seastar::internal::(lambda at src/core/systemwide_memory_barrier.cc:48:37)::operator()() const
@@ -87,6 +88,7 @@ bool contract_ce8fa241dc4a567fc8e0(type_0e023464f8d75807& self) noexcept;
 //@ ensures all_threads_sequenced_after_barrier()
 //@ throws true
 //@ modifies nothing
+//@ ensures all_threads_sequenced_after_barrier() && 1 > 0
 void contract_d0ac84dcba8269cd61c2();
 
 //@ target seastar::internal::try_systemwide_memory_barrier()

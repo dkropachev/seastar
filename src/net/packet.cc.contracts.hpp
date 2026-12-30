@@ -62,6 +62,7 @@ void contract_064a82cae0e36602ed3b(type_938cc457593b24aa& self, type_1ccd4ff48d7
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_082899246c5a5a4c2539(type_3c44bf7a10443537& self);
 
 //@ target seastar::net::packet::linearize::(lambda at src/net/packet.cc:62:40)::operator()() const
@@ -92,6 +93,7 @@ void contract_3830ce911a9336031f69(const type_fcb17fa0f09193a1& self);
 //@ ensures net_formatted_to_stream(result)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_4d5daec0d3b01dc2843f(type_62ef9f4c47e26107 os, type_21677a705451ebe7 p);
 
 //@ target seastar::net::operator<<::(lambda at src/net/packet.cc:94:59)::operator()(int) const
@@ -102,6 +104,7 @@ type_62ef9f4c47e26107 contract_4d5daec0d3b01dc2843f(type_62ef9f4c47e26107 os, ty
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_6611f02107ca685236fb(const type_49815ca1c464370a& self, int c);
 
 //@ target seastar::net::packet::free_on_cpu(unsigned int, std::function<void ()>)
@@ -115,6 +118,7 @@ bool contract_6611f02107ca685236fb(const type_49815ca1c464370a& self, int c);
 //@ ensures packet_buffer_invariants_preserved(self, result)
 //@ throws true
 //@ modifies self._impl
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_7426afc489d0eef9 contract_859ceb58111459ea396b(type_938cc457593b24aa& self, unsigned int cpu, type_cfab180a19076155 cb);
 
 //@ target seastar::net::packet::free_on_cpu::(lambda at src/net/packet.cc:72:47)::operator()()
@@ -126,5 +130,6 @@ type_7426afc489d0eef9 contract_859ceb58111459ea396b(type_938cc457593b24aa& self,
 //@ ensures packet_buffer_invariants_preserved(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b1546dd42be1c318ab26(type_44ab07830105d20d& self);
 }

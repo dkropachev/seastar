@@ -112,6 +112,7 @@ type_1ccd4ff48d738a8a contract_0c4e2f4f7dfed39296e5(const type_11e3c407e58dc6a5&
 //@ ensures traces_equal(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_13528a37d549a4d3fc3a(const type_8869646aa908fd96& self, type_fcbe27e9b6bb57d9 other);
 
 //@ target std::hash::operator()(const seastar::simple_backtrace &) const
@@ -123,6 +124,7 @@ bool contract_13528a37d549a4d3fc3a(const type_8869646aa908fd96& self, type_fcbe2
 //@ ensures trace_callback_or_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (b.hash())
 type_1ccd4ff48d738a8a contract_1fa9b026eacd4850cf2b(const type_c5d5b58d160f9293& self, type_04542ef4ecbeeac8 b);
 
 //@ target std::hash::operator()(const seastar::tasktrace &) const
@@ -134,6 +136,7 @@ type_1ccd4ff48d738a8a contract_1fa9b026eacd4850cf2b(const type_c5d5b58d160f9293&
 //@ ensures trace_callback_or_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (b.hash())
 type_1ccd4ff48d738a8a contract_243e1c868b7cbabaf0ac(const type_230f413ede912b00& self, type_1aec717fc0cbff75 b);
 
 //@ target seastar::internal::backtraced::backtraced<Exc>(type-parameter-1-0 &&...)
@@ -146,6 +149,7 @@ type_1ccd4ff48d738a8a contract_243e1c868b7cbabaf0ac(const type_230f413ede912b00&
 //@ throws true
 //@ modifies self
 //@ modifies args
+//@ ensures self == old(args)
 void contract_36243e7551badae7b01d(type_6d0d1d3f8c61a486& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::simple_backtrace::simple_backtrace(boost::container::static_vector<seastar::frame, 64>) noexcept
@@ -157,6 +161,7 @@ void contract_36243e7551badae7b01d(type_6d0d1d3f8c61a486& self, type_7d8e6edaa97
 //@ ensures backtrace_frames_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == f
 void contract_42ee7b2623315d253686(type_7166a96746890276& self, type_5242ceddb243aa89 f) noexcept;
 
 //@ target seastar::simple_backtrace::simple_backtrace() noexcept
@@ -168,6 +173,7 @@ void contract_42ee7b2623315d253686(type_7166a96746890276& self, type_5242ceddb24
 //@ ensures backtrace_frames_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_4890657a7d8a249f19e8(type_7166a96746890276& self) noexcept;
 
 //@ target seastar::tasktrace::tasktrace()
@@ -179,6 +185,7 @@ void contract_4890657a7d8a249f19e8(type_7166a96746890276& self) noexcept;
 //@ ensures tasktrace_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_48e5ae808fe98209d25c(type_11e3c407e58dc6a5& self);
 
 //@ target seastar::simple_backtrace::operator==(const seastar::simple_backtrace &) const noexcept
@@ -191,6 +198,7 @@ void contract_48e5ae808fe98209d25c(type_11e3c407e58dc6a5& self);
 //@ ensures traces_equal(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._hash != nullptr
 bool contract_4d036302a08391db350c(const type_7166a96746890276& self, type_bb556d45569fbbef o) noexcept;
 
 //@ target seastar::make_backtraced_exception_ptr(type-parameter-0-1 &&...)
@@ -202,6 +210,7 @@ bool contract_4d036302a08391db350c(const type_7166a96746890276& self, type_bb556
 //@ ensures backtraced_exception_ptr_created(args, result)
 //@ throws true
 //@ modifies args
+//@ ensures &result != nullptr
 type_57beb24ed10e6c79 contract_502ffff0af2d9cb9f7bb(type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::internal::backtraced::what() const noexcept
@@ -214,6 +223,7 @@ type_57beb24ed10e6c79 contract_502ffff0af2d9cb9f7bb(type_7d8e6edaa97ceb7e args);
 //@ ensures non_null_what_cstr(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._backtrace == old(self._backtrace) && &result != nullptr
 type_387c7058f6e8c669 contract_5640b7360a15745805bc(const type_6d0d1d3f8c61a486& self) noexcept;
 
 //@ target seastar::tasktrace::operator!=(const seastar::tasktrace &) const noexcept
@@ -226,6 +236,7 @@ type_387c7058f6e8c669 contract_5640b7360a15745805bc(const type_6d0d1d3f8c61a486&
 //@ ensures traces_unequal(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_5f09fe484c7bbeaf6ebc(const type_11e3c407e58dc6a5& self, type_488d9f7621bd64d9 o) noexcept;
 
 //@ target fmt::v11::formatter::parse(fmt::parse_context<char> &)
@@ -238,6 +249,7 @@ bool contract_5f09fe484c7bbeaf6ebc(const type_11e3c407e58dc6a5& self, type_488d9
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_69bf54798739356f6139(type_5e3d895fa60ec6af& self, type_41b8b69c2e343099 ctx);
 
 //@ target fmt::v11::formatter::parse(fmt::parse_context<char> &)
@@ -250,6 +262,7 @@ type_ef9baedff2f457dd contract_69bf54798739356f6139(type_5e3d895fa60ec6af& self,
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_6be14f07c55e03951520(type_c6acd3deffb0fa04& self, type_41b8b69c2e343099 ctx);
 
 //@ target fmt::v11::formatter::parse(fmt::parse_context<char> &)
@@ -262,6 +275,7 @@ type_ef9baedff2f457dd contract_6be14f07c55e03951520(type_c6acd3deffb0fa04& self,
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_6d1204473b39f3dd1533(type_356cb9029ce6d1fa& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::task_entry::operator==(const seastar::task_entry &) const noexcept
@@ -274,6 +288,7 @@ type_ef9baedff2f457dd contract_6d1204473b39f3dd1533(type_356cb9029ce6d1fa& self,
 //@ ensures traces_equal(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._task_type != nullptr
 bool contract_ae1868a8e7f1e7ebc2ff(const type_96a468e1ac06d233& self, type_3695a7782a08a340 o) noexcept;
 
 //@ target seastar::backtrace(type-parameter-0-0 &&, bool)
@@ -287,6 +302,7 @@ bool contract_ae1868a8e7f1e7ebc2ff(const type_96a468e1ac06d233& self, type_3695a
 //@ ensures backtrace_frames_visited(func)
 //@ throws true
 //@ modifies func
+//@ ensures &func == &old(func)
 void contract_ae1ee3c3b27b66051ca2(type_4201cba68c0c3f34 func, bool incremental);
 
 //@ target seastar::throw_with_backtrace(type-parameter-0-1 &&...)
@@ -297,6 +313,7 @@ void contract_ae1ee3c3b27b66051ca2(type_4201cba68c0c3f34 func, bool incremental)
 //@ ensures false
 //@ throws true
 //@ modifies args
+//@ ensures &args == &old(args)
 void contract_b138ab899465c5e14703(type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::simple_backtrace::hash() const noexcept
@@ -319,6 +336,7 @@ type_1ccd4ff48d738a8a contract_c29cdd726b308d32ee3b(const type_7166a96746890276&
 //@ ensures hash_computed(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_c2d1c3d1d91d5bd79cfa(const type_96a468e1ac06d233& self) noexcept;
 
 //@ target seastar::simple_backtrace::operator!=(const seastar::simple_backtrace &) const noexcept
@@ -331,6 +349,7 @@ type_1ccd4ff48d738a8a contract_c2d1c3d1d91d5bd79cfa(const type_96a468e1ac06d233&
 //@ ensures traces_unequal(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_c6497d6e51d78938a49e(const type_7166a96746890276& self, type_bb556d45569fbbef o) noexcept;
 
 //@ target seastar::simple_backtrace::delimeter() const noexcept
@@ -353,6 +372,7 @@ char contract_c658989b1b63bafe339b(const type_7166a96746890276& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_c9c5f832813d131bcbfd(type_34ca5279e23def00& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::tasktrace::operator=(const seastar::tasktrace &)
@@ -364,6 +384,7 @@ type_ef9baedff2f457dd contract_c9c5f832813d131bcbfd(type_34ca5279e23def00& self,
 //@ ensures tasktrace_copied(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_7fe4035bfb707a9b contract_d284e81c5d852892dddd(type_11e3c407e58dc6a5& self, type_488d9f7621bd64d9 arg0);
 
 //@ target seastar::tasktrace::tasktrace(const seastar::tasktrace &)
@@ -375,6 +396,7 @@ type_7fe4035bfb707a9b contract_d284e81c5d852892dddd(type_11e3c407e58dc6a5& self,
 //@ ensures tasktrace_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_dccac74827fc76a9094d(type_11e3c407e58dc6a5& self, type_488d9f7621bd64d9 arg0);
 
 //@ target seastar::task_entry::task_entry(const std::type_info &) noexcept
@@ -398,6 +420,7 @@ void contract_f1e3d662a7cf3e39184f(type_96a468e1ac06d233& self, type_df950e19c51
 //@ ensures delimiter_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._main.delimeter())
 char contract_fcfb3b607b82dcb7b49c(const type_11e3c407e58dc6a5& self) noexcept;
 
 //@ target seastar::task_entry::operator!=(const seastar::task_entry &) const noexcept
@@ -410,5 +433,6 @@ char contract_fcfb3b607b82dcb7b49c(const type_11e3c407e58dc6a5& self) noexcept;
 //@ ensures traces_unequal(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_fe660988ac4a56d41ba2(const type_96a468e1ac06d233& self, type_3695a7782a08a340 o) noexcept;
 }

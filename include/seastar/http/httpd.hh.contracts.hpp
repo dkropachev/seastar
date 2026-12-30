@@ -113,6 +113,7 @@ void contract_8d934ee8ab4b1292a686(type_27c6a33b51eaed56& self, type_05161e9947d
 //@ ensures http_connection_unregistered(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b7da39ef628a3fedefea(type_27c6a33b51eaed56& self);
 
 //@ target seastar::httpd::listener::listener(seastar::httpd::http_server &, seastar::httpd::listener_entry &) noexcept
@@ -140,6 +141,7 @@ type_b406eb5b4e4dd710 contract_bd37d36e6da1bcaadb0a(type_05161e9947d7db0a server
 //@ ensures unserved_listener_dropped(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_bf8c1a9e9c65705d24d6(type_4f06c26a16e07472& self);
 
 //@ target seastar::httpd::listeners_compat_view::entry::entry(const seastar::httpd::listener_entry &) noexcept
@@ -190,6 +192,7 @@ void contract_df885a9e6d18ba0670a0(type_27c6a33b51eaed56& self, type_05161e9947d
 //@ ensures sharded_http_server_allocated(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_e2f6dd95382ff71c58ca(type_598708647349a3da& self);
 
 //@ target seastar::httpd::http_server::(lambda at include/seastar/http/httpd.hh:272:34)::operator()() const
@@ -201,6 +204,7 @@ void contract_e2f6dd95382ff71c58ca(type_598708647349a3da& self);
 //@ ensures http_date_cache_refreshed(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._date == &old(self._date)
 void contract_ea8ce6781bf0684772b0(const type_95c8641025be89af& self);
 
 //@ target seastar::httpd::http_server::http_server(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -223,5 +227,6 @@ void contract_fc9d053af4923caf9d83(type_006cd4985f5d59c6& self, type_ab24cb8636b
 //@ ensures keepalive_params_stored(self)
 //@ throws false
 //@ modifies self._keepalive_params
+//@ ensures self._keepalive_params == params
 void contract_ff4c81bf6bdbc3ddb5b2(type_006cd4985f5d59c6& self, type_3cb2063df907e922 params);
 }

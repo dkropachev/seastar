@@ -34,6 +34,7 @@ struct record_3d56449e7ee3e21edc10;
 //@ ensures log_buffer_capacity_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._end - self._begin)
 type_1ccd4ff48d738a8a contract_0ec5e3fb1ba1afb74515(const type_c53acbdc24ce0301& self) noexcept;
 
 //@ target seastar::internal::log_buf::data() const noexcept
@@ -58,6 +59,7 @@ type_387c7058f6e8c669 contract_113756ed20c5613d312f(const type_c53acbdc24ce0301&
 //@ ensures log_buffer_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_185700d21bf7555e3f15(type_c53acbdc24ce0301& self);
 
 //@ target seastar::internal::log_buf::inserter_iterator::inserter_iterator(seastar::internal::log_buf &) noexcept
@@ -92,6 +94,7 @@ type_1f165c371559c9da contract_4baaaaa511c1a83f2e37(type_46cc697001eeefe9& self)
 //@ ensures log_inserter_created(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_0ea6c303391db741 contract_72716ef535be2fcc4a1a(type_c53acbdc24ce0301& self) noexcept;
 
 //@ target seastar::internal::log_buf::inserter_iterator::operator*() noexcept
@@ -115,6 +118,7 @@ type_1f165c371559c9da contract_85276298b833d6603d2c(type_46cc697001eeefe9& self)
 //@ ensures log_buffer_size_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._current - self._begin)
 type_1ccd4ff48d738a8a contract_ae6bbcf850972857e346(const type_c53acbdc24ce0301& self) noexcept;
 
 //@ target seastar::internal::log_buf::clear()
@@ -139,6 +143,7 @@ void contract_afe641120b04ddc15b77(type_c53acbdc24ce0301& self);
 //@ ensures log_buffer_view_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._begin == old(self._begin) && &result != nullptr
 type_944a8c1d9b091ec2 contract_b3a3a64ec23d1630645e(const type_c53acbdc24ce0301& self) noexcept;
 
 //@ target seastar::internal::log_buf::inserter_iterator::operator++(int) noexcept
@@ -150,6 +155,7 @@ type_944a8c1d9b091ec2 contract_b3a3a64ec23d1630645e(const type_c53acbdc24ce0301&
 //@ ensures log_inserter_advanced(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_0ea6c303391db741 contract_bb11e3d175058b4caecb(type_46cc697001eeefe9& self, int arg0) noexcept;
 
 //@ target seastar::internal::log_buf::inserter_iterator::operator=(char) noexcept
@@ -161,5 +167,6 @@ type_0ea6c303391db741 contract_bb11e3d175058b4caecb(type_46cc697001eeefe9& self,
 //@ ensures log_char_appended(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == c
 type_1f165c371559c9da contract_c6260338b560e3e80e68(type_46cc697001eeefe9& self, char c) noexcept;
 }

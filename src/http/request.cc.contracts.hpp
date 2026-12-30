@@ -47,6 +47,7 @@ struct record_da3b35e931a20fd16bca;
 //@ ensures http11_request_constructed(method, host, path, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f58b9145b24d108 contract_02ef6be31d52402dee91(type_4f168b953a30da5c method, type_4f168b953a30da5c host, type_4f168b953a30da5c path);
 
 //@ target seastar::http::request::request_line() const
@@ -58,6 +59,7 @@ type_1f58b9145b24d108 contract_02ef6be31d52402dee91(type_4f168b953a30da5c method
 //@ ensures http_request_line_crlf_terminated(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._version == old(self._version) && &result != nullptr
 type_4f168b953a30da5c contract_10fdeffae893b44b887f(const type_6ffdf1c69fab1900& self);
 
 //@ target seastar::http::request::set_expects_continue()
@@ -68,6 +70,7 @@ type_4f168b953a30da5c contract_10fdeffae893b44b887f(const type_6ffdf1c69fab1900&
 //@ ensures expect_100_continue_header_set(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._headers == &old(self._headers)
 void contract_28831fff0181ba047e7b(type_6ffdf1c69fab1900& self);
 
 //@ target seastar::http::request::write_body(const seastar::basic_sstring<char, unsigned int, 15> &, unsigned long, seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &&)> &&)
@@ -99,6 +102,7 @@ type_950589f64a847103 contract_535bfa3d88ee7cdd664a(type_398c24cf37231354 r) noe
 //@ ensures single_header_line_written(self, h, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_971c9350319c71710e73(const type_2b62dea14d71b2d3& self, type_a4c6b434b99d02a7 h);
 
 //@ target seastar::http::request::make(seastar::httpd::operation_type, seastar::basic_sstring<char, unsigned int, 15>, seastar::basic_sstring<char, unsigned int, 15>)
@@ -109,6 +113,7 @@ type_929260ad9b9ea9fe contract_971c9350319c71710e73(const type_2b62dea14d71b2d3&
 //@ ensures http11_request_constructed(type, host, path, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f58b9145b24d108 contract_9c849f86221ae76b77bb(type_f1bcdc6ec647db31 type, type_4f168b953a30da5c host, type_4f168b953a30da5c path);
 
 //@ target seastar::http::internal::deprecated_query_parameters(const seastar::http::request &) noexcept
@@ -130,6 +135,7 @@ type_b56fca613e9b32aa contract_a40f9f81711116ee37b6(type_f1942f3ff2d417d0 r) noe
 //@ throws true
 //@ modifies self
 //@ modifies body_writer
+//@ ensures self.body_writer == body_writer
 void contract_b13b0ddd14d80ae45d64(type_6ffdf1c69fab1900& self, type_ab24cb8636b93760 content_type, type_7675fbf50f2fe805 body_writer);
 
 //@ target seastar::http::request::write_body(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::basic_sstring<char, unsigned int, 15>)
@@ -140,6 +146,7 @@ void contract_b13b0ddd14d80ae45d64(type_6ffdf1c69fab1900& self, type_ab24cb8636b
 //@ ensures request_string_body_and_cl_set(self, content_type)
 //@ throws true
 //@ modifies self
+//@ ensures &self._headers == &old(self._headers)
 void contract_c35d47ef6b45b9bb5b43(type_6ffdf1c69fab1900& self, type_ab24cb8636b93760 content_type, type_4f168b953a30da5c content);
 
 //@ target seastar::http::request::add_query_param(std::basic_string_view<char>)
@@ -150,6 +157,7 @@ void contract_c35d47ef6b45b9bb5b43(type_6ffdf1c69fab1900& self, type_ab24cb8636b
 //@ ensures decoded_query_pair_appended(self, param)
 //@ throws true
 //@ modifies self
+//@ ensures &self._query_params == &old(self._query_params)
 void contract_e0b1addd8d7cda4e2fee(type_6ffdf1c69fab1900& self, type_944a8c1d9b091ec2 param);
 
 //@ target seastar::http::request::format_url() const
@@ -160,6 +168,7 @@ void contract_e0b1addd8d7cda4e2fee(type_6ffdf1c69fab1900& self, type_944a8c1d9b0
 //@ ensures encoded_url_with_query_string(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._query_params != nullptr
 type_4f168b953a30da5c contract_e2f8495f903fe76de454(const type_6ffdf1c69fab1900& self);
 
 //@ target seastar::http::request::write_request_headers(seastar::output_stream<char> &) const
@@ -171,6 +180,7 @@ type_4f168b953a30da5c contract_e2f8495f903fe76de454(const type_6ffdf1c69fab1900&
 //@ ensures request_headers_written_crlf(self, out, result)
 //@ throws true
 //@ modifies out
+//@ ensures self._headers == old(self._headers) && &result != nullptr
 type_985ccee9f848aaa0 contract_e6706622acd1622650a7(const type_6ffdf1c69fab1900& self, type_9920d12308d4f88d out);
 
 //@ target seastar::http::request::parse_query_param()
@@ -181,5 +191,6 @@ type_985ccee9f848aaa0 contract_e6706622acd1622650a7(const type_6ffdf1c69fab1900&
 //@ ensures query_params_parsed_and_path_returned(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._query_params != nullptr
 type_4f168b953a30da5c contract_f908008f468d51b6a6cb(type_6ffdf1c69fab1900& self);
 }

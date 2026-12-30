@@ -55,6 +55,7 @@ struct record_ed020e92af9faf9faddf;
 //@ throws true
 //@ modifies self
 //@ modifies ef
+//@ ensures &self != nullptr
 void contract_14e5b4b192c7e981cbed(type_455a6437c7fc730e& self, type_e632b7095b0bf32c payload_, type_da7a530971a7736e ef, type_e073c602c13dfb19 timeout);
 
 //@ target seastar::expiring_fifo::pop_front() noexcept
@@ -67,6 +68,7 @@ void contract_14e5b4b192c7e981cbed(type_455a6437c7fc730e& self, type_e632b7095b0
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._front == &old(self._front)
 void contract_28ad5b8793011d45f065(type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::push_back(const type-parameter-0-0 &)
@@ -79,6 +81,7 @@ void contract_28ad5b8793011d45f065(type_0b53a0fd437f1219& self) noexcept;
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._size == &old(self._size)
 void contract_308ef6829c29d8511711(type_0b53a0fd437f1219& self, type_1f48c1a6649c43dd payload);
 
 //@ target seastar::expiring_fifo::drop_expired_front() noexcept
@@ -89,6 +92,7 @@ void contract_308ef6829c29d8511711(type_0b53a0fd437f1219& self, type_1f48c1a6649
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._list == &old(self._list)
 void contract_325082189822e4a2dbe0(type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::front() const noexcept
@@ -103,6 +107,7 @@ void contract_325082189822e4a2dbe0(type_0b53a0fd437f1219& self) noexcept;
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f48c1a6649c43dd contract_352d93859e403cd7a4f4(const type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry(seastar::expiring_fifo::entry &&)
@@ -134,6 +139,7 @@ bool contract_5162a5a2568e8fb6422b(const type_0b53a0fd437f1219& self) noexcept;
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._list == &old(self._list)
 void contract_56ad7e907b3a809faa58(type_0b53a0fd437f1219& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::expiring_fifo::push_back(type-parameter-0-0 &&, type-parameter-0-2::time_point)
@@ -147,6 +153,7 @@ void contract_56ad7e907b3a809faa58(type_0b53a0fd437f1219& self, type_1ccd4ff48d7
 //@ throws true
 //@ modifies self
 //@ modifies payload
+//@ ensures &self._size == &old(self._size)
 void contract_6e2befdc38ea24a191ab(type_0b53a0fd437f1219& self, type_dc1ed78c45d9add3 payload, type_e073c602c13dfb19 timeout);
 
 //@ target seastar::expiring_fifo::expiring_fifo<T, OnExpiry, Clock>(seastar::expiring_fifo<T, OnExpiry, Clock> &&) noexcept
@@ -159,6 +166,7 @@ void contract_6e2befdc38ea24a191ab(type_0b53a0fd437f1219& self, type_dc1ed78c45d
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_8246310b6ec72698b0f8(type_0b53a0fd437f1219& self, type_906bf30fe46c9603 o) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry(const type-parameter-0-0 &)
@@ -168,6 +176,7 @@ void contract_8246310b6ec72698b0f8(type_0b53a0fd437f1219& self, type_906bf30fe46
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == payload_
 void contract_8aef8951b2f972ae2efe(type_455a6437c7fc730e& self, type_1f48c1a6649c43dd payload_);
 
 //@ target seastar::expiring_fifo::operator bool() const noexcept
@@ -180,6 +189,7 @@ void contract_8aef8951b2f972ae2efe(type_455a6437c7fc730e& self, type_1f48c1a6649
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_bf3935b1af0710a7e53e(const type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry(const seastar::expiring_fifo::entry &)
@@ -200,6 +210,7 @@ void contract_c25c0ba05ee5fc832d3c(type_455a6437c7fc730e& self, type_fcbe27e9b6b
 //@ throws false
 //@ modifies self
 //@ modifies pr
+//@ ensures &self == &old(self)
 void contract_c40e1365e0de71e34ed8(type_a438c43da6ab71fb& self, type_68f0ee718be07edc pr) noexcept;
 
 //@ target seastar::expiring_fifo::expiring_fifo<T, OnExpiry, Clock>() noexcept
@@ -224,6 +235,7 @@ void contract_d52aa6453928f1a7043a(type_0b53a0fd437f1219& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies payload
+//@ ensures &self._size == &old(self._size)
 void contract_dbbdb0021c2fba650f53(type_0b53a0fd437f1219& self, type_dc1ed78c45d9add3 payload);
 
 //@ target seastar::expiring_fifo::entry::entry(type-parameter-0-0 &&)
@@ -234,6 +246,7 @@ void contract_dbbdb0021c2fba650f53(type_0b53a0fd437f1219& self, type_dc1ed78c45d
 //@ throws true
 //@ modifies self
 //@ modifies payload_
+//@ ensures self == old(payload_)
 void contract_df23f0cfb19a5d82d6f7(type_455a6437c7fc730e& self, type_dc1ed78c45d9add3 payload_);
 
 //@ target seastar::dummy_expiry::operator()(type-parameter-0-0 &) noexcept
@@ -270,6 +283,7 @@ void contract_e253c41ec7ae046285ad(type_0b53a0fd437f1219& self, type_67a216127ae
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_e47288f418ad5329b6e2(type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry::(lambda at include/seastar/core/expiring_fifo.hh:68:22)::operator()() const
@@ -281,6 +295,7 @@ type_f6921085750cc129 contract_e47288f418ad5329b6e2(type_0b53a0fd437f1219& self)
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e79d7b9bab46f9e802ef(const type_6a913ef0be33b8cf& self);
 
 //@ target seastar::expiring_fifo::size() const noexcept
@@ -303,5 +318,6 @@ type_1ccd4ff48d738a8a contract_e93d9b7a4f5254922637(const type_0b53a0fd437f1219&
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &result == &self && self == old(o)
 type_da7a530971a7736e contract_ff89569fc29c3278d9bb(type_0b53a0fd437f1219& self, type_906bf30fe46c9603 o) noexcept;
 }

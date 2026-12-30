@@ -54,6 +54,7 @@ struct record_0230166b56b8e70283b0;
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_05297a3a757d2c136061(type_d0e8c9a3cda574bc& self, type_6f03b8689c740e93 arg0) noexcept;
 
 //@ target seastar::io_intent::references::bind(seastar::internal::intent_reference &) noexcept
@@ -64,6 +65,7 @@ void contract_05297a3a757d2c136061(type_d0e8c9a3cda574bc& self, type_6f03b8689c7
 //@ throws false
 //@ modifies self
 //@ modifies iref
+//@ ensures &self == &old(self)
 void contract_09cfbd6698c115822d38(type_87edb8818fe357a5& self, type_3c4c518415c5ef38 iref) noexcept;
 
 //@ target seastar::io_intent::~io_intent()
@@ -75,6 +77,7 @@ void contract_09cfbd6698c115822d38(type_87edb8818fe357a5& self, type_3c4c518415c
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_24f100dfa30996d149d8(type_240a5ebf9ed50c56& self);
 
 //@ target seastar::io_intent::operator=(const seastar::io_intent &)
@@ -95,6 +98,7 @@ type_1785d8c26bb2a6c8 contract_2592490c0ce6d7a377e8(type_240a5ebf9ed50c56& self,
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_ec47c95356f57799 contract_2c5497b9c2489fa3bb03(type_d0e8c9a3cda574bc& self, type_6f03b8689c740e93 arg0) noexcept;
 
 //@ target seastar::io_intent::find_or_create_cancellable_queue(unsigned int, unsigned int)
@@ -106,6 +110,7 @@ type_ec47c95356f57799 contract_2c5497b9c2489fa3bb03(type_d0e8c9a3cda574bc& self,
 //@ ensures io_intent_ref_valid(self) && io_intent_cancellation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_6ec793bb368b52d8 contract_33c3f99d44080254081c(type_240a5ebf9ed50c56& self, unsigned int qid, type_704996b2929e21e8 cid);
 
 //@ target seastar::io_intent::references::references() noexcept
@@ -115,6 +120,7 @@ type_6ec793bb368b52d8 contract_33c3f99d44080254081c(type_240a5ebf9ed50c56& self,
 //@ ensures io_intent_ref_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_33f639866f69bcc029fe(type_87edb8818fe357a5& self) noexcept;
 
 //@ target seastar::io_intent::io_intent(seastar::io_intent &&) noexcept
@@ -127,6 +133,7 @@ void contract_33f639866f69bcc029fe(type_87edb8818fe357a5& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_42ce34fe592a393fac8f(type_240a5ebf9ed50c56& self, type_3e90d0c5652f1689 o) noexcept;
 
 //@ target seastar::io_intent::references::clear()
@@ -136,6 +143,7 @@ void contract_42ce34fe592a393fac8f(type_240a5ebf9ed50c56& self, type_3e90d0c5652
 //@ ensures io_intent_ref_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_46dde29d27152b13fe6f(type_87edb8818fe357a5& self);
 
 //@ target seastar::io_intent::io_intent()
@@ -146,6 +154,7 @@ void contract_46dde29d27152b13fe6f(type_87edb8818fe357a5& self);
 //@ ensures io_intent_ref_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_509d342a0c18090a589b(type_240a5ebf9ed50c56& self);
 
 //@ target seastar::io_intent::io_intent(const seastar::io_intent &)
@@ -165,6 +174,7 @@ void contract_a59641eab813d2463874(type_240a5ebf9ed50c56& self, type_be2ccbcfe8f
 //@ ensures io_intent_ref_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._refs == &old(self._refs)
 void contract_c5cbe54a4d570a0ff440(type_240a5ebf9ed50c56& self) noexcept;
 
 //@ target seastar::io_intent::references::references(seastar::io_intent::references &&) noexcept
@@ -176,6 +186,7 @@ void contract_c5cbe54a4d570a0ff440(type_240a5ebf9ed50c56& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_c660338b1b0f3b0b7b37(type_87edb8818fe357a5& self, type_2d1351f3dbb2a177 o) noexcept;
 
 //@ target seastar::io_intent::references::~references() noexcept
@@ -186,6 +197,7 @@ void contract_c660338b1b0f3b0b7b37(type_87edb8818fe357a5& self, type_2d1351f3dbb
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c9a5d9bf72af65848465(type_87edb8818fe357a5& self) noexcept;
 
 //@ target seastar::io_intent::references::clear::(lambda at include/seastar/core/io_intent.hh:61:36)::operator()(seastar::internal::intent_reference *) const
@@ -196,6 +208,7 @@ void contract_c9a5d9bf72af65848465(type_87edb8818fe357a5& self) noexcept;
 //@ ensures io_intent_ref_valid(self)
 //@ throws true
 //@ modifies r
+//@ ensures &self == &old(self)
 void contract_dbadec66a49b96ce7baf(const type_62543bc517892555& self, type_3f19bd51a5f5f18a r);
 
 //@ target seastar::io_intent::operator=(seastar::io_intent &&)

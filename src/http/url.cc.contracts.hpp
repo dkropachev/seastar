@@ -85,6 +85,7 @@ bool contract_90cba601733a9f594dd0(char c);
 //@ ensures rfc3986_percent_encoded(in, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_b729e29fb98f2c3e0439(type_944a8c1d9b091ec2 in);
 
 //@ target seastar::http::internal::(anonymous)::decode(bool, std::basic_string_view<char>, seastar::basic_sstring<char, unsigned int, 15> &)

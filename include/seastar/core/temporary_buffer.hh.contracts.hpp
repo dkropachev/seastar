@@ -50,6 +50,7 @@ struct record_541e9a75a6e1fb973692;
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._buffer + self._size)
 type_fb9cae5c96ac9b99 contract_135ad6f3347159dcae8d(const type_8d4ec44ee51163e5& self) noexcept;
 
 //@ target seastar::temporary_buffer::share(unsigned long, unsigned long)
@@ -65,6 +66,7 @@ type_fb9cae5c96ac9b99 contract_135ad6f3347159dcae8d(const type_8d4ec44ee51163e5&
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_slice_shared(self, pos, len, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_3ce8dd1774901e0a contract_16f1a42ccc998779e008(type_8d4ec44ee51163e5& self, type_1ccd4ff48d738a8a pos, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::temporary_buffer::prefix(unsigned long) && noexcept
@@ -78,6 +80,7 @@ type_3ce8dd1774901e0a contract_16f1a42ccc998779e008(type_8d4ec44ee51163e5& self,
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_prefix_taken(self, size, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_3ce8dd1774901e0a contract_1a5fc26cd278a492a381(type_8d4ec44ee51163e5& self, type_1ccd4ff48d738a8a size) noexcept;
 
 //@ target seastar::temporary_buffer::size() const noexcept
@@ -102,6 +105,7 @@ type_1ccd4ff48d738a8a contract_244d26c24b54203e0b05(const type_8d4ec44ee51163e5&
 //@ ensures temporary_buffer_byte_at(self, pos, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._buffer == old(self._buffer) && &result != nullptr
 type_4778c059c672d70c contract_2d3e297ad9572843d6ef(const type_8d4ec44ee51163e5& self, type_1ccd4ff48d738a8a pos) noexcept;
 
 //@ target seastar::temporary_buffer::get() const noexcept
@@ -126,6 +130,7 @@ type_fb9cae5c96ac9b99 contract_3b5fabfb275722943573(const type_8d4ec44ee51163e5&
 //@ ensures temporary_buffer_view_consistent(view, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_3ce8dd1774901e0a contract_3d95091875e2d08f89be(type_944a8c1d9b091ec2 view);
 
 //@ target seastar::temporary_buffer::begin() const noexcept
@@ -151,6 +156,7 @@ type_fb9cae5c96ac9b99 contract_406ae19125e2aab89ec6(const type_8d4ec44ee51163e5&
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_49b14ab4b6aa63341606(const type_8d4ec44ee51163e5& self) noexcept;
 
 //@ target seastar::temporary_buffer::operator!=(const seastar::temporary_buffer<CharType> &) const noexcept
@@ -163,6 +169,7 @@ bool contract_49b14ab4b6aa63341606(const type_8d4ec44ee51163e5& self) noexcept;
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_5322649e085d18e4651d(const type_8d4ec44ee51163e5& self, type_f018596e9b9ad7ee o) noexcept;
 
 //@ target seastar::temporary_buffer::trim(unsigned long) noexcept
@@ -196,6 +203,7 @@ void contract_59aeed7d95bfbe199c11(type_8d4ec44ee51163e5& self, type_f018596e9b9
 //@ ensures temporary_buffer_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == size
 void contract_63e2f74e3e6bd186001c(type_8d4ec44ee51163e5& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::internal::detach_front(std::vector<seastar::temporary_buffer<type-parameter-0-0>, std::allocator<seastar::temporary_buffer<type-parameter-0-0>>> &, unsigned long)
@@ -207,6 +215,7 @@ void contract_63e2f74e3e6bd186001c(type_8d4ec44ee51163e5& self, type_1ccd4ff48d7
 //@ ensures temporary_buffer_view_consistent(bufs, result)
 //@ throws true
 //@ modifies bufs
+//@ ensures &result != nullptr
 type_448c36e8f3bd69c8 contract_87dbdbf4d81a9e6a9fb1(type_edefd5c270be9da3 bufs, type_1ccd4ff48d738a8a length);
 
 //@ target seastar::temporary_buffer::release() noexcept
@@ -218,6 +227,7 @@ type_448c36e8f3bd69c8 contract_87dbdbf4d81a9e6a9fb1(type_edefd5c270be9da3 bufs, 
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._deleter)
 type_89ea52150545c5da contract_8c47cdd14ee4f8173e95(type_8d4ec44ee51163e5& self) noexcept;
 
 //@ target seastar::temporary_buffer::operator=(seastar::temporary_buffer<CharType> &&) noexcept
@@ -290,6 +300,7 @@ void contract_c67daadc7ca3c06226c3(type_8d4ec44ee51163e5& self, type_82906e50a83
 //@ ensures temporary_buffer_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._buffer == src
 void contract_c86e21a3cd52d6304008(type_8d4ec44ee51163e5& self, type_fb9cae5c96ac9b99 src, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::temporary_buffer::operator==(const seastar::temporary_buffer<CharType> &) const noexcept
@@ -302,6 +313,7 @@ void contract_c86e21a3cd52d6304008(type_8d4ec44ee51163e5& self, type_fb9cae5c96a
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_d5f2f0992c5c6a934aa1(const type_8d4ec44ee51163e5& self, type_f018596e9b9ad7ee o) noexcept;
 
 //@ target seastar::temporary_buffer::operator=(const seastar::temporary_buffer<CharType> &)
@@ -324,6 +336,7 @@ void contract_d70339801174cebbc45c(type_8d4ec44ee51163e5& self, type_f018596e9b9
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._buffer != nullptr
 type_3ce8dd1774901e0a contract_dd250bc526b4fa31336a(type_8d4ec44ee51163e5& self);
 
 //@ target seastar::temporary_buffer::trim_front(unsigned long) noexcept
@@ -337,6 +350,7 @@ type_3ce8dd1774901e0a contract_dd250bc526b4fa31336a(type_8d4ec44ee51163e5& self)
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_front_trimmed(self, pos)
 //@ throws false
 //@ modifies self
+//@ ensures self._buffer == old(self._buffer) + (pos) && self._size == old(self._size) - (pos)
 void contract_de73c01dc9cdc2c9389c(type_8d4ec44ee51163e5& self, type_1ccd4ff48d738a8a pos) noexcept;
 
 //@ target seastar::temporary_buffer::operator bool() const noexcept
@@ -349,6 +363,7 @@ void contract_de73c01dc9cdc2c9389c(type_8d4ec44ee51163e5& self, type_1ccd4ff48d7
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_decdae58b2c904d066f5(const type_8d4ec44ee51163e5& self) noexcept;
 
 //@ target seastar::temporary_buffer::clone() const
@@ -362,6 +377,7 @@ bool contract_decdae58b2c904d066f5(const type_8d4ec44ee51163e5& self) noexcept;
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._buffer == old(self._buffer) && &result != nullptr
 type_3ce8dd1774901e0a contract_df04fb9bf67ea2db58de(const type_8d4ec44ee51163e5& self);
 
 //@ target seastar::temporary_buffer::aligned(unsigned long, unsigned long)
@@ -372,5 +388,6 @@ type_3ce8dd1774901e0a contract_df04fb9bf67ea2db58de(const type_8d4ec44ee51163e5&
 //@ ensures temporary_buffer_view_consistent(alignment, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_3ce8dd1774901e0a contract_f17ab3841524cc1cc96d(type_1ccd4ff48d738a8a alignment, type_1ccd4ff48d738a8a size);
 }

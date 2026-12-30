@@ -99,6 +99,7 @@ struct record_7b1f2cfaf1ecddda7df3;
 //@ ensures swagger20_registry_or_null(self, r, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._base_path != nullptr
 type_95a905c1bbc90892 contract_07780891e4bc459582ee(type_4c661654eae57bce& self, type_49332653a692f972 r);
 
 //@ target seastar::httpd::api_registry_20::add_definition(seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &)> &&)
@@ -111,6 +112,7 @@ type_95a905c1bbc90892 contract_07780891e4bc459582ee(type_4c661654eae57bce& self,
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self._docs == &old(self._docs)
 void contract_0d891a70e5d2723f83bf(type_3e5e89bc662ef5e4& self, type_dbee95b0784d7104 f);
 
 //@ target seastar::httpd::api_registry_builder20::register_api_file(seastar::httpd::routes &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -122,6 +124,7 @@ void contract_0d891a70e5d2723f83bf(type_3e5e89bc662ef5e4& self, type_dbee95b0784
 //@ throws true
 //@ modifies self
 //@ modifies r
+//@ ensures &self._file_directory == &old(self._file_directory)
 void contract_0dc501fc6ff3502d8caa(type_4c661654eae57bce& self, type_49332653a692f972 r, type_ab24cb8636b93760 api);
 
 //@ target seastar::httpd::api_registry_20::reg(seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &)> &&)
@@ -134,6 +137,7 @@ void contract_0dc501fc6ff3502d8caa(type_4c661654eae57bce& self, type_49332653a69
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self._docs == &old(self._docs)
 void contract_1a39d8c71a654116e6a2(type_3e5e89bc662ef5e4& self, type_dbee95b0784d7104 f);
 
 //@ target seastar::httpd::api_registry_builder::api_registry_builder(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -144,6 +148,7 @@ void contract_1a39d8c71a654116e6a2(type_3e5e89bc662ef5e4& self, type_dbee95b0784
 //@ ensures swagger_doc_component_initialized(self, file_directory, base_path)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_1ae8c7fa192778294a7d(type_c0bb38312331e3a6& self, type_ab24cb8636b93760 file_directory, type_ab24cb8636b93760 base_path);
 
 //@ target seastar::httpd::api_docs::register_params()
@@ -154,6 +159,7 @@ void contract_1ae8c7fa192778294a7d(type_c0bb38312331e3a6& self, type_ab24cb8636b
 //@ ensures swagger_json_fields_registered(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1b0ba5c45e304d408744(type_fcc78d5d2cae2605& self);
 
 //@ target seastar::httpd::api_registry_builder20::add_definitions_file(seastar::httpd::routes &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -165,6 +171,7 @@ void contract_1b0ba5c45e304d408744(type_fcc78d5d2cae2605& self);
 //@ throws true
 //@ modifies self
 //@ modifies r
+//@ ensures &self._file_directory == &old(self._file_directory)
 void contract_22ea79c1281fd9d1778b(type_4c661654eae57bce& self, type_49332653a692f972 r, type_ab24cb8636b93760 file);
 
 //@ target seastar::httpd::api_registry_builder20::add_definition(seastar::httpd::routes &, seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &)> &&)
@@ -178,6 +185,7 @@ void contract_22ea79c1281fd9d1778b(type_4c661654eae57bce& self, type_49332653a69
 //@ modifies self
 //@ modifies r
 //@ modifies f
+//@ ensures &self == &old(self)
 void contract_29cbf141faccec8cc816(type_4c661654eae57bce& self, type_49332653a692f972 r, type_dbee95b0784d7104 f);
 
 //@ target seastar::httpd::api_registry_builder20::api_registry_builder20(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -188,6 +196,7 @@ void contract_29cbf141faccec8cc816(type_4c661654eae57bce& self, type_49332653a69
 //@ ensures swagger_doc_component_initialized(self, file_directory, base_path)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_2a10235b14202c20d178(type_4c661654eae57bce& self, type_ab24cb8636b93760 file_directory, type_ab24cb8636b93760 base_path);
 
 //@ target seastar::httpd::api_registry_builder::set_api_doc(seastar::httpd::routes &)
@@ -199,6 +208,7 @@ void contract_2a10235b14202c20d178(type_4c661654eae57bce& self, type_ab24cb8636b
 //@ throws true
 //@ modifies self
 //@ modifies r
+//@ ensures &self._file_directory == &old(self._file_directory)
 void contract_2c78b4a2d4f00d762281(type_c0bb38312331e3a6& self, type_49332653a692f972 r);
 
 //@ target seastar::httpd::api_doc::operator=(const type-parameter-0-0 &)
@@ -209,6 +219,7 @@ void contract_2c78b4a2d4f00d762281(type_c0bb38312331e3a6& self, type_49332653a69
 //@ ensures swagger_doc_fields_copied(self, e)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == e
 type_c11ddd57fcc4ac5a contract_31115e82a0d136b6a661(type_86e8117935f121ce& self, type_1f48c1a6649c43dd e);
 
 //@ target seastar::httpd::api_docs::api_docs(const seastar::httpd::api_docs &)
@@ -219,6 +230,7 @@ type_c11ddd57fcc4ac5a contract_31115e82a0d136b6a661(type_86e8117935f121ce& self,
 //@ ensures swagger_doc_component_initialized(self, e)
 //@ throws true
 //@ modifies self
+//@ ensures self == e
 void contract_318d27138854a5ca9aac(type_fcc78d5d2cae2605& self, type_ab7f01427fa59712 e);
 
 //@ target seastar::httpd::api_registry_builder20::set_api_doc(seastar::httpd::routes &)
@@ -230,6 +242,7 @@ void contract_318d27138854a5ca9aac(type_fcc78d5d2cae2605& self, type_ab7f01427fa
 //@ throws true
 //@ modifies self
 //@ modifies r
+//@ ensures &self._file_directory == &old(self._file_directory)
 void contract_329879697e7905e976c7(type_4c661654eae57bce& self, type_49332653a692f972 r);
 
 //@ target seastar::httpd::api_doc::api_doc()
@@ -240,6 +253,7 @@ void contract_329879697e7905e976c7(type_4c661654eae57bce& self, type_49332653a69
 //@ ensures swagger_doc_component_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_4d7bf548e555382db6c4(type_86e8117935f121ce& self);
 
 //@ target seastar::httpd::api_registry_20::handle(const seastar::basic_sstring<char, unsigned int, 15> &, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -251,6 +265,7 @@ void contract_4d7bf548e555382db6c4(type_86e8117935f121ce& self);
 //@ ensures swagger_reply_prepared(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._docs != nullptr
 type_30aded75bbbb1a38 contract_4e85fe805ad4285c1055(type_3e5e89bc662ef5e4& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::api_registry_20::api_registry_20(seastar::httpd::routes &, const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -262,6 +277,7 @@ type_30aded75bbbb1a38 contract_4e85fe805ad4285c1055(type_3e5e89bc662ef5e4& self,
 //@ throws true
 //@ modifies self
 //@ modifies routes
+//@ ensures &self != nullptr
 void contract_6f8f89e450e8d8c947e7(type_3e5e89bc662ef5e4& self, type_49332653a692f972 routes, type_ab24cb8636b93760 file_directory, type_ab24cb8636b93760 base_path);
 
 //@ target seastar::httpd::api_docs_20::add_definition(seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &)> &&)
@@ -274,6 +290,7 @@ void contract_6f8f89e450e8d8c947e7(type_3e5e89bc662ef5e4& self, type_49332653a69
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self._definitions == &old(self._definitions)
 void contract_803a441eb3caaf28f004(type_f4334cb650ddb679& self, type_dbee95b0784d7104 f);
 
 //@ target seastar::httpd::api_registry_builder::register_function(seastar::httpd::routes &, const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -285,6 +302,7 @@ void contract_803a441eb3caaf28f004(type_f4334cb650ddb679& self, type_dbee95b0784
 //@ throws true
 //@ modifies self
 //@ modifies r
+//@ ensures &self._base_path == &old(self._base_path)
 void contract_87250643eae7dcdd01c5(type_c0bb38312331e3a6& self, type_49332653a692f972 r, type_ab24cb8636b93760 api, type_ab24cb8636b93760 description, type_ab24cb8636b93760 alternative_path);
 
 //@ target seastar::httpd::api_registry_20::handle::(lambda at include/seastar/http/api_docs.hh:263:33)::operator()(seastar::output_stream<char> &&)
@@ -296,6 +314,7 @@ void contract_87250643eae7dcdd01c5(type_c0bb38312331e3a6& self, type_49332653a69
 //@ throws true
 //@ modifies self
 //@ modifies os
+//@ ensures &result != nullptr && &self._docs != nullptr
 type_985ccee9f848aaa0 contract_94eb5194beee922540d0(type_242348690aa55acf& self, type_cb7be0da9468a035 os);
 
 //@ target seastar::httpd::api_docs_20::add_api(seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &)> &&)
@@ -308,6 +327,7 @@ type_985ccee9f848aaa0 contract_94eb5194beee922540d0(type_242348690aa55acf& self,
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &self._apis == &old(self._apis)
 void contract_968828cb63b07147111c(type_f4334cb650ddb679& self, type_dbee95b0784d7104 f);
 
 //@ target seastar::httpd::api_doc::api_doc(const seastar::httpd::api_doc &)
@@ -318,6 +338,7 @@ void contract_968828cb63b07147111c(type_f4334cb650ddb679& self, type_dbee95b0784
 //@ ensures swagger_doc_component_initialized(self, e)
 //@ throws true
 //@ modifies self
+//@ ensures self == e
 void contract_9c9d93d0074ec87221ed(type_86e8117935f121ce& self, type_0e7efc338fb014eb e);
 
 //@ target seastar::httpd::api_registry_base::~api_registry_base()
@@ -328,6 +349,7 @@ void contract_9c9d93d0074ec87221ed(type_86e8117935f121ce& self, type_0e7efc338fb
 //@ ensures api_registry_base_destroyed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a347b788f7d890d1d45a(type_d962c5515b04f961& self);
 
 //@ target seastar::httpd::api_registry_base::set_route(seastar::httpd::handler_base *)
@@ -340,6 +362,7 @@ void contract_a347b788f7d890d1d45a(type_d962c5515b04f961& self);
 //@ ensures api_doc_route_registered(self, h)
 //@ throws true
 //@ modifies self
+//@ ensures &self._routes == &old(self._routes)
 void contract_aaada71af192638fd6ba(type_d962c5515b04f961& self, type_85f085ca536e12c6 h);
 
 //@ target seastar::httpd::api_doc::register_params()
@@ -350,6 +373,7 @@ void contract_aaada71af192638fd6ba(type_d962c5515b04f961& self, type_85f085ca536
 //@ ensures swagger_json_fields_registered(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_ac0a0734f66daa906134(type_86e8117935f121ce& self);
 
 //@ target seastar::httpd::api_registry::api_registry(seastar::httpd::routes &, const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -361,6 +385,7 @@ void contract_ac0a0734f66daa906134(type_86e8117935f121ce& self);
 //@ throws true
 //@ modifies self
 //@ modifies routes
+//@ ensures &self != nullptr
 void contract_b1582a181660399ea5bc(type_a703bf62b942f124& self, type_49332653a692f972 routes, type_ab24cb8636b93760 file_directory, type_ab24cb8636b93760 base_path);
 
 //@ target seastar::httpd::api_registry::handle(const seastar::basic_sstring<char, unsigned int, 15> &, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -372,6 +397,7 @@ void contract_b1582a181660399ea5bc(type_a703bf62b942f124& self, type_49332653a69
 //@ ensures swagger_reply_prepared(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._docs != nullptr
 type_30aded75bbbb1a38 contract_b40c9438a1be245b38df(type_a703bf62b942f124& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::api_docs::operator=(const seastar::httpd::api_docs &)
@@ -382,6 +408,7 @@ type_30aded75bbbb1a38 contract_b40c9438a1be245b38df(type_a703bf62b942f124& self,
 //@ ensures swagger_doc_fields_copied(self, e)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == e
 type_8f8c8e0ac6062245 contract_bc53fbf3c2744ed9347d(type_fcc78d5d2cae2605& self, type_ab7f01427fa59712 e);
 
 //@ target seastar::httpd::api_registry_builder20::register_function(seastar::httpd::routes &, seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &)> &&)
@@ -395,6 +422,7 @@ type_8f8c8e0ac6062245 contract_bc53fbf3c2744ed9347d(type_fcc78d5d2cae2605& self,
 //@ modifies self
 //@ modifies r
 //@ modifies f
+//@ ensures &self == &old(self)
 void contract_bf11d96775562d0a40a7(type_4c661654eae57bce& self, type_49332653a692f972 r, type_dbee95b0784d7104 f);
 
 //@ target seastar::httpd::api_registry_base::api_registry_base(seastar::httpd::routes &, const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -416,6 +444,7 @@ void contract_c513c7ae50d905d8f0e3(type_d962c5515b04f961& self, type_49332653a69
 //@ ensures swagger_doc_fields_copied(self, e)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == e
 type_c11ddd57fcc4ac5a contract_d071b8c1f71fcf7a91d9(type_86e8117935f121ce& self, type_0e7efc338fb014eb e);
 
 //@ target seastar::httpd::api_registry::reg(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -426,6 +455,7 @@ type_c11ddd57fcc4ac5a contract_d071b8c1f71fcf7a91d9(type_86e8117935f121ce& self,
 //@ ensures swagger_route_or_doc_registered(self, api, description, alternative_path)
 //@ throws true
 //@ modifies self
+//@ ensures &self._docs == &old(self._docs)
 void contract_d20f11be3dfc16082bf1(type_a703bf62b942f124& self, type_ab24cb8636b93760 api, type_ab24cb8636b93760 description, type_ab24cb8636b93760 alternative_path);
 
 //@ target seastar::httpd::api_registry_builder_base::api_registry_builder_base(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -436,6 +466,7 @@ void contract_d20f11be3dfc16082bf1(type_a703bf62b942f124& self, type_ab24cb8636b
 //@ ensures swagger_doc_component_initialized(self, file_directory, base_path)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_de643d4cd9fc06bab7cc(type_adc1935b061c9717& self, type_ab24cb8636b93760 file_directory, type_ab24cb8636b93760 base_path);
 
 //@ target seastar::httpd::api_docs::api_docs()
@@ -446,6 +477,7 @@ void contract_de643d4cd9fc06bab7cc(type_adc1935b061c9717& self, type_ab24cb8636b
 //@ ensures swagger_doc_component_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_de8639ee111377452349(type_fcc78d5d2cae2605& self);
 
 //@ target seastar::httpd::api_docs::operator=(const type-parameter-0-0 &)
@@ -456,5 +488,6 @@ void contract_de8639ee111377452349(type_fcc78d5d2cae2605& self);
 //@ ensures swagger_doc_fields_copied(self, e)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == e
 type_8f8c8e0ac6062245 contract_e9ac96766d5d5ad65066(type_fcc78d5d2cae2605& self, type_1f48c1a6649c43dd e);
 }

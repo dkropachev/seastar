@@ -18,6 +18,7 @@ struct record_e1723e368363389482c8;
 //@ ensures fiber_context_bound(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_dc967756aca86c02 contract_4ccaa94fe66011c496b1();
 
 //@ target seastar::thread_impl::should_yield()

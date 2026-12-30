@@ -40,6 +40,7 @@ struct record_be436e00675d5afbe1dd;
 //@ ensures string_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_06d4d440cf4777ec9ad6(const type_a341cfb22a678705& self, type_944a8c1d9b091ec2 txt);
 
 //@ target seastar::internal::string_view_hash::operator()(const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -50,6 +51,7 @@ type_1ccd4ff48d738a8a contract_06d4d440cf4777ec9ad6(const type_a341cfb22a678705&
 //@ ensures string_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_5a6cc035215a4ced79f8(const type_a341cfb22a678705& self, type_ab24cb8636b93760 txt);
 
 //@ target seastar::internal::case_insensitive_hash::operator()(seastar::basic_sstring<char, unsigned int, 15>) const
@@ -60,6 +62,7 @@ type_1ccd4ff48d738a8a contract_5a6cc035215a4ced79f8(const type_a341cfb22a678705&
 //@ ensures string_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_73d334f444a7dd0038e0(const type_0c4f938df93859f8& self, type_4f168b953a30da5c s);
 
 //@ target seastar::internal::case_insensitive_cmp::operator()(const seastar::basic_sstring<char, unsigned int, 15> &, const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -70,6 +73,7 @@ type_1ccd4ff48d738a8a contract_73d334f444a7dd0038e0(const type_0c4f938df93859f8&
 //@ ensures case_insensitive_equal(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_8c806cf3147527d7a1bf(const type_6f60df92f8785598& self, type_ab24cb8636b93760 s1, type_ab24cb8636b93760 s2);
 
 //@ target seastar::internal::string_view_hash::operator()(const char *) const
@@ -80,6 +84,7 @@ bool contract_8c806cf3147527d7a1bf(const type_6f60df92f8785598& self, type_ab24c
 //@ ensures string_hash_computed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_90a01c12408c34bad711(const type_a341cfb22a678705& self, type_387c7058f6e8c669 txt);
 
 //@ target seastar::internal::case_insensitive_cmp::operator()::(lambda at include/seastar/util/string_utils.hh:60:17)::operator()(char, char) const
@@ -90,5 +95,6 @@ type_1ccd4ff48d738a8a contract_90a01c12408c34bad711(const type_a341cfb22a678705&
 //@ ensures case_insensitive_equal(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_cd9b33ef4a4ecb3a03dd(const type_f499efae0a964abe& self, char a, char b);
 }

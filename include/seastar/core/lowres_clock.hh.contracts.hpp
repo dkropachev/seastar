@@ -23,6 +23,7 @@ struct record_a5d3a020a5d02bc2b9c6;
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e073c602c13dfb19 contract_1353e0365e9d31f54af8() noexcept;
 
 //@ target seastar::lowres_system_clock::from_time_t(long) noexcept
@@ -34,6 +35,7 @@ type_e073c602c13dfb19 contract_1353e0365e9d31f54af8() noexcept;
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e073c602c13dfb19 contract_24087cde803cffa63321(type_0bd2d0d481bc31ee t) noexcept;
 
 //@ target seastar::lowres_system_clock::now() noexcept
@@ -44,6 +46,7 @@ type_e073c602c13dfb19 contract_24087cde803cffa63321(type_0bd2d0d481bc31ee t) noe
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e073c602c13dfb19 contract_68e436ae3d8a0c1ad386() noexcept;
 
 //@ target seastar::lowres_system_clock::to_time_t(std::chrono::time_point<seastar::lowres_system_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>>) noexcept
@@ -55,5 +58,6 @@ type_e073c602c13dfb19 contract_68e436ae3d8a0c1ad386() noexcept;
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0bd2d0d481bc31ee contract_74af10556f4a11a594cc(type_e073c602c13dfb19 t) noexcept;
 }

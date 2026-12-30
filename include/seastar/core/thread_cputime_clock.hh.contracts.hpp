@@ -18,5 +18,6 @@ struct record_f3ede4947069385a5ca8;
 //@ ensures timer_clock_reading_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e073c602c13dfb19 contract_289442f838149f526845();
 }

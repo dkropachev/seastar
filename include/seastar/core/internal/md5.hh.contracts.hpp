@@ -56,6 +56,7 @@ void contract_18b6e547acce2fa98c21(type_19d3dcad140725a0& self, type_114eab5d42d
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &result == &self && self == old(o)
 type_8a58714ee7ed7e1f contract_1965e61f327ce3b3b16b(type_19d3dcad140725a0& self, type_b01bf916f354803c o) noexcept;
 
 //@ target seastar::internal::crypto::md5_hasher::md5_hasher(seastar::internal::crypto::md5_hasher &&) noexcept
@@ -67,6 +68,7 @@ type_8a58714ee7ed7e1f contract_1965e61f327ce3b3b16b(type_19d3dcad140725a0& self,
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_20267cc2a33159f79d7f(type_19d3dcad140725a0& self, type_b01bf916f354803c o) noexcept;
 
 //@ target seastar::internal::crypto::md5_hasher::md5_hasher(const seastar::internal::crypto::md5_hasher &)
@@ -95,6 +97,7 @@ type_5f45110fdc3bfd6c contract_4239beb7fde8288bf246(type_19d3dcad140725a0& self)
 //@ ensures md5_hasher_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._ops == &old(self._ops)
 void contract_6bd92f2c8ddc6bcec44f(type_19d3dcad140725a0& self, type_f7f87915e479fb97 data, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::internal::crypto::md5_hasher::~md5_hasher() noexcept
@@ -105,6 +108,7 @@ void contract_6bd92f2c8ddc6bcec44f(type_19d3dcad140725a0& self, type_f7f87915e47
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._ops == &old(self._ops)
 void contract_6ede8e4a9cbb1305248c(type_19d3dcad140725a0& self) noexcept;
 
 //@ target seastar::internal::crypto::md5_hasher::operator=(const seastar::internal::crypto::md5_hasher &)
@@ -124,5 +128,6 @@ type_8a58714ee7ed7e1f contract_8460a68a3141c66e87c5(type_19d3dcad140725a0& self,
 //@ ensures md5_hasher_state_valid(self) && md5_digest_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._ops == nullptr
 type_3a304044a074f303 contract_fdca6063476858db7c36(type_19d3dcad140725a0& self);
 }

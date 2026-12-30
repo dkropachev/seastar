@@ -47,6 +47,7 @@ struct record_3163015b32a6ddcb9701;
 //@ ensures fsqual_probe_state_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_17fd31d3558979b87c43(const type_f053381d17119bdd& self);
 
 //@ target seastar::with_ctxsw_counting::count_guard::~count_guard()
@@ -57,6 +58,7 @@ void contract_17fd31d3558979b87c43(const type_f053381d17119bdd& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_2ad754379671527242ae(type_4be8e5a534a5f90c& self);
 
 //@ target seastar::with_ctxsw_counting::count_guard::nvcsw()
@@ -70,6 +72,7 @@ void contract_2ad754379671527242ae(type_4be8e5a534a5f90c& self);
 //@ ensures fsqual_result_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_a78cfdf4acfc2942 contract_2b1fc7570074ceeaad21();
 
 //@ target seastar::filesystem_has_good_aio_support::(lambda at src/core/fsqual.cc:76:22)::operator()() const noexcept
@@ -82,6 +85,7 @@ type_a78cfdf4acfc2942 contract_2b1fc7570074ceeaad21();
 //@ ensures fsqual_probe_state_valid(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_34cbc2819567c6a49410(const type_df95669c95f39d15& self) noexcept;
 
 //@ target seastar::filesystem_has_good_aio_support::(lambda at src/core/fsqual.cc:67:26)::operator()() const noexcept
@@ -94,6 +98,7 @@ void contract_34cbc2819567c6a49410(const type_df95669c95f39d15& self) noexcept;
 //@ ensures fsqual_probe_state_valid(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_472f9ff0a7c44b5b32de(const type_00cf5c88443f913d& self) noexcept;
 
 //@ target seastar::filesystem_has_good_aio_support(seastar::basic_sstring<char, unsigned int, 15>, bool)
@@ -107,6 +112,7 @@ void contract_472f9ff0a7c44b5b32de(const type_00cf5c88443f913d& self) noexcept;
 //@ ensures fsqual_result_consistent(directory, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_ea94b2a472afbb54665b(type_4f168b953a30da5c directory, bool verbose);
 
 //@ target seastar::with_ctxsw_counting::count_guard::count_guard(type-parameter-0-0 &)
@@ -120,6 +126,7 @@ bool contract_ea94b2a472afbb54665b(type_4f168b953a30da5c directory, bool verbose
 //@ throws true
 //@ modifies self
 //@ modifies counter
+//@ ensures self == counter
 void contract_eb67d35152fa6de8f367(type_4be8e5a534a5f90c& self, type_97218cca9a499d7e counter);
 
 //@ target seastar::with_ctxsw_counting(type-parameter-0-0 &, type-parameter-0-1 &&)
@@ -136,5 +143,6 @@ void contract_eb67d35152fa6de8f367(type_4be8e5a534a5f90c& self, type_97218cca9a4
 //@ throws true
 //@ modifies counter
 //@ modifies func
+//@ ensures &result != nullptr
 type_cfbc856bb684a408 contract_f5eb1cf9c8876e00087f(type_97218cca9a499d7e counter, type_4201cba68c0c3f34 func);
 }

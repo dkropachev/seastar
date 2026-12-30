@@ -134,6 +134,7 @@ type_433ad827b46c52dd contract_029e712e1c1f42d98d37(const type_a77395ac4e82c542&
 //@ ensures allocator_shard_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_03a12367509bd0b1ed02(type_38850bd2cd9c2cfa& self);
 
 //@ target seastar::memory::statistics::reclaims() const
@@ -154,6 +155,7 @@ type_433ad827b46c52dd contract_0ae665c81e694ac0fc00(const type_a77395ac4e82c542&
 //@ ensures allocator_shard_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == threshold
 void contract_11fb34ba7d561cc9ae88(type_9c44d73b6fda416f& self, type_1ccd4ff48d738a8a threshold);
 
 //@ target seastar::memory::scoped_heap_profiling::~scoped_heap_profiling()
@@ -164,6 +166,7 @@ void contract_11fb34ba7d561cc9ae88(type_9c44d73b6fda416f& self, type_1ccd4ff48d7
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_133b75abcd0d7b5a7663(type_39c04e089d9ed77e& self);
 
 //@ target seastar::memory::statistics::foreign_frees() const
@@ -232,6 +235,7 @@ type_433ad827b46c52dd contract_54ca080ea3436f934542(const type_a77395ac4e82c542&
 //@ ensures allocator_shard_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_59574183379eb06d9f70(type_c70aa0a6ec176344& self);
 
 //@ target seastar::memory::statistics::total_bytes_allocated() const
@@ -254,6 +258,7 @@ type_433ad827b46c52dd contract_5c5fd85cfd5a51ddf583(const type_a77395ac4e82c542&
 //@ ensures allocator_shard_state_valid(self) && allocator_memory_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_63b10666e81b5c1d5f0b(const type_e43b9900cc15691e& self, type_9c1e8293d5e13195 bi);
 
 //@ target seastar::memory::scoped_large_allocation_warning_threshold::operator=(const seastar::memory::scoped_large_allocation_warning_threshold &) const
@@ -284,6 +289,7 @@ void contract_73ad8f3f3c7397ec9645(const type_c70aa0a6ec176344& self, type_ede40
 //@ ensures allocator_shard_state_valid(self) && allocator_memory_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_7679a9fa585c4817b123(const type_da5c9f75ff334c76& self, type_6ea6110532926e6b o);
 
 //@ target seastar::memory::scoped_large_allocation_warning_threshold::scoped_large_allocation_warning_threshold(const seastar::memory::scoped_large_allocation_warning_threshold &)
@@ -303,6 +309,7 @@ void contract_82636cc7a34374060b90(type_9c44d73b6fda416f& self, type_60a064bc5ce
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8908d156de81f8c949e5(type_5dbde2e3be880d49& self);
 
 //@ target seastar::memory::statistics::mallocs() const
@@ -335,6 +342,7 @@ type_433ad827b46c52dd contract_af17380d2b29b3d271ea(const type_a77395ac4e82c542&
 //@ ensures allocator_shard_state_valid(self) && allocator_memory_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_b3b66a6ab3228d6a13e4(const type_da5c9f75ff334c76& self, type_6ea6110532926e6b o);
 
 //@ target seastar::memory::statistics::statistics(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)
@@ -358,6 +366,7 @@ void contract_b736b4404ff1d7e336af(type_a77395ac4e82c542& self, type_433ad827b46
 //@ ensures allocator_shard_state_valid(self) && allocator_memory_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_b9b97c0b1ec751a4106e(const type_a77395ac4e82c542& self);
 
 //@ target seastar::memory::statistics::free_memory() const
@@ -378,6 +387,7 @@ type_1ccd4ff48d738a8a contract_bcd9fe990343668f472a(const type_a77395ac4e82c542&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._old_threshold == &old(self._old_threshold)
 void contract_c1e58ea9c4e682d5743e(type_c70aa0a6ec176344& self) noexcept;
 
 //@ target seastar::memory::statistics::foreign_mallocs() const
@@ -417,6 +427,7 @@ void contract_d6cf18c3abd4b20ff875(type_c70aa0a6ec176344& self, type_1f4184861da
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_dd8d391ed5a14d3db2e9(type_38850bd2cd9c2cfa& self) noexcept;
 
 //@ target seastar::memory::scoped_large_allocation_warning_threshold::scoped_large_allocation_warning_threshold(seastar::memory::scoped_large_allocation_warning_threshold &&)
@@ -440,6 +451,7 @@ void contract_e707b02434886d30259c(type_9c44d73b6fda416f& self, type_c074f6ffea1
 //@ ensures allocator_shard_state_valid(self) && allocator_memory_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_9d9b730479592114 contract_e91878ded52523508afc(type_5dbde2e3be880d49& self, type_1ccd4ff48d738a8a bytes_to_reclaim);
 
 //@ target seastar::memory::scoped_large_allocation_warning_threshold::~scoped_large_allocation_warning_threshold() noexcept
@@ -450,6 +462,7 @@ type_9d9b730479592114 contract_e91878ded52523508afc(type_5dbde2e3be880d49& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._old_threshold == &old(self._old_threshold)
 void contract_f4f4770dc9b42bdfb27d(type_9c44d73b6fda416f& self) noexcept;
 
 //@ target seastar::memory::reclaimer::scope() const

@@ -48,6 +48,7 @@ bool contract_2262fc70bb657150a767(type_ecd911f1102670e9& self);
 //@ ensures stall_detector_disarmed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_2580d790f4f64b1e8f73(type_ecd911f1102670e9& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::skip_all()
@@ -84,6 +85,7 @@ void contract_299687bd39b372dee2b3(type_ecd911f1102670e9& self);
 //@ ensures stall_detector_disarmed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_3cb642a8ea6d65c5ba74(type_d15d7567b0145ade& self) noexcept;
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::skip(unsigned long)
@@ -167,6 +169,7 @@ void contract_903380ff2612122a687b(type_ecd911f1102670e9& self);
 //@ ensures stall_config_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_8de0b3c47f112c59 contract_9e15fe4c06ee27f97991(type_d15d7567b0145ade& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::data_area_reader(seastar::internal::cpu_stall_detector_linux_perf_event &)
@@ -179,5 +182,6 @@ type_8de0b3c47f112c59 contract_9e15fe4c06ee27f97991(type_d15d7567b0145ade& self)
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures self == p
 void contract_f9b3db30067bdd4e01a4(type_d15d7567b0145ade& self, type_563af2af1ef43788 p);
 }

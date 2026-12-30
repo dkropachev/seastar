@@ -12,6 +12,7 @@ struct type_e632b7095b0bf32c;
 //@ ensures bitops_result_exact(x, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_58a6f4e7d2cffc72d71a(unsigned int x);
 
 //@ target seastar::count_leading_zeros(unsigned long)
@@ -22,6 +23,7 @@ unsigned int contract_58a6f4e7d2cffc72d71a(unsigned int x);
 //@ ensures bitops_result_exact(x, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_5ddf601477b00378d616(unsigned long x);
 
 //@ target seastar::log2floor(type-parameter-0-0)
@@ -32,6 +34,7 @@ unsigned int contract_5ddf601477b00378d616(unsigned long x);
 //@ ensures bitops_result_exact(n, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_62fde651e61de6e1e5b4(type_e632b7095b0bf32c n);
 
 //@ target seastar::log2ceil(type-parameter-0-0)
@@ -42,6 +45,7 @@ unsigned int contract_62fde651e61de6e1e5b4(type_e632b7095b0bf32c n);
 //@ ensures bitops_result_exact(n, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_83af86189b92ebd5f05f(type_e632b7095b0bf32c n);
 
 //@ target seastar::count_leading_zeros(unsigned int)
@@ -52,6 +56,7 @@ unsigned int contract_83af86189b92ebd5f05f(type_e632b7095b0bf32c n);
 //@ ensures bitops_result_exact(x, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_8adaf6fc2d319ae85d1f(unsigned int x);
 
 //@ target seastar::count_trailing_zeros(unsigned long long)
@@ -62,6 +67,7 @@ unsigned int contract_8adaf6fc2d319ae85d1f(unsigned int x);
 //@ ensures bitops_result_exact(x, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_a75a9b3819a60e35ab43(unsigned long long x);
 
 //@ target seastar::count_trailing_zeros(unsigned long)
@@ -72,6 +78,7 @@ unsigned int contract_a75a9b3819a60e35ab43(unsigned long long x);
 //@ ensures bitops_result_exact(x, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_cf9e983b4c8198568818(unsigned long x);
 
 //@ target seastar::count_leading_zeros(unsigned long long)
@@ -82,5 +89,6 @@ unsigned int contract_cf9e983b4c8198568818(unsigned long x);
 //@ ensures bitops_result_exact(x, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned int contract_f4ee5c20cbbac613cadb(unsigned long long x);
 }

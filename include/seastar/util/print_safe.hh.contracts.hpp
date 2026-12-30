@@ -19,6 +19,7 @@ struct type_d9452864d9aec894;
 //@ ensures bytes_written_signal_safely(str)
 //@ throws false
 //@ modifies nothing
+//@ ensures &str == &old(str)
 void contract_5b8c0dd1bf2bca1a70e1(type_387c7058f6e8c669 str) noexcept;
 
 //@ target seastar::print_decimal_safe(type-parameter-0-0) noexcept
@@ -30,6 +31,7 @@ void contract_5b8c0dd1bf2bca1a70e1(type_387c7058f6e8c669 str) noexcept;
 //@ ensures decimal_written_signal_safely(n)
 //@ throws false
 //@ modifies nothing
+//@ ensures &n == &old(n)
 void contract_6b56ac248144e99ab845(type_d9452864d9aec894 n) noexcept;
 
 //@ target seastar::convert_hex_safe(char *, unsigned long, type-parameter-0-0) noexcept
@@ -69,6 +71,7 @@ type_1ccd4ff48d738a8a contract_7b3bff80469264d3a098(type_95b6dac1fe486b61 buf, t
 //@ ensures hex_written_signal_safely(n)
 //@ throws false
 //@ modifies nothing
+//@ ensures &n == &old(n)
 void contract_9eff30c5f181d274fdb1(type_d9452864d9aec894 n) noexcept;
 
 //@ target seastar::convert_zero_padded_hex_safe(char *, unsigned long, type-parameter-0-0) noexcept
@@ -94,5 +97,6 @@ void contract_b7c8b21d651f0086a32f(type_95b6dac1fe486b61 buf, type_1ccd4ff48d738
 //@ ensures bytes_written_signal_safely(str)
 //@ throws false
 //@ modifies nothing
+//@ ensures &str == &old(str)
 void contract_be477133c475236c287a(type_387c7058f6e8c669 str, type_1ccd4ff48d738a8a len) noexcept;
 }

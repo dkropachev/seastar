@@ -56,6 +56,7 @@ struct record_f23a18613250db1c381c;
 //@ ensures do_with_owned_tuple_live(self) && do_with_lifetime_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_176cfd25976f2cc20aa1(type_ea4aef10b915d1aa& self);
 
 //@ target seastar::internal::do_with_state::data()
@@ -83,6 +84,7 @@ type_c03db3638859fa6c contract_1a6bda727b672bec13a4(type_61f0ca4d26ab0b43& self)
 //@ ensures do_with_owned_tuple_live(self) && do_with_lifetime_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2fee79d980db35c834d4(const type_6985d40a5c4e6071& self, type_3067a2e5b5bbe643 x);
 
 //@ target seastar::internal::do_with_state::waiting_task() noexcept
@@ -96,6 +98,7 @@ type_929260ad9b9ea9fe contract_2fee79d980db35c834d4(const type_6985d40a5c4e6071&
 //@ ensures do_with_owned_tuple_live(self) && do_with_lifetime_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._pr.waiting_task())
 type_554dd0f36047a30b contract_36e667f4ac1e853b9bf5(type_61f0ca4d26ab0b43& self) noexcept;
 
 //@ target seastar::internal::do_with_impl(type-parameter-0-0 &&, type-parameter-0-1 &&, type-parameter-0-2 &&...)
@@ -108,6 +111,7 @@ type_554dd0f36047a30b contract_36e667f4ac1e853b9bf5(type_61f0ca4d26ab0b43& self)
 //@ throws true
 //@ modifies rv1
 //@ modifies rv2
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_39c244a86d30258c879e(type_1c7a82b69ca2dce3 rv1, type_0d733eeeb8049a59 rv2, type_74489bc3d09426f3 more);
 
 //@ target seastar::do_with(type-parameter-0-0 &&, type-parameter-0-1 &&, type-parameter-0-2 &&...) noexcept
@@ -120,6 +124,7 @@ type_929260ad9b9ea9fe contract_39c244a86d30258c879e(type_1c7a82b69ca2dce3 rv1, t
 //@ throws false
 //@ modifies rv1
 //@ modifies rv2
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_68fb1a2f431118a8d170(type_1c7a82b69ca2dce3 rv1, type_0d733eeeb8049a59 rv2, type_74489bc3d09426f3 more) noexcept;
 
 //@ target seastar::internal::do_with_state::run_and_dispose() noexcept
@@ -132,6 +137,7 @@ type_929260ad9b9ea9fe contract_68fb1a2f431118a8d170(type_1c7a82b69ca2dce3 rv1, t
 //@ ensures do_with_owned_tuple_live(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._pr == &old(self._pr)
 void contract_8406b6e4a7e28a28b7e8(type_61f0ca4d26ab0b43& self) noexcept;
 
 //@ target seastar::internal::do_with_state::get_future()
@@ -145,6 +151,7 @@ void contract_8406b6e4a7e28a28b7e8(type_61f0ca4d26ab0b43& self) noexcept;
 //@ ensures do_with_owned_tuple_live(self) && do_with_lifetime_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._pr.get_future())
 type_61636cdef5472283 contract_8b961d80ae834d08408a(type_61f0ca4d26ab0b43& self);
 
 //@ target seastar::internal::cherry_pick_tuple(std::integer_sequence<unsigned long, value-parameter-0-1...>, type-parameter-0-0 &&)
@@ -155,6 +162,7 @@ type_61636cdef5472283 contract_8b961d80ae834d08408a(type_61f0ca4d26ab0b43& self)
 //@ ensures do_with_lifetime_consistent(arg0, result)
 //@ throws true
 //@ modifies tuple
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_9e07e815c1e2ea8218aa(type_14964722af1c82ca arg0, type_b1dc66b5853de58d tuple);
 
 //@ target seastar::with_lock::(lambda at include/seastar/core/do_with.hh:146:29)::operator()::(lambda at include/seastar/core/do_with.hh:147:46)::operator()() const
@@ -168,6 +176,7 @@ type_929260ad9b9ea9fe contract_9e07e815c1e2ea8218aa(type_14964722af1c82ca arg0, 
 //@ ensures do_with_owned_tuple_live(self) && do_with_lifetime_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_9fd2b43fdff93f451833(const type_1e30a29ab4b11697& self);
 
 //@ target seastar::internal::do_with_state::do_with_state<HeldState, Future>(type-parameter-1-0 &&...)
@@ -179,6 +188,7 @@ type_929260ad9b9ea9fe contract_9fd2b43fdff93f451833(const type_1e30a29ab4b11697&
 //@ ensures do_with_owned_tuple_live(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == old(args)
 void contract_bf1625f44f0e9591a65c(type_61f0ca4d26ab0b43& self, type_76d6b00ed40ad170 args);
 
 //@ target seastar::with_lock(type-parameter-0-0 &, type-parameter-0-1 &&)
@@ -191,5 +201,6 @@ void contract_bf1625f44f0e9591a65c(type_61f0ca4d26ab0b43& self, type_76d6b00ed40
 //@ throws true
 //@ modifies lock
 //@ modifies func
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d8ea41bff2c5b29e7896(type_9d13e52d5d0afdf5 lock, type_4201cba68c0c3f34 func);
 }

@@ -126,6 +126,7 @@ struct record_1bc3fc07b0dd18450c59;
 //@ ensures failure_captured_or_ignored(self, f)
 //@ throws false
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_04053d2aef1060dd5a92(const type_d439dc1c973871e8& self, type_a4c6b434b99d02a7 f);
 
 //@ target seastar::internal::when_all_state_component::run_and_dispose() noexcept
@@ -137,6 +138,7 @@ type_929260ad9b9ea9fe contract_04053d2aef1060dd5a92(const type_d439dc1c973871e8&
 //@ ensures component_state_stored_destroyed_and_complete_one_called(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._state == &old(self._state)
 void contract_19389cfc14eeff928681(type_f4547937f2d86b27& self) noexcept;
 
 //@ target seastar::internal::when_all_state_component::waiting_task() noexcept
@@ -147,6 +149,7 @@ void contract_19389cfc14eeff928681(type_f4547937f2d86b27& self) noexcept;
 //@ ensures returns_base_waiting_task(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._base != nullptr
 type_554dd0f36047a30b contract_1dff5246e95ca57c6335(type_f4547937f2d86b27& self) noexcept;
 
 //@ target seastar::internal::complete_when_all::(lambda at include/seastar/core/when_all.hh:279:30)::operator()(type-parameter-1-0)
@@ -159,6 +162,7 @@ type_554dd0f36047a30b contract_1dff5246e95ca57c6335(type_f4547937f2d86b27& self)
 //@ throws false
 //@ modifies self
 //@ modifies fut
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1e94842c397125f3a5ea(type_1721f2df6dbf36e2& self, type_929260ad9b9ea9fe fut);
 
 //@ target seastar::internal::when_all_state::when_all_state<ResolvedTupleTransform, Futures...>(type-parameter-0-1 &&...)
@@ -170,6 +174,7 @@ type_929260ad9b9ea9fe contract_1e94842c397125f3a5ea(type_1721f2df6dbf36e2& self,
 //@ throws false
 //@ modifies self
 //@ modifies t
+//@ ensures self == old(t)
 void contract_1ed13fc9a4941856613d(type_76d05f5fefe8d234& self, type_96d9a261d5ccaa99 t);
 
 //@ target seastar::internal::when_all_state::~when_all_state<ResolvedTupleTransform, Futures...>()
@@ -183,6 +188,7 @@ void contract_1ed13fc9a4941856613d(type_76d05f5fefe8d234& self, type_96d9a261d5c
 //@ ensures promise_satisfied_from_resolved_tuple(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_27566c0b579e3c955038(type_76d05f5fefe8d234& self);
 
 //@ target seastar::internal::do_when_all(type-parameter-0-1, type-parameter-0-2) noexcept
@@ -196,6 +202,7 @@ void contract_27566c0b579e3c955038(type_76d05f5fefe8d234& self);
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(begin, end, result)
 //@ throws false
 //@ modifies begin
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2ab30564961631a9f1b4(type_8583c49f64cbdcb2 begin, type_8ea9bd0d9810e449 end) noexcept;
 
 //@ target seastar::when_all(type-parameter-0-0, type-parameter-0-0) noexcept
@@ -209,6 +216,7 @@ type_929260ad9b9ea9fe contract_2ab30564961631a9f1b4(type_8583c49f64cbdcb2 begin,
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(begin, end, result)
 //@ throws false
 //@ modifies begin
+//@ ensures &result != nullptr
 type_a32aba8339fc8ca3 contract_32903be17dcf8c5a0a06(type_8583c49f64cbdcb2 begin, type_8583c49f64cbdcb2 end) noexcept;
 
 //@ target seastar::internal::identity_futures_tuple::set_promise(seastar::future<std::tuple<type-parameter-0-0...>>::promise_type &, std::tuple<type-parameter-0-0...>)
@@ -221,6 +229,7 @@ type_a32aba8339fc8ca3 contract_32903be17dcf8c5a0a06(type_8583c49f64cbdcb2 begin,
 //@ throws false
 //@ modifies p
 //@ modifies futures
+//@ ensures &p == &old(p)
 void contract_34bd0ed7cacaf30d1a41(type_f548ca8d42d3264b p, type_3b663ec598482c4c futures);
 
 //@ target seastar::internal::when_all_state_base::process_one(unsigned long) noexcept
@@ -235,6 +244,7 @@ void contract_34bd0ed7cacaf30d1a41(type_f548ca8d42d3264b p, type_3b663ec598482c4
 //@ throws false
 //@ modifies self._continuation
 //@ modifies self
+//@ ensures (result == true || result == false) && &self._processors != nullptr
 bool contract_3510113ace6d9182b825(type_e39b0e539174827a& self, type_1ccd4ff48d738a8a idx) noexcept;
 
 //@ target seastar::internal::extract_values_from_futures_tuple::transform::(lambda at include/seastar/core/when_all.hh:363:31)::operator()::(lambda at include/seastar/core/when_all.hh:365:45)::operator()(type-parameter-2-0 &&) const
@@ -246,6 +256,7 @@ bool contract_3510113ace6d9182b825(type_e39b0e539174827a& self, type_1ccd4ff48d7
 //@ ensures value_extracted_from_future(e, result)
 //@ throws false
 //@ modifies e
+//@ ensures result == (e.get())
 type_929260ad9b9ea9fe contract_3eccf59f2b3206b80ab7(const type_a8081c7b40112ad3& self, type_7ca62bf08eed9b77 e);
 
 //@ target seastar::internal::when_all_succeed_impl(type-parameter-0-0 &&...) noexcept
@@ -259,6 +270,7 @@ type_929260ad9b9ea9fe contract_3eccf59f2b3206b80ab7(const type_a8081c7b40112ad3&
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_43c47cef55ee6162958e(type_96d9a261d5ccaa99 futures) noexcept;
 
 //@ target seastar::internal::extract_values_from_futures_tuple::current_exception_as_future() noexcept
@@ -270,6 +282,7 @@ type_929260ad9b9ea9fe contract_43c47cef55ee6162958e(type_96d9a261d5ccaa99 future
 //@ ensures failed_future_holds_current_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_453cab06078b5fd9770d() noexcept;
 
 //@ target seastar::futurize_invoke_if_func(type-parameter-0-0 &&) noexcept
@@ -280,6 +293,7 @@ type_27fe7d8292d8c3ea contract_453cab06078b5fd9770d() noexcept;
 //@ ensures forwarded_future_result(fut, result)
 //@ throws false
 //@ modifies fut
+//@ ensures result == (fut)
 type_929260ad9b9ea9fe contract_4744df66f5ec133dab1c(type_ddc119043d01e21b fut) noexcept;
 
 //@ target seastar::internal::when_all_state::init_element_processors(std::integer_sequence<unsigned long, value-parameter-1-0...>)
@@ -290,6 +304,7 @@ type_929260ad9b9ea9fe contract_4744df66f5ec133dab1c(type_ddc119043d01e21b fut) n
 //@ ensures element_processors_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._processors == &old(self._processors)
 void contract_47af364d7ba3bf551044(type_76d05f5fefe8d234& self, type_14964722af1c82ca arg0);
 
 //@ target seastar::internal::do_when_all::(lambda at include/seastar/core/when_all.hh:289:31)::operator()(unsigned long) const noexcept
@@ -320,6 +335,7 @@ type_554dd0f36047a30b contract_5bb1b740460746d82523(type_e39b0e539174827a& self)
 //@ ensures ready_future_holds_vector(result, futures)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_649857eb1b3700408091(type_5999af0ef11e2b21 futures) noexcept;
 
 //@ target seastar::internal::when_all_state_component::process_element_func(void *, void *, seastar::internal::when_all_state_base *) noexcept
@@ -333,6 +349,7 @@ type_27fe7d8292d8c3ea contract_649857eb1b3700408091(type_5999af0ef11e2b21 future
 //@ modifies future
 //@ modifies continuation
 //@ modifies wasb
+//@ ensures result == (false)
 bool contract_67f5e78617e9621aee20(type_bbccd59c2eb9b737 future, type_bbccd59c2eb9b737 continuation, type_419cca9d3fa0a201 wasb) noexcept;
 
 //@ target seastar::internal::extract_values_from_futures_tuple::transform::(lambda at include/seastar/core/when_all.hh:363:31)::operator()(type-parameter-1-0) const noexcept
@@ -344,6 +361,7 @@ bool contract_67f5e78617e9621aee20(type_bbccd59c2eb9b737 future, type_bbccd59c2e
 //@ ensures non_void_values_tupled(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_6b01bfac676fb5250903(const type_ccb5d79b8e378a4f& self, type_929260ad9b9ea9fe futures) noexcept;
 
 //@ target seastar::when_all_succeed(std::vector<seastar::future<type-parameter-0-0>, std::allocator<seastar::future<type-parameter-0-0>>> &&) noexcept
@@ -357,6 +375,7 @@ type_929260ad9b9ea9fe contract_6b01bfac676fb5250903(const type_ccb5d79b8e378a4f&
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_6e2d294fe321960b2a9e(type_bea18c2fd4c52850 futures) noexcept;
 
 //@ target seastar::internal::identity_futures_tuple::current_exception_as_future() noexcept
@@ -368,6 +387,7 @@ type_929260ad9b9ea9fe contract_6e2d294fe321960b2a9e(type_bea18c2fd4c52850 future
 //@ ensures failed_future_holds_current_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_7a00eb7749fedb440483() noexcept;
 
 //@ target seastar::internal::when_all_state_base::do_wait_all() noexcept
@@ -379,6 +399,7 @@ type_27fe7d8292d8c3ea contract_7a00eb7749fedb440483() noexcept;
 //@ ensures wait_all_chain_started_or_completed(self)
 //@ throws false
 //@ modifies self._nr_remain
+//@ ensures self._nr_remain == old(self._nr_remain) + 1
 void contract_7ce762bb1e31c221f478(type_e39b0e539174827a& self) noexcept;
 
 //@ target seastar::internal::when_all_state_base::when_all_state_base(unsigned long, const seastar::internal::when_all_process_element *, void *)
@@ -403,6 +424,7 @@ void contract_8402caaa81a507d00602(type_e39b0e539174827a& self, type_1ccd4ff48d7
 //@ ensures failed_future_holds_current_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_84d146b0343bbb0f65a7() noexcept;
 
 //@ target seastar::internal::identity_futures_tuple::make_ready_future(std::tuple<type-parameter-0-0...>) noexcept
@@ -413,6 +435,7 @@ type_27fe7d8292d8c3ea contract_84d146b0343bbb0f65a7() noexcept;
 //@ ensures ready_future_holds_tuple(result, futures)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_85d8d4022eddc4607a67(type_3b663ec598482c4c futures) noexcept;
 
 //@ target seastar::internal::tuple_to_future::make_failed(std::__exception_ptr::exception_ptr) noexcept
@@ -423,6 +446,7 @@ type_27fe7d8292d8c3ea contract_85d8d4022eddc4607a67(type_3b663ec598482c4c future
 //@ ensures failed_future_holds_exception(result, excp)
 //@ throws false
 //@ modifies excp
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_89015121d0e805eae160(type_57beb24ed10e6c79 excp) noexcept;
 
 //@ target seastar::internal::extract_values_from_futures_vector::run::(lambda at include/seastar/core/when_all.hh:413:35)::operator()(unsigned long) const noexcept
@@ -446,6 +470,7 @@ type_929260ad9b9ea9fe contract_9021f5839075daa38159(const type_0c2c1b13030804a4&
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_9183f99a7c04d2a1 contract_91f9d7b4c0535073176f(type_96d9a261d5ccaa99 futures) noexcept;
 
 //@ target seastar::futurize_invoke_if_func(type-parameter-0-0 &&) noexcept
@@ -457,6 +482,7 @@ type_9183f99a7c04d2a1 contract_91f9d7b4c0535073176f(type_96d9a261d5ccaa99 future
 //@ ensures futurized_callback_result(func, result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_954c3a4d8d10f53da2bb(type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::internal::extract_values_from_futures_vector::current_exception_as_future() noexcept
@@ -468,6 +494,7 @@ type_929260ad9b9ea9fe contract_954c3a4d8d10f53da2bb(type_4201cba68c0c3f34 func) 
 //@ ensures failed_future_holds_current_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_9d5e2cc742dc3230c362() noexcept;
 
 //@ target seastar::internal::when_all_state::waiting_task() noexcept
@@ -478,6 +505,7 @@ type_27fe7d8292d8c3ea contract_9d5e2cc742dc3230c362() noexcept;
 //@ ensures returns_promise_waiting_task(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_554dd0f36047a30b contract_a6bf40bd941d097b7994(type_76d05f5fefe8d234& self) noexcept;
 
 //@ target seastar::internal::extract_values_from_futures_vector::run(std::vector<seastar::future<>>) noexcept
@@ -489,6 +517,7 @@ type_554dd0f36047a30b contract_a6bf40bd941d097b7994(type_76d05f5fefe8d234& self)
 //@ ensures ready_void_or_first_exception_and_rest_ignored(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_aac436b6add878842d46(type_d62de1caa1e6a907 futures) noexcept;
 
 //@ target seastar::when_all_succeed(type-parameter-0-0, type-parameter-0-1) noexcept
@@ -502,6 +531,7 @@ type_27fe7d8292d8c3ea contract_aac436b6add878842d46(type_d62de1caa1e6a907 future
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(begin, end, result)
 //@ throws false
 //@ modifies begin
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b7084b01fdb4388d50b7(type_8583c49f64cbdcb2 begin, type_8ea9bd0d9810e449 end) noexcept;
 
 //@ target seastar::internal::extract_values_from_futures_tuple::make_ready_future(std::tuple<type-parameter-0-0...>) noexcept
@@ -513,6 +543,7 @@ type_929260ad9b9ea9fe contract_b7084b01fdb4388d50b7(type_8583c49f64cbdcb2 begin,
 //@ ensures values_extracted_or_first_exception_propagated_and_rest_ignored(tuple, result)
 //@ throws false
 //@ modifies tuple
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_b7a49a19bcb039e452a0(type_3b663ec598482c4c tuple) noexcept;
 
 //@ target seastar::internal::when_all_impl(type-parameter-0-0 &&...) noexcept
@@ -526,6 +557,7 @@ type_27fe7d8292d8c3ea contract_b7a49a19bcb039e452a0(type_3b663ec598482c4c tuple)
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(futs, result)
 //@ throws false
 //@ modifies futs
+//@ ensures &result != nullptr
 type_45629721358961ce contract_c2485fd7e2b70ad2fe3e(type_94248778a2830ddc futs) noexcept;
 
 //@ target seastar::internal::when_all_state_base::complete_one() noexcept
@@ -552,6 +584,7 @@ void contract_c6859f7d4b733735f5e7(type_e39b0e539174827a& self) noexcept;
 //@ throws false
 //@ modifies p
 //@ modifies tuple
+//@ ensures &p == &old(p)
 void contract_d576b7cc97d7045f9b49(type_f548ca8d42d3264b p, type_3b663ec598482c4c tuple);
 
 //@ target seastar::internal::extract_values_from_futures_tuple::transform(std::tuple<type-parameter-0-0...>) noexcept
@@ -563,6 +596,7 @@ void contract_d576b7cc97d7045f9b49(type_f548ca8d42d3264b p, type_3b663ec598482c4
 //@ ensures values_extracted_or_first_exception_propagated_and_rest_ignored(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_def3ec80bf7f21bf5c24(type_3b663ec598482c4c futures) noexcept;
 
 //@ target seastar::internal::when_all_state_component::when_all_state_component<Future>(seastar::internal::when_all_state_base *, type-parameter-0-0 *) noexcept
@@ -585,6 +619,7 @@ void contract_df208b8ee60688e39a7b(type_f4547937f2d86b27& self, type_419cca9d3fa
 //@ ensures failed_future_holds_current_exception(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_dfbe5a5e5db0465ae3a8() noexcept;
 
 //@ target seastar::internal::when_all_state_base::~when_all_state_base() noexcept
@@ -605,6 +640,7 @@ void contract_e0ca07efeae87127328b(type_e39b0e539174827a& self) noexcept;
 //@ ensures values_vector_or_first_exception_and_rest_ignored(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_27fe7d8292d8c3ea contract_e240b605e8e6139c4cd5(type_5999af0ef11e2b21 futures) noexcept;
 
 //@ target seastar::internal::tuple_to_future::make_ready(std::tuple<type-parameter-0-0...>) noexcept
@@ -615,6 +651,7 @@ type_27fe7d8292d8c3ea contract_e240b605e8e6139c4cd5(type_5999af0ef11e2b21 future
 //@ ensures ready_future_holds_value_tuple(result, t)
 //@ throws false
 //@ modifies t
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e657f3138a51df632d27(type_5f6a9e43df1c7188 t) noexcept;
 
 //@ target seastar::internal::when_all_state::wait_all::(lambda at include/seastar/core/when_all.hh:175:22)::operator()() const noexcept
@@ -625,6 +662,7 @@ type_929260ad9b9ea9fe contract_e657f3138a51df632d27(type_5f6a9e43df1c7188 t) noe
 //@ ensures heap_when_all_state_allocated(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ed7c5c1103604e9abcac(const type_55dbc633d14c1955& self) noexcept;
 
 //@ target seastar::when_all_succeed(type-parameter-0-0 &&...) noexcept
@@ -638,6 +676,7 @@ type_929260ad9b9ea9fe contract_ed7c5c1103604e9abcac(const type_55dbc633d14c1955&
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(fut_or_funcs, result)
 //@ throws false
 //@ modifies fut_or_funcs
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f3b52d3724677562b3c6(type_292716f6c90f6ceb fut_or_funcs) noexcept;
 
 //@ target seastar::when_all(type-parameter-0-0 &&...) noexcept
@@ -651,6 +690,7 @@ type_929260ad9b9ea9fe contract_f3b52d3724677562b3c6(type_292716f6c90f6ceb fut_or
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(fut_or_funcs, result)
 //@ throws false
 //@ modifies fut_or_funcs
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f3ef85b34d5ade804b38(type_292716f6c90f6ceb fut_or_funcs) noexcept;
 
 //@ target seastar::internal::complete_when_all(std::vector<type-parameter-0-1, std::allocator<type-parameter-0-1>> &&, std::vector<type-parameter-0-1, std::allocator<type-parameter-0-1>>::iterator) noexcept
@@ -664,5 +704,6 @@ type_929260ad9b9ea9fe contract_f3ef85b34d5ade804b38(type_292716f6c90f6ceb fut_or
 //@ ensures progress_conditional_on_all_futures_and_fair_scheduler(futures, result)
 //@ throws false
 //@ modifies futures
+//@ ensures &result != nullptr
 type_8fabe8e5900222ec contract_f697ed43480382f6708c(type_3807117fe0dfdc6e futures, type_50c151e6ef8ca671 pos) noexcept;
 }

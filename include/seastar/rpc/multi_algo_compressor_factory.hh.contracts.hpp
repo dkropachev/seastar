@@ -42,6 +42,7 @@ type_ab24cb8636b93760 contract_5c399e9acf209ca97696(const type_faea6d7b58c16944&
 //@ throws true
 //@ modifies self._factories
 //@ modifies self._features
+//@ ensures self == factories
 void contract_a8556e5de8ec670b6186(type_faea6d7b58c16944& self, type_9fb3ce07f5963187 factories);
 
 //@ target seastar::rpc::multi_algo_compressor_factory::negotiate(seastar::basic_sstring<char, unsigned int, 15>, bool) const
@@ -52,6 +53,7 @@ void contract_a8556e5de8ec670b6186(type_faea6d7b58c16944& self, type_9fb3ce07f59
 //@ ensures negotiated_common_compressor(self, feature, is_server, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_ee4fe355d49b102e contract_b4dbea41bfd07f0d303a(const type_faea6d7b58c16944& self, type_4f168b953a30da5c feature, bool is_server);
 
 //@ target seastar::rpc::multi_algo_compressor_factory::multi_algo_compressor_factory(const seastar::rpc::compressor::factory *)
@@ -64,5 +66,6 @@ type_ee4fe355d49b102e contract_b4dbea41bfd07f0d303a(const type_faea6d7b58c16944&
 //@ throws true
 //@ modifies self._factories
 //@ modifies self._features
+//@ ensures self == factory
 void contract_fc47679287201fb4e60f(type_faea6d7b58c16944& self, type_e7a9f1aee322b57e factory);
 }

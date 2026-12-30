@@ -99,6 +99,7 @@ struct record_31bb16bdcc0d83bbc7d3;
 //@ ensures valid_is_direct(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_0189c722270c7529188d();
 
 //@ target seastar::noncopyable_function::indirect_vtable_for::call(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *, type-parameter-0-1...)
@@ -112,6 +113,7 @@ bool contract_0189c722270c7529188d();
 //@ ensures invoked_target_result(func, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_bcb56df4778d1be4 contract_03c78362a27eb98ac9c2(type_3b4518c6f47973b3 func, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::noncopyable_function::~noncopyable_function<Ret (Args...) noexcept(Noexcept)>()
@@ -123,6 +125,7 @@ type_bcb56df4778d1be4 contract_03c78362a27eb98ac9c2(type_3b4518c6f47973b3 func, 
 //@ ensures stored_target_destroyed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._vtable == &old(self._vtable)
 void contract_0dd60cc0f725cb75cf93(type_e3d93372a9688bc9& self);
 
 //@ target seastar::internal::noncopyable_function_base::empty_destroy(seastar::internal::noncopyable_function_base *)
@@ -141,6 +144,7 @@ void contract_15309fbdc23871c9decd(type_fe5ac114c72b25d4 arg0);
 //@ ensures false
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_bcb56df4778d1be4 contract_1edc769a070e0cb55856(type_3b4518c6f47973b3 arg0, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::noncopyable_function::operator()(type-parameter-0-1...)
@@ -154,6 +158,7 @@ type_bcb56df4778d1be4 contract_1edc769a070e0cb55856(type_3b4518c6f47973b3 arg0, 
 //@ ensures invoked_callback_result(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._vtable == old(self._vtable) && &result != nullptr
 type_bcb56df4778d1be4 contract_26d4e1f71d695e4b44ee(const type_e3d93372a9688bc9& self, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::select_move_thunk()
@@ -164,6 +169,7 @@ type_bcb56df4778d1be4 contract_26d4e1f71d695e4b44ee(const type_e3d93372a9688bc9&
 //@ ensures valid_select_move_thunk(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8faa01a60d35e6f9 contract_2b81327a6e40be1d6b15();
 
 //@ target seastar::noncopyable_function::indirect_vtable_for::access(seastar::internal::noncopyable_function_base *)
@@ -175,6 +181,7 @@ type_8faa01a60d35e6f9 contract_2b81327a6e40be1d6b15();
 //@ ensures typed_storage_ptr(func, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c011f7bcb4903cf1 contract_302c249066061c8a3f6f(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::internal::noncopyable_function_base::indirect_move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
@@ -187,6 +194,7 @@ type_c011f7bcb4903cf1 contract_302c249066061c8a3f6f(type_fe5ac114c72b25d4 func);
 //@ ensures indirect_pointer_transferred(from, to)
 //@ throws false
 //@ modifies to->_storage
+//@ ensures &from == &old(from)
 void contract_303e231836ddc2f85071(type_fe5ac114c72b25d4 from, type_fe5ac114c72b25d4 to);
 
 //@ target seastar::noncopyable_function::indirect_vtable_for::access(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
@@ -198,6 +206,7 @@ void contract_303e231836ddc2f85071(type_fe5ac114c72b25d4 from, type_fe5ac114c72b
 //@ ensures typed_storage_ptr(func, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c011f7bcb4903cf1 contract_38c304054aa7df89a109(type_dbed5eb4e47f87c2 func);
 
 //@ target seastar::noncopyable_function::operator bool() const
@@ -219,6 +228,7 @@ bool contract_4b88586cf05d9a4ebc61(const type_e3d93372a9688bc9& self);
 //@ ensures valid_make_vtable(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f176ff0365e1df3a contract_5187f61e5d7add6d2e25();
 
 //@ target seastar::internal::noncopyable_function_base::trivial_direct_move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
@@ -231,6 +241,7 @@ type_f176ff0365e1df3a contract_5187f61e5d7add6d2e25();
 //@ ensures direct_bytes_transferred(from, to)
 //@ throws false
 //@ modifies to->_storage
+//@ ensures &from == &old(from)
 void contract_61dba42952274ee55c9c(type_fe5ac114c72b25d4 from, type_fe5ac114c72b25d4 to);
 
 //@ target seastar::internal::noncopyable_function_base::trivial_direct_destroy(seastar::internal::noncopyable_function_base *)
@@ -253,6 +264,7 @@ void contract_63aa9cee9d4c2eebf74b(type_fe5ac114c72b25d4 arg0);
 //@ ensures invoked_callback_result(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._vtable == old(self._vtable) && &result != nullptr
 type_bcb56df4778d1be4 contract_69008e96e1b4be813d7d(const type_e3d93372a9688bc9& self, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::internal::noncopyable_function_base::noncopyable_function_base()
@@ -263,6 +275,7 @@ type_bcb56df4778d1be4 contract_69008e96e1b4be813d7d(const type_e3d93372a9688bc9&
 //@ ensures storage_uninitialized(self)
 //@ throws false
 //@ modifies self._storage
+//@ ensures &self != nullptr
 void contract_6a621b6f9574290ca871(type_54b0ad734d4d1658& self);
 
 //@ target seastar::internal::noncopyable_function_base::empty_move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
@@ -286,6 +299,7 @@ void contract_6b941db18b1c3868e071(type_fe5ac114c72b25d4 arg0, type_fe5ac114c72b
 //@ throws true
 //@ modifies from
 //@ modifies to[0]
+//@ ensures &from == &old(from)
 void contract_6effe10aa5bd15d3d562(type_4201cba68c0c3f34 from, type_dbed5eb4e47f87c2 to);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::destroy(seastar::internal::noncopyable_function_base *)
@@ -299,6 +313,7 @@ void contract_6effe10aa5bd15d3d562(type_4201cba68c0c3f34 from, type_dbed5eb4e47f
 //@ ensures stored_target_destroyed(func)
 //@ throws false
 //@ modifies func->_storage
+//@ ensures &func == &old(func)
 void contract_719318bdef82b6f79251(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::noncopyable_function::operator=(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> &)
@@ -319,6 +334,7 @@ type_7fe48ff0c44feb0f contract_7fce1615552cc84758ca(type_e3d93372a9688bc9& self,
 //@ ensures typed_storage_ptr(func, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5e06a8f6acad1c8d contract_7ffb21ed7d21866485e2(type_3b4518c6f47973b3 func);
 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> &)
@@ -341,6 +357,7 @@ void contract_80a18683542da6d761ee(type_e3d93372a9688bc9& self, type_63b775b9f25
 //@ ensures stored_target_destroyed(func)
 //@ throws false
 //@ modifies func->_storage
+//@ ensures &func == &old(func)
 void contract_83215cfc896e188295c3(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::access(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
@@ -352,6 +369,7 @@ void contract_83215cfc896e188295c3(type_fe5ac114c72b25d4 func);
 //@ ensures typed_storage_ptr(func, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5e06a8f6acad1c8d contract_ac61bc655f44cfee61fb(type_3b4518c6f47973b3 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::move(seastar::internal::noncopyable_function_base *, seastar::internal::noncopyable_function_base *)
@@ -367,6 +385,7 @@ type_5e06a8f6acad1c8d contract_ac61bc655f44cfee61fb(type_3b4518c6f47973b3 func);
 //@ throws false
 //@ modifies from->_storage
 //@ modifies to->_storage
+//@ ensures &from == &old(from)
 void contract_aca1e2f9c15fe5275569(type_fe5ac114c72b25d4 from, type_fe5ac114c72b25d4 to);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::access(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
@@ -378,6 +397,7 @@ void contract_aca1e2f9c15fe5275569(type_fe5ac114c72b25d4 from, type_fe5ac114c72b
 //@ ensures typed_storage_ptr(func, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c011f7bcb4903cf1 contract_ba86148deb1ff88ce86d(type_dbed5eb4e47f87c2 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::call(const seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *, type-parameter-0-1...)
@@ -391,6 +411,7 @@ type_c011f7bcb4903cf1 contract_ba86148deb1ff88ce86d(type_dbed5eb4e47f87c2 func);
 //@ ensures invoked_target_result(func, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_bcb56df4778d1be4 contract_c03e36780c736a1d4603(type_3b4518c6f47973b3 func, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(type-parameter-0-0 (type-parameter-1-0::*)(type-parameter-1-1...) const noexcept(Noexcept))
@@ -402,6 +423,7 @@ type_bcb56df4778d1be4 contract_c03e36780c736a1d4603(type_3b4518c6f47973b3 func, 
 //@ ensures non_empty(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == member
 void contract_c98b1639cd54d083337e(type_e3d93372a9688bc9& self, type_4e66d616a276b079 member);
 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(type-parameter-1-0)
@@ -414,6 +436,7 @@ void contract_c98b1639cd54d083337e(type_e3d93372a9688bc9& self, type_4e66d616a27
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self == func
 void contract_daee53dceb314b2b4079(type_e3d93372a9688bc9& self, type_ebf8a72359821bd9 func);
 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>() noexcept
@@ -424,6 +447,7 @@ void contract_daee53dceb314b2b4079(type_e3d93372a9688bc9& self, type_ebf8a723598
 //@ ensures !non_empty(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._s_empty_vtable != nullptr
 void contract_dd196f813fd9bd1539e9(type_e3d93372a9688bc9& self) noexcept;
 
 //@ target seastar::noncopyable_function::operator=(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> &&) noexcept
@@ -449,6 +473,7 @@ type_7fe48ff0c44feb0f contract_e1be793f49db96de60af(type_e3d93372a9688bc9& self,
 //@ ensures valid_make_vtable(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f176ff0365e1df3a contract_e535b2832b76719c3586();
 
 //@ target seastar::noncopyable_function::direct_vtable_for::access(seastar::internal::noncopyable_function_base *)
@@ -460,6 +485,7 @@ type_f176ff0365e1df3a contract_e535b2832b76719c3586();
 //@ ensures typed_storage_ptr(func, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c011f7bcb4903cf1 contract_ea9a02b522a138446075(type_fe5ac114c72b25d4 func);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::select_destroy_thunk()
@@ -470,6 +496,7 @@ type_c011f7bcb4903cf1 contract_ea9a02b522a138446075(type_fe5ac114c72b25d4 func);
 //@ ensures valid_select_destroy_thunk(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_86241ccf64833faf contract_ed5004c9db1235289b07();
 
 //@ target seastar::noncopyable_function::noncopyable_function<Ret (Args...) noexcept(Noexcept)>(seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> &&) noexcept
@@ -495,6 +522,7 @@ void contract_f3a9e1074f473f22c329(type_e3d93372a9688bc9& self, type_cd8e1d5ba0d
 //@ ensures non_empty(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == member
 void contract_f9397020a373f6d621d6(type_e3d93372a9688bc9& self, type_e02b6248633a8761 member);
 
 //@ target seastar::noncopyable_function::direct_vtable_for::initialize(type-parameter-1-0 &&, seastar::noncopyable_function<Ret (Args...) noexcept(Noexcept)> *)
@@ -509,5 +537,6 @@ void contract_f9397020a373f6d621d6(type_e3d93372a9688bc9& self, type_e02b6248633
 //@ throws false
 //@ modifies from
 //@ modifies to[0]
+//@ ensures &from == &old(from)
 void contract_fa90d2b7ad7d3ae38a5a(type_4201cba68c0c3f34 from, type_dbed5eb4e47f87c2 to);
 }

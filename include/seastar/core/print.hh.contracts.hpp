@@ -25,6 +25,7 @@ struct type_f7f87915e479fb97;
 //@ ensures print_output_consistent(os, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_24ed02cd7b990fa16e26(type_98646b20d14ea3c1 os, type_f7f87915e479fb97 ptr);
 
 //@ target seastar::log(type-parameter-0-0 &&...)
@@ -36,6 +37,7 @@ type_62ef9f4c47e26107 contract_24ed02cd7b990fa16e26(type_98646b20d14ea3c1 os, ty
 //@ ensures print_output_consistent(a)
 //@ throws true
 //@ modifies nothing
+//@ ensures &a == &old(a)
 void contract_3c695aa44a2613cb74a9(type_162f3ecd93d9336a a);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, seastar::usecfmt_wrapper<std::chrono::time_point<type-parameter-0-0, std::chrono::duration<type-parameter-0-1, type-parameter-0-2>>>)
@@ -47,6 +49,7 @@ void contract_3c695aa44a2613cb74a9(type_162f3ecd93d9336a a);
 //@ ensures print_output_consistent(os, result)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_c713ea21cfb260af29c8(type_62ef9f4c47e26107 os, type_856ffe187cc62534 tp);
 
 //@ target seastar::usecfmt(type-parameter-0-0)
@@ -58,5 +61,6 @@ type_62ef9f4c47e26107 contract_c713ea21cfb260af29c8(type_62ef9f4c47e26107 os, ty
 //@ ensures print_output_consistent(tp, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_05781e74a2308c71 contract_dad9ccface77dd75b0f2(type_8051b91c6b484c2a tp);
 }

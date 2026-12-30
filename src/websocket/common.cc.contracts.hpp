@@ -94,6 +94,7 @@ struct record_6211f34e5b6e2834688a;
 //@ ensures ws_output_pop_iteration(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._done)
 type_929260ad9b9ea9fe contract_213ae859082450adb60d(const type_2e032bcb07b389d1& self);
 
 //@ target seastar::experimental::websocket::basic_connection::response_loop::(lambda at src/websocket/common.cc:96:21)::operator()() const
@@ -104,6 +105,7 @@ type_929260ad9b9ea9fe contract_213ae859082450adb60d(const type_2e032bcb07b389d1&
 //@ ensures ws_done_flag_queried(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._done)
 type_929260ad9b9ea9fe contract_2d428e40248e9d8a326e(const type_48e7c92dea76dbb5& self);
 
 //@ target seastar::experimental::websocket::apply_mask(char *, unsigned long, unsigned int)
@@ -115,6 +117,7 @@ type_929260ad9b9ea9fe contract_2d428e40248e9d8a326e(const type_48e7c92dea76dbb5&
 //@ ensures payload_xor_masked_in_place(data, len, masking_key)
 //@ throws false
 //@ modifies data
+//@ ensures &data == &old(data)
 void contract_3e503bc7774855aeb376(type_95b6dac1fe486b61 data, type_1ccd4ff48d738a8a len, type_b30614e938007035 masking_key);
 
 //@ target seastar::experimental::websocket::basic_connection::handle_pong()
@@ -125,6 +128,7 @@ void contract_3e503bc7774855aeb376(type_95b6dac1fe486b61 data, type_1ccd4ff48d73
 //@ ensures ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_4096e571aeec75b5b4c4(type_d7a79b8fed04c211& self);
 
 //@ target seastar::experimental::websocket::basic_connection::read_one()
@@ -136,6 +140,7 @@ type_985ccee9f848aaa0 contract_4096e571aeec75b5b4c4(type_d7a79b8fed04c211& self)
 //@ ensures ws_frame_consumed_and_dispatched(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._read_buf != nullptr
 type_985ccee9f848aaa0 contract_44536fe63eb8acb00bdd(type_d7a79b8fed04c211& self);
 
 //@ target seastar::experimental::websocket::basic_connection::read_one::(lambda at src/websocket/common.cc:137:54)::operator()()
@@ -146,6 +151,7 @@ type_985ccee9f848aaa0 contract_44536fe63eb8acb00bdd(type_d7a79b8fed04c211& self)
 //@ ensures ws_parsed_frame_dispatched(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._websocket_parser != nullptr
 type_929260ad9b9ea9fe contract_521a2842bb3c129d7fa0(type_bf82423a212b1714& self);
 
 //@ target seastar::experimental::websocket::basic_connection::response_loop()
@@ -157,6 +163,7 @@ type_929260ad9b9ea9fe contract_521a2842bb3c129d7fa0(type_bf82423a212b1714& self)
 //@ ensures ws_response_loop_drains_and_closes(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._done != nullptr
 type_985ccee9f848aaa0 contract_5227123b7115ac18e359(type_d7a79b8fed04c211& self);
 
 //@ target seastar::experimental::websocket::generate_masking_key()
@@ -168,6 +175,7 @@ type_985ccee9f848aaa0 contract_5227123b7115ac18e359(type_d7a79b8fed04c211& self)
 //@ ensures tls_rng_mask_key_generated(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_b30614e938007035 contract_57884113fb6bb3643e63();
 
 //@ target seastar::experimental::websocket::basic_connection::close::(lambda at src/websocket/common.cc:121:12)::operator()() const
@@ -178,6 +186,7 @@ type_b30614e938007035 contract_57884113fb6bb3643e63();
 //@ ensures ws_close_frame_conditionally_sent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_5c1c4429934b419f0e7b(const type_0d9808dace2941e1& self);
 
 //@ target seastar::experimental::websocket::basic_connection::response_loop::(lambda at src/websocket/common.cc:105:16)::operator()() const
@@ -188,6 +197,7 @@ type_929260ad9b9ea9fe contract_5c1c4429934b419f0e7b(const type_0d9808dace2941e1&
 //@ ensures ws_write_stream_closed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._write_buf.close())
 type_929260ad9b9ea9fe contract_5f170d0d50ea7b6f2298(const type_a0a3e1645a2a3ec6& self);
 
 //@ target seastar::experimental::websocket::basic_connection::shutdown_input()
@@ -198,6 +208,7 @@ type_929260ad9b9ea9fe contract_5f170d0d50ea7b6f2298(const type_a0a3e1645a2a3ec6&
 //@ ensures socket_input_shutdown(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._fd == &old(self._fd)
 void contract_64df06386bcffa663d35(type_d7a79b8fed04c211& self);
 
 //@ target seastar::experimental::websocket::basic_connection::close(bool)
@@ -209,6 +220,7 @@ void contract_64df06386bcffa663d35(type_d7a79b8fed04c211& self);
 //@ ensures ws_close_idempotent_or_closing(self, send_close, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._half_close != nullptr
 type_985ccee9f848aaa0 contract_6761257fd8f8b884aeeb(type_d7a79b8fed04c211& self, bool send_close);
 
 //@ target seastar::experimental::websocket::basic_connection::close::(lambda at src/websocket/common.cc:127:17)::operator()::(lambda at src/websocket/common.cc:129:91)::operator()() const
@@ -219,6 +231,7 @@ type_985ccee9f848aaa0 contract_6761257fd8f8b884aeeb(type_d7a79b8fed04c211& self,
 //@ ensures ws_socket_output_shutdown(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._fd != nullptr
 type_929260ad9b9ea9fe contract_a6cc9a9464aa3ac6995b(const type_9b82f8508cc8bee1& self);
 
 //@ target seastar::experimental::websocket::basic_connection::close::(lambda at src/websocket/common.cc:127:17)::operator()() const
@@ -229,6 +242,7 @@ type_929260ad9b9ea9fe contract_a6cc9a9464aa3ac6995b(const type_9b82f8508cc8bee1&
 //@ ensures ws_streams_closed_on_shutdown(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._done == true
 type_929260ad9b9ea9fe contract_b0cc918715efaa69477e(const type_b962fcac4f2164e4& self);
 
 //@ target seastar::experimental::websocket::basic_connection::send_data(seastar::experimental::websocket::opcodes, seastar::temporary_buffer<char>)
@@ -242,6 +256,7 @@ type_929260ad9b9ea9fe contract_b0cc918715efaa69477e(const type_b962fcac4f2164e4&
 //@ ensures ws_frame_encoded_and_flushed(self, opcode, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._write_buf != nullptr
 type_985ccee9f848aaa0 contract_b5c9a3244dc3ea2b1ac3(type_d7a79b8fed04c211& self, type_3d6f61ea9e3853e1 opcode, type_5d82556cecb7d450 buff);
 
 //@ target seastar::experimental::websocket::basic_connection::response_loop::(lambda at src/websocket/common.cc:96:45)::operator()::(lambda at src/websocket/common.cc:98:53)::operator()(seastar::temporary_buffer<char>) const
@@ -252,6 +267,7 @@ type_985ccee9f848aaa0 contract_b5c9a3244dc3ea2b1ac3(type_d7a79b8fed04c211& self,
 //@ ensures ws_frame_sent_or_eof_ignored(self, buf, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_bdcfa899969e7cbe563c(const type_84bdb908cfee8699& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::experimental::websocket::basic_connection::handle_ping(seastar::temporary_buffer<char>)
@@ -263,6 +279,7 @@ type_929260ad9b9ea9fe contract_bdcfa899969e7cbe563c(const type_84bdb908cfee8699&
 //@ ensures pong_frame_scheduled(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_e360c50f31a605fab1ff(type_d7a79b8fed04c211& self, type_5d82556cecb7d450 buff);
 
 //@ target seastar::experimental::websocket::sha1_base64(std::basic_string_view<char>)
@@ -274,6 +291,7 @@ type_985ccee9f848aaa0 contract_e360c50f31a605fab1ff(type_d7a79b8fed04c211& self,
 //@ ensures rfc6455_sha1_base64_digest(source, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_71fc1fac5cd5e6f9 contract_eb2a65d0e84eccc7a830(type_944a8c1d9b091ec2 source);
 
 //@ target seastar::experimental::websocket::encode_base64(std::basic_string_view<char>)
@@ -285,5 +303,6 @@ type_71fc1fac5cd5e6f9 contract_eb2a65d0e84eccc7a830(type_944a8c1d9b091ec2 source
 //@ ensures base64_encoded_output(source, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_71fc1fac5cd5e6f9 contract_ee8f52e8575dd024764e(type_944a8c1d9b091ec2 source);
 }

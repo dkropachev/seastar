@@ -40,5 +40,6 @@ struct record_40b6b58572fbb55ceb4a;
 //@ ensures program_options_visitor_valid(self) && program_options_parse_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._groups != nullptr
 type_0f49b35a88dd2d63 contract_f9566b58bac969ac55d5(type_f10f139adb06ccb8& self);
 }

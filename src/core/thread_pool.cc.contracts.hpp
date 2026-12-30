@@ -32,6 +32,7 @@ struct record_a111ed4de4f4cddbf7ae;
 //@ ensures syscall_thread_pool_valid(self)
 //@ throws true
 //@ modifies wi
+//@ ensures &self == &old(self)
 void contract_39740d2f855694b0419f(const type_25bf421861d2e22e& self, type_3200e2aee71fef2b wi);
 
 //@ target seastar::thread_pool::thread_pool(seastar::basic_sstring<char, unsigned int, 15>, seastar::file_desc &)
@@ -43,6 +44,7 @@ void contract_39740d2f855694b0419f(const type_25bf421861d2e22e& self, type_3200e
 //@ throws true
 //@ modifies self
 //@ modifies notify
+//@ ensures &self != nullptr
 void contract_719c16648713ad95634f(type_d62fb16eacaf6928& self, type_4f168b953a30da5c name, type_05bf07cce4e84009 notify);
 
 //@ target seastar::thread_pool::thread_pool::(lambda at src/core/thread_pool.cc:35:101)::operator()() const
@@ -57,6 +59,7 @@ void contract_719c16648713ad95634f(type_d62fb16eacaf6928& self, type_4f168b953a3
 //@ ensures syscall_thread_pool_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_80d470131e820f5435b4(const type_dbb22f458ea03bfd& self);
 
 //@ target seastar::thread_pool::work(seastar::basic_sstring<char, unsigned int, 15>)
@@ -70,6 +73,7 @@ void contract_80d470131e820f5435b4(const type_dbb22f458ea03bfd& self);
 //@ ensures syscall_thread_pool_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._stopped == &old(self._stopped)
 void contract_f3f19489366da4df53e0(type_d62fb16eacaf6928& self, type_4f168b953a30da5c name);
 
 //@ target seastar::thread_pool::~thread_pool() noexcept
@@ -80,5 +84,6 @@ void contract_f3f19489366da4df53e0(type_d62fb16eacaf6928& self, type_4f168b953a3
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._stopped == &old(self._stopped)
 void contract_f4bee0653e862d0d752f(type_d62fb16eacaf6928& self) noexcept;
 }

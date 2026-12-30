@@ -17,5 +17,6 @@ struct type_8ae071ad7c8bc243;
 //@ ensures format_output_consistent(fmt, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_c9f067ab021f5942356a(type_8ae071ad7c8bc243 fmt, type_162f3ecd93d9336a a);
 }

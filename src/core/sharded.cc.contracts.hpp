@@ -92,6 +92,7 @@ type_985ccee9f848aaa0 contract_19e44ad7d07c63a1ac60(unsigned int nr_shards, type
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_2b51f97a57ed71cce6e1(const type_67b4b6ab88f6ffb8& self);
 
 //@ target seastar::internal::sharded_on_all_shards(unsigned int, seastar::smp_submit_to_options, std::function<seastar::future<> ()>) noexcept
@@ -117,6 +118,7 @@ type_985ccee9f848aaa0 contract_4b94a4e9d7cafab73c03(unsigned int nr_shards, type
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_542118b598fac59f75d5(const type_c31b0836a73fb831& self);
 
 //@ target seastar::internal::sharded_on_all_shards::(lambda at src/core/sharded.cc:37:63)::operator()(unsigned int) const
@@ -127,6 +129,7 @@ type_985ccee9f848aaa0 contract_542118b598fac59f75d5(const type_c31b0836a73fb831&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d19efd4bf754ded4 contract_5b7a7c052189ee2be402(const type_ffd45a05023f2504& self, unsigned int c);
 
 //@ target seastar::internal::sharded_start::(lambda at src/core/sharded.cc:47:109)::operator()(std::__exception_ptr::exception_ptr) const
@@ -137,6 +140,7 @@ type_d19efd4bf754ded4 contract_5b7a7c052189ee2be402(const type_ffd45a05023f2504&
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_73da215df45b685c388e(const type_956c40fbd69a9a2c& self, type_57beb24ed10e6c79 e);
 
 //@ target seastar::internal::sharded_stop::(lambda at src/core/sharded.cc:59:21)::operator()(seastar::future<>) const
@@ -147,6 +151,7 @@ type_359703216daf0222 contract_73da215df45b685c388e(const type_956c40fbd69a9a2c&
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies fut
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_770f8d79427360b124bc(const type_aa192b625e0674ac& self, type_985ccee9f848aaa0 fut);
 
 //@ target seastar::internal::sharded_start::(lambda at src/core/sharded.cc:47:109)::operator()::(lambda at src/core/sharded.cc:48:32)::operator()()
@@ -157,6 +162,7 @@ type_06ac888f7d20997f contract_770f8d79427360b124bc(const type_aa192b625e0674ac&
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_a2e4fae919212a4e5412(type_b81ba1a11ed22ee1& self);
 
 //@ target seastar::internal::sharded_stop(unsigned int, void *, seastar::future<> (*)(void *), seastar::future<> (*)(void *), void (*)(void *)) noexcept
@@ -188,6 +194,7 @@ type_985ccee9f848aaa0 contract_c13c72a5c76a9b53ec80(unsigned int nr_shards, type
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_70bd56c48eeca3c4 contract_c2cfb1f01bae4573b98f(type_2393184b3cb41a35& self);
 
 //@ target seastar::internal::sharded_on_all_shards::(lambda at src/core/sharded.cc:37:63)::operator()::(lambda at src/core/sharded.cc:38:43)::operator()() const
@@ -198,5 +205,6 @@ type_70bd56c48eeca3c4 contract_c2cfb1f01bae4573b98f(type_2393184b3cb41a35& self)
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_db655800c61ac00496c4(const type_637fd98a32f6cdb0& self);
 }

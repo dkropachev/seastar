@@ -76,6 +76,7 @@ struct record_0eae18b56b45895d28c6;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0408840ba9eb6bbc99e2(type_f5dd505b1307f8b1& self);
 
 //@ target seastar::alien::message_queue::lf_queue::lf_queue(seastar::reactor *)
@@ -88,6 +89,7 @@ void contract_0408840ba9eb6bbc99e2(type_f5dd505b1307f8b1& self);
 //@ throws true
 //@ modifies self
 //@ modifies remote
+//@ ensures self == remote
 void contract_13459472165769130534(type_639de694a8d24b7b& self, type_0402da0d5edd1dbe remote);
 
 //@ target seastar::alien::message_queue::async_work_item::async_work_item<Func>(type-parameter-0-0 &&)
@@ -100,6 +102,7 @@ void contract_13459472165769130534(type_639de694a8d24b7b& self, type_0402da0d5ed
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self == old(func)
 void contract_18d7e387a7a9e6c30a8f(type_29779436ef293894& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::alien::submit_to(seastar::alien::instance &, unsigned int, type-parameter-0-0)
@@ -114,6 +117,7 @@ void contract_18d7e387a7a9e6c30a8f(type_29779436ef293894& self, type_4201cba68c0
 //@ throws true
 //@ modifies instance
 //@ modifies func
+//@ ensures &result != nullptr
 type_ec31010d121bb669 contract_2549c7ead69d8d8c55bc(type_7ccce82b91d44d34 instance, unsigned int shard, type_ebf8a72359821bd9 func);
 
 //@ target seastar::alien::run_on(seastar::alien::instance &, unsigned int, type-parameter-0-0)
@@ -128,6 +132,7 @@ type_ec31010d121bb669 contract_2549c7ead69d8d8c55bc(type_7ccce82b91d44d34 instan
 //@ throws true
 //@ modifies instance
 //@ modifies func
+//@ ensures &instance == &old(instance)
 void contract_79e6fe1c1e86546850d2(type_7ccce82b91d44d34 instance, unsigned int shard, type_ebf8a72359821bd9 func);
 
 //@ target seastar::alien::internal::return_type_of::set(std::promise<void> &, seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::value_type &&)
@@ -139,6 +144,7 @@ void contract_79e6fe1c1e86546850d2(type_7ccce82b91d44d34 instance, unsigned int 
 //@ throws true
 //@ modifies p
 //@ modifies arg1
+//@ ensures &p == &old(p)
 void contract_7bce0136c2bcb944cfba(type_d9b4a107da96bed7 p, type_a764e83f9a218cd5 arg1);
 
 //@ target seastar::alien::internal::qs_deleter::qs_deleter(unsigned int)
@@ -162,6 +168,7 @@ void contract_975830e38d0ca70d5c96(type_ae9e188369e736a4& self, unsigned int n);
 //@ throws true
 //@ modifies self
 //@ modifies arg0_result
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a0ed0cdbf7ac078c1e72(type_4c6aca543c234327& self, type_7ca62bf08eed9b77 arg0_result);
 
 //@ target seastar::alien::message_queue::async_work_item::process()
@@ -173,6 +180,7 @@ type_929260ad9b9ea9fe contract_a0ed0cdbf7ac078c1e72(type_4c6aca543c234327& self,
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_aefae13f54cce59c25fb(type_29779436ef293894& self);
 
 //@ target seastar::alien::submit_to::(lambda at include/seastar/core/alien.hh:182:29)::operator()() noexcept
@@ -184,6 +192,7 @@ void contract_aefae13f54cce59c25fb(type_29779436ef293894& self);
 //@ ensures alien_instance_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b35039c611931aae6810(type_6a99b25bff13e066& self) noexcept;
 
 //@ target seastar::alien::message_queue::submit(type-parameter-0-0 &&)
@@ -198,6 +207,7 @@ type_929260ad9b9ea9fe contract_b35039c611931aae6810(type_6a99b25bff13e066& self)
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures &self == &old(self)
 void contract_b74e80815ecd2c5e0f59(type_bfab6d0f70a11728& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::alien::internal::return_type_of::set(std::promise<std::tuple_element<0, seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::tuple_type>::type> &, seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::value_type &&)
@@ -209,6 +219,7 @@ void contract_b74e80815ecd2c5e0f59(type_bfab6d0f70a11728& self, type_4201cba68c0
 //@ throws true
 //@ modifies p
 //@ modifies t
+//@ ensures &p == &old(p)
 void contract_b82334006c697b309693(type_ad430a16b7d6127f p, type_a764e83f9a218cd5 t);
 
 //@ target seastar::alien::message_queue::work_item::process()

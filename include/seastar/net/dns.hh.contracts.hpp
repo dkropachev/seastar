@@ -42,6 +42,7 @@ struct record_022824f2dff79670dc2d;
 //@ ensures dns_hostent_record_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1510dfcae114a0c741c3(type_c19a7838071f94f9& self);
 
 //@ target seastar::net::hostent::operator=(seastar::net::hostent &&) noexcept
@@ -53,6 +54,7 @@ void contract_1510dfcae114a0c741c3(type_c19a7838071f94f9& self);
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_9357dca4f882e368 contract_16bbd5eed63b83e53979(type_c19a7838071f94f9& self, type_2e1314b2940dd714 arg0) noexcept;
 
 //@ target seastar::net::hostent::operator=(const seastar::net::hostent &)
@@ -63,6 +65,7 @@ type_9357dca4f882e368 contract_16bbd5eed63b83e53979(type_c19a7838071f94f9& self,
 //@ ensures dns_hostent_record_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_9357dca4f882e368 contract_3754822db3d1f96962c8(type_c19a7838071f94f9& self, type_fa1444323ee940f9 arg0);
 
 //@ target seastar::net::dns_resolver::~dns_resolver()
@@ -74,6 +77,7 @@ type_9357dca4f882e368 contract_3754822db3d1f96962c8(type_c19a7838071f94f9& self,
 //@ ensures dns_channel_resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_5b4546e39d33a616b2c0(type_290a3d3f7cb200c6& self);
 
 //@ target seastar::net::hostent::hostent(const seastar::net::hostent &)
@@ -84,6 +88,7 @@ void contract_5b4546e39d33a616b2c0(type_290a3d3f7cb200c6& self);
 //@ ensures dns_hostent_record_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_953acb55694c04002799(type_c19a7838071f94f9& self, type_fa1444323ee940f9 arg0);
 
 //@ target seastar::net::hostent::hostent()
@@ -94,6 +99,7 @@ void contract_953acb55694c04002799(type_c19a7838071f94f9& self, type_fa1444323ee
 //@ ensures dns_hostent_record_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_c7364d4626809238f7b8(type_c19a7838071f94f9& self);
 
 //@ target seastar::net::hostent::hostent(std::vector<seastar::basic_sstring<char, unsigned int, 15>> &&, std::vector<seastar::net::inet_address> &&, std::vector<seastar::net::hostent::address_entry> &&)
@@ -107,6 +113,7 @@ void contract_c7364d4626809238f7b8(type_c19a7838071f94f9& self);
 //@ modifies _names
 //@ modifies _addr_list
 //@ modifies _addr_entries
+//@ ensures self._names == _names
 void contract_cf87389f6e165933c0e6(type_c19a7838071f94f9& self, type_0734b260f16a4bbe _names, type_75c039d21a92724c _addr_list, type_b3fee983cac77c1e _addr_entries);
 
 //@ target seastar::net::hostent::hostent(seastar::net::hostent &&) noexcept
@@ -118,5 +125,6 @@ void contract_cf87389f6e165933c0e6(type_c19a7838071f94f9& self, type_0734b260f16
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_f6198e85f2c733bc9774(type_c19a7838071f94f9& self, type_2e1314b2940dd714 arg0) noexcept;
 }

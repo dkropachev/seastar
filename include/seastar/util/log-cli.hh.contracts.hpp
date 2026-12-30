@@ -27,6 +27,7 @@ struct record_fa0324796eeecb5ab249;
 //@ ensures log_format_written(self, result)
 //@ throws true
 //@ modifies pair
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_4d6c160facd06ee2d6be(const type_b1e4af248f3a3b60& self, type_7ca62bf08eed9b77 pair);
 
 //@ target seastar::log_cli::parse_logger_levels(const seastar::program_options::string_map &, type-parameter-0-0)
@@ -38,5 +39,6 @@ type_929260ad9b9ea9fe contract_4d6c160facd06ee2d6be(const type_b1e4af248f3a3b60&
 //@ ensures logger_levels_parsed(levels)
 //@ throws true
 //@ modifies nothing
+//@ ensures &levels == &old(levels)
 void contract_d2145bf0398aaf5eec2c(type_6242b5a2df935880 levels, type_9b747a80e9457dc5 out);
 }

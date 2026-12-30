@@ -54,6 +54,7 @@ type_d34a569ab7aaa54d contract_07c2ce21050ef60ae291(const type_73d741def1bcbc36&
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_8d1aa96263c63a975c01(type_73d741def1bcbc36& self, type_b7ab18a6ffb6b843 arg0) noexcept;
 
 //@ target seastar::net::inet_address::is_ipv6() const noexcept
@@ -94,6 +95,7 @@ type_b30614e938007035 contract_c80b9b92a37e28517cf4(const type_73d741def1bcbc36&
 //@ ensures inet_addr_payload_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_e50e6b96d769763c89aa(type_73d741def1bcbc36& self, type_e69e4fea4acf818f arg0) noexcept;
 
 //@ target seastar::net::inet_address::operator=(const seastar::net::inet_address &) noexcept
@@ -104,5 +106,6 @@ void contract_e50e6b96d769763c89aa(type_73d741def1bcbc36& self, type_e69e4fea4ac
 //@ ensures inet_addr_payload_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_52ba361de13e9516 contract_edd3c1ae3f897ed5f22e(type_73d741def1bcbc36& self, type_e69e4fea4acf818f arg0) noexcept;
 }

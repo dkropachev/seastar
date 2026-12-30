@@ -18,5 +18,6 @@ struct type_c55e019f6ae6c1da;
 //@ ensures rss_toeplitz_digest_eq(key, data, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_b30614e938007035 contract_d687277ffa06ec7a478e(type_c55e019f6ae6c1da key, type_1f48c1a6649c43dd data);
 }

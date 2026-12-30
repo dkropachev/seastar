@@ -30,6 +30,7 @@ struct record_07bf47890c0ee872a251;
 //@ modifies self._prev_sg
 //@ modifies self._switch_to_sg
 //@ modifies self._task
+//@ ensures self == new_sg
 void contract_064baedaff45a22bd8a1(type_2619ee935d427905& self, type_d4ff23ae7cf91a39 new_sg) noexcept;
 
 //@ target seastar::coroutine::switch_to::await_suspend(std::coroutine_handle<type-parameter-0-0>, std::source_location) noexcept
@@ -45,6 +46,7 @@ void contract_064baedaff45a22bd8a1(type_2619ee935d427905& self, type_d4ff23ae7cf
 //@ ensures progress_conditional_on_fair_scheduler(self, hndl)
 //@ throws false
 //@ modifies self._task
+//@ ensures &self._switch_to_sg == &old(self._switch_to_sg)
 void contract_36938ac3c49f7f21ac44(type_2619ee935d427905& self, type_316ad1ecfa884f63 hndl, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::switch_to::switch_to(const seastar::coroutine::switch_to &)

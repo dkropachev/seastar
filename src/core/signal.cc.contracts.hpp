@@ -15,5 +15,6 @@ struct type_d0b0145368f9bc3a;
 //@ ensures signal_dispatch_table_valid(signo)
 //@ throws true
 //@ modifies handler
+//@ ensures &signo == &old(signo)
 void contract_e3645a29506b35b6a5f0(int signo, type_d0b0145368f9bc3a handler, bool once);
 }

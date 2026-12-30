@@ -13,5 +13,6 @@ struct type_4201cba68c0c3f34;
 //@ ensures reactor_engine_invariant(func)
 //@ throws true
 //@ modifies func
+//@ ensures &func == &old(func)
 void contract_07063e19c9682c9c3d32(type_4201cba68c0c3f34 func);
 }

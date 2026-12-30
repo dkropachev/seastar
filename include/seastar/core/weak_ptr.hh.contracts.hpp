@@ -49,6 +49,7 @@ struct record_971d667b17acd31a17e5;
 //@ ensures weak_ptr_intrusive_list_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_0121d928b5d4f3f272ed(type_439d8b3027acad73& self) noexcept;
 
 //@ target seastar::weak_ptr::weak_ptr<T>(seastar::weak_ptr<type-parameter-1-0> &&)
@@ -61,6 +62,7 @@ void contract_0121d928b5d4f3f272ed(type_439d8b3027acad73& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_05c30b894f895bca2325(type_6f9ad668ac8c4f81& self, type_4e209fb343f9373a o);
 
 //@ target seastar::weak_ptr::weak_ptr<T>(const seastar::weak_ptr<T> &) noexcept
@@ -72,6 +74,7 @@ void contract_05c30b894f895bca2325(type_6f9ad668ac8c4f81& self, type_4e209fb343f
 //@ ensures weak_ptr_intrusive_list_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == o
 void contract_096241737a5c2d1f380c(type_6f9ad668ac8c4f81& self, type_3f007bd28389a6f5 o) noexcept;
 
 //@ target seastar::weak_ptr::operator!=(const seastar::weak_ptr<T> &) const noexcept
@@ -108,6 +111,7 @@ type_20a548915dd456af contract_2b4780f9163a3acafc65(const type_6f9ad668ac8c4f81&
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_4237798796bc9a91d663(type_6f9ad668ac8c4f81& self, type_760d722db34c4edf o) noexcept;
 
 //@ target seastar::weak_ptr::swap(seastar::weak_ptr<T> &&) noexcept
@@ -119,6 +123,7 @@ void contract_4237798796bc9a91d663(type_6f9ad668ac8c4f81& self, type_760d722db34
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &self._hook == &old(self._hook)
 void contract_46265ffed05aaf12b3da(type_6f9ad668ac8c4f81& self, type_760d722db34c4edf o) noexcept;
 
 //@ target seastar::weakly_referencable::~weakly_referencable<T>::(lambda at include/seastar/core/weak_ptr.hh:142:37)::operator()(seastar::weak_ptr<type-parameter-0-0> *) const noexcept
@@ -130,6 +135,7 @@ void contract_46265ffed05aaf12b3da(type_6f9ad668ac8c4f81& self, type_760d722db34
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies wp
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_47e4c6b9af275ca58eaa(const type_87117548b9ed4bd7& self, type_d2bd26b72102a167 wp) noexcept;
 
 //@ target seastar::weak_ptr::clear() noexcept
@@ -140,6 +146,7 @@ type_929260ad9b9ea9fe contract_47e4c6b9af275ca58eaa(const type_87117548b9ed4bd7&
 //@ ensures weak_ptr_intrusive_list_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._ptr == nullptr
 void contract_5ac57c44f9468a69f303(type_6f9ad668ac8c4f81& self) noexcept;
 
 //@ target seastar::weak_ptr::operator bool() const noexcept
@@ -199,6 +206,7 @@ void contract_77ffc3f6007f3c30f92e(type_6f9ad668ac8c4f81& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._ptr_list == &old(self._ptr_list)
 void contract_7a596086e2f891167d0c(type_439d8b3027acad73& self) noexcept;
 
 //@ target seastar::weak_ptr::weak_ptr<T>(type-parameter-0-0 *) noexcept
@@ -221,6 +229,7 @@ void contract_830334ef88037196e7eb(type_6f9ad668ac8c4f81& self, type_20a548915dd
 //@ ensures weak_ptr_intrusive_list_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_85333f09f4c34035cb90(type_6f9ad668ac8c4f81& self, type_8dac8f174340550b arg0) noexcept;
 
 //@ target seastar::weak_ptr::operator*() const noexcept
@@ -246,6 +255,7 @@ type_f6921085750cc129 contract_aaaaa01567bebaf9c985(const type_6f9ad668ac8c4f81&
 //@ ensures weak_ptr_intrusive_list_consistent(self) && weak_ptr_tracking_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._ptr_list != nullptr
 type_da67235e912f44f9 contract_b69f2152b9f584117564(type_439d8b3027acad73& self) noexcept;
 
 //@ target seastar::weakly_referencable::weak_from_this() const noexcept
@@ -257,6 +267,7 @@ type_da67235e912f44f9 contract_b69f2152b9f584117564(type_439d8b3027acad73& self)
 //@ ensures weak_ptr_intrusive_list_consistent(self) && weak_ptr_tracking_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_1b237e46ddc2d452 contract_d9e9f63ab8ceb2c74a3a(const type_439d8b3027acad73& self) noexcept;
 
 //@ target seastar::weakly_referencable::weakly_referencable<T>(const seastar::weakly_referencable<T> &)
@@ -277,6 +288,7 @@ void contract_df132e0bece89b813c25(type_439d8b3027acad73& self, type_5b8ad4e1e52
 //@ ensures weak_ptr_intrusive_list_consistent(self) && weak_ptr_tracking_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == o
 type_987eb8e74a7dc6a0 contract_e0802b8c02ce539b6317(type_6f9ad668ac8c4f81& self, type_3f007bd28389a6f5 o) noexcept;
 
 //@ target seastar::weakly_referencable::weakly_referencable<T>(seastar::weakly_referencable<T> &&)
@@ -298,5 +310,6 @@ void contract_e5d465113c27e1e93143(type_439d8b3027acad73& self, type_7d4aaa64e01
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &result == &self && self == old(o)
 type_987eb8e74a7dc6a0 contract_f8d1f7f931d5f376ee5a(type_6f9ad668ac8c4f81& self, type_760d722db34c4edf o) noexcept;
 }

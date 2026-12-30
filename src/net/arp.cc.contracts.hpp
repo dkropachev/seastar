@@ -52,6 +52,7 @@ struct record_1460341b01351bf54a4b;
 //@ ensures arp_table_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._packetq != nullptr
 type_1d8bc930c6aa1c2a contract_03c703805dc75cfc1793(type_379602454f1ce21f& self);
 
 //@ target seastar::net::arp::arp::(lambda at src/net/arp.cc:41:9)::operator()(seastar::net::packet, seastar::net::ethernet_address) const
@@ -63,6 +64,7 @@ type_1d8bc930c6aa1c2a contract_03c703805dc75cfc1793(type_379602454f1ce21f& self)
 //@ ensures arp_resolution_future_live(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_0893064c33a693626908(const type_9efce89fd9d68dfb& self, type_7426afc489d0eef9 p, type_34361a0304b4535c ea);
 
 //@ target seastar::net::arp_for_protocol::~arp_for_protocol() noexcept
@@ -74,6 +76,7 @@ type_985ccee9f848aaa0 contract_0893064c33a693626908(const type_9efce89fd9d68dfb&
 //@ ensures arp_table_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._arp == &old(self._arp)
 void contract_363b7129a8469d5193bb(type_e2c3feca5e7bd991& self) noexcept;
 
 //@ target seastar::net::arp::forward(seastar::net::forward_hash &, seastar::net::packet &, unsigned long)
@@ -87,6 +90,7 @@ void contract_363b7129a8469d5193bb(type_e2c3feca5e7bd991& self) noexcept;
 //@ modifies self
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures (result == true || result == false) && &self._arp_for_protocol != nullptr
 bool contract_522c454a4f726bffcb43(type_379602454f1ce21f& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::arp::arp(seastar::net::interface *)
@@ -98,6 +102,7 @@ bool contract_522c454a4f726bffcb43(type_379602454f1ce21f& self, type_1909dd06fb1
 //@ throws true
 //@ modifies self
 //@ modifies netif
+//@ ensures self == netif
 void contract_598fed748fb11a801d39(type_379602454f1ce21f& self, type_d91d5f4676b0d8e5 netif);
 
 //@ target seastar::net::arp::add(unsigned short, seastar::net::arp_for_protocol *)
@@ -110,6 +115,7 @@ void contract_598fed748fb11a801d39(type_379602454f1ce21f& self, type_d91d5f4676b
 //@ throws true
 //@ modifies self
 //@ modifies afp
+//@ ensures &self._arp_for_protocol == &old(self._arp_for_protocol)
 void contract_66ada936a8a038128092(type_379602454f1ce21f& self, type_44c2cb405a38bf24 proto_num, type_a9386126cc2275f6 afp);
 
 //@ target seastar::net::arp::del(unsigned short)
@@ -121,6 +127,7 @@ void contract_66ada936a8a038128092(type_379602454f1ce21f& self, type_44c2cb405a3
 //@ ensures arp_table_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._arp_for_protocol == &old(self._arp_for_protocol)
 void contract_7c353339714c22797ea7(type_379602454f1ce21f& self, type_44c2cb405a38bf24 proto_num);
 
 //@ target seastar::net::arp::arp::(lambda at src/net/arp.cc:44:9)::operator()(seastar::net::forward_hash &, seastar::net::packet &, unsigned long) const
@@ -132,6 +139,7 @@ void contract_7c353339714c22797ea7(type_379602454f1ce21f& self, type_44c2cb405a3
 //@ throws true
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures result == true || result == false
 bool contract_b4bcbd83aff715c310f7(const type_f26005fa4ba3c8e8& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::arp_for_protocol::arp_for_protocol(seastar::net::arp &, unsigned short)
@@ -143,6 +151,7 @@ bool contract_b4bcbd83aff715c310f7(const type_f26005fa4ba3c8e8& self, type_1909d
 //@ throws true
 //@ modifies self
 //@ modifies a
+//@ ensures self._arp == a
 void contract_c3ad31243ec38697aff3(type_e2c3feca5e7bd991& self, type_177f005b7421a06f a, type_44c2cb405a38bf24 proto_num);
 
 //@ target seastar::net::arp::arp::(lambda at src/net/arp.cc:37:82)::operator()() const
@@ -153,6 +162,7 @@ void contract_c3ad31243ec38697aff3(type_e2c3feca5e7bd991& self, type_177f005b742
 //@ ensures arp_table_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1d8bc930c6aa1c2a contract_d75d1659094789c934fd(const type_4a85d1b9f2970258& self);
 
 //@ target seastar::net::arp::process_packet(seastar::net::packet, seastar::net::ethernet_address)
@@ -164,5 +174,6 @@ type_1d8bc930c6aa1c2a contract_d75d1659094789c934fd(const type_4a85d1b9f2970258&
 //@ ensures arp_resolution_future_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._arp_for_protocol != nullptr
 type_985ccee9f848aaa0 contract_f5d8830ebb92913f351c(type_379602454f1ce21f& self, type_7426afc489d0eef9 p, type_34361a0304b4535c from);
 }
