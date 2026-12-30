@@ -65,6 +65,7 @@ id = "compiler/llvm-coroutine-lowering-and-halo"
 category = "optimizing-compiler-and-coroutine-lowering"
 title = "LLVM coroutine splitting (coro-split) and HALO elision"
 boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "llvm::coro-split",
     "llvm::halo-elision",
@@ -151,6 +152,7 @@ id = "compiler/ordinary-clang-seastar-executable"
 category = "optimizing-compiler-and-coroutine-lowering"
 title = "Ordinary optimizing clang++ (-O2/-O3, LTO) Seastar executable"
 boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "ordinary_clang_seastar_executable",
     "clang++:-O2",
@@ -207,6 +209,7 @@ id = "environment/arbitrary-user-callbacks-and-functors"
 category = "undecidable-environment-and-caller-generality"
 title = "Arbitrary user callbacks, functors, lambdas, and HTTP/RPC handlers"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::future::then*",
     "seastar::future::handle_exception*",
@@ -338,6 +341,7 @@ id = "environment/hard-realtime-deadlines-on-cooperative-reactor"
 category = "undecidable-environment-and-caller-generality"
 title = "Hard real-time wall-clock deadlines on cooperative shard reactor"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::timer::*",
     "seastar::reactor::do_expire_lowres_timers",
@@ -409,6 +413,7 @@ id = "environment/process-termination-hardware-fault-and-oom"
 category = "undecidable-environment-and-caller-generality"
 title = "Abrupt process termination, hardware/DMA faults, and unrecoverable OOM"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::memory::allocate*",
     "seastar::memory::reclaim_*",
@@ -490,6 +495,7 @@ id = "environment/scheduler-and-resource-starvation"
 category = "undecidable-environment-and-caller-generality"
 title = "OS/shard scheduler starvation, unserviced queues, and unreleased permits"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::gate::close",
     "seastar::basic_semaphore::wait*",
@@ -606,6 +612,7 @@ id = "environment/silent-remote-peers"
 category = "undecidable-environment-and-caller-generality"
 title = "Permanently silent remote TCP, DNS, RPC, HTTP, and WebSocket peers"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::net::tcp::*",
     "seastar::net::posix_socket_impl::find_port_and_connect",
@@ -688,6 +695,7 @@ id = "ffi/c-ares"
 category = "third-party-ffi-and-libraries"
 title = "c-ares asynchronous DNS resolver FFI internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::net::dns_resolver::*",
     "seastar::net::ares_initializer::*",
@@ -732,6 +740,7 @@ id = "ffi/glibc-libstdcxx-runtime"
 category = "third-party-ffi-and-libraries"
 title = "glibc and libstdc++ runtime internals (std::exception_ptr, _Unwind_*, pthread_*)"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "cpp_unwinding",
     "foreign_code_ffi",
@@ -810,6 +819,7 @@ id = "ffi/gnutls"
 category = "third-party-ffi-and-libraries"
 title = "GnuTLS external TLS and crypto library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::gnutls_error_category::*",
     "seastar::internal::crypto::gnutls_*",
@@ -865,6 +875,7 @@ id = "ffi/hwloc"
 category = "third-party-ffi-and-libraries"
 title = "hwloc hardware topology discovery library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::resource::*",
     "hwloc_*",
@@ -912,6 +923,7 @@ id = "ffi/liblz4"
 category = "third-party-ffi-and-libraries"
 title = "liblz4 RPC compression library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::rpc::lz4_compressor::*",
     "seastar::rpc::lz4_fragmented_compressor::*",
@@ -965,6 +977,7 @@ id = "ffi/libprotobuf"
 category = "third-party-ffi-and-libraries"
 title = "libprotobuf runtime serialization internals for Prometheus metrics"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::prometheus::write_protobuf*",
     "google::protobuf::*",
@@ -1021,6 +1034,7 @@ id = "ffi/liburing"
 category = "third-party-ffi-and-libraries"
 title = "liburing submission and completion ring library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::reactor_backend_uring_base::*",
     "seastar::reactor_backend_uring::*",
@@ -1074,6 +1088,7 @@ id = "ffi/lksctp-tools"
 category = "third-party-ffi-and-libraries"
 title = "lksctp-tools SCTP socket library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::net::posix_sctp_*",
     "sctp_*",
@@ -1116,6 +1131,7 @@ id = "ffi/lttng-ust"
 category = "third-party-ffi-and-libraries"
 title = "LTTng-UST userspace tracepoint library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "tracepoint*",
     "lttng_ust_*",
@@ -1180,6 +1196,7 @@ id = "ffi/openssl"
 category = "third-party-ffi-and-libraries"
 title = "OpenSSL external TLS and crypto library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::internal::crypto::openssl_*",
     "seastar::tls::openssl_session::*",
@@ -1238,6 +1255,7 @@ id = "ffi/yaml-cpp"
 category = "third-party-ffi-and-libraries"
 title = "yaml-cpp configuration parser library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::internal::disk_config_params::*",
     "seastar::net::parse_config*",
@@ -1286,6 +1304,7 @@ id = "generated/protoc-metrics2"
 category = "generated-and-unexamined-dimensions"
 title = "protoc-generated Prometheus metrics2.pb.{h,cc} bindings"
 boundary_kind = "generated-code-boundary"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "io::prometheus::client::*",
     "seastar::prometheus::write_text_representation*",
@@ -1342,6 +1361,7 @@ id = "generated/ragel-http-parsers"
 category = "generated-and-unexamined-dimensions"
 title = "Ragel-generated HTTP chunk, request, and response parsers"
 boundary_kind = "generated-code-boundary"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::http_chunk_size_and_ext_parser::*",
     "seastar::http_chunk_trailer_parser::*",
@@ -1412,6 +1432,7 @@ id = "kernel/cpu-memory-ordering-and-asm"
 category = "kernel-hardware-and-low-level-runtime"
 title = "CPU/memory-ordering instructions, inline assembly, and systemwide barriers"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "user_assembly",
     "seastar::internal::systemwide_memory_barrier*",
@@ -1467,6 +1488,7 @@ id = "kernel/fiber-context-switching"
 category = "kernel-hardware-and-low-level-runtime"
 title = "Fiber stack allocation and low-level context switching (ucontext/setjmp)"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::thread_context::*",
     "seastar::thread_impl::*",
@@ -1519,6 +1541,7 @@ id = "kernel/kernel-bypass-and-hypervisor-dma"
 category = "kernel-hardware-and-low-level-runtime"
 title = "Kernel-bypass DPDK and hypervisor virtio DMA rings"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::dpdk::*",
     "seastar::net::dpdk_*",
@@ -1585,6 +1608,7 @@ id = "kernel/linker-and-unwinder-hooks"
 category = "kernel-hardware-and-low-level-runtime"
 title = "Dynamic linker and ELF unwinder hooks (dl_iterate_phdr, exception_hacks, backtrace)"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "dl_iterate_phdr",
     "seastar::init_phdr_cache",
@@ -1642,6 +1666,7 @@ id = "kernel/reactor-syscalls-and-async-io"
 category = "kernel-hardware-and-low-level-runtime"
 title = "Linux kernel syscalls and reactor I/O backends (epoll, io_uring, linux-aio)"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::reactor_backend_epoll::*",
     "seastar::reactor_backend_aio::*",
@@ -1751,6 +1776,7 @@ id = "unexamined/architectures-and-compilers"
 category = "generated-and-unexamined-dimensions"
 title = "Unexamined target architectures (arm64) and compilers (gcc)"
 boundary_kind = "unexamined-configuration-dimension"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "config:arch:arm64",
     "config:arch:aarch64",
@@ -1798,6 +1824,7 @@ id = "unexamined/optional-build-modes-and-features"
 category = "generated-and-unexamined-dimensions"
 title = "Unexamined optional build features and modes (DPDK, C++ modules, sanitizers, fuzzers)"
 boundary_kind = "unexamined-configuration-dimension"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "config:feature:dpdk",
     "config:feature:cxx-modules",
