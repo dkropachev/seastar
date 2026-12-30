@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sites": [
+    {
+      "ring_kind": "io_uring",
+      "source_file": "src/core/reactor_backend.cc",
+      "symbol": "seastar::reactor_backend_uring_base::submit_request",
+      "buffer_pinned_until_completion": true,
+      "buffer_unaliased_in_flight": true,
+      "uses_o_direct": true,
+      "o_direct_alignment_bytes": 512,
+      "handled_errnos": [
+        "EAGAIN",
+        "EBADF",
+        "ECANCELED",
+        "ECONNRESET",
+        "EINTR",
+        "EINVAL",
+        "EIO",
+        "ENOMEM",
+        "ENOSPC",
+        "EPIPE"
+      ],
+      "handles_cq_overflow": true,
+      "handles_deterministic_cancel_cqe": true
+    },
+    {
+      "ring_kind": "linux_aio",
+      "source_file": "src/core/reactor_backend.cc",
+      "symbol": "seastar::aio_storage_context::submit_work",
+      "buffer_pinned_until_completion": true,
+      "buffer_unaliased_in_flight": true,
+      "uses_o_direct": true,
+      "o_direct_alignment_bytes": 512,
+      "handled_errnos": [
+        "EAGAIN",
+        "EBADF",
+        "ECANCELED",
+        "EINTR",
+        "EINVAL",
+        "EIO",
+        "ENOMEM",
+        "ENOSPC"
+      ],
+      "handles_cq_overflow": true,
+      "handles_deterministic_cancel_cqe": true
+    }
+  ]
+}
