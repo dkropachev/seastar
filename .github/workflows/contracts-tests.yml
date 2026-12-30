@@ -42,7 +42,7 @@ jobs:
       - name: Build native Rust contracts CLI
         run: |
           cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --locked
-      - name: Run native Rust doctor, boundaries, backlog, lint, gate, and seastar checks
+      - name: Run native Rust doctor, boundaries, backlog, lint, gate, and generic C++ checks
         run: |
           set -euo pipefail
           CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
@@ -55,26 +55,26 @@ jobs:
           jq -e '.status == "passed" and .entry_count == 27 and .category_count == 5 and .kind == "seastar-boundary-registry"' \
             "$OUT_DIR/boundaries.json" >/dev/null
 
-          "$CONTRACTS" --root "$PWD/source" --container never seastar verify-assets --json \
-            > "$OUT_DIR/seastar-assets.json"
+          "$CONTRACTS" --root "$PWD/source" --container never cpp verify-assets --json \
+            > "$OUT_DIR/cpp-assets.json"
           jq -e '.status == "passed" and .antt_count == 28 and .model_total == 29 and .harness_count == 7 and .constructive_audit_passed == true' \
-            "$OUT_DIR/seastar-assets.json" >/dev/null
+            "$OUT_DIR/cpp-assets.json" >/dev/null
 
-          "$CONTRACTS" --root "$PWD/source" --container never seastar suite --json \
-            > "$OUT_DIR/seastar-suite.json"
+          "$CONTRACTS" --root "$PWD/source" --container never cpp suite --json \
+            > "$OUT_DIR/cpp-suite.json"
           jq -e '.status == "unproved" and .full_suite_acceptance == false and .progress.discharged_by_safety == false and (.required_areas | length) == 7 and (.areas | length) == 7' \
-            "$OUT_DIR/seastar-suite.json" >/dev/null
+            "$OUT_DIR/cpp-suite.json" >/dev/null
 
-          "$CONTRACTS" --root "$PWD/source" --container never seastar coverage --json \
-            > "$OUT_DIR/seastar-coverage.json"
+          "$CONTRACTS" --root "$PWD/source" --container never cpp coverage --json \
+            > "$OUT_DIR/cpp-coverage.json"
           jq -e '.passed == true and .proof_status == "unproved" and (.declared_profiles | length) == 6 and (.known_unlisted_headers | length) == 5' \
-            "$OUT_DIR/seastar-coverage.json" >/dev/null
+            "$OUT_DIR/cpp-coverage.json" >/dev/null
 
           for pilot in align gate; do
-            "$CONTRACTS" --root "$PWD/source" --container never seastar pilot anchors --name "$pilot" --json \
-              > "$OUT_DIR/seastar-pilot-${pilot}-anchors.json"
+            "$CONTRACTS" --root "$PWD/source" --container never cpp pilot anchors --name "$pilot" --json \
+              > "$OUT_DIR/cpp-pilot-${pilot}-anchors.json"
             jq -e '.proof_status == "unproved" and .progress_discharged_by_safety == false and .compiler_boundary_enforced == true' \
-              "$OUT_DIR/seastar-pilot-${pilot}-anchors.json" >/dev/null
+              "$OUT_DIR/cpp-pilot-${pilot}-anchors.json" >/dev/null
           done
 
           "$CONTRACTS" --root "$PWD/source" --container never backlog --format json --fail-on-pending \

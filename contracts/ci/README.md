@@ -8,8 +8,8 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   native Rust `contracts` CLI from `contracts/verifier.rev` and enforces:
   - zero Python under `contracts/` and zero duplicated `toolchain.lock.json`
   - `contracts doctor`, `contracts boundaries validate` (`27` canonical `#219` entries)
-  - `contracts seastar verify-assets` (`28` `.antt` + `1` `.rt` + `7` harnesses, constructive audit clean)
-  - `contracts seastar suite` (`7` core areas aligned) and `contracts seastar coverage` (`6` profiles, `5` known unlisted headers)
+  - `contracts cpp verify-assets` (`28` `.antt` + `1` `.rt` + `7` harnesses, constructive audit clean)
+  - `contracts cpp suite` (`7` core areas aligned) and `contracts cpp coverage` (`6` profiles, `5` known unlisted headers)
   - `contracts backlog --fail-on-pending` (`323` sidecars, `9,069` ready, `0` pending)
   - `contracts lint` (**strict `error_count == 0`** across all `323` sidecars / `9,069` targets)
   - `contracts gate` structural & `#219` boundary check
@@ -17,7 +17,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   pulls the pinned immutable toolchain image
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
-  - `contracts seastar verify` checks 323 sidecars and 9,069 ready blocks.
+  - `contracts cpp verify` checks 323 sidecars and 9,069 ready blocks.
     Read `scoped_obligations.checked_targets` for the total with any scoped
     evidence, including ownership, cleanup, declaration and member checks.
     Read `gate_report.profiles[].verdict_counts` for the full verdicts.
@@ -158,7 +158,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     The verifier repeats the linked checks, proves both branches against the
     generated function and verifies the Rattle build. CI compares the C++
     bindings from both runs and keeps each checked project with the reports.
-  - `contracts seastar matrix` runs 12 pilots. Each alignment build includes
+  - `contracts cpp matrix` runs 12 pilots. Each alignment build includes
     a conditional return-value proof for two unsigned 64-bit functions.
     Both symbol bodies must match the reviewed object bytes in the linked
     image. Each gate build checks the observer and any out-of-line helpers.
