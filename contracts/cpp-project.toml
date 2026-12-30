@@ -1,0 +1,894 @@
+schema_version = 1
+
+[assets]
+antt_dir = "contracts/antt"
+antt_manifest = "contracts/antt/manifest.json"
+harnesses_dir = "contracts/harnesses"
+fixtures_dir = "contracts/fixtures"
+protocols_file = "contracts/protocols.toml"
+
+[[assets.harnesses]]
+name = "align-harness.cc"
+sha256 = "9f8324f64b857ffd0045e72ca84913290da7e73e1d3595179c8d7a3c4afd75d6"
+
+[[assets.harnesses]]
+name = "gate-consume.cc"
+sha256 = "3ad99ef6b494e3eed8014bf0c14d8ac6356540bd435dffb6811ec69737048d61"
+
+[[assets.harnesses]]
+name = "gate-harness.cc"
+sha256 = "2a666f8b65c98718519281dc43774baa3edff28477ec2fcb51fae3faf6c969c3"
+
+[[assets.harnesses]]
+name = "gate-optional.cc"
+sha256 = "b2ad3b3581402a06f693c9453753d971b0a337244945e8eb4b07f7f98522e76d"
+
+[[assets.harnesses]]
+name = "gate-rollover.cc"
+sha256 = "8fb8c46e38a385e9f873e32c77cb4696a5adbab5278912a5f49fa799aad5b00b"
+
+[[assets.harnesses]]
+name = "gate-runtime-hooks.cc"
+sha256 = "2e241f5afb517b6e5c05d40fd7b0fcc49274b0965d746016f5f90e545ee8e9b8"
+
+[[assets.harnesses]]
+name = "gate.cpp"
+sha256 = "3a11498579fe1da11638c0682205239e3ef86c1374ee7112680b2bbbd9a972c8"
+
+[[assets.fixtures]]
+name = "deferred.cc"
+sha256 = "f1cff4d59ca85a77f460827150f2620539eeb259b2b3458d37465b040d54d66c"
+
+[[assets.fixtures]]
+name = "deferred.cc.contracts.hpp"
+sha256 = "6bc12adb0905692cf1396e8d84fc2600e8539d824f4baf6e10752ca683b1064d"
+
+[[assets.fixtures]]
+name = "deferred-native.cc"
+sha256 = "b2e34c5260d4648325dcb086f450db0b8bfb74666b4db1df766fbc24b54840d8"
+
+[[assets.fixtures]]
+name = "gate-async.cc"
+sha256 = "daaf05e3a88e75231a48d53dbb57a98024394270c5ab2afcbbdc8087f4714a5b"
+
+[[assets.fixtures]]
+name = "gate-entry.cc"
+sha256 = "74e2adf0d82cad6f218cf2bc3be8b5c5f9f01356b4a75d392f86aa63cec29c8d"
+
+[[assets.fixtures]]
+name = "gate-lifecycle.cc"
+sha256 = "70aad6f7a3f90798de332202fa45287b97f25b17b7587f7233a3f16e817fd7bc"
+
+[[assets.fixtures]]
+name = "gate-owner.cc"
+sha256 = "daf342535f43713b6bb9d2ced015efba7e5ffbc9533e6e1c8a5d4c61c8f2cac3"
+
+[[assets.fixtures]]
+name = "gate-schedule.cc"
+sha256 = "f7ba7b22939595cad857997307efd9e1bf14cc9ee0d52595d8de501f2780675c"
+
+[[assets.fixture_metadata]]
+name = "configured-dev.json"
+sha256 = "2a7fa32f6665b9ada3b62b4c0a9c296efb02b3d85ed16d96ce11181297aaec08"
+
+[[assets.fixture_metadata]]
+name = "gate-configured-migrations.json"
+sha256 = "8d33475bb150e01a922ff7efbe7241d5e1952d264cb3e0dc6cb8ca96ebaeaf9f"
+
+[boundaries]
+compiler_boundary_id = "compiler/ordinary-clang-seastar-executable"
+codegen_representation = "clang-cpp23-explicit-boundary"
+require_canonical_registry = true
+
+[coverage]
+declared_profiles = [
+    "c++23-dev",
+    "c++23-debug",
+    "c++23-release",
+    "c++26-dev",
+    "c++26-debug",
+    "c++26-release",
+]
+unlisted_headers = [
+    "include/seastar/core/when_any.hh",
+    "include/seastar/coroutine/maybe_yield.hh",
+    "include/seastar/coroutine/parallel_for_each.hh",
+    "include/seastar/coroutine/try_future.hh",
+    "include/seastar/util/memory-data-sink.hh",
+]
+scope_exclude_prefixes = [
+    "build",
+    "third_party",
+    "contracts",
+    "include/seastar/testing",
+    "src/testing",
+]
+
+[profile_flags]
+common_file = "contracts/pilots/gate/common.flags"
+std_flag_prefix = "-std=gnu++"
+
+[profile_flags.mode_files]
+dev = "contracts/pilots/gate/dev.flags"
+debug = "contracts/pilots/gate/debug.flags"
+release = "contracts/pilots/gate/release.flags"
+
+[probes]
+primary_namespace_filter = "seastar::"
+extra_namespace_filters = [
+    "fmt::",
+    "std::hash",
+    "std::",
+    "sampler::",
+    "YAML::",
+    "lttng_ust_",
+]
+generated_dependent_headers = [
+    "seastar/core/prometheus.hh",
+    "seastar/http/httpd.hh",
+    "seastar/http/internal/content_source.hh",
+    "seastar/websocket/server.hh",
+]
+generated_dependent_sources = [
+    "src/core/prometheus.cc",
+    "src/http/client.cc",
+    "src/http/httpd.cc",
+    "src/http/reply.cc",
+    "src/websocket/client.cc",
+    "src/websocket/server.cc",
+]
+
+[probes.header_redirects]
+"seastar/core/iostream-impl.hh" = "seastar/core/iostream.hh"
+
+[probes.private_header_owners]
+"src/core/syscall_result.hh" = "src/core/file.cc"
+"src/net/native-stack-impl.hh" = "src/net/native-stack.cc"
+
+[probes.tracepoint_header_owners]
+"include/seastar/core/internal/io_trace_tp.h" = "src/core/io_trace.cc"
+"include/seastar/core/internal/reactor_trace_tp.h" = "src/core/reactor_trace.cc"
+
+[[probes.generated_build_dirs]]
+subdir = "gen/include"
+required_files = [
+    "seastar/http/chunk_parsers.hh",
+    "seastar/http/request_parser.hh",
+    "seastar/http/response_parser.hh",
+]
+
+[[probes.generated_build_dirs]]
+subdir = "gen/src"
+required_files = ["proto/metrics2.pb.h"]
+
+[[probes.source_preambles]]
+file = "src/net/dns.cc"
+when_target_suffix = "::do_sendv"
+preamble = "#include <ares_version.h>\n#undef ARES_VERSION\n#define ARES_VERSION 0x012100\n"
+
+[[subsystems]]
+prefix = "include/seastar/core/"
+subsystem = "core"
+
+[[subsystems]]
+prefix = "src/core/"
+subsystem = "core"
+
+[[subsystems]]
+prefix = "include/seastar/coroutine/"
+subsystem = "coroutine"
+
+[[subsystems]]
+prefix = "include/seastar/net/"
+subsystem = "net"
+
+[[subsystems]]
+prefix = "src/net/"
+subsystem = "net"
+
+[[subsystems]]
+prefix = "include/seastar/rpc/"
+subsystem = "rpc"
+
+[[subsystems]]
+prefix = "src/rpc/"
+subsystem = "rpc"
+
+[[subsystems]]
+prefix = "include/seastar/http/"
+subsystem = "http"
+
+[[subsystems]]
+prefix = "src/http/"
+subsystem = "http"
+
+[[subsystems]]
+prefix = "include/seastar/websocket/"
+subsystem = "websocket"
+
+[[subsystems]]
+prefix = "src/websocket/"
+subsystem = "websocket"
+
+[[subsystems]]
+prefix = "include/seastar/json/"
+subsystem = "json"
+
+[[subsystems]]
+prefix = "src/json/"
+subsystem = "json"
+
+[[subsystems]]
+prefix = "include/seastar/util/"
+subsystem = "util"
+
+[[subsystems]]
+prefix = "src/util/"
+subsystem = "util"
+
+[[subsystems]]
+prefix = "include/seastar/testing/"
+subsystem = "testing"
+
+[[subsystems]]
+prefix = "src/testing/"
+subsystem = "testing"
+
+[suite]
+name = "seastar-core-suite"
+progress_premises = [
+    "fair-shard-reactor-scheduling-premise",
+    "eventual-holder-and-permit-release-premise",
+]
+
+[[core_areas]]
+short_name = "gate"
+canonical_area = "gate-closure-accounting"
+is_async = false
+headers = ["include/seastar/core/gate.hh"]
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/gate.hh.contracts.hpp"
+source_relpath = "include/seastar/core/gate.hh"
+min_ready_count = 41
+
+[[core_areas.retained_anchors]]
+name = "seastar::gate::try_enter"
+canonical_id = "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788"
+file = "include/seastar/core/gate.hh"
+line = 112
+
+[[core_areas.retained_anchors]]
+name = "seastar::gate::leave"
+canonical_id = "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613"
+file = "include/seastar/core/gate.hh"
+line = 132
+
+[[core_areas.retained_anchors]]
+name = "seastar::gate::close"
+canonical_id = "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c"
+file = "include/seastar/core/gate.hh"
+line = 157
+
+[[core_areas.retained_anchors]]
+name = "seastar::gate::get_count"
+canonical_id = "clang:4118c42a62f6b7b6770e93bb1aa9005103604b0ac9bda0dec176b12738d39dce"
+file = "include/seastar/core/gate.hh"
+line = 167
+
+[[core_areas.retained_anchors]]
+name = "seastar::gate::is_closed"
+canonical_id = "clang:d3bc74e12cf5b8288fdbd11929f7cd94fc671a5b5a15c111c76b1bcc671952d2"
+file = "include/seastar/core/gate.hh"
+line = 172
+
+[[core_areas]]
+short_name = "semaphore"
+canonical_area = "semaphore-accounting"
+is_async = false
+headers = [
+    "include/seastar/core/semaphore.hh",
+    "src/core/semaphore.cc",
+    "include/seastar/core/condition-variable.hh",
+    "src/core/condition-variable.cc",
+]
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/semaphore.hh.contracts.hpp"
+source_relpath = "include/seastar/core/semaphore.hh"
+min_ready_count = 64
+
+[[core_areas.sidecars]]
+sidecar_relpath = "src/core/semaphore.cc.contracts.hpp"
+source_relpath = "src/core/semaphore.cc"
+min_ready_count = 15
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/condition-variable.hh.contracts.hpp"
+source_relpath = "include/seastar/core/condition-variable.hh"
+min_ready_count = 39
+
+[[core_areas.sidecars]]
+sidecar_relpath = "src/core/condition-variable.cc.contracts.hpp"
+source_relpath = "src/core/condition-variable.cc"
+min_ready_count = 11
+
+[[core_areas.retained_anchors]]
+name = "seastar::basic_semaphore::wake_waiters"
+canonical_id = "clang:0dfc276e5a429faa84e1076f8fbc22a18d798023cc2f19c0831c4f3f20875098"
+file = "include/seastar/core/semaphore.hh"
+line = 239
+
+[[core_areas.retained_anchors]]
+name = "seastar::basic_semaphore::signal"
+canonical_id = "clang:d62cb8d0f8ac52255eacfa424f4a197a635ca8553a60e724086110dcef0f57b5"
+file = "include/seastar/core/semaphore.hh"
+line = 420
+
+[[core_areas.retained_anchors]]
+name = "seastar::basic_semaphore::try_wait"
+canonical_id = "clang:b1ecd659aa0034862bba9cf55b92d55906870fbbbf7e0729fe69ef7b615d1800"
+file = "include/seastar/core/semaphore.hh"
+line = 453
+
+[[core_areas.retained_anchors]]
+name = "seastar::condition_variable::wait"
+canonical_id = "clang:cfaf5c1eb7082b42644412486254119035bff6cced69247758c0ac9abcf286f8"
+file = "include/seastar/core/condition-variable.hh"
+line = 212
+
+[[core_areas.retained_anchors]]
+name = "seastar::condition_variable::signal"
+canonical_id = "clang:522aa1d1f216495f09521749c83e9684e9708a46d1b45e3dd8a95cb7c3988440"
+file = "src/core/condition-variable.cc"
+line = 70
+
+[[core_areas.retained_anchors]]
+name = "seastar::condition_variable::broadcast"
+canonical_id = "clang:137c43297c16413b164267628d1570fa0e87436e54ea439a68aa066953b6cc48"
+file = "src/core/condition-variable.cc"
+line = 77
+
+[[core_areas.retained_anchors]]
+name = "seastar::condition_variable::broken"
+canonical_id = "clang:bd0c1f9cb91ae2cb9464f022906ff3c89f2906374aab55a7e5dd87a7dc58320d"
+file = "src/core/condition-variable.cc"
+line = 97
+
+[[core_areas]]
+short_name = "cancellation"
+canonical_area = "cancellation"
+is_async = true
+headers = ["include/seastar/core/abort_source.hh"]
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/abort_source.hh.contracts.hpp"
+source_relpath = "include/seastar/core/abort_source.hh"
+min_ready_count = 22
+
+[[core_areas.retained_anchors]]
+name = "seastar::abort_source::subscription::on_abort"
+canonical_id = "clang:d9af9b536989c5b6a27b2aa7af1d45e2640a0affe8e09ed7f0fdcfb660e29421"
+file = "include/seastar/core/abort_source.hh"
+line = 90
+
+[[core_areas.retained_anchors]]
+name = "seastar::abort_source::do_request_abort"
+canonical_id = "clang:afdbb1d10c60d28ec7a7b35ef65cdf240331f4093e29d79114c297038baa8cbd"
+file = "include/seastar/core/abort_source.hh"
+line = 127
+
+[[core_areas]]
+short_name = "future_completion"
+canonical_area = "future-completion"
+is_async = true
+headers = [
+    "include/seastar/core/future.hh",
+    "src/core/future.cc",
+    "include/seastar/core/when_all.hh",
+]
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/future.hh.contracts.hpp"
+source_relpath = "include/seastar/core/future.hh"
+min_ready_count = 237
+
+[[core_areas.sidecars]]
+sidecar_relpath = "src/core/future.cc.contracts.hpp"
+source_relpath = "src/core/future.cc"
+min_ready_count = 27
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/when_all.hh.contracts.hpp"
+source_relpath = "include/seastar/core/when_all.hh"
+min_ready_count = 48
+
+[[core_areas.retained_anchors]]
+name = "seastar::future_state::set"
+canonical_id = "clang:ea3680c4de7fb2f151f2b903946a2e9f451cced1ba7fb52c04d5074d959b6fdd"
+file = "include/seastar/core/future.hh"
+line = 698
+
+[[core_areas.retained_anchors]]
+name = "seastar::future::available"
+canonical_id = "clang:50b7132e6cdc1fc0ff9ae7f018faa11513fceac8f86d9c95f1e8bd713c6f737d"
+file = "include/seastar/core/future.hh"
+line = 1631
+
+[[core_areas.retained_anchors]]
+name = "seastar::future::failed"
+canonical_id = "clang:f5dc7fafa9008b62351041d2191edf75059769ef991848a6fbad946ecae670fb"
+file = "include/seastar/core/future.hh"
+line = 1639
+
+[[core_areas.retained_anchors]]
+name = "seastar::promise::get_future"
+canonical_id = "clang:21dcfc0f9afcdf304f48efb5182f84274a7abde5a2c0bfdc373dfe2c90bf9712"
+file = "include/seastar/core/future.hh"
+line = 2191
+
+[[core_areas.retained_anchors]]
+name = "seastar::internal::promise_base::clear_on_broken"
+canonical_id = "clang:983d051c352c36dd48aef3d2f893dda9ab947c7b56bb7ec2e230000aa3f24d3b"
+file = "src/core/future.cc"
+line = 83
+
+[[core_areas.retained_anchors]]
+name = "seastar::when_all"
+canonical_id = "clang:f3ef85b34d5ade804b389b67cc83c40375c5d453d25dde80c8d5281f488df208"
+file = "include/seastar/core/when_all.hh"
+line = 248
+
+[[core_areas]]
+short_name = "cleanup"
+canonical_area = "cleanup"
+is_async = false
+headers = ["include/seastar/util/defer.hh"]
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/util/defer.hh.contracts.hpp"
+source_relpath = "include/seastar/util/defer.hh"
+min_ready_count = 7
+
+[[core_areas.sidecars]]
+sidecar_relpath = "contracts/core-suite/fixtures/deferred.cc.contracts.hpp"
+source_relpath = "contracts/core-suite/fixtures/deferred.cc"
+min_ready_count = 4
+fixture_sidecar = "deferred.cc.contracts.hpp"
+
+[[core_areas.retained_anchors]]
+name = "seastar::deferred_action::~deferred_action"
+canonical_id = "clang:9782a75e02be675da586095df02f736e70579ad7e837a06a7088171b7f7377b8"
+file = "include/seastar/util/defer.hh"
+line = 60
+
+[[core_areas.retained_anchors]]
+name = "seastar::deferred_action::cancel"
+canonical_id = "clang:652c68a68fd5f5877c0a6b5343a18165d1370901bd0bcb9dd2421a524774b951"
+file = "include/seastar/util/defer.hh"
+line = 61
+
+[[core_areas.retained_anchors]]
+name = "seastar::defer"
+canonical_id = "clang:7de2d6bef1d6b42e705f3c4db11d5d08697ecbe385a0200e3537bd6be48fff7c"
+file = "include/seastar/util/defer.hh"
+line = 68
+
+[[core_areas.retained_anchors]]
+name = "cleanup_normal"
+canonical_id = "clang:b2383e509da2b448291dafa443c8dbf118bf56d0a13e97db837f454555a45bd3"
+file = "contracts/core-suite/fixtures/deferred.cc"
+line = 13
+
+[[core_areas.retained_anchors]]
+name = "cleanup_cancel"
+canonical_id = "clang:054c1b38e09dae9740d3b39b90cc8b1b4d8b9908456a30254e96d6f7ae5ded13"
+file = "contracts/core-suite/fixtures/deferred.cc"
+line = 19
+
+[[core_areas.retained_anchors]]
+name = "cleanup_move"
+canonical_id = "clang:a1a06cf51285d635b223e3870d260aae033ff6b90a1f050ec50f46cf5c98c810"
+file = "contracts/core-suite/fixtures/deferred.cc"
+line = 28
+
+[[core_areas.retained_anchors]]
+name = "cleanup_exception"
+canonical_id = "clang:6aa8ee12c2c06921ec0726ca54e11224e81bb5895ab7c80e44e00ba080c6798e"
+file = "contracts/core-suite/fixtures/deferred.cc"
+line = 37
+
+[[core_areas]]
+short_name = "coroutine_lifetimes"
+canonical_area = "coroutine-lifetimes"
+is_async = true
+headers = [
+    "include/seastar/core/coroutine.hh",
+    "include/seastar/coroutine/all.hh",
+    "include/seastar/coroutine/as_future.hh",
+    "include/seastar/coroutine/exception.hh",
+    "include/seastar/coroutine/generator.hh",
+    "include/seastar/coroutine/switch_to.hh",
+]
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/coroutine.hh.contracts.hpp"
+source_relpath = "include/seastar/core/coroutine.hh"
+min_ready_count = 50
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/coroutine/all.hh.contracts.hpp"
+source_relpath = "include/seastar/coroutine/all.hh"
+min_ready_count = 13
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/coroutine/as_future.hh.contracts.hpp"
+source_relpath = "include/seastar/coroutine/as_future.hh"
+min_ready_count = 8
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/coroutine/exception.hh.contracts.hpp"
+source_relpath = "include/seastar/coroutine/exception.hh"
+min_ready_count = 12
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/coroutine/generator.hh.contracts.hpp"
+source_relpath = "include/seastar/coroutine/generator.hh"
+min_ready_count = 76
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/coroutine/switch_to.hh.contracts.hpp"
+source_relpath = "include/seastar/coroutine/switch_to.hh"
+min_ready_count = 8
+
+[[core_areas.retained_anchors]]
+name = "seastar::internal::coroutine_traits_base::promise_type::unhandled_exception"
+canonical_id = "clang:2b42b8166d8172ef683e5c1bf403df632fa10a6902f74dc5637baea09e445118"
+file = "include/seastar/core/coroutine.hh"
+line = 129
+
+[[core_areas.retained_anchors]]
+name = "seastar::internal::awaiter::await_suspend"
+canonical_id = "clang:4db8eaa3e2de0b61344251f648b508df020b91e787ffb137dd259325ef2a4be2"
+file = "include/seastar/core/coroutine.hh"
+line = 209
+
+[[core_areas.retained_anchors]]
+name = "seastar::internal::awaiter::await_ready"
+canonical_id = "clang:0e177011b1b865116c195e5fc1e633c10e488ea0420a6b879c99809a819fe978"
+file = "include/seastar/core/coroutine.hh"
+line = 232
+
+[[core_areas.retained_anchors]]
+name = "seastar::internal::awaiter::await_resume"
+canonical_id = "clang:56cededccb7f0327ab1f92d7ad327ab47941b184743c10dc84b92cd97898101e"
+file = "include/seastar/core/coroutine.hh"
+line = 246
+
+[[core_areas.retained_anchors]]
+name = "seastar::coroutine::all::awaiter::await_suspend"
+canonical_id = "clang:3b086f950de22a2da9f305242f4fa6e6d53a0a33fe8cb0ddb45d31b69dec24c8"
+file = "include/seastar/coroutine/all.hh"
+line = 165
+
+[[core_areas.retained_anchors]]
+name = "seastar::coroutine::switch_to::await_suspend"
+canonical_id = "clang:36938ac3c49f7f21ac449b0acc10be31d32f55448199f6db462a92c1c7f78112"
+file = "include/seastar/coroutine/switch_to.hh"
+line = 73
+
+[[core_areas]]
+short_name = "shard_ownership"
+canonical_area = "shard-ownership"
+is_async = true
+headers = [
+    "include/seastar/core/sharded.hh",
+    "include/seastar/core/smp.hh",
+]
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/sharded.hh.contracts.hpp"
+source_relpath = "include/seastar/core/sharded.hh"
+min_ready_count = 123
+
+[[core_areas.sidecars]]
+sidecar_relpath = "include/seastar/core/smp.hh.contracts.hpp"
+source_relpath = "include/seastar/core/smp.hh"
+min_ready_count = 50
+
+[[core_areas.retained_anchors]]
+name = "seastar::sharded::stop"
+canonical_id = "clang:c71e26bdb135c9293110c726c7c05d3a1d3cfa426515746542b3ee89476a04c1"
+file = "include/seastar/core/sharded.hh"
+line = 721
+
+[[core_areas.retained_anchors]]
+name = "seastar::sharded::local"
+canonical_id = "clang:cba193f8975cd97151bd0f0e3b58eeb5c01359cfa57e22cd08a054b37c918203"
+file = "include/seastar/core/sharded.hh"
+line = 894
+
+[[core_areas.retained_anchors]]
+name = "seastar::smp::submit_to"
+canonical_id = "clang:be369427d6de1cb214e7395626372073c7318d07dde4d5d59d649f4fcbd9c384"
+file = "include/seastar/core/smp.hh"
+line = 450
+
+[[pilots]]
+name = "align"
+root_id = "seastar::align_up"
+header_relpath = "include/seastar/core/align.hh"
+sidecar_relpath = "include/seastar/core/align.hh.contracts.hpp"
+harness_name = "align-harness.cc"
+extra_harnesses = []
+profiles = [
+    "c++23-dev",
+    "c++23-debug",
+    "c++23-release",
+    "c++26-dev",
+    "c++26-debug",
+    "c++26-release",
+]
+cxx_flags = ["-fno-exceptions"]
+feature_set = ["no-exceptions"]
+runtime_boundary_hooks = ["compiler/ordinary-clang-seastar-executable"]
+
+[[pilots.required_anchors]]
+name = "align_up_scalar"
+qualified_name = "seastar::align_up"
+canonical_id = "clang:a727c4725ad30ffd274e4a0e0a66673bfeae2558ec619733940cd34898243a99"
+file = "include/seastar/core/align.hh"
+line = 32
+
+[[pilots.required_anchors]]
+name = "align_up_ptr"
+qualified_name = "seastar::align_up"
+canonical_id = "clang:52e83966572af3cee318d8064a840f98efc2e8965435e6bb1f2aa3f0769c1dba"
+file = "include/seastar/core/align.hh"
+line = 38
+
+[[pilots.required_anchors]]
+name = "align_down_scalar"
+qualified_name = "seastar::align_down"
+canonical_id = "clang:ef23e1feae64323dea2d150bf1ec182c6a6c556401f6e9ae63b33f398380c433"
+file = "include/seastar/core/align.hh"
+line = 45
+
+[[pilots.required_anchors]]
+name = "align_down_ptr"
+qualified_name = "seastar::align_down"
+canonical_id = "clang:6e73b531b4e099d62e1c33a4585c55ccf6427880035ed1112507f718836ba7ba"
+file = "include/seastar/core/align.hh"
+line = 51
+
+[[pilots]]
+name = "gate"
+root_id = "seastar::gate::try_enter"
+header_relpath = "include/seastar/core/gate.hh"
+sidecar_relpath = "include/seastar/core/gate.hh.contracts.hpp"
+harness_name = "gate-harness.cc"
+extra_harnesses = ["gate-runtime-hooks.cc"]
+profiles = [
+    "c++23-dev",
+    "c++23-debug",
+    "c++23-release",
+    "c++26-dev",
+    "c++26-debug",
+    "c++26-release",
+]
+cxx_flags = ["-fexceptions", "-DSEASTAR_SCHEDULING_GROUPS_COUNT=16"]
+feature_set = ["exceptions", "scheduling-groups-16"]
+runtime_boundary_hooks = [
+    "compiler/ordinary-clang-seastar-executable",
+    "ffi/glibc-libstdcxx-runtime",
+    "environment/scheduler-and-resource-starvation",
+    "environment/arbitrary-user-callbacks-and-functors",
+]
+
+[[pilots.required_anchors]]
+name = "get_count"
+qualified_name = "seastar::gate::get_count"
+canonical_id = "clang:4118c42a62f6b7b6770e93bb1aa9005103604b0ac9bda0dec176b12738d39dce"
+file = "include/seastar/core/gate.hh"
+line = 167
+
+[[pilots.required_anchors]]
+name = "is_closed"
+qualified_name = "seastar::gate::is_closed"
+canonical_id = "clang:d3bc74e12cf5b8288fdbd11929f7cd94fc671a5b5a15c111c76b1bcc671952d2"
+file = "include/seastar/core/gate.hh"
+line = 172
+
+[[pilots.required_anchors]]
+name = "try_enter"
+qualified_name = "seastar::gate::try_enter"
+canonical_id = "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788"
+file = "include/seastar/core/gate.hh"
+line = 112
+
+[[pilots.required_anchors]]
+name = "leave"
+qualified_name = "seastar::gate::leave"
+canonical_id = "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613"
+file = "include/seastar/core/gate.hh"
+line = 132
+
+[[pilots.required_anchors]]
+name = "close"
+qualified_name = "seastar::gate::close"
+canonical_id = "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c"
+file = "include/seastar/core/gate.hh"
+line = 157
+
+[matrix]
+matrix_id = "seastar-6profile-m2-executable-matrix"
+
+[[matrix.excluded_extensions]]
+id = "arch/aarch64-linux-gnu"
+category = "architecture-extension"
+rationale = "Seastar M2 baseline covers Linux x86_64-unknown-linux-gnu only"
+
+[[matrix.excluded_extensions]]
+id = "feature/dpdk"
+category = "unstable-feature-extension"
+rationale = "DPDK kernel-bypass polling drivers remain explicitly unexamined (#219)"
+
+[matrix.bitfield_getters]
+header_relpath = "include/seastar/websocket/parser.hh"
+include_header = "seastar/websocket/parser.hh"
+record = "seastar::experimental::websocket::frame_header"
+
+[[matrix.bitfield_getters.getters]]
+symbol = "read_fin"
+method = "get_fin"
+field = "fin"
+
+[[matrix.bitfield_getters.getters]]
+symbol = "read_rsv1"
+method = "get_rsv1"
+field = "rsv1"
+
+[[matrix.bitfield_getters.getters]]
+symbol = "read_rsv2"
+method = "get_rsv2"
+field = "rsv2"
+
+[[matrix.bitfield_getters.getters]]
+symbol = "read_rsv3"
+method = "get_rsv3"
+field = "rsv3"
+
+[[matrix.bitfield_getters.getters]]
+symbol = "read_opcode"
+method = "get_opcode"
+field = "opcode"
+
+[[matrix.bitfield_getters.getters]]
+symbol = "read_masked"
+method = "get_masked"
+field = "masked"
+
+[[matrix.bitfield_getters.getters]]
+symbol = "read_length"
+method = "get_length"
+field = "length"
+
+[matrix.frame_header_methods]
+header_relpath = "include/seastar/websocket/parser.hh"
+include_header = "seastar/websocket/parser.hh"
+record = "seastar::experimental::websocket::frame_header"
+predicate = "is_opcode_known"
+decision_field = "opcode"
+decision_width = 4
+decision_accepted = [0, 1, 2, 8, 9, 10]
+length_method = "get_rest_of_header_length"
+flag = "masked"
+tag = "length"
+flag_cost = 4
+additions = [[126, 2], [127, 8]]
+
+[matrix.bitops_byteorder]
+headers = [
+    "include/seastar/core/bitops.hh",
+    "include/seastar/net/byteorder.hh",
+]
+harness = "contracts/harnesses/bitops-byteorder.cc"
+symbols = [
+    "seastar_clz_u32",
+    "seastar_clz_u64",
+    "seastar_ctz_u32",
+    "seastar_ctz_u64",
+    "seastar_log2ceil_u64",
+    "seastar_log2floor_u64",
+    "seastar_ntohq",
+    "seastar_htonq",
+    "seastar_net_ntoh_u16",
+    "seastar_net_ntoh_u32",
+    "seastar_net_hton_u64",
+]
+
+[matrix.align_values]
+pilot = "align"
+header_sha256 = "c65279e149c76593fd6ace34f195e98477402c67728253cb6f0be302ccc57333"
+harness_sha256 = "9f8324f64b857ffd0045e72ca84913290da7e73e1d3595179c8d7a3c4afd75d6"
+antt_model = "contracts/pilots/align/values.antt"
+dev_up_symbol = "_ZN7seastar8align_upImEET_S1_S1_"
+dev_down_symbol = "_ZN7seastar10align_downImEET_S1_S1_"
+release_up_symbol = "pilot_align_up_u64"
+release_down_symbol = "pilot_align_down_u64"
+
+[matrix.gate_observer]
+pilot = "gate"
+harness_sha256 = "2a666f8b65c98718519281dc43774baa3edff28477ec2fcb51fae3faf6c969c3"
+observer_antt = "contracts/pilots/gate/observer.antt"
+dev_ir = "contracts/pilots/gate/dev-observer.ll"
+dev_bodies = "contracts/pilots/gate/dev-observer.json"
+release_ir = "contracts/pilots/gate/release-observer.ll"
+release_bodies = "contracts/pilots/gate/release-observer.json"
+
+[reviewed_checks.gate_methods]
+pilot = "gate"
+header_relpath = "include/seastar/core/gate.hh"
+sidecar_relpath = "include/seastar/core/gate.hh.contracts.hpp"
+header_sha256 = "7c8da1ba6985f2bcb97d38d6d1002d54df5285da9c8a70007a16ef6bda24c741"
+probe = "#include <seastar/core/gate.hh>\nstatic_assert(!__is_constructible(seastar::gate, const seastar::gate&));\nstatic_assert(__is_constructible(seastar::gate, seastar::gate&&));\n"
+methods_antt_id = "GateMethods"
+progress_model = "contracts/pilots/gate/progress.json"
+owner_shapes = "contracts/pilots/gate/owner-shapes.json"
+finalizer_header = "include/seastar/core/future.hh"
+finalizer_sidecar = "include/seastar/core/future.hh.contracts.hpp"
+finalizer_header_sha256 = "80642f8952f65b270e61c3c770fa6f04c9cf4e11e648b5acc847232098b0f30c"
+finalizer_shapes = "contracts/pilots/gate/finalizer-shapes.json"
+finalizer_protocol = "contracts/pilots/gate/finally.json"
+
+[reviewed_checks.gate_methods.deleted_copy]
+target_id = "clang:ff45228c28c8b0df0ac7d2143e2dbe84ac6eb2b679cc970369a5695d3121ae11"
+block_sha256 = "5728a413767d48e16dd8950549012d669be5a0b7f2dd721b21717af6e5ce3124"
+canonical_signature = "void (const seastar::gate &)"
+kind = "CXXConstructorDecl"
+name = "gate"
+signature = "void (const gate &)"
+line = 90
+column = 5
+offset = 2849
+
+[[reviewed_checks.gate_methods.contracts]]
+name = "get_count"
+block_sha256 = "15019ea8b1c3622b0513032aa531e5471e25dd2e2ce69cdb0206b295514f095a"
+theorems = ["read_count"]
+
+[[reviewed_checks.gate_methods.contracts]]
+name = "is_closed"
+block_sha256 = "166e00dd2f14329ae7d02fa81c73d43c2b0f944a4e44ac16eeebcad2602e00d6"
+theorems = ["read_closed"]
+
+[[reviewed_checks.gate_methods.contracts]]
+name = "try_enter"
+block_sha256 = "45e3a632874648b340ee253fd13be703109f919319967479a8da4ca77e0e4486"
+theorems = ["enter_open", "enter_closed"]
+
+[[reviewed_checks.gate_methods.contracts]]
+name = "leave"
+block_sha256 = "7f14e6d925104213f629ade2465e83e1f863b720a8339c65819237e41c578655"
+theorems = ["leave_open", "leave_last", "leave_waiting", "partial_release", "final_release"]
+
+[[reviewed_checks.gate_methods.contracts]]
+name = "close"
+block_sha256 = "c5a2a543cd814c7637490534664962e07a181639b0bc35d6932a24bf47c43fda"
+theorems = ["close_empty", "close_busy", "close_once", "drain_all"]
+
+[reviewed_checks.deleted_overload]
+header_relpath = "include/seastar/coroutine/exception.hh"
+sidecar_relpath = "include/seastar/coroutine/exception.hh.contracts.hpp"
+header_sha256 = "305ac1ffa2e1497e6b98bb2353eaf75e960ead99dcba5c15c3fea5c72dcfe891"
+target_id = "clang:2debf0de1018d6387754dddf5687bc86171a12fba8b1bdeb506b8bc6ca3e55ca"
+block_sha256 = "35f3a2ee2a3c62a94429f59b7f9ea80ce3aa24a016b4ce93337f99bb485a56b3"
+line = 127
+column = 11
+call_line = 3
+call_column = 12
+overload_candidate_line = 118
+overload_candidate_column = 11
+error = "call to deleted function 'return_exception'"
+negative_probe = "#include <seastar/coroutine/exception.hh>\nvoid probe(std::exception_ptr p) {\n    (void) seastar::coroutine::return_exception(p);\n}\n"
+positive_probe = "#include <seastar/coroutine/exception.hh>\nvoid probe(std::exception_ptr p) {\n    (void) seastar::coroutine::return_exception_ptr(p);\n}\n"
