@@ -51,6 +51,7 @@ struct record_8a5ee1bd6002f54fc011;
 //@ antt zero_args_byteorder_noop() -> bool
 //@ requires true
 //@ ensures zero_args_byteorder_noop()
+//@ ensures true
 //@ throws false
 //@ modifies nothing
 void contract_082c96a3c97b91b6db71();
@@ -123,6 +124,7 @@ type_44c2cb405a38bf24 contract_275bc5e6fc8cb5ed50cf(type_44c2cb405a38bf24 x);
 //@ antt zero_args_byteorder_noop() -> bool
 //@ requires true
 //@ ensures zero_args_byteorder_noop()
+//@ ensures true
 //@ throws false
 //@ modifies nothing
 void contract_2b2cbd07f7f3af3f2c21();
@@ -208,6 +210,7 @@ type_b30614e938007035 contract_6e1e2c99545b3a4fac28(type_b30614e938007035 x);
 //@ antt zero_args_byteorder_noop() -> bool
 //@ requires true
 //@ ensures zero_args_byteorder_noop()
+//@ ensures true
 //@ throws false
 //@ modifies nothing
 void contract_7947e6f9cab25da6288e();
@@ -360,6 +363,7 @@ type_f4434026a8fc5bca contract_e21db84745de764f0109(type_f4434026a8fc5bca x);
 //@ antt zero_args_byteorder_noop() -> bool
 //@ requires true
 //@ ensures zero_args_byteorder_noop()
+//@ ensures true
 //@ throws false
 //@ modifies nothing
 void contract_fce834ed795b743f149d();

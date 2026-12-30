@@ -241,9 +241,9 @@ void contract_df23f0cfb19a5d82d6f7(type_455a6437c7fc730e& self, type_dc1ed78c45d
 //@ antt expiring_fifo_queue_valid(self) -> bool
 //@ requires expiring_fifo_queue_valid(self)
 //@ ensures expiring_fifo_queue_valid(self)
+//@ ensures self == old(self) && arg0 == old(arg0)
 //@ throws false
-//@ modifies self
-//@ modifies arg0
+//@ modifies nothing
 void contract_e22abbdd0d28da50200d(type_9de1345252f1fc84& self, type_f6921085750cc129 arg0) noexcept;
 
 //@ target seastar::expiring_fifo::expiring_fifo<T, OnExpiry, Clock>(type-parameter-0-1)
