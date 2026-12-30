@@ -180,6 +180,7 @@ void contract_36eec1a78358f4fa2adb(type_f0eeef83dac5bb5c& self) noexcept;
 //@ requires cpu_resource_layout_valid(self)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
+//@ ensures self._topology == old(o._topology) && o._topology == old(self._topology)
 //@ throws false
 //@ modifies self
 //@ modifies o
