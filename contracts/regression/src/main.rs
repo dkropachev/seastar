@@ -65,6 +65,14 @@ const CASES: &[Case] = &[
         arithmetic::checksum,
     ),
     (
+        "3912",
+        "src/net/native-stack-impl.hh",
+        "native_data_source_impl::close",
+        "future<> ()",
+        "Closing input leaves output usable",
+        effects::close,
+    ),
+    (
         "3916",
         "include/seastar/coroutine/try_future.hh",
         "try_future_awaiter::await_suspend",

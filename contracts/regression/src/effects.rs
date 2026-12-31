@@ -1,6 +1,32 @@
 // SPDX-License-Identifier: Apache-2.0
 use crate::{ast::*, proof::*};
 
+// Each close operation transitions one independent half of the connection.
+// Report a property of the dispatch, conditional on these interface effects.
+pub fn close(c: &mut Cut, s: &str, body: &Node) {
+    let [call, ret] = children(body) else {
+        panic!()
+    };
+    assert_eq!(ret["kind"], "ReturnStmt");
+    assert_eq!(call["kind"], "CallExpr");
+    let method = one(children(call));
+    assert_eq!(method["kind"], "CXXDependentScopeMemberExpr");
+    assert_eq!(child(method, "MemberExpr")["name"], "_conn");
+    c.mark(s, call);
+    let mut read = c.input("read_open", 0, 1, 1);
+    let mut write = c.input("write_open", 0, 1, 1);
+    let before = write.clone();
+    match method["member"].as_str().unwrap() {
+        "close_read" => read = lit(0),
+        "close_write" => write = lit(0),
+        _ => panic!("unsupported connection operation"),
+    }
+    c.terms.insert("read_open_after".into(), read.clone());
+    c.terms.insert("write_open_after".into(), write.clone());
+    c.checks
+        .extend([E::cmp(Eq, read, lit(0)), E::cmp(Eq, write, before)]);
+}
+
 // At await_suspend a successful, already available future must yield.
 // Track queue submissions and immediate continuations on this path.
 pub fn suspend(c: &mut Cut, s: &str, body: &Node) {
