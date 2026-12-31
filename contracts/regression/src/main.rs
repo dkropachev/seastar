@@ -120,6 +120,14 @@ const CASES: &[Case] = &[
         "The clipped vector ends exactly at aligned logical EOF",
         arithmetic::clip,
     ),
+    (
+        "3472",
+        "src/core/memory.cc",
+        "cpu_pages::allocate_large_aligned",
+        "void *(unsigned int, unsigned int, bool)",
+        "Request at least the size and the alignment in pages",
+        arithmetic::alignment,
+    ),
 ];
 fn main() {
     let args: Vec<_> = std::env::args().collect();

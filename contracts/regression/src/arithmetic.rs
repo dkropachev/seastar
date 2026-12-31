@@ -136,6 +136,38 @@ pub fn clip(c: &mut Cut, s: &str, body: &Node) {
     c.checks.push(E::cmp(Eq, E::add_math(start, last), end));
 }
 
+pub fn alignment(c: &mut Cut, s: &str, body: &Node) {
+    let align = c.input("align_pages", 1, U32, 16);
+    let size = c.input("n_pages", 1, U32, 8);
+    let mut env = Env::from([("align_pages", align.clone()), ("n_pages", size.clone())]);
+    let (ret, rest) = children(body).split_last().unwrap();
+    let (check, assignments) = rest.split_last().unwrap();
+    assert_eq!(
+        spelling(s, check),
+        "check_large_allocation(n_pages * page_size)"
+    );
+    for n in assignments {
+        assert_eq!(n["opcode"], "=");
+        let [lhs, rhs] = children(n) else { panic!() };
+        assert_eq!(spelling(s, lhs), "n_pages");
+        c.mark(s, n);
+        let value = lower(c, s, rhs, &env);
+        env.insert("n_pages", value);
+    }
+    let call = child(ret, "CXXMemberCallExpr");
+    let [callee, pages, _] = children(call) else {
+        panic!()
+    };
+    assert_eq!(spelling(s, callee), "allocate_large_and_trim");
+    c.mark(s, call);
+    let requested = lower(c, s, pages, &env);
+    c.terms.insert("requested".into(), requested.clone());
+    c.checks.extend([
+        E::cmp(Ge, requested.clone(), align),
+        E::cmp(Ge, requested, size),
+    ]);
+}
+
 // Check all counts representable in the actual pointee, including the
 // terminal value. The replay input is common to both field widths.
 pub fn increment(c: &mut Cut, s: &str, body: &Node) {
