@@ -49,6 +49,14 @@ const CASES: &[Case] = &[
         arithmetic::increment,
     ),
     (
+        "3918",
+        "src/net/ip.cc",
+        "icmp::received",
+        "void (packet, ipaddr, ipaddr)",
+        "The selected checksum overload can read the complete packet",
+        arithmetic::checksum,
+    ),
+    (
         "4007",
         "include/seastar/core/slab.hh",
         "slab_page_desc::slab_page_desc",

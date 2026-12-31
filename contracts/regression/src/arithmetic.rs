@@ -142,3 +142,31 @@ pub fn increment(c: &mut Cut, s: &str, body: &Node) {
     c.mark(s, inc);
     c.checks.push(overflow_safe);
 }
+
+// The pointer overload can read only the contiguous fragment containing
+// the header. The packet overload iterates all fragments.
+pub fn checksum(c: &mut Cut, s: &str, body: &Node) {
+    let call = child(body, "CXXMemberCallExpr");
+    let [method, args @ ..] = children(call) else {
+        panic!()
+    };
+    assert_eq!(spelling(s, method), "csum.sum");
+    assert_eq!(method["name"], "sum");
+    let len = c.input("packet_len", 8, U32, 16);
+    let fragment = c.input("contiguous_header_bytes", 8, U32, 8);
+    c.premises.push(E::cmp(Le, fragment.clone(), len.clone()));
+    c.mark(s, call);
+    let available = match args {
+        [p] if spelling(s, p) == "p" && p["type"]["qualType"] == "const packet" => len.clone(),
+        [ptr, n]
+            if spelling(s, ptr) == "reinterpret_cast<char*>(hdr)"
+                && spelling(s, n) == "p.len()"
+                && ptr["type"]["qualType"] == "const char *" =>
+        {
+            fragment
+        }
+        _ => panic!("unknown checksum overload"),
+    };
+    c.terms.insert("readable".into(), available.clone());
+    c.checks.push(E::cmp(Le, len, available));
+}
