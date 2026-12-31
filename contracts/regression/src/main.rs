@@ -49,6 +49,14 @@ const CASES: &[Case] = &[
         arithmetic::increment,
     ),
     (
+        "3914",
+        "include/seastar/net/packet.hh",
+        "packet::trim_back",
+        "void (size_t) noexcept",
+        "Partial tail removal from internal fragment zero preserves headroom",
+        arithmetic::headroom,
+    ),
+    (
         "3918",
         "src/net/ip.cc",
         "icmp::received",

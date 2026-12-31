@@ -143,6 +143,45 @@ pub fn increment(c: &mut Cut, s: &str, body: &Node) {
     c.checks.push(overflow_safe);
 }
 
+// The last remaining fragment uses the internal buffer. Moving its end
+// must leave the distance between the buffer base and its start unchanged.
+pub fn headroom(c: &mut Cut, s: &str, body: &Node) {
+    let tail = child(body, "IfStmt");
+    let [cond, block] = children(tail) else {
+        panic!()
+    };
+    assert_eq!(spelling(s, cond), "how_much");
+    let [size, rest @ ..] = children(block) else {
+        panic!()
+    };
+    assert_eq!(size["opcode"], "-=");
+    assert_eq!(spelling(s, size), "_impl->_frags[i].size -= how_much");
+    c.mark(s, size);
+    let amount = c.input("how_much", 1, U32, 1);
+    let old = c.input("headroom", 0, U32, 0);
+    let mut room = old.clone();
+    for branch in rest {
+        assert_eq!(branch["kind"], "IfStmt");
+        let [test, action] = children(branch) else {
+            panic!()
+        };
+        assert_eq!(test["opcode"], "&&");
+        assert_eq!(spelling(s, test), "i == 0 && _impl->using_internal_data()");
+        let update = one(children(action));
+        let [lhs, rhs] = children(update) else {
+            panic!()
+        };
+        assert_eq!(spelling(s, lhs), "_impl->_headroom");
+        assert_eq!(spelling(s, rhs), "how_much");
+        assert_eq!(update["opcode"], "+=");
+        c.mark(s, branch);
+        room = E::add_math(room, amount.clone());
+        c.checks.push(E::cmp(Le, room.clone(), lit(U32)));
+    }
+    c.terms.insert("headroom_after".into(), room.clone());
+    c.checks.push(E::cmp(Eq, room, old));
+}
+
 // The pointer overload can read only the contiguous fragment containing
 // the header. The packet overload iterates all fragments.
 pub fn checksum(c: &mut Cut, s: &str, body: &Node) {
