@@ -1,0 +1,342 @@
+{
+  "build_profile": "c++23-release",
+  "composed_verified": [],
+  "counts": {
+    "composed_verified_count": 0,
+    "external_attested_count": 0,
+    "pinned_tcb_count": 19,
+    "residual_tcb_count": 19,
+    "total_linked_binaries": 19
+  },
+  "deployment_manifest_sha256": "2f7955f3cd1fd0d143d86be3730cbebbac81934eb29e03320f7135c8c2ba9b89",
+  "external_attested": [],
+  "kind": "audited-runtime-tcb-manifest",
+  "manifest_fingerprint": "d20d1128d05c9080863a08d40885c5077ca93dcacffe885044a5225cc5aabf7e",
+  "pinned_tcb": [
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "C++23 / GCC libatomic memory-ordering ABI on x86-64-v3 (contracts/boundaries.toml: kernel/cpu-memory-ordering-and-asm)"
+      ],
+      "elf_sha256": "b08060687ffb5768003b0c283cac5bddaa84ea5526d4d7bcb5994af98af5a130",
+      "live_elf_verified": true,
+      "name": "libatomic.so.1",
+      "path": "/lib64/libatomic.so.1",
+      "pinned_symbols": [
+        "atomic_signal_fence",
+        "atomic_thread_fence"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Linked via libseastar.a transitive CMake dependency (zero direct dynamic symbol imports in apps/httpd/httpd); pinned by exact ELF SHA-256"
+      ],
+      "elf_sha256": "fc783178911427725085d19ab4c9be913e26345265a24cbf17856159c3e7f318",
+      "live_elf_verified": true,
+      "name": "libboost_container.so.1.90.0",
+      "path": "/lib64/libboost_container.so.1.90.0",
+      "pinned_symbols": [
+        "_ZN5boost9container3pmr20set_default_resourceEPNS1_15memory_resourceE",
+        "_ZN5boost9container3pmr25monotonic_buffer_resource11do_allocateEmm"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "CLI/config option parsing confined to process startup in seastar::app_template before reactor shard dispatch",
+        "Itanium C++ ABI and libstdc++ ABI compatibility across Boost.Program_options calls"
+      ],
+      "elf_sha256": "1e8632a1ed02fb4850a791ccfd7abbe14ea86230d9f5fe64635461cc6a32ffa0",
+      "live_elf_verified": true,
+      "name": "libboost_program_options.so.1.90.0",
+      "path": "/lib64/libboost_program_options.so.1.90.0",
+      "pinned_symbols": [
+        "_ZN5boost15program_options13variables_mapC1Ev",
+        "_ZN5boost15program_options18option_descriptionC1EPKcPKNS0_14value_semanticES3_",
+        "_ZN5boost15program_options19options_description11add_optionsEv",
+        "_ZN5boost15program_options19options_description3addENS_10shared_ptrINS0_18option_descriptionEEE"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Linux kernel syscall ABI conformance pinned by contracts/kernel-abi.toml (WS-2)",
+        "Non-overlapping buffer preconditions for memcpy and page-aligned bounds for mmap/munmap",
+        "System V AMD64 x86-64 ELF startup/teardown (__libc_start_main, __cxa_atexit, __cxa_finalize) verified against live apps/httpd/httpd binary"
+      ],
+      "elf_sha256": "a5c5ad9d59d3c69eda93aa8f82930ba06cc4e893a113e66c85ad6e96243d53c8",
+      "live_elf_verified": true,
+      "name": "libc.so.6",
+      "path": "/lib64/libc.so.6",
+      "pinned_symbols": [
+        "__cxa_atexit",
+        "__cxa_finalize",
+        "__libc_start_main",
+        "accept4",
+        "bind",
+        "clock_gettime",
+        "epoll_create1",
+        "epoll_ctl",
+        "eventfd",
+        "listen",
+        "memcpy",
+        "memmove",
+        "mmap",
+        "munmap",
+        "pthread_create",
+        "pthread_join",
+        "recvmsg",
+        "sendmsg",
+        "socket",
+        "syscall",
+        "timerfd_create",
+        "timerfd_settime"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "c-ares FFI ABI and callback contract (contracts/boundaries.toml: ffi/c-ares); pinned by exact ELF SHA-256"
+      ],
+      "elf_sha256": "249103a96088e5abd0fb718f99c3eb4072ca707757a978907b3b54f2b43c2962",
+      "live_elf_verified": true,
+      "name": "libcares.so.2",
+      "path": "/lib64/libcares.so.2",
+      "pinned_symbols": [
+        "ares_addrinfo_cat_nodes",
+        "ares_addrinfo_localhost"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "OpenSSL crypto/BIO FFI ABI contract (contracts/boundaries.toml: ffi/openssl); replaceable by SAW/Coq/Kani-attested AWS-LC"
+      ],
+      "elf_sha256": "695648ac8dc5e6a2b70e5e72399940de0f84bf24fddb7dd18949ba40bc575c72",
+      "live_elf_verified": true,
+      "name": "libcrypto.so.3",
+      "path": "/lib64/libcrypto.so.3",
+      "pinned_symbols": [
+        "ASN1_STRING_get0_data",
+        "BIO_ctrl",
+        "BIO_free",
+        "BIO_get_data"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Bounded output buffer invariants for fmt::v11::detail::vformat_to",
+        "Compile-time format-string validation enabled (-DSEASTAR_LOGGER_COMPILE_TIME_FMT) before fmt::v11 formatting calls"
+      ],
+      "elf_sha256": "931f8898ba0409e8f4c7fe9cde2a1605ee5422f8f7d59a36430c8c696f1b5d83",
+      "live_elf_verified": true,
+      "name": "libfmt.so.11",
+      "path": "/lib64/libfmt.so.11",
+      "pinned_symbols": [
+        "_ZN3fmt3v1112report_errorEPKc",
+        "_ZN3fmt3v116detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS1_10locale_refE",
+        "_ZN3fmt3v116vprintENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEE"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Itanium C++ ABI zero-cost DWARF stack unwinding contract (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)"
+      ],
+      "elf_sha256": "c71a62b5ef442ab8cf4470874dee6f2383d73a744f0006b6d287412f131c2e09",
+      "live_elf_verified": true,
+      "name": "libgcc_s.so.1",
+      "path": "/lib64/libgcc_s.so.1",
+      "pinned_symbols": [
+        "_Unwind_Resume"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "GnuTLS TLS provider FFI ABI contract (contracts/boundaries.toml: ffi/gnutls) wrapped by verified first-party src/net/tls_gnutls.cc"
+      ],
+      "elf_sha256": "c401fdf47f90dac4efa3893135e19ca1a9275696ff4a4a292fa183539f8d374d",
+      "live_elf_verified": true,
+      "name": "libgnutls.so.30",
+      "path": "/lib64/libgnutls.so.30",
+      "pinned_symbols": [
+        "gnutls_alert_send",
+        "gnutls_bye",
+        "gnutls_certificate_allocate_credentials",
+        "gnutls_certificate_free_credentials"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "hwloc topology discovery FFI ABI contract (contracts/boundaries.toml: ffi/hwloc) invoked during shard core/NUMA layout initialization"
+      ],
+      "elf_sha256": "5c253899a6e7dc2d622a8c0bb64e9d7615e33bd32a00ecce9ee0c31854ece571",
+      "live_elf_verified": true,
+      "name": "libhwloc.so.15",
+      "path": "/lib64/libhwloc.so.15",
+      "pinned_symbols": [
+        "hwloc_bitmap_alloc",
+        "hwloc_bitmap_free",
+        "hwloc_bitmap_set",
+        "hwloc_compare_types"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "LTTng-UST tracepoint noninterference FFI contract (contracts/boundaries.toml: ffi/lttng-ust)"
+      ],
+      "elf_sha256": "03aa91776cafeb273029a726dfd4a50568e2033a3cb60fb6d995b37333f3d052",
+      "live_elf_verified": true,
+      "name": "liblttng-ust.so.1",
+      "path": "/lib64/liblttng-ust.so.1",
+      "pinned_symbols": [
+        "lttng_ust_probe_register",
+        "lttng_ust_probe_unregister"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "LZ4 buffer bounds FFI contract (contracts/boundaries.toml: ffi/liblz4); pinned by exact ELF SHA-256"
+      ],
+      "elf_sha256": "566133014e79b24aaab8cbfc7c43c45b8da42a593b34fafbfb5548f1f9b555f3",
+      "live_elf_verified": true,
+      "name": "liblz4.so.1",
+      "path": "/lib64/liblz4.so.1",
+      "pinned_symbols": [
+        "LZ4F_compressBound",
+        "LZ4F_compressFrame"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "ISO C / IEEE-754 floating-point math calling convention on x86-64-v3 SSE2/AVX2"
+      ],
+      "elf_sha256": "16a03ce6d24c8a46742206d4a9c1d35bb6577ae2384f153dc6ef4a4b62b5357f",
+      "live_elf_verified": true,
+      "name": "libm.so.6",
+      "path": "/lib64/libm.so.6",
+      "pinned_symbols": [
+        "log10",
+        "lround"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Protobuf runtime ABI contract (contracts/boundaries.toml: ffi/libprotobuf) behind directly verified generated metrics2.pb.{h,cc} (WS-1)"
+      ],
+      "elf_sha256": "f9f61da0ead0b34174e16ed3e7918d9116fc66144fc6e7c348e8908742c3a889",
+      "live_elf_verified": true,
+      "name": "libprotobuf.so.30",
+      "path": "/lib64/libprotobuf.so.30",
+      "pinned_symbols": [
+        "_ZN6google8protobuf13RepeatedFieldIdE7ReserveEi",
+        "_ZN6google8protobuf15UnknownFieldSet13ClearFallbackEv",
+        "_ZN6google8protobuf2io17CodedOutputStreamC2EPNS1_20ZeroCopyOutputStreamEb"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "SCTP socket FFI ABI contract (contracts/boundaries.toml: ffi/lksctp-tools); pinned by exact ELF SHA-256"
+      ],
+      "elf_sha256": "6085f47028292d39fd45c0dcc60495faa3b9cd75ff5657f4b5f5c3163150edf0",
+      "live_elf_verified": true,
+      "name": "libsctp.so.1",
+      "path": "/lib64/libsctp.so.1",
+      "pinned_symbols": [
+        "sctp_bindx",
+        "sctp_connectx"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "OpenSSL TLS provider FFI ABI contract (contracts/boundaries.toml: ffi/openssl) wrapped by verified first-party src/net/tls_openssl.cc"
+      ],
+      "elf_sha256": "970950c1a999fa48ec8fc8df075ad0b211f3cd0bc35573ba4e788d20c3141796",
+      "live_elf_verified": true,
+      "name": "libssl.so.3",
+      "path": "/lib64/libssl.so.3",
+      "pinned_symbols": [
+        "SSL_CIPHER_standard_name",
+        "SSL_CTX_ctrl",
+        "SSL_CTX_free",
+        "SSL_CTX_new"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Itanium C++ ABI exception_ptr reference-counting and unwinding invariants (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+        "System V AMD64 x86-64 register-preservation and 16-byte stack alignment across C++ runtime calls"
+      ],
+      "elf_sha256": "fc224ee3cc56b9b3e58453bfb9a0cac3a696e60fd33ba48b6a30eb22b76cc867",
+      "live_elf_verified": true,
+      "name": "libstdc++.so.6",
+      "path": "/lib64/libstdc++.so.6",
+      "pinned_symbols": [
+        "_ZSt17current_exceptionv",
+        "_ZSt17rethrow_exceptionNSt15__exception_ptr13exception_ptrE",
+        "__cxa_allocate_exception",
+        "__cxa_begin_catch",
+        "__cxa_end_catch",
+        "__cxa_throw",
+        "__gxx_personality_v0"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "liburing SQ/CQ ring FFI ABI contract (contracts/boundaries.toml: ffi/liburing) backed by WS-2 async buffer ownership evidence and live io_uring kernel probe"
+      ],
+      "elf_sha256": "2feb1600dc9c10f063db2539fce36d45c0313ae58056364aa399f284d88a75c6",
+      "live_elf_verified": true,
+      "name": "liburing.so.2",
+      "path": "/lib64/liburing.so.2",
+      "pinned_symbols": [
+        "io_uring_peek_batch_cqe",
+        "io_uring_queue_exit",
+        "io_uring_queue_init_params",
+        "io_uring_submit",
+        "io_uring_wait_cqes"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "YAML parser FFI ABI contract (contracts/boundaries.toml: ffi/yaml-cpp) for startup I/O properties configuration"
+      ],
+      "elf_sha256": "3562af2e3b55f19662d36e7b3cd037b47b23cf10aad6f1c46b7319bcaebbf2cf",
+      "live_elf_verified": true,
+      "name": "libyaml-cpp.so.0.8",
+      "path": "/lib64/libyaml-cpp.so.0.8",
+      "pinned_symbols": [
+        "_ZN4YAML4LoadERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+        "_ZN4YAML4LoadERSi",
+        "_ZN4YAML6detail6memory11create_nodeEv"
+      ]
+    }
+  ],
+  "platform": {
+    "kernel_build_id": "78da79bc08262f19cf01bcb02a212a7d0e164ce9",
+    "kernel_release": "7.0.0-48-generic",
+    "os_name": "Fedora Linux 44 (Container Image)"
+  },
+  "repository": "dkropachev/seastar",
+  "residual_platform_tcb": [
+    "kernel/linux-abi:7.0.0-48-generic",
+    "os/image:Fedora Linux 44 (Container Image)",
+    "kernel/build-id:78da79bc08262f19cf01bcb02a212a7d0e164ce9"
+  ],
+  "schema_version": 1,
+  "target_arch": "x86_64",
+  "unconditional_proved": false
+}
