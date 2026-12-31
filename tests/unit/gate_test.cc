@@ -171,3 +171,33 @@ SEASTAR_TEST_CASE(unique_named_gate_test) {
     g.reset();
     return make_ready_future();
 }
+
+SEASTAR_TEST_CASE(holder_lifetime_across_close) {
+    gate g;
+    auto first = g.hold();
+    auto done = g.close();
+    BOOST_REQUIRE(!g.try_enter());
+    BOOST_REQUIRE_EQUAL(g.get_count(), 1);
+    auto second = first;
+    BOOST_REQUIRE_EQUAL(g.get_count(), 2);
+    auto last = std::move(second);
+    second.release();
+    BOOST_REQUIRE_EQUAL(g.get_count(), 2);
+    first.release();
+    first.release();
+    BOOST_REQUIRE_EQUAL(g.get_count(), 1);
+    BOOST_REQUIRE(!done.available());
+    last.release();
+    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    BOOST_REQUIRE(done.available());
+    co_await std::move(done);
+}
+
+SEASTAR_TEST_CASE(close_without_registrations) {
+    gate g;
+    auto done = g.close();
+    BOOST_REQUIRE(done.available());
+    BOOST_REQUIRE(!g.try_enter());
+    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    co_await std::move(done);
+}

@@ -1,0 +1,419 @@
+{
+  "repository": "dkropachev/seastar",
+  "expectations": [
+    {
+      "id": "GATE-01",
+      "behavior": "Successful admission creates exactly one registration.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "!closed && count < 18446744073709551615",
+      "property": "admitted && next_count == count + 1",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "admitted": "bool",
+          "closed": "bool",
+          "count": "integer",
+          "next_count": "integer"
+        },
+        "operations": [
+          "try_enter",
+          "enter",
+          "hold",
+          "try_hold"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-02",
+      "behavior": "Closing preserves registrations and prevents new admission.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0",
+        "!closing || !closed"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "closing || (closed && attempting)",
+      "property": "next_closed && !admitted && next_count == count",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "admitted": "bool",
+          "attempting": "bool",
+          "closed": "bool",
+          "closing": "bool",
+          "count": "integer",
+          "next_closed": "bool",
+          "next_count": "integer"
+        },
+        "operations": [
+          "close",
+          "try_enter",
+          "enter",
+          "hold",
+          "try_hold"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [
+        "admit-after-close"
+      ],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-03",
+      "behavior": "Copying a live holder creates an additional registration even after close.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "live && count > 0 && count < 18446744073709551615",
+      "property": "next_live && peer_live && next_count == count + 1 && next_closed == closed",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "live": "bool",
+          "next_closed": "bool",
+          "next_count": "integer",
+          "next_live": "bool",
+          "peer_live": "bool"
+        },
+        "operations": [
+          "holder.copy"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [
+        "omit-copy-increment",
+        "reject-copy-after-close"
+      ],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-04",
+      "behavior": "Moving transfers a registration without duplication.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "live && count > 0",
+      "property": "next_live && !peer_live && next_count == count",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "count": "integer",
+          "live": "bool",
+          "next_count": "integer",
+          "next_live": "bool",
+          "peer_live": "bool"
+        },
+        "operations": [
+          "holder.move"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [
+        "duplicate-move"
+      ],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-05",
+      "behavior": "Releasing a live holder consumes exactly one registration. Releasing an empty holder is inert.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "!live || count > 0",
+      "property": "!next_live && ((!live && next_count == count) || (live && next_count == count - 1))",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "count": "integer",
+          "live": "bool",
+          "next_count": "integer",
+          "next_live": "bool"
+        },
+        "operations": [
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-06",
+      "behavior": "A close future stays pending while registrations remain.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "next_closed && next_count > 0",
+      "property": "!ready",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "count": "integer",
+          "next_closed": "bool",
+          "next_count": "integer",
+          "ready": "bool"
+        },
+        "operations": [
+          "close",
+          "leave",
+          "holder.copy",
+          "holder.move",
+          "holder.release"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [
+        "early-fulfillment"
+      ],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-07",
+      "behavior": "Closing an empty gate immediately fulfills the close future.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "!closed && count == 0",
+      "property": "ready && next_closed && next_count == 0",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "next_closed": "bool",
+          "next_count": "integer",
+          "ready": "bool"
+        },
+        "operations": [
+          "close"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-08",
+      "behavior": "The last matching release fulfills the pending close future.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "closed && count == 1 && matching",
+      "property": "ready && next_count == 0",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "matching": "bool",
+          "next_count": "integer",
+          "ready": "bool"
+        },
+        "operations": [
+          "leave",
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": []
+      },
+      "required_mutations": [
+        "suppress-final-fulfillment"
+      ],
+      "require_executable": false
+    },
+    {
+      "id": "GATE-09",
+      "behavior": "A closed gate eventually drains if further copies are finite and each registration is eventually released.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/mutations.py"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "closed",
+      "property": "eventually_ready",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "eventual_matching_release": "bool",
+          "eventually_ready": "bool",
+          "finite_additional_copies": "bool"
+        },
+        "operations": [
+          "close",
+          "leave",
+          "holder.copy",
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": [
+          "finite_additional_copies",
+          "eventual_matching_release"
+        ]
+      },
+      "required_mutations": [
+        "remove-fairness"
+      ],
+      "require_executable": false
+    }
+  ]
+}

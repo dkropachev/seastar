@@ -1,0 +1,24 @@
+# Gate behavior for independent review
+
+Use one live gate on its owner shard. Count distinct outstanding registrations, including manual entries. A holder owns at most one registration. An empty or moved-from holder owns none. A matching release returns a registration to the same gate. The pre-state is immediately before the named operation and the post-state is immediately after it. Readiness refers to the future returned by the first close.
+
+The unit tests observe admission, rejection, registration counts, repeated release and future readiness. The holder lifetime test deliberately copies after close, moves the copy, and releases the moved-from object before checking the count. A copy extends an existing registration's lifetime even after the gate has stopped accepting new work.
+
+For copy and move, the peer is the source and the destination starts empty. For release, the destination is the releasing holder. The admission result means a successful registration, regardless of whether rejection returns false, returns an empty optional or throws. Closing and attempting admission are separate events.
+
+For drain, eventual readiness is a response over a trace. After the last additional copy, the finite number of outstanding registrations decreases on each matching release. Eventual release rules out waiting forever with a nonzero count. Dropping either premise allows an infinite execution without readiness. A finite safety run alone cannot establish this claim.
+
+Review all nine properties, the scope of the excluded calls and these two fairness premises. Acceptance requires independent human approval of the reviewed revision and merge into the experiment branch.
+
+## Validation
+
+Build the native gate test with Clang and Ninja. Run the following from the Seastar root, with BUILD set to the configured directory.
+
+```sh
+ninja -C "$BUILD" gate_test
+"$BUILD/tests/unit/gate_test" -- -c1 -m512M --overprovisioned
+python3 contracts/pilots/gate/mutations.py "$BUILD"
+contracts --root "$PWD" expectations validate
+```
+
+The mutation runner overlays a changed copy of the current header during compilation of the gate unit tests. It leaves the checkout and normal build products intact. Its observations are runtime checks. The expectation gate must still require symbolic counterexamples and a separate liveness argument.
