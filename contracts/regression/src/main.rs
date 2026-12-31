@@ -57,6 +57,14 @@ const CASES: &[Case] = &[
         arithmetic::checksum,
     ),
     (
+        "3916",
+        "include/seastar/coroutine/try_future.hh",
+        "try_future_awaiter::await_suspend",
+        "void (std::coroutine_handle<U>) noexcept",
+        "An available successful suspended future queues once without resuming inline",
+        effects::suspend,
+    ),
+    (
         "4007",
         "include/seastar/core/slab.hh",
         "slab_page_desc::slab_page_desc",

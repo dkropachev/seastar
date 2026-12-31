@@ -1,6 +1,50 @@
 // SPDX-License-Identifier: Apache-2.0
 use crate::{ast::*, proof::*};
 
+// At await_suspend a successful, already available future must yield.
+// Track queue submissions and immediate continuations on this path.
+pub fn suspend(c: &mut Cut, s: &str, body: &Node) {
+    let guard = child(body, "IfStmt");
+    let [test, yes, _] = children(guard) else {
+        panic!()
+    };
+    assert_eq!(spelling(s, test), "_future.available()");
+    c.mark(s, test);
+    let steps = match children(yes) {
+        [n] if n["kind"] == "IfStmt" => {
+            let [test, _, no] = children(n) else { panic!() };
+            assert_eq!(spelling(s, test), "_future.failed()");
+            c.mark(s, test);
+            children(no)
+        }
+        steps => steps,
+    };
+    let queued = c.input("queued", 0, 1000, 0);
+    let mut q = queued.clone();
+    let mut inline = lit(0);
+    for n in steps {
+        assert_eq!(n["kind"], "CallExpr");
+        let [callee, arg] = children(n) else { panic!() };
+        c.mark(s, n);
+        match callee["name"].as_str().unwrap() {
+            "set_scheduling_group" => assert_eq!(spelling(s, arg), "hndl.promise().group()"),
+            "schedule" if arg["kind"] == "CXXThisExpr" => q = E::add_math(q, lit(1)),
+            "execute_involving_handle_destruction_in_await_suspend"
+                if arg["kind"] == "CXXThisExpr" =>
+            {
+                inline = E::add_math(inline, lit(1))
+            }
+            _ => panic!("unknown scheduling effect"),
+        }
+    }
+    c.terms.insert("queued_after".into(), q.clone());
+    c.terms.insert("inline".into(), inline.clone());
+    c.checks.extend([
+        E::cmp(Eq, q, E::add_math(queued, lit(1))),
+        E::cmp(Eq, inline, lit(0)),
+    ]);
+}
+
 // A throwing allocation unwinds already constructed owning temporaries.
 // C++17 sequences new-expression allocation before its initializer.
 // Function arguments are instead constructed before entering a callee.
