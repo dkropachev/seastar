@@ -21,6 +21,69 @@ def replace_once(text, old, new):
     return text.replace(old, new)
 
 
+# Exercise the interpreter even if a reviewer updates the source pin and
+# accepts the new Clang shape. Every edit preserves declaration line numbers.
+BODY_EDITS = [
+    ("enter else", "if (!try_enter()) {\n            throw_closed_exception();\n        }",
+     "if (!try_enter()) {\n            throw_closed_exception();\n        } else { leave(); }",
+     "unsupported ownership branch"),
+    ("copy else", "if (_g) {\n                _g->_count++;",
+     "if (_g) {} else {\n                _g->_count++;", "unsupported ownership branch"),
+    ("release false", "if (auto g = release_gate())", "if (auto g = release_gate(); false)",
+     "unsupported ownership branch"),
+    ("move from self", "_g = std::move(x).release_gate();", "_g = std::move(*this).release_gate();",
+     "unsupported ownership transfer"),
+    ("return cleared pointer", "return g;", "return _g;", "unsupported detach operation"),
+    ("acquire when closed", "is_closed() ? std::nullopt :", "is_closed() ? std::make_optional<holder>(*this) :",
+     "unsupported ownership factory"),
+]
+
+
+def shape(node):
+    result = node["kind"].removeprefix("CXX").removesuffix("Expr")
+    for label in [node.get("name"), node.get("opcode"), node.get("castKind"), node.get("member"),
+                  node.get("referencedDecl", {}).get("name"), node.get("anyInit", {}).get("name")]:
+        if label:
+            result += ":" + label
+            break
+    args = [shape(child) for child in node.get("inner", []) if child["kind"] != "FullComment"]
+    return result + ("(" + ",".join(args) + ")" if args else "")
+
+
+def refresh_shape(work, evidence, policy, edited_line):
+    command = [
+        evidence["compiler"]["binary_path"], "--driver-mode=g++", *evidence["flags"],
+        "-I", str(work / "include"), "-Xclang", "-ast-dump=json", "-Xclang",
+        "-ast-dump-filter=gate", "-fsyntax-only", "-xc++", "-",
+    ]
+    ast = subprocess.run(command, cwd=work, input=evidence["deleted_copy"]["probe"],
+                         check=True, text=True, stdout=subprocess.PIPE, timeout=60).stdout
+    decoder = json.JSONDecoder()
+    offset = 0
+    while True:
+        node, offset = decoder.raw_decode(ast, offset)
+        if (node.get("kind") == "CXXRecordDecl" and node.get("name") == "gate"
+                and node.get("completeDefinition") and node["loc"].get("file") == str(work / HEADER)):
+            break
+        while offset < len(ast) and ast[offset].isspace():
+            offset += 1
+    mutant = json.loads(policy)
+    holder, = [n for n in node["inner"] if n.get("name") == mutant["record"] and n.get("completeDefinition")]
+    debug = any(n.get("name") == mutant["debug_field"] for n in holder["inner"])
+    declarations = node["inner"] + holder["inner"]
+    method, = [n for n in declarations
+               if n.get("kind") in ("CXXMethodDecl", "CXXConstructorDecl")
+               and n["loc"].get("line", edited_line + 1) <= edited_line
+               and n["range"]["end"].get("line", 0) >= edited_line]
+    req, = [r for r in mutant["requirements"]
+            if r["line"] == method["loc"]["line"] and r["mode"] in ("all", "debug" if debug else "normal")]
+    new_shape = shape(method)
+    if req["shape"] == new_shape:
+        raise RuntimeError("The mutation did not change the selected AST")
+    req["shape"] = new_shape
+    (work / POLICY).write_text(json.dumps(mutant))
+
+
 def controls(work, command):
     def run(label, expected=None):
         result = subprocess.run(command, cwd=work, capture_output=True, text=True, timeout=180)
@@ -36,8 +99,10 @@ def controls(work, command):
         elif result.returncode != 2 or expected not in result.stderr:
             raise RuntimeError(f"{label}: expected {expected!r}, got {result.returncode} {result.stderr}")
         print(f"{label} passed", flush=True)
+        if expected is None:
+            return report["evidence"]
 
-    run("baseline")
+    evidence = run("baseline")
     policy = (work / POLICY).read_bytes()
     for label, rule in [("omitted", "omit"), ("null", None), ("incorrect", "release")]:
         mutant = json.loads(policy)
@@ -58,6 +123,16 @@ def controls(work, command):
     # locations intact by adding declarations only to the Clang probe.
     header = (work / HEADER).read_text()
     project = (work / PROJECT).read_text()
+    original_hash = hashlib.sha256(header.encode()).hexdigest()
+    for label, site, edit, error in BODY_EDITS:
+        mutant = replace_once(header, site, edit)
+        (work / HEADER).write_text(mutant)
+        mutant_hash = hashlib.sha256(mutant.encode()).hexdigest()
+        (work / PROJECT).write_text(replace_once(project, original_hash, mutant_hash))
+        refresh_shape(work, evidence, policy, header[:header.index(site)].count("\n") + 1)
+        run(label, error)
+    (work / POLICY).write_bytes(policy)
+
     prefix = (
         "#include <optional>\\nnamespace bad { "
         "template<class T, class U> T exchange(T& t, U&&) { return t; } "
@@ -74,7 +149,6 @@ def controls(work, command):
     ]:
         mutant = replace_once(header, site, site.replace("std::", "bad::"))
         (work / HEADER).write_text(mutant)
-        original_hash = hashlib.sha256(header.encode()).hexdigest()
         mutant_hash = hashlib.sha256(mutant.encode()).hexdigest()
         (work / PROJECT).write_text(replace_once(project, original_hash, mutant_hash))
         run(f"unrelated {name}", f"unverified std::{name} declaration")
