@@ -111,3 +111,48 @@ pub fn register(c: &mut Cut, s: &str, body: &Node) {
     }
     panic!("missing registration callback");
 }
+
+// For a public non-template overload set without default arguments, taking
+// an untyped member address needs a unique declaration. Calling with no
+// arguments instead requires exactly one nullary overload.
+pub fn stop(c: &mut Cut, s: &str, concept: &Node) {
+    fn requirement(s: &str, n: &Node, count: &E, nullary: &E) -> E {
+        match n["kind"].as_str().unwrap() {
+            "BinaryOperator" if n["opcode"] == "||" => {
+                let [a, b] = children(n) else { panic!() };
+                E::or(vec![
+                    requirement(s, a, count, nullary),
+                    requirement(s, b, count, nullary),
+                ])
+            }
+            "RequiresExpr" => match children(n) {
+                [r] if r["kind"] == "CompoundRequirement" => {
+                    let address = child(r, "UnaryOperator");
+                    assert_eq!(address["opcode"], "&");
+                    assert_eq!(spelling(s, address), "&Service::stop");
+                    E::cmp(Eq, count.clone(), lit(1))
+                }
+                [arg, r]
+                    if arg["type"]["qualType"] == "Service &"
+                        && r["kind"] == "SimpleRequirement" =>
+                {
+                    let call = child(r, "CallExpr");
+                    assert_eq!(spelling(s, call), "s.stop()");
+                    assert_eq!(children(call).len(), 1);
+                    E::cmp(Eq, nullary.clone(), lit(1))
+                }
+                _ => panic!("unsupported requirement"),
+            },
+            _ => panic!("unsupported constraint"),
+        }
+    }
+    let [_, expr] = children(concept) else {
+        panic!()
+    };
+    c.mark(s, expr);
+    let count = c.input("overload_count", 1, u32::MAX as i128, 2);
+    let nullary = c.input("nullary_overloads", 1, 1, 1);
+    let found = requirement(s, expr, &count, &nullary);
+    c.terms.insert("has_stop".into(), found.clone());
+    c.checks.push(found);
+}

@@ -17,6 +17,14 @@ type Case = (
 );
 const CASES: &[Case] = &[
     (
+        "4002",
+        "include/seastar/core/sharded.hh",
+        "sharded_has_stop",
+        "concept",
+        "Recognize a callable nullary stop even with additional overloads",
+        effects::stop,
+    ),
+    (
         "4004",
         "include/seastar/core/deleter.hh",
         "deleter::append",
