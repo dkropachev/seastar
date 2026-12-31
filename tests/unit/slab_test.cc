@@ -205,6 +205,11 @@ BOOST_AUTO_TEST_CASE(test_limit_is_violated_by_new_class) {
 #ifdef SEASTAR_DEFAULT_ALLOCATOR
 BOOST_AUTO_TEST_CASE(test_new_page_allocation_failure) {
     constexpr size_t size = 1024;
+    // Initialize process-wide metric state even when this case runs alone.
+    // Only allocations retained by subsequent attempts belong in the delta.
+    {
+        slab_allocator<item> warmup(1.25, 0, max_object_size);
+    }
     bool succeeded = false;
     for (long fail_at = 0; !succeeded; fail_at++) {
         BOOST_REQUIRE_LT(fail_at, 100);
