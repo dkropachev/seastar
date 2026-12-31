@@ -1,0 +1,120 @@
+# Pinned Multi-Kernel Linux `io_uring` Verification Matrix (`dkropachev/seastar`).
+#
+# Never commit upstream Linux kernel source files into this repository.
+# Each entry below pins an unmodified upstream `torvalds/linux` release tag
+# and exact 40-hex Git commit SHA verified out-of-tree via `--contracts-dir`
+# against `contracts/kernel-contracts/<version>/` and bound to Seastar's
+# `contracts/kernel-abi.toml` via `contracts kernel-abi validate-slice`.
+
+schema_version = 1
+kind = "kernel-contract-matrix"
+consumer_repository = "dkropachev/seastar"
+consumer_contract = "contracts/kernel-abi.toml"
+upstream_repo = "https://github.com/torvalds/linux.git"
+toolchain_image = "ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e"
+verified_slice_files = [
+    "io_uring/cancel.c",
+    "io_uring/io_uring.c",
+    "io_uring/io_uring.h",
+    "io_uring/nop.c",
+    "io_uring/poll.c",
+    "io_uring/rsrc.c",
+    "io_uring/rw.c",
+]
+residual_tcb_boundary_ids = [
+    "compiler/gnu-c-codegen",
+    "kernel/block-and-bio-layer",
+    "kernel/fs-vfs-and-fdtable",
+    "kernel/mm-slab-and-page-pinning",
+    "kernel/net-socket-and-poll",
+    "kernel/sched-waitqueue-and-task-work",
+]
+specification_premise_ids = [
+    "environment/scheduler-and-resource-starvation",
+]
+
+[[kernels]]
+version = "v6.1"
+aws_relevance = "Amazon Linux 2023 / Ubuntu 22.04 HWE / Debian 12 LTS"
+git_tag = "v6.1"
+commit_sha = "830b3c68c1fb1e9176028d02ef86f3cf76aa2476"
+overlay_dir = "v6.1"
+profile = "gnu11-kbuild"
+verified_targets = 320
+dual_kernel_axioms = 0
+dual_kernel_holes = 0
+
+[[kernels]]
+version = "v6.8"
+aws_relevance = "Ubuntu 24.04 LTS GA / AWS EKS & EC2 6.8 AMI"
+git_tag = "v6.8"
+commit_sha = "e8f897f4afef0031fe618a8e94127a0934896aba"
+overlay_dir = "v6.8"
+profile = "gnu11-kbuild"
+verified_targets = 318
+dual_kernel_axioms = 0
+dual_kernel_holes = 0
+
+[[kernels]]
+version = "v6.12"
+aws_relevance = "Linux 6.12 LTS / Amazon Linux 2023 & Ubuntu 24.04 HWE LTS"
+git_tag = "v6.12"
+commit_sha = "adc218676eef25575469234709c2d87185ca223a"
+overlay_dir = "v6.12"
+profile = "gnu11-kbuild"
+verified_targets = 321
+dual_kernel_axioms = 0
+dual_kernel_holes = 0
+
+# Fail-closed defect mutation suite executed by `verify-kernel.sh --mutate`.
+# Every mutant injects a concrete io_uring ring-safety defect into a temporary
+# scratch copy of the real upstream Linux source and must be killed fail-closed
+# by `contracts cpp verify`.
+
+[[mutants]]
+id = "mutant-1-broken-ring-mask"
+file = "io_uring/io_uring.c"
+target = "io_get_sqe"
+clause = "bounded_by_mask(mask)"
+expected_error = "missing bitwise mask bounds"
+description = "Replace SQ ring index masking (`cached_sq_head++ & mask`) with unmasked addition (`cached_sq_head++ + mask`)."
+
+[[mutants]]
+id = "mutant-2-missing-acquire-barrier"
+file = "io_uring/io_uring.h"
+target = "io_sqring_entries"
+clause = "acquire_load(tail)"
+expected_error = "missing acquire memory barrier on `tail`"
+description = "Weaken `smp_load_acquire(&rings->sq.tail)` to unordered `READ_ONCE(rings->sq.tail)`."
+
+[[mutants]]
+id = "mutant-3-missing-release-barrier"
+file = "io_uring/io_uring.h"
+target = "io_commit_cqring"
+clause = "release_store(tail)"
+expected_error = "missing release memory barrier on `tail`"
+description = "Weaken `smp_store_release(&ctx->rings->cq.tail, ctx->cached_cq_tail)` to unordered `WRITE_ONCE(...)`."
+
+[[mutants]]
+id = "mutant-4-silent-cqe-drop"
+file = "io_uring/nop.c"
+target = "io_nop"
+clause = "calls_at_least_once(io_req_set_res)"
+expected_error = "required callee `io_req_set_res` never invoked"
+description = "Drop the `io_req_set_res(...)` completion posting call in `io_nop`."
+
+[[mutants]]
+id = "mutant-5-double-cqe-post"
+file = "io_uring/nop.c"
+target = "io_nop"
+clause = "calls_at_most_once(io_req_set_res)"
+expected_error = "violating `calls_at_most_once(io_req_set_res)`"
+description = "Post a duplicate CQE result by calling `io_req_set_res(...)` twice in `io_nop`."
+
+[[mutants]]
+id = "mutant-6-premature-buffer-access-after-cqe"
+file = "io_uring/nop.c"
+target = "io_nop"
+clause = "no_access_after(io_req_set_res, req)"
+expected_error = "forbidden post-call access to `req` after `io_req_set_res`"
+description = "Mutate `req->flags` after posting completion via `io_req_set_res(...)`."

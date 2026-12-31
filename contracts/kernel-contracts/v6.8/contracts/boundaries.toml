@@ -1,0 +1,315 @@
+schema_version = 1
+kind = "boundary-registry"
+repository = "torvalds/linux-v6.8-io_uring"
+
+[scope]
+declared_profiles = ["gnu11-kbuild"]
+policy_statement = "Linux v6.8 io_uring vertical slice verified with 0/0 dual-kernel AnTT axioms/holes; deeper kernel subsystems (mm/, fs/, block/, sched/, net/) and optimizing GNU-C codegen are honestly cataloged as #219 unverified-tcb residual boundaries."
+
+[[categories]]
+id = "compiler_and_toolchain"
+title = "Compiler & Toolchain"
+description = "Unverified optimizing GNU-C kernel compiler lowering boundaries."
+
+[[categories]]
+id = "syscall_and_kernel"
+title = "Deeper Kernel Subsystems"
+description = "Deeper Linux kernel subsystems (mm/, fs/, block/, sched/, net/) outside the verified io_uring vertical slice."
+
+[[categories]]
+id = "undecidable-environment-and-caller-generality"
+title = "Kernel Scheduler & Waitqueue Progress"
+description = "Kernel scheduler fairness and waitqueue wakeup progress premises."
+
+[[entries]]
+id = "compiler/gnu-c-codegen"
+category = "compiler_and_toolchain"
+title = "Optimizing GNU-C kernel compiler codegen boundary"
+boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
+target_patterns = ["*"]
+rationale = "Residual optimizing GNU-C/Kbuild lowering beyond verified Clang 22.1.8 AST and M2 ELF64 preservation checks"
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "io_uring/cancel.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.h"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/nop.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/poll.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rsrc.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rw.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "compiler_preserves_gnu11_kernel_semantics"
+category = "compiler_translation"
+description = "Pinned Clang 22.1.8 preserves GNU11 memory ordering, READ_ONCE/WRITE_ONCE volatile ops, and bitmask arithmetic"
+discharge_path = "M2 LLVM IR / ELF64 preservation check"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Safety never discharges progress."
+
+[[entries]]
+id = "environment/scheduler-and-resource-starvation"
+category = "undecidable-environment-and-caller-generality"
+title = "Kernel scheduler fairness and wait-loop termination premise"
+boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
+target_patterns = ["*"]
+rationale = "Kernel wait/drain/retry loops in io_uring depend on fair kernel scheduling and completion delivery"
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "io_uring/cancel.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.h"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/nop.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/poll.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rsrc.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rw.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "kernel_scheduler_eventually_runs_waiters"
+category = "scheduler_fairness"
+description = "Kernel scheduler eventually schedules task_work and wakes blocked io_cqring_wait/rsrc quiesce waiters"
+discharge_path = "Mode B live host kernel conformance gate"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Safety never discharges progress."
+
+[[entries]]
+id = "kernel/block-and-bio-layer"
+category = "syscall_and_kernel"
+title = "Linux block/ bio, blk-mq, and iopoll device driver boundary"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = ["*"]
+rationale = "Deeper block/ layer and NVMe/storage device drivers invoking ki_complete and iopoll lie outside the io_uring vertical slice"
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "io_uring/io_uring.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rw.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "block_layer_completes_kiocb_once"
+category = "os_kernel_syscall"
+description = "Linux block/ invokes kiocb->ki_complete at most once per submitted request without accessing freed buffers post-completion"
+discharge_path = "Mode B live host kernel conformance gate"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Safety never discharges progress."
+
+[[entries]]
+id = "kernel/fs-vfs-and-fdtable"
+category = "syscall_and_kernel"
+title = "Linux fs/ VFS, file_operations, and fdtable boundary"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = ["*"]
+rationale = "Deeper fs/ internals (vfs_read, vfs_write, vfs_poll, fget/fput, fdtable) lie outside the io_uring vertical slice"
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "io_uring/io_uring.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.h"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/poll.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rsrc.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rw.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "vfs_honors_kiocb_and_file_refcounts"
+category = "os_kernel_syscall"
+description = "Linux fs/ VFS respects kiocb completion callbacks and file reference counting"
+discharge_path = "Mode B live host kernel conformance gate + VFS integration tests"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Safety never discharges progress."
+
+[[entries]]
+id = "kernel/mm-slab-and-page-pinning"
+category = "syscall_and_kernel"
+title = "Linux mm/ slab allocator, page pinning, and VMA mapping boundary"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = ["*"]
+rationale = "Deeper mm/ internals (kmalloc, kmem_cache, pin_user_pages, vmalloc, mmap) lie outside the io_uring vertical slice"
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "io_uring/io_uring.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.h"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rsrc.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rw.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "mm_preserves_pinned_buffer_disjointness"
+category = "os_kernel_syscall"
+description = "Linux mm/ returns disjoint allocations and keeps pinned user pages resident until unpin_user_pages"
+discharge_path = "Mode B live host kernel conformance gate + Linux mm/ audit"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Safety never discharges progress."
+
+[[entries]]
+id = "kernel/net-socket-and-poll"
+category = "syscall_and_kernel"
+title = "Linux net/ socket waitqueue and poll backend boundary"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = ["*"]
+rationale = "Deeper net/ socket layers and sk_wq poll callbacks lie outside the io_uring vertical slice"
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "io_uring/poll.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rsrc.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "net_poll_callbacks_respect_pollfree_protocol"
+category = "os_kernel_syscall"
+description = "Linux net/ socket poll waitqueues obey EPOLLFREE teardown ordering"
+discharge_path = "Mode B live host kernel conformance gate"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Safety never discharges progress."
+
+[[entries]]
+id = "kernel/sched-waitqueue-and-task-work"
+category = "syscall_and_kernel"
+title = "Linux kernel/sched/ waitqueues, task_work, locking, and io-wq boundary"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = ["*"]
+rationale = "Deeper kernel/sched/ primitives (spin_lock, mutex, waitqueue, task_work_add, schedule) lie outside the io_uring vertical slice"
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "io_uring/cancel.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/io_uring.h"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/poll.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rsrc.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "io_uring/rw.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "sched_locking_and_task_work_soundness"
+category = "os_kernel_syscall"
+description = "Linux kernel/sched/ enforces mutual exclusion on completion_lock/uring_lock and executes queued task_work"
+discharge_path = "Mode B live host kernel conformance gate"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Safety never discharges progress."
