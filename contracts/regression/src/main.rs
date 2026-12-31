@@ -17,6 +17,14 @@ type Case = (
 );
 const CASES: &[Case] = &[
     (
+        "4004",
+        "include/seastar/core/deleter.hh",
+        "deleter::append",
+        "void (deleter)",
+        "Allocation failure leaves the shared link reference count unchanged",
+        effects::unwind,
+    ),
+    (
         "4006",
         "include/seastar/core/slab.hh",
         "slab_allocator::create",

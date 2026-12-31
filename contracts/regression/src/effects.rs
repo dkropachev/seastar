@@ -1,6 +1,54 @@
 // SPDX-License-Identifier: Apache-2.0
 use crate::{ast::*, proof::*};
 
+// A throwing allocation unwinds already constructed owning temporaries.
+// C++17 sequences new-expression allocation before its initializer.
+// Function arguments are instead constructed before entering a callee.
+pub fn unwind(c: &mut Cut, s: &str, body: &Node) {
+    let loop_body = child(child(body, "WhileStmt"), "CompoundStmt");
+    let guard = one(children(loop_body).iter().filter(|n| {
+        n["kind"] == "IfStmt" && spelling(s, &children(n)[0]) == "next_impl->refs != 1"
+    }));
+    let [assignment, ret] = children(child(guard, "CompoundStmt")) else {
+        panic!()
+    };
+    assert_eq!(ret["kind"], "ReturnStmt");
+    let assignment = peel(assignment);
+    assert_eq!(assignment["opcode"], "=");
+    assert_eq!(spelling(s, &children(assignment)[0]), "next_d->_impl");
+    let mut rhs = &children(assignment)[1];
+    loop {
+        rhs = match rhs["kind"].as_str().unwrap() {
+            "ImplicitCastExpr" => one(children(rhs)),
+            "BinaryOperator"
+                if rhs["opcode"] == "=" && spelling(s, &children(rhs)[0]) == "next_impl" =>
+            {
+                &children(rhs)[1]
+            }
+            _ => break,
+        }
+    }
+    c.mark(s, assignment);
+    let (args, allocation_first) = match rhs["kind"].as_str().unwrap() {
+        "CXXNewExpr" if rhs["type"]["qualType"] == "object_deleter_impl<deleter> *" => {
+            (children(child(rhs, "CXXConstructExpr")), true)
+        }
+        "CallExpr" if spelling(s, &children(rhs)[0]) == "make_object_deleter_impl" => {
+            (&children(rhs)[1..], false)
+        }
+        _ => panic!("unsupported allocation"),
+    };
+    let [owner, tail] = args else { panic!() };
+    assert_eq!(owner["kind"], "CXXFunctionalCastExpr");
+    assert_eq!(spelling(s, owner), "deleter(next_impl)");
+    assert_eq!(spelling(s, tail), "std::move(d)");
+    let refs = c.input("refs", 2, u32::MAX as i128, 2);
+    let live_at_throw = if allocation_first { 0 } else { 1 };
+    let after = E::sub_math(refs.clone(), lit(live_at_throw));
+    c.terms.insert("refs_after_unwind".into(), after.clone());
+    c.checks.push(E::cmp(Eq, after, refs));
+}
+
 // Suppose reclaimer registration is enabled and a vector growth can throw.
 // At the registration callback there must already be a guaranteed free
 // slot. A successful push increases the lower bound on capacity. A pop
