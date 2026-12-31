@@ -173,26 +173,38 @@ SEASTAR_TEST_CASE(unique_named_gate_test) {
     return make_ready_future();
 }
 
+// Declare the guard before any holders and the close future so they unwind
+// first. A failed admission may have incremented the count even on rejection.
+static auto drain_on_exit(gate& g) {
+    return defer([&g] () noexcept {
+        while (g.get_count()) {
+            g.leave();
+        }
+    });
+}
+
+static void require_drained_gate(gate& g, const future<>& done) {
+    BOOST_REQUIRE_MESSAGE(g.is_closed(), "the gate must stay closed after drain");
+    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    BOOST_REQUIRE(done.available());
+    BOOST_REQUIRE_MESSAGE(!g.try_enter(), "a drained gate must reject admission");
+    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    BOOST_REQUIRE(g.is_closed());
+    BOOST_REQUIRE(done.available());
+}
+
 SEASTAR_TEST_CASE(holder_lifetime_across_close) {
     gate g;
+    auto cleanup = drain_on_exit(g);
     // Keep a manual registration until ownership transfer is checked. If a
     // broken copy or move leaves two holders sharing one registration, their
     // destructors consume the extra count while the failed check unwinds.
     g.enter();
-    auto cleanup = defer([&g] () noexcept {
-        if (g.get_count() == 1) {
-            g.leave();
-        }
-    });
     auto first = g.hold();
     auto done = g.close();
     BOOST_REQUIRE_MESSAGE(!done.available(), "close must wait for the first holder");
-    const bool admitted = g.try_enter();
-    if (admitted) {
-        g.leave();
-    }
-    BOOST_REQUIRE_MESSAGE(!admitted, "a closed gate must reject admission");
-    BOOST_REQUIRE_EQUAL(g.get_count(), 2);
+    BOOST_REQUIRE_MESSAGE(!g.try_enter(), "a closed gate must reject admission");
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 2, "rejection must preserve the registration count");
     BOOST_REQUIRE(!done.available());
     auto second = first;
     BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "copying after close must add a registration");
@@ -204,7 +216,6 @@ SEASTAR_TEST_CASE(holder_lifetime_across_close) {
     BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "releasing the moved-from holder must preserve the count");
     BOOST_REQUIRE(!done.available());
     g.leave();
-    cleanup.cancel();
     BOOST_REQUIRE_EQUAL(g.get_count(), 2);
     BOOST_REQUIRE(!done.available());
     {
@@ -220,13 +231,38 @@ SEASTAR_TEST_CASE(holder_lifetime_across_close) {
     last.release();
     BOOST_REQUIRE_EQUAL(g.get_count(), 0);
     BOOST_REQUIRE_MESSAGE(done.available(), "the final release must fulfill close");
+    require_drained_gate(g, done);
+    last.release();
+    require_drained_gate(g, done);
     co_await std::move(done);
 }
 
 SEASTAR_TEST_CASE(close_without_registrations) {
     gate g;
+    auto cleanup = drain_on_exit(g);
     auto done = g.close();
-    BOOST_REQUIRE(done.available());
-    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    require_drained_gate(g, done);
     co_await std::move(done);
+}
+
+SEASTAR_TEST_CASE(gate_stays_closed_after_drain) {
+    {
+        gate g;
+        auto cleanup = drain_on_exit(g);
+        g.enter();
+        auto done = g.close();
+        g.leave();
+        require_drained_gate(g, done);
+        co_await std::move(done);
+    }
+    {
+        gate g;
+        auto cleanup = drain_on_exit(g);
+        auto holder = g.try_hold();
+        BOOST_REQUIRE(holder.has_value());
+        auto done = g.close();
+        holder.reset();
+        require_drained_gate(g, done);
+        co_await std::move(done);
+    }
 }

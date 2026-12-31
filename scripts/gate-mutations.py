@@ -20,6 +20,10 @@ TEST = ROOT / "tests/unit/gate_test.cc"
 MODEL = ROOT / "contracts/pilots/gate/progress.json"
 CHANGES = {
     "admit-after-close": ("bool opened = !_stopped;", "bool opened = true;"),
+    "increment-while-rejecting": ("if (opened) {", "if (opened || _stopped) {"),
+    "readmit-after-drain": ("bool opened = !_stopped;", "bool opened = !_stopped || !_count;"),
+    "reopen-after-drain": ("if (!_count && _stopped) {\n            _stopped->set_value();",
+                           "if (!_count && _stopped) {\n            _stopped->set_value(); _stopped.reset();"),
     "omit-copy-increment": ("_g->_count++;\n                debug_hold_gate();", "(void)_g->_count;\n                debug_hold_gate();"),
     "reject-copy-after-close": ("_g->_count++;\n                debug_hold_gate();", "if (_g->is_closed()) { _g = nullptr; return; } _g->_count++; debug_hold_gate();"),
     "duplicate-move": ("_g(std::move(x).release_gate())", "_g(x._g)"),
@@ -34,6 +38,9 @@ CHANGES = {
 CASE = "holder_lifetime_across_close"
 EXPECTED = {
     "admit-after-close": "a closed gate must reject admission",
+    "increment-while-rejecting": "rejection must preserve the registration count",
+    "readmit-after-drain": "a drained gate must reject admission",
+    "reopen-after-drain": "the gate must stay closed after drain",
     "omit-copy-increment": "copying after close must add a registration",
     "reject-copy-after-close": "copying after close must add a registration",
     "duplicate-move": "releasing the moved-from holder must preserve the count",
@@ -88,7 +95,17 @@ def run(build, commands, name):
         binary = str(base / "test")
         compile_args = compile_cmd[:compile_cmd.index("-MD")] + [
             "-ivfsoverlay", str(overlay), "-o", obj, "-c", str(TEST)]
-        link_args = [link_cmd[0], obj, "-o", binary] + link_cmd[link_cmd.index("-o") + 2:]
+        # Retain the configured linker and runtime flags, including sanitizers.
+        # Redirect Ninja's dependency output as well as the object and executable.
+        original_obj = compile_cmd[compile_cmd.index("-o") + 1]
+        if link_cmd.count(original_obj) != 1:
+            return {"status": "unexpected-link-command"}
+        link_args = link_cmd.copy()
+        link_args[link_args.index(original_obj)] = obj
+        link_args[link_args.index("-o") + 1] = binary
+        for i, arg in enumerate(link_args):
+            if arg.startswith(("--dependency-file=", "-Wl,--dependency-file=")):
+                link_args[i] = arg.split("=", 1)[0] + "=" + str(base / "link.d")
         for command in (compile_args, link_args):
             try:
                 p = subprocess.run(command, cwd=build, text=True, capture_output=True, timeout=180)

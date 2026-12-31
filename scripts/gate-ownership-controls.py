@@ -50,7 +50,7 @@ def shape(node):
     return result + ("(" + ",".join(args) + ")" if args else "")
 
 
-def refresh_shape(work, evidence, policy, edited_line):
+def refresh_shape(work, evidence, mutant, edited_line, *, signature_only=False):
     command = [
         evidence["compiler"]["binary_path"], "--driver-mode=g++", *evidence["flags"],
         "-I", str(work / "include"), "-Xclang", "-ast-dump=json", "-Xclang",
@@ -67,7 +67,6 @@ def refresh_shape(work, evidence, policy, edited_line):
             break
         while offset < len(ast) and ast[offset].isspace():
             offset += 1
-    mutant = json.loads(policy)
     holder, = [n for n in node["inner"] if n.get("name") == mutant["record"] and n.get("completeDefinition")]
     debug = any(n.get("name") == mutant["debug_field"] for n in holder["inner"])
     declarations = node["inner"] + holder["inner"]
@@ -78,7 +77,7 @@ def refresh_shape(work, evidence, policy, edited_line):
     req, = [r for r in mutant["requirements"]
             if r["line"] == method["loc"]["line"] and r["mode"] in ("all", "debug" if debug else "normal")]
     new_shape = shape(method)
-    if req["shape"] == new_shape:
+    if not signature_only and req["shape"] == new_shape:
         raise RuntimeError("The mutation did not change the selected AST")
     req["shape"] = new_shape
     (work / POLICY).write_text(json.dumps(mutant))
@@ -117,22 +116,45 @@ def controls(work, command):
                 expected = f"invalid ownership rule at {detach['line']}"
         (work / POLICY).write_text(json.dumps(mutant))
         run(f"{label} detach rule", expected)
+    for role, replacement, error in [
+        ("counter", "_stopped", "incorrect ownership provider for _stopped"),
+        ("attempt", "get_count", "incorrect ownership provider for get_count"),
+        ("closed", "get_count", "incorrect ownership provider for get_count"),
+        ("acquire", "check", "missing or incorrect ownership rule for check"),
+        ("throw_closed", "get_count", "missing non-returning exception provider"),
+    ]:
+        mutant = json.loads(policy)
+        mutant[role] = replacement
+        (work / POLICY).write_text(json.dumps(mutant))
+        run(f"incorrect {role} provider", error)
     (work / POLICY).write_bytes(policy)
 
-    # Use a different template with the same short name. Keep the source
-    # locations intact by adding declarations only to the Clang probe.
     header = (work / HEADER).read_text()
     project = (work / PROJECT).read_text()
     original_hash = hashlib.sha256(header.encode()).hexdigest()
-    for label, site, edit, error in BODY_EDITS:
+    # Change the provider name in the policy as well as the source call.
+    # A by-value operand can even retain the same serialized body shape.
+    substitutions = [
+        ("observer as leave", "g->leave();", "g->get_count();",
+         "incorrect ownership provider for get_count", {"leave": "get_count"}, False),
+        ("move from value", "operator=(holder&& x)", "operator=(holder x)",
+         "unsupported ownership transfer", {}, True),
+    ]
+    substitutions.extend((*change, {}, False) for change in BODY_EDITS)
+    for label, site, edit, error, roles, signature_only in substitutions:
         mutant = replace_once(header, site, edit)
         (work / HEADER).write_text(mutant)
         mutant_hash = hashlib.sha256(mutant.encode()).hexdigest()
         (work / PROJECT).write_text(replace_once(project, original_hash, mutant_hash))
-        refresh_shape(work, evidence, policy, header[:header.index(site)].count("\n") + 1)
+        changed = json.loads(policy)
+        changed.update(roles)
+        refresh_shape(work, evidence, changed, header[:header.index(site)].count("\n") + 1,
+                      signature_only=signature_only)
         run(label, error)
     (work / POLICY).write_bytes(policy)
 
+    # Use a different template with the same short name. Keep the source
+    # locations intact by adding declarations only to the Clang probe.
     prefix = (
         "#include <optional>\\nnamespace bad { "
         "template<class T, class U> T exchange(T& t, U&&) { return t; } "

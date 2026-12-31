@@ -47,7 +47,7 @@
     },
     {
       "id": "GATE-02",
-      "behavior": "Closing preserves registrations and prevents new admission.",
+      "behavior": "Closing preserves registrations. The gate stays closed and rejects new work through and after drain.",
       "profiles": [
         "c++23-dev",
         "c++23-debug",
@@ -69,8 +69,8 @@
       "exclusions": [
         "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
       ],
-      "trigger": "closing || (closed && attempting)",
-      "property": "next_closed && !admitted && next_count == count",
+      "trigger": "closing || closed",
+      "property": "next_closed && !admitted && ((!closing && !attempting) || next_count == count) && (count != 0 || (next_count == 0 && ready))",
       "binding": {
         "kind": "transition",
         "variables": {
@@ -80,14 +80,20 @@
           "closing": "bool",
           "count": "integer",
           "next_closed": "bool",
-          "next_count": "integer"
+          "next_count": "integer",
+          "ready": "bool"
         },
         "operations": [
           "close",
           "try_enter",
           "enter",
           "hold",
-          "try_hold"
+          "try_hold",
+          "leave",
+          "holder.copy",
+          "holder.move",
+          "holder.release",
+          "holder.destroy"
         ],
         "fairness": []
       },
