@@ -1,21 +1,21 @@
 [
   {
     "authority": "RFC 6455 section 5.2, base protocol opcodes without extensions",
-    "target_id": "clang:f936213a782653c8c28754befd75796c990722bc3e8cb0c03a62a2b20dac33bf",
+    "target_id": "clang:d3e71008dd7cf0a4872bc814db08aa8f76cf7ab69a6e785ad2cab494d53d8443",
     "field": "opcode",
     "bits": 4,
     "accepted": [0, 1, 2, 8, 9, 10]
   },
   {
     "authority": "seastar::experimental::websocket::websocket_parser::connection_state (valid=0, closed=1, error=2)",
-    "target_id": "clang:5e59a79acece7b7c1671773373441b8e8423b90224d774f44314bae6338c9e68",
+    "target_id": "clang:a1af67566d95149c1bd5bb53edf2d563256fda7ca3668364cef2c8c2d5069aac",
     "field": "_cstate",
     "bits": 8,
     "accepted": [0]
   },
   {
     "authority": "seastar::experimental::websocket::websocket_parser::connection_state (valid=0, closed=1, error=2)",
-    "target_id": "clang:9a62602c4cab78368986484b109e609ad26366038fe40b5ac0a90381a976761d",
+    "target_id": "clang:abda3fe40a490d04fe867757b1da12ef4804ee13aa792fc85a2524d790ae4801",
     "field": "_cstate",
     "bits": 8,
     "accepted": [1]

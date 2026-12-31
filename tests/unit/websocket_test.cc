@@ -4,6 +4,7 @@
 
 #include <seastar/core/future.hh>
 #include <seastar/websocket/server.hh>
+#include <seastar/websocket/parser.hh>
 #include <seastar/websocket/client.hh>
 #include <seastar/core/coroutine.hh>
 #include <seastar/testing/test_case.hh>
@@ -184,7 +185,156 @@ SEASTAR_TEST_CASE(test_websocket_handler_registration_no_subprotocol) {
     return test_websocket_handler_registration_common("");
 }
 
-// Simple wrapper to help create a testable input_stream.
+SEASTAR_TEST_CASE(test_websocket_defined_opcodes) {
+    // RFC 6455 section 5.2, indexed by the low nibble on the wire.
+    constexpr bool defined[16] = {
+        true, true, true, false, false, false, false, false,
+        true, true, true, false, false, false, false, false,
+    };
+    for (unsigned op = 0; op < 16; ++op) {
+        const char bytes[] = {static_cast<char>(0x80 | op), 0};
+        websocket::frame_header header(bytes);
+        BOOST_REQUIRE_EQUAL(header.is_opcode_known(), defined[op]);
+    }
+    return make_ready_future<>();
+}
+
+SEASTAR_TEST_CASE(test_websocket_pong) {
+    return seastar::async([] {
+        for (bool masked : {false, true}) {
+            // A one-byte payload "x", optionally masked with 01 02 03 04.
+            const auto frame = masked ? "\x8a\x81\x01\x02\x03\x04y"sv : "\x8a\x01x"sv;
+            for (size_t split = 0; split < frame.size(); ++split) {
+                websocket::websocket_parser parser(masked);
+                std::vector<temporary_buffer<char>> parts;
+                if (split) {
+                    parts.push_back(temporary_buffer<char>::copy_of(frame.substr(0, split)));
+                }
+                parts.push_back(temporary_buffer<char>::copy_of(frame.substr(split)));
+                auto in = util::as_input_stream(std::move(parts));
+                in.consume(parser).get();
+                BOOST_REQUIRE(parser.is_valid());
+                BOOST_REQUIRE_EQUAL(parser.opcode(), websocket::opcodes::PONG);
+                BOOST_REQUIRE_EQUAL(seastar::to_sstring(parser.result()), "x");
+                in.close().get();
+            }
+        }
+    });
+}
+
+SEASTAR_TEST_CASE(test_websocket_control_frame_limits_and_concurrent_ping) {
+    return seastar::async([] {
+        // RFC 6455 section 5.5: control frames MUST have payload length <= 125 and FIN == 1.
+        for (uint8_t op : {uint8_t(websocket::opcodes::CLOSE),
+                           uint8_t(websocket::opcodes::PING),
+                           uint8_t(websocket::opcodes::PONG)}) {
+            // 126-byte payload (length == 126 extended) MUST be rejected.
+            std::string oversized(2 + 2 + 4 + 126, '\0');
+            oversized[0] = static_cast<char>(0x80 | op);
+            oversized[1] = static_cast<char>(0x80 | 126);
+            oversized[2] = 0;
+            oversized[3] = 126;
+            websocket::websocket_parser parser(true);
+            std::vector<temporary_buffer<char>> parts;
+            parts.push_back(temporary_buffer<char>::copy_of(oversized));
+            auto in = util::as_input_stream(std::move(parts));
+            in.consume(parser).get();
+            BOOST_REQUIRE(!parser.is_valid());
+            in.close().get();
+
+            // Fragmented control frame (FIN == 0) MUST be rejected.
+            std::string fragmented(6, '\0');
+            fragmented[0] = static_cast<char>(op);
+            fragmented[1] = static_cast<char>(0x80);
+            websocket::websocket_parser frag_parser(true);
+            std::vector<temporary_buffer<char>> fparts;
+            fparts.push_back(temporary_buffer<char>::copy_of(fragmented));
+            auto fin = util::as_input_stream(std::move(fparts));
+            fin.consume(frag_parser).get();
+            BOOST_REQUIRE(!frag_parser.is_valid());
+            fin.close().get();
+        }
+
+        // 125-byte PING payload MUST be accepted.
+        {
+            std::string max_ping(2 + 4 + 125, 'a');
+            max_ping[0] = static_cast<char>(0x80 | websocket::opcodes::PING);
+            max_ping[1] = static_cast<char>(0x80 | 125);
+            max_ping[2] = max_ping[3] = max_ping[4] = max_ping[5] = 0;
+            websocket::websocket_parser parser(true);
+            std::vector<temporary_buffer<char>> parts;
+            parts.push_back(temporary_buffer<char>::copy_of(max_ping));
+            auto in = util::as_input_stream(std::move(parts));
+            in.consume(parser).get();
+            BOOST_REQUIRE(parser.is_valid());
+            BOOST_REQUIRE_EQUAL(parser.opcode(), websocket::opcodes::PING);
+            BOOST_REQUIRE_EQUAL(parser.result().size(), 125u);
+            in.close().get();
+        }
+
+        // Concurrent PING responses and application writes must serialize on _write_buf (#3996).
+        loopback_connection_factory factory;
+        loopback_socket_impl lsi(factory);
+        auto accepted = factory.get_server_socket().accept();
+        connected_socket sock = lsi.connect(socket_address(), socket_address()).get();
+        auto input = sock.input();
+        auto output = sock.output();
+
+        websocket::server ws;
+        ws.register_handler("echo", [](input_stream<char>& in, output_stream<char>& out) -> future<> {
+            while (true) {
+                auto f = co_await in.read();
+                if (f.empty()) {
+                    break;
+                }
+                for (int i = 0; i < 16; ++i) {
+                    co_await out.write(sstring(512, 'x'));
+                    co_await out.flush();
+                }
+            }
+        });
+        websocket::server_connection conn(ws, accepted.get().connection);
+        auto serve = conn.process();
+
+        const std::string request = build_request("dGhlIHNhbXBsZSBub25jZQ==", "echo");
+        output.write(request).get();
+        output.flush().get();
+        input.read_exactly(156 + ("\r\nSec-WebSocket-Protocol: echo"sv).size()).get();
+
+        // Trigger server writes via a BINARY frame, then immediately send multiple PING frames
+        // so handle_ping() and response_loop() race on send_data().
+        std::string trigger = std::string("\x82\x84\0\0\0\0TEST", 10);
+        std::string ping = std::string("\x89\x84\0\0\0\0PING", 10);
+        output.write(trigger).get();
+        for (int i = 0; i < 8; ++i) {
+            output.write(ping).get();
+        }
+        output.flush().get();
+
+        // Consume all 16 data frames + 8 PONG frames cleanly without corruption or abort.
+        websocket::websocket_parser client_parser(false);
+        int data_frames = 0;
+        int pong_frames = 0;
+        while (data_frames < 16 || pong_frames < 8) {
+            input.consume(client_parser).get();
+            BOOST_REQUIRE(client_parser.is_valid());
+            if (client_parser.opcode() == websocket::opcodes::PONG) {
+                BOOST_REQUIRE_EQUAL(seastar::to_sstring(client_parser.result()), "PING");
+                ++pong_frames;
+            } else {
+                BOOST_REQUIRE_EQUAL(client_parser.result().size(), 512u);
+                ++data_frames;
+            }
+        }
+        BOOST_REQUIRE_EQUAL(data_frames, 16);
+        BOOST_REQUIRE_EQUAL(pong_frames, 8);
+
+        conn.close().get();
+        input.close().get();
+        output.close().get();
+        serve.get();
+    });
+}
 
 SEASTAR_TEST_CASE(test_websocket_parser_split) {
     return seastar::async([] {

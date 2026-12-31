@@ -86,6 +86,7 @@ future<> basic_connection<is_client, text_frame>::send_data(opcodes opcode, temp
         apply_mask(buff.get_write(), buff.size(), masking_key);
     }
 
+    auto units = co_await get_units(_write_sem, 1);
     co_await _write_buf.write(header, header_size);
     co_await _write_buf.write(std::move(buff));
     co_await _write_buf.flush();
@@ -102,8 +103,9 @@ future<> basic_connection<is_client, text_frame>::response_loop() {
             }
             return send_data(text_frame ? opcodes::TEXT : opcodes::BINARY, std::move(buf));
         });
-    }).finally([this]() {
-        return _write_buf.close();
+    }).finally([this]() -> future<> {
+        auto units = co_await get_units(_write_sem, 1);
+        co_await _write_buf.close();
     });
 }
 
