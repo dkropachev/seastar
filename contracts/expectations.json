@@ -16,7 +16,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0"
@@ -60,7 +60,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0",
@@ -111,7 +111,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0"
@@ -158,7 +158,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0"
@@ -202,7 +202,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0"
@@ -244,7 +244,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0"
@@ -264,10 +264,15 @@
         },
         "operations": [
           "close",
+          "try_enter",
+          "enter",
+          "hold",
+          "try_hold",
           "leave",
           "holder.copy",
           "holder.move",
-          "holder.release"
+          "holder.release",
+          "holder.destroy"
         ],
         "fairness": []
       },
@@ -291,7 +296,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0"
@@ -333,7 +338,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "scripts/gate-mutations.py"
       ],
       "assumptions": [
         "count >= 0"
@@ -379,7 +384,7 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py",
+        "scripts/gate-mutations.py",
         "contracts/pilots/gate/progress.json"
       ],
       "assumptions": [

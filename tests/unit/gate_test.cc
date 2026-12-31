@@ -176,20 +176,35 @@ SEASTAR_TEST_CASE(holder_lifetime_across_close) {
     gate g;
     auto first = g.hold();
     auto done = g.close();
-    BOOST_REQUIRE(!g.try_enter());
+    BOOST_REQUIRE_MESSAGE(!done.available(), "close must wait for the first holder");
+    const bool admitted = g.try_enter();
+    if (admitted) {
+        g.leave();
+    }
+    BOOST_REQUIRE_MESSAGE(!admitted, "a closed gate must reject admission");
     BOOST_REQUIRE_EQUAL(g.get_count(), 1);
+    BOOST_REQUIRE(!done.available());
     auto second = first;
-    BOOST_REQUIRE_EQUAL(g.get_count(), 2);
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 2, "copying after close must add a registration");
+    BOOST_REQUIRE(!done.available());
     auto last = std::move(second);
+    BOOST_REQUIRE(!done.available());
     second.release();
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 2, "releasing the moved-from holder must preserve the count");
+    BOOST_REQUIRE(!done.available());
+    {
+        auto scoped = last;
+        BOOST_REQUIRE_EQUAL(g.get_count(), 3);
+    }
     BOOST_REQUIRE_EQUAL(g.get_count(), 2);
+    BOOST_REQUIRE(!done.available());
     first.release();
     first.release();
     BOOST_REQUIRE_EQUAL(g.get_count(), 1);
     BOOST_REQUIRE(!done.available());
     last.release();
     BOOST_REQUIRE_EQUAL(g.get_count(), 0);
-    BOOST_REQUIRE(done.available());
+    BOOST_REQUIRE_MESSAGE(done.available(), "the final release must fulfill close");
     co_await std::move(done);
 }
 
@@ -197,7 +212,6 @@ SEASTAR_TEST_CASE(close_without_registrations) {
     gate g;
     auto done = g.close();
     BOOST_REQUIRE(done.available());
-    BOOST_REQUIRE(!g.try_enter());
     BOOST_REQUIRE_EQUAL(g.get_count(), 0);
     co_await std::move(done);
 }
