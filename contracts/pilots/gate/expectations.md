@@ -2,7 +2,7 @@
 
 Use one live gate on its owner shard. Count distinct outstanding registrations, including manual entries. A holder owns at most one registration. An empty or moved-from holder owns none. A matching release returns a registration to the same gate. The pre-state is immediately before the named operation and the post-state is immediately after it. Readiness refers to the future returned by the first close.
 
-The unit tests observe admission, rejection, registration counts, repeated release and future readiness. The holder lifetime test deliberately copies after close, moves the copy, and releases the moved-from object before checking the count. Copying a live holder creates a separate registration even after close. Each holder must release its own registration.
+The unit tests observe admission, rejection, registration counts, repeated release and future readiness. The holder lifetime test deliberately copies after close, moves the copy, and checks the count both immediately after the move and after releasing the moved-from object. This distinguishes a move that creates an extra registration from a move that duplicates ownership of a single registration. Copying a live holder creates a separate registration even after close. Each holder must release its own registration.
 
 For copy and move, the peer is the source and the destination starts empty. For release, the destination is the releasing holder. The admission result means a successful registration, regardless of whether rejection returns false, returns an empty optional or throws. Closing and attempting admission are separate events.
 
@@ -18,9 +18,12 @@ Build the native gate test with Clang and Ninja. Run the following from the Seas
 ninja -C "$BUILD" gate_test
 "$BUILD/tests/unit/gate_test" -- -c1 -m512M --overprovisioned
 python3 scripts/gate-mutations.py "$BUILD"
+python3 scripts/gate-ownership-controls.py --profile c++23-dev
 contracts --root "$PWD" expectations validate
 ```
 
-The mutation runner overlays a changed copy of the current header during compilation of the gate unit tests. A temporary copy of the test records each named check and exits immediately on a failed check, before invalid holder state can unwind. Each mutation must fail its designated check with the expected exit code. Crashes, timeouts and unrelated failures do not count. The runner leaves the checkout and normal build products intact. Its observations are runtime checks. The expectation gate must still require symbolic counterexamples and a separate liveness argument.
+The mutation runner overlays a changed copy of the current header during compilation of the gate unit tests. The runner checks Boost’s XML log from the unmodified native test. Each of the seven header mutations must fail its designated check with the expected test failure exit code. The extra move-as-copy control checks the count immediately after move construction. Crashes, timeouts and unrelated failures do not count. The runner leaves the checkout and normal build products intact. Its observations are runtime checks. The expectation gate must still require symbolic counterexamples and a separate liveness argument.
 
-The runner also checks the finite drain model before and after removing the matching-release service. The second run must produce a trace violating the response. This result applies only to the model. Use `--contracts /path/to/contracts` when the verifier is outside PATH.
+The runner also checks the finite drain model before and after removing the matching-release service. The second run must produce a trace violating the response. This result applies only to the model.
+
+The ownership controls use the pinned toolchain to check that incomplete ownership rules and unrelated helper functions fail verification. Both scripts accept `--contracts /path/to/contracts` when the verifier is outside PATH.

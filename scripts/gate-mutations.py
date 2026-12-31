@@ -12,6 +12,7 @@ import shlex
 import shutil
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = ROOT / "include/seastar/core/gate.hh"
@@ -22,47 +23,47 @@ CHANGES = {
     "omit-copy-increment": ("_g->_count++;\n                debug_hold_gate();", "(void)_g->_count;\n                debug_hold_gate();"),
     "reject-copy-after-close": ("_g->_count++;\n                debug_hold_gate();", "if (_g->is_closed()) { _g = nullptr; return; } _g->_count++; debug_hold_gate();"),
     "duplicate-move": ("_g(std::move(x).release_gate())", "_g(x._g)"),
+    "move-as-copy": ("holder(holder&& x) noexcept : _g(std::move(x).release_gate()) {\n            debug_hold_gate();",
+                     "holder(holder&& x) noexcept : holder(x) {"),
     "early-fulfillment": ("if (!_count) {\n            _stopped->set_value();",
                           "if (_stopped) {\n            _stopped->set_value();"),
     "suppress-final-fulfillment": ("if (!_count && _stopped)", "if (_count && !_stopped && false)"),
 }
 
 
-FINAL_CHECK = "the final release must fulfill close"
+CASE = "holder_lifetime_across_close"
 EXPECTED = {
     "admit-after-close": "a closed gate must reject admission",
     "omit-copy-increment": "copying after close must add a registration",
     "reject-copy-after-close": "copying after close must add a registration",
     "duplicate-move": "releasing the moved-from holder must preserve the count",
+    "move-as-copy": "moving a holder must preserve the count",
     "early-fulfillment": "close must wait for the first holder",
-    "suppress-final-fulfillment": FINAL_CHECK,
+    "suppress-final-fulfillment": "the final release must fulfill close",
 }
 
-# An intentionally corrupted holder may no longer be safe to destroy. Record the
-# observed condition and leave the isolated process before exception unwinding.
-CHECK = r"""
-#include <cstdio>
-#include <cstdlib>
 
-static void mutation_check(bool condition, const char* description) {
-    std::fprintf(stderr, "GATE %s %s\n", condition ? "PASS" : "FAIL", description);
-    if (!condition) {
-        std::fflush(stderr);
-        std::_Exit(86);
-    }
-}
-"""
-
-
-def classify(name, process):
-    lines = process.stderr.splitlines()
-    failures = [line for line in lines if line.startswith("GATE FAIL ")]
-    if process.returncode == 0 and not failures and f"GATE PASS {FINAL_CHECK}" in lines:
-        status = "passed" if name == "baseline" else "survived"
-    elif name != "baseline" and process.returncode == 86 and failures == [f"GATE FAIL {EXPECTED[name]}"]:
-        status = "assertion"
-    else:
-        status = "runtime-error"
+def classify(name, process, log):
+    # Boost reports a failed BOOST_REQUIRE_MESSAGE as a FatalError, sometimes
+    # followed by the exception it uses to stop the test. Reject any other error.
+    status = "runtime-error"
+    failures = []
+    try:
+        root = ET.parse(log).getroot()
+    except (ET.ParseError, OSError):
+        root = None
+    if root is not None:
+        cases = [c for c in root.iter("TestCase") if c.get("skipped") != "yes"]
+        if (len(cases) == 1 and cases[0].get("name") == CASE
+                and cases[0].get("file") == str(TEST) and cases[0].find("TestingTime") is not None):
+            failures = [e.text for e in cases[0].findall("FatalError") if e.get("file") == str(TEST)]
+            errors = [e.text for e in root.iter() if e.tag in ("Error", "FatalError", "Exception")]
+            if process.returncode == 0 and not errors:
+                status = "passed" if name == "baseline" else "survived"
+            elif (name != "baseline" and process.returncode == 201
+                  and failures == [EXPECTED[name]]
+                  and errors in (failures, failures + ["boost::execution_aborted"])):
+                status = "assertion"
     return {"status": status, "returncode": process.returncode, "observations": failures,
             "diagnostic": (process.stdout + process.stderr)[-650:] if status == "runtime-error" else ""}
 
@@ -78,16 +79,9 @@ def run(build, commands, name):
         base = Path(directory)
         header = base / "gate.hh"
         header.write_text(original)
-        test = base / "gate_test.cc"
-        start = "SEASTAR_TEST_CASE(holder_lifetime_across_close)"
-        prefix, marker, body = TEST.read_text().partition(start)
-        if not marker or any(body.count(f'"{label}"') != 1 for label in set(EXPECTED.values())):
-            return {"status": "source-drift"}
-        test.write_text(prefix + CHECK + marker + body.replace("BOOST_REQUIRE_MESSAGE(", "mutation_check("))
         overlay = base / "overlay.json"
         overlay.write_text(json.dumps({"version": 0, "roots": [
-            {"type": "file", "name": str(HEADER), "external-contents": str(header)},
-            {"type": "file", "name": str(TEST), "external-contents": str(test)}
+            {"type": "file", "name": str(HEADER), "external-contents": str(header)}
         ]}))
         compile_cmd, link_cmd = commands
         obj = str(base / "gate.o")
@@ -102,13 +96,15 @@ def run(build, commands, name):
                 return {"status": "build-timeout"}
             if p.returncode:
                 return {"status": "build-error", "error": p.stderr[-1200:]}
+        log = base / "gate.xml"
         try:
-            p = subprocess.run([binary, "--run_test=holder_lifetime_across_close", "--",
-                                "-c1", "-m512M", "--overprovisioned"],
+            p = subprocess.run([binary, f"--run_test={CASE}", "--catch_system_errors=no",
+                                "--log_level=test_suite", "--log_format=XML", f"--log_sink={log}",
+                                "--", "-c1", "-m512M", "--overprovisioned"],
                                cwd=base, capture_output=True, text=True, timeout=15)
         except subprocess.TimeoutExpired:
             return {"status": "timeout"}
-        return classify(name, p)
+        return classify(name, p, log)
 
 
 def check_fairness(contracts):
@@ -149,12 +145,19 @@ def main():
     if not executable:
         parser.error("The fairness control requires the contracts verifier")
     build = args.build.resolve()
-    lines = subprocess.check_output(["ninja", "-t", "commands", "gate_test"],
-                                    cwd=build, text=True).splitlines()
+    try:
+        lines = subprocess.check_output(["ninja", "-t", "commands", "gate_test"],
+                                        cwd=build, text=True, timeout=30).splitlines()
+    except subprocess.TimeoutExpired:
+        parser.error("Timed out reading Ninja commands for gate_test")
     compile_cmd, = [shlex.split(s) for s in lines if s.endswith("/gate_test.cc")]
     link_cmd, = [shlex.split(s.removeprefix(": && ").removesuffix(" && :"))
                  for s in lines if " -o tests/unit/gate_test " in s]
-    if "clang" not in compile_cmd[0] or str(TEST) != compile_cmd[-1]:
+    # Bypass compiler caches so each control uses its own temporary VFS overlay.
+    for command in (compile_cmd, link_cmd):
+        while command and Path(command[0]).name in ("ccache", "sccache"):
+            command.pop(0)
+    if "clang" not in Path(compile_cmd[0]).name or str(TEST) != compile_cmd[-1]:
         raise SystemExit("Expected a Clang build of this source checkout")
     commands = compile_cmd, link_cmd
     results = {"baseline": run(build, commands, "baseline")}

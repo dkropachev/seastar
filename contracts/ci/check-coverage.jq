@@ -147,9 +147,28 @@ def reuse:
         .passed == ($rate >= 0.85) and (.observed | tonumber) == $rate
       elif .metric == "baseline_exercised" then .passed == true and .observed == "misses=53736,hits=0"
       else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
+# Pending pilot only. Every missing approval, correspondence and mutation
+# must still block the verdict, as must the missing integration baseline.
+def pending_expectations:
+  [range(1; 10) | "GATE-0\(.)"] as $ids |
+  (["missing trusted integration baseline"]
+   + [$ids[] | . + " lacks current independent approval", . + " unsupported transition correspondence"]
+   + ["GATE-02","GATE-03","GATE-04","GATE-06","GATE-08","GATE-09" | . + " has outstanding behavioral mutations"]
+   | sort) as $gaps |
+  (.expectations |
+    .conditional == true and (.gaps | sort) == $gaps
+    and (.results | map(.expectation.id) | sort) == $ids
+    and all(.results[]; .approved == false and (.expectation.profiles | sort) == profiles)
+    and (.adequacy | .candidates == 9 and .non_vacuous == 9 and .satisfiable == 9
+         and .unsupported == 9 and .accepted == 0 and .approvals == 0
+         and .required_mutations == 7 and .detected_mutations == 0))
+  and ([.blockers[] | select(.code == "expectation-unsatisfied")] |
+       all(.[]; .severity == "incomplete" and .exit_class == 1)
+       and (map(.message) | sort) == $gaps);
 def blockers:
   . as $gate |
-  (.boundary_audit | .entry_count == 25 and .violation_count == (.violations | length)
+  pending_expectations
+  and (.boundary_audit | .entry_count == 25 and .violation_count == (.violations | length)
     and .violation_count <= 10942 and .passed == (.violation_count == 0)
     and all(.violations[]; .code == "disallowed_verdict" and (.message | contains("has verdict \"unproved\""))))
   and ([.blockers[] | select(.code == "proof-not-passing")] |
@@ -158,6 +177,7 @@ def blockers:
     all($gate.profiles[]; ($missing[.profile_id] // 0) == (.verdict_counts.unproved // 0))))
   and (.blockers | group_by(.code) | map({key: .[0].code, value:length}) | from_entries
     == ({"boundary/disallowed_verdict":$gate.boundary_audit.violation_count,
+         "expectation-unsatisfied":25,
          "proof-not-passing":([$gate.profiles[].verdict_counts.unproved // 0] | add),
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
 def no_calls:
@@ -1482,6 +1502,11 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  del(.gate_report.expectations.results[0]),
+  (.gate_report.expectations.results[0].approved = true),
+  (.gate_report.expectations.adequacy.candidates = 8),
+  del(.gate_report.blockers[] | select(.code == "expectation-unsatisfied")),
+  ((.gate_report.blockers[] | select(.code == "expectation-unsatisfied")).message = "other"),
   ((.member_reports["c++23-dev"].evidence.targets[] | select(.primary_read.template_constraints != null))
     .primary_read.template_constraints[0].tokens = ["other"]),
   ((.member_reports["c++26-debug"].evidence.targets[] | select(.primary_read.canonicalization != null))

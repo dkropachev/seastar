@@ -26,6 +26,7 @@
 #include <seastar/core/gate.hh>
 #include <seastar/core/format.hh>
 #include <seastar/core/sstring.hh>
+#include <seastar/util/defer.hh>
 #include <seastar/util/log.hh>
 
 #include <seastar/testing/test_case.hh>
@@ -174,6 +175,15 @@ SEASTAR_TEST_CASE(unique_named_gate_test) {
 
 SEASTAR_TEST_CASE(holder_lifetime_across_close) {
     gate g;
+    // Keep a manual registration until ownership transfer is checked. If a
+    // broken copy or move leaves two holders sharing one registration, their
+    // destructors consume the extra count while the failed check unwinds.
+    g.enter();
+    auto cleanup = defer([&g] () noexcept {
+        if (g.get_count() == 1) {
+            g.leave();
+        }
+    });
     auto first = g.hold();
     auto done = g.close();
     BOOST_REQUIRE_MESSAGE(!done.available(), "close must wait for the first holder");
@@ -182,15 +192,20 @@ SEASTAR_TEST_CASE(holder_lifetime_across_close) {
         g.leave();
     }
     BOOST_REQUIRE_MESSAGE(!admitted, "a closed gate must reject admission");
-    BOOST_REQUIRE_EQUAL(g.get_count(), 1);
+    BOOST_REQUIRE_EQUAL(g.get_count(), 2);
     BOOST_REQUIRE(!done.available());
     auto second = first;
-    BOOST_REQUIRE_MESSAGE(g.get_count() == 2, "copying after close must add a registration");
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "copying after close must add a registration");
     BOOST_REQUIRE(!done.available());
     auto last = std::move(second);
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "moving a holder must preserve the count");
     BOOST_REQUIRE(!done.available());
     second.release();
-    BOOST_REQUIRE_MESSAGE(g.get_count() == 2, "releasing the moved-from holder must preserve the count");
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "releasing the moved-from holder must preserve the count");
+    BOOST_REQUIRE(!done.available());
+    g.leave();
+    cleanup.cancel();
+    BOOST_REQUIRE_EQUAL(g.get_count(), 2);
     BOOST_REQUIRE(!done.available());
     {
         auto scoped = last;
