@@ -1,20 +1,25 @@
 {
-  "name": "remaining gate registrations after the last holder copy",
-  "states": ["held", "released"],
+  "name": "closed gate with a final outstanding registration",
+  "states": ["copies possible", "last copy made", "released"],
   "initial": 0,
-  "terminal": [1],
+  "terminal": [2],
   "transitions": [
-    {"from": 0, "event": "wait", "to": 0},
-    {"from": 0, "event": "leave", "to": 1}
+    {"from": 0, "event": "copy", "to": 0},
+    {"from": 0, "event": "stop-copying", "to": 1},
+    {"from": 1, "event": "wait", "to": 1},
+    {"from": 1, "event": "leave", "to": 2}
   ],
   "services": [
-    {"name": "matching-leave", "events": ["leave"],
+    {"name": "finite_additional_copies", "events": ["stop-copying"],
+     "provider": {"kind": "environment", "assumption": "Only finitely many additional holder copies are made."}},
+    {"name": "eventual_matching_release", "events": ["leave"],
      "provider": {"kind": "environment", "assumption": "Every remaining registration eventually executes its matching leave."}}
   ],
   "claims": [
-    {"kind": "response", "name": "registration", "trigger": [0], "target": [1], "services": ["matching-leave"]},
+    {"kind": "response", "name": "registration", "trigger": [0], "target": [2],
+     "services": ["finite_additional_copies", "eventual_matching_release"]},
     {"kind": "drain", "name": "all-registrations", "jobs": [
-      {"name": "holder", "response": "registration", "outcomes": [{"state": 1, "children": {}}]}
+      {"name": "holder", "response": "registration", "outcomes": [{"state": 2, "children": {}}]}
     ]}
   ]
 }

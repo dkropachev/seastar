@@ -19,13 +19,17 @@ Build the native gate test with Clang and Ninja. Run the following from the Seas
 ```sh
 ninja -C "$BUILD" gate_test
 "$BUILD/tests/unit/gate_test" -- -c1 -m512M --overprovisioned
-python3 scripts/gate-mutations.py "$BUILD"
-python3 scripts/gate-ownership-controls.py --profile c++23-dev
 contracts --root "$PWD" expectations validate
+contracts --root "$PWD" expectations mutate --all-profiles
 ```
 
-The mutation runner overlays a changed copy of the current header during compilation of the gate unit tests. The runner checks Boost’s XML log from the unmodified native test. Each header mutation must fail its designated check with the expected test failure exit code. The controls include a rejected request that incorrectly increments the count, readmission after drain, reopening on final release, and a move that acts as a copy. Crashes, timeouts and unrelated failures do not count. The runner leaves the checkout and normal build products intact. Its observations are runtime checks. The expectation gate must still require symbolic counterexamples and a separate liveness argument.
+The verifier discovers candidate edits from the live definitions selected by
+the reviewed operations. Check every profile for skipped sites and unresolved
+results. Only a checked violation of a proved expectation earns detection
+credit. Pending transition proofs keep the command and release gate incomplete.
 
-The runner also checks the finite drain model before and after removing the matching-release service. The second run must produce a trace violating the response. This result applies only to the model.
-
-The ownership controls use the pinned toolchain to check that incomplete ownership rules and unrelated helper functions fail verification. Both scripts accept `--contracts /path/to/contracts` when the verifier is outside PATH.
+The finite response model follows a final outstanding registration through
+the end of copying and matching release. The verifier omits each service in
+turn and records the pending trace. These results apply to the finite model.
+A proof for arbitrary counts still requires a decreasing registration count
+after the final copy and an argument linking the model to the implementation.
