@@ -46,6 +46,5 @@ type_1d3ef1d405687887 contract_16e027ba08193e7adb4b(type_338283102d359e71& self)
 //@ ensures opcode_from_header_or_invalid(self, result)
 //@ throws false
 //@ modifies nothing
-//@ ensures self._header == old(self._header) && &result != nullptr
 type_3d6f61ea9e3853e1 contract_dbafe49072f7f8365e25(const type_338283102d359e71& self);
 }

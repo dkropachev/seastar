@@ -2,5 +2,5 @@
   "target_id": "clang:ba90fbd542d20da5f1205d109c72e8536ae8f8b0e824a1a7382a265e7f46fda4",
   "constant": true,
   "translation_unit": "src/net/tls-impl.cc",
-  "guard": "on_reactor_shard"
+  "guards": ["on_reactor_shard"]
 }
