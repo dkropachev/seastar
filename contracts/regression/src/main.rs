@@ -17,6 +17,14 @@ type Case = (
 );
 const CASES: &[Case] = &[
     (
+        "4006",
+        "include/seastar/core/slab.hh",
+        "slab_allocator::create",
+        "Item *(const size_t, Args &&...)",
+        "Publishing a linked descriptor requires no vector growth",
+        effects::register,
+    ),
+    (
         "4007",
         "include/seastar/core/slab.hh",
         "slab_page_desc::slab_page_desc",
