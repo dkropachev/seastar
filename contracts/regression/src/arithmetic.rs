@@ -103,6 +103,39 @@ pub fn offset(c: &mut Cut, s: &str, body: &Node) {
     c.checks.push(E::or(vec![drop, E::cmp(Le, bytes, packet)]));
 }
 
+pub fn clip(c: &mut Cut, s: &str, body: &Node) {
+    let guard = one(children(body)
+        .iter()
+        .filter(|x| x["kind"] == "IfStmt" && spelling(s, &children(x)[0]) == "i != iov.end()"));
+    let n = child(&children(child(guard, "CompoundStmt"))[0], "VarDecl");
+    assert_eq!(n["name"], "last_len");
+    c.mark(s, n);
+    let end = c.input("end", 1, U64, 8192);
+    let pos = c.input("pos", 0, U64, 0);
+    let len = c.input("len", 0, U64, 0);
+    let size = c.input("iov_len", 1, U64, 24576);
+    let start = E::add_math(pos.clone(), len.clone());
+    let next = E::add_math(start.clone(), size.clone());
+    c.premises.extend([
+        E::cmp(Le, start.clone(), end.clone()),
+        E::cmp(Gt, next.clone(), end.clone()),
+        E::cmp(Le, next, lit(U64)),
+    ]);
+    let last = lower(
+        c,
+        s,
+        one(children(n)),
+        &Env::from([
+            ("aligned_logical_size", end.clone()),
+            ("pos", pos),
+            ("len", len),
+            ("i->iov_len", size),
+        ]),
+    );
+    c.terms.insert("last_len".into(), last.clone());
+    c.checks.push(E::cmp(Eq, E::add_math(start, last), end));
+}
+
 // Check all counts representable in the actual pointee, including the
 // terminal value. The replay input is common to both field widths.
 pub fn increment(c: &mut Cut, s: &str, body: &Node) {

@@ -88,6 +88,14 @@ const CASES: &[Case] = &[
         "Reject a header longer than the packet before processing its payload",
         arithmetic::offset,
     ),
+    (
+        "3913",
+        "src/core/file.cc",
+        "append_challenged_posix_file_impl::read_dma",
+        "future<size_t> (uint64_t, std::vector<iovec>, io_intent *) noexcept",
+        "The clipped vector ends exactly at aligned logical EOF",
+        arithmetic::clip,
+    ),
 ];
 fn main() {
     let args: Vec<_> = std::env::args().collect();
