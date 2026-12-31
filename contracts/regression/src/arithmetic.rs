@@ -102,3 +102,43 @@ pub fn offset(c: &mut Cut, s: &str, body: &Node) {
     c.terms.insert("drop".into(), drop.clone());
     c.checks.push(E::or(vec![drop, E::cmp(Le, bytes, packet)]));
 }
+
+// Check all counts representable in the actual pointee, including the
+// terminal value. The replay input is common to both field widths.
+pub fn increment(c: &mut Cut, s: &str, body: &Node) {
+    let [prefix @ .., assertion, inc, _] = children(body) else {
+        panic!()
+    };
+    assert_eq!(assertion["kind"], "DoStmt");
+    assert_eq!(
+        (inc["kind"].as_str(), inc["opcode"].as_str()),
+        (Some("UnaryOperator"), Some("++"))
+    );
+    let field = child(inc, "MemberExpr");
+    assert_eq!(spelling(s, field), "it->_ref_count");
+    let max = match field["type"]["desugaredQualType"].as_str().unwrap() {
+        "unsigned short" => u16::MAX as i128,
+        "unsigned int" => U32,
+        ty => panic!("{ty}"),
+    };
+    let count = c.input("count", 1, max, 65535);
+    let overflow_safe = E::cmp(Le, E::add_math(count.clone(), lit(1)), lit(max));
+    for guard in prefix {
+        assert_eq!(guard["kind"], "IfStmt");
+        let [cond, exit] = children(guard) else {
+            panic!()
+        };
+        assert_eq!(cond["opcode"], "==");
+        let [lhs, rhs] = children(cond) else { panic!() };
+        assert_eq!(spelling(s, lhs), spelling(s, field));
+        assert_eq!(
+            spelling(s, rhs),
+            "std::numeric_limits<decltype(_ref_count)>::max()"
+        );
+        assert_eq!(peel(one(children(exit)))["kind"], "CXXThrowExpr");
+        c.mark(s, guard);
+        c.premises.push(E::cmp(Ne, count.clone(), lit(max)));
+    }
+    c.mark(s, inc);
+    c.checks.push(overflow_safe);
+}

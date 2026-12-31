@@ -33,6 +33,14 @@ const CASES: &[Case] = &[
         effects::register,
     ),
     (
+        "4003",
+        "apps/memcached/memcache.cc",
+        "intrusive_ptr_add_ref",
+        "void (item *)",
+        "A reachable increment fits the item reference counter",
+        arithmetic::increment,
+    ),
+    (
         "4007",
         "include/seastar/core/slab.hh",
         "slab_page_desc::slab_page_desc",
