@@ -170,10 +170,12 @@ and the final gate count and flag. The second pass must check all 12
 receipts against the live inputs and match the clean matrix digest.
 The pilot checks leave the whole executable unproved.
 
-## Five-Axis Verification Coverage Scorecard
+## Six-Axis Verification Coverage Scorecard
 
 [The baseline](scorecard-baseline.json) records breadth, depth, progress,
-trust and integrity. Its source revision identifies the tree measured with
+trust, integrity and specification adequacy. Missing expectations and a
+missing trusted baseline block release. Zero candidates give no evidence
+of adequacy. The source revision identifies the tree measured with
 the verifier pinned in [verifier.rev](../verifier.rev). Check the source
 revision and fingerprint before comparing two reports.
 

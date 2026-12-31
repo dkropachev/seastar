@@ -87,7 +87,12 @@ jobs:
             > "$GATE_OUTPUT/gate.json" || gate_exit=$?
           test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
           jq -e --argjson exit "$gate_exit" \
-            '.exit_code == $exit and (if $exit == 0 then .status == "passed" else .status == "incomplete" end) and ([.blockers[] | select(.code != "unexamined-profile")] | length) == 0 and .boundary_audit.passed == true and .boundary_audit.entry_count == 25 and .boundary_audit.unverified_tcb_boundaries == 20 and .boundary_audit.specification_premises == 5 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9105 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53952 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+            '.exit_code == $exit and .exit_code == 1 and .status == "incomplete"
+            and (.blockers | all(.code == "unexamined-profile" or .code == "expectation-unsatisfied"))
+            and ([.blockers[] | select(.code == "expectation-unsatisfied") | .message] | sort)
+              == ["missing expectation inventory","missing trusted integration baseline"]
+            and .expectations.adequacy.candidates == 0 and .expectations.adequacy.approvals == 0
+            and .boundary_audit.passed == true and .boundary_audit.entry_count == 25 and .boundary_audit.unverified_tcb_boundaries == 20 and .boundary_audit.specification_premises == 5 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9105 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53952 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$GATE_OUTPUT/gate.json" >/dev/null
           bash source/contracts/ci/check-timeout.sh "$CONTRACTS" "$PWD/source" "$GATE_OUTPUT"
       - name: Generate all six build profiles and test dispatch and opcode handling

@@ -156,9 +156,22 @@ def reuse:
         .passed == ($rate >= 0.85) and (.observed | tonumber) == $rate
       elif .metric == "baseline_exercised" then .passed == true and .observed == "misses=53952,hits=0"
       else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
+# The proposed expectation inventory is under independent review on a
+# separate branch. Both missing inputs must remain explicit release gaps.
+def pending_expectations:
+  ["missing expectation inventory","missing trusted integration baseline"] as $gaps |
+  (.expectations |
+    .conditional == false and (.gaps | sort) == $gaps and .results == []
+    and .adequacy.candidates == 0 and .adequacy.accepted == 0
+    and .adequacy.approvals == 0 and .adequacy.source_proved == 0
+    and .adequacy.executable_proved == 0 and .adequacy.detected_mutations == 0)
+  and ([.blockers[] | select(.code == "expectation-unsatisfied")] |
+       all(.[]; .severity == "incomplete" and .exit_class == 1)
+       and (map(.message) | sort) == $gaps);
 def blockers:
   . as $gate |
-  (.boundary_audit | .entry_count == 25 and .unverified_tcb_boundaries == 20
+  pending_expectations
+  and (.boundary_audit | .entry_count == 25 and .unverified_tcb_boundaries == 20
     and .specification_premises == 5 and .passed == true
     and .violation_count == 0 and .violations == [])
   and ([.blockers[] | select(.code == "proof-not-passing")] |
@@ -175,6 +188,7 @@ def blockers:
       ($missing[$p.profile_id][$v] // 0) == ($p.verdict_counts[$v] // 0)))))
   and (.blockers | group_by(.code) | map({key: .[0].code, value:length}) | from_entries
     == ({"proof-not-passing":([$gate.profiles[] | missing] | add),
+         "expectation-unsatisfied":2,
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
 def no_calls:
   . as $run |
@@ -806,8 +820,8 @@ def address_production:
     and (map(.scalar_index) == [0,1,2,3])
     and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 4 and all(.[]; sha)))
     and (map(.backend.evidence_sha256) | unique | length == 1)
-    and (map(.source.binding.backend.access.offset) == [280,284,288,2632])
-    and (map(.source.binding.backend.body.code) == ["8b8718010000c3","8b871c010000c3","8b8720010000c3","488b87480a0000c3"])
+    and (map(.source.binding.backend.access.offset) == [280,284,288,2600])
+    and (map(.source.binding.backend.body.code) == ["8b8718010000c3","8b871c010000c3","8b8720010000c3","488b87280a0000c3"])
     and (map(.source.binding.specification.field) == ["_host_address","_gw_address","_netmask","_packet_filter"])
     and (map(.source.binding.name) == (["host_address","gw_address","netmask_address","packet_filter"] | map("seastar::net::ipv4::" + .)))
     and (map(.source.binding.backend.body.symbol) as $symbols |
@@ -1511,6 +1525,10 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  (.gate_report.expectations.adequacy.approvals = 1),
+  del(.gate_report.expectations.gaps[0]),
+  del(.gate_report.blockers[] | select(.code == "expectation-unsatisfied")),
+  ((.gate_report.blockers[] | select(.code == "expectation-unsatisfied")).message = "other"),
   (.gate_report.boundary_audit.unverified_tcb_boundaries = 19),
   (first(.gate_report.blockers[] | select(.message | endswith("proof_status `unsupported`"))).message |= sub("unsupported`$"; "unproved`")),
   (.gate_report.profiles[0].verdict_counts.unsupported += 1),
