@@ -25,6 +25,14 @@ const CASES: &[Case] = &[
         effects::stop,
     ),
     (
+        "3529",
+        "src/net/posix-stack.cc",
+        "posix_ap_server_socket_impl::accept",
+        "future<accept_result> ()",
+        "After abort an empty listener returns an exceptional future without enqueuing",
+        effects::accept,
+    ),
+    (
         "3910",
         "include/seastar/core/sstring.hh",
         "basic_sstring::resize_and_overwrite",

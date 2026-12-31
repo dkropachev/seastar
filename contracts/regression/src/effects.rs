@@ -284,3 +284,49 @@ pub fn stop(c: &mut Cut, s: &str, concept: &Node) {
     c.terms.insert("has_stop".into(), found.clone());
     c.checks.push(found);
 }
+
+// Empty accept queue with a completed abort and successful ordinary
+// allocations. Distinguish an exceptional ready future from a new waiter.
+pub fn accept(c: &mut Cut, s: &str, body: &Node) {
+    let accepting = c.input("accepting", 0, 0, 0);
+    let waiters = c.input("waiters", 0, 0, 0);
+    let mut pending = waiters.clone();
+    let mut settled = lit(0);
+    for step in children(body) {
+        if step["kind"] == "DeclStmt" {
+            let decl = child(step, "VarDecl");
+            assert!(matches!(decl["name"].as_str(), Some("t_sa" | "conni")));
+            continue;
+        }
+        assert_eq!(step["kind"], "IfStmt");
+        let branches = children(step);
+        c.mark(s, &branches[0]);
+        match spelling(s, &branches[0]) {
+            "!_state->accepting.load(std::memory_order_acquire)" => {
+                assert_eq!(branches[0]["opcode"], "!");
+                let ret = one(children(&branches[1]));
+                assert_eq!(ret["kind"], "ReturnStmt");
+                assert_eq!(spelling(s,ret),"return make_exception_future<accept_result>(std::exception_ptr(_state->aborted_exception))");
+                c.mark(s, ret);
+                settled = E::sub_math(lit(1), accepting.clone());
+                break;
+            }
+            "conni != conn_q.end()" | "!_state->conn_q.empty()" => {
+                let success = child(child(&branches[2], "CXXTryStmt"), "CompoundStmt");
+                let ret = child(success, "ReturnStmt");
+                assert!(matches!(
+                    spelling(s, ret),
+                    "return i.first->second.get_future()" | "return _state->socket->get_future()"
+                ));
+                c.mark(s, ret);
+                pending = E::add_math(pending, lit(1));
+                break;
+            }
+            _ => panic!("unknown accept guard"),
+        }
+    }
+    c.terms.insert("waiters_after".into(), pending.clone());
+    c.terms.insert("exception_ready".into(), settled.clone());
+    c.checks
+        .extend([E::cmp(Eq, pending, waiters), E::cmp(Eq, settled, lit(1))]);
+}
