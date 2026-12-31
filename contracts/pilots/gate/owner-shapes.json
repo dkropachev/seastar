@@ -1,25 +1,171 @@
 {
-  "123": "MethodDecl:enter(CompoundStmt(IfStmt(UnaryOperator:!(MemberCall(Member:try_enter(This))),CompoundStmt(MemberCall(Member:throw_closed_exception(ImplicitCast:NoOp(This)))))))",
-  "191-debug": "MethodDecl:debug_hold_gate(CompoundStmt(IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(MemberCall(Member:push_back(ImplicitCast:UncheckedDerivedToBase(Member:_holders(ImplicitCast:LValueToRValue(Member:_g(This))))),UnaryOperator:*(This))))))",
-  "197-debug": "MethodDecl:debug_release_gate(CompoundStmt(MemberCall(Member:unlink(ImplicitCast:UncheckedDerivedToBase(Member:_link(This))))))",
-  "201-normal": "MethodDecl:debug_hold_gate(CompoundStmt)",
-  "202-normal": "MethodDecl:debug_release_gate(CompoundStmt)",
-  "207": "MethodDecl:release_gate(CompoundStmt(DeclStmt(VarDecl:g(ExprWithCleanups(Call(ImplicitCast:FunctionToPointerDecay(DeclRef:exchange),Member:_g(This),MaterializeTemporary(NullPtrLiteral))))),IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(DeclRef:g)),CompoundStmt(MemberCall(Member:debug_release_gate(This)))),ReturnStmt(ImplicitCast:LValueToRValue(ImplicitCast:NoOp(DeclRef:g)))))",
-  "219-normal": "ConstructorDecl:holder(CtorInitializer:_g(ImplicitCast:NullToPointer(NullPtrLiteral)),CompoundStmt)",
-  "219-debug": "ConstructorDecl:holder(CtorInitializer:_g(ImplicitCast:NullToPointer(NullPtrLiteral)),CtorInitializer:_link(Construct),CompoundStmt)",
-  "223-normal": "ConstructorDecl:holder(ParmVarDecl:g,CtorInitializer:_g(UnaryOperator:&(DeclRef:g)),CompoundStmt(MemberCall(Member:enter(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))",
-  "223-debug": "ConstructorDecl:holder(ParmVarDecl:g,CtorInitializer:_g(UnaryOperator:&(DeclRef:g)),CtorInitializer:_link(Construct),CompoundStmt(MemberCall(Member:enter(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))",
-  "233-normal": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(ImplicitCast:LValueToRValue(Member:_g(DeclRef:x))),CompoundStmt(IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(UnaryOperator:++(Member:_count(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))))",
-  "233-debug": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(ImplicitCast:LValueToRValue(Member:_g(DeclRef:x))),CtorInitializer:_link(Construct),CompoundStmt(IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(UnaryOperator:++(Member:_count(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))))",
-  "243-normal": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(MemberCall(Member:release_gate(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:move),DeclRef:x)))),CompoundStmt(MemberCall(Member:debug_hold_gate(This))))",
-  "243-debug": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(MemberCall(Member:release_gate(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:move),DeclRef:x)))),CtorInitializer:_link(Construct),CompoundStmt(MemberCall(Member:debug_hold_gate(This))))",
-  "248": "DestructorDecl:~holder(CompoundStmt(MemberCall(Member:release(This))))",
-  "258": "MethodDecl:operator=(ParmVarDecl:x,CompoundStmt(IfStmt(BinaryOperator:!=(ImplicitCast:LValueToRValue(Member:_g(DeclRef:x)),ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(MemberCall(Member:release(This)),BinaryOperator:=(Member:_g(This),ImplicitCast:LValueToRValue(Member:_g(DeclRef:x))),IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(UnaryOperator:++(Member:_count(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This)))))),ReturnStmt(UnaryOperator:*(This))))",
-  "274": "MethodDecl:operator=(ParmVarDecl:x,CompoundStmt(IfStmt(BinaryOperator:!=(UnaryOperator:&(DeclRef:x),This),CompoundStmt(MemberCall(Member:release(This)),BinaryOperator:=(Member:_g(This),MemberCall(Member:release_gate(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:move),DeclRef:x)))),MemberCall(Member:debug_hold_gate(This)))),ReturnStmt(UnaryOperator:*(This))))",
-  "284": "MethodDecl:release(CompoundStmt(IfStmt(DeclStmt(VarDecl:g(MemberCall(Member:release_gate(This)))),ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(DeclRef:g)),CompoundStmt(MemberCall(Member:leave(ImplicitCast:LValueToRValue(DeclRef:g)))))))",
-  "293": "MethodDecl:hold(CompoundStmt(ReturnStmt(ExprWithCleanups(FunctionalCast:ConstructorConversion(BindTemporary(Construct(UnaryOperator:*(This))))))))",
-  "300": "MethodDecl:try_hold(CompoundStmt(ReturnStmt(ExprWithCleanups(ConditionalOperator(MemberCall(Member:is_closed(ImplicitCast:NoOp(This))),BindTemporary(ImplicitCast:ConstructorConversion(Construct(Construct(DeclRef:nullopt)))),BindTemporary(Call(ImplicitCast:FunctionToPointerDecay(DeclRef:make_optional),UnaryOperator:*(This))))))))",
-  "357": "FunctionTemplateDecl:invoke_func_with_gate(TemplateTypeParmDecl:Func,FunctionDecl:invoke_func_with_gate(ParmVarDecl:gh,ParmVarDecl:func,CompoundStmt(ReturnStmt(Call(DependentScopeMember:finally(Call(UnresolvedLookup:futurize_invoke,Call(UnresolvedLookup:forward(TemplateArgument(TemplateTypeParmType)),DeclRef:func))),Lambda(RecordDecl(MethodDecl:operator()(CompoundStmt),FieldDecl),Construct(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:forward),DeclRef:gh)),CompoundStmt))))))",
-  "374": "FunctionTemplateDecl:with_gate(TemplateTypeParmDecl:Func,FunctionDecl:with_gate(ParmVarDecl:g,ParmVarDecl:func,CompoundStmt(ReturnStmt(ExprWithCleanups(Call(UnresolvedLookup:invoke_func_with_gate,BindTemporary(MemberCall(Member:hold(DeclRef:g))),Call(UnresolvedLookup:forward(TemplateArgument(TemplateTypeParmType)),DeclRef:func)))))))",
-  "392": "FunctionTemplateDecl:try_with_gate(TemplateTypeParmDecl:Func,FunctionDecl:try_with_gate(ParmVarDecl:g,ParmVarDecl:func,CompoundStmt(IfStmt(MemberCall(Member:is_closed(ImplicitCast:NoOp(DeclRef:g))),CompoundStmt(DeclStmt(TypeAliasDecl:futurator(TemplateSpecializationType(TemplateArgument(TemplateSpecializationType(TemplateArgument(TemplateTypeParmType),DependentNameType))))),ReturnStmt(ExprWithCleanups(Call(DependentScopeDeclRef,BindTemporary(MemberCall(Member:make_closed_exception(ImplicitCast:NoOp(DeclRef:g))))))))),ReturnStmt(ExprWithCleanups(Call(UnresolvedLookup:invoke_func_with_gate,BindTemporary(MemberCall(Member:hold(DeclRef:g))),Call(UnresolvedLookup:forward(TemplateArgument(TemplateTypeParmType)),DeclRef:func)))))))"
+  "record": "holder",
+  "debug_field": "_link",
+  "pointer": "_g",
+  "counter": "_count",
+  "acquire": "enter",
+  "attempt": "try_enter",
+  "closed": "is_closed",
+  "detach": "release_gate",
+  "release": "release",
+  "leave": "leave",
+  "debug_hooks": [
+    "debug_hold_gate",
+    "debug_release_gate"
+  ],
+  "throw_closed": "throw_closed_exception",
+  "provider_shapes": {
+    "attempt": [
+      "declare(local(not(call(engaged(stopped(this))))))",
+      "if(opened,block(inc(count(this))))",
+      "return(opened)"
+    ],
+    "closed": [
+      "return(call(engaged(stopped(this))))"
+    ],
+    "leave": [
+      "dec(count(this))",
+      "if(and(not(nonzero(count(this))),call(engaged(stopped(this)))),block(call(signal(op(arrow,stopped(this))))))"
+    ]
+  },
+  "requirements": [
+    {
+      "line": 123,
+      "mode": "all",
+      "shape": "MethodDecl:enter(CompoundStmt(IfStmt(UnaryOperator:!(MemberCall(Member:try_enter(This))),CompoundStmt(MemberCall(Member:throw_closed_exception(ImplicitCast:NoOp(This)))))))",
+      "rule": "acquire"
+    },
+    {
+      "line": 191,
+      "mode": "debug",
+      "shape": "MethodDecl:debug_hold_gate(CompoundStmt(IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(MemberCall(Member:push_back(ImplicitCast:UncheckedDerivedToBase(Member:_holders(ImplicitCast:LValueToRValue(Member:_g(This))))),UnaryOperator:*(This))))))",
+      "rule": "preserve"
+    },
+    {
+      "line": 197,
+      "mode": "debug",
+      "shape": "MethodDecl:debug_release_gate(CompoundStmt(MemberCall(Member:unlink(ImplicitCast:UncheckedDerivedToBase(Member:_link(This))))))",
+      "rule": "preserve"
+    },
+    {
+      "line": 201,
+      "mode": "normal",
+      "shape": "MethodDecl:debug_hold_gate(CompoundStmt)",
+      "rule": "preserve"
+    },
+    {
+      "line": 202,
+      "mode": "normal",
+      "shape": "MethodDecl:debug_release_gate(CompoundStmt)",
+      "rule": "preserve"
+    },
+    {
+      "line": 207,
+      "mode": "all",
+      "shape": "MethodDecl:release_gate(CompoundStmt(DeclStmt(VarDecl:g(ExprWithCleanups(Call(ImplicitCast:FunctionToPointerDecay(DeclRef:exchange),Member:_g(This),MaterializeTemporary(NullPtrLiteral))))),IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(DeclRef:g)),CompoundStmt(MemberCall(Member:debug_release_gate(This)))),ReturnStmt(ImplicitCast:LValueToRValue(ImplicitCast:NoOp(DeclRef:g)))))",
+      "rule": "detach"
+    },
+    {
+      "line": 219,
+      "mode": "normal",
+      "shape": "ConstructorDecl:holder(CtorInitializer:_g(ImplicitCast:NullToPointer(NullPtrLiteral)),CompoundStmt)",
+      "rule": "empty"
+    },
+    {
+      "line": 219,
+      "mode": "debug",
+      "shape": "ConstructorDecl:holder(CtorInitializer:_g(ImplicitCast:NullToPointer(NullPtrLiteral)),CtorInitializer:_link(Construct),CompoundStmt)",
+      "rule": "empty"
+    },
+    {
+      "line": 223,
+      "mode": "normal",
+      "shape": "ConstructorDecl:holder(ParmVarDecl:g,CtorInitializer:_g(UnaryOperator:&(DeclRef:g)),CompoundStmt(MemberCall(Member:enter(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))",
+      "rule": "acquire"
+    },
+    {
+      "line": 223,
+      "mode": "debug",
+      "shape": "ConstructorDecl:holder(ParmVarDecl:g,CtorInitializer:_g(UnaryOperator:&(DeclRef:g)),CtorInitializer:_link(Construct),CompoundStmt(MemberCall(Member:enter(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))",
+      "rule": "acquire"
+    },
+    {
+      "line": 233,
+      "mode": "normal",
+      "shape": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(ImplicitCast:LValueToRValue(Member:_g(DeclRef:x))),CompoundStmt(IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(UnaryOperator:++(Member:_count(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))))",
+      "rule": "copy"
+    },
+    {
+      "line": 233,
+      "mode": "debug",
+      "shape": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(ImplicitCast:LValueToRValue(Member:_g(DeclRef:x))),CtorInitializer:_link(Construct),CompoundStmt(IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(UnaryOperator:++(Member:_count(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This))))))",
+      "rule": "copy"
+    },
+    {
+      "line": 243,
+      "mode": "normal",
+      "shape": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(MemberCall(Member:release_gate(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:move),DeclRef:x)))),CompoundStmt(MemberCall(Member:debug_hold_gate(This))))",
+      "rule": "move"
+    },
+    {
+      "line": 243,
+      "mode": "debug",
+      "shape": "ConstructorDecl:holder(ParmVarDecl:x,CtorInitializer:_g(MemberCall(Member:release_gate(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:move),DeclRef:x)))),CtorInitializer:_link(Construct),CompoundStmt(MemberCall(Member:debug_hold_gate(This))))",
+      "rule": "move"
+    },
+    {
+      "line": 248,
+      "mode": "all",
+      "shape": "DestructorDecl:~holder(CompoundStmt(MemberCall(Member:release(This))))",
+      "rule": "release"
+    },
+    {
+      "line": 258,
+      "mode": "all",
+      "shape": "MethodDecl:operator=(ParmVarDecl:x,CompoundStmt(IfStmt(BinaryOperator:!=(ImplicitCast:LValueToRValue(Member:_g(DeclRef:x)),ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(MemberCall(Member:release(This)),BinaryOperator:=(Member:_g(This),ImplicitCast:LValueToRValue(Member:_g(DeclRef:x))),IfStmt(ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(Member:_g(This))),CompoundStmt(UnaryOperator:++(Member:_count(ImplicitCast:LValueToRValue(Member:_g(This)))),MemberCall(Member:debug_hold_gate(This)))))),ReturnStmt(UnaryOperator:*(This))))",
+      "rule": "copy-assign"
+    },
+    {
+      "line": 274,
+      "mode": "all",
+      "shape": "MethodDecl:operator=(ParmVarDecl:x,CompoundStmt(IfStmt(BinaryOperator:!=(UnaryOperator:&(DeclRef:x),This),CompoundStmt(MemberCall(Member:release(This)),BinaryOperator:=(Member:_g(This),MemberCall(Member:release_gate(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:move),DeclRef:x)))),MemberCall(Member:debug_hold_gate(This)))),ReturnStmt(UnaryOperator:*(This))))",
+      "rule": "move-assign"
+    },
+    {
+      "line": 284,
+      "mode": "all",
+      "shape": "MethodDecl:release(CompoundStmt(IfStmt(DeclStmt(VarDecl:g(MemberCall(Member:release_gate(This)))),ImplicitCast:PointerToBoolean(ImplicitCast:LValueToRValue(DeclRef:g)),CompoundStmt(MemberCall(Member:leave(ImplicitCast:LValueToRValue(DeclRef:g)))))))",
+      "rule": "release"
+    },
+    {
+      "line": 293,
+      "mode": "all",
+      "shape": "MethodDecl:hold(CompoundStmt(ReturnStmt(ExprWithCleanups(FunctionalCast:ConstructorConversion(BindTemporary(Construct(UnaryOperator:*(This))))))))",
+      "rule": "acquire"
+    },
+    {
+      "line": 300,
+      "mode": "all",
+      "shape": "MethodDecl:try_hold(CompoundStmt(ReturnStmt(ExprWithCleanups(ConditionalOperator(MemberCall(Member:is_closed(ImplicitCast:NoOp(This))),BindTemporary(ImplicitCast:ConstructorConversion(Construct(Construct(DeclRef:nullopt)))),BindTemporary(Call(ImplicitCast:FunctionToPointerDecay(DeclRef:make_optional),UnaryOperator:*(This))))))))",
+      "rule": "try-acquire"
+    },
+    {
+      "line": 357,
+      "mode": "all",
+      "shape": "FunctionTemplateDecl:invoke_func_with_gate(TemplateTypeParmDecl:Func,FunctionDecl:invoke_func_with_gate(ParmVarDecl:gh,ParmVarDecl:func,CompoundStmt(ReturnStmt(Call(DependentScopeMember:finally(Call(UnresolvedLookup:futurize_invoke,Call(UnresolvedLookup:forward(TemplateArgument(TemplateTypeParmType)),DeclRef:func))),Lambda(RecordDecl(MethodDecl:operator()(CompoundStmt),FieldDecl),Construct(Call(ImplicitCast:BuiltinFnToFnPtr(DeclRef:forward),DeclRef:gh)),CompoundStmt))))))",
+      "rule": null
+    },
+    {
+      "line": 374,
+      "mode": "all",
+      "shape": "FunctionTemplateDecl:with_gate(TemplateTypeParmDecl:Func,FunctionDecl:with_gate(ParmVarDecl:g,ParmVarDecl:func,CompoundStmt(ReturnStmt(ExprWithCleanups(Call(UnresolvedLookup:invoke_func_with_gate,BindTemporary(MemberCall(Member:hold(DeclRef:g))),Call(UnresolvedLookup:forward(TemplateArgument(TemplateTypeParmType)),DeclRef:func)))))))",
+      "rule": null
+    },
+    {
+      "line": 392,
+      "mode": "all",
+      "shape": "FunctionTemplateDecl:try_with_gate(TemplateTypeParmDecl:Func,FunctionDecl:try_with_gate(ParmVarDecl:g,ParmVarDecl:func,CompoundStmt(IfStmt(MemberCall(Member:is_closed(ImplicitCast:NoOp(DeclRef:g))),CompoundStmt(DeclStmt(TypeAliasDecl:futurator(TemplateSpecializationType(TemplateArgument(TemplateSpecializationType(TemplateArgument(TemplateTypeParmType),DependentNameType))))),ReturnStmt(ExprWithCleanups(Call(DependentScopeDeclRef,BindTemporary(MemberCall(Member:make_closed_exception(ImplicitCast:NoOp(DeclRef:g))))))))),ReturnStmt(ExprWithCleanups(Call(UnresolvedLookup:invoke_func_with_gate,BindTemporary(MemberCall(Member:hold(DeclRef:g))),Call(UnresolvedLookup:forward(TemplateArgument(TemplateTypeParmType)),DeclRef:func)))))))",
+      "rule": null
+    }
+  ]
 }
