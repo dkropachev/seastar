@@ -2,6 +2,7 @@
 mod arithmetic;
 mod ast;
 mod effects;
+mod fifo;
 mod proof;
 use ast::{Input, Node};
 use proof::Cut;
@@ -23,6 +24,10 @@ fn main() {
     };
     assert!(matches!(version.as_str(), "before" | "after"));
     let input = Input::new(Path::new(root), Path::new(build));
+    if target == "4072" {
+        println!("{}", fifo::check(&input, version == "before"));
+        return;
+    }
     let &(id, file, selector, signature, clause, lower) =
         CASES.iter().find(|x| x.0 == target).unwrap();
     let (body, src, binding) = input.extract(file, selector, signature);
