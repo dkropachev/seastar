@@ -32,6 +32,14 @@ const CASES: &[Case] = &[
         "Reserve enough slots to return every page object",
         arithmetic::reserve,
     ),
+    (
+        "4005",
+        "include/seastar/net/tcp.hh",
+        "tcp::received",
+        "void (packet, ipaddr, ipaddr)",
+        "Reject a header longer than the packet before processing its payload",
+        arithmetic::offset,
+    ),
 ];
 fn main() {
     let args: Vec<_> = std::env::args().collect();

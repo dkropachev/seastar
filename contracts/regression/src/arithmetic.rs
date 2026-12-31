@@ -73,3 +73,32 @@ pub fn reserve(c: &mut Cut, s: &str, body: &Node) {
     c.terms.insert("reserved".into(), capacity.clone());
     c.checks.push(E::cmp(Ge, capacity, count));
 }
+
+pub fn offset(c: &mut Cut, s: &str, body: &Node) {
+    let [_, _, decl, guard, ..] = children(body) else {
+        panic!()
+    };
+    assert_eq!(child(decl, "VarDecl")["name"], "data_offset");
+    assert_eq!(guard["kind"], "IfStmt");
+    let [cond, exit] = children(guard) else {
+        panic!()
+    };
+    assert_eq!(one(children(exit))["kind"], "ReturnStmt");
+    c.mark(s, guard);
+    let words = c.input("data_offset", 0, 15, 6);
+    let packet = c.input("packet_len", 20, U32, 20);
+    let header = c.input("header_len", 20, 20, 20);
+    let drop = lower(
+        c,
+        s,
+        cond,
+        &Env::from([
+            ("data_offset", words.clone()),
+            ("tcp_hdr::len", header),
+            ("p.len()", packet.clone()),
+        ]),
+    );
+    let bytes = times(words, lit(4));
+    c.terms.insert("drop".into(), drop.clone());
+    c.checks.push(E::or(vec![drop, E::cmp(Le, bytes, packet)]));
+}
