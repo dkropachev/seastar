@@ -1,0 +1,350 @@
+# Audited Seastar real application deployment manifest (`apps/httpd/httpd`).
+#
+# Pins the compiled Seastar HTTP server executable (`apps/httpd/httpd`, built via
+# CMake + Ninja `c++23-release` with Clang 22.1.8 inside the pinned toolchain image
+# `ghcr.io/dkropachev/cpp-contracts-toolchain` / `7702c5d1fda9`) to:
+#   - single target architecture (`x86_64`),
+#   - exact compiler version and DWARF-recorded compiler flags (`-g -grecord-command-line`),
+#   - exact Linux host kernel release + GNU Build-ID verified via WS-2 `kernel-abi check`,
+#   - exact ELF SHA-256 digests, pinned runtime symbols, and caller ABI contracts for
+#     all 19 `DT_NEEDED` dynamic libraries resolved in the execution image.
+#
+# Honesty invariant (WS-0 / WS-6 / WS-7):
+#   - All 19 third-party / OS runtime shared libraries remain `trust_status = "pinned-tcb"`
+#     unless replaced with an externally verified library (e.g. AWS-LC / s2n-tls) backed by
+#     a cryptographically pinned `ExternalProofAttestation` (`contracts/attestations/README.md`).
+#   - `unconditional_proved` is always `false`.
+#
+# AWS EC2 AMI deployment:
+#   Run `contracts/ci/verify-aws-ami.sh` on the target Amazon Linux 2023 / Ubuntu EC2 host
+#   with a manifest pinned to that AMI's `platform.aws_ami_id`, `platform.os_name`,
+#   `platform.kernel_release`, `platform.kernel_build_id`, and `linked_libraries[].elf_sha256`.
+
+schema_version = 1
+kind = "deployment-manifest"
+repository = "dkropachev/seastar"
+target_arch = "x86_64"
+build_profile = "c++23-release"
+build_flags = [
+    "-std=gnu++23",
+    "-march=x86-64-v3",
+    "-O3",
+    "-DNDEBUG",
+    "-g",
+    "-grecord-command-line",
+    "-fPIE",
+    "-fno-semantic-interposition",
+    "-fvisibility=hidden",
+    "-DSEASTAR_API_LEVEL=10",
+    "-DSEASTAR_DEFERRED_ACTION_REQUIRE_NOEXCEPT",
+    "-DSEASTAR_HAVE_URING",
+    "-DSEASTAR_HAVE_GNUTLS",
+    "-DSEASTAR_HAVE_OPENSSL",
+    "-DSEASTAR_HAVE_HWLOC",
+    "-DSEASTAR_HAVE_LTTNG_UST",
+]
+eliminated_unexamined_boundaries = [
+    "unexamined/architectures-and-compilers",
+    "unexamined/optional-build-modes-and-features",
+]
+
+[compiler]
+name = "clang++"
+version = "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)"
+
+[platform]
+os_name = "Fedora Linux 44 (Container Image)"
+kernel_release = "7.0.0-48-generic"
+kernel_build_id = "78da79bc08262f19cf01bcb02a212a7d0e164ce9"
+
+[[linked_libraries]]
+soname = "libboost_program_options.so.1.90.0"
+path = "/lib64/libboost_program_options.so.1.90.0"
+elf_sha256 = "1e8632a1ed02fb4850a791ccfd7abbe14ea86230d9f5fe64635461cc6a32ffa0"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_ZN5boost15program_options13variables_mapC1Ev",
+    "_ZN5boost15program_options18option_descriptionC1EPKcPKNS0_14value_semanticES3_",
+    "_ZN5boost15program_options19options_description11add_optionsEv",
+    "_ZN5boost15program_options19options_description3addENS_10shared_ptrINS0_18option_descriptionEEE",
+]
+caller_abi_contracts = [
+    "CLI/config option parsing confined to process startup in seastar::app_template before reactor shard dispatch",
+    "Itanium C++ ABI and libstdc++ ABI compatibility across Boost.Program_options calls",
+]
+
+[[linked_libraries]]
+soname = "libboost_container.so.1.90.0"
+path = "/lib64/libboost_container.so.1.90.0"
+elf_sha256 = "fc783178911427725085d19ab4c9be913e26345265a24cbf17856159c3e7f318"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_ZN5boost9container3pmr25monotonic_buffer_resource11do_allocateEmm",
+    "_ZN5boost9container3pmr20set_default_resourceEPNS1_15memory_resourceE",
+]
+caller_abi_contracts = [
+    "Linked via libseastar.a transitive CMake dependency (zero direct dynamic symbol imports in apps/httpd/httpd); pinned by exact ELF SHA-256",
+]
+
+[[linked_libraries]]
+soname = "libcares.so.2"
+path = "/lib64/libcares.so.2"
+elf_sha256 = "249103a96088e5abd0fb718f99c3eb4072ca707757a978907b3b54f2b43c2962"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "ares_addrinfo_cat_nodes",
+    "ares_addrinfo_localhost",
+]
+caller_abi_contracts = [
+    "c-ares FFI ABI and callback contract (contracts/boundaries.toml: ffi/c-ares); pinned by exact ELF SHA-256",
+]
+
+[[linked_libraries]]
+soname = "libfmt.so.11"
+path = "/lib64/libfmt.so.11"
+elf_sha256 = "931f8898ba0409e8f4c7fe9cde2a1605ee5422f8f7d59a36430c8c696f1b5d83"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_ZN3fmt3v1112report_errorEPKc",
+    "_ZN3fmt3v116detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS1_10locale_refE",
+    "_ZN3fmt3v116vprintENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEE",
+]
+caller_abi_contracts = [
+    "Compile-time format-string validation enabled (-DSEASTAR_LOGGER_COMPILE_TIME_FMT) before fmt::v11 formatting calls",
+    "Bounded output buffer invariants for fmt::v11::detail::vformat_to",
+]
+
+[[linked_libraries]]
+soname = "liblz4.so.1"
+path = "/lib64/liblz4.so.1"
+elf_sha256 = "566133014e79b24aaab8cbfc7c43c45b8da42a593b34fafbfb5548f1f9b555f3"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "LZ4F_compressBound",
+    "LZ4F_compressFrame",
+]
+caller_abi_contracts = [
+    "LZ4 buffer bounds FFI contract (contracts/boundaries.toml: ffi/liblz4); pinned by exact ELF SHA-256",
+]
+
+[[linked_libraries]]
+soname = "libatomic.so.1"
+path = "/lib64/libatomic.so.1"
+elf_sha256 = "b08060687ffb5768003b0c283cac5bddaa84ea5526d4d7bcb5994af98af5a130"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "atomic_thread_fence",
+    "atomic_signal_fence",
+]
+caller_abi_contracts = [
+    "C++23 / GCC libatomic memory-ordering ABI on x86-64-v3 (contracts/boundaries.toml: kernel/cpu-memory-ordering-and-asm)",
+]
+
+[[linked_libraries]]
+soname = "libsctp.so.1"
+path = "/lib64/libsctp.so.1"
+elf_sha256 = "6085f47028292d39fd45c0dcc60495faa3b9cd75ff5657f4b5f5c3163150edf0"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "sctp_bindx",
+    "sctp_connectx",
+]
+caller_abi_contracts = [
+    "SCTP socket FFI ABI contract (contracts/boundaries.toml: ffi/lksctp-tools); pinned by exact ELF SHA-256",
+]
+
+[[linked_libraries]]
+soname = "libprotobuf.so.30"
+path = "/lib64/libprotobuf.so.30"
+elf_sha256 = "f9f61da0ead0b34174e16ed3e7918d9116fc66144fc6e7c348e8908742c3a889"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_ZN6google8protobuf13RepeatedFieldIdE7ReserveEi",
+    "_ZN6google8protobuf15UnknownFieldSet13ClearFallbackEv",
+    "_ZN6google8protobuf2io17CodedOutputStreamC2EPNS1_20ZeroCopyOutputStreamEb",
+]
+caller_abi_contracts = [
+    "Protobuf runtime ABI contract (contracts/boundaries.toml: ffi/libprotobuf) behind directly verified generated metrics2.pb.{h,cc} (WS-1)",
+]
+
+[[linked_libraries]]
+soname = "libyaml-cpp.so.0.8"
+path = "/lib64/libyaml-cpp.so.0.8"
+elf_sha256 = "3562af2e3b55f19662d36e7b3cd037b47b23cf10aad6f1c46b7319bcaebbf2cf"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_ZN4YAML4LoadERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "_ZN4YAML4LoadERSi",
+    "_ZN4YAML6detail6memory11create_nodeEv",
+]
+caller_abi_contracts = [
+    "YAML parser FFI ABI contract (contracts/boundaries.toml: ffi/yaml-cpp) for startup I/O properties configuration",
+]
+
+[[linked_libraries]]
+soname = "libhwloc.so.15"
+path = "/lib64/libhwloc.so.15"
+elf_sha256 = "5c253899a6e7dc2d622a8c0bb64e9d7615e33bd32a00ecce9ee0c31854ece571"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "hwloc_bitmap_alloc",
+    "hwloc_bitmap_free",
+    "hwloc_bitmap_set",
+    "hwloc_compare_types",
+]
+caller_abi_contracts = [
+    "hwloc topology discovery FFI ABI contract (contracts/boundaries.toml: ffi/hwloc) invoked during shard core/NUMA layout initialization",
+]
+
+[[linked_libraries]]
+soname = "libgnutls.so.30"
+path = "/lib64/libgnutls.so.30"
+elf_sha256 = "c401fdf47f90dac4efa3893135e19ca1a9275696ff4a4a292fa183539f8d374d"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "gnutls_alert_send",
+    "gnutls_bye",
+    "gnutls_certificate_allocate_credentials",
+    "gnutls_certificate_free_credentials",
+]
+caller_abi_contracts = [
+    "GnuTLS TLS provider FFI ABI contract (contracts/boundaries.toml: ffi/gnutls) wrapped by verified first-party src/net/tls_gnutls.cc",
+]
+
+[[linked_libraries]]
+soname = "libssl.so.3"
+path = "/lib64/libssl.so.3"
+elf_sha256 = "970950c1a999fa48ec8fc8df075ad0b211f3cd0bc35573ba4e788d20c3141796"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "SSL_CTX_ctrl",
+    "SSL_CTX_free",
+    "SSL_CTX_new",
+    "SSL_CIPHER_standard_name",
+]
+caller_abi_contracts = [
+    "OpenSSL TLS provider FFI ABI contract (contracts/boundaries.toml: ffi/openssl) wrapped by verified first-party src/net/tls_openssl.cc",
+]
+
+[[linked_libraries]]
+soname = "libcrypto.so.3"
+path = "/lib64/libcrypto.so.3"
+elf_sha256 = "695648ac8dc5e6a2b70e5e72399940de0f84bf24fddb7dd18949ba40bc575c72"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "ASN1_STRING_get0_data",
+    "BIO_ctrl",
+    "BIO_free",
+    "BIO_get_data",
+]
+caller_abi_contracts = [
+    "OpenSSL crypto/BIO FFI ABI contract (contracts/boundaries.toml: ffi/openssl); replaceable by SAW/Coq/Kani-attested AWS-LC",
+]
+
+[[linked_libraries]]
+soname = "liburing.so.2"
+path = "/lib64/liburing.so.2"
+elf_sha256 = "2feb1600dc9c10f063db2539fce36d45c0313ae58056364aa399f284d88a75c6"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "io_uring_queue_init_params",
+    "io_uring_queue_exit",
+    "io_uring_submit",
+    "io_uring_peek_batch_cqe",
+    "io_uring_wait_cqes",
+]
+caller_abi_contracts = [
+    "liburing SQ/CQ ring FFI ABI contract (contracts/boundaries.toml: ffi/liburing) backed by WS-2 async buffer ownership evidence and live io_uring kernel probe",
+]
+
+[[linked_libraries]]
+soname = "liblttng-ust.so.1"
+path = "/lib64/liblttng-ust.so.1"
+elf_sha256 = "03aa91776cafeb273029a726dfd4a50568e2033a3cb60fb6d995b37333f3d052"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "lttng_ust_probe_register",
+    "lttng_ust_probe_unregister",
+]
+caller_abi_contracts = [
+    "LTTng-UST tracepoint noninterference FFI contract (contracts/boundaries.toml: ffi/lttng-ust)",
+]
+
+[[linked_libraries]]
+soname = "libstdc++.so.6"
+path = "/lib64/libstdc++.so.6"
+elf_sha256 = "fc224ee3cc56b9b3e58453bfb9a0cac3a696e60fd33ba48b6a30eb22b76cc867"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "__cxa_allocate_exception",
+    "__cxa_begin_catch",
+    "__cxa_end_catch",
+    "__cxa_throw",
+    "__gxx_personality_v0",
+    "_ZSt17current_exceptionv",
+    "_ZSt17rethrow_exceptionNSt15__exception_ptr13exception_ptrE",
+]
+caller_abi_contracts = [
+    "Itanium C++ ABI exception_ptr reference-counting and unwinding invariants (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+    "System V AMD64 x86-64 register-preservation and 16-byte stack alignment across C++ runtime calls",
+]
+
+[[linked_libraries]]
+soname = "libm.so.6"
+path = "/lib64/libm.so.6"
+elf_sha256 = "16a03ce6d24c8a46742206d4a9c1d35bb6577ae2384f153dc6ef4a4b62b5357f"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "log10",
+    "lround",
+]
+caller_abi_contracts = [
+    "ISO C / IEEE-754 floating-point math calling convention on x86-64-v3 SSE2/AVX2",
+]
+
+[[linked_libraries]]
+soname = "libgcc_s.so.1"
+path = "/lib64/libgcc_s.so.1"
+elf_sha256 = "c71a62b5ef442ab8cf4470874dee6f2383d73a744f0006b6d287412f131c2e09"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_Unwind_Resume",
+]
+caller_abi_contracts = [
+    "Itanium C++ ABI zero-cost DWARF stack unwinding contract (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+]
+
+[[linked_libraries]]
+soname = "libc.so.6"
+path = "/lib64/libc.so.6"
+elf_sha256 = "a5c5ad9d59d3c69eda93aa8f82930ba06cc4e893a113e66c85ad6e96243d53c8"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "__cxa_atexit",
+    "__cxa_finalize",
+    "__libc_start_main",
+    "accept4",
+    "bind",
+    "clock_gettime",
+    "epoll_create1",
+    "epoll_ctl",
+    "eventfd",
+    "listen",
+    "memcpy",
+    "memmove",
+    "mmap",
+    "munmap",
+    "pthread_create",
+    "pthread_join",
+    "recvmsg",
+    "sendmsg",
+    "socket",
+    "syscall",
+    "timerfd_create",
+    "timerfd_settime",
+]
+caller_abi_contracts = [
+    "System V AMD64 x86-64 ELF startup/teardown (__libc_start_main, __cxa_atexit, __cxa_finalize) verified against live apps/httpd/httpd binary",
+    "Non-overlapping buffer preconditions for memcpy and page-aligned bounds for mmap/munmap",
+    "Linux kernel syscall ABI conformance pinned by contracts/kernel-abi.toml (WS-2)",
+]
