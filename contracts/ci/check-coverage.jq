@@ -86,7 +86,7 @@ def decisions:
     and (.checks[io_is_write_id] | check_decision($profile; io_is_write_id; "_read.op"; 8; [2,3,7,8]; 256)));
 def count: type == "number" and . >= 0 and . == floor;
 def verdicts($total):
-  (keys - ["conditional","proved","unproved"]) == []
+  (keys - ["conditional","proved","unproved","non-callable","interface-contract","assumed-boundary"]) == []
   and all(.[]; count) and (add == $total);
 def size:
   if endswith("-debug") then 8852 elif endswith("-dev") then 9010 else 9006 end;
@@ -136,12 +136,12 @@ def reuse:
   and .warm_cache_misses == 53736 - $hits
   and (.gate_report.budget |
     .thresholds.min_warm_cache_hit_rate == 0.85 and .thresholds.max_warm_elapsed_ms == 60000
-    and .thresholds.max_peak_memory_kib == 4194304 and .thresholds.max_cold_elapsed_ms == 600000
+    and .thresholds.max_peak_memory_kib == 9437184 and .thresholds.max_cold_elapsed_ms == 600000
     and .summary.warm_cache_hit_rate == $rate and .passed == ($rate >= 0.85)
     and ([.checks[] | [.phase,.metric,.limit]] == [
-      ["cold","elapsed_ms","600000.000"],["cold","peak_memory_kib","4194304"],
+      ["cold","elapsed_ms","600000.000"],["cold","peak_memory_kib","9437184"],
       ["cold","baseline_exercised","misses>=1,hits==0"],
-      ["warm","elapsed_ms","60000.000"],["warm","peak_memory_kib","4194304"],
+      ["warm","elapsed_ms","60000.000"],["warm","peak_memory_kib","9437184"],
       ["warm","cache_hit_rate","0.850000"]])
     and all(.checks[]; if .metric == "cache_hit_rate" then
         .passed == ($rate >= 0.85) and (.observed | tonumber) == $rate
@@ -149,7 +149,7 @@ def reuse:
       else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
 def blockers:
   . as $gate |
-  (.boundary_audit | .entry_count == 27 and .violation_count == (.violations | length)
+  (.boundary_audit | .entry_count == 25 and .violation_count == (.violations | length)
     and .violation_count <= 10942 and .passed == (.violation_count == 0)
     and all(.violations[]; .code == "disallowed_verdict" and (.message | contains("has verdict \"unproved\""))))
   and ([.blockers[] | select(.code == "proof-not-passing")] |

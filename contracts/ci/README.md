@@ -7,7 +7,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
 - **`.github/workflows/contracts-tests.yml`** (fast host lane): builds the
   native Rust `contracts` CLI from `contracts/verifier.rev` and enforces:
   - zero Python under `contracts/` and zero duplicated `toolchain.lock.json`
-  - `contracts doctor`, `contracts boundaries validate` (`27` canonical `#219` entries)
+  - `contracts doctor`, `contracts boundaries validate` (`25` canonical `#219` entries: `20` `unverified-tcb`, `5` `specification-premise`)
   - `contracts cpp verify-assets` (`28` `.antt` + `1` `.rt` + `7` harnesses, constructive audit clean)
   - `contracts cpp suite` (`7` core areas aligned) and `contracts cpp coverage` (`6` profiles, `5` known unlisted headers)
   - `contracts backlog --fail-on-pending` (`323` sidecars, `9,069` ready, `0` pending)

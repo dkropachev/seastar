@@ -1366,7 +1366,7 @@ note = "Memory-ordering safety does not guarantee spinlock acquisition or cross-
 [[entries]]
 id = "kernel/fiber-context-switching"
 category = "kernel-hardware-and-low-level-runtime"
-title = "External glibc ucontext/setjmp primitives and kernel stack guard pages"
+title = "External glibc ucontext/setjmp primitives, ASan fiber hooks, and kernel stack guard pages"
 boundary_kind = "external-trusted-component"
 boundary_class = "unverified-tcb"
 target_patterns = [
@@ -1378,9 +1378,11 @@ target_patterns = [
     "getcontext",
     "_setjmp",
     "longjmp",
+    "*__sanitizer_start_switch_fiber",
+    "*__sanitizer_finish_switch_fiber",
 ]
-rationale = "First-party Seastar fiber context-switch entrypoints compiled from src/core/thread.cc (jmp_buf_link::{initial_switch_in,switch_in,switch_out} and thread_context::{setup,switch_in,switch_out,yield}) are directly verified from ELF64 .text bytes via `contracts exec x86 --asm-abi context-switch` (AsmPreservationWitness, dkropachev/cpp-contracts#597) for callee-saved GPR preservation, 16-byte System V stack alignment at every call/tail-call boundary, and zero red-zone corruption. This boundary is narrowed strictly to external glibc ucontext/setjmp/longjmp machine internals and Linux kernel mprotect stack-guard enforcement."
-strongest_achievable_guarantee = "First-party fiber switch wrappers carry SHA-256-bound ELF64 AsmPreservationWitness receipts; overall fiber context switching remains conditional only on external glibc ucontext/setjmp/longjmp ABI conformance and OS stack-guard/non-overflow bounds."
+rationale = "First-party Seastar fiber context-switch entrypoints compiled from src/core/thread.cc (jmp_buf_link::{initial_switch_in,switch_in,switch_out} and thread_context::{setup,switch_in,switch_out,yield}) are directly verified from ELF64 .text bytes via `contracts exec x86 --asm-abi context-switch` (AsmPreservationWitness, dkropachev/cpp-contracts#597) for callee-saved GPR preservation, 16-byte System V stack alignment at every call/tail-call boundary, and zero red-zone corruption. This boundary is narrowed strictly to external glibc ucontext/setjmp/longjmp machine internals, external AddressSanitizer `__sanitizer_{start,finish}_switch_fiber` runtime hooks (declared in `src/core/thread.cc` under `SEASTAR_ASAN_ENABLED`), and Linux kernel mprotect stack-guard enforcement."
+strongest_achievable_guarantee = "First-party fiber switch wrappers carry SHA-256-bound ELF64 AsmPreservationWitness receipts; overall fiber context switching remains conditional only on external glibc ucontext/setjmp/longjmp ABI conformance, external ASan fiber-switch runtime hooks in debug builds, and OS stack-guard/non-overflow bounds."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
@@ -1388,6 +1390,7 @@ issues = [
 ]
 allowed_verdicts = [
     "conditional",
+    "assumed-boundary",
     "unsupported",
 ]
 forbidden_verdicts = ["proved"]
@@ -1410,8 +1413,8 @@ scope = "symbol-scoped"
 [[entries.required_assumptions]]
 id = "fiber_context_switch_abi_and_stack_contract"
 category = "os_kernel_syscall"
-description = "External glibc _setjmp/longjmp/getcontext/makecontext/setcontext/swapcontext routines preserve System V callee-saved registers, MXCSR/x87 control words, TLS/exception state, and stack alignment while OS mprotect guard pages bound fiber stacks."
-discharge_path = "First-party Seastar switch wrappers are discharged via `contracts exec x86 --asm-abi context-switch` (#597); replacing glibc ucontext/setjmp with a verified first-party assembly switch discharges the remaining register-save/restore boundary while OS guard pages remain kernel TCB."
+description = "External glibc _setjmp/longjmp/getcontext/makecontext/setcontext/swapcontext routines and ASan __sanitizer_{start,finish}_switch_fiber hooks preserve System V callee-saved registers, MXCSR/x87 control words, TLS/exception state, and stack alignment while OS mprotect guard pages bound fiber stacks."
+discharge_path = "First-party Seastar switch wrappers are discharged via `contracts exec x86 --asm-abi context-switch` (#597); replacing glibc ucontext/setjmp with a verified first-party assembly switch discharges the remaining register-save/restore boundary while ASan debug hooks and OS guard pages remain runtime/kernel TCB."
 
 [entries.progress_policy]
 discharged_by_safety = false
