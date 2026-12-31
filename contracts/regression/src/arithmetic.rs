@@ -62,3 +62,14 @@ fn lower(c: &mut Cut, src: &str, n: &Node, env: &Env) -> E {
     }
     value
 }
+
+pub fn reserve(c: &mut Cut, s: &str, body: &Node) {
+    let n = child(body, "CXXMemberCallExpr");
+    let [callee, arg] = children(n) else { panic!() };
+    assert_eq!(spelling(s, callee), "_free_objects.reserve");
+    c.mark(s, n);
+    let count = c.input("objects", 1, U64, 1);
+    let capacity = lower(c, s, arg, &Env::from([("objects", count.clone())]));
+    c.terms.insert("reserved".into(), capacity.clone());
+    c.checks.push(E::cmp(Ge, capacity, count));
+}

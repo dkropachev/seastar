@@ -16,6 +16,14 @@ type Case = (
     fn(&mut Cut, &str, &Node),
 );
 const CASES: &[Case] = &[
+    (
+        "4007",
+        "include/seastar/core/slab.hh",
+        "slab_page_desc::slab_page_desc",
+        "void (void *, size_t, size_t, uint8_t, uint32_t)",
+        "Reserve enough slots to return every page object",
+        arithmetic::reserve,
+    ),
 ];
 fn main() {
     let args: Vec<_> = std::env::args().collect();
