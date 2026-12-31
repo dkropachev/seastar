@@ -5,9 +5,11 @@ reported separately from a symbolic refutation, build failure, timeout or crash.
 """
 import argparse
 import concurrent.futures
+import hashlib
 import json
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import tempfile
 
@@ -61,10 +63,44 @@ def run(build, commands, name):
                 "diagnostic": "" if state != "runtime-error" else (p.stdout + p.stderr)[-650:]}
 
 
+def check_fairness(contracts):
+    """Remove the matching-leave service and require an actual waiting cycle."""
+    model = Path(__file__).with_name("progress.json")
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "progress.json"
+        path.write_bytes(model.read_bytes())
+
+        def check():
+            p = subprocess.run([contracts, "protocol", path.name], cwd=directory,
+                               text=True, capture_output=True, timeout=30)
+            if p.returncode not in (0, 1):
+                raise RuntimeError(p.stderr)
+            return json.loads(p.stdout)
+
+        baseline = check()
+        if not baseline["passed"] or baseline["claims"]["registration"]["assumptions"] != ["matching-leave"]:
+            return {"status": "invalid-baseline"}
+        spec = json.loads(path.read_text())
+        spec["services"] = [s for s in spec["services"] if s["name"] != "matching-leave"]
+        for claim in spec["claims"]:
+            if claim["kind"] == "response" and claim["name"] == "registration":
+                claim["services"].remove("matching-leave")
+        path.write_text(json.dumps(spec))
+        observation = check()
+        response = observation["claims"]["registration"]
+        violated = response["outcome"] == "violated" and any(response.get("traces", []))
+        return {"status": "model-counterexample" if violated else "inconclusive",
+                "baseline_sha256": baseline["model_sha256"], "report": observation}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
+    parser.add_argument("--contracts", default="contracts", help="Path to the verifier binary")
     args = parser.parse_args()
+    executable = shutil.which(args.contracts)
+    if not executable:
+        parser.error("The fairness control requires the contracts verifier")
     build = args.build.resolve()
     lines = subprocess.check_output(["ninja", "-t", "commands", "gate_test"],
                                     cwd=build, text=True).splitlines()
@@ -79,8 +115,11 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
             futures = {k: pool.submit(run, build, commands, k) for k in CHANGES}
             results.update({k: v.result() for k, v in futures.items()})
+    results["remove-fairness"] = check_fairness(str(Path(executable).resolve()))
+    results["header_sha256"] = hashlib.sha256(HEADER.read_bytes()).hexdigest()
     print(json.dumps(results, indent=2))
-    return int(any(results.get(k, {}).get("status") != "assertion" for k in CHANGES))
+    return int(results["remove-fairness"]["status"] != "model-counterexample"
+               or any(results.get(k, {}).get("status") != "assertion" for k in CHANGES))
 
 
 if __name__ == "__main__":

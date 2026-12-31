@@ -379,7 +379,8 @@
         "tests/unit/gate_test.cc",
         "contracts/pilots/gate/expectations.md",
         "contracts/pilots/gate/owner-shapes.json",
-        "contracts/pilots/gate/mutations.py"
+        "contracts/pilots/gate/mutations.py",
+        "contracts/pilots/gate/progress.json"
       ],
       "assumptions": [
         "count >= 0"

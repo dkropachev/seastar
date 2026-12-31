@@ -22,3 +22,5 @@ contracts --root "$PWD" expectations validate
 ```
 
 The mutation runner overlays a changed copy of the current header during compilation of the gate unit tests. It leaves the checkout and normal build products intact. Its observations are runtime checks. The expectation gate must still require symbolic counterexamples and a separate liveness argument.
+
+The runner also checks the finite drain model before and after removing the matching-release service. The second run must produce a trace violating the response. This result applies only to the model. Use `--contracts /path/to/contracts` when the verifier is outside PATH.
