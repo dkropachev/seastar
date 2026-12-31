@@ -25,6 +25,14 @@ const CASES: &[Case] = &[
         effects::stop,
     ),
     (
+        "3910",
+        "include/seastar/core/sstring.hh",
+        "basic_sstring::resize_and_overwrite",
+        "void (size_t, Operation)",
+        "Growth preserves the old prefix before the callback",
+        effects::growth,
+    ),
+    (
         "4004",
         "include/seastar/core/deleter.hh",
         "deleter::append",

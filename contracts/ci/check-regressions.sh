@@ -43,7 +43,7 @@ compare() {
 
 for profile in c++{23,26}-{debug,dev,release}; do
     running=0
-    for id in 4072 4007 4006 4005 4004 4003 4002 3918 3916 3914 3913 3912; do
+    for id in 4072 4007 4006 4005 4004 4003 4002 3918 3916 3914 3913 3912 3910; do
         compare "$profile" "$id" &
         ((++running))
         if ((running >= 3)); then

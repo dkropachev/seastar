@@ -71,6 +71,64 @@ pub fn suspend(c: &mut Cut, s: &str, body: &Node) {
     ]);
 }
 
+pub fn growth(c: &mut Cut, s: &str, body: &Node) {
+    let guard = child(body, "IfStmt");
+    let [test, yes] = children(guard) else {
+        panic!()
+    };
+    assert_eq!(test["opcode"], ">");
+    assert_eq!(spelling(s, test), "n > size()");
+    let size = c.input("size", 1, u32::MAX as i128, 3);
+    let n = c.input("n", 1, u32::MAX as i128, 8);
+    c.premises.push(E::cmp(Gt, n, size.clone()));
+    let mut initialized = None;
+    let (assignment, steps) = children(yes).split_last().unwrap();
+    for step in steps {
+        c.mark(s, step);
+        match step["kind"].as_str().unwrap() {
+            "DeclStmt" => {
+                let decl = child(step, "VarDecl");
+                assert_eq!(decl["name"], "ret");
+                assert_eq!(
+                    spelling(s, decl),
+                    "basic_sstring ret(initialized_later(), n)"
+                );
+                initialized = Some(lit(0));
+            }
+            "CallExpr" => {
+                let [callee, first, last, dst] = children(step) else {
+                    panic!()
+                };
+                assert_eq!(callee["name"], "copy");
+                assert_eq!(
+                    [callee, first, last, dst].map(|x| spelling(s, x)),
+                    ["std::copy", "begin()", "end()", "ret.begin()"]
+                );
+                // std::copy writes exactly end() - begin() original characters.
+                *initialized.as_mut().unwrap() = size.clone();
+            }
+            _ => panic!("unsupported growth operation"),
+        }
+    }
+    assert_eq!(assignment["opcode"], "=");
+    let [target, rhs] = children(assignment) else {
+        panic!()
+    };
+    assert_eq!(spelling(s, target), "*this");
+    c.mark(s, assignment);
+    let prefix = match rhs["kind"].as_str().unwrap() {
+        "CXXUnresolvedConstructExpr"
+            if spelling(s, rhs) == "basic_sstring(initialized_later(), n)" =>
+        {
+            lit(0)
+        }
+        "CallExpr" if spelling(s, rhs) == "std::move(ret)" => initialized.unwrap(),
+        _ => panic!("unknown string transfer"),
+    };
+    c.terms.insert("preserved_prefix".into(), prefix.clone());
+    c.checks.push(E::cmp(Eq, prefix, size));
+}
+
 // A throwing allocation unwinds already constructed owning temporaries.
 // C++17 sequences new-expression allocation before its initializer.
 // Function arguments are instead constructed before entering a callee.
