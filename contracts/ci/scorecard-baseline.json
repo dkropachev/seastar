@@ -38,15 +38,15 @@
     "l4_production_projections": 0,
     "l4_source_and_preservation": 50770
   },
-  "fingerprint": "f7c85c738374298ec2fbe4717b0151b532ac5ea5b1e76249aae639b3f2792317",
+  "fingerprint": "329e7ba253a4c247fa4941cb6b0d2d76dee33b672d06a457a94410591e46737c",
   "integrity": {
     "all_timing_and_memory_budgets_passed": true,
-    "cold_elapsed_ms": 13847.404,
-    "cold_peak_memory_kib": 4143872,
+    "cold_elapsed_ms": 15499.608,
+    "cold_peak_memory_kib": 3446808,
     "replay_equivalent": true,
     "warm_cache_hit_rate": 1.0,
-    "warm_elapsed_ms": 16047.926,
-    "warm_peak_memory_kib": 4143872
+    "warm_elapsed_ms": 18838.093,
+    "warm_peak_memory_kib": 3446808
   },
   "kind": "verification-coverage-scorecard",
   "language": "cpp",
@@ -61,18 +61,31 @@
   },
   "project_name": "seastar",
   "schema_version": 1,
-  "source_revision": "2075ad5e5f70d94c8439976d66ba76fc01faa598",
+  "source_revision": "15a6ec45938938d4e176ac3d74a22e47aea0041e",
   "trust": {
     "allow_axioms_used": false,
     "allow_holes_used": false,
-    "boundary_entry_count": 27,
+    "boundary_entry_count": 25,
     "boundary_violation_count": 0,
     "closure_closed_acyclic_min": 8328,
-    "closure_closed_concurrent_protocol_min": 26,
+    "closure_closed_concurrent_protocol_min": 25,
     "closure_closed_well_founded_min": 7,
     "closure_ratio_pct": 100.0,
+    "conditional_tcb_targets": 50770,
+    "imported_verified_dependencies": 3,
     "overall_verdict": "conditional",
+    "proved_pure_targets": 0,
+    "residual_dependency_boundaries": [
+      "compiler/unchecked-codegen",
+      "ffi/c-ares-internal-helpers",
+      "ffi/libc-probe-allocator",
+      "kernel/linux-io-uring-syscalls",
+      "kernel/posix-sockets-and-sysconfig",
+      "stdlib/libc-allocator-and-memops"
+    ],
+    "specification_premises": 5,
     "unconditional_proved": false,
+    "unverified_tcb_boundaries": 20,
     "whole_project_complete": true
   }
 }

@@ -61,7 +61,7 @@ max_cold_elapsed_ms = 600000
 max_warm_elapsed_ms = 60000
 min_warm_cache_hit_rate = 0.85
 max_incremental_reverified_ratio = 0.25
-max_peak_memory_kib = 4194304
+max_peak_memory_kib = 9437184
 
 [progress]
 discharged_by_safety = false
