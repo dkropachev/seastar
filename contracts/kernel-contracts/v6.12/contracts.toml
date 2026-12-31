@@ -1,0 +1,23 @@
+schema_version = 1
+
+[project]
+name = "linux-io-uring-v6.12"
+language = "cpp"
+source_roots = ["io_uring"]
+exclude_prefixes = []
+
+[toolchain]
+image = "ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e"
+lock_file = "contracts/toolchain.lock"
+antt_kernel = "both"
+allow_axioms = false
+allow_holes = false
+
+[boundaries]
+registry = "contracts/boundaries.toml"
+require_canonical = false
+
+[profiles.gnu11-kbuild]
+std = "gnu11"
+mode = "release"
+target_triple = "x86_64-unknown-linux-gnu"
