@@ -1,0 +1,135 @@
+schema_version = 1
+kind = "boundary-registry"
+repository = "axboe/liburing"
+
+[scope]
+declared_profiles = ["gnu11-release"]
+policy_statement = "Unmodified upstream liburing-2.13 (commit e07a859d4b39583c0fe0290730a9d75bccc24b5e) verified out-of-tree; residual compiler lowering, Linux io_uring/mmap/madvise syscalls, and libc heap helpers are explicitly cataloged."
+
+[[categories]]
+id = "compiler_and_toolchain"
+title = "Compiler & Toolchain"
+description = "Optimizing GNU11 compiler lowering outside source-level verification."
+
+[[categories]]
+id = "ffi"
+title = "C Runtime Allocator"
+description = "C runtime malloc/free used by io_uring probe allocation."
+
+[[categories]]
+id = "syscall_and_kernel"
+title = "Linux Kernel Syscall ABI"
+description = "Linux io_uring_setup, io_uring_enter, io_uring_register, mmap, munmap, madvise syscalls."
+
+[[entries]]
+id = "compiler/unchecked-codegen"
+category = "compiler_and_toolchain"
+title = "Optimizing Clang 22.1.8 GNU11 codegen boundary for liburing"
+boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
+target_patterns = ["io_uring_*"]
+rationale = "LLVM/Clang optimizing GNU11 lowering for liburing is outside the verified source proof kernel."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "src/include/liburing.h"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/queue.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/register.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/setup.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "clang_preserves_liburing_gnu11_semantics"
+category = "compiler_translation"
+description = "Pinned Clang 22.1.8 preserves GNU11 atomic release/acquire ordering and scalar semantics for liburing"
+discharge_path = "M2 LLVM IR / ELF64 preservation check"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Ring safety never implies kernel completion delivery."
+
+[[entries]]
+id = "ffi/libc-probe-allocator"
+category = "ffi"
+title = "C runtime malloc/free used by io_uring_get_probe_ring and io_uring_free_probe"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = [
+    "io_uring_get_probe_ring",
+    "io_uring_free_probe",
+]
+rationale = "Probe structure allocation and deallocation invoke libc malloc/memset/free."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "src/setup.c"
+scope = "symbol-scoped"
+
+[[entries.required_assumptions]]
+id = "glibc_probe_heap_contract"
+category = "external_ffi_abi"
+description = "Pinned glibc malloc/memset/free obey C11 allocation invariants"
+discharge_path = "Pin audited glibc runtime ABI"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = false
+note = "Allocator safety does not bound probe allocation latency."
+
+[[entries]]
+id = "kernel/linux-io-uring-syscalls"
+category = "syscall_and_kernel"
+title = "Linux kernel io_uring_setup/io_uring_enter/io_uring_register/mmap/madvise syscalls"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = [
+    "io_uring_queue_init_params",
+    "io_uring_queue_exit",
+    "io_uring_ring_dontfork",
+    "io_uring_get_probe_ring",
+    "io_uring_peek_batch_cqe",
+    "io_uring_wait_cqes",
+    "io_uring_submit",
+    "io_uring_register_iowq_aff",
+]
+rationale = "liburing delegates ring creation, SQE submission, CQE waiting, registration, and memory mapping to Linux kernel syscalls."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "src/queue.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/register.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/setup.c"
+scope = "symbol-scoped"
+
+[[entries.required_assumptions]]
+id = "linux_kernel_io_uring_abi_contract"
+category = "os_kernel_syscall"
+description = "Host Linux kernel honors io_uring ring memory-ordering, completion delivery, and negative errno ABI"
+discharge_path = "Verified via Linux io_uring kernel slice + live host kernel conformance receipt"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Syscall wrapper safety never discharges kernel or block/net device completion progress."

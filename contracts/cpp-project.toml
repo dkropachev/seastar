@@ -928,3 +928,18 @@ generator_input = "src/proto/metrics2.proto"
 generated_path = "gen/src/proto/metrics2.pb.cc"
 sidecar_path = "contracts/generated/metrics2.pb.cc.contracts.hpp"
 
+[[verified_dependencies]]
+name = "liburing"
+bundle_path = "contracts/deps/liburing/bundle"
+bundle_sha256 = "df94c1ee5ac6a2186ea29b04836423af9ed91953d84de806229c2acdfdd56d08"
+
+[[verified_dependencies]]
+name = "lz4"
+bundle_path = "contracts/deps/lz4/bundle"
+bundle_sha256 = "e9be358cfdde49a05bc5df3c9b99f92027544671c838642e977d0618bd1d421e"
+
+[[verified_dependencies]]
+name = "c-ares"
+bundle_path = "contracts/deps/c-ares/bundle"
+bundle_sha256 = "88329edd5ac195b4262234460f1c25eb2f684797145899010b64e4ac297bdf3b"
+

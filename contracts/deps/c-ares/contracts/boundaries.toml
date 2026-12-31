@@ -1,0 +1,256 @@
+schema_version = 1
+kind = "boundary-registry"
+repository = "c-ares/c-ares"
+
+[scope]
+declared_profiles = ["c11-release"]
+policy_statement = "Unmodified upstream c-ares v1.34.8 (commit c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab) verified out-of-tree across all 24 Seastar-consumed public API entrypoints; residual compiler lowering, internal c-ares wire-parser/state-machine helpers, and OS/libc socket/threading/allocator primitives are explicitly cataloged."
+
+[[categories]]
+id = "compiler_and_toolchain"
+title = "Compiler & Toolchain"
+description = "Optimizing C11 compiler lowering outside source-level verification."
+
+[[categories]]
+id = "ffi"
+title = "Deeper Library Internals and C Runtime"
+description = "Unverified deeper c-ares internal modules and glibc/POSIX primitives."
+
+[[categories]]
+id = "syscall_and_kernel"
+title = "OS Networking and Configuration Syscalls"
+description = "OS socket, clock, and /etc/resolv.conf / /etc/hosts I/O."
+
+[[entries]]
+id = "compiler/unchecked-codegen"
+category = "compiler_and_toolchain"
+title = "Optimizing Clang 22.1.8 C11 codegen boundary for c-ares"
+boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
+target_patterns = ["ares_*"]
+rationale = "LLVM/Clang optimizing C11 lowering for c-ares is outside the verified source proof kernel."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "src/lib/ares_cancel.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_data.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_destroy.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_freeaddrinfo.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_getaddrinfo.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_gethostbyaddr.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_init.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_library_init.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_process.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_query.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/ares_set_socket_functions.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/legacy/ares_getsock.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/legacy/ares_parse_srv_reply.c"
+scope = "whole-file"
+
+[[entries.sources]]
+path = "src/lib/record/ares_dns_record.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "clang_preserves_cares_c11_semantics"
+category = "compiler_translation"
+description = "Pinned Clang 22.1.8 preserves C11 scalar, pointer, and locking call semantics for c-ares"
+discharge_path = "M2 LLVM IR / ELF64 preservation check"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "DNS resolver wrapper safety never discharges upstream DNS server responsiveness."
+
+[[entries]]
+id = "ffi/c-ares-internal-helpers"
+category = "ffi"
+title = "Unverified deeper c-ares internal wire-parser, DSA, event, and resolver state-machine helpers"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = [
+    "ares_init_options",
+    "ares_destroy",
+    "ares_cancel",
+    "ares_getsock",
+    "ares_process",
+    "ares_process_fd",
+    "ares_process_fds",
+    "ares_getaddrinfo",
+    "ares_freeaddrinfo",
+    "ares_gethostbyaddr",
+    "ares_query",
+    "ares_query_dnsrec",
+    "ares_parse_srv_reply",
+    "ares_free_data",
+    "ares_dns_record_rr_cnt",
+    "ares_dns_record_rr_get",
+    "ares_dns_rr_get_u16",
+    "ares_dns_rr_get_str",
+]
+rationale = "The 24 Seastar-consumed public c-ares entrypoints delegate packet wire parsing, connection management, query queues, and hash/array/list operations to internal c-ares modules outside this 14-file API slice."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "src/lib/ares_cancel.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_data.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_destroy.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_freeaddrinfo.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_getaddrinfo.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_gethostbyaddr.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_init.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_library_init.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_process.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_query.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_set_socket_functions.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/legacy/ares_getsock.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/legacy/ares_parse_srv_reply.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/record/ares_dns_record.c"
+scope = "symbol-scoped"
+
+[[entries.required_assumptions]]
+id = "cares_internal_modules_memory_safety"
+category = "external_ffi_abi"
+description = "Pinned c-ares v1.34.8 internal parser, DSA, and resolver state-machine modules preserve buffer bounds and callback ownership invariants"
+discharge_path = "Extend out-of-tree c-ares overlay to remaining internal modules in src/lib/"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "API entrypoint safety does not guarantee DNS query resolution progress."
+
+[[entries]]
+id = "kernel/posix-sockets-and-sysconfig"
+category = "syscall_and_kernel"
+title = "POSIX sockets, locks, heap allocation, and host DNS configuration I/O"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = [
+    "ares_init_options",
+    "ares_destroy",
+    "ares_process",
+    "ares_process_fd",
+    "ares_process_fds",
+    "ares_getaddrinfo",
+    "ares_gethostbyaddr",
+    "ares_query",
+    "ares_query_dnsrec",
+]
+rationale = "c-ares interacts with POSIX mutexes, heap allocation, and OS resolver configuration (/etc/resolv.conf, /etc/hosts) as well as caller-registered socket callbacks."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "src/lib/ares_destroy.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_getaddrinfo.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_gethostbyaddr.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_init.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_process.c"
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/lib/ares_query.c"
+scope = "symbol-scoped"
+
+[[entries.required_assumptions]]
+id = "posix_runtime_and_callback_contract"
+category = "os_kernel_syscall"
+description = "POSIX threading/allocator primitives and Seastar-registered socket callbacks honor c-ares ABI preconditions"
+discharge_path = "Pin audited glibc runtime ABI and verified Seastar socket callbacks"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = true
+note = "Socket/resolver safety never implies network packet arrival."

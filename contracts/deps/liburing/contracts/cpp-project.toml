@@ -1,0 +1,9 @@
+schema_version = 1
+
+[boundaries]
+compiler_boundary_id = "compiler/unchecked-codegen"
+codegen_representation = "clang-gnu11-explicit-boundary"
+require_canonical_registry = false
+
+[coverage]
+declared_profiles = ["gnu11-release"]

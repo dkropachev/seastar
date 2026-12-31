@@ -695,7 +695,7 @@ note = "Protocol/buffer safety never implies eventual remote response or complet
 [[entries]]
 id = "ffi/c-ares"
 category = "third-party-ffi-and-libraries"
-title = "c-ares asynchronous DNS resolver FFI internals"
+title = "c-ares internal wire-parser/state-machine modules and POSIX socket/resolver runtime beneath verified 24-symbol API bundle"
 boundary_kind = "external-trusted-component"
 boundary_class = "unverified-tcb"
 target_patterns = [
@@ -703,12 +703,14 @@ target_patterns = [
     "seastar::net::ares_initializer::*",
     "ares_*",
 ]
-rationale = "Seastar delegates DNS packet encoding, parsing, and resolver state management to external c-ares dynamic library internals via C callbacks; substituting or corrupting c-ares violates DNS safety/correctness even when Seastar wrappers satisfy source contracts."
-strongest_achievable_guarantee = "First-party Seastar DNS wrapper safety is conditional on an explicit c-ares FFI/ABI, callback invocation, and memory-ownership contract."
+rationale = "All 24 Seastar-consumed public c-ares C API entrypoints are verified from unmodified upstream c-ares v1.34.8 (commit c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab) via out-of-tree overlay `contracts/deps/c-ares/` and sealed compositional bundle `contracts/deps/c-ares/bundle` (bundle SHA-256 `88329edd5ac195b4262234460f1c25eb2f684797145899010b64e4ac297bdf3b`, pinned `libcares.a` ELF SHA-256 `c7bc3657db6b152244162a1cd870862d32b3396167eccc884c5b444d4d816ac6`). This boundary is narrowed strictly to c-ares's unverified deeper internal wire-parser, connection, event, and DSA helper modules (`ffi/c-ares-internal-helpers`), optimizing Clang C11 codegen, and POSIX socket/sysconfig runtime primitives propagated by the bundle."
+strongest_achievable_guarantee = "All 24 Seastar-consumed c-ares API entrypoints carry dual-kernel AnTT source-linked compositional ABI proofs pinned to `libcares.a`; DNS safety remains conditional on c-ares's remaining internal parser/state-machine modules, C11 codegen, and POSIX/callback contracts."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#211",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#596",
+    "dkropachev/cpp-contracts#602",
 ]
 allowed_verdicts = [
     "conditional",
@@ -729,8 +731,8 @@ scope = "whole-file"
 [[entries.required_assumptions]]
 id = "c_ares_ffi_abi_and_callback_contract"
 category = "external_ffi_abi"
-description = "Pinned c-ares library obeys its documented C ABI, invokes Seastar socket/completion callbacks with valid pointers on the owning shard, and does not corrupt caller memory."
-discharge_path = "Replace with a verified first-party DNS implementation or independently verify the pinned c-ares library binary."
+description = "Pinned c-ares v1.34.8 (`contracts/deps/c-ares/bundle`, `libcares.a` ELF SHA-256 `c7bc3657db6b152244162a1cd870862d32b3396167eccc884c5b444d4d816ac6`) internal wire-parser/state-machine helpers outside the verified 24-symbol API slice obey memory-ownership and shard callback contracts."
+discharge_path = "All 24 public entrypoints are discharged by `contracts/deps/c-ares/bundle` (#596, #602); extend the out-of-tree overlay to remaining internal `src/lib/` modules to shrink residual TCB further."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -923,7 +925,7 @@ note = "Topology discovery safety assumptions do not imply startup completion un
 [[entries]]
 id = "ffi/liblz4"
 category = "third-party-ffi-and-libraries"
-title = "liblz4 RPC compression library internals"
+title = "liblz4 internal block-codec loops and libc heap primitives beneath verified 11-symbol API bundle"
 boundary_kind = "external-trusted-component"
 boundary_class = "unverified-tcb"
 target_patterns = [
@@ -931,11 +933,13 @@ target_patterns = [
     "seastar::rpc::lz4_fragmented_compressor::*",
     "LZ4_*",
 ]
-rationale = "RPC payload compression and decompression invoke external liblz4 C functions operating on raw byte buffers; library bugs can cause out-of-bounds access or corrupted RPC frames despite verified Seastar wrapper bounds."
-strongest_achievable_guarantee = "First-party compressor buffer sizing and framing invariants are conditional on explicit liblz4 FFI buffer-bound and return-code contracts."
+rationale = "All 11 Seastar-consumed public LZ4 C API functions in `lib/lz4.c` are verified from unmodified upstream lz4 v1.10.0 (commit ebb370ca83af193212df4dcbadcc5d87bc0de2f0) via out-of-tree overlay `contracts/deps/lz4/` and sealed compositional bundle `contracts/deps/lz4/bundle` (bundle SHA-256 `e9be358cfdde49a05bc5df3c9b99f92027544671c838642e977d0618bd1d421e`, pinned `liblz4.a` ELF SHA-256 `16e81c91d5e4cfa21c5f5e06014b089c8a62024a8f8037579a3f4e8367e34268`). This boundary is narrowed strictly to LZ4's internal static block-compression/decompression helper loops (`LZ4_compress_fast`, `LZ4_decompress_generic`, `LZ4_renormDictT`), optimizing Clang C11 codegen, and glibc `malloc`/`calloc`/`free`/`memset` primitives propagated by the bundle."
+strongest_achievable_guarantee = "All 11 Seastar-consumed liblz4 API entrypoints carry dual-kernel AnTT source-linked compositional ABI proofs pinned to `liblz4.a`; RPC compression safety remains conditional only on LZ4's internal static codec loops, C11 codegen, and glibc heap primitives."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#596",
+    "dkropachev/cpp-contracts#602",
 ]
 allowed_verdicts = [
     "conditional",
@@ -966,8 +970,8 @@ scope = "whole-file"
 [[entries.required_assumptions]]
 id = "liblz4_buffer_bounds_ffi_contract"
 category = "external_ffi_abi"
-description = "Pinned liblz4 reads only within supplied source lengths, writes strictly within supplied destination capacities, and reports decompression failures via documented negative return codes."
-discharge_path = "Verify a self-contained LZ4 codec implementation or independently verify the pinned liblz4 binary."
+description = "Pinned lz4 v1.10.0 (`contracts/deps/lz4/bundle`, `liblz4.a` ELF SHA-256 `16e81c91d5e4cfa21c5f5e06014b089c8a62024a8f8037579a3f4e8367e34268`) internal static block-codec helpers and glibc allocator primitives stay strictly within supplied source/destination bounds."
+discharge_path = "All 11 public entrypoints are discharged by `contracts/deps/lz4/bundle` (#596, #602); verify internal static `LZ4_compress_fast`/`LZ4_decompress_generic` loops to narrow further."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -1034,7 +1038,7 @@ note = "Serialization wrapper safety does not guarantee bounded serialization la
 [[entries]]
 id = "ffi/liburing"
 category = "third-party-ffi-and-libraries"
-title = "liburing submission and completion ring library internals"
+title = "liburing internal static helpers, probe allocator, and Linux io_uring syscalls beneath verified 25-symbol API bundle"
 boundary_kind = "external-trusted-component"
 boundary_class = "unverified-tcb"
 target_patterns = [
@@ -1042,11 +1046,13 @@ target_patterns = [
     "seastar::reactor_backend_uring::*",
     "io_uring_*",
 ]
-rationale = "Seastar's io_uring reactor backend calls external liburing helpers manipulating kernel-shared SQ/CQ memory rings and issuing io_uring syscalls."
-strongest_achievable_guarantee = "First-party reactor_backend_uring logic is conditional on explicit liburing FFI/ABI, ring-memory-ordering, and kernel io_uring completion contracts."
+rationale = "All 25 Seastar-consumed liburing C API functions and inline SQE/CQ helpers are verified from unmodified upstream axboe/liburing liburing-2.13 (commit e07a859d4b39583c0fe0290730a9d75bccc24b5e) via out-of-tree overlay `contracts/deps/liburing/` and sealed compositional bundle `contracts/deps/liburing/bundle` (bundle SHA-256 `df94c1ee5ac6a2186ea29b04836423af9ed91953d84de806229c2acdfdd56d08`, pinned `liburing.a` ELF SHA-256 `f069ee089b1a453506c9646a8cb74783898018a4d942ecafff64a5f78835facb`). This boundary is narrowed strictly to liburing's internal static ring helpers (`io_uring_queue_init_try_nosqarr`, `__io_uring_submit_and_wait`, `_io_uring_get_sqe`, `do_register`, `io_uring_prep_rw`), optimizing Clang GNU11 codegen, glibc probe `malloc`/`free`, and Linux kernel `io_uring` syscalls propagated by the bundle."
+strongest_achievable_guarantee = "All 25 Seastar-consumed liburing API entrypoints carry dual-kernel AnTT source-linked compositional ABI proofs pinned to `liburing.a`; reactor_backend_uring safety remains conditional only on liburing's internal static helpers, GNU11 codegen, probe allocator, and host Linux io_uring syscall contracts."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#596",
+    "dkropachev/cpp-contracts#602",
 ]
 allowed_verdicts = [
     "conditional",
@@ -1077,8 +1083,8 @@ scope = "symbol-scoped"
 [[entries.required_assumptions]]
 id = "liburing_ring_ffi_abi_contract"
 category = "external_ffi_abi"
-description = "Pinned liburing preserves SQE/CQE ring synchronization barriers, user_data round-tripping, and documented error semantics with the host Linux kernel."
-discharge_path = "Verify a self-contained io_uring ring adapter against a formal Linux io_uring syscall contract."
+description = "Pinned liburing-2.13 (`contracts/deps/liburing/bundle`, `liburing.a` ELF SHA-256 `f069ee089b1a453506c9646a8cb74783898018a4d942ecafff64a5f78835facb`) internal static ring helpers and host Linux kernel preserve SQE/CQE memory ordering, user_data round-tripping, and documented error semantics."
+discharge_path = "All 25 public/inline API entrypoints are discharged by `contracts/deps/liburing/bundle` (#596, #602); combine with Linux io_uring kernel slice receipt for kernel-side discharge."
 
 [entries.progress_policy]
 discharged_by_safety = false
