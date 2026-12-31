@@ -51,6 +51,7 @@ struct record_435b30949bac98c61eed;
 //@ ensures eth_frame_header_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1683f761b10f6aa3f3a0(type_6d6a739a55cb371b& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::ethernet_address::ethernet_address() noexcept
@@ -61,6 +62,7 @@ type_929260ad9b9ea9fe contract_1683f761b10f6aa3f3a0(type_6d6a739a55cb371b& self,
 //@ ensures eth_mac_octets_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_188fdb8afae48d1c1912(type_260ac51ad97b7a4f& self) noexcept;
 
 //@ target seastar::net::ethernet_address::ethernet_address(const unsigned char *) noexcept
@@ -71,6 +73,7 @@ void contract_188fdb8afae48d1c1912(type_260ac51ad97b7a4f& self) noexcept;
 //@ ensures eth_mac_octets_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == eaddr
 void contract_33410e8c7f2ad71090eb(type_260ac51ad97b7a4f& self, type_4c644f441a548e30 eaddr) noexcept;
 
 //@ target seastar::net::ethernet::arp_hardware_type()
@@ -91,6 +94,7 @@ type_44c2cb405a38bf24 contract_43bb56a4a6c2de250fe2();
 //@ ensures eth_mac_octets_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d80c9bf910f14473 contract_4b84d3985e9b95b1ead0();
 
 //@ target seastar::net::ethernet_address::produce(char *&) const noexcept
@@ -102,6 +106,7 @@ type_d80c9bf910f14473 contract_4b84d3985e9b95b1ead0();
 //@ ensures eth_mac_octets_consistent(self, p)
 //@ throws false
 //@ modifies p
+//@ ensures &self == &old(self)
 void contract_5a0f984a923fda01dcc1(const type_260ac51ad97b7a4f& self, type_667b016281d359fe p) noexcept;
 
 //@ target seastar::net::ethernet_address::write(char *) const noexcept
@@ -113,6 +118,7 @@ void contract_5a0f984a923fda01dcc1(const type_260ac51ad97b7a4f& self, type_667b0
 //@ ensures eth_mac_octets_consistent(self, p)
 //@ throws false
 //@ modifies p
+//@ ensures self == old(self)
 void contract_62fd64d64b3ad523c9b5(const type_260ac51ad97b7a4f& self, type_95b6dac1fe486b61 p) noexcept;
 
 //@ target seastar::net::ethernet_address::adjust_endianness(type-parameter-0-0) noexcept
@@ -124,6 +130,7 @@ void contract_62fd64d64b3ad523c9b5(const type_260ac51ad97b7a4f& self, type_95b6d
 //@ ensures eth_mac_octets_consistent(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_66f58a94262cc5b56da9(type_260ac51ad97b7a4f& self, type_61af756b2b85ecf5 arg0) noexcept;
 
 //@ target seastar::net::ethernet_address::size() noexcept
@@ -145,6 +152,7 @@ type_1ccd4ff48d738a8a contract_689e35862cb6fa054d4c() noexcept;
 //@ ensures eth_mac_octets_consistent(p, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_34361a0304b4535c contract_c5cc010bcdbd5c3d2124(type_387c7058f6e8c669 p) noexcept;
 
 //@ target seastar::net::ethernet_address::consume(const char *&) noexcept
@@ -156,6 +164,7 @@ type_34361a0304b4535c contract_c5cc010bcdbd5c3d2124(type_387c7058f6e8c669 p) noe
 //@ ensures eth_mac_octets_consistent(p, result)
 //@ throws false
 //@ modifies p
+//@ ensures &result != nullptr
 type_34361a0304b4535c contract_c8622206d1a8380355c5(type_5f107698b4f108a9 p) noexcept;
 
 //@ target seastar::net::ethernet_address::ethernet_address(std::initializer_list<unsigned char>) noexcept
@@ -167,5 +176,6 @@ type_34361a0304b4535c contract_c8622206d1a8380355c5(type_5f107698b4f108a9 p) noe
 //@ ensures eth_mac_octets_consistent(self, eaddr)
 //@ throws false
 //@ modifies self.mac
+//@ ensures self == eaddr
 void contract_c9fe33100c5210169604(type_260ac51ad97b7a4f& self, type_6089ca07dee2326e eaddr) noexcept;
 }

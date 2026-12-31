@@ -122,6 +122,7 @@ struct record_b4543add97de30cdea12;
 //@ ensures logger_level_stored(self, level)
 //@ throws false
 //@ modifies self
+//@ ensures &self._level == &old(self._level)
 void contract_0e11ee45bf54fb0e5b17(type_3a93daf37122326a& self, type_05dceb512be29311 level) noexcept;
 
 //@ target seastar::logger::log_writer::operator()(seastar::internal::log_buf::inserter_iterator)
@@ -135,6 +136,7 @@ void contract_0e11ee45bf54fb0e5b17(type_3a93daf37122326a& self, type_05dceb512be
 //@ ensures log_writer_invoked(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_94df3091aa6647a1 contract_17bb8b7f2c59e7beb3ce(type_3671539737100d1f& self, type_94df3091aa6647a1 arg0);
 
 //@ target seastar::logger::name() const noexcept
@@ -145,6 +147,7 @@ type_94df3091aa6647a1 contract_17bb8b7f2c59e7beb3ce(type_3671539737100d1f& self,
 //@ antt logger_name_returned(self, result) -> bool
 //@ requires os_logging_ffi_219(self)
 //@ ensures logger_name_returned(self, result)
+//@ ensures result == self._name
 //@ throws false
 //@ modifies nothing
 type_ab24cb8636b93760 contract_1896bc06a30ce6ea77c5(const type_3a93daf37122326a& self) noexcept;
@@ -158,6 +161,7 @@ type_ab24cb8636b93760 contract_1896bc06a30ce6ea77c5(const type_3a93daf37122326a&
 //@ ensures exception_ptr_wrapped_for_fmt(eptr, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_999dededbcd0078b contract_1afefbd63c6c83b3a262(type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::logger::debug(seastar::logger::format_info<std::type_identity<type-parameter-0-0>::type...>, type-parameter-0-0 &&...) noexcept
@@ -170,14 +174,14 @@ type_999dededbcd0078b contract_1afefbd63c6c83b3a262(type_57beb24ed10e6c79 eptr);
 //@ throws false
 //@ modifies self
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_309bee8a4661bbdfd8cd(type_3a93daf37122326a& self, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target seastar::logger::rate_limit::get_and_reset_dropped_messages()
 //@ bind {"canonical_signature": "unsigned long ()", "id": "clang:38b2cc3647858e4db2560dee7cd574238444b3dd7bf375a8e5bcf89f3a972e0b", "owner": {"column": 18, "file": "include/seastar/util/log.hh", "line": 240, "offset": 8530}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c834cb291db1579606c277b1eae64d4ef2655e4aa5026f77df124b4ced14ad95", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++23-dev": {"dependency_fingerprint": "433f486e99835830accc3a12fb3509ce1239c84a066d74bff745ebda51f0c0f2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++23-release": {"dependency_fingerprint": "67fe37b098a2eabf449afb6040c7335e299efb623a7a3a32a757cfffbb695c67", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++26-debug": {"dependency_fingerprint": "81109e97d3755c4c05e798b9d4e478fc1b453f0f1258fc5423fbd53143a9496c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++26-dev": {"dependency_fingerprint": "e863fbc13635d2c33a2debf6fbcc17249acae8bf948e647f6befbfceb448c78e", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++26-release": {"dependency_fingerprint": "a49fe8fee824df5f6fd1664080b696630e459e7d0a5c0c7435ca4a460013472f", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ requires true
-//@ ensures result == old(self._dropped_messages)
-//@ ensures self._dropped_messages == 0
+//@ ensures result == old(self._dropped_messages) && self._dropped_messages == 0
 //@ throws false
 //@ modifies self._dropped_messages
 type_433ad827b46c52dd contract_38b2cc3647858e4db256(type_beea6f9abc339af9& self);
@@ -192,6 +196,7 @@ type_433ad827b46c52dd contract_38b2cc3647858e4db256(type_beea6f9abc339af9& self)
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_3a2215e713145e99347e(type_08d7ef7a1844d7c0& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::logger::lambda_log_writer::lambda_log_writer<Func>(type-parameter-0-0 &&)
@@ -206,6 +211,7 @@ type_ef9baedff2f457dd contract_3a2215e713145e99347e(type_08d7ef7a1844d7c0& self,
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self == old(func)
 void contract_401d5dfd5669e82cebad(type_495f769f192311f1& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::logger::lambda_log_writer::~lambda_log_writer<Func>()
@@ -217,6 +223,7 @@ void contract_401d5dfd5669e82cebad(type_495f769f192311f1& self, type_4201cba68c0
 //@ ensures logger_unregistered(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_43734193b3407b11c489(type_495f769f192311f1& self);
 
 //@ target seastar::internal::format_string_view(const type-parameter-0-0 &) noexcept
@@ -228,6 +235,7 @@ void contract_43734193b3407b11c489(type_495f769f192311f1& self);
 //@ ensures format_string_extracted(format, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c1ca84a1368e1ca7 contract_544b24809a79a3c12ebb(type_d75cfab28e2d35d7 format) noexcept;
 
 //@ target seastar::logger::~logger()
@@ -239,6 +247,7 @@ type_c1ca84a1368e1ca7 contract_544b24809a79a3c12ebb(type_d75cfab28e2d35d7 format
 //@ ensures logger_unregistered(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_56c2ca5933726c238d35(type_3a93daf37122326a& self);
 
 //@ target seastar::logger::trace(seastar::logger::format_info<std::type_identity<type-parameter-0-0>::type...>, type-parameter-0-0 &&...) noexcept
@@ -251,6 +260,7 @@ void contract_56c2ca5933726c238d35(type_3a93daf37122326a& self);
 //@ throws false
 //@ modifies self
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_63343d7a68dee89342cd(type_3a93daf37122326a& self, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target seastar::logger::log::(lambda at include/seastar/util/log.hh:311:42)::operator()(seastar::internal::log_buf::inserter_iterator) const
@@ -262,17 +272,21 @@ void contract_63343d7a68dee89342cd(type_3a93daf37122326a& self, type_1422ad5ab56
 //@ ensures log_format_written(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7073fc9dba5cc4257cae(const type_a9b0ee11589c101c& self, type_94df3091aa6647a1 it);
 
 //@ target seastar::logger::log_writer::~log_writer()
 //@ bind {"canonical_signature": "void ()", "id": "clang:71435c8b42928f6855e6ce91bbfc4813da258f4b9f0c40d993bd32c5dcaa9b02", "owner": {"column": 17, "file": "include/seastar/util/log.hh", "line": 95, "offset": 2886}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c834cb291db1579606c277b1eae64d4ef2655e4aa5026f77df124b4ced14ad95", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++23-dev": {"dependency_fingerprint": "433f486e99835830accc3a12fb3509ce1239c84a066d74bff745ebda51f0c0f2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++23-release": {"dependency_fingerprint": "67fe37b098a2eabf449afb6040c7335e299efb623a7a3a32a757cfffbb695c67", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++26-debug": {"dependency_fingerprint": "81109e97d3755c4c05e798b9d4e478fc1b453f0f1258fc5423fbd53143a9496c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++26-dev": {"dependency_fingerprint": "e863fbc13635d2c33a2debf6fbcc17249acae8bf948e647f6befbfceb448c78e", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}, "c++26-release": {"dependency_fingerprint": "a49fe8fee824df5f6fd1664080b696630e459e7d0a5c0c7435ca4a460013472f", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "78d76b279941524b91291704ec5f5ddc3e97d38ccf9a06e1e4fdf5c01ca8bd39"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt resources_released(self) -> bool
 //@ antt os_logging_ffi_219(self) -> bool
 //@ antt logger_unregistered(self) -> bool
 //@ requires os_logging_ffi_219(self)
 //@ ensures logger_unregistered(self)
+//@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_71435c8b42928f6855e6(type_3671539737100d1f& self);
 
 //@ target seastar::logger::log::(lambda at include/seastar/util/log.hh:337:50)::operator()(seastar::internal::log_buf::inserter_iterator) const
@@ -284,6 +298,7 @@ void contract_71435c8b42928f6855e6(type_3671539737100d1f& self);
 //@ ensures log_format_written(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_94df3091aa6647a1 contract_7764829f4e20cc1beaf2(const type_1a8325207b592a0f& self, type_94df3091aa6647a1 it);
 
 //@ target seastar::logger::warn(seastar::logger::format_info<std::type_identity<type-parameter-0-0>::type...>, type-parameter-0-0 &&...) noexcept
@@ -296,6 +311,7 @@ type_94df3091aa6647a1 contract_7764829f4e20cc1beaf2(const type_1a8325207b592a0f&
 //@ throws false
 //@ modifies self
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_7a046fb252dbe0d943cf(type_3a93daf37122326a& self, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target fmt::v11::formatter::format(const std::__exception_ptr::exception_ptr &, fmt::context &) const
@@ -307,6 +323,7 @@ void contract_7a046fb252dbe0d943cf(type_3a93daf37122326a& self, type_1422ad5ab56
 //@ ensures log_value_formatted(self, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_d794c69b6da19dfb contract_7a5a910c73e5c8d7aedc(const type_97b838300100f579& self, type_d685256372b2927f eptr, type_987e725911ee1aa0 ctx);
 
 //@ target seastar::logger_for::logger_for<T>()
@@ -318,6 +335,7 @@ type_d794c69b6da19dfb contract_7a5a910c73e5c8d7aedc(const type_97b838300100f579&
 //@ ensures logger_registered(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_897959df87aea11c2b21(type_f5b2124bef8c0869& self);
 
 //@ target seastar::logger::log(seastar::log_level, seastar::logger::rate_limit &, seastar::logger::format_info<std::type_identity<type-parameter-0-0>::type...>, type-parameter-0-0 &&...) noexcept
@@ -331,6 +349,7 @@ void contract_897959df87aea11c2b21(type_f5b2124bef8c0869& self);
 //@ modifies self
 //@ modifies rl
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_96bad372648f76c93495(type_3a93daf37122326a& self, type_05dceb512be29311 level, type_c47c63711b7746a6 rl, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target seastar::logger::log(seastar::log_level, seastar::logger::rate_limit &, seastar::logger::log_writer &, seastar::logger::format_info<>) noexcept
@@ -346,6 +365,7 @@ void contract_96bad372648f76c93495(type_3a93daf37122326a& self, type_05dceb512be
 //@ modifies self
 //@ modifies rl
 //@ modifies writer
+//@ ensures &self == &old(self)
 void contract_9ca00fc58e37bf2aeaee(type_3a93daf37122326a& self, type_05dceb512be29311 level, type_c47c63711b7746a6 rl, type_b9f5d3258bdae526 writer, type_0f7f19a60b312001 fmt) noexcept;
 
 //@ target seastar::logger::level() const noexcept
@@ -358,6 +378,7 @@ void contract_9ca00fc58e37bf2aeaee(type_3a93daf37122326a& self, type_05dceb512be
 //@ ensures logger_level_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._level == old(self._level) && &result != nullptr
 type_05dceb512be29311 contract_9e6658c4a7c575f3332d(const type_3a93daf37122326a& self) noexcept;
 
 //@ target seastar::logger::format_info::format_info<Args...>() noexcept
@@ -369,6 +390,7 @@ type_05dceb512be29311 contract_9e6658c4a7c575f3332d(const type_3a93daf37122326a&
 //@ ensures format_info_bound(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_a05581ac848601a8004d(type_8e16704424fdcf2a& self) noexcept;
 
 //@ target seastar::logger::silencer::silencer() noexcept
@@ -380,6 +402,7 @@ void contract_a05581ac848601a8004d(type_8e16704424fdcf2a& self) noexcept;
 //@ ensures logger_silenced(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_a5193342703e789cb90e(type_8d0cc5e004fe3432& self) noexcept;
 
 //@ target fmt::v11::formatter::parse(fmt::parse_context<char> &)
@@ -392,6 +415,7 @@ void contract_a5193342703e789cb90e(type_8d0cc5e004fe3432& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_ae8dfb652dbac5baa855(type_97b838300100f579& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::logger::format_info::format_info<Args...>(fmt::runtime_format_string<>, std::source_location) noexcept
@@ -403,6 +427,7 @@ type_ef9baedff2f457dd contract_ae8dfb652dbac5baa855(type_97b838300100f579& self,
 //@ ensures format_info_bound(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b448285a24d4cbb7f1aa(type_8e16704424fdcf2a& self, type_dcce10543dc98979 s, type_60ce8a633809b33c loc) noexcept;
 
 //@ target seastar::logger::log::(lambda at include/seastar/util/log.hh:279:42)::operator()(seastar::internal::log_buf::inserter_iterator) const
@@ -414,6 +439,7 @@ void contract_b448285a24d4cbb7f1aa(type_8e16704424fdcf2a& self, type_dcce10543dc
 //@ ensures log_format_written(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_bf9ac4537f887dc80e2a(const type_8aedea53d452661d& self, type_94df3091aa6647a1 it);
 
 //@ target seastar::logger::error(seastar::logger::format_info<std::type_identity<type-parameter-0-0>::type...>, type-parameter-0-0 &&...) noexcept
@@ -426,6 +452,7 @@ type_929260ad9b9ea9fe contract_bf9ac4537f887dc80e2a(const type_8aedea53d452661d&
 //@ throws false
 //@ modifies self
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_c081a3c3039641a77ff0(type_3a93daf37122326a& self, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target seastar::logger::lambda_log_writer::operator()(seastar::internal::log_buf::inserter_iterator)
@@ -439,6 +466,7 @@ void contract_c081a3c3039641a77ff0(type_3a93daf37122326a& self, type_1422ad5ab56
 //@ ensures log_format_written(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_94df3091aa6647a1 contract_c30731217295f017ee19(type_495f769f192311f1& self, type_94df3091aa6647a1 it);
 
 //@ target seastar::logger::rate_limit::has_dropped_messages() const
@@ -461,6 +489,7 @@ bool contract_c378b60fc21655527df2(const type_beea6f9abc339af9& self);
 //@ throws false
 //@ modifies self
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_ca282f9da3568d155943(type_3a93daf37122326a& self, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target seastar::logger::log(seastar::log_level, seastar::logger::format_info<std::type_identity<type-parameter-0-0>::type...>, type-parameter-0-0 &&...) noexcept
@@ -473,6 +502,7 @@ void contract_ca282f9da3568d155943(type_3a93daf37122326a& self, type_1422ad5ab56
 //@ throws false
 //@ modifies self
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_cbe3775d7d337945c22e(type_3a93daf37122326a& self, type_05dceb512be29311 level, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target seastar::logger::is_enabled(seastar::log_level) const noexcept
@@ -485,6 +515,7 @@ void contract_cbe3775d7d337945c22e(type_3a93daf37122326a& self, type_05dceb512be
 //@ ensures log_level_enabled_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._level != nullptr
 bool contract_ceb84ab1088d9a243fe8(const type_3a93daf37122326a& self, type_05dceb512be29311 level) noexcept;
 
 //@ target seastar::logger::format_info::format_info<Args...>(const type-parameter-1-0 &, std::source_location) noexcept
@@ -496,6 +527,7 @@ bool contract_ceb84ab1088d9a243fe8(const type_3a93daf37122326a& self, type_05dce
 //@ ensures format_info_bound(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_dd8b22e21984b2521590(type_8e16704424fdcf2a& self, type_436539e206a5c92f format, type_60ce8a633809b33c loc) noexcept;
 
 //@ target seastar::logger::info0(seastar::logger::format_info<std::type_identity<type-parameter-0-0>::type...>, type-parameter-0-0 &&...) noexcept
@@ -508,6 +540,7 @@ void contract_dd8b22e21984b2521590(type_8e16704424fdcf2a& self, type_436539e206a
 //@ throws false
 //@ modifies self
 //@ modifies args
+//@ ensures &self == &old(self)
 void contract_e31f337b7dcd7d543f87(type_3a93daf37122326a& self, type_1422ad5ab5674727 fmt, type_7d8e6edaa97ceb7e args) noexcept;
 
 //@ target seastar::logger::silencer::~silencer() noexcept
@@ -519,6 +552,7 @@ void contract_e31f337b7dcd7d543f87(type_3a93daf37122326a& self, type_1422ad5ab56
 //@ ensures logger_silencer_restored(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e965bfbac7cef943743c(type_8d0cc5e004fe3432& self) noexcept;
 
 //@ target seastar::logger::format_info::format_info<Args...>(fmt::fstring<type-parameter-0-0...>::t, std::source_location) noexcept
@@ -530,5 +564,6 @@ void contract_e965bfbac7cef943743c(type_8d0cc5e004fe3432& self) noexcept;
 //@ ensures format_info_bound(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_f2f5ba2307d8f6eda31a(type_8e16704424fdcf2a& self, type_6e48718731c53f7b s, type_60ce8a633809b33c loc) noexcept;
 }

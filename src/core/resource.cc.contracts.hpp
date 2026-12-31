@@ -92,6 +92,7 @@ struct record_ddafc2e8b4567e200494;
 //@ ensures cpu_resource_allocation_consistent(obj, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_6657c181c1d8b1d0 contract_05cbe593283dd30a29c8(type_693c6c82e3b52ce2 obj);
 
 //@ target seastar::resource::alloc_from_node(seastar::resource::cpu &, hwloc_obj *, std::unordered_map<hwloc_obj *, unsigned long> &, unsigned long)
@@ -104,6 +105,7 @@ type_6657c181c1d8b1d0 contract_05cbe593283dd30a29c8(type_693c6c82e3b52ce2 obj);
 //@ throws true
 //@ modifies this_cpu
 //@ modifies used_mem
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_0a16582229ad0dd5107b(type_150797a02c71892d this_cpu, type_693c6c82e3b52ce2 node, type_ea73c949a2a4ef7a used_mem, type_1ccd4ff48d738a8a alloc);
 
 //@ target seastar::resource::get_numa_node_for_pu(hwloc_topology *, hwloc_obj *)
@@ -115,6 +117,8 @@ type_1ccd4ff48d738a8a contract_0a16582229ad0dd5107b(type_150797a02c71892d this_c
 //@ ensures cpu_resource_allocation_consistent(topology, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
+//@ decreases tmp
 type_693c6c82e3b52ce2 contract_1367dc38f696eee501eb(type_0bfb1a438372d848 topology, type_693c6c82e3b52ce2 pu);
 
 //@ target seastar::resource::allocate_io_queues_without_topology(const seastar::resource::configuration &, const std::vector<seastar::resource::cpu> &)
@@ -126,6 +130,7 @@ type_693c6c82e3b52ce2 contract_1367dc38f696eee501eb(type_0bfb1a438372d848 topolo
 //@ ensures cpu_resource_allocation_consistent(c, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4a1ddeb6c71e860b contract_1603d0bb4b0b3e7a5aab(type_8ca48f04df931450 c, type_61825a4f89bf9863 cpus);
 
 //@ target seastar::resource::nr_processing_units(seastar::resource::configuration &)
@@ -137,6 +142,7 @@ type_4a1ddeb6c71e860b contract_1603d0bb4b0b3e7a5aab(type_8ca48f04df931450 c, typ
 //@ ensures cpu_resource_allocation_consistent(c, result)
 //@ throws true
 //@ modifies c
+//@ ensures result >= 0
 unsigned int contract_1abe4a40e25743ac5086(type_4d3cf46a62378665 c);
 
 //@ target seastar::resource::hwloc::internal::topology_holder::get()
@@ -149,6 +155,7 @@ unsigned int contract_1abe4a40e25743ac5086(type_4d3cf46a62378665 c);
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._topology != nullptr
 type_0bfb1a438372d848 contract_1e231534805b82126749(type_05e1d7a3773dcf04& self);
 
 //@ target seastar::resource::set_memory_to_hwloc_obj(hwloc_obj *, unsigned long)
@@ -160,6 +167,7 @@ type_0bfb1a438372d848 contract_1e231534805b82126749(type_05e1d7a3773dcf04& self)
 //@ ensures cpu_resource_allocation_consistent(machine)
 //@ throws true
 //@ modifies nothing
+//@ ensures &machine == &old(machine)
 void contract_222405d07842a976063d(type_693c6c82e3b52ce2 machine, type_6657c181c1d8b1d0 memory);
 
 //@ target seastar::resource::distribute_objects::~distribute_objects() noexcept
@@ -170,6 +178,7 @@ void contract_222405d07842a976063d(type_693c6c82e3b52ce2 machine, type_6657c181c
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_36eec1a78358f4fa2adb(type_f0eeef83dac5bb5c& self) noexcept;
 
 //@ target seastar::resource::hwloc::internal::topology_holder::operator=(seastar::resource::hwloc::internal::topology_holder &&) noexcept
@@ -180,6 +189,7 @@ void contract_36eec1a78358f4fa2adb(type_f0eeef83dac5bb5c& self) noexcept;
 //@ requires cpu_resource_layout_valid(self)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
+//@ ensures self._topology == old(o._topology) && o._topology == old(self._topology)
 //@ throws false
 //@ modifies self
 //@ modifies o
@@ -194,6 +204,7 @@ type_8e155be9cde01ea0 contract_4992e6f9d586c151e078(type_05e1d7a3773dcf04& self,
 //@ ensures cpu_resource_allocation_consistent(value, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ed3fc8741f67ce13 contract_57b41a441a818006f625(type_71fc1fac5cd5e6f9 value);
 
 //@ target seastar::resource::allocate::(lambda at src/core/resource.cc:581:26)::operator()() const noexcept
@@ -206,6 +217,7 @@ type_ed3fc8741f67ce13 contract_57b41a441a818006f625(type_71fc1fac5cd5e6f9 value)
 //@ ensures cpu_resource_layout_valid(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_584b775ae6f308cf9800(const type_987151290c0a5524& self) noexcept;
 
 //@ target seastar::resource::hwloc::internal::topology_holder::topology_holder(seastar::resource::hwloc::internal::topology_holder &&) noexcept
@@ -216,6 +228,7 @@ void contract_584b775ae6f308cf9800(const type_987151290c0a5524& self) noexcept;
 //@ requires source_cpu_resource_layout_valid(o)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self)
+//@ ensures self._topology == old(o._topology) && o._topology == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies o
@@ -229,6 +242,7 @@ void contract_5cfbbed3c5460627158b(type_05e1d7a3773dcf04& self, type_7dcabc7f51b
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7985f82c832fd58fb104(type_8e6ef12561f5e14b& self) noexcept;
 
 //@ target seastar::resource::hwloc::internal::topology_holder::~topology_holder() noexcept
@@ -239,6 +253,7 @@ void contract_7985f82c832fd58fb104(type_8e6ef12561f5e14b& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._topology == &old(self._topology)
 void contract_88653cea5400ced070e9(type_05e1d7a3773dcf04& self) noexcept;
 
 //@ target seastar::cgroup::read_setting_V1V2_as(std::basic_string<char>, std::basic_string<char>)
@@ -250,6 +265,7 @@ void contract_88653cea5400ced070e9(type_05e1d7a3773dcf04& self) noexcept;
 //@ ensures cpu_resource_allocation_consistent(cg1_path, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_a70d0118800be5c9 contract_8b09d025ecddd617e873(type_71fc1fac5cd5e6f9 cg1_path, type_71fc1fac5cd5e6f9 cg2_fname);
 
 //@ target seastar::cgroup::cpu_set()
@@ -261,6 +277,7 @@ type_a70d0118800be5c9 contract_8b09d025ecddd617e873(type_71fc1fac5cd5e6f9 cg1_pa
 //@ ensures cpu_resource_allocation_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1a277530dae161f5 contract_950e4f361ac0d8873de1();
 
 //@ target seastar::resource::distribute_objects::operator()()
@@ -271,6 +288,7 @@ type_1a277530dae161f5 contract_950e4f361ac0d8873de1();
 //@ requires cpu_resource_layout_valid(self)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
+//@ ensures result == self.cpu_sets
 //@ throws false
 //@ modifies self
 type_f64f5853dcc11548 contract_a239ec5af7dd32408164(type_f0eeef83dac5bb5c& self);
@@ -283,6 +301,7 @@ type_f64f5853dcc11548 contract_a239ec5af7dd32408164(type_f0eeef83dac5bb5c& self)
 //@ ensures cpu_resource_layout_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_a3c59da83e10b7cd60bf(type_8e6ef12561f5e14b& self);
 
 //@ target seastar::cgroup::locate_lowest_cgroup2(std::filesystem::path, std::basic_string<char>)
@@ -294,6 +313,8 @@ void contract_a3c59da83e10b7cd60bf(type_8e6ef12561f5e14b& self);
 //@ ensures cpu_resource_allocation_consistent(lowest_subdir, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
+//@ decreases lowest_subdir
 type_660ab51413dec25a contract_af0e7a92c552131d1464(type_fbf3814759ad43c1 lowest_subdir, type_71fc1fac5cd5e6f9 filename);
 
 //@ target seastar::resource::calculate_memory(const seastar::resource::configuration &, unsigned long, float)
@@ -305,6 +326,7 @@ type_660ab51413dec25a contract_af0e7a92c552131d1464(type_fbf3814759ad43c1 lowest
 //@ ensures cpu_resource_allocation_consistent(c, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_b64ca57e18c71fb32767(type_8ca48f04df931450 c, type_1ccd4ff48d738a8a available_memory, float panic_factor);
 
 //@ target seastar::resource::hwloc_get_ancestor(hwloc_obj_type_t, hwloc_topology *, unsigned int)
@@ -316,6 +338,8 @@ type_1ccd4ff48d738a8a contract_b64ca57e18c71fb32767(type_8ca48f04df931450 c, typ
 //@ ensures cpu_resource_allocation_consistent(type, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
+//@ decreases cur
 type_693c6c82e3b52ce2 contract_b708751caf986f923076(type_3aae8d91b24edc05 type, type_0bfb1a438372d848 topology, unsigned int cpu_id);
 
 //@ target seastar::resource::allocate_io_queues::(lambda at src/core/resource.cc:440:22)::operator()(unsigned int, unsigned int) const
@@ -329,6 +353,7 @@ type_693c6c82e3b52ce2 contract_b708751caf986f923076(type_3aae8d91b24edc05 type, 
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_b9bf1b9edbb07a33efa8(const type_7e2aad02a124677a& self, unsigned int candidate, unsigned int current);
 
 //@ target seastar::resource::distribute_objects::distribute_objects(hwloc_topology *, unsigned long)
@@ -339,6 +364,7 @@ bool contract_b9bf1b9edbb07a33efa8(const type_7e2aad02a124677a& self, unsigned i
 //@ ensures cpu_resource_layout_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_be678d7a53fb5718bf8e(type_f0eeef83dac5bb5c& self, type_0bfb1a438372d848 topology, type_1ccd4ff48d738a8a nobjs);
 
 //@ target seastar::resource::allocate_without_topology(seastar::resource::configuration &)
@@ -350,6 +376,7 @@ void contract_be678d7a53fb5718bf8e(type_f0eeef83dac5bb5c& self, type_0bfb1a43837
 //@ ensures cpu_resource_allocation_consistent(c, result)
 //@ throws true
 //@ modifies c
+//@ ensures &result != nullptr
 type_41d311a605520fc7 contract_c520ed248b37de6ec389(type_4d3cf46a62378665 c);
 
 //@ target seastar::resource::numa_node_id_to_cpuset(hwloc_topology *)
@@ -361,6 +388,8 @@ type_41d311a605520fc7 contract_c520ed248b37de6ec389(type_4d3cf46a62378665 c);
 //@ ensures cpu_resource_allocation_consistent(topo, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
+//@ decreases numa_node
 type_5410c5e427b4bc54 contract_d52c31dc0ddb9ab2c6ca(type_0bfb1a438372d848 topo);
 
 //@ target seastar::resource::kernel_memory_reservation()
@@ -372,6 +401,7 @@ type_5410c5e427b4bc54 contract_d52c31dc0ddb9ab2c6ca(type_0bfb1a438372d848 topo);
 //@ ensures cpu_resource_allocation_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_d7b4220c076f0362894a();
 
 //@ target seastar::resource::io_queue_topology::io_queue_topology(seastar::resource::io_queue_topology &&)
@@ -385,6 +415,7 @@ type_1ccd4ff48d738a8a contract_d7b4220c076f0362894a();
 //@ throws true
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_d7d2f67665e12a2a6d5f(type_8e6ef12561f5e14b& self, type_7f3157562e3b3a5f o);
 
 //@ target seastar::cgroup::cgroup2_path_my_pid()
@@ -396,6 +427,7 @@ void contract_d7d2f67665e12a2a6d5f(type_8e6ef12561f5e14b& self, type_7f3157562e3
 //@ ensures cpu_resource_allocation_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_660ab51413dec25a contract_e0bf5b20600979425651();
 
 //@ target seastar::resource::allocate_io_queues(const std::vector<seastar::resource::cpu> &, const std::unordered_map<unsigned int, hwloc_obj *> &, unsigned int, unsigned int &)
@@ -407,6 +439,7 @@ type_660ab51413dec25a contract_e0bf5b20600979425651();
 //@ ensures cpu_resource_allocation_consistent(cpus, result)
 //@ throws true
 //@ modifies last_node_idx
+//@ ensures &result != nullptr
 type_4a1ddeb6c71e860b contract_e445d6da490f9da79494(type_61825a4f89bf9863 cpus, type_fcc1a547cb7e1342 cpu_to_node, unsigned int num_io_groups, type_e32f21f7a9879140 last_node_idx);
 
 //@ target seastar::cgroup::read_setting_as(std::basic_string<char>)
@@ -418,6 +451,7 @@ type_4a1ddeb6c71e860b contract_e445d6da490f9da79494(type_61825a4f89bf9863 cpus, 
 //@ ensures cpu_resource_allocation_consistent(path, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_a70d0118800be5c9 contract_e5e7ba582ec96ac0cd21(type_71fc1fac5cd5e6f9 path);
 
 //@ target seastar::resource::allocate(seastar::resource::configuration &)
@@ -429,6 +463,7 @@ type_a70d0118800be5c9 contract_e5e7ba582ec96ac0cd21(type_71fc1fac5cd5e6f9 path);
 //@ ensures cpu_resource_allocation_consistent(c, result)
 //@ throws true
 //@ modifies c
+//@ ensures &result != nullptr
 type_41d311a605520fc7 contract_e901d064f6f6012afb8e(type_4d3cf46a62378665 c);
 
 //@ target seastar::resource::hwloc::internal::topology_holder::init_and_load()
@@ -440,6 +475,7 @@ type_41d311a605520fc7 contract_e901d064f6f6012afb8e(type_4d3cf46a62378665 c);
 //@ ensures cpu_resource_layout_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._topology == &old(self._topology)
 void contract_f23e09e2061d971bb45d(type_05e1d7a3773dcf04& self);
 
 //@ target seastar::resource::allocate_io_queues::(lambda at src/core/resource.cc:390:26)::operator()(unsigned int) const
@@ -453,6 +489,7 @@ void contract_f23e09e2061d971bb45d(type_05e1d7a3773dcf04& self);
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 int contract_f5e08e6130c195356852(const type_bea84986cbf65010& self, unsigned int shard);
 
 //@ target seastar::cgroup::memory_limit()
@@ -464,6 +501,7 @@ int contract_f5e08e6130c195356852(const type_bea84986cbf65010& self, unsigned in
 //@ ensures cpu_resource_allocation_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_f77a9bb5a41851cc5331();
 
 //@ target seastar::resource::break_cpus_into_groups(hwloc_topology *, const std::vector<unsigned int> &, hwloc_obj_type_t)
@@ -475,6 +513,7 @@ type_1ccd4ff48d738a8a contract_f77a9bb5a41851cc5331();
 //@ ensures cpu_resource_allocation_consistent(topology, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cb8c876fef3ad2a2 contract_ff8fc77292df6727ba93(type_0bfb1a438372d848 topology, type_42d53b033348d17d cpus, type_3aae8d91b24edc05 type);
 
 //@ target seastar::resource::get_machine_memory_from_sysconf()
@@ -486,5 +525,6 @@ type_cb8c876fef3ad2a2 contract_ff8fc77292df6727ba93(type_0bfb1a438372d848 topolo
 //@ ensures cpu_resource_allocation_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 unsigned long contract_ffa7bfacd423373f88ea();
 }

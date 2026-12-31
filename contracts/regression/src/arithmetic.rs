@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: Apache-2.0
+use crate::{ast::*, proof::*};
+use contracts_verify::vc::VcType;
+use std::collections::BTreeMap;
+
+type Env<'a> = BTreeMap<&'a str, E>;
+const U64: i128 = u64::MAX as i128;
+const U32: i128 = u32::MAX as i128;
+
+// Lower the expression actually used at a program point. Prove every
+// arithmetic intermediate and conversion fits in its C++ type, so the
+// mathematical integer interpretation preserves the machine result.
+fn lower(c: &mut Cut, src: &str, n: &Node, env: &Env) -> E {
+    let n = peel(n);
+    let args = children(n);
+    let op = n["opcode"].as_str().unwrap_or_default();
+    let value = match n["kind"].as_str().unwrap() {
+        "IntegerLiteral" => lit(n["value"].as_str().unwrap().parse().unwrap()),
+        "DeclRefExpr" | "MemberExpr" | "CXXMemberCallExpr" => env[spelling(src, n)].clone(),
+        "ImplicitCastExpr" | "CXXFunctionalCastExpr" => lower(c, src, one(args), env),
+        "BinaryOperator" => {
+            let [a, b] = args else {
+                panic!("invalid binary operands")
+            };
+            let (x, y) = (lower(c, src, a, env), lower(c, src, b, env));
+            match op {
+                "+" => E::add_math(x, y),
+                "-" => E::sub_math(x, y),
+                "*" => times(x, y),
+                "||" => E::or(vec![x, y]),
+                "<" => E::cmp(Lt, x, y),
+                ">" => E::cmp(Gt, x, y),
+                _ => panic!("unsupported operator {op}"),
+            }
+        }
+        "CallExpr" if args.len() == 3 && spelling(src, &args[0]) == "std::max" => {
+            let x = lower(c, src, &args[1], env);
+            let y = lower(c, src, &args[2], env);
+            E::Ite {
+                cond: Box::new(E::cmp(Lt, x.clone(), y.clone())),
+                then_e: Box::new(y),
+                else_e: Box::new(x),
+                ty: VcType::math_int(),
+            }
+        }
+        _ => panic!("unsupported expression {}", spelling(src, n)),
+    };
+    let bounds = match n["type"]["qualType"]
+        .as_str()
+        .unwrap()
+        .trim_start_matches("const ")
+    {
+        "int" => (i32::MIN as i128, i32::MAX as i128),
+        "unsigned int" => (0, U32),
+        "size_t" | "uint64_t" | "unsigned long" => (0, U64),
+        "bool" => return value,
+        t => panic!("unsupported type {t}"),
+    };
+    let fits = between(value.clone(), bounds.0, bounds.1);
+    if !c.checks.contains(&fits) && !c.premises.contains(&fits) {
+        c.checks.push(fits);
+    }
+    value
+}

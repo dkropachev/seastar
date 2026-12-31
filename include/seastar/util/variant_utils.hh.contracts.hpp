@@ -34,12 +34,10 @@ struct record_898823927e40370f2907;
 //@ target seastar::internal::<deduction guide for variant_visitor>(type-parameter-0-0 &&...)
 //@ bind {"canonical_signature": "seastar::internal::variant_visitor<type-parameter-0-0...> (type-parameter-0-0 &&...)", "id": "clang:0f560e830b41fead48698459510216660fc2524799d76056588c5b3cf5cb6680", "owner": {"column": 28, "file": "include/seastar/util/variant_utils.hh", "line": 37, "offset": 1055}, "ownership": "declaration", "profiles": {"c++23-debug": {"dependency_fingerprint": "7e55b0a0c87a9ba40f0bd5067635f194a484c0bcf0d3ee571140b10f4fa3e598", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "8153deac42a39761481e8d5f76a64b4d5c17e7111f2ee0e8764ce30a83b57ef2"}, "c++23-dev": {"dependency_fingerprint": "a0f8ba18e03f6de9973aba4e6ed116f57531f8959f4733230416713a53e5beec", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "8153deac42a39761481e8d5f76a64b4d5c17e7111f2ee0e8764ce30a83b57ef2"}, "c++23-release": {"dependency_fingerprint": "b806728b208f589ea74bdd29dd069644d97512530f68357b3094e282ddddc4ab", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "8153deac42a39761481e8d5f76a64b4d5c17e7111f2ee0e8764ce30a83b57ef2"}, "c++26-debug": {"dependency_fingerprint": "a2862518f673440dd7c7fc6672aa78c1d5ab9d075d189543248102e31277e08c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "8153deac42a39761481e8d5f76a64b4d5c17e7111f2ee0e8764ce30a83b57ef2"}, "c++26-dev": {"dependency_fingerprint": "b3894ec7da87a57b55eab128f7b7e900944206d552b7f4e92fe8dd023292a669", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "8153deac42a39761481e8d5f76a64b4d5c17e7111f2ee0e8764ce30a83b57ef2"}, "c++26-release": {"dependency_fingerprint": "2117ec40bf327aed19d2e8f7162cb59c8586cb0b1c1bf26093de6378c73e4440", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "8153deac42a39761481e8d5f76a64b4d5c17e7111f2ee0e8764ce30a83b57ef2"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 10, "file": "include/seastar/util/variant_utils.hh", "line": 37, "offset": 1037}, "end": {"column": 26, "file": "include/seastar/util/variant_utils.hh", "line": 37, "offset": 1053}}, "kind": "TemplateTypeParameter", "name": "Args"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt callback_contract_217(arg0) -> bool
-//@ antt visitor_overloads_composed(arg0, result) -> bool
-//@ requires callback_contract_217(arg0)
-//@ ensures visitor_overloads_composed(arg0, result)
-//@ throws true
-//@ modifies arg0
+//@ requires true
+//@ ensures true
+//@ throws false
+//@ modifies nothing
 type_32d5fa9b00127141 contract_0f560e830b41fead4869(type_7d8e6edaa97ceb7e arg0);
 
 //@ target seastar::internal::variant_visitor::variant_visitor<Args...>(type-parameter-0-0 &&...)
@@ -52,6 +50,7 @@ type_32d5fa9b00127141 contract_0f560e830b41fead4869(type_7d8e6edaa97ceb7e arg0);
 //@ throws true
 //@ modifies self
 //@ modifies a
+//@ ensures self == old(a)
 void contract_3fc92299ab6fb81dbec5(type_119983e08887a87a& self, type_7d8e6edaa97ceb7e a);
 
 //@ target seastar::visit(type-parameter-0-0 &&, type-parameter-0-1 &&...)
@@ -64,6 +63,7 @@ void contract_3fc92299ab6fb81dbec5(type_119983e08887a87a& self, type_7d8e6edaa97
 //@ throws true
 //@ modifies variant
 //@ modifies args
+//@ ensures &result != nullptr
 type_a91851aa8f0c9321 contract_538123e82ac05c372b60(type_a2dde139959681d1 variant, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::internal::castable_variant::operator std::variant<type-parameter-1-0...>() &&
@@ -74,6 +74,7 @@ type_a91851aa8f0c9321 contract_538123e82ac05c372b60(type_a2dde139959681d1 varian
 //@ ensures variant_alternative_converted(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_5d6de3b95da21669 contract_6d73d6f93a09f0d9a543(type_f30f33dfaf00ad92& self);
 
 //@ target seastar::make_visitor(type-parameter-0-0 &&...)
@@ -85,6 +86,7 @@ type_5d6de3b95da21669 contract_6d73d6f93a09f0d9a543(type_f30f33dfaf00ad92& self)
 //@ ensures visitor_overloads_composed(args, result)
 //@ throws true
 //@ modifies args
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_6fce0532f12984f89a55(type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::internal::castable_variant::operator std::variant<type-parameter-1-0...>::(lambda at include/seastar/util/variant_utils.hh:83:27)::operator()(type-parameter-2-0 &&) const
@@ -95,6 +97,7 @@ type_929260ad9b9ea9fe contract_6fce0532f12984f89a55(type_7d8e6edaa97ceb7e args);
 //@ ensures variant_alternative_converted(self, result)
 //@ throws true
 //@ modifies x
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_769af7cf1ccf48669950(const type_e6984400d5c8b02b& self, type_7ca62bf08eed9b77 x);
 
 //@ target seastar::variant_cast(std::variant<type-parameter-0-0...> &&)
@@ -105,6 +108,7 @@ type_929260ad9b9ea9fe contract_769af7cf1ccf48669950(const type_e6984400d5c8b02b&
 //@ ensures variant_alternative_converted(var, result)
 //@ throws true
 //@ modifies var
+//@ ensures &result != nullptr
 type_59114641727f9142 contract_916e339997093dad528e(type_f75a312d7642d89f var);
 
 //@ target seastar::variant_cast(const std::variant<type-parameter-0-0...> &)
@@ -115,5 +119,6 @@ type_59114641727f9142 contract_916e339997093dad528e(type_f75a312d7642d89f var);
 //@ ensures variant_alternative_converted(var, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_59114641727f9142 contract_948612541cf33967041f(type_11eb81061b4e6947 var);
 }

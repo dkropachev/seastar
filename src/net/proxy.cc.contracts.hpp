@@ -43,6 +43,7 @@ struct record_25d286f46dd8f53bfa0c;
 //@ ensures proxy_device_forwarding_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._moving == &old(self._moving)
 void contract_1fdf902e5b9ba1a7a4cb(const type_09b933faf45f6c1b& self);
 
 //@ target seastar::net::create_proxy_net_device(unsigned int, seastar::net::device *)
@@ -54,6 +55,7 @@ void contract_1fdf902e5b9ba1a7a4cb(const type_09b933faf45f6c1b& self);
 //@ ensures proxy_device_forwarding_consistent(result)
 //@ throws true
 //@ modifies dev
+//@ ensures &result != nullptr
 type_d8404e80baa96fda contract_3e7114618387270f65f6(unsigned int master_cpu, type_ec11e1a91149439c dev);
 
 //@ target seastar::net::proxy_net_device::send::(lambda at src/net/proxy.cc:68:36)::operator()::(lambda at src/net/proxy.cc:70:61)::operator()() const
@@ -65,6 +67,7 @@ type_d8404e80baa96fda contract_3e7114618387270f65f6(unsigned int master_cpu, typ
 //@ ensures proxy_device_forwarding_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._send_depth == old(self._send_depth) - 1
 void contract_3fd8c21b82152ec1e5c9(const type_829e02dd57744479& self);
 
 //@ target seastar::net::proxy_net_device::send(seastar::circular_buffer<seastar::net::packet> &)
@@ -79,6 +82,7 @@ void contract_3fd8c21b82152ec1e5c9(const type_829e02dd57744479& self);
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures result >= 0
 type_b30614e938007035 contract_d05402598ee2df8ba5b7(type_333318ec77426cea& self, type_201aed4c292ff90e p);
 
 //@ target seastar::net::proxy_net_device::send(seastar::net::packet)
@@ -92,6 +96,7 @@ type_b30614e938007035 contract_d05402598ee2df8ba5b7(type_333318ec77426cea& self,
 //@ ensures proxy_device_forwarding_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_d3649ec682c208a2db9a(type_333318ec77426cea& self, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::proxy_net_device::proxy_net_device(unsigned int, seastar::net::device *)
@@ -104,6 +109,7 @@ type_985ccee9f848aaa0 contract_d3649ec682c208a2db9a(type_333318ec77426cea& self,
 //@ throws true
 //@ modifies self
 //@ modifies dev
+//@ ensures self._moving == cpu
 void contract_d8821eed08fbd1174709(type_333318ec77426cea& self, unsigned int cpu, type_ec11e1a91149439c dev);
 
 //@ target seastar::net::proxy_net_device::send::(lambda at src/net/proxy.cc:68:36)::operator()()
@@ -117,5 +123,6 @@ void contract_d8821eed08fbd1174709(type_333318ec77426cea& self, unsigned int cpu
 //@ ensures proxy_device_forwarding_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._moving == &old(self._moving)
 void contract_dc40f4e00247983ec6c7(type_11b7019a4a228b4f& self);
 }

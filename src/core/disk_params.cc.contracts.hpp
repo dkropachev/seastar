@@ -32,6 +32,7 @@ struct record_3d5418ec270df8452ce8;
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._flow_ratio_backpressure_threshold != nullptr
 type_60dc8133a40877b8 contract_0404e863a4d05171d6c3(const type_1730cecf000bfc6b& self, type_c66ff9473a4261bd p, unsigned int q, unsigned int nr_groups);
 
 //@ target seastar::internal::disk_config_params::parse_config(const seastar::smp_options &, const seastar::reactor_options &)
@@ -43,6 +44,7 @@ type_60dc8133a40877b8 contract_0404e863a4d05171d6c3(const type_1730cecf000bfc6b&
 //@ ensures disk_params_positive(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._latency_goal == &old(self._latency_goal)
 void contract_75a77d61d4ddc410eb6a(type_1730cecf000bfc6b& self, type_63e882ae023f3d1d smp_opts, type_9f1cdfe96f4126af reactor_opts);
 
 //@ target seastar::internal::disk_config_params::generate_config(unsigned int, unsigned int) const
@@ -55,6 +57,7 @@ void contract_75a77d61d4ddc410eb6a(type_1730cecf000bfc6b& self, type_63e882ae023
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._disks != nullptr
 type_60dc8133a40877b8 contract_f1809e564d8982254aa9(const type_1730cecf000bfc6b& self, unsigned int q, unsigned int nr_groups);
 
 //@ target YAML::convert::decode(const YAML::Node &, seastar::internal::disk_params &)
@@ -66,5 +69,6 @@ type_60dc8133a40877b8 contract_f1809e564d8982254aa9(const type_1730cecf000bfc6b&
 //@ ensures disk_params_config_consistent(node, result)
 //@ throws true
 //@ modifies mp
+//@ ensures result == true || result == false
 bool contract_f4c49e3a19e58e76ff3b(type_f38e157b05601357 node, type_dc579bbc0618f2de mp);
 }

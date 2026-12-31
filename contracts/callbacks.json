@@ -1,0 +1,7 @@
+{
+  "callee": "clang:d9af9b536989c5b6a27b2aa7af1d45e2640a0affe8e09ed7f0fdcfb660e29421",
+  "caller": "clang:afdbb1d10c60d28ec7a7b35ef65cdf240331f4093e29d79114c297038baa8cbd",
+  "detach": "unlink",
+  "guard": "_aborted",
+  "callback": "_target"
+}

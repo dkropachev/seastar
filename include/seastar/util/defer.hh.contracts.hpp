@@ -23,6 +23,7 @@ struct record_d3fe3d9a18f05fa23de7;
 //@ antt is_cancelled(self) -> bool
 //@ requires true
 //@ ensures is_cancelled(self)
+//@ ensures self._cancelled == true
 //@ throws false
 //@ modifies self
 void contract_652c68a68fd5f5877c0a(type_1fd56bcdbac4e491& self);
@@ -35,6 +36,7 @@ void contract_652c68a68fd5f5877c0a(type_1fd56bcdbac4e491& self);
 //@ antt callback_contract_217(o) -> bool
 //@ requires callback_contract_217(o)
 //@ ensures self_cancelled(self) == old(other_cancelled(o))
+//@ ensures self._cancelled == old(o._cancelled) && o._cancelled == true
 //@ ensures other_cancelled(o)
 //@ throws false
 //@ modifies self
@@ -50,6 +52,7 @@ void contract_65b12243de7c3262cf24(type_1fd56bcdbac4e491& self, type_75e065314c9
 //@ ensures !result_cancelled(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_d9aac878ee1a276f contract_7de2d6bef1d6b42e705f(type_4201cba68c0c3f34 func);
 
 //@ target seastar::deferred_action::~deferred_action<Func>()
@@ -62,6 +65,7 @@ type_d9aac878ee1a276f contract_7de2d6bef1d6b42e705f(type_4201cba68c0c3f34 func);
 //@ ensures invoked_exactly_once_iff_active(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._cancelled == &old(self._cancelled)
 void contract_9782a75e02be675da586(type_1fd56bcdbac4e491& self);
 
 //@ target seastar::deferred_action::deferred_action<Func>(const seastar::deferred_action<Func> &)
@@ -80,6 +84,7 @@ void contract_a012bd091b62b7214245(type_1fd56bcdbac4e491& self, type_1b6fc3a48f9
 //@ antt callback_contract_217(func) -> bool
 //@ requires callback_contract_217(func)
 //@ ensures !self_cancelled(self)
+//@ ensures self._cancelled == false
 //@ throws false
 //@ modifies self
 //@ modifies func

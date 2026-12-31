@@ -351,6 +351,7 @@ type_42010b7dea5d740b contract_00269f224271a88a6b44(type_0618045f23cc2043& self,
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0292d5c9f7dd8d9ddc3f(const type_45b56bafaa6e74a3& self, unsigned int c);
 
 //@ target seastar::sharded::map_reduce0::(lambda at include/seastar/core/sharded.hh:483:28)::operator()(unsigned int) const
@@ -361,15 +362,16 @@ type_929260ad9b9ea9fe contract_0292d5c9f7dd8d9ddc3f(const type_45b56bafaa6e74a3&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_04c0e6463e295a83cfca(const type_02ab81f538782029& self, unsigned int c);
 
 //@ target seastar::peering_sharded_service::container() const noexcept
 //@ bind {"canonical_signature": "const seastar::sharded<type-parameter-0-0> &() const noexcept", "id": "clang:079c7bc4d8c8132e53121134b53af2277019de35390a28e84fc8b9093909dddc", "owner": {"column": 29, "file": "include/seastar/core/sharded.hh", "line": 176, "offset": 6448}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "afa42947b17c44d5a392e20d986f25a4a217b17c777de76ea88a9deb284d8f3a", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-dev": {"dependency_fingerprint": "05e646fe72e1770fc650fed3dcf3169017b8497e95505814808a123613c67cd0", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-release": {"dependency_fingerprint": "42a8fb7e741e4392c94a0f5c600567f759897aef1f1cce7d62b90cc140e6ec66", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-debug": {"dependency_fingerprint": "cf6da6483cb6eca5afb4241273628193185fe094e539409bae0febb85907a7bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-dev": {"dependency_fingerprint": "547459d1c3002d54c8323a4c684af5d9d8ca327ebf904307f581445a0c7959ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-release": {"dependency_fingerprint": "73357d068667237e93bef294c6b1ee8c0187423bd8b34a625dc377448cd5a7d5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "peering_sharded_service<Service>", "kind": "ClassTemplate", "name": "peering_sharded_service", "usr": "c:@N@seastar@ST>1#T@peering_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peering_container_bound(self) -> bool
-//@ antt peering_container_matches(self, result) -> bool
 //@ requires peering_container_bound(self)
-//@ ensures peering_container_matches(self, result)
+//@ requires self._container != nullptr
+//@ ensures result == *self._container
 //@ throws false
 //@ modifies nothing
 type_74f2391744f03251 contract_079c7bc4d8c8132e5312(const type_099b3e150dc92202& self) noexcept;
@@ -382,6 +384,7 @@ type_74f2391744f03251 contract_079c7bc4d8c8132e5312(const type_099b3e150dc92202&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies arg0_self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_08568a19db96d0c7d810(const type_1d3c9344d0bc1367& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::sharded::invoke_on_all::(lambda at include/seastar/core/sharded.hh:751:72)::operator()() const
@@ -392,6 +395,7 @@ type_929260ad9b9ea9fe contract_08568a19db96d0c7d810(const type_1d3c9344d0bc1367&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0a90cdbcac1777a72f6e(const type_f027f43205b19f29& self);
 
 //@ target seastar::sharded::invoke_on::(lambda at include/seastar/core/sharded.hh:855:60)::operator()(type-parameter-0-0 &)
@@ -403,6 +407,7 @@ type_929260ad9b9ea9fe contract_0a90cdbcac1777a72f6e(const type_f027f43205b19f29&
 //@ throws true
 //@ modifies self
 //@ modifies service
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0b3f928bdc74eb1af068(type_d0074e57bb29e804& self, type_3fcce8706bacfd4c service);
 
 //@ target seastar::internal::sharded_call_stop::call(type-parameter-1-0 &)
@@ -413,6 +418,7 @@ type_929260ad9b9ea9fe contract_0b3f928bdc74eb1af068(type_d0074e57bb29e804& self,
 //@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies instance
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_0c748d8612ad44cd15fb(type_3fcce8706bacfd4c instance);
 
 //@ target seastar::sharded::check_local() const
@@ -423,6 +429,7 @@ type_985ccee9f848aaa0 contract_0c748d8612ad44cd15fb(type_3fcce8706bacfd4c instan
 //@ ensures sharded_instances_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_0ec9e788d1a6fef7bee7(const type_df102ea150ef4e7e& self);
 
 //@ target seastar::sharded::start_single::(lambda at include/seastar/core/sharded.hh:664:21)::operator()::(lambda at include/seastar/core/sharded.hh:669:38)::operator()()
@@ -432,6 +439,7 @@ void contract_0ec9e788d1a6fef7bee7(const type_df102ea150ef4e7e& self);
 //@ ensures false
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_104ce69a074985ffaee1(type_7120fef88012338c& self);
 
 //@ target seastar::sharded::invoke_on_all::(lambda at include/seastar/core/sharded.hh:776:72)::operator()()
@@ -442,6 +450,7 @@ type_929260ad9b9ea9fe contract_104ce69a074985ffaee1(type_7120fef88012338c& self)
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_10bb775cee7463845441(type_a352112913f2a518& self);
 
 //@ target seastar::sharded::invoke_on_all(std::function<seastar::future<void> (type-parameter-0-0 &)>) noexcept
@@ -454,6 +463,7 @@ type_929260ad9b9ea9fe contract_10bb775cee7463845441(type_a352112913f2a518& self)
 //@ throws false
 //@ modifies self
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_122a1ceb4ae790a20ab5(type_df102ea150ef4e7e& self, type_e30fe13e67d36bec func) noexcept;
 
 //@ target seastar::peering_sharded_service::set_container(seastar::sharded<type-parameter-0-0> *) noexcept
@@ -462,6 +472,7 @@ type_985ccee9f848aaa0 contract_122a1ceb4ae790a20ab5(type_df102ea150ef4e7e& self,
 //@ antt peering_container_bound(self) -> bool
 //@ requires true
 //@ ensures peering_container_bound(self)
+//@ ensures self._container == container
 //@ throws false
 //@ modifies self
 void contract_14b42bc262e2cb7269fe(type_099b3e150dc92202& self, type_3bf09e3e5f870228 container) noexcept;
@@ -474,6 +485,7 @@ void contract_14b42bc262e2cb7269fe(type_099b3e150dc92202& self, type_3bf09e3e5f8
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies args
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_159d5cc58597df535b90(const type_239437000385993c& self, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::foreign_ptr::destroy_on::(lambda at include/seastar/core/sharded.hh:962:44)::operator()()
@@ -484,6 +496,7 @@ type_929260ad9b9ea9fe contract_159d5cc58597df535b90(const type_239437000385993c&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1ef4832794668d03be42(type_6acbb096f287da83& self);
 
 //@ target seastar::foreign_ptr::unwrap_on_owner_shard() const noexcept
@@ -495,6 +508,7 @@ type_929260ad9b9ea9fe contract_1ef4832794668d03be42(type_6acbb096f287da83& self)
 //@ ensures foreign_ptr_unwrapped_on_owner(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._value)
 type_4ed7a73441647b5f contract_23d1ee31a5d13d456533(const type_0618045f23cc2043& self) noexcept;
 
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:422:13)::operator()::(lambda at include/seastar/core/sharded.hh:423:42)::operator()::(lambda at include/seastar/core/sharded.hh:424:39)::operator()(type-parameter-1-2 &&...)
@@ -506,6 +520,7 @@ type_4ed7a73441647b5f contract_23d1ee31a5d13d456533(const type_0618045f23cc2043&
 //@ throws true
 //@ modifies self
 //@ modifies args
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_269e1398975a7b0ba15b(type_6aa8b6bf7857e343& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::internal::unwrap_sharded_arg(seastar::sharded_parameter<type-parameter-0-0, type-parameter-0-1...>)
@@ -516,6 +531,7 @@ type_929260ad9b9ea9fe contract_269e1398975a7b0ba15b(type_6aa8b6bf7857e343& self,
 //@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (sp.evaluate())
 type_929260ad9b9ea9fe contract_27e6bb5859c8823a4e68(type_76cd2a954a684775 sp);
 
 //@ target seastar::sharded::map_reduce0::(lambda at include/seastar/core/sharded.hh:467:28)::operator()(unsigned int) const
@@ -526,6 +542,7 @@ type_929260ad9b9ea9fe contract_27e6bb5859c8823a4e68(type_76cd2a954a684775 sp);
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2afc0295b9790279bc44(const type_19dcf3efe5a91dcc& self, unsigned int c);
 
 //@ target seastar::foreign_ptr::destroy() noexcept
@@ -539,6 +556,7 @@ type_929260ad9b9ea9fe contract_2afc0295b9790279bc44(const type_19dcf3efe5a91dcc&
 //@ ensures foreign_ptr_destroy_future_routed_to_owner(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._value != nullptr
 type_985ccee9f848aaa0 contract_2baf125f087aeac78029(type_0618045f23cc2043& self) noexcept;
 
 //@ target seastar::foreign_ptr::foreign_ptr<PtrType>(type-parameter-0-0)
@@ -563,15 +581,16 @@ void contract_2d27c2564f68ecad2b38(type_0618045f23cc2043& self, type_6db33a88b36
 //@ ensures !foreign_ptr_engaged(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_34c65bda2de0da1e6b58(type_0618045f23cc2043& self);
 
 //@ target seastar::peering_sharded_service::container() noexcept
 //@ bind {"canonical_signature": "seastar::sharded<type-parameter-0-0> &() noexcept", "id": "clang:351b2dce7028c06ccb6fcddd4fde5cf7979f82303e1bc166dcaabf9332ce25ca", "owner": {"column": 23, "file": "include/seastar/core/sharded.hh", "line": 175, "offset": 6375}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "afa42947b17c44d5a392e20d986f25a4a217b17c777de76ea88a9deb284d8f3a", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-dev": {"dependency_fingerprint": "05e646fe72e1770fc650fed3dcf3169017b8497e95505814808a123613c67cd0", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-release": {"dependency_fingerprint": "42a8fb7e741e4392c94a0f5c600567f759897aef1f1cce7d62b90cc140e6ec66", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-debug": {"dependency_fingerprint": "cf6da6483cb6eca5afb4241273628193185fe094e539409bae0febb85907a7bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-dev": {"dependency_fingerprint": "547459d1c3002d54c8323a4c684af5d9d8ca327ebf904307f581445a0c7959ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-release": {"dependency_fingerprint": "73357d068667237e93bef294c6b1ee8c0187423bd8b34a625dc377448cd5a7d5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "peering_sharded_service<Service>", "kind": "ClassTemplate", "name": "peering_sharded_service", "usr": "c:@N@seastar@ST>1#T@peering_sharded_service"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt peering_container_bound(self) -> bool
-//@ antt peering_container_matches(self, result) -> bool
 //@ requires peering_container_bound(self)
-//@ ensures peering_container_matches(self, result)
+//@ requires self._container != nullptr
+//@ ensures result == *self._container
 //@ throws false
 //@ modifies nothing
 type_7cfbee554cf598a2 contract_351b2dce7028c06ccb6f(type_099b3e150dc92202& self) noexcept;
@@ -584,6 +603,7 @@ type_7cfbee554cf598a2 contract_351b2dce7028c06ccb6f(type_099b3e150dc92202& self)
 //@ ensures sharded_instances_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == type_info
 void contract_3a3fbc9831377fd141e9(type_b3b0127f4c4699e9& self, type_4f168b953a30da5c type_info);
 
 //@ target seastar::sharded::start_single::(lambda at include/seastar/core/sharded.hh:664:21)::operator()(seastar::future<>) const
@@ -594,6 +614,7 @@ void contract_3a3fbc9831377fd141e9(type_b3b0127f4c4699e9& self, type_4f168b953a3
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_3c03335df759664e2c26(const type_597df17cd5eca9be& self, type_985ccee9f848aaa0 f);
 
 //@ target seastar::sharded::local() const noexcept
@@ -605,6 +626,7 @@ type_929260ad9b9ea9fe contract_3c03335df759664e2c26(const type_597df17cd5eca9be&
 //@ ensures local_service_owned_by_current_shard(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2ed1cc1f58cd2e96 contract_3d7e9553c2b8af70ad48(const type_df102ea150ef4e7e& self) noexcept;
 
 //@ target seastar::sharded::invoke_on_others::(lambda at include/seastar/core/sharded.hh:807:35)::operator()(type-parameter-0-0 &)
@@ -616,6 +638,7 @@ type_2ed1cc1f58cd2e96 contract_3d7e9553c2b8af70ad48(const type_df102ea150ef4e7e&
 //@ throws true
 //@ modifies self
 //@ modifies s
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_432f56e7b009aee89d3c(type_5b07342215b403b8& self, type_3fcce8706bacfd4c s);
 
 //@ target seastar::sharded::invoke_on::(lambda at include/seastar/core/sharded.hh:833:40)::operator()()
@@ -626,6 +649,7 @@ type_985ccee9f848aaa0 contract_432f56e7b009aee89d3c(type_5b07342215b403b8& self,
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_44e59a8b4e7ba2f4dfc2(type_4cefba76115f3204& self);
 
 //@ target seastar::sharded::start(type-parameter-1-0 &&...) noexcept
@@ -650,6 +674,7 @@ type_985ccee9f848aaa0 contract_46f4aec5f00d7673beb1(type_df102ea150ef4e7e& self,
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies args
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_47f189e954e71bd8c2a2(const type_25a2abb794a0bf0c& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::sharded::set_container(type-parameter-1-0 &) noexcept
@@ -658,6 +683,7 @@ type_929260ad9b9ea9fe contract_47f189e954e71bd8c2a2(const type_25a2abb794a0bf0c&
 //@ antt sharded_instances_consistent(self) -> bool
 //@ requires true
 //@ ensures sharded_instances_consistent(self)
+//@ ensures self._instances == old(self._instances)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
@@ -671,6 +697,7 @@ void contract_48194efcdd91b9a4d133(type_df102ea150ef4e7e& self, type_f6921085750
 //@ ensures !foreign_ptr_engaged(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_4af5b6a80757e2def2b2(type_0618045f23cc2043& self, type_8dac8f174340550b arg0);
 
 //@ target seastar::sharded::create_local_service(type-parameter-1-0 &&...)
@@ -682,6 +709,7 @@ void contract_4af5b6a80757e2def2b2(type_0618045f23cc2043& self, type_8dac8f17434
 //@ throws true
 //@ modifies self
 //@ modifies args
+//@ ensures &result != nullptr
 type_f0d3847c4f0207e9 contract_4c95cd454ec8aa7d7422(type_df102ea150ef4e7e& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::foreign_ptr::foreign_ptr<PtrType>()
@@ -692,6 +720,7 @@ type_f0d3847c4f0207e9 contract_4c95cd454ec8aa7d7422(type_df102ea150ef4e7e& self,
 //@ ensures !foreign_ptr_engaged(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_4d3ad809c2b566b0a551(type_0618045f23cc2043& self);
 
 //@ target seastar::internal::unwrap_sharded_arg(type-parameter-0-0 &&)
@@ -702,6 +731,7 @@ void contract_4d3ad809c2b566b0a551(type_0618045f23cc2043& self);
 //@ ensures sharded_entry_bound(result)
 //@ throws true
 //@ modifies arg
+//@ ensures result == (arg)
 type_dc1ed78c45d9add3 contract_4d9abc1405fbc1b7c64d(type_dc1ed78c45d9add3 arg);
 
 //@ target seastar::sharded::~sharded<Service>()
@@ -722,6 +752,7 @@ void contract_514e865d30a6b3cbee24(type_df102ea150ef4e7e& self);
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies arg0_self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_5725872b057b3f77c45e(const type_68577423ad7e0819& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()::(lambda at include/seastar/core/sharded.hh:509:79)::operator()(unsigned int) const
@@ -732,6 +763,7 @@ type_929260ad9b9ea9fe contract_5725872b057b3f77c45e(const type_68577423ad7e0819&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_5b07b00e6bba12e07adb(const type_53e47bfda1e5ca40& self, unsigned int c);
 
 //@ target seastar::foreign_ptr::release()
@@ -745,6 +777,7 @@ type_929260ad9b9ea9fe contract_5b07b00e6bba12e07adb(const type_53e47bfda1e5ca40&
 //@ ensures foreign_ptr_released_ownership(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._value != nullptr
 type_6db33a88b36bafbe contract_5bda330f15ba982501c5(type_0618045f23cc2043& self);
 
 //@ target seastar::foreign_ptr::foreign_ptr<PtrType>(seastar::foreign_ptr<PtrType> &&)
@@ -780,6 +813,7 @@ void contract_606eb18421393c0ab68d(type_0618045f23cc2043& self, type_78f75217dbb
 //@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies instance
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_60ed9dea76f56e5fd7b3(type_3fcce8706bacfd4c instance);
 
 //@ target seastar::sharded::invoke_on_all(seastar::smp_submit_to_options, std::function<seastar::future<void> (type-parameter-0-0 &)>) noexcept
@@ -794,6 +828,7 @@ type_985ccee9f848aaa0 contract_60ed9dea76f56e5fd7b3(type_3fcce8706bacfd4c instan
 //@ throws false
 //@ modifies self
 //@ modifies func
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_985ccee9f848aaa0 contract_63141cfaa4e5acc5c3fb(type_df102ea150ef4e7e& self, type_db3dff7e9dea604c options, type_e30fe13e67d36bec func) noexcept;
 
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()(std::vector<type-parameter-1-2, std::allocator<type-parameter-1-2>> &, type-parameter-1-0 &)
@@ -807,6 +842,7 @@ type_985ccee9f848aaa0 contract_63141cfaa4e5acc5c3fb(type_df102ea150ef4e7e& self,
 //@ modifies self
 //@ modifies vec
 //@ modifies mapper
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_929260ad9b9ea9fe contract_63f8da20aac15f8181b2(type_9b4c005cae8c29bb& self, type_cd0c901b9549064a vec, type_e2fcde5b31947ade mapper);
 
 //@ target seastar::sharded::sharded<Service>() noexcept
@@ -830,6 +866,7 @@ void contract_6637990845cb49b6cc1b(type_df102ea150ef4e7e& self) noexcept;
 //@ modifies self
 //@ modifies func
 //@ modifies args
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_67b5603aca696252aea3(type_df102ea150ef4e7e& self, type_ebf8a72359821bd9 func, type_4eb9f275f2108bf9 args) noexcept;
 
 //@ target seastar::foreign_ptr::reset(std::nullptr_t)
@@ -855,6 +892,7 @@ void contract_67f1b6cfd8d37f9e9d32(type_0618045f23cc2043& self, type_8dac8f17434
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._freed.get_future())
 type_985ccee9f848aaa0 contract_68ede1066c33b0862233(type_80cb2d1a5d15c735& self) noexcept;
 
 //@ target seastar::sharded_parameter::sharded_parameter<Func, Param...>(type-parameter-0-0, type-parameter-0-1...)
@@ -867,6 +905,7 @@ type_985ccee9f848aaa0 contract_68ede1066c33b0862233(type_80cb2d1a5d15c735& self)
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures &self != nullptr
 void contract_6fb686897bce7a8f165e(type_73c568d0c230d832& self, type_ebf8a72359821bd9 func, type_aa9d0d820e7cecbd params);
 
 //@ target seastar::sharded::map(type-parameter-1-0)
@@ -879,6 +918,7 @@ void contract_6fb686897bce7a8f165e(type_73c568d0c230d832& self, type_ebf8a723598
 //@ throws true
 //@ modifies self
 //@ modifies mapper
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_bcd1439463333dc8 contract_7137406936934411aabd(type_df102ea150ef4e7e& self, type_fa74caa35389659b mapper);
 
 //@ target seastar::sharded::set_container(type-parameter-1-0 &) noexcept
@@ -890,6 +930,7 @@ type_bcd1439463333dc8 contract_7137406936934411aabd(type_df102ea150ef4e7e& self,
 //@ throws false
 //@ modifies self
 //@ modifies service
+//@ ensures &self == &old(self)
 void contract_71f3bea73e381b14a32f(type_df102ea150ef4e7e& self, type_f6921085750cc129 service) noexcept;
 
 //@ target seastar::sharded::get_local_service() const
@@ -900,6 +941,7 @@ void contract_71f3bea73e381b14a32f(type_df102ea150ef4e7e& self, type_f6921085750
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._instances == old(self._instances) && &result != nullptr
 type_71ed08227b32ed51 contract_7453007898001b730c0e(const type_df102ea150ef4e7e& self);
 
 //@ target seastar::foreign_ptr::destroy_on(type-parameter-0-0, unsigned int) noexcept
@@ -923,6 +965,7 @@ type_985ccee9f848aaa0 contract_776c381a30562655cee0(type_6db33a88b36bafbe p, uns
 //@ ensures sharded_entry_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._sharded.local())
 type_3fcce8706bacfd4c contract_7941a1063d543f4cc150(type_2795993b61ab72ab& self);
 
 //@ target seastar::internal::unwrap_sharded_arg(seastar::sharded_parameter<type-parameter-1-0, type-parameter-1-1...>)
@@ -933,6 +976,7 @@ type_3fcce8706bacfd4c contract_7941a1063d543f4cc150(type_2795993b61ab72ab& self)
 //@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_79d97b4ca2f61090ba0f(type_81ef1fbee21c39b0 sp);
 
 //@ target seastar::sharded::operator=(seastar::sharded<Service> &&)
@@ -957,6 +1001,7 @@ type_7cfbee554cf598a2 contract_7aacbc93b69983031c8a(type_df102ea150ef4e7e& self,
 //@ modifies self
 //@ modifies func
 //@ modifies args
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_985ccee9f848aaa0 contract_7b80d2a0c0eac124c76e(type_df102ea150ef4e7e& self, type_db3dff7e9dea604c options, type_ebf8a72359821bd9 func, type_4eb9f275f2108bf9 args) noexcept;
 
 //@ target seastar::sharded::map_reduce(type-parameter-1-0 &&, type-parameter-1-1 &&, type-parameter-1-2 &&...) const
@@ -972,6 +1017,7 @@ type_985ccee9f848aaa0 contract_7b80d2a0c0eac124c76e(type_df102ea150ef4e7e& self,
 //@ modifies r
 //@ modifies func
 //@ modifies args
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_b819190b54fa1bb1 contract_7b91f77ded7715307a6b(const type_df102ea150ef4e7e& self, type_2031c8ec355bd2e4 r, type_4201cba68c0c3f34 func, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::foreign_ptr::operator->()
@@ -983,6 +1029,7 @@ type_b819190b54fa1bb1 contract_7b91f77ded7715307a6b(const type_df102ea150ef4e7e&
 //@ ensures foreign_ptr_deref_matches_wrapped(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._value == old(self._value) && &result != nullptr
 type_cf851f11b66cc1c4 contract_80fac81ad1f2d7cd1c71(const type_0618045f23cc2043& self);
 
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()::(lambda at include/seastar/core/sharded.hh:509:79)::operator()::(lambda at include/seastar/core/sharded.hh:513:25)::operator()(type-parameter-2-0 &&) const
@@ -993,6 +1040,7 @@ type_cf851f11b66cc1c4 contract_80fac81ad1f2d7cd1c71(const type_0618045f23cc2043&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies res
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_83df77b81148f2f719b4(const type_f569af5f457f8c88& self, type_7ca62bf08eed9b77 res);
 
 //@ target seastar::sharded::sharded<Service>(const seastar::sharded<Service> &)
@@ -1013,6 +1061,7 @@ void contract_8a78ec0a94fa07a4d91f(type_df102ea150ef4e7e& self, type_74f2391744f
 //@ ensures foreign_ptr_deref_matches_wrapped(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._value == old(self._value) && &result != nullptr
 type_1cdf95bd12e993d5 contract_8af3a5d02674d2b29d83(const type_0618045f23cc2043& self);
 
 //@ target seastar::async_sharded_service::async_sharded_service<T>() noexcept
@@ -1023,6 +1072,7 @@ type_1cdf95bd12e993d5 contract_8af3a5d02674d2b29d83(const type_0618045f23cc2043&
 //@ ensures sharded_instances_initialized(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_8bce92a5b92f1b5b9cb7(type_80cb2d1a5d15c735& self) noexcept;
 
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:438:13)::operator()::(lambda at include/seastar/core/sharded.hh:439:42)::operator()() const
@@ -1033,6 +1083,7 @@ void contract_8bce92a5b92f1b5b9cb7(type_80cb2d1a5d15c735& self) noexcept;
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_8ce47def02bd7829f41e(const type_f42b191d72db75ab& self);
 
 //@ target seastar::sharded::start::(lambda at include/seastar/core/sharded.hh:639:9)::operator()::(lambda at include/seastar/core/sharded.hh:640:62)::operator()(type-parameter-1-0...) const
@@ -1043,6 +1094,7 @@ type_929260ad9b9ea9fe contract_8ce47def02bd7829f41e(const type_f42b191d72db75ab&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies args
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_8da9b2bb1e82a837cd2c(const type_2a479c1667a8f0d5& self, type_4eb9f275f2108bf9 args);
 
 //@ target seastar::foreign_ptr::check_shard() const
@@ -1053,6 +1105,7 @@ type_929260ad9b9ea9fe contract_8da9b2bb1e82a837cd2c(const type_2a479c1667a8f0d5&
 //@ ensures on_owner_shard(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_8e46e93c002da6498a2f(const type_0618045f23cc2043& self);
 
 //@ target seastar::foreign_ptr::copy() const noexcept
@@ -1064,6 +1117,7 @@ void contract_8e46e93c002da6498a2f(const type_0618045f23cc2043& self);
 //@ ensures foreign_ptr_copy_dispatched_to_owner(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._cpu != nullptr
 type_c5a0dbdf7bd74386 contract_9457da05c24cf049195f(const type_0618045f23cc2043& self) noexcept;
 
 //@ target seastar::internal::unwrap_sharded_arg(std::reference_wrapper<seastar::sharded<type-parameter-0-0>>)
@@ -1074,6 +1128,7 @@ type_c5a0dbdf7bd74386 contract_9457da05c24cf049195f(const type_0618045f23cc2043&
 //@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b62ebf8f431dc960 contract_9a0a249450ecfa1c6156(type_b47a4f0c06de7e9f arg);
 
 //@ target seastar::sharded::start_single(type-parameter-1-0 &&...) noexcept
@@ -1104,6 +1159,7 @@ type_985ccee9f848aaa0 contract_9b1730474c4f013a8b5c(type_df102ea150ef4e7e& self,
 //@ modifies r
 //@ modifies func
 //@ modifies args
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_b819190b54fa1bb1 contract_9c561f216882804f1c75(type_df102ea150ef4e7e& self, type_2031c8ec355bd2e4 r, type_4201cba68c0c3f34 func, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::sharded_parameter::evaluate() const
@@ -1114,6 +1170,7 @@ type_b819190b54fa1bb1 contract_9c561f216882804f1c75(type_df102ea150ef4e7e& self,
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._func != nullptr
 type_929260ad9b9ea9fe contract_9c60ab24cd6da226c725(const type_73c568d0c230d832& self);
 
 //@ target seastar::sharded::map::(lambda at include/seastar/core/sharded.hh:507:17)::operator()::(lambda at include/seastar/core/sharded.hh:509:79)::operator()::(lambda at include/seastar/core/sharded.hh:510:42)::operator()() const
@@ -1124,6 +1181,7 @@ type_929260ad9b9ea9fe contract_9c60ab24cd6da226c725(const type_73c568d0c230d832&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_9ce07b190c8a7f3c47ad(const type_4c1fea456d12e011& self);
 
 //@ target seastar::foreign_ptr::copy::(lambda at include/seastar/core/sharded.hh:1009:37)::operator()()
@@ -1134,6 +1192,7 @@ type_929260ad9b9ea9fe contract_9ce07b190c8a7f3c47ad(const type_4c1fea456d12e011&
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._value != nullptr
 type_929260ad9b9ea9fe contract_9f0072be546c409b9eb4(type_e77349117336decb& self);
 
 //@ target seastar::sharded::map_reduce0::(lambda at include/seastar/core/sharded.hh:483:28)::operator()::(lambda at include/seastar/core/sharded.hh:484:38)::operator()() const
@@ -1144,6 +1203,7 @@ type_929260ad9b9ea9fe contract_9f0072be546c409b9eb4(type_e77349117336decb& self)
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a0781d51fd4ac7335d1e(const type_fe398633f31524c3& self);
 
 //@ target seastar::sharded::map_reduce0(type-parameter-1-0, type-parameter-1-1, type-parameter-1-2)
@@ -1192,6 +1252,7 @@ type_645e0710ab362917 contract_a76fec5e8f525e45a642(type_099b3e150dc92202& self,
 //@ ensures sharded_instances_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_a7711e8b15d92c7c885c(type_b3b0127f4c4699e9& self);
 
 //@ target seastar::make_foreign(type-parameter-0-0)
@@ -1202,6 +1263,7 @@ void contract_a7711e8b15d92c7c885c(type_b3b0127f4c4699e9& self);
 //@ ensures sharded_result_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2ea5c0a92b66ae0a contract_ac5d135c19cc7b5db2a1(type_e632b7095b0bf32c ptr);
 
 //@ target seastar::sharded::local_shared() noexcept
@@ -1213,6 +1275,7 @@ type_2ea5c0a92b66ae0a contract_ac5d135c19cc7b5db2a1(type_e632b7095b0bf32c ptr);
 //@ ensures local_service_owned_by_current_shard(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_f0d3847c4f0207e9 contract_ae193c92dced66a7118e(type_df102ea150ef4e7e& self) noexcept;
 
 //@ target seastar::foreign_ptr::~foreign_ptr<PtrType>()
@@ -1225,6 +1288,7 @@ type_f0d3847c4f0207e9 contract_ae193c92dced66a7118e(type_df102ea150ef4e7e& self)
 //@ ensures foreign_ptr_destroyed_on_owner_shard(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._value == &old(self._value)
 void contract_afdd056cda7d978c757c(type_0618045f23cc2043& self);
 
 //@ target seastar::peering_sharded_service::peering_sharded_service<Service>() noexcept
@@ -1233,6 +1297,7 @@ void contract_afdd056cda7d978c757c(type_0618045f23cc2043& self);
 //@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
 //@ ensures sharded_instances_initialized(self)
+//@ ensures self._container == nullptr
 //@ throws false
 //@ modifies self
 void contract_b03a56a42f00bad252c2(type_099b3e150dc92202& self) noexcept;
@@ -1245,6 +1310,7 @@ void contract_b03a56a42f00bad252c2(type_099b3e150dc92202& self) noexcept;
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b1bb5366f707e92c5691(const type_94155ca1e6aeb663& self);
 
 //@ target seastar::sharded::invoke_on(type-parameter-1-0, seastar::smp_submit_to_options, type-parameter-1-1, type-parameter-1-2...) noexcept
@@ -1272,6 +1338,7 @@ type_985ccee9f848aaa0 contract_b29712851d3ebbfe9a53(type_df102ea150ef4e7e& self,
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._func != nullptr
 type_929260ad9b9ea9fe contract_b2d004e2cf4d4772a0b5(const type_c62d0fe8bc6ff4ed& self, type_269acf18e72eb956 params);
 
 //@ target seastar::sharded::map_reduce0(type-parameter-1-0, type-parameter-1-1, type-parameter-1-2) const
@@ -1301,6 +1368,7 @@ type_07dbc3983e5cb44f contract_b413cb82a93a55932553(const type_df102ea150ef4e7e&
 //@ ensures sharded_instances_reclaimed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._freed == &old(self._freed)
 void contract_b5d24e1fa7c6f58576fa(type_80cb2d1a5d15c735& self);
 
 //@ target seastar::sharded::start::(lambda at include/seastar/core/sharded.hh:645:15)::operator()(void *) const
@@ -1311,14 +1379,15 @@ void contract_b5d24e1fa7c6f58576fa(type_80cb2d1a5d15c735& self);
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies arg0_self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b6e179f05a45a3d08931(const type_0739c09de3db75c9& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::foreign_ptr::get_owner_shard() const noexcept
 //@ bind {"canonical_signature": "unsigned int () const noexcept", "id": "clang:b8a4a9de1b64e7377eda8d86481d3d45d49cdc4b1ac003c485f5050a0c92b587", "owner": {"column": 14, "file": "include/seastar/core/sharded.hh", "line": 1024, "offset": 42152}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "afa42947b17c44d5a392e20d986f25a4a217b17c777de76ea88a9deb284d8f3a", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-dev": {"dependency_fingerprint": "05e646fe72e1770fc650fed3dcf3169017b8497e95505814808a123613c67cd0", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-release": {"dependency_fingerprint": "42a8fb7e741e4392c94a0f5c600567f759897aef1f1cce7d62b90cc140e6ec66", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-debug": {"dependency_fingerprint": "cf6da6483cb6eca5afb4241273628193185fe094e539409bae0febb85907a7bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-dev": {"dependency_fingerprint": "547459d1c3002d54c8323a4c684af5d9d8ca327ebf904307f581445a0c7959ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-release": {"dependency_fingerprint": "73357d068667237e93bef294c6b1ee8c0187423bd8b34a625dc377448cd5a7d5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"children": [{"children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "OverloadedDeclRef", "spelling": "is_pointer_v", "type": ""}, {"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "DeclRefExpr", "type": "<dependent type>"}], "kind": "UnaryOperator", "type": "<dependent type>"}], "kind": "ParenExpr", "type": "<dependent type>"}, "kind": "expression"}], "display_name": "foreign_ptr<PtrType>", "kind": "ClassTemplate", "name": "foreign_ptr", "usr": "c:@N@seastar@ST>1#T@foreign_ptr"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt foreign_ptr_owner_shard(self) -> integer
+//@ pure
 //@ requires true
-//@ ensures result == foreign_ptr_owner_shard(self)
+//@ ensures result == self._cpu
 //@ throws false
 //@ modifies nothing
 unsigned int contract_b8a4a9de1b64e7377eda(const type_0618045f23cc2043& self) noexcept;
@@ -1332,6 +1401,7 @@ unsigned int contract_b8a4a9de1b64e7377eda(const type_0618045f23cc2043& self) no
 //@ ensures foreign_ptr_unwrapped_on_owner(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._value)
 type_6b5d1364bf04cc24 contract_b8b1aa0103affe711776(type_0618045f23cc2043& self) noexcept;
 
 //@ target seastar::sharded::local_is_initialized() const noexcept
@@ -1352,6 +1422,7 @@ bool contract_bcddbcad1bfc7265c379(const type_df102ea150ef4e7e& self) noexcept;
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_f0d3847c4f0207e9 contract_bd6805731b297cb5bf10(type_df102ea150ef4e7e& self);
 
 //@ target seastar::foreign_ptr::operator->()
@@ -1363,6 +1434,7 @@ type_f0d3847c4f0207e9 contract_bd6805731b297cb5bf10(type_df102ea150ef4e7e& self)
 //@ ensures foreign_ptr_deref_matches_wrapped(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._value == old(self._value) && &result != nullptr
 type_cf851f11b66cc1c4 contract_c0908adc37681beee811(const type_0618045f23cc2043& self);
 
 //@ target seastar::foreign_ptr::reset(type-parameter-0-0)
@@ -1389,6 +1461,7 @@ void contract_c171c55a7fefaeb43552(type_0618045f23cc2043& self, type_6db33a88b36
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c66fe37405ee0569dd32(const type_c3aa082a66474299& self);
 
 //@ target seastar::sharded::stop() noexcept
@@ -1401,6 +1474,7 @@ type_929260ad9b9ea9fe contract_c66fe37405ee0569dd32(const type_c3aa082a66474299&
 //@ ensures sharded_stop_clears_all_shards_on_completion(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_985ccee9f848aaa0 contract_c71e26bdb135c9293110(type_df102ea150ef4e7e& self) noexcept;
 
 //@ target seastar::sharded::invoke_on_others(seastar::smp_submit_to_options, type-parameter-1-0, type-parameter-1-1...) noexcept
@@ -1416,6 +1490,7 @@ type_985ccee9f848aaa0 contract_c71e26bdb135c9293110(type_df102ea150ef4e7e& self)
 //@ modifies self
 //@ modifies func
 //@ modifies args
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_c762648f57d98f5c28eb(type_df102ea150ef4e7e& self, type_db3dff7e9dea604c options, type_ebf8a72359821bd9 func, type_4eb9f275f2108bf9 args) noexcept;
 
 //@ target seastar::peering_sharded_service::peering_sharded_service<Service>(seastar::peering_sharded_service<Service> &&) noexcept
@@ -1427,6 +1502,7 @@ type_985ccee9f848aaa0 contract_c762648f57d98f5c28eb(type_df102ea150ef4e7e& self,
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_c84295a80a6614502718(type_099b3e150dc92202& self, type_f4afff5afb31450b arg0) noexcept;
 
 //@ target seastar::foreign_ptr::get()
@@ -1438,6 +1514,7 @@ void contract_c84295a80a6614502718(type_099b3e150dc92202& self, type_f4afff5afb3
 //@ ensures foreign_ptr_deref_matches_wrapped(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._value == old(self._value) && &result != nullptr
 type_1cdf95bd12e993d5 contract_c9c345148c75210f360f(const type_0618045f23cc2043& self);
 
 //@ target seastar::sharded::local() noexcept
@@ -1449,6 +1526,7 @@ type_1cdf95bd12e993d5 contract_c9c345148c75210f360f(const type_0618045f23cc2043&
 //@ ensures local_service_owned_by_current_shard(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_3fcce8706bacfd4c contract_cba193f8975cd97151bd(type_df102ea150ef4e7e& self) noexcept;
 
 //@ target seastar::sharded::invoke_on(unsigned int, type-parameter-1-0 &&, type-parameter-1-1 &&...)
@@ -1478,6 +1556,7 @@ type_bcb56df4778d1be4 contract_d0d4e240eb4c5e4c2a09(type_df102ea150ef4e7e& self,
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d1a7099fd2c7f69b144c(type_13b2ff0d4663f79e& self, unsigned int c);
 
 //@ target seastar::foreign_ptr::operator*()
@@ -1489,6 +1568,7 @@ type_929260ad9b9ea9fe contract_d1a7099fd2c7f69b144c(type_13b2ff0d4663f79e& self,
 //@ ensures foreign_ptr_deref_matches_wrapped(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_911756c335d8df27 contract_d5e0ee3960fdd37096fd(const type_0618045f23cc2043& self);
 
 //@ target seastar::peering_sharded_service::peering_sharded_service<Service>(const seastar::peering_sharded_service<Service> &)
@@ -1525,6 +1605,7 @@ type_985ccee9f848aaa0 contract_d9d6621d631c9edca1cc(type_df102ea150ef4e7e& self,
 //@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies instance
+//@ ensures result == (instance.stop())
 type_985ccee9f848aaa0 contract_da8e725ff98f3e9813b2(type_3fcce8706bacfd4c instance);
 
 //@ target seastar::sharded::start::(lambda at include/seastar/core/sharded.hh:639:9)::operator()()
@@ -1535,6 +1616,7 @@ type_985ccee9f848aaa0 contract_da8e725ff98f3e9813b2(type_3fcce8706bacfd4c instan
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_929260ad9b9ea9fe contract_db4579e753e1dca53c8d(type_340844767a7691f0& self);
 
 //@ target seastar::sharded::stop::(lambda at include/seastar/core/sharded.hh:724:9)::operator()(void *) const
@@ -1545,6 +1627,7 @@ type_929260ad9b9ea9fe contract_db4579e753e1dca53c8d(type_340844767a7691f0& self)
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies arg0_self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_de76352dc08e2b9b77a0(const type_b79bbd6f326bb5cb& self, type_bbccd59c2eb9b737 arg0_self);
 
 //@ target seastar::sharded::sharded<Service>(seastar::sharded<Service> &&)
@@ -1564,6 +1647,7 @@ void contract_e1a8ce79ae9601afdc5a(type_df102ea150ef4e7e& self, type_bbf9bf1cb18
 //@ ensures local_service_invoked_with_captured_func(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e2a1a120e7b340a31c0c(const type_7033c07ca51c6905& self);
 
 //@ target seastar::sharded::invoke_on(unsigned int, seastar::smp_submit_to_options, type-parameter-1-0 &&, type-parameter-1-1 &&...)
@@ -1594,17 +1678,16 @@ type_bcb56df4778d1be4 contract_e3db050ba90c5c754b73(type_df102ea150ef4e7e& self,
 //@ throws true
 //@ modifies self
 //@ modifies args
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e49774f291016a7f5f9d(type_2edd2052b67cf9d3& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::internal::either_sharded_or_local::either_sharded_or_local<Service>(seastar::sharded<type-parameter-0-0> &)
 //@ bind {"canonical_signature": "void (seastar::sharded<type-parameter-0-0> &)", "id": "clang:e5a627d7a8eadb0fafa15e9236bff064ef3d4c768175c407bf8653c79f547ab2", "owner": {"column": 5, "file": "include/seastar/core/sharded.hh", "line": 97, "offset": 3862}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "afa42947b17c44d5a392e20d986f25a4a217b17c777de76ea88a9deb284d8f3a", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-dev": {"dependency_fingerprint": "05e646fe72e1770fc650fed3dcf3169017b8497e95505814808a123613c67cd0", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-release": {"dependency_fingerprint": "42a8fb7e741e4392c94a0f5c600567f759897aef1f1cce7d62b90cc140e6ec66", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-debug": {"dependency_fingerprint": "cf6da6483cb6eca5afb4241273628193185fe094e539409bae0febb85907a7bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-dev": {"dependency_fingerprint": "547459d1c3002d54c8323a4c684af5d9d8ca327ebf904307f581445a0c7959ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-release": {"dependency_fingerprint": "73357d068667237e93bef294c6b1ee8c0187423bd8b34a625dc377448cd5a7d5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "either_sharded_or_local<Service>", "kind": "ClassTemplate", "name": "either_sharded_or_local", "usr": "c:@N@seastar@N@internal@ST>1#T@either_sharded_or_local"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_instances_initialized(self) -> bool
 //@ requires true
-//@ ensures sharded_instances_initialized(self)
+//@ ensures self._sharded == s
 //@ throws true
 //@ modifies self
-//@ modifies s
 void contract_e5a627d7a8eadb0fafa1(type_2795993b61ab72ab& self, type_7cfbee554cf598a2 s);
 
 //@ target seastar::foreign_ptr::destroy(type-parameter-0-0, unsigned int) noexcept
@@ -1626,6 +1709,7 @@ void contract_e6e28b4238bac9bd260a(type_0618045f23cc2043& self, type_6db33a88b36
 //@ ensures sharded_async_dispatched(result)
 //@ throws true
 //@ modifies arg0
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_eb76e6385e9ed22649a3(type_3fcce8706bacfd4c arg0);
 
 //@ target seastar::sharded::map_reduce::(lambda at include/seastar/core/sharded.hh:422:13)::operator()::(lambda at include/seastar/core/sharded.hh:423:42)::operator()()
@@ -1636,6 +1720,7 @@ type_985ccee9f848aaa0 contract_eb76e6385e9ed22649a3(type_3fcce8706bacfd4c arg0);
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ec58f94af348eaf681a5(type_23b5e2dbaa8c9f08& self);
 
 //@ target seastar::no_sharded_instance_exception::what() const noexcept
@@ -1646,6 +1731,7 @@ type_929260ad9b9ea9fe contract_ec58f94af348eaf681a5(type_23b5e2dbaa8c9f08& self)
 //@ ensures non_null_cstr(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._msg.c_str())
 type_387c7058f6e8c669 contract_f065b85b9ffac3f7e47e(const type_b3b0127f4c4699e9& self) noexcept;
 
 //@ target seastar::sharded::invoke_on_all(type-parameter-1-0, type-parameter-1-1...) noexcept
@@ -1659,14 +1745,14 @@ type_387c7058f6e8c669 contract_f065b85b9ffac3f7e47e(const type_b3b0127f4c4699e9&
 //@ modifies self
 //@ modifies func
 //@ modifies args
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_f269513f96f1c1b86887(type_df102ea150ef4e7e& self, type_ebf8a72359821bd9 func, type_4eb9f275f2108bf9 args) noexcept;
 
 //@ target seastar::internal::either_sharded_or_local::operator seastar::sharded<type-parameter-0-0> &()
 //@ bind {"canonical_signature": "seastar::sharded<type-parameter-0-0> &()", "id": "clang:f2c5b0997e14b66976aac725d804c51966843f732d9fedb159620e266f8b094f", "owner": {"column": 35, "file": "include/seastar/core/sharded.hh", "line": 616, "offset": 26708}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "afa42947b17c44d5a392e20d986f25a4a217b17c777de76ea88a9deb284d8f3a", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-dev": {"dependency_fingerprint": "05e646fe72e1770fc650fed3dcf3169017b8497e95505814808a123613c67cd0", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++23-release": {"dependency_fingerprint": "42a8fb7e741e4392c94a0f5c600567f759897aef1f1cce7d62b90cc140e6ec66", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-debug": {"dependency_fingerprint": "cf6da6483cb6eca5afb4241273628193185fe094e539409bae0febb85907a7bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-dev": {"dependency_fingerprint": "547459d1c3002d54c8323a4c684af5d9d8ca327ebf904307f581445a0c7959ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}, "c++26-release": {"dependency_fingerprint": "73357d068667237e93bef294c6b1ee8c0187423bd8b34a625dc377448cd5a7d5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "87abe2a184e7eb8eab6d7a161d57a97dee6606757850a5e5f4a922835e8f553e"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "either_sharded_or_local<Service>", "kind": "ClassTemplate", "name": "either_sharded_or_local", "usr": "c:@N@seastar@N@internal@ST>1#T@either_sharded_or_local"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/sharded.hh", "line": 615, "offset": 26656}, "end": {"column": 27, "file": "include/seastar/core/sharded.hh", "line": 615, "offset": 26672}}, "kind": "TemplateTypeParameter", "name": "Service"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sharded_entry_bound(self, result) -> bool
 //@ requires true
-//@ ensures sharded_entry_bound(self, result)
+//@ ensures result == self._sharded
 //@ throws true
 //@ modifies nothing
 type_7cfbee554cf598a2 contract_f2c5b0997e14b66976aa(type_2795993b61ab72ab& self);
@@ -1679,6 +1765,7 @@ type_7cfbee554cf598a2 contract_f2c5b0997e14b66976aa(type_2795993b61ab72ab& self)
 //@ ensures sharded_async_dispatched(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_f5053d3101089298e95e(type_4215903dbe8a675c& self) noexcept;
 
 //@ target seastar::sharded::start_single::(lambda at include/seastar/core/sharded.hh:660:30)::operator()()
@@ -1689,6 +1776,7 @@ type_985ccee9f848aaa0 contract_f5053d3101089298e95e(type_4215903dbe8a675c& self)
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._instances != nullptr
 type_929260ad9b9ea9fe contract_f51cbc2eb8293b9a8c7a(type_eb9699f04fe7d569& self);
 
 //@ target seastar::foreign_ptr::operator bool() const noexcept
@@ -1709,5 +1797,6 @@ bool contract_fceed834d193fbdad75b(const type_0618045f23cc2043& self);
 //@ ensures sharded_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_fdfeb249a1576e185c07(const type_25bcb3356cfa4062& self, unsigned int s);
 }

@@ -28,6 +28,7 @@ struct record_2688a024d7f3782efccd;
 //@ ensures server_connection_unlinked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a47e2d589f3abf3a076c(type_dfa6a246da3eb2da& self);
 
 //@ target seastar::experimental::websocket::server_connection::server_connection(seastar::experimental::websocket::server &, seastar::connected_socket &&)
@@ -40,5 +41,6 @@ void contract_a47e2d589f3abf3a076c(type_dfa6a246da3eb2da& self);
 //@ modifies self
 //@ modifies server
 //@ modifies fd
+//@ ensures &self != nullptr
 void contract_c9bfc3062c9c30825f30(type_dfa6a246da3eb2da& self, type_91b6626fe1667f44 server, type_030b7df3a951d024 fd);
 }

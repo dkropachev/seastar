@@ -59,6 +59,7 @@ bool contract_02055a0e862bd0490000(const type_743fcbf0d1a8ff05& self) noexcept;
 //@ ensures promise_failed_and_frame_destroyed(self, hndl)
 //@ throws false
 //@ modifies self.eptr
+//@ ensures &self == &old(self)
 void contract_17cf0471368ca6c98ca1(type_743fcbf0d1a8ff05& self, type_b14640abceeef68b hndl, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::return_exception(std::__exception_ptr::exception_ptr)
@@ -79,6 +80,7 @@ type_2104e56ef446302c contract_2debf0de1018d6387754(type_57beb24ed10e6c79 arg0);
 //@ throws false
 //@ modifies self.eptr
 //@ modifies eptr
+//@ ensures self.eptr == eptr
 void contract_31bca6726ed21f989447(type_743fcbf0d1a8ff05& self, type_016c9a098ab4a75d eptr) noexcept;
 
 //@ target seastar::internal::exception_awaiter::await_resume() noexcept
@@ -98,6 +100,7 @@ void contract_31d90fcdc22b5cf7c7a8(type_743fcbf0d1a8ff05& self) noexcept;
 //@ ensures exception_wrapper_holds_exception(result, t)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2104e56ef446302c contract_34b8ce6eba466b22b8d1(type_dc1ed78c45d9add3 t) noexcept;
 
 //@ target seastar::coroutine::operator co_await(seastar::coroutine::exception) noexcept
@@ -108,6 +111,7 @@ type_2104e56ef446302c contract_34b8ce6eba466b22b8d1(type_dc1ed78c45d9add3 t) noe
 //@ ensures awaiter_owns_exception(result, ex)
 //@ throws false
 //@ modifies ex
+//@ ensures &result != nullptr
 type_88c9a472bb8af8cd contract_4158ca3b90730803b263(type_2104e56ef446302c ex) noexcept;
 
 //@ target seastar::internal::exception_awaiter::exception_awaiter(seastar::internal::exception_awaiter &&)
@@ -128,6 +132,7 @@ void contract_758fe4237e107ace2142(type_743fcbf0d1a8ff05& self, type_b112b430b2d
 //@ throws false
 //@ modifies self.eptr
 //@ modifies eptr
+//@ ensures self.eptr == eptr
 void contract_a0bbc7374febda1e319e(type_762e46b161f35100& self, type_57beb24ed10e6c79 eptr) noexcept;
 
 //@ target seastar::coroutine::return_exception_ptr(std::__exception_ptr::exception_ptr) noexcept
@@ -138,6 +143,7 @@ void contract_a0bbc7374febda1e319e(type_762e46b161f35100& self, type_57beb24ed10
 //@ ensures exception_wrapper_holds_ptr(result, ex)
 //@ throws false
 //@ modifies ex
+//@ ensures &result != nullptr
 type_2104e56ef446302c contract_cd5cc4843d5e25f6b05d(type_57beb24ed10e6c79 ex) noexcept;
 
 //@ target seastar::internal::exception_awaiter::await_suspend::(lambda at include/seastar/coroutine/exception.hh:47:61)::operator()()
@@ -149,6 +155,7 @@ type_2104e56ef446302c contract_cd5cc4843d5e25f6b05d(type_57beb24ed10e6c79 ex) no
 //@ ensures captured_promise_failed_and_handle_destroyed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_de9e3a11276b372e1c80(type_3b322047a9a5a579& self);
 
 //@ target seastar::internal::exception_awaiter::exception_awaiter(const seastar::internal::exception_awaiter &)

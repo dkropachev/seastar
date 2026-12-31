@@ -30,6 +30,7 @@ struct record_972a008cb38f9117f6a5;
 //@ ensures integral_accumulated(self, now)
 //@ throws false
 //@ modifies self
+//@ ensures self._ts == now
 void contract_06c9c534813a269edb31(type_be5869628a75db15& self, type_808dafd5a136edbd now) noexcept;
 
 //@ target seastar::util::integrated_length::operator++() noexcept
@@ -40,6 +41,7 @@ void contract_06c9c534813a269edb31(type_be5869628a75db15& self, type_808dafd5a13
 //@ ensures length_incremented(self)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_9faba695c028f0bd contract_19ccf90fef964cd1e681(type_be5869628a75db15& self) noexcept;
 
 //@ target seastar::util::integrated_length::integral() const noexcept
@@ -51,6 +53,7 @@ type_9faba695c028f0bd contract_19ccf90fef964cd1e681(type_be5869628a75db15& self)
 //@ ensures integral_seconds(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_2a9954de5c2400226ba0(const type_be5869628a75db15& self) noexcept;
 
 //@ target seastar::util::integrated_length::integrated_length<T, Clock, Resolution>() noexcept
@@ -63,6 +66,7 @@ type_433ad827b46c52dd contract_2a9954de5c2400226ba0(const type_be5869628a75db15&
 //@ ensures integral_is_zero(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_2fd3e5bb0da561eb01d7(type_be5869628a75db15& self) noexcept;
 
 //@ target seastar::util::integrated_length::integrated_length<T, Clock, Resolution>(type-parameter-0-0) noexcept
@@ -75,6 +79,7 @@ void contract_2fd3e5bb0da561eb01d7(type_be5869628a75db15& self) noexcept;
 //@ ensures integral_is_zero(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == iv
 void contract_3d6662c17875c4527734(type_be5869628a75db15& self, type_e632b7095b0bf32c iv) noexcept;
 
 //@ target seastar::util::integrated_length::operator--(int) noexcept
@@ -85,6 +90,7 @@ void contract_3d6662c17875c4527734(type_be5869628a75db15& self, type_e632b7095b0
 //@ ensures length_decremented(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._value == old(self._value) - 1
 type_746a5f9f39e4df06 contract_3e5e458ce0b345183dd2(type_be5869628a75db15& self, int arg0) noexcept;
 
 //@ target seastar::util::integrated_length::operator=(type-parameter-0-0) noexcept
@@ -95,6 +101,7 @@ type_746a5f9f39e4df06 contract_3e5e458ce0b345183dd2(type_be5869628a75db15& self,
 //@ ensures length_equals_scalar(self, v)
 //@ throws false
 //@ modifies self
+//@ ensures self == v
 void contract_4c2cc1aba0969b500c90(type_be5869628a75db15& self, type_e632b7095b0bf32c v) noexcept;
 
 //@ target seastar::util::integrated_length::operator++(int) noexcept
@@ -105,6 +112,7 @@ void contract_4c2cc1aba0969b500c90(type_be5869628a75db15& self, type_e632b7095b0
 //@ ensures length_incremented(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._value == old(self._value) + 1
 type_746a5f9f39e4df06 contract_5244dbbc888f6fe6d52b(type_be5869628a75db15& self, int arg0) noexcept;
 
 //@ target seastar::util::integrated_length::operator!=(const seastar::util::integrated_length<T, Clock, Resolution> &) const noexcept
@@ -148,6 +156,7 @@ bool contract_ac45f8d9e1ac52e8f43f(const type_be5869628a75db15& self, type_1f48c
 //@ ensures length_decremented(self)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_9faba695c028f0bd contract_cb2996d9d87f929444ad(type_be5869628a75db15& self) noexcept;
 
 //@ target seastar::util::integrated_length::operator==(const type-parameter-0-0 &) const noexcept
@@ -170,5 +179,6 @@ bool contract_cd9cacc04517a9a3e52c(const type_be5869628a75db15& self, type_1f48c
 //@ ensures current_value(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._value)
 type_e632b7095b0bf32c contract_d7411e52b2e934db41b2(const type_be5869628a75db15& self) noexcept;
 }

@@ -1,0 +1,9 @@
+{
+  "target_id": "clang:542e7dfafcefe2948edad7506682589ac9c4cad5ece025618c122389ee860973",
+  "preserves": [
+    "_queued_requests"
+  ],
+  "entry_conditions": [
+    "io_queue_budget_valid(self)"
+  ]
+}

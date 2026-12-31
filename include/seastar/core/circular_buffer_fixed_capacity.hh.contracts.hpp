@@ -65,6 +65,7 @@ struct record_9c4d479611c0f9e6265d;
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._storage == old(self._storage) && &result != nullptr
 type_c298f7b5e40a8494 contract_0a8c77769644aa1be71e(const type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::push_front(type-parameter-0-0 &&)
@@ -76,6 +77,7 @@ type_c298f7b5e40a8494 contract_0a8c77769644aa1be71e(const type_36cff5114d9a1b63&
 //@ throws true
 //@ modifies self
 //@ modifies data
+//@ ensures self._begin == old(self._begin) - 1
 void contract_0cd0cfbd1f62428ab851(type_36cff5114d9a1b63& self, type_dc1ed78c45d9add3 data);
 
 //@ target seastar::circular_buffer_fixed_capacity::erase(seastar::circular_buffer_fixed_capacity::cbiterator<type-parameter-0-0>, seastar::circular_buffer_fixed_capacity::cbiterator<type-parameter-0-0>)
@@ -87,16 +89,15 @@ void contract_0cd0cfbd1f62428ab851(type_36cff5114d9a1b63& self, type_dc1ed78c45d
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (first)
 type_b939befe5e9530a1 contract_100b54fade0844187e59(type_36cff5114d9a1b63& self, type_ef9baedff2f457dd first, type_ef9baedff2f457dd last);
 
 //@ target seastar::circular_buffer_fixed_capacity::size() const
 //@ bind {"canonical_signature": "unsigned long () const", "id": "clang:13a459bab57b15bf4953506f1c1f832f7f3f01f080b48f2aa42a60ef4f249aba", "owner": {"column": 46, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 215, "offset": 6977}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b250011ab93d645dc25d5a306370d0ec350f576cbfdabc2ef13b26df6f5253b2", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}, "c++23-dev": {"dependency_fingerprint": "f5cca89f0cb0cbc55b7788a8c926801cb9b3714f9f1f05cfff35fad34e90d94f", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}, "c++23-release": {"dependency_fingerprint": "928e1a2593d7189c845c31e0544ecb48669742097cf7f100f7674b0a985035b2", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}, "c++26-debug": {"dependency_fingerprint": "799981ad043002dcbb90f732a144b03dcee93a674d174cd182a152b834e7e681", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}, "c++26-dev": {"dependency_fingerprint": "f946c915e880fa096f334d61d1bf1e1c4e99021b7e3661ae9cb66b180704c410", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}, "c++26-release": {"dependency_fingerprint": "7b4f34090a7aacfabcfb5df527484eae57bf2e7a727f58e057b2270976535d38", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9859719e6c9b5dfa5d43742e755e1750d2e56cc5d00856e6de6a182f31e33605"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "circular_buffer_fixed_capacity<T, Capacity>", "kind": "ClassTemplate", "name": "circular_buffer_fixed_capacity", "usr": "c:@N@seastar@ST>2#T#Nl@circular_buffer_fixed_capacity"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 212, "offset": 6889}, "end": {"column": 21, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 212, "offset": 6899}}, "kind": "TemplateTypeParameter", "name": "T"}, {"extent": {"begin": {"column": 23, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 212, "offset": 6901}, "end": {"column": 38, "file": "include/seastar/core/circular_buffer_fixed_capacity.hh", "line": 212, "offset": 6916}}, "kind": "NonTypeTemplateParameter", "name": "Capacity"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt fixed_ring_bounds_valid(self) -> bool
-//@ antt fixed_ring_sequence_consistent(self, result) -> bool
-//@ requires fixed_ring_bounds_valid(self)
-//@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
+//@ requires true
+//@ ensures result == self._end - self._begin
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_13a459bab57b15bf4953(const type_36cff5114d9a1b63& self);
@@ -112,6 +113,7 @@ type_1ccd4ff48d738a8a contract_13a459bab57b15bf4953(const type_36cff5114d9a1b63&
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cc386e7ebe2da77f contract_14d96fbb83da3727b471(const type_8f2d97acc2472365& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::operator=(seastar::circular_buffer_fixed_capacity<T, Capacity> &&) noexcept
@@ -124,6 +126,7 @@ type_cc386e7ebe2da77f contract_14d96fbb83da3727b471(const type_8f2d97acc2472365&
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_8e440f0e11a604db contract_15284088bc13025c0cfb(type_36cff5114d9a1b63& self, type_c2d4fffb58ef735a x) noexcept;
 
 //@ target seastar::circular_buffer_fixed_capacity::cbegin() const
@@ -135,6 +138,7 @@ type_8e440f0e11a604db contract_15284088bc13025c0cfb(type_36cff5114d9a1b63& self,
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._storage == old(self._storage) && &result != nullptr
 type_c298f7b5e40a8494 contract_23955e6cdf07d29ad53d(const type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::emplace_back(type-parameter-1-0 &&...)
@@ -146,6 +150,7 @@ type_c298f7b5e40a8494 contract_23955e6cdf07d29ad53d(const type_36cff5114d9a1b63&
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._end == old(self._end) + 1
 type_f6921085750cc129 contract_275b40ba77898bfc30d9(type_36cff5114d9a1b63& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::cbiterator<ValueType>()
@@ -156,6 +161,7 @@ type_f6921085750cc129 contract_275b40ba77898bfc30d9(type_36cff5114d9a1b63& self,
 //@ ensures fixed_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_2b7b612317adcbdb6ba6(type_8f2d97acc2472365& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::capacity() const
@@ -168,6 +174,7 @@ void contract_2b7b612317adcbdb6ba6(type_8f2d97acc2472365& self);
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_2b84881a61e23baa0949(const type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::cbiterator<ValueType>(std::conditional<std::is_const_v<type-parameter-1-0>, const seastar::circular_buffer_fixed_capacity::maybe_storage, seastar::circular_buffer_fixed_capacity::maybe_storage>::type *, unsigned long) noexcept
@@ -176,6 +183,7 @@ type_1ccd4ff48d738a8a contract_2b84881a61e23baa0949(const type_36cff5114d9a1b63&
 //@ antt fixed_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures fixed_ring_bounds_valid(self)
+//@ ensures self._start == start && self._idx == idx
 //@ throws false
 //@ modifies self
 //@ modifies start
@@ -187,6 +195,7 @@ void contract_2d45809cadb308d65cc2(type_8f2d97acc2472365& self, type_f7aaa05164d
 //@ antt fixed_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures fixed_ring_bounds_valid(self)
+//@ ensures self._begin == 0 && self._end == 0
 //@ throws true
 //@ modifies self
 void contract_31e92fa4600322eb695c(type_36cff5114d9a1b63& self);
@@ -200,6 +209,7 @@ void contract_31e92fa4600322eb695c(type_36cff5114d9a1b63& self);
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._storage != nullptr
 type_20a548915dd456af contract_3776d7949032043c9db4(type_36cff5114d9a1b63& self, type_1ccd4ff48d738a8a idx);
 
 //@ target seastar::circular_buffer_fixed_capacity::obj(unsigned long) const
@@ -211,6 +221,7 @@ type_20a548915dd456af contract_3776d7949032043c9db4(type_36cff5114d9a1b63& self,
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._storage == old(self._storage) && &result != nullptr
 type_641ab19403d6701b contract_3cc21eb7ff4fb5f397dc(const type_36cff5114d9a1b63& self, type_1ccd4ff48d738a8a idx);
 
 //@ target seastar::circular_buffer_fixed_capacity::end()
@@ -222,6 +233,7 @@ type_641ab19403d6701b contract_3cc21eb7ff4fb5f397dc(const type_36cff5114d9a1b63&
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._storage != nullptr
 type_ef9baedff2f457dd contract_41f42baa6e78ab1bf4ad(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::circular_buffer_fixed_capacity<T, Capacity>(seastar::circular_buffer_fixed_capacity<T, Capacity> &&) noexcept
@@ -234,6 +246,7 @@ type_ef9baedff2f457dd contract_41f42baa6e78ab1bf4ad(type_36cff5114d9a1b63& self)
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_42276360230c1d2c7ea7(type_36cff5114d9a1b63& self, type_c2d4fffb58ef735a x) noexcept;
 
 //@ target seastar::circular_buffer_fixed_capacity::back()
@@ -247,6 +260,7 @@ void contract_42276360230c1d2c7ea7(type_36cff5114d9a1b63& self, type_c2d4fffb58e
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_4f852ec92444b7f30783(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::clear()
@@ -257,6 +271,7 @@ type_f6921085750cc129 contract_4f852ec92444b7f30783(type_36cff5114d9a1b63& self)
 //@ ensures fixed_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._begin == &old(self._begin)
 void contract_53dca1bfa479ef576fed(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::maybe_storage::~maybe_storage()
@@ -267,6 +282,7 @@ void contract_53dca1bfa479ef576fed(type_36cff5114d9a1b63& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_5a1cb5b4211bf52a432c(type_84b27b05d4ac7a03& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::~circular_buffer_fixed_capacity<T, Capacity>()
@@ -278,6 +294,7 @@ void contract_5a1cb5b4211bf52a432c(type_84b27b05d4ac7a03& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_5a59ca6a069c92a2922f(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator+(long) const
@@ -289,6 +306,7 @@ void contract_5a59ca6a069c92a2922f(type_36cff5114d9a1b63& self);
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._start == old(self._start) && &result != nullptr
 type_48cdd8e6cfb5befd contract_5c23b6fa4080bffae5a8(const type_8f2d97acc2472365& self, type_35dbd3f4a0ab2cbb n);
 
 //@ target seastar::circular_buffer_fixed_capacity::push_back(const type-parameter-0-0 &)
@@ -299,6 +317,7 @@ type_48cdd8e6cfb5befd contract_5c23b6fa4080bffae5a8(const type_8f2d97acc2472365&
 //@ ensures fixed_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._end == old(self._end) + 1
 void contract_606bbff5e63cfbc41061(type_36cff5114d9a1b63& self, type_1f48c1a6649c43dd data);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator>(const seastar::circular_buffer_fixed_capacity::cbiterator<ValueType> &) const
@@ -310,6 +329,7 @@ void contract_606bbff5e63cfbc41061(type_36cff5114d9a1b63& self, type_1f48c1a6649
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._idx != nullptr
 bool contract_6458b6f481d0947fb978(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator-(const seastar::circular_buffer_fixed_capacity::cbiterator<ValueType> &) const
@@ -322,6 +342,7 @@ bool contract_6458b6f481d0947fb978(const type_8f2d97acc2472365& self, type_53b5f
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._idx - rhs._idx)
 type_35dbd3f4a0ab2cbb contract_66567c64c73283328e28(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
 
 //@ target seastar::circular_buffer_fixed_capacity::pop_back()
@@ -334,6 +355,7 @@ type_35dbd3f4a0ab2cbb contract_66567c64c73283328e28(const type_8f2d97acc2472365&
 //@ ensures fixed_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._end == old(self._end) - 1
 void contract_68f876df0b9e3cdd8336(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator>=(const seastar::circular_buffer_fixed_capacity::cbiterator<ValueType> &) const
@@ -345,6 +367,7 @@ void contract_68f876df0b9e3cdd8336(type_36cff5114d9a1b63& self);
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._idx != nullptr
 bool contract_6b36a33f90dd8b263ff5(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
 
 //@ target seastar::circular_buffer_fixed_capacity::front()
@@ -358,6 +381,7 @@ bool contract_6b36a33f90dd8b263ff5(const type_8f2d97acc2472365& self, type_53b5f
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_73f4dd8352ee5d607677(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator++()
@@ -369,6 +393,7 @@ type_f6921085750cc129 contract_73f4dd8352ee5d607677(type_36cff5114d9a1b63& self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_5a9c7bfb94a4a76a contract_7bb91b61bc1992b7d20a(type_8f2d97acc2472365& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator==(const seastar::circular_buffer_fixed_capacity::cbiterator<ValueType> &) const
@@ -378,6 +403,7 @@ type_5a9c7bfb94a4a76a contract_7bb91b61bc1992b7d20a(type_8f2d97acc2472365& self)
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
+//@ ensures result == (self._idx == rhs._idx)
 //@ throws true
 //@ modifies nothing
 bool contract_87bb78b44a63499c6d96(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
@@ -391,6 +417,7 @@ bool contract_87bb78b44a63499c6d96(const type_8f2d97acc2472365& self, type_53b5f
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_5a9c7bfb94a4a76a contract_8f63e7b2d03733f270a3(type_8f2d97acc2472365& self, type_35dbd3f4a0ab2cbb n);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator-=(long)
@@ -402,6 +429,7 @@ type_5a9c7bfb94a4a76a contract_8f63e7b2d03733f270a3(type_8f2d97acc2472365& self,
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_5a9c7bfb94a4a76a contract_969f3f7ea62780239410(type_8f2d97acc2472365& self, type_35dbd3f4a0ab2cbb n);
 
 //@ target seastar::circular_buffer_fixed_capacity::pop_front()
@@ -414,6 +442,7 @@ type_5a9c7bfb94a4a76a contract_969f3f7ea62780239410(type_8f2d97acc2472365& self,
 //@ ensures fixed_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._begin == old(self._begin) + 1
 void contract_9e12883dec7f208e28bc(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator--()
@@ -425,6 +454,7 @@ void contract_9e12883dec7f208e28bc(type_36cff5114d9a1b63& self);
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_5a9c7bfb94a4a76a contract_a06c51ccf3d85864e65c(type_8f2d97acc2472365& self);
 
 //@ target seastar::operator+(long, seastar::circular_buffer_fixed_capacity::cbiterator<ValueType>)
@@ -435,6 +465,7 @@ type_5a9c7bfb94a4a76a contract_a06c51ccf3d85864e65c(type_8f2d97acc2472365& self)
 //@ ensures fixed_ring_sequence_consistent(n, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (i + n)
 type_48cdd8e6cfb5befd contract_a91d5390534ea8356f01(type_35dbd3f4a0ab2cbb n, type_48cdd8e6cfb5befd i);
 
 //@ target seastar::circular_buffer_fixed_capacity::empty() const
@@ -444,6 +475,7 @@ type_48cdd8e6cfb5befd contract_a91d5390534ea8356f01(type_35dbd3f4a0ab2cbb n, typ
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
+//@ ensures result == (self._begin == self._end)
 //@ throws true
 //@ modifies nothing
 bool contract_ab5e37a3aa34f1cb2d6a(const type_36cff5114d9a1b63& self);
@@ -457,6 +489,7 @@ bool contract_ab5e37a3aa34f1cb2d6a(const type_36cff5114d9a1b63& self);
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._storage == old(self._storage) && &result != nullptr
 type_c298f7b5e40a8494 contract_ae07280944d68f7efbaa(const type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::push_back(type-parameter-0-0 &&)
@@ -468,6 +501,7 @@ type_c298f7b5e40a8494 contract_ae07280944d68f7efbaa(const type_36cff5114d9a1b63&
 //@ throws true
 //@ modifies self
 //@ modifies data
+//@ ensures self._end == old(self._end) + 1
 void contract_b2fc592627a18de542c0(type_36cff5114d9a1b63& self, type_dc1ed78c45d9add3 data);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator->() const
@@ -482,6 +516,7 @@ void contract_b2fc592627a18de542c0(type_36cff5114d9a1b63& self, type_dc1ed78c45d
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4daed925b6ba9665 contract_b3b1548fe8dc44b48791(const type_8f2d97acc2472365& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::begin() const
@@ -493,6 +528,7 @@ type_4daed925b6ba9665 contract_b3b1548fe8dc44b48791(const type_8f2d97acc2472365&
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._storage == old(self._storage) && &result != nullptr
 type_c298f7b5e40a8494 contract_b42d0eb63eb42348da13(const type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator-(long) const
@@ -504,6 +540,7 @@ type_c298f7b5e40a8494 contract_b42d0eb63eb42348da13(const type_36cff5114d9a1b63&
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._start == old(self._start) && &result != nullptr
 type_48cdd8e6cfb5befd contract_b554d9407c334cc0c6cf(const type_8f2d97acc2472365& self, type_35dbd3f4a0ab2cbb n);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator!=(const seastar::circular_buffer_fixed_capacity::cbiterator<ValueType> &) const
@@ -513,6 +550,7 @@ type_48cdd8e6cfb5befd contract_b554d9407c334cc0c6cf(const type_8f2d97acc2472365&
 //@ antt fixed_ring_sequence_consistent(self, result) -> bool
 //@ requires fixed_ring_bounds_valid(self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
+//@ ensures result == (self._idx != rhs._idx)
 //@ throws true
 //@ modifies nothing
 bool contract_c1664793f440bc082737(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
@@ -526,6 +564,7 @@ bool contract_c1664793f440bc082737(const type_8f2d97acc2472365& self, type_53b5f
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._idx == old(self._idx) + 1
 type_48cdd8e6cfb5befd contract_c174144f73e3decba0f6(type_8f2d97acc2472365& self, int arg0);
 
 //@ target seastar::calc_circular_buffer_capacity()
@@ -536,6 +575,7 @@ type_48cdd8e6cfb5befd contract_c174144f73e3decba0f6(type_8f2d97acc2472365& self,
 //@ ensures fixed_ring_sequence_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_c27d880428a74c3ab2c9();
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator<=(const seastar::circular_buffer_fixed_capacity::cbiterator<ValueType> &) const
@@ -547,6 +587,7 @@ type_1ccd4ff48d738a8a contract_c27d880428a74c3ab2c9();
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._idx != nullptr
 bool contract_c5e9713592ba35a7c858(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
 
 //@ target seastar::circular_buffer_fixed_capacity::mask(unsigned long)
@@ -558,6 +599,7 @@ bool contract_c5e9713592ba35a7c858(const type_8f2d97acc2472365& self, type_53b5f
 //@ ensures fixed_ring_sequence_consistent(idx, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_ce06afe1d60153e8d57c(type_1ccd4ff48d738a8a idx);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator--(int)
@@ -569,6 +611,7 @@ type_1ccd4ff48d738a8a contract_ce06afe1d60153e8d57c(type_1ccd4ff48d738a8a idx);
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._idx == old(self._idx) - 1
 type_48cdd8e6cfb5befd contract_d315c7e895ce5ee7fc4f(type_8f2d97acc2472365& self, int arg0);
 
 //@ target seastar::circular_buffer_fixed_capacity::push_front(const type-parameter-0-0 &)
@@ -579,6 +622,7 @@ type_48cdd8e6cfb5befd contract_d315c7e895ce5ee7fc4f(type_8f2d97acc2472365& self,
 //@ ensures fixed_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._begin == old(self._begin) - 1
 void contract_de92bb65f740b1607ff4(type_36cff5114d9a1b63& self, type_1f48c1a6649c43dd data);
 
 //@ target seastar::circular_buffer_fixed_capacity::begin()
@@ -590,6 +634,7 @@ void contract_de92bb65f740b1607ff4(type_36cff5114d9a1b63& self, type_1f48c1a6649
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._storage != nullptr
 type_ef9baedff2f457dd contract_e522d383a4cac62fd882(type_36cff5114d9a1b63& self);
 
 //@ target seastar::circular_buffer_fixed_capacity::emplace_front(type-parameter-1-0 &&...)
@@ -601,6 +646,7 @@ type_ef9baedff2f457dd contract_e522d383a4cac62fd882(type_36cff5114d9a1b63& self)
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._begin == old(self._begin) - 1
 type_f6921085750cc129 contract_ee240e86ab9958080ee6(type_36cff5114d9a1b63& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::circular_buffer_fixed_capacity::operator[](unsigned long)
@@ -614,6 +660,7 @@ type_f6921085750cc129 contract_ee240e86ab9958080ee6(type_36cff5114d9a1b63& self,
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_f120233af7d382baf5b0(type_36cff5114d9a1b63& self, type_1ccd4ff48d738a8a idx);
 
 //@ target seastar::circular_buffer_fixed_capacity::maybe_storage::maybe_storage() noexcept
@@ -623,6 +670,7 @@ type_f6921085750cc129 contract_f120233af7d382baf5b0(type_36cff5114d9a1b63& self,
 //@ ensures fixed_ring_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_f8ddbc2d476254f160a8(type_84b27b05d4ac7a03& self) noexcept;
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator<(const seastar::circular_buffer_fixed_capacity::cbiterator<ValueType> &) const
@@ -634,6 +682,7 @@ void contract_f8ddbc2d476254f160a8(type_84b27b05d4ac7a03& self) noexcept;
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._idx != nullptr
 bool contract_fd13d566851449e1fd99(const type_8f2d97acc2472365& self, type_53b5f2de92ff0fff rhs);
 
 //@ target seastar::circular_buffer_fixed_capacity::cbiterator::operator[](long) const
@@ -647,5 +696,6 @@ bool contract_fd13d566851449e1fd99(const type_8f2d97acc2472365& self, type_53b5f
 //@ ensures fixed_ring_bounds_valid(self) && fixed_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cc386e7ebe2da77f contract_ffdd32ece7f2dbbc65a7(const type_8f2d97acc2472365& self, type_35dbd3f4a0ab2cbb n);
 }

@@ -1,0 +1,5 @@
+{
+  "target_id": "clang:e28bd5e5533f84559e3e152af7967f343617e5902b74c4f48a08f7095d6431b3",
+  "translation_unit": "src/rpc/rpc.cc",
+  "preserves": ["_task", "_prev_sg"]
+}

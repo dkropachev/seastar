@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: Apache-2.0
+mod arithmetic;
+mod ast;
+mod effects;
+mod proof;
+use ast::{Input, Node};
+use proof::Cut;
+use std::path::Path;
+type Case = (
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    fn(&mut Cut, &str, &Node),
+);
+const CASES: &[Case] = &[
+];
+fn main() {
+    let args: Vec<_> = std::env::args().collect();
+    let [_, root, build, version, target] = args.as_slice() else {
+        panic!("usage: seastar-regression ROOT BUILD before|after ID")
+    };
+    assert!(matches!(version.as_str(), "before" | "after"));
+    let input = Input::new(Path::new(root), Path::new(build));
+    let &(id, file, selector, signature, clause, lower) =
+        CASES.iter().find(|x| x.0 == target).unwrap();
+    let (body, src, binding) = input.extract(file, selector, signature);
+    if body.is_null() {
+        assert_eq!(id, "3472");
+        println!(
+            "{}",
+            serde_json::json!({"id":id,"status":"not-compiled","binding":binding})
+        );
+        return;
+    }
+    let mut c = Cut::default();
+    lower(&mut c, &src, &body);
+    println!("{}", c.verify(id, clause, binding, version == "before"));
+}

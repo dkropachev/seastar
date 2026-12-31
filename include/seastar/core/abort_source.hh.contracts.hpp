@@ -145,13 +145,11 @@ void contract_5ae1f133ebb11fa46cfd(type_47e68346a571dad0& self, type_a0f3a240a59
 //@ bind {"canonical_signature": "const char *() const noexcept", "id": "clang:5e5b2adae8f4ea5f18ff01c2fa8bdd21bb363e27617c26a88d67c6de7a195cce", "owner": {"column": 25, "file": "include/seastar/core/abort_source.hh", "line": 47, "offset": 1387}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "7bfc1ed2876dc161e030211f5dd4e640f1c06df0066c0c95d4f379fd35f1b4e8", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++23-dev": {"dependency_fingerprint": "fcd49ac35583a79be67c442be8cd2c6af117dbc65f66b211e96ccf35d6f8142e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++23-release": {"dependency_fingerprint": "1871cffae991efdb855d04bbe877dac03e90c5046da927b9fe55fa838f4111ce", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-debug": {"dependency_fingerprint": "8b07139dde245530c125a0ab18442baff5783ba01dd2e250b0e715f056c5d782", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-dev": {"dependency_fingerprint": "deaa8180b36214ae0b589afd3b56717d234f1701631428a6b24d762d24ab62bd", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-release": {"dependency_fingerprint": "752fb81ea0b0bf6c85d0c695c04ed5cfa72b9dd28671709c93e094e233e32d6b", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt non_null_cstr(result) -> bool
 //@ requires true
-//@ ensures non_null_cstr(result)
+//@ ensures result != nullptr
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_5e5b2adae8f4ea5f18ff(const type_07d369a713a088ae& self) noexcept;
-
 //@ target seastar::abort_source::get_default_exception() const noexcept
 //@ bind {"canonical_signature": "std::__exception_ptr::exception_ptr () const noexcept", "id": "clang:672fcdafb77e06ea0f9eaab73919412647e79acb4823b48821d4fa5cc8582ddf", "owner": {"column": 32, "file": "include/seastar/core/abort_source.hh", "line": 222, "offset": 8938}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "7bfc1ed2876dc161e030211f5dd4e640f1c06df0066c0c95d4f379fd35f1b4e8", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++23-dev": {"dependency_fingerprint": "fcd49ac35583a79be67c442be8cd2c6af117dbc65f66b211e96ccf35d6f8142e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++23-release": {"dependency_fingerprint": "1871cffae991efdb855d04bbe877dac03e90c5046da927b9fe55fa838f4111ce", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-debug": {"dependency_fingerprint": "8b07139dde245530c125a0ab18442baff5783ba01dd2e250b0e715f056c5d782", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-dev": {"dependency_fingerprint": "deaa8180b36214ae0b589afd3b56717d234f1701631428a6b24d762d24ab62bd", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-release": {"dependency_fingerprint": "752fb81ea0b0bf6c85d0c695c04ed5cfa72b9dd28671709c93e094e233e32d6b", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -161,6 +159,7 @@ type_387c7058f6e8c669 contract_5e5b2adae8f4ea5f18ff(const type_07d369a713a088ae&
 //@ ensures default_exception_stable(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_57beb24ed10e6c79 contract_672fcdafb77e06ea0f9e(const type_7456275cf07e6a53& self) noexcept;
 
 //@ target seastar::abort_source::~abort_source()
@@ -171,15 +170,15 @@ type_57beb24ed10e6c79 contract_672fcdafb77e06ea0f9e(const type_7456275cf07e6a53&
 //@ ensures subscriptions_empty(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_680b8349e9773115b2b9(type_7456275cf07e6a53& self);
 
 //@ target seastar::abort_source::abort_requested_exception_ptr() const noexcept
 //@ bind {"canonical_signature": "const std::__exception_ptr::exception_ptr &() const noexcept", "id": "clang:81d4190205a1b91cf83f281ae112aa5e9ed8a80333af388624b5b7a116fb3a6d", "owner": {"column": 31, "file": "include/seastar/core/abort_source.hh", "line": 210, "offset": 8328}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "7bfc1ed2876dc161e030211f5dd4e640f1c06df0066c0c95d4f379fd35f1b4e8", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++23-dev": {"dependency_fingerprint": "fcd49ac35583a79be67c442be8cd2c6af117dbc65f66b211e96ccf35d6f8142e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++23-release": {"dependency_fingerprint": "1871cffae991efdb855d04bbe877dac03e90c5046da927b9fe55fa838f4111ce", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-debug": {"dependency_fingerprint": "8b07139dde245530c125a0ab18442baff5783ba01dd2e250b0e715f056c5d782", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-dev": {"dependency_fingerprint": "deaa8180b36214ae0b589afd3b56717d234f1701631428a6b24d762d24ab62bd", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}, "c++26-release": {"dependency_fingerprint": "752fb81ea0b0bf6c85d0c695c04ed5cfa72b9dd28671709c93e094e233e32d6b", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "f797a4a24d12ed04fa791a86d062e7e833195aa430d2ba4ccc22a42222d5bf15"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt same_exception_ptr(result, self) -> bool
-//@ requires on_owner_shard(self)
-//@ ensures same_exception_ptr(result, self)
+//@ requires true
+//@ ensures result == self._ex
 //@ throws false
 //@ modifies nothing
 type_d685256372b2927f contract_81d4190205a1b91cf83f(const type_7456275cf07e6a53& self) noexcept;
@@ -220,6 +219,7 @@ void contract_a713dc88105508395973(type_7456275cf07e6a53& self, type_57beb24ed10
 //@ ensures invoked_once(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_aa2a7e00a88133083596(const type_fb4e3fb6f3cb68dc& self, type_bf664c6bd016d746 arg0) noexcept;
 
 //@ target seastar::abort_source::do_request_abort(std::optional<std::__exception_ptr::exception_ptr>) noexcept

@@ -1,0 +1,35 @@
+schema_version = 1
+
+[project]
+name = "liburing"
+language = "cpp"
+source_roots = ["src"]
+exclude_prefixes = [
+    "src/arch",
+    "src/ffi.c",
+    "src/include/liburing",
+    "src/int_flags.h",
+    "src/lib.h",
+    "src/nolibc.c",
+    "src/sanitize.c",
+    "src/setup.h",
+    "src/syscall.c",
+    "src/syscall.h",
+    "src/version.c",
+]
+
+[toolchain]
+image = "ghcr.io/dkropachev/cpp-contracts-toolchain:pinned"
+lock_file = "contracts/toolchain.lock"
+antt_kernel = "both"
+allow_axioms = false
+allow_holes = false
+
+[boundaries]
+registry = "contracts/boundaries.toml"
+require_canonical = false
+
+[profiles.gnu11-release]
+std = "gnu11"
+mode = "release"
+target_triple = "x86_64-unknown-linux-gnu"

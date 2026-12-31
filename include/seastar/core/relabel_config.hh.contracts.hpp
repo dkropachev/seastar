@@ -32,6 +32,7 @@ struct record_fb2f80e5901951e68b47;
 //@ ensures relabel_rule_pattern_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == expr
 void contract_0046e3111bf9900b4fcd(type_aa4c3e71931f2d5e& self, type_387c7058f6e8c669 expr);
 
 //@ target seastar::metrics::relabel_config_regex::match(const std::basic_string<char> &) const noexcept
@@ -44,6 +45,7 @@ void contract_0046e3111bf9900b4fcd(type_aa4c3e71931f2d5e& self, type_387c7058f6e
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._regex != nullptr
 bool contract_5751301840ae962851f4(const type_aa4c3e71931f2d5e& self, type_ddaeb94057014449 str) noexcept;
 
 //@ target seastar::metrics::relabel_config_regex::regex() const noexcept
@@ -54,6 +56,7 @@ bool contract_5751301840ae962851f4(const type_aa4c3e71931f2d5e& self, type_ddaeb
 //@ requires relabel_rule_pattern_valid(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
+//@ ensures result == self._regex
 //@ throws false
 //@ modifies nothing
 type_beaa7a5f173af5b9 contract_916ade02afd5005d13a0(const type_aa4c3e71931f2d5e& self) noexcept;
@@ -68,6 +71,7 @@ type_beaa7a5f173af5b9 contract_916ade02afd5005d13a0(const type_aa4c3e71931f2d5e&
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == expr
 type_fe07d393bd64e1d2 contract_9990ae9fd9b64a6d8be5(type_aa4c3e71931f2d5e& self, type_387c7058f6e8c669 expr);
 
 //@ target seastar::metrics::relabel_config_regex::str() const noexcept
@@ -78,6 +82,7 @@ type_fe07d393bd64e1d2 contract_9990ae9fd9b64a6d8be5(type_aa4c3e71931f2d5e& self,
 //@ requires relabel_rule_pattern_valid(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
+//@ ensures result == self._regex_str
 //@ throws false
 //@ modifies nothing
 type_ddaeb94057014449 contract_a9622cf9e75d8cf76fe5(const type_aa4c3e71931f2d5e& self) noexcept;
@@ -92,6 +97,7 @@ type_ddaeb94057014449 contract_a9622cf9e75d8cf76fe5(const type_aa4c3e71931f2d5e&
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == expr
 type_fe07d393bd64e1d2 contract_a962e5eb40489ffb414c(type_aa4c3e71931f2d5e& self, type_ddaeb94057014449 expr);
 
 //@ target seastar::metrics::relabel_config_regex::relabel_config_regex()
@@ -102,6 +108,7 @@ type_fe07d393bd64e1d2 contract_a962e5eb40489ffb414c(type_aa4c3e71931f2d5e& self,
 //@ ensures relabel_rule_pattern_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_dfd4bf74796c1902ae44(type_aa4c3e71931f2d5e& self);
 
 //@ target seastar::metrics::relabel_config_regex::empty() const noexcept
@@ -114,6 +121,7 @@ void contract_dfd4bf74796c1902ae44(type_aa4c3e71931f2d5e& self);
 //@ ensures relabel_rule_pattern_valid(self) && relabel_transform_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._regex_str.empty())
 bool contract_f39d19c7039cd4e703aa(const type_aa4c3e71931f2d5e& self) noexcept;
 
 //@ target seastar::metrics::relabel_config_regex::relabel_config_regex(const std::basic_string<char> &)
@@ -124,5 +132,6 @@ bool contract_f39d19c7039cd4e703aa(const type_aa4c3e71931f2d5e& self) noexcept;
 //@ ensures relabel_rule_pattern_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == expr
 void contract_fdf6f4f8f00a254a3e1c(type_aa4c3e71931f2d5e& self, type_ddaeb94057014449 expr);
 }

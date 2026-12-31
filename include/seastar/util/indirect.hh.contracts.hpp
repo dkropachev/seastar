@@ -27,6 +27,7 @@ struct type_c0209296fed1c800;
 //@ ensures dereferenced_values_ordered(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_2917b47bf02be5460603(const type_005cad1198b9a89f& self, type_431ae13d1f8f76a5 i1, type_431ae13d1f8f76a5 i2);
 
 //@ target seastar::indirect_less::indirect_less<Pointer, Less>(type-parameter-0-1)
@@ -38,6 +39,7 @@ bool contract_2917b47bf02be5460603(const type_005cad1198b9a89f& self, type_431ae
 //@ ensures indirect_functor_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == cmp
 void contract_2ebc4b297546d6e716c3(type_005cad1198b9a89f& self, type_ae5239ec63f28cd4 cmp);
 
 //@ target seastar::indirect_equal_to::operator()(const type-parameter-0-0 &, const type-parameter-0-0 &) const
@@ -49,6 +51,7 @@ void contract_2ebc4b297546d6e716c3(type_005cad1198b9a89f& self, type_ae5239ec63f
 //@ ensures dereferenced_values_equal(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_345b347a64ada3677076(const type_b0352b3be3d7033d& self, type_431ae13d1f8f76a5 i1, type_431ae13d1f8f76a5 i2);
 
 //@ target seastar::indirect_equal_to::indirect_equal_to<Pointer, Equal>(type-parameter-0-1)
@@ -60,6 +63,7 @@ bool contract_345b347a64ada3677076(const type_b0352b3be3d7033d& self, type_431ae
 //@ ensures indirect_functor_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == eq
 void contract_7ffdb5855d53e1c40792(type_b0352b3be3d7033d& self, type_374c25297421fa0e eq);
 
 //@ target seastar::indirect_hash::operator()(const type-parameter-0-0 &) const
@@ -71,6 +75,7 @@ void contract_7ffdb5855d53e1c40792(type_b0352b3be3d7033d& self, type_374c2529742
 //@ ensures dereferenced_value_hashed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_ab01a2ed1ef07498eaae(const type_c0209296fed1c800& self, type_431ae13d1f8f76a5 p);
 
 //@ target seastar::indirect_hash::indirect_hash<Pointer, Hash>(type-parameter-0-1)
@@ -82,5 +87,6 @@ type_1ccd4ff48d738a8a contract_ab01a2ed1ef07498eaae(const type_c0209296fed1c800&
 //@ ensures indirect_functor_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == h
 void contract_e440fa43052e7d216902(type_c0209296fed1c800& self, type_a91069147f9bd924 h);
 }

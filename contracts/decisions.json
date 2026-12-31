@@ -1,0 +1,51 @@
+[
+  {
+    "authority": "RFC 6455 section 5.2, base protocol opcodes without extensions",
+    "target_id": "clang:f936213a782653c8c28754befd75796c990722bc3e8cb0c03a62a2b20dac33bf",
+    "field": "opcode",
+    "bits": 4,
+    "accepted": [0, 1, 2, 8, 9, 10]
+  },
+  {
+    "authority": "seastar::experimental::websocket::websocket_parser::connection_state (valid=0, closed=1, error=2)",
+    "target_id": "clang:5e59a79acece7b7c1671773373441b8e8423b90224d774f44314bae6338c9e68",
+    "field": "_cstate",
+    "bits": 8,
+    "accepted": [0]
+  },
+  {
+    "authority": "seastar::experimental::websocket::websocket_parser::connection_state (valid=0, closed=1, error=2)",
+    "target_id": "clang:9a62602c4cab78368986484b109e609ad26366038fe40b5ac0a90381a976761d",
+    "field": "_cstate",
+    "bits": 8,
+    "accepted": [1]
+  },
+  {
+    "authority": "seastar::http::request::ctclass (other=0, multipart=1, app_x_www_urlencoded=2)",
+    "target_id": "clang:a8d29d087259a5c0c52082f404e873f0d920acb99891068d330ea0f56c99af77",
+    "field": "content_type_class",
+    "bits": 8,
+    "accepted": [1]
+  },
+  {
+    "authority": "seastar::http::request::ctclass (other=0, multipart=1, app_x_www_urlencoded=2)",
+    "target_id": "clang:5d7089a36304da50f3d8d98d00ea8dda41095dc49e192de1c8c15acc8277c585",
+    "field": "content_type_class",
+    "bits": 8,
+    "accepted": [2]
+  },
+  {
+    "authority": "seastar::internal::io_request::operation (read=0, readv=1, write=2, writev=3, fdatasync=4, recv=5, recvmsg=6, send=7, sendmsg=8, accept=9, connect=10, poll_add=11, poll_remove=12, cancel=13)",
+    "target_id": "clang:8b35fbdf388ca352a8e6c88add94f5b149a55d62bb404086d9bc53aaaab88f07",
+    "field": "_read.op",
+    "bits": 8,
+    "accepted": [0, 1, 5, 6]
+  },
+  {
+    "authority": "seastar::internal::io_request::operation (read=0, readv=1, write=2, writev=3, fdatasync=4, recv=5, recvmsg=6, send=7, sendmsg=8, accept=9, connect=10, poll_add=11, poll_remove=12, cancel=13)",
+    "target_id": "clang:5d9123d17bbe330e0972a9a75d38787f5c5fe48207df1515a9ded2c742b5d1f2",
+    "field": "_read.op",
+    "bits": 8,
+    "accepted": [2, 3, 7, 8]
+  }
+]

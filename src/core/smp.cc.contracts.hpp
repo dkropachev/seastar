@@ -152,6 +152,7 @@ struct record_c05ad0ff5ef47fee6a6b;
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_0a82922ba05ac2feb652(const type_94624fba0b7d2faf& self);
 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()() const
@@ -162,6 +163,7 @@ void contract_0a82922ba05ac2feb652(const type_94624fba0b7d2faf& self);
 //@ ensures smp_cross_shard_future_queued(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c93d357f4ab5fef4 contract_0c0b64bbc0dc1962f64a(const type_6eb6b16179d80848& self);
 
 //@ target seastar::smp::setup_prefaulter(const seastar::resource::resources &, seastar::memory::internal::numa_layout)
@@ -172,6 +174,7 @@ type_c93d357f4ab5fef4 contract_0c0b64bbc0dc1962f64a(const type_6eb6b16179d80848&
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._prefaulter == &old(self._prefaulter)
 void contract_0d77db2684e066eed52a(type_677529163747b38a& self, type_7893b152358a6c02 res, type_54d646bd7effad45 layout);
 
 //@ target seastar::internal::memory_prefaulter::work(std::vector<seastar::memory::internal::memory_range> &, unsigned long, std::optional<unsigned long>)
@@ -188,6 +191,7 @@ void contract_0d77db2684e066eed52a(type_677529163747b38a& self, type_7893b152358
 //@ throws true
 //@ modifies self
 //@ modifies ranges
+//@ ensures &self._stop_request == &old(self._stop_request)
 void contract_12e03947eb18e7fbcfd4(type_3a226b71340f7ee2& self, type_384f4f99e9877d86 ranges, type_1ccd4ff48d738a8a page_size, type_582783576891d328 huge_page_size_opt);
 
 //@ target seastar::destroy_smp_service_group::(lambda at src/core/smp.cc:120:30)::operator()::(lambda at src/core/smp.cc:121:68)::operator()::(lambda at src/core/smp.cc:131:39)::operator()() const
@@ -198,6 +202,7 @@ void contract_12e03947eb18e7fbcfd4(type_3a226b71340f7ee2& self, type_384f4f99e98
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_1f451c722dceb7a42bd4(const type_e32edbd686a36743& self);
 
 //@ target seastar::destroy_smp_service_group::(lambda at src/core/smp.cc:120:30)::operator()() const
@@ -208,6 +213,7 @@ void contract_1f451c722dceb7a42bd4(const type_e32edbd686a36743& self);
 //@ ensures smp_channel_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d7b66c45326d2ce6 contract_29a02b9d83c122e6d9b0(const type_e6c37d726a860eab& self);
 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:99:33)::operator()(std::__exception_ptr::exception_ptr) const
@@ -218,6 +224,7 @@ type_d7b66c45326d2ce6 contract_29a02b9d83c122e6d9b0(const type_e6c37d726a860eab&
 //@ ensures smp_cross_shard_future_queued(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_3395f399929ef389ddde(const type_466ee377b2aedb84& self, type_57beb24ed10e6c79 e);
 
 //@ target seastar::get_huge_page_size()
@@ -229,6 +236,7 @@ type_359703216daf0222 contract_3395f399929ef389ddde(const type_466ee377b2aedb84&
 //@ ensures smp_channel_result_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_582783576891d328 contract_498b885b74e94f65f510();
 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:88:61)::operator()(unsigned int) const
@@ -251,6 +259,7 @@ type_456e8753d74e0858 contract_4aaaa4785750bb8f0278(const type_da4134393742d31e&
 //@ ensures smp_channel_drained(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._stop_request == &old(self._stop_request)
 void contract_63559c3da688f66ce6c0(type_3a226b71340f7ee2& self) noexcept;
 
 //@ target seastar::internal::memory_prefaulter::memory_prefaulter::(lambda at src/core/smp.cc:215:41)::operator()::(lambda at src/core/smp.cc:219:34)::operator()() const noexcept
@@ -261,6 +270,7 @@ void contract_63559c3da688f66ce6c0(type_3a226b71340f7ee2& self) noexcept;
 //@ ensures smp_channel_invariant(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_65cfc53e7aa1d1e3546d(const type_c81d0b31c5295c3f& self) noexcept;
 
 //@ target seastar::get_smp_service_groups_semaphore(unsigned int, unsigned int) noexcept
@@ -283,6 +293,7 @@ type_79f5526d9511f5f2 contract_68c38d328bf95addc61b(unsigned int ssg_id, type_b1
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_85f83afd824d7cc2340d(type_b20e4e2e7028103d& self);
 
 //@ target seastar::internal::memory_prefaulter::memory_prefaulter::(lambda at src/core/smp.cc:215:41)::operator()() const
@@ -293,6 +304,7 @@ void contract_85f83afd824d7cc2340d(type_b20e4e2e7028103d& self);
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._active_threads == old(self._active_threads) + 1
 void contract_86a6df69f6313ba5b8c1(const type_82b35c6d03b7af6d& self);
 
 //@ target seastar::internal::memory_prefaulter::join_threads() noexcept
@@ -303,6 +315,7 @@ void contract_86a6df69f6313ba5b8c1(const type_82b35c6d03b7af6d& self);
 //@ ensures smp_channel_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._worker_threads == &old(self._worker_threads)
 void contract_90a2fef64b33be218ddc(type_3a226b71340f7ee2& self) noexcept;
 
 //@ target seastar::init_default_smp_service_group(unsigned int)
@@ -324,6 +337,7 @@ void contract_95138837c2042e838b92(type_b1bcf07f36014c2b cpu);
 //@ ensures smp_channel_drained(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_96be100aa273adec4ddb(type_677529163747b38a& self) noexcept;
 
 //@ target seastar::destroy_smp_service_group::(lambda at src/core/smp.cc:120:30)::operator()::(lambda at src/core/smp.cc:121:68)::operator()() const
@@ -334,6 +348,7 @@ void contract_96be100aa273adec4ddb(type_677529163747b38a& self) noexcept;
 //@ ensures smp_cross_shard_future_queued(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_9b9ca5b7bea97cb216a8(const type_87f2912a140e1697& self);
 
 //@ target seastar::internal::memory_prefaulter::work::(lambda at src/core/smp.cc:247:36)::operator()(char *, char *)
@@ -367,6 +382,7 @@ bool contract_a0b26c01eda161eb686c(const type_9ed0db8ad756c2aa& self, type_3d866
 //@ ensures smp_cross_shard_future_queued(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2e69a5e681e0fe1b contract_a922293f5585d0ba57f7(type_39f52bc18e70efd3 ssgc) noexcept;
 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:88:61)::operator()::(lambda at src/core/smp.cc:89:42)::operator()() const
@@ -377,6 +393,7 @@ type_2e69a5e681e0fe1b contract_a922293f5585d0ba57f7(type_39f52bc18e70efd3 ssgc) 
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_b238102e55ca8dd521b8(const type_6608836c66617fa6& self);
 
 //@ target seastar::internal::memory_prefaulter::memory_prefaulter(seastar::alien::instance &, const seastar::resource::resources &, seastar::memory::internal::numa_layout)
@@ -389,6 +406,7 @@ void contract_b238102e55ca8dd521b8(const type_6608836c66617fa6& self);
 //@ throws true
 //@ modifies self
 //@ modifies alien
+//@ ensures self._layout_by_node_id == alien
 void contract_b23e844af656ed8e4a31(type_3a226b71340f7ee2& self, type_f2e474fff92e1168 alien, type_e4e55e1836d2a0a5 res, type_98617023cce34499 layout);
 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()() const
@@ -399,6 +417,7 @@ void contract_b23e844af656ed8e4a31(type_3a226b71340f7ee2& self, type_f2e474fff92
 //@ ensures smp_channel_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f83989f5236b5115 contract_b4f8d817527638d2b14c(const type_3f0c5d12cecfc1a2& self);
 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:99:33)::operator()::(lambda at src/core/smp.cc:105:25)::operator()()
@@ -408,6 +427,7 @@ type_f83989f5236b5115 contract_b4f8d817527638d2b14c(const type_3f0c5d12cecfc1a2&
 //@ ensures false
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b5484b680707b42fa120(type_a178c63dc0994803& self);
 
 //@ target seastar::create_smp_service_group::(lambda at src/core/smp.cc:84:30)::operator()::(lambda at src/core/smp.cc:85:68)::operator()::(lambda at src/core/smp.cc:108:21)::operator()() const
@@ -418,6 +438,7 @@ void contract_b5484b680707b42fa120(type_a178c63dc0994803& self);
 //@ ensures smp_channel_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_9000053b6352bef3 contract_baae0029a3e310918a8b(const type_3a7ad8e7c1514262& self);
 
 //@ target seastar::make_service_group_semaphore_exception_factory(unsigned int, unsigned int, unsigned int, std::optional<seastar::basic_sstring<char, unsigned int, 15>>)
@@ -439,11 +460,11 @@ type_0aa7dc3dee5997cb contract_c59f5d018f4f59730170(unsigned int id, type_b1bcf0
 //@ antt smp_channel_initialized(self) -> bool
 //@ requires true
 //@ ensures smp_channel_initialized(self)
+//@ ensures self._alien == alien
 //@ throws true
 //@ modifies self
 //@ modifies alien
 void contract_cf19f311e7463830ec2e(type_677529163747b38a& self, type_f2e474fff92e1168 alien);
-
 //@ target seastar::internal::memory_prefaulter::work::(lambda at src/core/smp.cc:267:28)::operator()(char *) const
 //@ bind {"canonical_signature": "void (char *) const", "id": "clang:e3e1e383fe93478c33c395a3d65057dd1d0206b456e36c10a3b7b060b2a2538c", "owner": {"column": 28, "file": "src/core/smp.cc", "line": 267, "offset": 10493}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "0bff419d649966df9bdb11d80a8d521b542baf176cf73417b60dd00b9fca225b", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}, "c++23-dev": {"dependency_fingerprint": "d870fca27232cd9b8719658744e73585a21665a5c4856035952bd17ff6fec0bc", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}, "c++23-release": {"dependency_fingerprint": "e0af8cc4645f32fcda224e2d244c303f2bc760f18d958a9c8064f2096e442518", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}, "c++26-debug": {"dependency_fingerprint": "9ce48e641e1a1246058b9fb17a807755b7087ecec197d64d12c2e9678eee8fcf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}, "c++26-dev": {"dependency_fingerprint": "177f38ca8c454a80e741fcd43fcc1daafe10d857c95c25e559c55e14a20d404e", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}, "c++26-release": {"dependency_fingerprint": "8dfcd5421a42765cfd62c1cd348117a23675100248c784bfed1f11419fbbdd4b", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "b3cb530cc8a035fe5c5fa9b0a40085b793d05459890797daf637f0c61c1a0ecb"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -453,6 +474,7 @@ void contract_cf19f311e7463830ec2e(type_677529163747b38a& self, type_f2e474fff92
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies p
+//@ ensures &self == &old(self)
 void contract_e3e1e383fe93478c33c3(const type_ec359cadf980885a& self, type_95b6dac1fe486b61 p);
 
 //@ target seastar::destroy_smp_service_group(seastar::smp_service_group) noexcept
@@ -463,6 +485,7 @@ void contract_e3e1e383fe93478c33c3(const type_ec359cadf980885a& self, type_95b6d
 //@ ensures smp_cross_shard_future_queued(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_e4275931a22de28bee70(type_9000053b6352bef3 ssg) noexcept;
 
 //@ target seastar::internal::memory_prefaulter::work::(lambda at src/core/smp.cc:283:28)::operator()(char *, char *) const
@@ -475,5 +498,6 @@ type_985ccee9f848aaa0 contract_e4275931a22de28bee70(type_9000053b6352bef3 ssg) n
 //@ throws true
 //@ modifies start
 //@ modifies end
+//@ ensures &self == &old(self)
 void contract_ebfede3280c2041e6e08(const type_1e9aab3627e0ae93& self, type_95b6dac1fe486b61 start, type_95b6dac1fe486b61 end);
 }

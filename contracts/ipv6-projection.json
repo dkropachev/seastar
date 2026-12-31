@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:57ab8557424c7001bc488a9120f8a2bfabc3892c9651dccbe78e07d2b1512c61",
+  "constant": false,
+  "guard": "on_reactor_shard",
+  "translation_unit": "src/net/stack.cc"
+}

@@ -25,6 +25,7 @@ struct record_642a1cfc2c724eb7567d;
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_0d36a9385ea9d41a contract_87f174369719b29c0cee(type_99d94d0944e28457& self, type_50f9b82cd11fc580 arg0);
 
 //@ target seastar::kernel_completion::complete_with(long)
@@ -34,6 +35,7 @@ type_0d36a9385ea9d41a contract_87f174369719b29c0cee(type_99d94d0944e28457& self,
 //@ ensures io_completion_desc_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8a0a2f7e6d772bc013fb(type_99d94d0944e28457& self, type_5d211299914f66d1 res);
 
 //@ target seastar::kernel_completion::kernel_completion(seastar::kernel_completion &&)
@@ -45,6 +47,7 @@ void contract_8a0a2f7e6d772bc013fb(type_99d94d0944e28457& self, type_5d211299914
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_ae1fbf9fb8a2b938e708(type_99d94d0944e28457& self, type_50f9b82cd11fc580 arg0);
 
 //@ target seastar::kernel_completion::~kernel_completion()
@@ -55,6 +58,7 @@ void contract_ae1fbf9fb8a2b938e708(type_99d94d0944e28457& self, type_50f9b82cd11
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b141ced8a148fd1fbc8f(type_99d94d0944e28457& self);
 
 //@ target seastar::kernel_completion::kernel_completion()
@@ -64,5 +68,6 @@ void contract_b141ced8a148fd1fbc8f(type_99d94d0944e28457& self);
 //@ ensures io_completion_desc_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_ded062a67a25cf718df7(type_99d94d0944e28457& self);
 }

@@ -19,6 +19,7 @@ struct record_fad8efb2742fe6d4bdd4;
 //@ ensures previous_callback_restored(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._on_alloc_failure == &old(self._on_alloc_failure)
 void contract_08c0e1634717c50a5de0(type_f49fdbad51b57e32& self) noexcept;
 
 //@ target seastar::memory::alloc_failure_injector::run_with_callback(seastar::noncopyable_function<void ()>, seastar::noncopyable_function<void ()>)
@@ -37,6 +38,7 @@ void contract_08c0e1634717c50a5de0(type_f49fdbad51b57e32& self) noexcept;
 //@ modifies self._failed
 //@ modifies callback
 //@ modifies to_run
+//@ ensures &self._on_alloc_failure == &old(self._on_alloc_failure)
 void contract_3c9511aa1894d335cb14(type_fa6c7b31471748ba& self, type_835175d8e5ed1dc0 callback, type_835175d8e5ed1dc0 to_run);
 
 //@ target seastar::memory::alloc_failure_injector::fail()
@@ -61,5 +63,6 @@ void contract_9d1c962a42f3da70af8c(type_fa6c7b31471748ba& self);
 //@ ensures bounded_alloc_points_218(func)
 //@ throws true
 //@ modifies func
+//@ ensures &func == &old(func)
 void contract_eb2b86e221ab436c381d(type_835175d8e5ed1dc0 func);
 }

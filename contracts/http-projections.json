@@ -1,0 +1,56 @@
+{
+  "methods": [
+    {
+      "target_id": "clang:1d823c19653abfa04145297236b0b46cc5dc91fdfe8a850596c329737df95ec6",
+      "field": "_total_connections"
+    },
+    {
+      "target_id": "clang:53b81c834dbab764881c400a240aaca11d4fdd754e9728e84635c35f1be1b921",
+      "field": "_content_length_limit"
+    },
+    {
+      "target_id": "clang:5cbdfaa186c50636391b03dd3b104c97675198c3d2f000af7308fefdfe412fe5",
+      "field": "_respond_errors"
+    },
+    {
+      "target_id": "clang:846157f69b69ed96dbbdf0b26a59894092ecaa775838b34764f760b55e982e29",
+      "field": "_request_size_limit"
+    },
+    {
+      "target_id": "clang:8fe5b3e8fdc5a3bdb1f54429c6cf358d7396f036cfef09b6437cbae901759d0f",
+      "field": "_read_errors"
+    },
+    {
+      "target_id": "clang:a1e93d68232415bf60d468c76508eefbbb6f51f12f10604832846415dd9032d4",
+      "field": "_content_streaming"
+    },
+    {
+      "target_id": "clang:e42fdfba7e4877b59bcda864d06ba8869333ab72d96877a1b5a4369fc07e2b66",
+      "field": "_requests_served"
+    },
+    {
+      "target_id": "clang:eaf7a51d2273c47ffee71c9d78d4daeeae933ccd00e64123f12a122813deb391",
+      "field": "_tls_handshake_errors"
+    },
+    {
+      "target_id": "clang:ecec7824fcda6ac02661282310b64e2f6efa9ed1939452b32119fa3a321abddd",
+      "field": "_generate_date_header"
+    },
+    {
+      "target_id": "clang:f04f7f34d74855c429402421d4476c7bdc8e2043744ebf061186ae2fdd58fa36",
+      "field": "_current_connections"
+    },
+    {
+      "target_id": "clang:9325f24c8b9168274eb2ada56e3c81f65c69a2ea1db2b1b7fc081ae5b5e1e983",
+      "field": "_content_length_limit"
+    },
+    {
+      "target_id": "clang:d4c9101f2c1630b5abc2486af785644abdb7898f72c6b1cca1b2b25b3171bdeb",
+      "field": "_request_size_limit"
+    },
+    {
+      "target_id": "clang:f4737a6634f0ee8c892578a5152c8726087b42a37e206610e073144ab5d13419",
+      "field": "_content_streaming"
+    }
+  ]
+}

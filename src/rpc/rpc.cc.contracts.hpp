@@ -660,6 +660,7 @@ type_985ccee9f848aaa0 contract_00a0566fe4222525e0dd(bool want_reply, type_57beb2
 //@ ensures client_negotiation_features_applied(self, provided)
 //@ throws true
 //@ modifies self
+//@ ensures &self._options == &old(self._options)
 void contract_00ff1925e35798bfefd6(type_22f4ae8fdcb1bf5f& self, type_816f9feec3729ab2 provided);
 
 //@ target seastar::rpc::internal::log_reply_exception::(lambda at src/rpc/rpc.cc:156:35)::operator()(std::__exception_ptr::exception_ptr) const
@@ -671,6 +672,7 @@ void contract_00ff1925e35798bfefd6(type_22f4ae8fdcb1bf5f& self, type_816f9feec37
 //@ ensures reply_exception_logged(self, eptr)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_0162672b7731f5daffb9(const type_d27f14d78dd10f16& self, type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::rpc::server::connection::connection(seastar::rpc::server &, seastar::connected_socket &&, seastar::socket_address &&, const seastar::rpc::logger &, void *, seastar::rpc::connection_id)
@@ -692,6 +694,7 @@ void contract_0322caf5ef4da7dce7bb(type_36be22e3aa703fce& self, type_91b6626fe16
 //@ ensures write_buf_closed_unless_sink_already_closed(self, result)
 //@ throws true
 //@ modifies res
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_359703216daf0222 contract_03cc822dbcdd152861ff(const type_dadf51e637447b85& self, type_c1f04b63fcbbd430 res);
 
 //@ target seastar::rpc::response_frame_with_handler_time::encode_header(long, std::optional<std::chrono::duration<long, std::ratio<1, 1000000000>>>, seastar::rpc::snd_buf &)
@@ -729,6 +732,7 @@ type_985ccee9f848aaa0 contract_05fe48396387a9822e84(type_36be22e3aa703fce& self,
 //@ modifies self._stream_sem
 //@ modifies self._stream_queue
 //@ modifies buf
+//@ ensures &result != nullptr && &self._stream_sem != nullptr
 type_985ccee9f848aaa0 contract_069e63ab5b83822c62ff(type_315ec9cd36fbfa10& self, type_a549549e99f6820b buf);
 
 //@ target seastar::rpc::connection::read_frame_compressed::(lambda at src/rpc/rpc.cc:558:40)::operator()::(lambda at src/rpc/rpc.cc:567:48)::operator()(seastar::rpc::rcv_buf) const
@@ -739,6 +743,7 @@ type_985ccee9f848aaa0 contract_069e63ab5b83822c62ff(type_315ec9cd36fbfa10& self,
 //@ ensures compressed_payload_verified_and_decompressed(compressed_data, result)
 //@ throws true
 //@ modifies compressed_data
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_06d7289a6ecc2d244bd6(const type_a20e5a618a9e0019& self, type_610b44a3e8daf23a compressed_data);
 
 //@ target seastar::rpc::connection::get_stream(seastar::rpc::connection_id) const
@@ -749,6 +754,7 @@ type_929260ad9b9ea9fe contract_06d7289a6ecc2d244bd6(const type_a20e5a618a9e0019&
 //@ ensures stream_found_for_id(self, id, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._streams != nullptr
 type_7140551fb43b087f contract_0783e28f3d9547ab853f(const type_315ec9cd36fbfa10& self, type_48818db625a93865 id);
 
 //@ target seastar::rpc::server::connection::negotiate::(lambda at src/rpc/rpc.cc:1195:28)::operator()() const
@@ -759,6 +765,7 @@ type_7140551fb43b087f contract_0783e28f3d9547ab853f(const type_315ec9cd36fbfa10&
 //@ ensures streaming_unconfigured_exception_future(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_0b109b1688a93a846d89(const type_a945148c5e346034& self);
 
 //@ target seastar::rpc::connection::send::(lambda at src/rpc/rpc.cc:399:79)::operator()()
@@ -769,6 +776,7 @@ type_06ac888f7d20997f contract_0b109b1688a93a846d89(const type_a945148c5e346034&
 //@ ensures queue_size_decremented_and_entry_sent_or_skipped(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._outgoing_queue_size == old(self._outgoing_queue_size) - 1
 type_359703216daf0222 contract_0b71cf7cee9467fa02a2(type_783bdaab265f7fbc& self);
 
 //@ target seastar::rpc::client::metrics::metrics(const seastar::rpc::client &)
@@ -779,6 +787,7 @@ type_359703216daf0222 contract_0b71cf7cee9467fa02a2(type_783bdaab265f7fbc& self)
 //@ ensures metrics_linked_to_domain(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == c
 void contract_0dd03922d2958ce8f311(type_a49a98597eaa9279& self, type_0415791c096f02bc c);
 
 //@ target seastar::rpc::server::connection::process::(lambda at src/rpc/rpc.cc:1350:52)::operator()()
@@ -789,6 +798,7 @@ void contract_0dd03922d2958ce8f311(type_a49a98597eaa9279& self, type_0415791c096
 //@ ensures handler_dispatched_in_selected_sg(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_1002f784e2e22740ef11(type_dcb5ed7e7b7c1e91& self);
 
 //@ target seastar::rpc::server::shutdown()
@@ -799,6 +809,7 @@ type_359703216daf0222 contract_1002f784e2e22740ef11(type_dcb5ed7e7b7c1e91& self)
 //@ ensures server_shutdown_drains_accept_and_conns(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._shutdown != nullptr
 type_985ccee9f848aaa0 contract_129f6b5d69b9f0bb18a0(type_150e826ea8cb08e1& self);
 
 //@ target seastar::rpc::internal::handle_request::(lambda at src/rpc/rpc.cc:177:72)::operator()::(lambda at src/rpc/rpc.cc:179:68)::operator()()
@@ -809,6 +820,7 @@ type_985ccee9f848aaa0 contract_129f6b5d69b9f0bb18a0(type_150e826ea8cb08e1& self)
 //@ ensures handler_invoked_or_sync_exception_logged(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_13d796aa0c3e1c51fbe0(type_debeb101c87b896c& self);
 
 //@ target seastar::rpc::response_frame::empty_value()
@@ -820,6 +832,7 @@ type_929260ad9b9ea9fe contract_13d796aa0c3e1c51fbe0(type_debeb101c87b896c& self)
 //@ ensures empty_response_tuple(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_fb6ff00c98283eb9 contract_1560c7c3f74657c18a96();
 
 //@ target seastar::rpc::server::connection::negotiate::(lambda at src/rpc/rpc.cc:1203:28)::operator()()
@@ -830,6 +843,7 @@ type_fb6ff00c98283eb9 contract_1560c7c3f74657c18a96();
 //@ ensures stream_registered_on_parent_shard_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._parent_id != nullptr
 type_9a3fb9e6a999dc60 contract_1685a613b8ad73ae18c7(type_aa079e805ab74027& self);
 
 //@ target seastar::rpc::server::connection::negotiate::(lambda at src/rpc/rpc.cc:1178:99)::operator()() const
@@ -840,6 +854,7 @@ type_9a3fb9e6a999dc60 contract_1685a613b8ad73ae18c7(type_aa079e805ab74027& self)
 //@ ensures empty_control_frame_sent_future(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1984541f6266fd75d637(const type_60bc2e3864f1c612& self);
 
 //@ target seastar::rpc::request_frame::header_size()
@@ -871,6 +886,7 @@ type_b4ab0996991c62f9 contract_1b0a99bded7d6a4be683(type_57beb24ed10e6c79 eptr);
 //@ ensures response_tuple_assembled(t, result)
 //@ throws false
 //@ modifies data
+//@ ensures &result != nullptr
 type_cc30f325a6aae989 contract_1c388a146cb58ea4eacc(type_a8449f4727908407 t, type_610b44a3e8daf23a data);
 
 //@ target seastar::rpc::snd_buf::snd_buf(unsigned long)
@@ -892,6 +908,7 @@ void contract_1d808b8ee3e247aea910(type_72e0c2f5a977a317& self, type_1ccd4ff48d7
 //@ ensures negotiation_features_validated_or_closed_error(result)
 //@ throws true
 //@ modifies in
+//@ ensures &result != nullptr
 type_3b970677e7c734c4 contract_1db8331f85623288119e(type_cf54cd2b8a1cffbc c, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::rpc::connection::set_negotiated() noexcept
@@ -903,6 +920,7 @@ type_3b970677e7c734c4 contract_1db8331f85623288119e(type_cf54cd2b8a1cffbc c, typ
 //@ ensures !negotiated_promise_engaged(self)
 //@ throws false
 //@ modifies self._negotiated
+//@ ensures &self._negotiated == &old(self._negotiated)
 void contract_20327398d4a2d38f2c28(type_315ec9cd36fbfa10& self) noexcept;
 
 //@ target seastar::rpc::server::connection::deregister_this_stream::(lambda at src/rpc/rpc.cc:1388:47)::operator()()
@@ -913,6 +931,7 @@ void contract_20327398d4a2d38f2c28(type_315ec9cd36fbfa10& self) noexcept;
 //@ ensures parent_stream_map_erased_if_present(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._parent_id == &old(self._parent_id)
 void contract_20c9dc5f68caa8df388a(type_063fcc804a1d0e0a& self);
 
 //@ target seastar::rpc::read_rcv_buf(seastar::input_stream<char> &, unsigned int)
@@ -924,6 +943,7 @@ void contract_20c9dc5f68caa8df388a(type_063fcc804a1d0e0a& self);
 //@ ensures rcv_buf_size_at_most(result, size)
 //@ throws true
 //@ modifies in
+//@ ensures &result != nullptr
 type_eac2c03605900cf2 contract_21c4e24235691f1b1087(type_bc67a0e5974f87f0 in, type_b30614e938007035 size);
 
 //@ target seastar::rpc::connection::stream_close::(lambda at src/rpc/rpc.cc:640:40)::operator()(seastar::future<>) const
@@ -934,6 +954,7 @@ type_eac2c03605900cf2 contract_21c4e24235691f1b1087(type_bc67a0e5974f87f0 in, ty
 //@ ensures write_buf_close_future(self, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_985ccee9f848aaa0 contract_227ddc906eeda21623d6(const type_2c69188e2bc300d4& self, type_985ccee9f848aaa0 f);
 
 //@ target seastar::rpc::multi_algo_compressor_factory::multi_algo_compressor_factory(std::vector<const seastar::rpc::compressor::factory *>)
@@ -947,6 +968,7 @@ type_985ccee9f848aaa0 contract_227ddc906eeda21623d6(const type_2c69188e2bc300d4&
 //@ modifies self._factories
 //@ modifies self._features
 //@ modifies factories
+//@ ensures self == factories
 void contract_230bd1661ece57d1fe59(type_faea6d7b58c16944& self, type_d45caf6609d906ff factories);
 
 //@ target seastar::rpc::client_info::report_missing_auxiliary(const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -956,6 +978,7 @@ void contract_230bd1661ece57d1fe59(type_faea6d7b58c16944& self, type_d45caf6609d
 //@ ensures false
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_262fba1cc8ca09cbb1fa(const type_e00a4cb2ca90e003& self, type_ab24cb8636b93760 key);
 
 //@ target seastar::rpc::server::connection::negotiate::(lambda at src/rpc/rpc.cc:1203:28)::operator()::(lambda at src/rpc/rpc.cc:1204:63)::operator()()
@@ -966,6 +989,7 @@ void contract_262fba1cc8ca09cbb1fa(const type_e00a4cb2ca90e003& self, type_ab24c
 //@ ensures parent_connection_validated_and_stream_linked(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._servers == &old(self._servers)
 void contract_26aa68a8be27ccdcdeb2(type_f6c85b89af923c70& self);
 
 //@ target seastar::rpc::verify_frame(type-parameter-0-0 &, seastar::temporary_buffer<char> &, unsigned long, const char *)
@@ -987,6 +1011,7 @@ bool contract_283aaf6f92686bc693c2(type_cf54cd2b8a1cffbc c, type_49e7e842711a5b5
 //@ ensures logged_client_msg(self, info, msg_id, str)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_28bcf3a1bfe589e13e73(const type_ce4179e65af39dab& self, type_370d2175e49f5bb6 info, type_cb27f85acb3a7b0b msg_id, type_ab24cb8636b93760 str);
 
 //@ target seastar::rpc::connection::stream_close::(lambda at src/rpc/rpc.cc:647:22)::operator()()
@@ -997,6 +1022,7 @@ void contract_28bcf3a1bfe589e13e73(const type_ce4179e65af39dab& self, type_370d2
 //@ ensures connection_stop_future(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_292e1dcf72f4ee2a70aa(type_0b6d33db929b4ba3& self);
 
 //@ target seastar::rpc::server::connection::send_unknown_verb_reply::(lambda at src/rpc/rpc.cc:1293:49)::operator()::(lambda at src/rpc/rpc.cc:1305:55)::operator()::(lambda at src/rpc/rpc.cc:1308:86)::operator()() const
@@ -1007,6 +1033,7 @@ type_985ccee9f848aaa0 contract_292e1dcf72f4ee2a70aa(type_0b6d33db929b4ba3& self)
 //@ ensures connection_and_permit_kept_until_respond(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2a305c02fc1bd315e953(const type_c6fa8ad708d7c321& self);
 
 //@ target seastar::rpc::connection::handle_stream_frame::(lambda at src/rpc/rpc.cc:661:68)::operator()(std::optional<seastar::rpc::rcv_buf>) const
@@ -1017,6 +1044,7 @@ type_929260ad9b9ea9fe contract_2a305c02fc1bd315e953(const type_c6fa8ad708d7c321&
 //@ ensures nullopt_sets_error_else_processes_incoming(self, data, result)
 //@ throws true
 //@ modifies data
+//@ ensures &result != nullptr && &self._error != nullptr
 type_359703216daf0222 contract_2b93afdecb594fb2756d(const type_1ac3eb9992f58d00& self, type_b198ae1cf70a9ffb data);
 
 //@ target seastar::rpc::server::connection::send_unknown_verb_reply::(lambda at src/rpc/rpc.cc:1293:49)::operator()(type-parameter-0-0) const
@@ -1027,6 +1055,7 @@ type_359703216daf0222 contract_2b93afdecb594fb2756d(const type_1ac3eb9992f58d00&
 //@ ensures unknown_verb_payload_sent_under_reply_gate(self, permit)
 //@ throws true
 //@ modifies permit
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2c09f0356718fc6df7d0(const type_9b5e51053c04893a& self, type_929260ad9b9ea9fe permit);
 
 //@ target seastar::rpc::internal::handle_request::(lambda at src/rpc/rpc.cc:173:34)::operator()(seastar::gate_closed_exception &) const
@@ -1037,6 +1066,7 @@ type_929260ad9b9ea9fe contract_2c09f0356718fc6df7d0(const type_9b5e51053c04893a&
 //@ ensures gate_closed_exception_ignored(arg0)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_2c41827d87a76fa1e67a(const type_06f20ced06486c0f& self, type_fd309508acfeafce arg0);
 
 //@ target seastar::rpc::snd_buf::snd_buf(seastar::rpc::snd_buf &&) noexcept
@@ -1095,6 +1125,7 @@ void contract_318b91a9fb5af0e0b17a(type_22f4ae8fdcb1bf5f& self, type_8a17f1ba949
 //@ throws true
 //@ modifies self
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_31d19fe3d699d56edc4c(type_bd5d049d928a4b33& self, type_929260ad9b9ea9fe f);
 
 //@ target seastar::rpc::server::accept::(lambda at src/rpc/rpc.cc:1440:22)::operator()()
@@ -1105,6 +1136,7 @@ type_929260ad9b9ea9fe contract_31d19fe3d699d56edc4c(type_bd5d049d928a4b33& self,
 //@ ensures single_accept_step_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._ss != nullptr
 type_359703216daf0222 contract_3259abcce42748441aa5(type_9df595f9d28fa623& self);
 
 //@ target seastar::rpc::stream_frame::make_value(const seastar::rpc::stream_frame::header_type &, seastar::rpc::rcv_buf)
@@ -1125,6 +1157,7 @@ type_610b44a3e8daf23a contract_350fc136143936dd0fee(type_a8449f4727908407 t, typ
 //@ ensures connection_sg_updated_from_conf(self, conf)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._isolation_config == conf && self._sg == conf.sched_group
 void contract_35e039e0c80458ca2133(const type_8cc9a3789946600a& self, type_be45ec92ee6cd7a5 conf);
 
 //@ target seastar::rpc::connection::stream_receive::(lambda at src/rpc/rpc.cc:671:43)::operator()() const
@@ -1135,6 +1168,7 @@ void contract_35e039e0c80458ca2133(const type_8cc9a3789946600a& self, type_be45e
 //@ ensures consumed_until_eof_preserving_eof_marker(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._stream_queue == &old(self._stream_queue)
 void contract_3b38391b869f82a7cb14(const type_3d5ecf8050876358& self);
 
 //@ target seastar::rpc::connection::withdraw(boost::intrusive::list_iterator<boost::intrusive::bhtraits<seastar::rpc::connection::outgoing_entry, boost::intrusive::list_node_traits<void *>, boost::intrusive::auto_unlink, boost::intrusive::dft_tag, 1>, false>, std::__exception_ptr::exception_ptr)
@@ -1147,6 +1181,7 @@ void contract_3b38391b869f82a7cb14(const type_3d5ecf8050876358& self);
 //@ ensures entry_unlinked_and_promise_resolved(self, it, ex)
 //@ throws false
 //@ modifies self._outgoing_queue
+//@ ensures &self._outgoing_queue == &old(self._outgoing_queue)
 void contract_3d363326ac7447c62df0(type_315ec9cd36fbfa10& self, type_b306b2423591bd98 it, type_57beb24ed10e6c79 ex);
 
 //@ target seastar::rpc::connection::stream_close::(lambda at src/rpc/rpc.cc:645:20)::operator()()
@@ -1157,6 +1192,7 @@ void contract_3d363326ac7447c62df0(type_315ec9cd36fbfa10& self, type_b306b242359
 //@ ensures sink_closed_promise_set_true(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3d661c4147244233d1f8(type_e9761b8296246c91& self);
 
 //@ target seastar::rpc::client::get_stats() const
@@ -1179,6 +1215,7 @@ type_4b5af442229cf356 contract_3e0cc136c4955c1fda25(const type_22f4ae8fdcb1bf5f&
 //@ throws true
 //@ modifies self._compressor
 //@ modifies buf
+//@ ensures &result != nullptr && &self._compressor != nullptr
 type_d3a95c9cad75536e contract_404147a58ff22293de8c(type_315ec9cd36fbfa10& self, type_b4ab0996991c62f9 buf);
 
 //@ target seastar::rpc::logger::operator()(const seastar::rpc::client_info &, long, seastar::log_level, std::basic_string_view<char>) const
@@ -1190,6 +1227,7 @@ type_d3a95c9cad75536e contract_404147a58ff22293de8c(type_315ec9cd36fbfa10& self,
 //@ ensures logged_client_msg_level(self, info, msg_id, level)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_4156ca2220953a560db1(const type_ce4179e65af39dab& self, type_370d2175e49f5bb6 info, type_cb27f85acb3a7b0b msg_id, type_05dceb512be29311 level, type_944a8c1d9b091ec2 str);
 
 //@ target seastar::rpc::internal::handle_request::(lambda at src/rpc/rpc.cc:169:64)::operator()::(lambda at src/rpc/rpc.cc:170:155)::operator()(std::__exception_ptr::exception_ptr) const
@@ -1201,6 +1239,7 @@ void contract_4156ca2220953a560db1(const type_ce4179e65af39dab& self, type_370d2
 //@ ensures oversized_reply_error_logged(self, eptr)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_41efb8dd719ce66346cb(const type_041e44731ed596d6& self, type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::rpc::server::shutdown::(lambda at src/rpc/rpc.cc:1481:16)::operator()() const
@@ -1211,6 +1250,7 @@ void contract_41efb8dd719ce66346cb(const type_041e44731ed596d6& self, type_57beb
 //@ ensures server_shutdown_flag_set(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._shutdown == true
 void contract_436250e8d774f7bb2331(const type_609fec0f2e7ecaaf& self);
 
 //@ target seastar::rpc::connection::read_frame_compressed(seastar::socket_address, std::unique_ptr<seastar::rpc::compressor> &, seastar::input_stream<char> &)
@@ -1224,6 +1264,7 @@ void contract_436250e8d774f7bb2331(const type_609fec0f2e7ecaaf& self);
 //@ throws true
 //@ modifies compressor
 //@ modifies in
+//@ ensures &result != nullptr
 type_ad1a9c4a0fc46997 contract_46181fa7839bdb3cd153(type_315ec9cd36fbfa10& self, type_040e9493f6a119df info, type_0a4c5706ecddfa2f compressor, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::rpc::connection::read_frame_compressed::(lambda at src/rpc/rpc.cc:558:40)::operator()(seastar::temporary_buffer<char>) const
@@ -1234,6 +1275,7 @@ type_ad1a9c4a0fc46997 contract_46181fa7839bdb3cd153(type_315ec9cd36fbfa10& self,
 //@ ensures compress_len_header_verified_or_empty(compress_header, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_47d120bf6d27a27bf172(const type_b00993b301b3db0a& self, type_5d82556cecb7d450 compress_header);
 
 //@ target seastar::rpc::server::stop()
@@ -1244,6 +1286,7 @@ type_929260ad9b9ea9fe contract_47d120bf6d27a27bf172(const type_b00993b301b3db0a&
 //@ ensures server_stopped_and_reply_gate_closed(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._reply_gate != nullptr
 type_985ccee9f848aaa0 contract_487c304794f19927c5f5(type_150e826ea8cb08e1& self);
 
 //@ target seastar::rpc::internal::handle_request::(lambda at src/rpc/rpc.cc:190:37)::operator()(seastar::semaphore_timed_out &) const
@@ -1254,6 +1297,7 @@ type_985ccee9f848aaa0 contract_487c304794f19927c5f5(type_150e826ea8cb08e1& self)
 //@ ensures semaphore_timeout_ignored(arg0)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_4ce899b55929af3bd04c(const type_4beb87c7bfe0c1d8& self, type_d42ff9250067f5bd arg0);
 
 //@ target seastar::rpc::client::metrics::domain::count_all(unsigned long seastar::rpc::stats::*) noexcept
@@ -1264,6 +1308,7 @@ void contract_4ce899b55929af3bd04c(const type_4beb87c7bfe0c1d8& self, type_d42ff
 //@ ensures sum_matches_dead_and_live_clients(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_3766d6bac503bd05 contract_4d7d2932dae8286e480d(type_ba1dd7b3a77bf11d& self, type_9bdbd4aee5e0c614 field) noexcept;
 
 //@ target seastar::rpc::logger::operator()(const seastar::socket_address &, const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -1275,6 +1320,7 @@ type_3766d6bac503bd05 contract_4d7d2932dae8286e480d(type_ba1dd7b3a77bf11d& self,
 //@ ensures logged_addr_msg(self, addr, str)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_4dcf35491c77088c3d7f(const type_ce4179e65af39dab& self, type_861fdf1b8597568f addr, type_ab24cb8636b93760 str);
 
 //@ target seastar::rpc::receive_negotiation_frame::(lambda at src/rpc/rpc.cc:451:60)::operator()(seastar::temporary_buffer<char>) const
@@ -1285,6 +1331,7 @@ void contract_4dcf35491c77088c3d7f(const type_ce4179e65af39dab& self, type_861fd
 //@ ensures magic_checked_and_extra_read_or_closed(neg, result)
 //@ throws true
 //@ modifies neg
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_4efbd45f1f86312d7b0b(const type_15c35cb67ed43135& self, type_5d82556cecb7d450 neg);
 
 //@ target seastar::rpc::client::request(unsigned long, long, seastar::rpc::snd_buf, std::optional<std::chrono::time_point<seastar::lowres_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>>>, seastar::rpc::cancellable *)
@@ -1310,6 +1357,7 @@ type_985ccee9f848aaa0 contract_51540c90569b098f988c(type_22f4ae8fdcb1bf5f& self,
 //@ ensures conn_stop_future(conn, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_5168554e1163e94540fc(const type_568a377011d7609a& self, type_5a44070759a9038a conn);
 
 //@ target seastar::rpc::server::connection::negotiate_protocol::(lambda at src/rpc/rpc.cc:1264:72)::operator()::(lambda at src/rpc/rpc.cc:1265:62)::operator()(std::map<seastar::rpc::protocol_features, seastar::basic_sstring<char, unsigned int, 15>>) const
@@ -1320,6 +1368,7 @@ type_985ccee9f848aaa0 contract_5168554e1163e94540fc(const type_568a377011d7609a&
 //@ ensures server_negotiation_frame_sent_future(self, returned_features, result)
 //@ throws true
 //@ modifies returned_features
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_52477a2cf36e3c9e6b51(const type_460b0e766b8d308e& self, type_816f9feec3729ab2 returned_features);
 
 //@ target seastar::rpc::client::wait_for_reply::(lambda at src/rpc/rpc.cc:896:31)::operator()() const
@@ -1331,6 +1380,7 @@ type_985ccee9f848aaa0 contract_52477a2cf36e3c9e6b51(const type_460b0e766b8d308e&
 //@ ensures reply_canceled_and_erased(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._outstanding == &old(self._outstanding)
 void contract_53c5cd8f2abe3cc12ea1(const type_38a8dc3d72090586& self);
 
 //@ target seastar::rpc::server::accept::(lambda at src/rpc/rpc.cc:1457:21)::operator()(seastar::future<> &&) const
@@ -1341,6 +1391,7 @@ void contract_53c5cd8f2abe3cc12ea1(const type_38a8dc3d72090586& self);
 //@ ensures ss_stopped_promise_resolved(self)
 //@ throws false
 //@ modifies f
+//@ ensures &self._ss_stopped == &old(self._ss_stopped)
 void contract_57d11ccd6dd2cbae82ae(const type_d4c6afd4d3687c61& self, type_1e79b64ba5e3c121 f);
 
 //@ target seastar::rpc::client::abort_all_streams()
@@ -1353,6 +1404,7 @@ void contract_57d11ccd6dd2cbae82ae(const type_d4c6afd4d3687c61& self, type_1e79b
 //@ ensures client_streams_empty(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._streams == &old(self._streams)
 void contract_584a1d1c2bcfb7b61388(type_22f4ae8fdcb1bf5f& self);
 
 //@ target seastar::rpc::connection::register_stream(seastar::rpc::connection_id, seastar::lw_shared_ptr<seastar::foreign_ptr<seastar::shared_ptr<seastar::rpc::connection>>>)
@@ -1364,6 +1416,7 @@ void contract_584a1d1c2bcfb7b61388(type_22f4ae8fdcb1bf5f& self);
 //@ throws true
 //@ modifies self._streams
 //@ modifies c
+//@ ensures &self._streams == &old(self._streams)
 void contract_5a1ea3ee2717a3a66f9a(type_315ec9cd36fbfa10& self, type_48818db625a93865 id, type_7140551fb43b087f c);
 
 //@ target seastar::rpc::server::accept::(lambda at src/rpc/rpc.cc:1440:22)::operator()::(lambda at src/rpc/rpc.cc:1441:34)::operator()(seastar::accept_result)
@@ -1375,6 +1428,7 @@ void contract_5a1ea3ee2717a3a66f9a(type_315ec9cd36fbfa10& self, type_48818db625a
 //@ throws true
 //@ modifies self
 //@ modifies ar
+//@ ensures &self._options == &old(self._options)
 void contract_5a62e292c1265c148c40(type_ab517f4338664dd3& self, type_cf005c2573ba07da ar);
 
 //@ target seastar::rpc::connection::stop_send_loop(std::__exception_ptr::exception_ptr)
@@ -1400,10 +1454,10 @@ type_985ccee9f848aaa0 contract_5af39a765803a58b8d61(type_315ec9cd36fbfa10& self,
 //@ antt cstr_equals_server(result) -> bool
 //@ requires true
 //@ ensures cstr_equals_server(result)
+//@ ensures result != nullptr
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_5c5efc66a77a9739962f();
-
 //@ target seastar::rpc::read_rcv_buf::(lambda at src/rpc/rpc.cc:495:37)::operator()::(lambda at src/rpc/rpc.cc:507:60)::operator()::(lambda at src/rpc/rpc.cc:508:31)::operator()::(lambda at src/rpc/rpc.cc:509:53)::operator()(seastar::temporary_buffer<char>) const
 //@ bind {"canonical_signature": "seastar::bool_class<seastar::stop_iteration_tag> (seastar::temporary_buffer<char>) const", "id": "clang:5c7631cb20e91e9f7fd68e55f7b9080faf8b019c33cdac9080a67fa46444bb80", "owner": {"column": 53, "file": "src/rpc/rpc.cc", "line": 509, "offset": 21040}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "1960987c0e4bda7bc4129e1a3574cc69f76e5d03fa6c828114f9e64bc7740dda", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++23-dev": {"dependency_fingerprint": "ca000a6f122a198dec292e9b1944e7c355747a45f4dca6862b84ed08e78b4f52", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++23-release": {"dependency_fingerprint": "fca7e8a310f6e9c25b3bb98b955d689b92431bb19c7dd9e36559ef0b04f8c4d4", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++26-debug": {"dependency_fingerprint": "969fd48694321ab98ad426a7c3c5eed1da40c46eb908a38bf897c6e0fd28ea6e", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++26-dev": {"dependency_fingerprint": "f0a9a7cbdde306c2d8f6f0a18bbf83aa915a8d2dea4c59b1c7cf65efec1e787d", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++26-release": {"dependency_fingerprint": "6bc5a3ee644429dab06a2511aacfe84d6ec861a135dc03bb9964a0333b32d2cb", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -1412,6 +1466,7 @@ type_387c7058f6e8c669 contract_5c5efc66a77a9739962f();
 //@ ensures stops_on_eof_or_zero_left(self, data, result)
 //@ throws true
 //@ modifies data
+//@ ensures &result != nullptr
 type_ca86ff9efafa0c20 contract_5c7631cb20e91e9f7fd6(const type_4c82fdec259a692d& self, type_5d82556cecb7d450 data);
 
 //@ target seastar::rpc::connection::send_negotiation_frame::(lambda at src/rpc/rpc.cc:334:63)::operator()() const
@@ -1422,6 +1477,7 @@ type_ca86ff9efafa0c20 contract_5c7631cb20e91e9f7fd6(const type_4c82fdec259a692d&
 //@ ensures sent_messages_incremented_and_flushed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._stats != nullptr
 type_985ccee9f848aaa0 contract_5cf0b59219599c4d5a6e(const type_8d2415fa2ea03434& self);
 
 //@ target seastar::rpc::client::metrics::domain::domain::(lambda at src/rpc/rpc.cc:991:37)::operator()() const
@@ -1442,6 +1498,7 @@ type_369102f8b75a515c contract_5d92c8f19b9ec719a889(const type_da54e9e05c33ca23&
 //@ ensures empty_control_frame_sent_future(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_5f2330b8d5eeb354989d(const type_c1fa09cc58b0019d& self);
 
 //@ target seastar::rpc::response_frame::header_size()
@@ -1462,6 +1519,7 @@ type_1ccd4ff48d738a8a contract_5f69a408331703f0373b();
 //@ ensures connection_aborted_if_present(self, id)
 //@ throws true
 //@ modifies self
+//@ ensures &self._conns == &old(self._conns)
 void contract_60b45cdb88f488e4f8ba(type_150e826ea8cb08e1& self, type_48818db625a93865 id);
 
 //@ target seastar::rpc::client::read_response_frame_compressed(seastar::input_stream<char> &)
@@ -1474,6 +1532,7 @@ void contract_60b45cdb88f488e4f8ba(type_150e826ea8cb08e1& self, type_48818db625a
 //@ throws true
 //@ modifies self
 //@ modifies in
+//@ ensures &result != nullptr && &self._handler_duration_negotiated != nullptr
 type_6c22a993e1668989 contract_612ab3bf4d370c757821(type_22f4ae8fdcb1bf5f& self, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::rpc::client::negotiate_protocol::(lambda at src/rpc/rpc.cc:795:61)::operator()() const
@@ -1484,6 +1543,7 @@ type_6c22a993e1668989 contract_612ab3bf4d370c757821(type_22f4ae8fdcb1bf5f& self,
 //@ ensures server_negotiation_received_and_applied(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_359703216daf0222 contract_62c7edb8a3e492c245c7(const type_0a246c47523efa97& self);
 
 //@ target seastar::rpc::client::stop() noexcept
@@ -1494,6 +1554,7 @@ type_359703216daf0222 contract_62c7edb8a3e492c245c7(const type_0a246c47523efa97&
 //@ ensures client_error_and_stopped_future(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures self._error == true
 type_985ccee9f848aaa0 contract_63a74dc508d2910805ad(type_22f4ae8fdcb1bf5f& self) noexcept;
 
 //@ target seastar::rpc::internal::handle_request::(lambda at src/rpc/rpc.cc:177:72)::operator()(type-parameter-0-0)
@@ -1505,6 +1566,7 @@ type_985ccee9f848aaa0 contract_63a74dc508d2910805ad(type_22f4ae8fdcb1bf5f& self)
 //@ throws true
 //@ modifies self
 //@ modifies permit
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_64361b70efdbe3cc9f6b(type_d531e0e2748c59fc& self, type_929260ad9b9ea9fe permit);
 
 //@ target seastar::rpc::response_frame_with_handler_time::header_size()
@@ -1539,6 +1601,7 @@ void contract_66b5d34eb9dcf7c0ed86(type_22f4ae8fdcb1bf5f& self, type_8a17f1ba949
 //@ ensures all_server_streams_aborted_and_cleared(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._streams != nullptr
 type_985ccee9f848aaa0 contract_6a215e66035cc16a93bf(type_36be22e3aa703fce& self);
 
 //@ target seastar::rpc::internal::make_shard_local_buffer_copy(seastar::foreign_ptr<std::unique_ptr<seastar::rpc::rcv_buf>>)
@@ -1571,6 +1634,7 @@ void contract_6c05e8562a0e6ff8106d(type_aaff879ffe5f9819& self, type_ab24cb8636b
 //@ ensures domain_total_delay_seconds(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 double contract_6d69bbe7f4f188627b31(const type_af5356ddaf0ad999& self);
 
 //@ target seastar::rpc::server::connection::negotiate::(lambda at src/rpc/rpc.cc:1240:24)::operator()()
@@ -1581,6 +1645,7 @@ double contract_6d69bbe7f4f188627b31(const type_af5356ddaf0ad999& self);
 //@ ensures isolation_config_resolved_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._isolation_config != nullptr
 type_359703216daf0222 contract_6da7abbaa33e1d3aab1e(type_568474fe65ccc0ba& self);
 
 //@ target seastar::rpc::client::loop(seastar::rpc::client_options, const seastar::socket_address &, const seastar::socket_address &)
@@ -1592,6 +1657,7 @@ type_359703216daf0222 contract_6da7abbaa33e1d3aab1e(type_568474fe65ccc0ba& self)
 //@ ensures client_loop_clears_outstanding_and_signals_stopped(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._socket != nullptr
 type_985ccee9f848aaa0 contract_6f2c384242f39d189b15(type_22f4ae8fdcb1bf5f& self, type_685a26a62431bbf0 ops, type_861fdf1b8597568f addr, type_861fdf1b8597568f local);
 
 //@ target seastar::rpc::server::connection::negotiate(std::map<seastar::rpc::protocol_features, seastar::basic_sstring<char, unsigned int, 15>>)
@@ -1604,6 +1670,7 @@ type_985ccee9f848aaa0 contract_6f2c384242f39d189b15(type_22f4ae8fdcb1bf5f& self,
 //@ ensures negotiated_feature_map_future(self, requested, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._is_stream == true
 type_3b970677e7c734c4 contract_6f54d93f07fad2ba1c4e(type_36be22e3aa703fce& self, type_816f9feec3729ab2 requested);
 
 //@ target seastar::rpc::multi_algo_compressor_factory::negotiate(seastar::basic_sstring<char, unsigned int, 15>, bool, std::function<seastar::future<> ()>) const
@@ -1616,6 +1683,7 @@ type_3b970677e7c734c4 contract_6f54d93f07fad2ba1c4e(type_36be22e3aa703fce& self,
 //@ ensures first_matching_compressor_negotiated(self, feature, is_server, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._factories != nullptr
 type_ee4fe355d49b102e contract_6faccc58753394d2ed25(const type_faea6d7b58c16944& self, type_4f168b953a30da5c feature, bool is_server, type_7e317b4c5cc8f2c9 send_empty_frame);
 
 //@ target seastar::rpc::connection::send_entry::(lambda at src/rpc/rpc.cc:237:28)::operator()::(lambda at src/rpc/rpc.cc:260:17)::operator()() const
@@ -1626,6 +1694,7 @@ type_ee4fe355d49b102e contract_6faccc58753394d2ed25(const type_faea6d7b58c16944&
 //@ ensures sent_messages_incremented_and_flushed(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._stats != nullptr
 type_985ccee9f848aaa0 contract_730776d43db66c48d646(const type_1ed89ccd4e6f4bbc& self);
 
 //@ target seastar::rpc::request_frame::decode_header(const char *)
@@ -1637,6 +1706,7 @@ type_985ccee9f848aaa0 contract_730776d43db66c48d646(const type_1ed89ccd4e6f4bbc&
 //@ ensures decoded_request_header_20(ptr, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_00df8a95ba8f4c20 contract_7369e4360a2662117e8f(type_387c7058f6e8c669 ptr);
 
 //@ target seastar::rpc::request_frame_with_timeout::encode_header(unsigned long, long, seastar::rpc::snd_buf &)
@@ -1674,6 +1744,7 @@ void contract_77917fc129bef5f14908(type_433ad827b46c52dd type, type_f4434026a8fc
 //@ ensures logged_client_info_level(self, info, level)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_7c3421b90534ddb9ad67(const type_ce4179e65af39dab& self, type_370d2175e49f5bb6 info, type_05dceb512be29311 level, type_944a8c1d9b091ec2 str);
 
 //@ target seastar::rpc::connection::send_entry(seastar::rpc::connection::outgoing_entry &) noexcept
@@ -1687,6 +1758,7 @@ void contract_7c3421b90534ddb9ad67(const type_ce4179e65af39dab& self, type_370d2
 //@ throws false
 //@ modifies self
 //@ modifies d
+//@ ensures &result != nullptr && &self._propagate_timeout != nullptr
 type_985ccee9f848aaa0 contract_7d3b33ecf47cf97f656c(type_315ec9cd36fbfa10& self, type_30ed4f54b0aafaa9 d) noexcept;
 
 //@ target seastar::rpc::connection::handle_stream_frame()
@@ -1701,6 +1773,7 @@ type_985ccee9f848aaa0 contract_7d3b33ecf47cf97f656c(type_315ec9cd36fbfa10& self,
 //@ ensures stream_frame_handled_or_error_flagged(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_985ccee9f848aaa0 contract_7e8235d2a6025a61fa52(type_315ec9cd36fbfa10& self);
 
 //@ target seastar::rpc::server::connection::abort_all_streams::(lambda at src/rpc/rpc.cc:1405:13)::operator()() const
@@ -1711,6 +1784,7 @@ type_985ccee9f848aaa0 contract_7e8235d2a6025a61fa52(type_315ec9cd36fbfa10& self)
 //@ ensures server_conn_streams_cleared(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self._streams == &old(self._streams)
 void contract_808435328a0cf79abac2(const type_a20b3f0e798f73c7& self);
 
 //@ target seastar::rpc::logger::operator()(const seastar::socket_address &, seastar::log_level, std::basic_string_view<char>) const
@@ -1722,6 +1796,7 @@ void contract_808435328a0cf79abac2(const type_a20b3f0e798f73c7& self);
 //@ ensures logged_addr_level(self, addr, level)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_80b5d45b0f42c01475b0(const type_ce4179e65af39dab& self, type_861fdf1b8597568f addr, type_05dceb512be29311 level, type_944a8c1d9b091ec2 str);
 
 //@ target seastar::rpc::connection::send_negotiation_frame(std::map<seastar::rpc::protocol_features, seastar::basic_sstring<char, unsigned int, 15>>)
@@ -1735,6 +1810,7 @@ void contract_80b5d45b0f42c01475b0(const type_ce4179e65af39dab& self, type_861fd
 //@ throws true
 //@ modifies self._connected
 //@ modifies self._stats
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_985ccee9f848aaa0 contract_82af10addef43739dd93(type_315ec9cd36fbfa10& self, type_816f9feec3729ab2 features);
 
 //@ target seastar::rpc::client::deregister_this_stream()
@@ -1745,6 +1821,7 @@ type_985ccee9f848aaa0 contract_82af10addef43739dd93(type_315ec9cd36fbfa10& self,
 //@ ensures stream_deregistered_from_parent(self)
 //@ throws false
 //@ modifies self._parent
+//@ ensures &self._parent == &old(self._parent)
 void contract_8719a33a5a1aa4b9667a(type_22f4ae8fdcb1bf5f& self);
 
 //@ target seastar::rpc::operator<<(std::basic_ostream<char> &, const seastar::rpc::connection_id &)
@@ -1755,6 +1832,7 @@ void contract_8719a33a5a1aa4b9667a(type_22f4ae8fdcb1bf5f& self);
 //@ ensures connection_id_formatted_hex(os, id)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_87de13d6f7be055c739b(type_62ef9f4c47e26107 os, type_c5ff99417b5dc4d9 id);
 
 //@ target seastar::rpc::connection::read_frame::(lambda at src/rpc/rpc.cc:531:46)::operator()(seastar::temporary_buffer<char>) const
@@ -1765,6 +1843,7 @@ type_62ef9f4c47e26107 contract_87de13d6f7be055c739b(type_62ef9f4c47e26107 os, ty
 //@ ensures header_checked_and_payload_read_or_empty(header, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_87fba23233bdd8220d65(const type_322469cba9621bcb& self, type_5d82556cecb7d450 header);
 
 //@ target seastar::rpc::server::server(seastar::rpc::protocol_base *, seastar::rpc::server_options, seastar::server_socket, seastar::rpc::resource_limits)
@@ -1781,6 +1860,7 @@ type_929260ad9b9ea9fe contract_87fba23233bdd8220d65(const type_322469cba9621bcb&
 //@ throws true
 //@ modifies self
 //@ modifies ss
+//@ ensures &self != nullptr
 void contract_8e7c9d695e272bb26521(type_150e826ea8cb08e1& self, type_d528749241f82aad proto, type_01fb08540da893ea opts, type_4ebfa24c2f2766ce ss, type_70ade7939b13768c limits);
 
 //@ target seastar::rpc::connection::stream_receive::(lambda at src/rpc/rpc.cc:671:43)::operator()::(lambda at src/rpc/rpc.cc:672:43)::operator()(seastar::rpc::rcv_buf &&) const
@@ -1800,6 +1880,7 @@ bool contract_90f5e7a27b0292ed8126(const type_0959259b76686852& self, type_a5495
 //@ ensures all_accepted_conns_stopped_future(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._conns != nullptr
 type_985ccee9f848aaa0 contract_9124e557d52c4402295e(const type_6f856c0025928c3c& self);
 
 //@ target seastar::rpc::snd_buf::operator=(seastar::rpc::snd_buf &&) noexcept
@@ -1831,6 +1912,7 @@ type_b4ab0996991c62f9 contract_9376f1f5612351667c30(const type_5ef8ee36e068dff0&
 //@ ensures single_read_step_future(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_e4929ca1513dfed7 contract_96fe746c3e610e2db03e(const type_e71dbec123788601& self);
 
 //@ target seastar::rpc::server::connection::negotiate::isolation_function_visitor::operator()(std::function<seastar::rpc::isolation_config (seastar::basic_sstring<char, unsigned int, 15>)>) const
@@ -1842,6 +1924,7 @@ type_e4929ca1513dfed7 contract_96fe746c3e610e2db03e(const type_e71dbec123788601&
 //@ ensures sync_isolation_futurized(self, f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._isolation_cookie == old(self._isolation_cookie) && &result != nullptr
 type_79030cb4e103a6ca contract_9fbf3cb6f54f646d9d46(const type_aaff879ffe5f9819& self, type_5258a66261d1a3e9 f);
 
 //@ target seastar::rpc::internal::log_reply_exception(seastar::future<> &&, unsigned long, long, seastar::shared_ptr<seastar::rpc::server::connection> &&, seastar::semaphore_units<seastar::semaphore_default_exception_factory, seastar::lowres_clock> &&)
@@ -1855,6 +1938,7 @@ type_79030cb4e103a6ca contract_9fbf3cb6f54f646d9d46(const type_aaff879ffe5f9819&
 //@ modifies reply
 //@ modifies client
 //@ modifies permit
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a1da2ce6bdacffbd181e(type_1e79b64ba5e3c121 reply, type_433ad827b46c52dd verb, type_f4434026a8fc5bca msg_id, type_376a7c0521aa8634 client, type_248303506afa426c permit);
 
 //@ target seastar::rpc::client::negotiate_protocol::(lambda at src/rpc/rpc.cc:795:61)::operator()::(lambda at src/rpc/rpc.cc:796:76)::operator()(std::map<seastar::rpc::protocol_features, seastar::basic_sstring<char, unsigned int, 15>>) const
@@ -1865,6 +1949,7 @@ type_985ccee9f848aaa0 contract_a1da2ce6bdacffbd181e(type_1e79b64ba5e3c121 reply,
 //@ ensures negotiated_features_recorded(self, features)
 //@ throws true
 //@ modifies features
+//@ ensures &self == &old(self)
 void contract_a25fb1e678ffeb0ad7d7(const type_a7a08b79d5362c56& self, type_816f9feec3729ab2 features);
 
 //@ target seastar::rpc::connection::stream_process_incoming::(lambda at src/rpc/rpc.cc:654:46)::operator()(seastar::semaphore_units<> &&)
@@ -1876,6 +1961,7 @@ void contract_a25fb1e678ffeb0ad7d7(const type_a7a08b79d5362c56& self, type_816f9
 //@ throws true
 //@ modifies self
 //@ modifies su
+//@ ensures &result != nullptr && &self._stream_queue != nullptr
 type_985ccee9f848aaa0 contract_a3a964ff602c423765a2(type_0e9228d90298a027& self, type_b658aac7dbc22d61 su);
 
 //@ target seastar::rpc::server::connection::abort_all_streams::(lambda at src/rpc/rpc.cc:1401:61)::operator()::(lambda at src/rpc/rpc.cc:1402:53)::operator()() const
@@ -1886,6 +1972,7 @@ type_985ccee9f848aaa0 contract_a3a964ff602c423765a2(type_0e9228d90298a027& self,
 //@ ensures stream_conn_aborted(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_a55e649f53c1170ef7b2(const type_7f9f219265ebd117& self);
 
 //@ target seastar::rpc::connection::send_buffer::(lambda at src/rpc/rpc.cc:228:17)::operator()(std::vector<seastar::temporary_buffer<char>> &) const
@@ -1896,6 +1983,7 @@ void contract_a55e649f53c1170ef7b2(const type_7f9f219265ebd117& self);
 //@ ensures fragment_vector_write_loop_future(self, ar, result)
 //@ throws true
 //@ modifies ar
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_985ccee9f848aaa0 contract_a729a388a784ad6ffc46(const type_c560d55e7c8d8406& self, type_63c0673341ca812d ar);
 
 //@ target seastar::rpc::connection::stream_close()
@@ -1927,6 +2015,7 @@ type_985ccee9f848aaa0 contract_a7758288488d64fb922b(type_315ec9cd36fbfa10& self)
 //@ throws true
 //@ modifies self._stream_queue
 //@ modifies bufs
+//@ ensures &result != nullptr && &self._stream_queue != nullptr
 type_985ccee9f848aaa0 contract_a87991571bf19ea9fbf8(type_315ec9cd36fbfa10& self, type_419c44ce28a93a3f bufs);
 
 //@ target seastar::rpc::request_frame::empty_value()
@@ -1938,6 +2027,7 @@ type_985ccee9f848aaa0 contract_a87991571bf19ea9fbf8(type_315ec9cd36fbfa10& self,
 //@ ensures empty_request_tuple(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_46fdaef52377964a contract_a99ba9e9cad9068ad81b();
 
 //@ target seastar::rpc::server::server(seastar::rpc::protocol_base *, const seastar::socket_address &, seastar::rpc::resource_limits)
@@ -1951,6 +2041,7 @@ type_46fdaef52377964a contract_a99ba9e9cad9068ad81b();
 //@ ensures server_accept_loop_started(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_a9e7b09977ad2906eadf(type_150e826ea8cb08e1& self, type_d528749241f82aad proto, type_861fdf1b8597568f addr, type_70ade7939b13768c limits);
 
 //@ target seastar::rpc::stream_frame::empty_value()
@@ -1962,6 +2053,7 @@ void contract_a9e7b09977ad2906eadf(type_150e826ea8cb08e1& self, type_d528749241f
 //@ ensures is_nullopt(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_644ee163a4e85154 contract_aa09e5d897d43d7e4bc4();
 
 //@ target seastar::rpc::connection::read_frame_compressed::(lambda at src/rpc/rpc.cc:558:40)::operator()::(lambda at src/rpc/rpc.cc:567:48)::operator()::(lambda at src/rpc/rpc.cc:572:84)::operator()::(lambda at src/rpc/rpc.cc:579:42)::operator()(type-parameter-1-0 &&) const
@@ -1972,6 +2064,7 @@ type_644ee163a4e85154 contract_aa09e5d897d43d7e4bc4();
 //@ ensures memory_input_stream_from_buf(b, result)
 //@ throws true
 //@ modifies b
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_aa678a3a3e8bd182ef48(const type_fbf961a364080e42& self, type_7ca62bf08eed9b77 b);
 
 //@ target seastar::rpc::client::enqueue_zero_frame::(lambda at src/rpc/rpc.cc:952:82)::operator()(type-parameter-0-0)
@@ -1983,6 +2076,7 @@ type_929260ad9b9ea9fe contract_aa678a3a3e8bd182ef48(const type_fbf961a364080e42&
 //@ throws false
 //@ modifies self
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ab9727164183e066c6e1(type_6ff612aa3c6cfbb8& self, type_929260ad9b9ea9fe f);
 
 //@ target seastar::rpc::server::connection::negotiate_protocol()
@@ -1994,6 +2088,7 @@ type_929260ad9b9ea9fe contract_ab9727164183e066c6e1(type_6ff612aa3c6cfbb8& self,
 //@ ensures server_negotiation_handshake_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_985ccee9f848aaa0 contract_ac27a59d9a8585ce3b61(type_36be22e3aa703fce& self);
 
 //@ target seastar::rpc::read_rcv_buf::(lambda at src/rpc/rpc.cc:495:37)::operator()(seastar::temporary_buffer<char>)
@@ -2005,6 +2100,7 @@ type_985ccee9f848aaa0 contract_ac27a59d9a8585ce3b61(type_36be22e3aa703fce& self)
 //@ throws true
 //@ modifies self
 //@ modifies data
+//@ ensures &result != nullptr
 type_1ef063a6b74aa873 contract_ac96a353738004d6d1be(type_01faa0862ce37730& self, type_5d82556cecb7d450 data);
 
 //@ target seastar::rpc::connection::send_entry::(lambda at src/rpc/rpc.cc:237:28)::operator()() const
@@ -2015,6 +2111,7 @@ type_1ef063a6b74aa873 contract_ac96a353738004d6d1be(type_01faa0862ce37730& self,
 //@ ensures timeout_encoded_and_sent_future(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._propagate_timeout != nullptr
 type_359703216daf0222 contract_acdf24ee759057204408(const type_44e26ed62545fd0e& self);
 
 //@ target seastar::rpc::response_frame::encode_header(long, seastar::rpc::snd_buf &, unsigned long)
@@ -2042,6 +2139,7 @@ void contract_ae52cde4a11ec7350cc9(type_f4434026a8fc5bca msg_id, type_415af63f82
 //@ throws true
 //@ modifies self._connected
 //@ modifies buf
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_985ccee9f848aaa0 contract_aec48fd70380c01aacae(type_315ec9cd36fbfa10& self, type_b4ab0996991c62f9 buf);
 
 //@ target seastar::rpc::client::metrics::~metrics() noexcept
@@ -2052,6 +2150,7 @@ type_985ccee9f848aaa0 contract_aec48fd70380c01aacae(type_315ec9cd36fbfa10& self,
 //@ ensures dead_stats_accumulated(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._domain == &old(self._domain)
 void contract_af421a94b6a1ed8d1b48(type_a49a98597eaa9279& self) noexcept;
 
 //@ target seastar::rpc::response_frame_with_handler_time::decode_header(const char *)
@@ -2063,6 +2162,7 @@ void contract_af421a94b6a1ed8d1b48(type_a49a98597eaa9279& self) noexcept;
 //@ ensures decoded_response_header_16_with_ht(ptr, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4c290a05c16bf39d contract_b2749a46e3b0dc09163c(type_387c7058f6e8c669 ptr);
 
 //@ target seastar::rpc::server::connection::negotiate::isolation_function_visitor::operator()(std::function<seastar::future<seastar::rpc::isolation_config> (seastar::basic_sstring<char, unsigned int, 15>)>) const
@@ -2074,6 +2174,7 @@ type_4c290a05c16bf39d contract_b2749a46e3b0dc09163c(type_387c7058f6e8c669 ptr);
 //@ ensures async_isolation_invoked(self, f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._isolation_cookie == old(self._isolation_cookie) && &result != nullptr
 type_79030cb4e103a6ca contract_b51d29c3b59692437b25(const type_aaff879ffe5f9819& self, type_3188f5ea2778ea41 f);
 
 //@ target seastar::rpc::snd_buf::front()
@@ -2085,6 +2186,7 @@ type_79030cb4e103a6ca contract_b51d29c3b59692437b25(const type_aaff879ffe5f9819&
 //@ ensures is_first_fragment(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_49e7e842711a5b55 contract_b6fc3b21bf45a54631df(type_72e0c2f5a977a317& self);
 
 //@ target seastar::rpc::logger::operator()(const seastar::rpc::client_info &, const seastar::basic_sstring<char, unsigned int, 15> &) const
@@ -2096,6 +2198,7 @@ type_49e7e842711a5b55 contract_b6fc3b21bf45a54631df(type_72e0c2f5a977a317& self)
 //@ ensures logged_client_info(self, info, str)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_b7a7f1439629ddcf67b2(const type_ce4179e65af39dab& self, type_370d2175e49f5bb6 info, type_ab24cb8636b93760 str);
 
 //@ target seastar::rpc::read_rcv_buf::(lambda at src/rpc/rpc.cc:495:37)::operator()::(lambda at src/rpc/rpc.cc:507:60)::operator()::(lambda at src/rpc/rpc.cc:519:25)::operator()() const
@@ -2106,6 +2209,7 @@ void contract_b7a7f1439629ddcf67b2(const type_ce4179e65af39dab& self, type_370d2
 //@ ensures assembled_rcv_buf_returned(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8e9fa53aa4efa6df contract_b99e3af2cb3f3a2c392a(const type_70659c7004850352& self);
 
 //@ target seastar::rpc::client::metrics::domain::count_all_fn(unsigned long (seastar::rpc::client::*)() const) noexcept
@@ -2116,6 +2220,7 @@ type_8e9fa53aa4efa6df contract_b99e3af2cb3f3a2c392a(const type_70659c7004850352&
 //@ ensures sum_matches_live_client_gauges(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_bcd109a483937c62eb87(type_ba1dd7b3a77bf11d& self, type_c4e235ede26aa38f fn) noexcept;
 
 //@ target seastar::rpc::server::connection::read_request_frame_compressed(seastar::input_stream<char> &)
@@ -2128,6 +2233,7 @@ type_1ccd4ff48d738a8a contract_bcd109a483937c62eb87(type_ba1dd7b3a77bf11d& self,
 //@ throws true
 //@ modifies self
 //@ modifies in
+//@ ensures &result != nullptr && &self._timeout_negotiated != nullptr
 type_d4eb57c0d02ce8e9 contract_c034a7cb8f3a94983813(type_36be22e3aa703fce& self, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::rpc::connection::send_negotiation_frame::(lambda at src/rpc/rpc.cc:317:50)::operator()(const std::pair<const seastar::rpc::protocol_features, seastar::basic_sstring<char, unsigned int, 15>> &) const
@@ -2147,10 +2253,10 @@ type_1ccd4ff48d738a8a contract_c0d5203a2df803c13e69(const type_31acfafc219f764f&
 //@ antt cstr_equals_client(result) -> bool
 //@ requires true
 //@ ensures cstr_equals_client(result)
+//@ ensures result != nullptr
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_c3c5e1e0727ab58b4bdb();
-
 //@ target seastar::rpc::response_frame::decode_header(const char *)
 //@ bind {"canonical_signature": "std::pair<unsigned int, std::tuple<long, std::optional<unsigned int>>> (const char *)", "id": "clang:c5744f013b899f8f2992c74d1994c10660b121f700269166672d9e6665207b62", "owner": {"column": 45, "file": "src/rpc/rpc.cc", "line": 821, "offset": 34543}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "1960987c0e4bda7bc4129e1a3574cc69f76e5d03fa6c828114f9e64bc7740dda", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++23-dev": {"dependency_fingerprint": "ca000a6f122a198dec292e9b1944e7c355747a45f4dca6862b84ed08e78b4f52", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++23-release": {"dependency_fingerprint": "fca7e8a310f6e9c25b3bb98b955d689b92431bb19c7dd9e36559ef0b04f8c4d4", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++26-debug": {"dependency_fingerprint": "969fd48694321ab98ad426a7c3c5eed1da40c46eb908a38bf897c6e0fd28ea6e", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++26-dev": {"dependency_fingerprint": "f0a9a7cbdde306c2d8f6f0a18bbf83aa915a8d2dea4c59b1c7cf65efec1e787d", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}, "c++26-release": {"dependency_fingerprint": "6bc5a3ee644429dab06a2511aacfe84d6ec861a135dc03bb9964a0333b32d2cb", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "26c9eeafecbbf90b5dfb2a465ac583ee092a797f1ba6e8f7ee3374266275504f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": true}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -2160,6 +2266,7 @@ type_387c7058f6e8c669 contract_c3c5e1e0727ab58b4bdb();
 //@ ensures decoded_response_header_12(ptr, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4c290a05c16bf39d contract_c5744f013b899f8f2992(type_387c7058f6e8c669 ptr);
 
 //@ target seastar::rpc::server::connection::process()
@@ -2171,6 +2278,7 @@ type_4c290a05c16bf39d contract_c5744f013b899f8f2992(type_387c7058f6e8c669 ptr);
 //@ ensures server_conn_loop_cleans_up_and_stops(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._sg != nullptr
 type_985ccee9f848aaa0 contract_c5ea948366923c789ebe(type_36be22e3aa703fce& self);
 
 //@ target seastar::rpc::connection::read_frame_compressed::(lambda at src/rpc/rpc.cc:558:40)::operator()::(lambda at src/rpc/rpc.cc:567:48)::operator()::(lambda at src/rpc/rpc.cc:572:84)::operator()::(lambda at src/rpc/rpc.cc:577:41)::operator()() const
@@ -2181,6 +2289,7 @@ type_985ccee9f848aaa0 contract_c5ea948366923c789ebe(type_36be22e3aa703fce& self)
 //@ ensures recursively_restarts_compressed_read(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c66c5a05f2fdf7184cc4(const type_1a266d368c0f18cb& self);
 
 //@ target seastar::rpc::client::enqueue_zero_frame()
@@ -2191,6 +2300,7 @@ type_929260ad9b9ea9fe contract_c66c5a05f2fdf7184cc4(const type_1a266d368c0f18cb&
 //@ ensures zero_frame_sentinel_queued_if_open(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._error == &old(self._error)
 void contract_c6bfdaa9fd1fb8c3b8f7(type_22f4ae8fdcb1bf5f& self);
 
 //@ target seastar::rpc::request_frame::make_value(const std::tuple<std::optional<unsigned long>, unsigned long, long> &, seastar::rpc::rcv_buf)
@@ -2201,6 +2311,7 @@ void contract_c6bfdaa9fd1fb8c3b8f7(type_22f4ae8fdcb1bf5f& self);
 //@ ensures request_tuple_assembled(t, result)
 //@ throws false
 //@ modifies data
+//@ ensures &result != nullptr
 type_e128a4d8681499e9 contract_cacc462b7cbba2ca4827(type_a8449f4727908407 t, type_610b44a3e8daf23a data);
 
 //@ target seastar::rpc::connection::read_stream_frame_compressed(seastar::input_stream<char> &)
@@ -2214,6 +2325,7 @@ type_e128a4d8681499e9 contract_cacc462b7cbba2ca4827(type_a8449f4727908407 t, typ
 //@ throws true
 //@ modifies self._compressor
 //@ modifies in
+//@ ensures &result != nullptr && &self._compressor != nullptr
 type_9127b76377ad7661 contract_cb77dc109cb1aa270bf6(type_315ec9cd36fbfa10& self, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::rpc::receive_negotiation_frame::(lambda at src/rpc/rpc.cc:451:60)::operator()::(lambda at src/rpc/rpc.cc:464:42)::operator()(seastar::temporary_buffer<char>) const
@@ -2224,6 +2336,7 @@ type_9127b76377ad7661 contract_cb77dc109cb1aa270bf6(type_315ec9cd36fbfa10& self,
 //@ ensures tlv_feature_records_bounded_or_closed(extra, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_cba2c3bfecce1ab9beee(const type_5d60db7fac95b832& self, type_5d82556cecb7d450 extra);
 
 //@ target seastar::rpc::connection::read_frame(seastar::socket_address, seastar::input_stream<char> &)
@@ -2236,6 +2349,7 @@ type_929260ad9b9ea9fe contract_cba2c3bfecce1ab9beee(const type_5d60db7fac95b832&
 //@ ensures frame_decoded_or_empty_on_eof(result)
 //@ throws true
 //@ modifies in
+//@ ensures &result != nullptr
 type_ad1a9c4a0fc46997 contract_cbbe57623b7c659aab6c(type_315ec9cd36fbfa10& self, type_040e9493f6a119df info, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::rpc::stream_frame::decode_header(const char *)
@@ -2247,6 +2361,7 @@ type_ad1a9c4a0fc46997 contract_cbbe57623b7c659aab6c(type_315ec9cd36fbfa10& self,
 //@ ensures decoded_stream_len_or_eos(ptr, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4c290a05c16bf39d contract_cc7fbaee5d359014290b(type_387c7058f6e8c669 ptr);
 
 //@ target seastar::rpc::server::accept()
@@ -2257,6 +2372,7 @@ type_4c290a05c16bf39d contract_cc7fbaee5d359014290b(type_387c7058f6e8c669 ptr);
 //@ ensures server_accept_loop_active(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._ss == &old(self._ss)
 void contract_ce2f0bb83aa7cd7444f1(type_150e826ea8cb08e1& self);
 
 //@ target seastar::rpc::client::negotiate_protocol(std::map<seastar::rpc::protocol_features, seastar::basic_sstring<char, unsigned int, 15>>)
@@ -2268,6 +2384,7 @@ void contract_ce2f0bb83aa7cd7444f1(type_150e826ea8cb08e1& self);
 //@ ensures client_protocol_negotiated_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_985ccee9f848aaa0 contract_ce5015c3aef8fcb7e011(type_22f4ae8fdcb1bf5f& self, type_816f9feec3729ab2 features);
 
 //@ target seastar::rpc::log_exception(seastar::rpc::connection &, seastar::log_level, const char *, std::__exception_ptr::exception_ptr)
@@ -2281,6 +2398,7 @@ type_985ccee9f848aaa0 contract_ce5015c3aef8fcb7e011(type_22f4ae8fdcb1bf5f& self,
 //@ ensures exception_formatted_and_logged(c, level, eptr)
 //@ throws true
 //@ modifies nothing
+//@ ensures &c == &old(c)
 void contract_d0b7b2c8edf83233fd71(type_93a2f787867ee276 c, type_05dceb512be29311 level, type_387c7058f6e8c669 log, type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::rpc::stream_frame::role()
@@ -2290,10 +2408,10 @@ void contract_d0b7b2c8edf83233fd71(type_93a2f787867ee276 c, type_05dceb512be2931
 //@ antt cstr_equals_stream(result) -> bool
 //@ requires true
 //@ ensures cstr_equals_stream(result)
+//@ ensures result != nullptr
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_d13f921604c6dca8096c();
-
 //@ target seastar::rpc::internal::make_shard_local_buffer_copy(seastar::rpc::snd_buf *, std::function<seastar::deleter (seastar::rpc::snd_buf *)>)
 //@ bind {"canonical_signature": "seastar::rpc::snd_buf (seastar::rpc::snd_buf *, std::function<seastar::deleter (seastar::rpc::snd_buf *)>)", "id": "clang:d29e7c0b93f9656a61f93d159b2bcf9116dccb172be214bb85c501b1af1b96b6", "owner": {"column": 9, "file": "src/rpc/rpc.cc", "line": 79, "offset": 2520}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "66b38fce5be101f0e697caa086be63b344b7597fd8cec122b691b288d2b839ac", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7e6a4c32a0f715f6020dad60353358fae7f5eccbc27a1a6e9d0af1d7a27b398d"}, "c++23-dev": {"dependency_fingerprint": "f5835aac559fd6d58b301528f3779c40e556b558d89da41d16998831da781b99", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7e6a4c32a0f715f6020dad60353358fae7f5eccbc27a1a6e9d0af1d7a27b398d"}, "c++23-release": {"dependency_fingerprint": "0665b8f990e39adaf4fb3fd0253dc330f85006206e33aedcabc815dcee908d17", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7e6a4c32a0f715f6020dad60353358fae7f5eccbc27a1a6e9d0af1d7a27b398d"}, "c++26-debug": {"dependency_fingerprint": "6fd0df23890e00d0c287bf48e410887541b1fb226169f42fca32a239695894d8", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7e6a4c32a0f715f6020dad60353358fae7f5eccbc27a1a6e9d0af1d7a27b398d"}, "c++26-dev": {"dependency_fingerprint": "9471c63080ded181348dae778612e76b59f7ffddb1887e6f3700c73639acc1a3", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7e6a4c32a0f715f6020dad60353358fae7f5eccbc27a1a6e9d0af1d7a27b398d"}, "c++26-release": {"dependency_fingerprint": "5de737d3b620fac1875e1e7e4b7e0ec2ad51812d567a8050c2f2ed51d901a391", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7e6a4c32a0f715f6020dad60353358fae7f5eccbc27a1a6e9d0af1d7a27b398d"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -2316,6 +2434,7 @@ type_b4ab0996991c62f9 contract_d29e7c0b93f9656a61f9(type_9edcdd340342f3f4 org, t
 //@ ensures inner_frame_read_from_decompressed_stream(in, result)
 //@ throws true
 //@ modifies in
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d2b65b74364728951071(const type_57afc75f6770836d& self, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::rpc::internal::handle_request(seastar::shared_ptr<seastar::rpc::server::connection> &&, std::optional<std::chrono::time_point<seastar::lowres_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>>>, long, seastar::rpc::rcv_buf &&, seastar::gate::holder &&, unsigned long, bool, seastar::rpc::internal::request_handler &)
@@ -2341,6 +2460,7 @@ type_985ccee9f848aaa0 contract_d3d83246622aa9f2eb64(type_376a7c0521aa8634 client
 //@ ensures streaming_domain_formatted_dec(os, domain)
 //@ throws true
 //@ modifies os
+//@ ensures result == (os)
 type_62ef9f4c47e26107 contract_d7ac517893715a1ead2a(type_62ef9f4c47e26107 os, type_e728f7378a81aef2 domain);
 
 //@ target seastar::rpc::server::connection::send_unknown_verb_reply::(lambda at src/rpc/rpc.cc:1293:49)::operator()::(lambda at src/rpc/rpc.cc:1305:55)::operator()()
@@ -2351,6 +2471,7 @@ type_62ef9f4c47e26107 contract_d7ac517893715a1ead2a(type_62ef9f4c47e26107 os, ty
 //@ ensures negated_msg_id_response_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d7b6ae2f202ae071458a(type_95510e019241e606& self);
 
 //@ target seastar::rpc::response_frame_with_handler_time::encode_handler_duration(const std::optional<std::chrono::duration<long, std::ratio<1, 1000000000>>> &) noexcept
@@ -2404,6 +2525,7 @@ void contract_da60f8795829b1d525a2(type_22f4ae8fdcb1bf5f& self, type_cb27f85acb3
 //@ ensures server_negotiation_reply_future(self, requested_features, result)
 //@ throws true
 //@ modifies requested_features
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_db5a635e87e46b88693f(const type_89f016186ec6997e& self, type_816f9feec3729ab2 requested_features);
 
 //@ target seastar::rpc::connection::read_frame::(lambda at src/rpc/rpc.cc:531:46)::operator()::(lambda at src/rpc/rpc.cc:542:48)::operator()(seastar::rpc::rcv_buf) const
@@ -2414,6 +2536,7 @@ type_359703216daf0222 contract_db5a635e87e46b88693f(const type_89f016186ec6997e&
 //@ ensures payload_size_verified_or_empty(self, rb, result)
 //@ throws true
 //@ modifies rb
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_db7016234eb100a4ec78(const type_6602be099aca2bf1& self, type_610b44a3e8daf23a rb);
 
 //@ target seastar::rpc::connection::send_entry::(lambda at src/rpc/rpc.cc:237:28)::operator()::(lambda at src/rpc/rpc.cc:258:48)::operator()(seastar::rpc::snd_buf) const
@@ -2424,6 +2547,7 @@ type_929260ad9b9ea9fe contract_db7016234eb100a4ec78(const type_6602be099aca2bf1&
 //@ ensures compressed_buf_forwarded_to_send_buffer(self, result)
 //@ throws true
 //@ modifies buf
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_dc636ea1a82653ae30c0(const type_a55e673cc965b375& self, type_b4ab0996991c62f9 buf);
 
 //@ target seastar::rpc::read_rcv_buf::(lambda at src/rpc/rpc.cc:495:37)::operator()::(lambda at src/rpc/rpc.cc:507:60)::operator()(seastar::rpc::rcv_buf &, unsigned int &) const
@@ -2444,7 +2568,6 @@ type_1ef063a6b74aa873 contract_dc9c595abc6267e22a90(const type_c69b3f0522c4bd0b&
 //@ antt stopped_future_returned(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ requires self._error || connected_socket_present(self)
-//@ ensures self._error == true
 //@ ensures stopped_future_returned(self, result)
 //@ throws false
 //@ modifies self._error
@@ -2470,6 +2593,7 @@ type_1ccd4ff48d738a8a contract_de2d22d3d6b42e9da7f8();
 //@ ensures empty_control_frame_skipped_else_decoded(eb, result)
 //@ throws true
 //@ modifies eb
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_dfb3634c13956d381715(const type_e8d34a33525450f0& self, type_610b44a3e8daf23a eb);
 
 //@ target seastar::rpc::server::connection::deregister_this_stream()
@@ -2480,6 +2604,7 @@ type_929260ad9b9ea9fe contract_dfb3634c13956d381715(const type_e8d34a33525450f0&
 //@ ensures stream_deregistered_on_parent_shard_future(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._parent_id != nullptr
 type_985ccee9f848aaa0 contract_e359f342b41404259604(type_36be22e3aa703fce& self);
 
 //@ target seastar::rpc::request_frame_with_timeout::header_size()
@@ -2501,6 +2626,7 @@ type_1ccd4ff48d738a8a contract_e77b80cda1baa27848ea();
 //@ throws true
 //@ modifies self._connected
 //@ modifies fd
+//@ ensures &self._connected == &old(self._connected)
 void contract_ea0610bb91fa36952692(type_315ec9cd36fbfa10& self, type_030b7df3a951d024 fd);
 
 //@ target seastar::rpc::server::server(seastar::rpc::protocol_base *, seastar::rpc::server_options, const seastar::socket_address &, seastar::rpc::resource_limits)
@@ -2516,6 +2642,7 @@ void contract_ea0610bb91fa36952692(type_315ec9cd36fbfa10& self, type_030b7df3a95
 //@ ensures server_accept_loop_started(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_ea58d3106c146985659d(type_150e826ea8cb08e1& self, type_d528749241f82aad proto, type_01fb08540da893ea opts, type_861fdf1b8597568f addr, type_70ade7939b13768c limits);
 
 //@ target seastar::rpc::server::connection::abort_all_streams::(lambda at src/rpc/rpc.cc:1401:61)::operator()(seastar::lw_shared_ptr<seastar::foreign_ptr<seastar::shared_ptr<seastar::rpc::connection>>>) const
@@ -2526,6 +2653,7 @@ void contract_ea58d3106c146985659d(type_150e826ea8cb08e1& self, type_d528749241f
 //@ ensures stream_abort_submitted_to_owner_shard(s, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_6f1e8317bcf9e1de contract_ea902c9acab1c5a027c0(const type_529cc3052150e7c7& self, type_7140551fb43b087f s);
 
 //@ target seastar::rpc::server::connection::send_unknown_verb_reply(std::optional<std::chrono::time_point<seastar::lowres_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>>>, long, unsigned long)
@@ -2547,6 +2675,7 @@ type_985ccee9f848aaa0 contract_eb43191c6e008cccef74(type_36be22e3aa703fce& self,
 //@ ensures single_fragment_write_future(self, result)
 //@ throws true
 //@ modifies b
+//@ ensures &result != nullptr && &self._connected != nullptr
 type_929260ad9b9ea9fe contract_ebb972a57d4d2511d77a(const type_5380c99ecc5e687e& self, type_a4c6b434b99d02a7 b);
 
 //@ target seastar::rpc::client::metrics::domain::find_or_create(seastar::basic_sstring<char, unsigned int, 15>)
@@ -2557,6 +2686,7 @@ type_929260ad9b9ea9fe contract_ebb972a57d4d2511d77a(const type_5380c99ecc5e687e&
 //@ ensures domain_registered_for_name(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7d69cb106fb7516f contract_ec85aeaac31482a20b9c(type_4f168b953a30da5c name);
 
 //@ target seastar::rpc::connection::send(seastar::rpc::snd_buf, std::optional<std::chrono::time_point<seastar::lowres_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>>>, seastar::rpc::cancellable *)
@@ -2596,6 +2726,7 @@ void contract_f3a7f50d0d136020790f(type_22f4ae8fdcb1bf5f& self, type_8a17f1ba949
 //@ ensures uses_current_scheduling_group(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_be45ec92ee6cd7a5 contract_f4125555e8aeeb16980d(type_4f168b953a30da5c isolation_cookie);
 
 //@ target seastar::rpc::server::connection::negotiate::(lambda at src/rpc/rpc.cc:1257:19)::operator()() const
@@ -2606,6 +2737,7 @@ type_be45ec92ee6cd7a5 contract_f4125555e8aeeb16980d(type_4f168b953a30da5c isolat
 //@ ensures returned_negotiation_features(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_a21c9cbc70dd6cef contract_f8dc316469f5613ee0d7(const type_ba80e3477e283725& self);
 
 //@ target seastar::rpc::connection::send::(lambda at src/rpc/rpc.cc:376:24)::operator()() const
@@ -2616,6 +2748,7 @@ type_a21c9cbc70dd6cef contract_f8dc316469f5613ee0d7(const type_ba80e3477e283725&
 //@ ensures non_front_entry_withdrawn_if_queued(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self._outgoing_queue == &old(self._outgoing_queue)
 void contract_f98b0d46d23ae1555d54(const type_ad169eb978fcf2e1& self);
 
 //@ target seastar::rpc::client::metrics::domain::domain(seastar::basic_sstring<char, unsigned int, 15>)
@@ -2626,6 +2759,7 @@ void contract_f98b0d46d23ae1555d54(const type_ad169eb978fcf2e1& self);
 //@ ensures metrics_group_registered(self, name)
 //@ throws true
 //@ modifies self
+//@ ensures self == name
 void contract_fafb664dce1eb97fb8ee(type_ba1dd7b3a77bf11d& self, type_4f168b953a30da5c name);
 
 //@ target seastar::rpc::internal::handle_request::(lambda at src/rpc/rpc.cc:169:64)::operator()() const
@@ -2636,6 +2770,7 @@ void contract_fafb664dce1eb97fb8ee(type_ba1dd7b3a77bf11d& self, type_4f168b953a3
 //@ ensures oversized_error_reply_sent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_fbde36c62c58acc61904(const type_72be51261b2c8e8b& self);
 
 //@ target seastar::rpc::internal::handle_request::(lambda at src/rpc/rpc.cc:177:72)::operator()::(lambda at src/rpc/rpc.cc:186:38)::operator()(seastar::gate_closed_exception &) const
@@ -2646,6 +2781,7 @@ type_06ac888f7d20997f contract_fbde36c62c58acc61904(const type_72be51261b2c8e8b&
 //@ ensures gate_closed_exception_ignored_with_guard(self, arg0)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_fc50970ca8f12a0bb551(const type_d12a6576a073f8b3& self, type_fd309508acfeafce arg0);
 
 //@ target seastar::rpc::request_frame_with_timeout::decode_header(const char *)
@@ -2657,6 +2793,7 @@ type_929260ad9b9ea9fe contract_fc50970ca8f12a0bb551(const type_d12a6576a073f8b3&
 //@ ensures decoded_request_header_with_timeout_28(ptr, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7da3e31f63d1a74b contract_fe97587e8cde919cf04c(type_387c7058f6e8c669 ptr);
 
 //@ target seastar::rpc::server::server(seastar::rpc::protocol_base *, seastar::server_socket, seastar::rpc::resource_limits, seastar::rpc::server_options)
@@ -2673,5 +2810,6 @@ type_7da3e31f63d1a74b contract_fe97587e8cde919cf04c(type_387c7058f6e8c669 ptr);
 //@ throws true
 //@ modifies self
 //@ modifies ss
+//@ ensures self._options == proto
 void contract_ffae782fd7a00562665a(type_150e826ea8cb08e1& self, type_d528749241f82aad proto, type_4ebfa24c2f2766ce ss, type_70ade7939b13768c limits, type_01fb08540da893ea opts);
 }

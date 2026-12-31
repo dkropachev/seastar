@@ -16,6 +16,7 @@ struct type_b2012847c9d01fd6;
 //@ modifies a
 //@ modifies from
 //@ modifies to
+//@ ensures &a == &old(a)
 void contract_25468e9f70a7cec842b0(type_b2012847c9d01fd6 a, type_20a548915dd456af from, type_20a548915dd456af to);
 
 //@ target seastar::transfer_pass2(type-parameter-0-1 &, type-parameter-0-0 *, type-parameter-0-0 *)
@@ -28,6 +29,7 @@ void contract_25468e9f70a7cec842b0(type_b2012847c9d01fd6 a, type_20a548915dd456a
 //@ modifies a
 //@ modifies from
 //@ modifies arg2
+//@ ensures &a == &old(a)
 void contract_2dfe55dc131bb9522652(type_b2012847c9d01fd6 a, type_20a548915dd456af from, type_20a548915dd456af arg2);
 
 //@ target seastar::transfer_pass2(type-parameter-0-1 &, type-parameter-0-0 *, type-parameter-0-0 *)
@@ -39,6 +41,7 @@ void contract_2dfe55dc131bb9522652(type_b2012847c9d01fd6 a, type_20a548915dd456a
 //@ ensures transfer_relocation_consistent(arg0)
 //@ throws false
 //@ modifies nothing
+//@ ensures &arg0 == &old(arg0)
 void contract_6e0c25f0cacd62bb70c8(type_b2012847c9d01fd6 arg0, type_20a548915dd456af arg1, type_20a548915dd456af arg2);
 
 //@ target seastar::transfer_pass1(type-parameter-0-1 &, type-parameter-0-0 *, type-parameter-0-0 *)
@@ -51,5 +54,6 @@ void contract_6e0c25f0cacd62bb70c8(type_b2012847c9d01fd6 arg0, type_20a548915dd4
 //@ modifies a
 //@ modifies from
 //@ modifies to
+//@ ensures &a == &old(a)
 void contract_94eca2210d7f962b710b(type_b2012847c9d01fd6 a, type_20a548915dd456af from, type_20a548915dd456af to);
 }

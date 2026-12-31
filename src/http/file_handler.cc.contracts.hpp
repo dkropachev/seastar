@@ -92,6 +92,7 @@ struct record_09228aa6e8c9ec1b1e98;
 //@ ensures file_handler_stream_continuation(self, is, result)
 //@ throws true
 //@ modifies is
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_0d9d266bbd5cbfad4e1e(const type_f3301ec1b8743094& self, type_bc67a0e5974f87f0 is);
 
 //@ target seastar::httpd::file_handler::handle(const seastar::basic_sstring<char, unsigned int, 15> &, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -104,6 +105,7 @@ type_06ac888f7d20997f contract_0d9d266bbd5cbfad4e1e(const type_f3301ec1b8743094&
 //@ ensures file_handler_redirected_or_read(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_13c75e3a447913896885(type_344c71eeefc80a8b& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::file_interaction_handler::read::(lambda at src/http/file_handler.cc:120:32)::operator()::(lambda at src/http/file_handler.cc:122:17)::operator()::(lambda at src/http/file_handler.cc:123:66)::operator()::(lambda at src/http/file_handler.cc:124:70)::operator()::(lambda at src/http/file_handler.cc:125:49)::operator()() const
@@ -115,6 +117,7 @@ type_30aded75bbbb1a38 contract_13c75e3a447913896885(type_344c71eeefc80a8b& self,
 //@ ensures file_handler_stream_continuation(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_52fd9fe4cce3859e4824(const type_3efe9f89ff435f9c& self);
 
 //@ target seastar::httpd::file_interaction_handler::read::(lambda at src/http/file_handler.cc:120:32)::operator()(seastar::output_stream<char> &&)
@@ -127,6 +130,7 @@ type_985ccee9f848aaa0 contract_52fd9fe4cce3859e4824(const type_3efe9f89ff435f9c&
 //@ throws true
 //@ modifies self
 //@ modifies s
+//@ ensures &result != nullptr
 type_ca628aeb9063ae9f contract_61e4cc026cc3bb970d93(type_e87c6f8c1feaecc6& self, type_cb7be0da9468a035 s);
 
 //@ target seastar::httpd::directory_handler::handle::(lambda at src/http/file_handler.cc:75:13)::operator()(type-parameter-0-0)
@@ -138,6 +142,7 @@ type_ca628aeb9063ae9f contract_61e4cc026cc3bb970d93(type_e87c6f8c1feaecc6& self,
 //@ ensures file_handler_stream_continuation(self, val, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_757973bcecb78c26120f(type_c07e41587e41311c& self, type_929260ad9b9ea9fe val);
 
 //@ target seastar::httpd::file_interaction_handler::read::(lambda at src/http/file_handler.cc:120:32)::operator()::(lambda at src/http/file_handler.cc:122:17)::operator()(seastar::output_stream<char> &) const
@@ -149,6 +154,7 @@ type_929260ad9b9ea9fe contract_757973bcecb78c26120f(type_c07e41587e41311c& self,
 //@ ensures file_handler_stream_continuation(self, os, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_7789ec50baee72c0aaed(const type_10b2c8fceb0292ff& self, type_9920d12308d4f88d os);
 
 //@ target seastar::httpd::file_interaction_handler::read::(lambda at src/http/file_handler.cc:120:32)::operator()::(lambda at src/http/file_handler.cc:122:17)::operator()::(lambda at src/http/file_handler.cc:123:66)::operator()(seastar::file) const
@@ -160,6 +166,7 @@ type_359703216daf0222 contract_7789ec50baee72c0aaed(const type_10b2c8fceb0292ff&
 //@ ensures file_handler_stream_continuation(self, f, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5344357f6a74ed46 contract_78143e761ee0096454e7(const type_0c4f68ceb043887c& self, type_3b9c358f36f0a31b f);
 
 //@ target seastar::httpd::directory_handler::directory_handler(const seastar::basic_sstring<char, unsigned int, 15> &, seastar::httpd::file_transformer *)
@@ -171,6 +178,7 @@ type_5344357f6a74ed46 contract_78143e761ee0096454e7(const type_0c4f68ceb043887c&
 //@ ensures directory_handler_root_stored(self, doc_root)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_79fc1442bd432032a78f(type_00b92f24ed5c575b& self, type_ab24cb8636b93760 doc_root, type_b0ebf2679e34f5d1 transformer);
 
 //@ target seastar::httpd::file_interaction_handler::read::(lambda at src/http/file_handler.cc:120:32)::operator()::(lambda at src/http/file_handler.cc:122:17)::operator()::(lambda at src/http/file_handler.cc:123:66)::operator()::(lambda at src/http/file_handler.cc:124:70)::operator()::(lambda at src/http/file_handler.cc:127:32)::operator()() const
@@ -182,6 +190,7 @@ void contract_79fc1442bd432032a78f(type_00b92f24ed5c575b& self, type_ab24cb8636b
 //@ ensures file_handler_stream_continuation(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_7e5342b239bcf243143b(const type_5cd11ddd245f9e8c& self);
 
 //@ target seastar::httpd::directory_handler::handle(const seastar::basic_sstring<char, unsigned int, 15> &, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -194,6 +203,7 @@ type_985ccee9f848aaa0 contract_7e5342b239bcf243143b(const type_5cd11ddd245f9e8c&
 //@ ensures unsafe_path_404_or_safe_file_served(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_ba45ae03770a0a36e9ac(type_00b92f24ed5c575b& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::file_interaction_handler::redirect_if_needed(const seastar::http::request &, seastar::http::reply &) const
@@ -204,6 +214,7 @@ type_30aded75bbbb1a38 contract_ba45ae03770a0a36e9ac(type_00b92f24ed5c575b& self,
 //@ ensures trailing_slash_301_redirect_applied_if_missing(req, rep, result)
 //@ throws true
 //@ modifies rep
+//@ ensures result == true || result == false
 bool contract_bd8162c7bf3c5d0d6b2b(const type_2260cdf843f71755& self, type_4cb33ad06c3dcdfe req, type_9f59e65999c7c006 rep);
 
 //@ target seastar::httpd::is_unsafe_path(std::basic_string_view<char>)
@@ -214,6 +225,7 @@ bool contract_bd8162c7bf3c5d0d6b2b(const type_2260cdf843f71755& self, type_4cb33
 //@ ensures result == path_has_leading_slash_or_dotdot_segment(path)
 //@ throws false
 //@ modifies nothing
+//@ decreases path.size() - start
 bool contract_d5a83a30d0491f627f18(type_944a8c1d9b091ec2 path);
 
 //@ target seastar::httpd::file_interaction_handler::get_extension(const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -224,6 +236,7 @@ bool contract_d5a83a30d0491f627f18(type_944a8c1d9b091ec2 path);
 //@ ensures lowercase_extension_after_last_dot_and_slash(file, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_d798c75ef6807d0af3f1(type_ab24cb8636b93760 file);
 
 //@ target seastar::httpd::file_interaction_handler::read(seastar::basic_sstring<char, unsigned int, 15>, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -236,6 +249,7 @@ type_4f168b953a30da5c contract_d798c75ef6807d0af3f1(type_ab24cb8636b93760 file);
 //@ ensures file_dma_stream_writer_attached(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_efebc6e638f8f72c98d2(type_2260cdf843f71755& self, type_4f168b953a30da5c file_name, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::file_interaction_handler::get_stream(std::unique_ptr<seastar::http::request>, const seastar::basic_sstring<char, unsigned int, 15> &, seastar::output_stream<char> &&)
@@ -247,6 +261,7 @@ type_30aded75bbbb1a38 contract_efebc6e638f8f72c98d2(type_2260cdf843f71755& self,
 //@ throws true
 //@ modifies self
 //@ modifies s
+//@ ensures &result != nullptr
 type_203259f2566547e0 contract_f20f36d0084daba6ec3d(type_2260cdf843f71755& self, type_c67d62215151c4ac req, type_ab24cb8636b93760 extension, type_cb7be0da9468a035 s);
 
 //@ target seastar::httpd::file_interaction_handler::~file_interaction_handler() noexcept
@@ -257,5 +272,6 @@ type_203259f2566547e0 contract_f20f36d0084daba6ec3d(type_2260cdf843f71755& self,
 //@ ensures file_transformer_deleted(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_fe95fb0f1f30dc9b6879(type_2260cdf843f71755& self) noexcept;
 }

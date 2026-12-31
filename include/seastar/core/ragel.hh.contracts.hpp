@@ -40,6 +40,7 @@ struct record_06e3ced9cf38144801e7;
 //@ ensures ragel_fsm_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._builder == &old(self._builder)
 void contract_08d3c882e7ad930bc01b(type_b2b8725c23340707& self);
 
 //@ target seastar::ragel_parser_base::postpop()
@@ -48,6 +49,7 @@ void contract_08d3c882e7ad930bc01b(type_b2b8725c23340707& self);
 //@ antt ragel_fsm_state_valid(self) -> bool
 //@ requires ragel_fsm_state_valid(self)
 //@ ensures ragel_fsm_state_valid(self)
+//@ ensures self._fsm_cs == old(self._fsm_cs) && self._fsm_top == old(self._fsm_top)
 //@ throws false
 //@ modifies self
 void contract_0d6e8c5cbb8c0d086db4(type_b2b8725c23340707& self);
@@ -59,6 +61,7 @@ void contract_0d6e8c5cbb8c0d086db4(type_b2b8725c23340707& self);
 //@ ensures ragel_fsm_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._builder == &old(self._builder)
 void contract_205fac67c1b8df3ac9f8(type_f8ffe60f55647239& self, type_387c7058f6e8c669 p);
 
 //@ target seastar::ragel_parser_base::operator()(seastar::temporary_buffer<char>)
@@ -70,6 +73,7 @@ void contract_205fac67c1b8df3ac9f8(type_f8ffe60f55647239& self, type_387c7058f6e
 //@ ensures ragel_fsm_state_valid(self) && ragel_parse_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_e61d395f2c886c9a contract_25b45e6132ac5909fd16(type_b2b8725c23340707& self, type_5d82556cecb7d450 buf);
 
 //@ target seastar::sstring_builder::get() &&
@@ -80,6 +84,7 @@ type_e61d395f2c886c9a contract_25b45e6132ac5909fd16(type_b2b8725c23340707& self,
 //@ ensures ragel_fsm_state_valid(self) && ragel_parse_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._value)
 type_4f168b953a30da5c contract_45f2eead9ecf53bf3f99(type_f3c8b26af3ed9dcb& self);
 
 //@ target seastar::sstring_builder::reset()
@@ -89,6 +94,7 @@ type_4f168b953a30da5c contract_45f2eead9ecf53bf3f99(type_f3c8b26af3ed9dcb& self)
 //@ ensures ragel_fsm_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._start == nullptr
 void contract_4d449972d5ac4f6dd817(type_f3c8b26af3ed9dcb& self);
 
 //@ target seastar::ragel_parser_base::prepush()
@@ -101,6 +107,7 @@ void contract_4d449972d5ac4f6dd817(type_f3c8b26af3ed9dcb& self);
 //@ ensures ragel_fsm_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._fsm_top == &old(self._fsm_top)
 void contract_5bd32ec583b6c885e7a4(type_b2b8725c23340707& self);
 
 //@ target seastar::trim_trailing_spaces_and_tabs(seastar::basic_sstring<char, unsigned int, 15> &)
@@ -111,6 +118,7 @@ void contract_5bd32ec583b6c885e7a4(type_b2b8725c23340707& self);
 //@ ensures ragel_parse_consistent(str)
 //@ throws true
 //@ modifies str
+//@ ensures &str == &old(str)
 void contract_67b0909a93e2bff7c43d(type_91e08f15401c4201 str);
 
 //@ target seastar::sstring_builder::guard::~guard() noexcept
@@ -121,6 +129,7 @@ void contract_67b0909a93e2bff7c43d(type_91e08f15401c4201 str);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._builder == &old(self._builder)
 void contract_b291e3eedc6b421ee5fe(type_f8ffe60f55647239& self) noexcept;
 
 //@ target seastar::ragel_parser_base::get_str()
@@ -132,6 +141,7 @@ void contract_b291e3eedc6b421ee5fe(type_f8ffe60f55647239& self) noexcept;
 //@ ensures ragel_fsm_state_valid(self) && ragel_parse_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._builder != nullptr
 type_4f168b953a30da5c contract_d0e9cea754c79f495ae7(type_b2b8725c23340707& self);
 
 //@ target seastar::sstring_builder::guard::guard(seastar::sstring_builder &, const char *, const char *)
@@ -142,6 +152,7 @@ type_4f168b953a30da5c contract_d0e9cea754c79f495ae7(type_b2b8725c23340707& self)
 //@ throws true
 //@ modifies self
 //@ modifies builder
+//@ ensures self._builder == builder
 void contract_efaa8fd5f009e78f471c(type_f8ffe60f55647239& self, type_e93e726f7bb598b5 builder, type_387c7058f6e8c669 block_start, type_387c7058f6e8c669 block_end);
 
 //@ target seastar::sstring_builder::guard::mark_start(const char *)
@@ -149,6 +160,7 @@ void contract_efaa8fd5f009e78f471c(type_f8ffe60f55647239& self, type_e93e726f7bb
 //@ status ready
 //@ requires ragel_fsm_state_valid(self)
 //@ ensures ragel_fsm_state_valid(self)
+//@ ensures self._builder._start == p
 //@ throws true
 //@ modifies self
 void contract_f125e2e09e8674b610aa(type_f8ffe60f55647239& self, type_387c7058f6e8c669 p);

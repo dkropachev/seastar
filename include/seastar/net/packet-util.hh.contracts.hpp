@@ -26,6 +26,8 @@ struct record_52bac6ba35bd80cb5c36;
 //@ ensures packet_merger_segments_disjoint_sorted(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
+//@ decreases it
 void contract_79e7776ef5c1df0984e2(type_488680a35851fdc2& self, type_b1a1e8e3cf7c522e offset, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::packet_merger::linearizations()
@@ -36,6 +38,7 @@ void contract_79e7776ef5c1df0984e2(type_488680a35851fdc2& self, type_b1a1e8e3cf7
 //@ ensures packet_merger_segments_disjoint_sorted(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_b179fc3480bd86e9f525();
 
 //@ target seastar::net::packet_merger::linearizations_ref()
@@ -46,5 +49,6 @@ type_433ad827b46c52dd contract_b179fc3480bd86e9f525();
 //@ ensures packet_merger_segments_disjoint_sorted(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0300fcf1776d9918 contract_d72fa51e713ddf91a186();
 }

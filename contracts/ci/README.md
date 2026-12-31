@@ -7,28 +7,188 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
 - **`.github/workflows/contracts-tests.yml`** (fast host lane): builds the
   native Rust `contracts` CLI from `contracts/verifier.rev` and enforces:
   - zero Python under `contracts/` and zero duplicated `toolchain.lock.json`
-  - `contracts doctor`, `contracts boundaries validate` (`27` canonical `#219` entries)
-  - `contracts seastar verify-assets` (`28` `.antt` + `1` `.rt` + `7` harnesses, constructive audit clean)
-  - `contracts seastar suite` (`7` core areas aligned) and `contracts seastar coverage` (`6` profiles, `5` known unlisted headers)
-  - `contracts backlog --fail-on-pending` (`323` sidecars, `9,069` ready, `0` pending)
-  - `contracts lint` (**strict `error_count == 0`** across all `323` sidecars / `9,069` targets)
+  - `contracts doctor`, `contracts boundaries validate` (`25` canonical `#219` entries: `20` `unverified-tcb`, `5` `specification-premise`)
+  - `contracts cpp verify-assets` (`28` `.antt` + `1` `.rt` + `7` harnesses, constructive audit clean)
+  - `contracts cpp suite` (`7` core areas aligned) and `contracts cpp coverage` (`6` profiles, `5` known unlisted headers)
+  - `contracts backlog --fail-on-pending` (`323` sidecars, `9,105` ready, `0` pending)
+  - `contracts lint` (**strict `error_count == 0`** across all `323` sidecars / `9,105` targets)
   - `contracts gate` structural & `#219` boundary check
 - **`.github/workflows/contract-annotations.yml`** (full dual-kernel AnTT container lane):
   pulls the pinned immutable toolchain image
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
-  - **`contracts seastar verify`**: full 6-profile verification across all `323`
-    sidecars / `9,069` targets (`53,736` entries), `14/14` 7-area core-suite
-    cases + `8/8` verification domains via real dual-kernel AnTT (`antt check` +
-    `antt-core --kernel both`, zero axioms/holes), clean & warm two-phase replay
-    bundles (`100%` warm hit rate, `0` equivalence mismatches), and
-    `contracts gate` (`exit_code == 0`, `whole_project_complete == true`,
-    `overall_verdict == "conditional"`, `unconditional_proved == false`,
-    `progress.discharged_by_safety == false`).
-  - **`contracts seastar matrix`**: all `12` real 4-stage executable pilots
-    (`align` + `gate` × all `6` profiles) with hardened PIE linking, 10-axis
-    receipt verification, and `ExecutableMatrix.antt` dual-kernel replay
-    (`overall_verdict == "complete-conditional"`).
+  - `contracts cpp verify` checks 323 sidecars and 9,105 ready blocks.
+    Read `scoped_obligations.checked_targets` for the total with any scoped
+    evidence, including ownership, cleanup, declaration and member checks.
+    Read `gate_report.profiles[].verdict_counts` for the full verdicts.
+    Clang confirms 176 deleted declarations per profile.
+    CI checks that each contract excludes calls and runtime effects. A
+    declaration check earns no executable verdict or full cache hit.
+    See the [breakdown by evidence](incremental-budgets.md#six-profile-replay)
+    for the remaining source and executable work. The workflow compares
+    both strict replays against these live counts.
+    For the opcode predicate, `contracts/decisions.json`
+    specifies the accepted inputs independently. Each profile checks the
+    method body, precondition and both result choices for every four-bit
+    input. Inspect `decision_reports` for the 64 opcode theorems and the two 256-case connection state checks per profile.
+    Inspect `member_reports` and `gate_method_reports`
+    for the actual equations and their assumptions. See
+    `subsystem_coverage` for all 48 profile and subsystem combinations.
+    The header batch checks at least 481 member equations in Debug,
+    485 in Dev and 486 in Release. At least 161 per profile cover the full
+    source contract. Each batch checks exclusive acquisition
+    in `shared_mutex::try_lock()` and the Boolean conversion of the TLS
+    shutdown option. The lock proof covers the return value and state
+    change. It gives no scheduling or fairness guarantee.
+    The implementation files add at least 271 equations per profile,
+    including at least 53 complete source contracts.
+    A complete source contract for a single assignment must name the
+    exact field written. CI checks the logger, queue size, reply and
+    HTTP server setters. It also checks that the queue size setter and
+    reactor task counter retain the caller's shard obligation in
+    `caller_precondition`. The equations do not establish shard ownership.
+    The remaining partial equations
+    cover individual clauses. For example, the TLS EOF getter returns
+    its Boolean field. The separate shutdown predicate remains open.
+    See `source_tu_reports` for these equations and 23 deleted declarations
+    per profile. See `callback_reports` for conditional dispatch safety
+    at the abort loop and its callee. The callback can destroy its own
+    registration. Neither eventual return nor loop termination follows.
+    The warm pass repeats preprocessing and dependency discovery.
+    The regression filter exercises changed copies of both reports and
+    checks that a consistent gain passes.
+  - Before starting the container, `contracts/ci/check-timeout.sh` checks
+    [the timeout model](../with-timeout.json) with `contracts protocol`.
+    The model describes a single operation that can commit without a reply.
+    It assumes successful setup, a serial executor, one timer and an
+    exception factory that returns normally. The timer can settle the
+    local future even if the operation never finishes. Releasing the
+    continuation still requires the original operation to settle and its
+    callback to run. A separate set of five negative claims requires
+    witnesses for scheduler starvation, unbounded delay, a silent peer
+    and indistinguishable remote outcomes. These are model checks only.
+    They grant no source or executable credit.
+  - `contracts/ci/check-pong.sh` checks opcode decisions on all six profiles.
+    It extracts the original headers from Seastar commit `ec732a9` and
+    checks them against the same RFC 6455 rule and sidecar as the checkout.
+    The original must reject opcode 10 (PONG) as its only counterexample.
+    The checkout must pass all 16 inputs with 64 conditional theorems.
+    This checks opcode recognition only. The WebSocket unit tests exercise
+    control frame limits and serialization of concurrent writes.
+  - `contracts/ci/check-regressions.sh` checks the [local contracts](../regression/README.md)
+    on the same two trees. It compares concrete observations and validates
+    both kernel receipts independently of the whole-project coverage gate.
+  - `contracts/ci/check-projections.sh` generates the HTTP parser and
+    Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP, RPC
+    and abort source unit tests and the `*with_timeout*` futures tests
+    in C++23 and C++26 Dev and Release configurations with the c-ares
+    version from the cooking recipe. The manual clock tests exercise
+    the ready path and a late failure after a visible side effect.
+    After these tests, `contracts projection` verifies
+    the parser's `opcode()` method in each linked executable against
+    `contracts/opcode-projection.json`. The method reads the four-bit
+    opcode when a header exists and returns 255 otherwise. The four
+    conditional results apply to these images under the recorded premises.
+    The same command checks ten `http_server` getters and three setters
+    in each linked `httpd_test` against `contracts/http-projections.json`.
+    The setters update the content length limit, request size limit and
+    streaming flag. CI checks the direction, width, offset, source proof
+    and translation for each symbol. A setter updates one field under
+    exclusive access. The date header setter also updates a timer and
+    remains outside this check.
+    The HTTP executable also retains `reactor::tasks_processed()`. The
+    source check verifies the counter equation in all six profiles.
+    In optimized builds the projection checks the load at byte offset
+    704 against the same image as the HTTP methods. The unsigned field
+    supplies the nonnegative count. Callers must establish
+    `on_owner_shard(self)`. The proof establishes neither caller compliance
+    nor eventual execution of queued tasks.
+    In `src/util/process.cc`, an anonymous namespace contains the pipe
+    sink's `buffer_size()` implementation. The HTTP images retain this
+    local symbol. CI checks the unique `process.cc` file marker and the
+    64-bit load at offset 24. The dispatch target remains a premise.
+    This brings at least one conditional executable check to each of
+    the eight subsystems in all four optimized profiles.
+    The same HTTP images retain four additional Boolean implementations.
+    See the [dispatch and JSON checks](coverage-gate.md#check-retained-boolean-implementations).
+    Three implementations from `src/rpc/rpc.cc` are present in each RPC
+    test image. The queue length getter reads an unsigned counter at
+    offset 416. The empty `coroutine::switch_to::run_and_dispose()`
+    preserves the modeled frame. The compressor factory's `supported()`
+    returns a reference to the 16-byte `_features` field at offset 32.
+    CI checks the returned address against the field layout and the
+    linked instructions. The caller must select this override and keep
+    the factory alive while using the reference. Progress of the queue
+    and the coroutine remains a separate obligation.
+    CI also checks the call to `connection::is_stream()` at
+    `src/rpc/rpc.cc:1085`. Each RPC image contains two inlined copies,
+    in `client::loop` and its coroutine resume function. Both must read
+    the Boolean byte at offset 440, using RBX and R14 respectively.
+    Each proof assumes the register points to the live connection at
+    that instruction. Other calls, control flow and the subsequent timeout
+    assignment remain open. The reports in `projections/inline` stay
+    separate from whole-symbol coverage.
+    The client and server loops also branch on `is_stream()` at
+    `src/rpc/rpc.cc:1088` and `:1323`. CI checks each loop and its
+    coroutine resume function. A true byte reaches the direct call to
+    `handle_stream_frame()` with the same connection in RSI. A false byte
+    branches past that call. The two kernels check the address and both
+    decisions. The verifier also checks the linked target and jump boundary
+    in each RPC image. These reports in `projections/branches` assume a
+    live connection and valid stack. They leave later processing and the
+    handler body open and do not add to whole-symbol totals.
+    When the server reports a dropped connection, `rpc.cc:1358` selects
+    the string `" stream"` or `""`. CI checks both choices in the server
+    loop and its coroutine resume function. The linked addresses can vary
+    by build. The bytes at each address, including the trailing zero,
+    must match the expected string. This covers the conditional move
+    under the same live receiver assumption. Formatting and delivery of
+    the log message remain open. See `projections/choices`.
+    The client and server check `is_stream() && (ep || _error)` before
+    aborting the stream queue at `rpc.cc:1137` and `rpc.cc:1361`.
+    See `projections/guards` for both loops and their resume functions.
+    Each report checks the addresses of the two fields and all eight
+    Boolean decisions. It assumes a live connection, stable Boolean
+    fields and a register that represents the exception pointer.
+    The check ends at the branch destinations. It leaves the origin of
+    the pointer and the effect of the abort operation open.
+    The twelve rules in `contracts/pointers` cover nine exception
+    messages and three null returns. For each optimized profile, the
+    verifier checks the whole function in `rpc_test`. A literal address
+    must point to the expected read-only bytes and their trailing zero.
+    A null return must clear the result register. Both kernels check the
+    pointer and its nullness, and Rattle verifies the numeric return.
+    The claim assumes entry into the selected implementation. It leaves
+    virtual dispatch and inline copies open. These 48 results raise the
+    minimum number of whole-symbol checks from 92 to 140.
+    The workflow fetches locked Bazel dependencies with a separate container
+    that sees only a lockfile and download cache. It then proves the
+    [standard library](incremental-budgets.md) offline without project
+    input. All projection builds also run offline.
+    The verifier repeats the linked checks, proves both branches against the
+    generated function and verifies the Rattle build. CI compares the C++
+    bindings from both runs and keeps each checked project with the reports.
+  - `contracts cpp matrix` runs 12 pilots. Each alignment build includes
+    a conditional return-value proof for two unsigned 64-bit functions.
+    Both symbol bodies must match the reviewed object bytes in the linked
+    image. Each gate build checks the observer and any out-of-line helpers.
+    A second pass reloads the pilot receipts and checks the live inputs.
+    The matrix also checks all seven frame header bitfield getters over
+    every two-byte input in each of the six profiles. Both debug builds
+    retain sanitizer checks. Four optimized builds also exercise
+    the opcode decision and remaining header length for all 65,536
+    possible inputs. These results apply to the linked probes.
+    Loading and whole-program preservation remain unproved.
+
+Both commands currently exit 1. The workflow retains their exit codes, JSON
+and replay artifacts. On push and pull requests, `check-coverage.jq` checks
+reviewed minimum coverage. Additional passing targets must reconcile
+with the profile and subsystem totals, blockers and measured cache rate. A green regression check gives no
+whole-library assurance. A nonpassing verdict other than unproved, a tool error, missing profile,
+additional budget failure or missing control requires investigation.
+A manual workflow run requires both commands to succeed and both coverage
+reports to establish completion. Inspect the commands directly in the
+pinned image using [the coverage instructions](coverage-gate.md).
 
 Both workflows run strictly on `dkropachev/seastar` (`experiments/cpp-contracts`)
 and never touch `scylladb/seastar` (read-only upstream).

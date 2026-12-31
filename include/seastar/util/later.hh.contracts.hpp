@@ -12,6 +12,7 @@ struct type_985ccee9f848aaa0;
 //@ ensures preemption_yield_or_ready_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_d31a2ce43b90aff9f306() noexcept;
 
 //@ target seastar::now()
@@ -22,5 +23,6 @@ type_985ccee9f848aaa0 contract_d31a2ce43b90aff9f306() noexcept;
 //@ ensures ready_void_future_returned(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_fc06a8439e3360750ae7();
 }

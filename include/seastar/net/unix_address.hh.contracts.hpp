@@ -21,6 +21,7 @@ struct record_f10f27f2722543778073;
 //@ ensures unix_addr_path_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == fn
 void contract_0b66603068bebdfb41c1(type_64af36e4afe9b338& self, type_387c7058f6e8c669 fn);
 
 //@ target seastar::unix_domain_addr::operator!=(const seastar::unix_domain_addr &) const
@@ -32,6 +33,7 @@ void contract_0b66603068bebdfb41c1(type_64af36e4afe9b338& self, type_387c7058f6e
 //@ ensures unix_addr_relation(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_17f23c54983d294e4860(const type_64af36e4afe9b338& self, type_e96395197d137629 a);
 
 //@ target seastar::unix_domain_addr::path_length_aux() const
@@ -54,6 +56,7 @@ int contract_587c583be28045e76d81(const type_64af36e4afe9b338& self);
 //@ ensures unix_addr_path_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == fn
 void contract_5c9b54813c9337fcc085(type_64af36e4afe9b338& self, type_ddaeb94057014449 fn);
 
 //@ target seastar::unix_domain_addr::path_bytes() const
@@ -64,6 +67,7 @@ void contract_5c9b54813c9337fcc085(type_64af36e4afe9b338& self, type_ddaeb940570
 //@ ensures unix_addr_path_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_387c7058f6e8c669 contract_6664b685f7aa7ed3277c(const type_64af36e4afe9b338& self);
 
 //@ target seastar::unix_domain_addr::operator==(const seastar::unix_domain_addr &) const
@@ -75,6 +79,7 @@ type_387c7058f6e8c669 contract_6664b685f7aa7ed3277c(const type_64af36e4afe9b338&
 //@ ensures unix_addr_relation(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_994c6e05026211e08ca1(const type_64af36e4afe9b338& self, type_e96395197d137629 a);
 
 //@ target seastar::unix_domain_addr::path_length() const

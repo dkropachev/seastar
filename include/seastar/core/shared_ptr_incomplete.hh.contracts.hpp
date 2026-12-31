@@ -14,5 +14,6 @@ struct type_63e12a01f98fb627;
 //@ ensures shared_ptr_ownership_consistent(counter, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_016b41939a959db162cd(type_63e12a01f98fb627 counter);
 }

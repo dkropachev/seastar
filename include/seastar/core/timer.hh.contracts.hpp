@@ -26,6 +26,7 @@ struct record_0150acb071d3ba2f29bc;
 //@ antt timer_expired(self) -> bool
 //@ requires true
 //@ ensures !timer_is_armed(self)
+//@ ensures self._armed == false && self._queued == false && self._expired == false
 //@ ensures !timer_expired(self)
 //@ throws false
 //@ modifies self
@@ -43,6 +44,7 @@ void contract_2b04e73e08a44ae106be(type_fbb61fe463cb0a13& self) noexcept;
 //@ ensures timer_is_armed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_2fed2d7433dcd6d45177(type_fbb61fe463cb0a13& self, type_caa79af4db67695c delta) noexcept;
 
 //@ target seastar::timer::arm(type-parameter-0-0::duration) noexcept
@@ -57,6 +59,7 @@ void contract_2fed2d7433dcd6d45177(type_fbb61fe463cb0a13& self, type_caa79af4db6
 //@ ensures timer_is_armed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_463ddf3f3109a7cf2d07(type_fbb61fe463cb0a13& self, type_caa79af4db67695c delta) noexcept;
 
 //@ target seastar::timer::timer<Clock>(seastar::scheduling_group, seastar::noncopyable_function<void ()> &&) noexcept
@@ -69,6 +72,7 @@ void contract_463ddf3f3109a7cf2d07(type_fbb61fe463cb0a13& self, type_caa79af4db6
 //@ throws false
 //@ modifies self
 //@ modifies callback
+//@ ensures self._callback == sg
 void contract_60c2d0c9b50180a1ad11(type_fbb61fe463cb0a13& self, type_d4ff23ae7cf91a39 sg, type_d0b0145368f9bc3a callback) noexcept;
 
 //@ target seastar::timer::arm_state(type-parameter-0-0::time_point, std::optional<type-parameter-0-0::duration>) noexcept
@@ -83,6 +87,7 @@ void contract_60c2d0c9b50180a1ad11(type_fbb61fe463cb0a13& self, type_d4ff23ae7cf
 //@ ensures timer_is_armed(self)
 //@ throws false
 //@ modifies self
+//@ ensures self._period == period && self._armed == true && self._expired == false && self._expiry == until && self._queued == true
 void contract_6a1257bcd9b08cc5ad7e(type_fbb61fe463cb0a13& self, type_e073c602c13dfb19 until, type_3da6684013ef1ed4 period) noexcept;
 
 //@ target seastar::timer::rearm(type-parameter-0-0::time_point, std::optional<type-parameter-0-0::duration>) noexcept
@@ -96,6 +101,7 @@ void contract_6a1257bcd9b08cc5ad7e(type_fbb61fe463cb0a13& self, type_e073c602c13
 //@ ensures timer_is_armed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8050ee624a5cc59163f1(type_fbb61fe463cb0a13& self, type_e073c602c13dfb19 until, type_3da6684013ef1ed4 period) noexcept;
 
 //@ target seastar::timer::rearm_periodic(type-parameter-0-0::duration) noexcept
@@ -109,6 +115,7 @@ void contract_8050ee624a5cc59163f1(type_fbb61fe463cb0a13& self, type_e073c602c13
 //@ ensures timer_is_armed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._armed == &old(self._armed)
 void contract_96914e65862c0e80a90c(type_fbb61fe463cb0a13& self, type_caa79af4db67695c delta) noexcept;
 
 //@ target seastar::timer::set_callback(seastar::scheduling_group, seastar::noncopyable_function<void ()> &&) noexcept
@@ -125,6 +132,7 @@ void contract_96914e65862c0e80a90c(type_fbb61fe463cb0a13& self, type_caa79af4db6
 //@ throws false
 //@ modifies self
 //@ modifies callback
+//@ ensures self._sg == sg && self._callback == callback
 void contract_9f2ea237cb573de53e86(type_fbb61fe463cb0a13& self, type_d4ff23ae7cf91a39 sg, type_d0b0145368f9bc3a callback) noexcept;
 
 //@ target seastar::timer::armed() const noexcept
@@ -134,6 +142,7 @@ void contract_9f2ea237cb573de53e86(type_fbb61fe463cb0a13& self, type_d4ff23ae7cf
 //@ antt timer_is_armed(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures result == timer_is_armed(self)
+//@ ensures result == self._armed
 //@ throws false
 //@ modifies nothing
 bool contract_a01f0f8b8b054950e1e1(const type_fbb61fe463cb0a13& self) noexcept;
@@ -163,6 +172,7 @@ void contract_b46ac33e5dd212fbe22d(type_fbb61fe463cb0a13& self, type_f12e3b6b4b7
 //@ ensures timer_expiry_timepoint(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._expiry)
 type_e073c602c13dfb19 contract_b9f7641a4edb783986c6(const type_fbb61fe463cb0a13& self) noexcept;
 
 //@ target seastar::timer::set_callback(seastar::noncopyable_function<void ()> &&) noexcept
@@ -179,6 +189,7 @@ type_e073c602c13dfb19 contract_b9f7641a4edb783986c6(const type_fbb61fe463cb0a13&
 //@ throws false
 //@ modifies self
 //@ modifies callback
+//@ ensures &self == &old(self)
 void contract_d58b3abf0503301e5e33(type_fbb61fe463cb0a13& self, type_d0b0145368f9bc3a callback) noexcept;
 
 //@ target seastar::timer::timer<Clock>(seastar::noncopyable_function<void ()> &&) noexcept
@@ -191,5 +202,6 @@ void contract_d58b3abf0503301e5e33(type_fbb61fe463cb0a13& self, type_d0b0145368f
 //@ throws false
 //@ modifies self
 //@ modifies callback
+//@ ensures self == old(callback)
 void contract_e074bc0fc115f42253f9(type_fbb61fe463cb0a13& self, type_d0b0145368f9bc3a callback) noexcept;
 }

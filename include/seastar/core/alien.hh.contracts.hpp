@@ -69,11 +69,14 @@ struct record_0eae18b56b45895d28c6;
 //@ target seastar::alien::message_queue::work_item::~work_item()
 //@ bind {"canonical_signature": "void ()", "id": "clang:0408840ba9eb6bbc99e20187a4663a0a477953a35b4e0aec54a8a027faa0648f", "owner": {"column": 17, "file": "include/seastar/core/alien.hh", "line": 72, "offset": 2266}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "6f11a1cffcee4f4840bad527c5dbe30f4a867074291a73d7e2e0c68ae1b70187", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "f5be99838e050969b0b636682857ae9b7de1ad90664846710c764869479f8b7b"}, "c++23-dev": {"dependency_fingerprint": "4a7a3d451a630844f696198da79830fb3ce9dff207d7936459106c4ffabff6fe", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "f5be99838e050969b0b636682857ae9b7de1ad90664846710c764869479f8b7b"}, "c++23-release": {"dependency_fingerprint": "f5bb3ee8e163a018ecc9db68c9b55ba5c7521bef6d98d5a4e43678b7d7666fd2", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "f5be99838e050969b0b636682857ae9b7de1ad90664846710c764869479f8b7b"}, "c++26-debug": {"dependency_fingerprint": "e66731e56e354b08826e6d2ddc7e90294fb914484456373c50986fc5801054b3", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "f5be99838e050969b0b636682857ae9b7de1ad90664846710c764869479f8b7b"}, "c++26-dev": {"dependency_fingerprint": "257f37457e8adba50250fc460a9b0617bc84b4f0e763f97fd064d7413fb7dc8a", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "f5be99838e050969b0b636682857ae9b7de1ad90664846710c764869479f8b7b"}, "c++26-release": {"dependency_fingerprint": "e31b156e71cd6e56fa6b21436b1850275e1db949424522ef1b3ed65f84cb65b4", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "f5be99838e050969b0b636682857ae9b7de1ad90664846710c764869479f8b7b"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt resources_released(self) -> bool
 //@ antt alien_mpsc_queues_reclaimed(self) -> bool
 //@ requires true
 //@ ensures alien_mpsc_queues_reclaimed(self)
+//@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0408840ba9eb6bbc99e2(type_f5dd505b1307f8b1& self);
 
 //@ target seastar::alien::message_queue::lf_queue::lf_queue(seastar::reactor *)
@@ -86,6 +89,7 @@ void contract_0408840ba9eb6bbc99e2(type_f5dd505b1307f8b1& self);
 //@ throws true
 //@ modifies self
 //@ modifies remote
+//@ ensures self == remote
 void contract_13459472165769130534(type_639de694a8d24b7b& self, type_0402da0d5edd1dbe remote);
 
 //@ target seastar::alien::message_queue::async_work_item::async_work_item<Func>(type-parameter-0-0 &&)
@@ -98,6 +102,7 @@ void contract_13459472165769130534(type_639de694a8d24b7b& self, type_0402da0d5ed
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self == old(func)
 void contract_18d7e387a7a9e6c30a8f(type_29779436ef293894& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::alien::submit_to(seastar::alien::instance &, unsigned int, type-parameter-0-0)
@@ -112,6 +117,7 @@ void contract_18d7e387a7a9e6c30a8f(type_29779436ef293894& self, type_4201cba68c0
 //@ throws true
 //@ modifies instance
 //@ modifies func
+//@ ensures &result != nullptr
 type_ec31010d121bb669 contract_2549c7ead69d8d8c55bc(type_7ccce82b91d44d34 instance, unsigned int shard, type_ebf8a72359821bd9 func);
 
 //@ target seastar::alien::run_on(seastar::alien::instance &, unsigned int, type-parameter-0-0)
@@ -126,6 +132,7 @@ type_ec31010d121bb669 contract_2549c7ead69d8d8c55bc(type_7ccce82b91d44d34 instan
 //@ throws true
 //@ modifies instance
 //@ modifies func
+//@ ensures &instance == &old(instance)
 void contract_79e6fe1c1e86546850d2(type_7ccce82b91d44d34 instance, unsigned int shard, type_ebf8a72359821bd9 func);
 
 //@ target seastar::alien::internal::return_type_of::set(std::promise<void> &, seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::value_type &&)
@@ -137,6 +144,7 @@ void contract_79e6fe1c1e86546850d2(type_7ccce82b91d44d34 instance, unsigned int 
 //@ throws true
 //@ modifies p
 //@ modifies arg1
+//@ ensures &p == &old(p)
 void contract_7bce0136c2bcb944cfba(type_d9b4a107da96bed7 p, type_a764e83f9a218cd5 arg1);
 
 //@ target seastar::alien::internal::qs_deleter::qs_deleter(unsigned int)
@@ -145,6 +153,7 @@ void contract_7bce0136c2bcb944cfba(type_d9b4a107da96bed7 p, type_a764e83f9a218cd
 //@ antt alien_mpsc_queue_empty(self) -> bool
 //@ requires true
 //@ ensures alien_mpsc_queue_empty(self)
+//@ ensures self.count == n
 //@ throws true
 //@ modifies self
 void contract_975830e38d0ca70d5c96(type_ae9e188369e736a4& self, unsigned int n);
@@ -159,6 +168,7 @@ void contract_975830e38d0ca70d5c96(type_ae9e188369e736a4& self, unsigned int n);
 //@ throws true
 //@ modifies self
 //@ modifies arg0_result
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a0ed0cdbf7ac078c1e72(type_4c6aca543c234327& self, type_7ca62bf08eed9b77 arg0_result);
 
 //@ target seastar::alien::message_queue::async_work_item::process()
@@ -170,6 +180,7 @@ type_929260ad9b9ea9fe contract_a0ed0cdbf7ac078c1e72(type_4c6aca543c234327& self,
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_aefae13f54cce59c25fb(type_29779436ef293894& self);
 
 //@ target seastar::alien::submit_to::(lambda at include/seastar/core/alien.hh:182:29)::operator()() noexcept
@@ -181,6 +192,7 @@ void contract_aefae13f54cce59c25fb(type_29779436ef293894& self);
 //@ ensures alien_instance_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b35039c611931aae6810(type_6a99b25bff13e066& self) noexcept;
 
 //@ target seastar::alien::message_queue::submit(type-parameter-0-0 &&)
@@ -195,6 +207,7 @@ type_929260ad9b9ea9fe contract_b35039c611931aae6810(type_6a99b25bff13e066& self)
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures &self == &old(self)
 void contract_b74e80815ecd2c5e0f59(type_bfab6d0f70a11728& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::alien::internal::return_type_of::set(std::promise<std::tuple_element<0, seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::tuple_type>::type> &, seastar::futurize<std::invoke_result<type-parameter-0-0>::type>::value_type &&)
@@ -206,6 +219,7 @@ void contract_b74e80815ecd2c5e0f59(type_bfab6d0f70a11728& self, type_4201cba68c0
 //@ throws true
 //@ modifies p
 //@ modifies t
+//@ ensures &p == &old(p)
 void contract_b82334006c697b309693(type_ad430a16b7d6127f p, type_a764e83f9a218cd5 t);
 
 //@ target seastar::alien::message_queue::work_item::process()
@@ -217,5 +231,6 @@ void contract_b82334006c697b309693(type_ad430a16b7d6127f p, type_a764e83f9a218cd
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c9fbb17e13b4fdcc0682(type_f5dd505b1307f8b1& self);
 }

@@ -18,10 +18,8 @@ struct type_985ccee9f848aaa0;
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:07203bd52057d949e36f841746cd5578434c7d49052bbd168687252a1eab215b", "owner": {"column": 20, "file": "include/seastar/util/memory-data-sink.hh", "line": 68, "offset": 2088}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "e2c6580c32719b6708b59bccdcc55169b66c01d34bda8f81dde395c866a49ceb", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "f3083b1ac00254a31c313bcedb5ef876c1129a204490549c49fbfd60651f9a11"}, "c++23-dev": {"dependency_fingerprint": "1f8c1f7b09966f79cb1f5da13abcb65bee65eab83ad50573f508c51866f17f64", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "f3083b1ac00254a31c313bcedb5ef876c1129a204490549c49fbfd60651f9a11"}, "c++23-release": {"dependency_fingerprint": "54e7c57414cf65115de3cdcd99547cd613c17b2490626ef4d127669ef610f885", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "f3083b1ac00254a31c313bcedb5ef876c1129a204490549c49fbfd60651f9a11"}, "c++26-debug": {"dependency_fingerprint": "603f468135a15d115684c95fcb4d048d81bfc7a51854ceca71e0b8626d3cc288", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "f3083b1ac00254a31c313bcedb5ef876c1129a204490549c49fbfd60651f9a11"}, "c++26-dev": {"dependency_fingerprint": "d974f57aa3db1dcc7e9de5c291ea70aae86d183cac20320bb08e289781b6e5b3", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "f3083b1ac00254a31c313bcedb5ef876c1129a204490549c49fbfd60651f9a11"}, "c++26-release": {"dependency_fingerprint": "0410fe9bc09ca2bb27b62c19ffc7cbdf19e130d2d0396c6b99b619cb16515acd", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "f3083b1ac00254a31c313bcedb5ef876c1129a204490549c49fbfd60651f9a11"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [{"ast": {"children": [{"binding": "$B2.0", "children": [{"children": [], "kind": "NamespaceRef", "referenced": "c:@N@std", "spelling": "std", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@std@ST>2#T#Nl@span", "spelling": "span", "type": ""}, {"children": [], "kind": "TemplateRef", "referenced": "c:@N@seastar@ST>1#T@temporary_buffer", "spelling": "temporary_buffer", "type": ""}], "kind": "ParmDecl", "type": "std::span<seastar::temporary_buffer<char>>"}, {"binding": "$B2.1", "children": [{"binding": "$B0", "children": [], "kind": "TypeRef", "type": "type-parameter-0-0"}], "kind": "ParmDecl", "type": "type-parameter-0-0 &"}, {"children": [{"children": [], "kind": "OverloadedDeclRef", "spelling": "append_buffers", "type": ""}], "kind": "DeclRefExpr", "type": "<overloaded function type>"}, {"binding": "$B2.1", "children": [], "kind": "DeclRefExpr", "type": "type-parameter-0-0"}, {"binding": "$B2.0", "children": [], "kind": "DeclRefExpr", "type": "std::span<seastar::temporary_buffer<char>>"}], "kind": "RequiresExpr", "type": "bool"}, "kind": "expression"}, {"kind": "requires-expression", "tokens": ["requires", "(", "$B0", "&", "$B2.1", ",", "std", "::", "span", "<", "temporary_buffer", "<", "char", ">", ">", "$B2.0", ")", "{", "{", "append_buffers", "(", "$B2.1", ",", "$B2.0", ")", "}", ";", "}"]}], "display_name": "basic_memory_data_sink<Container, DefaultBufferSize>", "kind": "ClassTemplate", "name": "basic_memory_data_sink", "usr": "c:@N@seastar@N@util@ST>2#T#Nl@basic_memory_data_sink"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt memory_sink_valid(self) -> bool
-//@ antt sink_configured_buffer_size(self, result) -> bool
-//@ requires memory_sink_valid(self)
-//@ ensures sink_configured_buffer_size(self, result)
+//@ requires true
+//@ ensures result == self._buffer_size
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_07203bd52057d949e36f(const type_03fe33015f48512f& self) noexcept;
@@ -40,6 +38,7 @@ type_1ccd4ff48d738a8a contract_07203bd52057d949e36f(const type_03fe33015f48512f&
 //@ throws true
 //@ modifies self
 //@ modifies bufs
+//@ ensures &result != nullptr && &self._container != nullptr
 type_985ccee9f848aaa0 contract_15a3b253d302c16b6ee4(type_03fe33015f48512f& self, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::util::basic_memory_data_sink::basic_memory_data_sink<Container, DefaultBufferSize>(type-parameter-0-0 &, unsigned long)
@@ -51,6 +50,7 @@ type_985ccee9f848aaa0 contract_15a3b253d302c16b6ee4(type_03fe33015f48512f& self,
 //@ requires container_live_for_sink(ct)
 //@ requires buffer_size > 0
 //@ ensures memory_sink_valid(self) && sink_bound_to_container(self, ct, buffer_size)
+//@ ensures self._buffer_size == buffer_size
 //@ throws false
 //@ modifies self
 void contract_280cd77b67b252aa8419(type_03fe33015f48512f& self, type_0d942a7eecabfbd3 ct, type_1ccd4ff48d738a8a buffer_size);
@@ -64,6 +64,7 @@ void contract_280cd77b67b252aa8419(type_03fe33015f48512f& self, type_0d942a7eeca
 //@ ensures memory_sink_valid(self) && ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_72625897f591ad834bd1(type_03fe33015f48512f& self);
 
 //@ target seastar::util::append_buffers(template-parameter-0-0<seastar::temporary_buffer<char>> &, std::span<seastar::temporary_buffer<char>>)
@@ -78,6 +79,7 @@ type_985ccee9f848aaa0 contract_72625897f591ad834bd1(type_03fe33015f48512f& self)
 //@ throws true
 //@ modifies c
 //@ modifies bufs
+//@ ensures &c == &old(c)
 void contract_828a41dcb6ca075a27ca(type_4f1ee35b6f33e0b3 c, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::util::basic_memory_data_sink::close()
@@ -89,5 +91,6 @@ void contract_828a41dcb6ca075a27ca(type_4f1ee35b6f33e0b3 c, type_7733aff5b35b351
 //@ ensures memory_sink_valid(self) && ready_void_future(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_c71ae272b1a8b4ba7e90(type_03fe33015f48512f& self);
 }

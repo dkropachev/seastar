@@ -63,20 +63,22 @@ description = "Build-time generated Ragel/protoc code requiring explicit interfa
 [[entries]]
 id = "compiler/llvm-coroutine-lowering-and-halo"
 category = "optimizing-compiler-and-coroutine-lowering"
-title = "LLVM coroutine splitting (coro-split) and HALO elision"
+title = "Unverified LLVM coroutine splitting (coro-split) and HALO elision outside checked witnesses"
 boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "llvm::coro-split",
     "llvm::halo-elision",
     "seastar::coroutine::*",
     "seastar::internal::coroutine_traits_base::*",
 ]
-rationale = "Upstream LLVM coroutine lowering (coro-split) and Heap Allocation eLision Optimization (HALO) rewrite frame layout, suspension state machines, and frame lifetimes during middle-end optimization; source-level coroutine contracts do not establish soundness of unverified compiler lowering."
-strongest_achievable_guarantee = "Source-level coroutine contract verification conditional on explicit checked coroutine-lowering preservation evidence, or explicitly unsupported for unverified LLVM coro-split/HALO outputs."
+rationale = "First-party Seastar coroutine lowering harnesses (`contracts/harnesses/coro-lowering-probe.cc`, exercising `seastar::future<int>` + `seastar::coroutine::maybe_yield` with RAII locals across `co_await` at `-O2` and `-O3`) are directly verified pre-`coro-split` vs. post-`coro-split` and bound to ELF64 `.resume`/`.destroy` `.text` bytes via `contracts exec conc --source` (`CoroLoweringPreservationWitness`, dkropachev/cpp-contracts#598) for frame spill/reload type+offset preservation, strict LIFO destroy order across every suspension state index, and HALO frame-lifetime domination/non-escape. This boundary remains active for unverified coroutine TUs that do not yet carry a SHA-256-bound `CoroLoweringPreservationWitness`."
+strongest_achievable_guarantee = "Coroutines backed by a SHA-256-bound `CoroLoweringPreservationWitness` carry checked post-`coro-split` `-O2`/`-O3` and ELF64 `.resume`/`.destroy` preservation evidence; unverified coroutine TUs remain conditional on checked lowering evidence or unsupported."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#18",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#598",
 ]
 allowed_verdicts = [
     "conditional",
@@ -133,13 +135,13 @@ scope = "symbol-scoped"
 id = "coroutine_lowering_frame_preservation"
 category = "compiler_translation"
 description = "Coroutine frame splitting, suspension-point spills, and destruction order produced by the compiler preserve the source coroutine state-machine semantics."
-discharge_path = "Checked M2 translation/preservation verification of coroutine lowering passes or verified lowering pipeline."
+discharge_path = "Discharged per coroutine TU via `contracts exec conc --source` and `cpp_m2` `CoroLoweringPreservationWitness` (#598); remaining unverified coroutine TUs stay bounded here until validated."
 
 [[entries.required_assumptions]]
 id = "halo_elision_lifetime_soundness"
 category = "compiler_translation"
 description = "Any HALO frame-allocation elision preserves frame lifetime domination and never dangles across asynchronous suspension or cancellation."
-discharge_path = "Checked M2 codegen/escape-analysis validation or disabling unverified HALO elision."
+discharge_path = "Discharged per HALO-elided caller via CFG domination and non-escape checks in `CoroLoweringPreservationWitness` (#598); unverified HALO outputs stay bounded here."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -151,6 +153,7 @@ id = "compiler/ordinary-clang-seastar-executable"
 category = "optimizing-compiler-and-coroutine-lowering"
 title = "Ordinary optimizing clang++ (-O2/-O3, LTO) Seastar executable"
 boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "ordinary_clang_seastar_executable",
     "clang++:-O2",
@@ -158,12 +161,13 @@ target_patterns = [
     "clang++:lto",
     "seastar::executable::ordinary_clang",
 ]
-rationale = "Upstream clang++ optimizing compilation (-O2/-O3, LTO) is an unverified optimizing compiler; a source proof never implies that an ordinary Clang-compiled Seastar binary preserves the verified contract without checked M2 translation evidence."
-strongest_achievable_guarantee = "Remains explicitly unsupported until replaced or discharged by checked M2 source-to-executable translation, codegen, and linkage evidence (#18, #201, #203, #205, #210)."
+rationale = "Upstream clang++ optimizing compilation (-O2/-O3, LTO) is an unverified optimizing compiler; while individual coroutine lowering harnesses (`contracts/harnesses/coro-lowering-probe.cc`) and M2-audited `-O2`/`-O3` symbols carry checked `CoroLoweringPreservationWitness` and ELF64 ABI/relocation evidence (#598), arbitrary whole-binary LTO and unverified optimization passes remain unverified and outside source-proof claims."
+strongest_achievable_guarantee = "Remains explicitly unsupported for ordinary unverified LTO / whole-binary Clang outputs outside checked M2 translation, coroutine-lowering, codegen, and linkage evidence (#18, #201, #203, #205, #210, #598)."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#18",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#598",
 ]
 allowed_verdicts = ["unsupported"]
 forbidden_verdicts = [
@@ -207,6 +211,7 @@ id = "environment/arbitrary-user-callbacks-and-functors"
 category = "undecidable-environment-and-caller-generality"
 title = "Arbitrary user callbacks, functors, lambdas, and HTTP/RPC handlers"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::future::then*",
     "seastar::future::handle_exception*",
@@ -338,6 +343,7 @@ id = "environment/hard-realtime-deadlines-on-cooperative-reactor"
 category = "undecidable-environment-and-caller-generality"
 title = "Hard real-time wall-clock deadlines on cooperative shard reactor"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::timer::*",
     "seastar::reactor::do_expire_lowres_timers",
@@ -409,6 +415,7 @@ id = "environment/process-termination-hardware-fault-and-oom"
 category = "undecidable-environment-and-caller-generality"
 title = "Abrupt process termination, hardware/DMA faults, and unrecoverable OOM"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::memory::allocate*",
     "seastar::memory::reclaim_*",
@@ -490,6 +497,7 @@ id = "environment/scheduler-and-resource-starvation"
 category = "undecidable-environment-and-caller-generality"
 title = "OS/shard scheduler starvation, unserviced queues, and unreleased permits"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::gate::close",
     "seastar::basic_semaphore::wait*",
@@ -500,7 +508,16 @@ target_patterns = [
     "seastar::coroutine::switch_to::await_suspend*",
     "seastar::fair_queue::*",
     "seastar::smp::submit_to",
+    "seastar::smp::configure*",
+    "seastar::smp::arrive_at_event_loop_end",
     "seastar::reactor::run_tasks",
+    "seastar::reactor::do_run",
+    "seastar::reactor_backend_epoll::stop_tick",
+    "seastar::thread_pool::work",
+    "seastar::repeat",
+    "seastar::do_until",
+    "seastar::make_list_directory_generator",
+    "seastar::make_list_directory_fallback_generator",
 ]
 rationale = "Unconditional liveness or termination cannot be proved when the OS scheduler starves a shard thread, cross-shard SMP queues are unserviced, gate holders or semaphore permits are never released, or disk/NIC completions never arrive."
 strongest_achievable_guarantee = "Conditional progress strictly separated from safety (progress.discharged_by_safety=false) under explicit fairness, wake-delivery, cross-shard service, and permit/holder release premises."
@@ -597,8 +614,11 @@ id = "environment/silent-remote-peers"
 category = "undecidable-environment-and-caller-generality"
 title = "Permanently silent remote TCP, DNS, RPC, HTTP, and WebSocket peers"
 boundary_kind = "impossible-unconditional-guarantee"
+boundary_class = "specification-premise"
 target_patterns = [
     "seastar::net::tcp::*",
+    "seastar::net::posix_socket_impl::find_port_and_connect",
+    "seastar::net::posix_server_socket_impl::accept",
     "seastar::rpc::client::*",
     "seastar::http::experimental::client::*",
     "seastar::websocket::client::*",
@@ -675,19 +695,22 @@ note = "Protocol/buffer safety never implies eventual remote response or complet
 [[entries]]
 id = "ffi/c-ares"
 category = "third-party-ffi-and-libraries"
-title = "c-ares asynchronous DNS resolver FFI internals"
+title = "c-ares internal wire-parser/state-machine modules and POSIX socket/resolver runtime beneath verified 24-symbol API bundle"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::net::dns_resolver::*",
     "seastar::net::ares_initializer::*",
     "ares_*",
 ]
-rationale = "Seastar delegates DNS packet encoding, parsing, and resolver state management to external c-ares dynamic library internals via C callbacks; substituting or corrupting c-ares violates DNS safety/correctness even when Seastar wrappers satisfy source contracts."
-strongest_achievable_guarantee = "First-party Seastar DNS wrapper safety is conditional on an explicit c-ares FFI/ABI, callback invocation, and memory-ownership contract."
+rationale = "All 24 Seastar-consumed public c-ares C API entrypoints are verified from unmodified upstream c-ares v1.34.8 (commit c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab) via out-of-tree overlay `contracts/deps/c-ares/` and sealed compositional bundle `contracts/deps/c-ares/bundle` (bundle SHA-256 `88329edd5ac195b4262234460f1c25eb2f684797145899010b64e4ac297bdf3b`, pinned `libcares.a` ELF SHA-256 `c7bc3657db6b152244162a1cd870862d32b3396167eccc884c5b444d4d816ac6`). This boundary is narrowed strictly to c-ares's unverified deeper internal wire-parser, connection, event, and DSA helper modules (`ffi/c-ares-internal-helpers`), optimizing Clang C11 codegen, and POSIX socket/sysconfig runtime primitives propagated by the bundle."
+strongest_achievable_guarantee = "All 24 Seastar-consumed c-ares API entrypoints carry dual-kernel AnTT source-linked compositional ABI proofs pinned to `libcares.a`; DNS safety remains conditional on c-ares's remaining internal parser/state-machine modules, C11 codegen, and POSIX/callback contracts."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#211",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#596",
+    "dkropachev/cpp-contracts#602",
 ]
 allowed_verdicts = [
     "conditional",
@@ -708,8 +731,8 @@ scope = "whole-file"
 [[entries.required_assumptions]]
 id = "c_ares_ffi_abi_and_callback_contract"
 category = "external_ffi_abi"
-description = "Pinned c-ares library obeys its documented C ABI, invokes Seastar socket/completion callbacks with valid pointers on the owning shard, and does not corrupt caller memory."
-discharge_path = "Replace with a verified first-party DNS implementation or independently verify the pinned c-ares library binary."
+description = "Pinned c-ares v1.34.8 (`contracts/deps/c-ares/bundle`, `libcares.a` ELF SHA-256 `c7bc3657db6b152244162a1cd870862d32b3396167eccc884c5b444d4d816ac6`) internal wire-parser/state-machine helpers outside the verified 24-symbol API slice obey memory-ownership and shard callback contracts."
+discharge_path = "All 24 public entrypoints are discharged by `contracts/deps/c-ares/bundle` (#596, #602); extend the out-of-tree overlay to remaining internal `src/lib/` modules to shrink residual TCB further."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -721,6 +744,7 @@ id = "ffi/glibc-libstdcxx-runtime"
 category = "third-party-ffi-and-libraries"
 title = "glibc and libstdc++ runtime internals (std::exception_ptr, _Unwind_*, pthread_*)"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "cpp_unwinding",
     "foreign_code_ffi",
@@ -728,6 +752,7 @@ target_patterns = [
     "std::rethrow_exception",
     "_Unwind_*",
     "pthread_*",
+    "*__libc_*",
 ]
 rationale = "Seastar relies on glibc and libstdc++ runtime binaries for C++ exception allocation/propagation (std::exception_ptr), Itanium ABI stack unwinding (_Unwind_*), and POSIX threading/synchronization (pthread_*); their machine-code internals are external to first-party verification."
 strongest_achievable_guarantee = "First-party contracts are conditional on explicit glibc/libstdc++ runtime ABI contracts, with C++ unwinding explicitly unsupported in the closed generated-Rattle executable route."
@@ -737,6 +762,7 @@ issues = [
 ]
 allowed_verdicts = [
     "conditional",
+    "assumed-boundary",
     "unsupported",
 ]
 forbidden_verdicts = ["proved"]
@@ -753,6 +779,11 @@ scope = "symbol-scoped"
 
 [[entries.sources]]
 path = "src/core/exception_hacks.cc"
+generated = false
+scope = "symbol-scoped"
+
+[[entries.sources]]
+path = "src/core/memory.cc"
 generated = false
 scope = "symbol-scoped"
 
@@ -792,6 +823,7 @@ id = "ffi/gnutls"
 category = "third-party-ffi-and-libraries"
 title = "GnuTLS external TLS and crypto library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::gnutls_error_category::*",
     "seastar::internal::crypto::gnutls_*",
@@ -847,6 +879,7 @@ id = "ffi/hwloc"
 category = "third-party-ffi-and-libraries"
 title = "hwloc hardware topology discovery library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::resource::*",
     "hwloc_*",
@@ -892,18 +925,21 @@ note = "Topology discovery safety assumptions do not imply startup completion un
 [[entries]]
 id = "ffi/liblz4"
 category = "third-party-ffi-and-libraries"
-title = "liblz4 RPC compression library internals"
+title = "liblz4 internal block-codec loops and libc heap primitives beneath verified 11-symbol API bundle"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::rpc::lz4_compressor::*",
     "seastar::rpc::lz4_fragmented_compressor::*",
     "LZ4_*",
 ]
-rationale = "RPC payload compression and decompression invoke external liblz4 C functions operating on raw byte buffers; library bugs can cause out-of-bounds access or corrupted RPC frames despite verified Seastar wrapper bounds."
-strongest_achievable_guarantee = "First-party compressor buffer sizing and framing invariants are conditional on explicit liblz4 FFI buffer-bound and return-code contracts."
+rationale = "All 11 Seastar-consumed public LZ4 C API functions in `lib/lz4.c` are verified from unmodified upstream lz4 v1.10.0 (commit ebb370ca83af193212df4dcbadcc5d87bc0de2f0) via out-of-tree overlay `contracts/deps/lz4/` and sealed compositional bundle `contracts/deps/lz4/bundle` (bundle SHA-256 `e9be358cfdde49a05bc5df3c9b99f92027544671c838642e977d0618bd1d421e`, pinned `liblz4.a` ELF SHA-256 `16e81c91d5e4cfa21c5f5e06014b089c8a62024a8f8037579a3f4e8367e34268`). This boundary is narrowed strictly to LZ4's internal static block-compression/decompression helper loops (`LZ4_compress_fast`, `LZ4_decompress_generic`, `LZ4_renormDictT`), optimizing Clang C11 codegen, and glibc `malloc`/`calloc`/`free`/`memset` primitives propagated by the bundle."
+strongest_achievable_guarantee = "All 11 Seastar-consumed liblz4 API entrypoints carry dual-kernel AnTT source-linked compositional ABI proofs pinned to `liblz4.a`; RPC compression safety remains conditional only on LZ4's internal static codec loops, C11 codegen, and glibc heap primitives."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#596",
+    "dkropachev/cpp-contracts#602",
 ]
 allowed_verdicts = [
     "conditional",
@@ -934,8 +970,8 @@ scope = "whole-file"
 [[entries.required_assumptions]]
 id = "liblz4_buffer_bounds_ffi_contract"
 category = "external_ffi_abi"
-description = "Pinned liblz4 reads only within supplied source lengths, writes strictly within supplied destination capacities, and reports decompression failures via documented negative return codes."
-discharge_path = "Verify a self-contained LZ4 codec implementation or independently verify the pinned liblz4 binary."
+description = "Pinned lz4 v1.10.0 (`contracts/deps/lz4/bundle`, `liblz4.a` ELF SHA-256 `16e81c91d5e4cfa21c5f5e06014b089c8a62024a8f8037579a3f4e8367e34268`) internal static block-codec helpers and glibc allocator primitives stay strictly within supplied source/destination bounds."
+discharge_path = "All 11 public entrypoints are discharged by `contracts/deps/lz4/bundle` (#596, #602); verify internal static `LZ4_compress_fast`/`LZ4_decompress_generic` loops to narrow further."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -947,6 +983,7 @@ id = "ffi/libprotobuf"
 category = "third-party-ffi-and-libraries"
 title = "libprotobuf runtime serialization internals for Prometheus metrics"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::prometheus::write_protobuf*",
     "google::protobuf::*",
@@ -1001,18 +1038,21 @@ note = "Serialization wrapper safety does not guarantee bounded serialization la
 [[entries]]
 id = "ffi/liburing"
 category = "third-party-ffi-and-libraries"
-title = "liburing submission and completion ring library internals"
+title = "liburing internal static helpers, probe allocator, and Linux io_uring syscalls beneath verified 25-symbol API bundle"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::reactor_backend_uring_base::*",
     "seastar::reactor_backend_uring::*",
     "io_uring_*",
 ]
-rationale = "Seastar's io_uring reactor backend calls external liburing helpers manipulating kernel-shared SQ/CQ memory rings and issuing io_uring syscalls."
-strongest_achievable_guarantee = "First-party reactor_backend_uring logic is conditional on explicit liburing FFI/ABI, ring-memory-ordering, and kernel io_uring completion contracts."
+rationale = "All 25 Seastar-consumed liburing C API functions and inline SQE/CQ helpers are verified from unmodified upstream axboe/liburing liburing-2.13 (commit e07a859d4b39583c0fe0290730a9d75bccc24b5e) via out-of-tree overlay `contracts/deps/liburing/` and sealed compositional bundle `contracts/deps/liburing/bundle` (bundle SHA-256 `df94c1ee5ac6a2186ea29b04836423af9ed91953d84de806229c2acdfdd56d08`, pinned `liburing.a` ELF SHA-256 `f069ee089b1a453506c9646a8cb74783898018a4d942ecafff64a5f78835facb`). This boundary is narrowed strictly to liburing's internal static ring helpers (`io_uring_queue_init_try_nosqarr`, `__io_uring_submit_and_wait`, `_io_uring_get_sqe`, `do_register`, `io_uring_prep_rw`), optimizing Clang GNU11 codegen, glibc probe `malloc`/`free`, and Linux kernel `io_uring` syscalls propagated by the bundle."
+strongest_achievable_guarantee = "All 25 Seastar-consumed liburing API entrypoints carry dual-kernel AnTT source-linked compositional ABI proofs pinned to `liburing.a`; reactor_backend_uring safety remains conditional only on liburing's internal static helpers, GNU11 codegen, probe allocator, and host Linux io_uring syscall contracts."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#596",
+    "dkropachev/cpp-contracts#602",
 ]
 allowed_verdicts = [
     "conditional",
@@ -1043,8 +1083,8 @@ scope = "symbol-scoped"
 [[entries.required_assumptions]]
 id = "liburing_ring_ffi_abi_contract"
 category = "external_ffi_abi"
-description = "Pinned liburing preserves SQE/CQE ring synchronization barriers, user_data round-tripping, and documented error semantics with the host Linux kernel."
-discharge_path = "Verify a self-contained io_uring ring adapter against a formal Linux io_uring syscall contract."
+description = "Pinned liburing-2.13 (`contracts/deps/liburing/bundle`, `liburing.a` ELF SHA-256 `f069ee089b1a453506c9646a8cb74783898018a4d942ecafff64a5f78835facb`) internal static ring helpers and host Linux kernel preserve SQE/CQE memory ordering, user_data round-tripping, and documented error semantics."
+discharge_path = "All 25 public/inline API entrypoints are discharged by `contracts/deps/liburing/bundle` (#596, #602); combine with Linux io_uring kernel slice receipt for kernel-side discharge."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -1056,6 +1096,7 @@ id = "ffi/lksctp-tools"
 category = "third-party-ffi-and-libraries"
 title = "lksctp-tools SCTP socket library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::net::posix_sctp_*",
     "sctp_*",
@@ -1098,6 +1139,7 @@ id = "ffi/lttng-ust"
 category = "third-party-ffi-and-libraries"
 title = "LTTng-UST userspace tracepoint library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "tracepoint*",
     "lttng_ust_*",
@@ -1162,6 +1204,7 @@ id = "ffi/openssl"
 category = "third-party-ffi-and-libraries"
 title = "OpenSSL external TLS and crypto library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::internal::crypto::openssl_*",
     "seastar::tls::openssl_session::*",
@@ -1220,6 +1263,7 @@ id = "ffi/yaml-cpp"
 category = "third-party-ffi-and-libraries"
 title = "yaml-cpp configuration parser library internals"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::internal::disk_config_params::*",
     "seastar::net::parse_config*",
@@ -1264,148 +1308,23 @@ requires_separate_progress_premises = false
 note = "Parser ABI safety does not establish worst-case parsing time on untrusted YAML inputs."
 
 [[entries]]
-id = "generated/protoc-metrics2"
-category = "generated-and-unexamined-dimensions"
-title = "protoc-generated Prometheus metrics2.pb.{h,cc} bindings"
-boundary_kind = "generated-code-boundary"
-target_patterns = [
-    "io::prometheus::client::*",
-    "seastar::prometheus::write_text_representation*",
-]
-rationale = "metrics2.pb.h and metrics2.pb.cc are generated at build time by protoc from src/proto/metrics2.proto; unverified generator output cannot be treated as unconditionally proved first-party C++."
-strongest_achievable_guarantee = "First-party callers in prometheus.cc are conditional on explicit generated-message interface contracts or verification of the pinned protoc output."
-issues = [
-    "dkropachev/cpp-contracts#219",
-    "dkropachev/cpp-contracts#189",
-]
-allowed_verdicts = [
-    "conditional",
-    "unsupported",
-]
-forbidden_verdicts = ["proved"]
-
-[[entries.sources]]
-path = "gen/src/proto/metrics2.pb.cc"
-generated = true
-generator = "protoc"
-generator_source = "src/proto/metrics2.proto"
-scope = "whole-file"
-
-[[entries.sources]]
-path = "gen/src/proto/metrics2.pb.h"
-generated = true
-generator = "protoc"
-generator_source = "src/proto/metrics2.proto"
-scope = "whole-file"
-
-[[entries.sources]]
-path = "include/seastar/core/prometheus.hh"
-generated = false
-scope = "symbol-scoped"
-
-[[entries.sources]]
-path = "src/core/prometheus.cc"
-generated = false
-scope = "symbol-scoped"
-
-[[entries.required_assumptions]]
-id = "protoc_generated_metrics2_interface_contract"
-category = "generator_interface_contract"
-description = "Pinned protoc generates memory-safe, schema-faithful C++ bindings from src/proto/metrics2.proto matching the linked libprotobuf ABI."
-discharge_path = "Verify generated message bindings directly for the pinned protoc output or replace with a verified serializer."
-
-[entries.progress_policy]
-discharged_by_safety = false
-requires_separate_progress_premises = false
-note = "Generated protobuf binding safety does not discharge export stream completion."
-
-[[entries]]
-id = "generated/ragel-http-parsers"
-category = "generated-and-unexamined-dimensions"
-title = "Ragel-generated HTTP chunk, request, and response parsers"
-boundary_kind = "generated-code-boundary"
-target_patterns = [
-    "seastar::http_chunk_size_and_ext_parser::*",
-    "seastar::http_chunk_trailer_parser::*",
-    "seastar::http_request_parser::*",
-    "seastar::http_response_parser::*",
-]
-rationale = "HTTP chunk, request, and response parser headers are generated at build time by Ragel from .rl state-machine grammars; unverified generator output requires an explicit parser interface contract or direct verification of generated code."
-strongest_achievable_guarantee = "First-party HTTP client/server framing logic is conditional on explicit Ragel parser interface, pointer-bounds, and state-transition contracts, or directly verified generated parser code."
-issues = [
-    "dkropachev/cpp-contracts#219",
-    "dkropachev/cpp-contracts#189",
-]
-allowed_verdicts = [
-    "conditional",
-    "unsupported",
-]
-forbidden_verdicts = ["proved"]
-
-[[entries.sources]]
-path = "gen/include/seastar/http/chunk_parsers.hh"
-generated = true
-generator = "ragel"
-generator_source = "src/http/chunk_parsers.rl"
-scope = "whole-file"
-
-[[entries.sources]]
-path = "gen/include/seastar/http/request_parser.hh"
-generated = true
-generator = "ragel"
-generator_source = "src/http/request_parser.rl"
-scope = "whole-file"
-
-[[entries.sources]]
-path = "gen/include/seastar/http/response_parser.hh"
-generated = true
-generator = "ragel"
-generator_source = "src/http/response_parser.rl"
-scope = "whole-file"
-
-[[entries.sources]]
-path = "src/http/client.cc"
-generated = false
-scope = "symbol-scoped"
-
-[[entries.sources]]
-path = "src/http/common.cc"
-generated = false
-scope = "symbol-scoped"
-
-[[entries.sources]]
-path = "src/http/httpd.cc"
-generated = false
-scope = "symbol-scoped"
-
-[[entries.required_assumptions]]
-id = "ragel_http_parser_interface_contract"
-category = "generator_interface_contract"
-description = "Pinned Ragel compiles src/http/{chunk_parsers,request_parser,response_parser}.rl into memory-safe state machines respecting input slice bounds [p, pe) and parser state invariants."
-discharge_path = "Verify generated parser translation units directly or replace with verified first-party parsers."
-
-[entries.progress_policy]
-discharged_by_safety = false
-requires_separate_progress_premises = true
-note = "Parser state-machine safety does not guarantee peer delivery of complete HTTP messages."
-
-[[entries]]
 id = "kernel/cpu-memory-ordering-and-asm"
 category = "kernel-hardware-and-low-level-runtime"
-title = "CPU/memory-ordering instructions, inline assembly, and systemwide barriers"
+title = "Hardware CPU memory-ordering silicon conformance and Linux systemwide membarrier IPIs"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "user_assembly",
     "seastar::internal::systemwide_memory_barrier*",
     "seastar::internal::try_native_membarrier",
-    "seastar::util::spinlock::*",
     "seastar::smp_message_queue::*",
 ]
-rationale = "Inline assembly (pause/rdtsc/barriers), hardware atomic memory ordering, and OS membarrier/mprotect IPI synchronization depend on x86-64/ISA hardware memory models and Linux kernel IPI guarantees outside pure C++ source semantics."
-strongest_achievable_guarantee = "First-party cross-shard synchronization wrappers are conditional on explicit hardware memory-ordering and Linux membarrier/IPI contracts; user assembly remains unsupported in source-only proofs."
+rationale = "Compiled first-party x86-64 inline assembly and atomic/barrier helpers (internal::cpu_relax pause, util::spinlock xchg+pause, memory_prefaulter lock orb $0, and core/bitops.hh lzcnt/tzcnt/bsr) are directly verified from ELF64 .text bytes via `contracts exec x86 --asm-abi {barrier,atomic,bitop}` (AsmPreservationWitness, dkropachev/cpp-contracts#597). This boundary is narrowed strictly to hardware x86-64 silicon conformance (TSO/atomic execution) and Linux kernel sys_membarrier/madvise IPI semantics."
+strongest_achievable_guarantee = "First-party compiled barrier, atomic, and bitop ELF symbols carry SHA-256-bound AsmPreservationWitness receipts; cross-shard ordering remains conditional only on x86-64 hardware TSO/atomic silicon conformance and Linux membarrier/IPI contracts."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#597",
 ]
 allowed_verdicts = [
     "conditional",
@@ -1421,7 +1340,7 @@ scope = "whole-file"
 [[entries.sources]]
 path = "include/seastar/util/spinlock.hh"
 generated = false
-scope = "whole-file"
+scope = "symbol-scoped"
 
 [[entries.sources]]
 path = "src/core/smp.cc"
@@ -1436,8 +1355,8 @@ scope = "whole-file"
 [[entries.required_assumptions]]
 id = "cpu_memory_model_and_membarrier_contract"
 category = "hardware_dma_memory"
-description = "Target x86-64 CPU implements documented TSO/atomic visibility guarantees and Linux sys_membarrier/mprotect IPI barriers establish cross-core happens-before ordering."
-discharge_path = "Narrow via checked ISA-level machine-model proofs for assembly/barriers; CPU silicon conformance remains hardware TCB."
+description = "Target x86-64 CPU silicon implements documented TSO/atomic/fence instruction semantics for verified ELF64 barrier/atomic slices, and Linux sys_membarrier/madvise IPI barriers establish cross-core happens-before ordering."
+discharge_path = "First-party ELF64 instruction presence and ABI preservation are discharged by `contracts exec x86 --asm-abi` (#597); CPU silicon conformance and Linux kernel IPI delivery remain irreducible hardware/kernel TCB."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -1447,25 +1366,31 @@ note = "Memory-ordering safety does not guarantee spinlock acquisition or cross-
 [[entries]]
 id = "kernel/fiber-context-switching"
 category = "kernel-hardware-and-low-level-runtime"
-title = "Fiber stack allocation and low-level context switching (ucontext/setjmp)"
+title = "External glibc ucontext/setjmp primitives, ASan fiber hooks, and kernel stack guard pages"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
-    "seastar::thread_context::*",
-    "seastar::thread_impl::*",
     "seastar::jmp_buf_link::*",
-    "seastar::thread::*",
+    "seastar::thread_context::make_stack",
     "swapcontext",
+    "setcontext",
     "makecontext",
     "getcontext",
+    "_setjmp",
+    "longjmp",
+    "*__sanitizer_start_switch_fiber",
+    "*__sanitizer_finish_switch_fiber",
 ]
-rationale = "Seastar cooperative threads allocate separate fiber stacks and switch registers/stack pointers via ucontext/setjmp/longjmp primitives whose non-local control transfer lies outside standard C++ abstract-machine semantics."
-strongest_achievable_guarantee = "Fiber scheduling wrappers are conditional on explicit stack-guard, ABI register-preservation, and context-switch contracts, or explicitly unsupported in source-only proofs."
+rationale = "First-party Seastar fiber context-switch entrypoints compiled from src/core/thread.cc (jmp_buf_link::{initial_switch_in,switch_in,switch_out} and thread_context::{setup,switch_in,switch_out,yield}) are directly verified from ELF64 .text bytes via `contracts exec x86 --asm-abi context-switch` (AsmPreservationWitness, dkropachev/cpp-contracts#597) for callee-saved GPR preservation, 16-byte System V stack alignment at every call/tail-call boundary, and zero red-zone corruption. This boundary is narrowed strictly to external glibc ucontext/setjmp/longjmp machine internals, external AddressSanitizer `__sanitizer_{start,finish}_switch_fiber` runtime hooks (declared in `src/core/thread.cc` under `SEASTAR_ASAN_ENABLED`), and Linux kernel mprotect stack-guard enforcement."
+strongest_achievable_guarantee = "First-party fiber switch wrappers carry SHA-256-bound ELF64 AsmPreservationWitness receipts; overall fiber context switching remains conditional only on external glibc ucontext/setjmp/longjmp ABI conformance, external ASan fiber-switch runtime hooks in debug builds, and OS stack-guard/non-overflow bounds."
 issues = [
     "dkropachev/cpp-contracts#219",
     "dkropachev/cpp-contracts#189",
+    "dkropachev/cpp-contracts#597",
 ]
 allowed_verdicts = [
     "conditional",
+    "assumed-boundary",
     "unsupported",
 ]
 forbidden_verdicts = ["proved"]
@@ -1478,18 +1403,18 @@ scope = "symbol-scoped"
 [[entries.sources]]
 path = "include/seastar/core/thread_impl.hh"
 generated = false
-scope = "whole-file"
+scope = "symbol-scoped"
 
 [[entries.sources]]
 path = "src/core/thread.cc"
 generated = false
-scope = "whole-file"
+scope = "symbol-scoped"
 
 [[entries.required_assumptions]]
 id = "fiber_context_switch_abi_and_stack_contract"
 category = "os_kernel_syscall"
-description = "Platform ucontext/setjmp context switching preserves callee-saved registers, TLS/exception state, and stack alignment while fiber stacks remain within non-overflowing bounds."
-discharge_path = "Verify assembly/ISA-level context switch routine with explicit stack-bound proofs; OS guard-page behavior remains kernel TCB."
+description = "External glibc _setjmp/longjmp/getcontext/makecontext/setcontext/swapcontext routines and ASan __sanitizer_{start,finish}_switch_fiber hooks preserve System V callee-saved registers, MXCSR/x87 control words, TLS/exception state, and stack alignment while OS mprotect guard pages bound fiber stacks."
+discharge_path = "First-party Seastar switch wrappers are discharged via `contracts exec x86 --asm-abi context-switch` (#597); replacing glibc ucontext/setjmp with a verified first-party assembly switch discharges the remaining register-save/restore boundary while ASan debug hooks and OS guard pages remain runtime/kernel TCB."
 
 [entries.progress_policy]
 discharged_by_safety = false
@@ -1501,6 +1426,7 @@ id = "kernel/kernel-bypass-and-hypervisor-dma"
 category = "kernel-hardware-and-low-level-runtime"
 title = "Kernel-bypass DPDK and hypervisor virtio DMA rings"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::dpdk::*",
     "seastar::net::dpdk_*",
@@ -1567,6 +1493,7 @@ id = "kernel/linker-and-unwinder-hooks"
 category = "kernel-hardware-and-low-level-runtime"
 title = "Dynamic linker and ELF unwinder hooks (dl_iterate_phdr, exception_hacks, backtrace)"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "dl_iterate_phdr",
     "seastar::init_phdr_cache",
@@ -1624,6 +1551,7 @@ id = "kernel/reactor-syscalls-and-async-io"
 category = "kernel-hardware-and-low-level-runtime"
 title = "Linux kernel syscalls and reactor I/O backends (epoll, io_uring, linux-aio)"
 boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "seastar::reactor_backend_epoll::*",
     "seastar::reactor_backend_aio::*",
@@ -1635,6 +1563,8 @@ target_patterns = [
     "seastar::file_desc::*",
     "seastar::mmap_area::*",
     "seastar::reactor::signals::*",
+    "seastar::reactor::kill",
+    "seastar::reactor::waitpid*",
 ]
 rationale = "Seastar's reactor and storage/network backends invoke Linux kernel syscalls (epoll, io_uring, linux-aio, mmap, madvise, futex, membarrier, socket, signalfd, timerfd, perf_event_open); kernel implementation bugs or dropped wakeups violate end-to-end contracts despite valid user-space proofs."
 strongest_achievable_guarantee = "First-party reactor and I/O wrappers are conditional on explicit Linux syscall ABI, memory-mapping, error-reporting, and wakeup-delivery contracts."
@@ -1731,6 +1661,7 @@ id = "unexamined/architectures-and-compilers"
 category = "generated-and-unexamined-dimensions"
 title = "Unexamined target architectures (arm64) and compilers (gcc)"
 boundary_kind = "unexamined-configuration-dimension"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "config:arch:arm64",
     "config:arch:aarch64",
@@ -1778,6 +1709,7 @@ id = "unexamined/optional-build-modes-and-features"
 category = "generated-and-unexamined-dimensions"
 title = "Unexamined optional build features and modes (DPDK, C++ modules, sanitizers, fuzzers)"
 boundary_kind = "unexamined-configuration-dimension"
+boundary_class = "unverified-tcb"
 target_patterns = [
     "config:feature:dpdk",
     "config:feature:cxx-modules",

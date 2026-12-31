@@ -97,6 +97,7 @@ struct record_907b063fb43b3b27b2c8;
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == opts
 void contract_13d031beae10b58f8645(type_b316c9f76cf77e1b& self, type_b270afeb7e7dd10d opts);
 
 //@ target seastar::seastar_options_from_config(seastar::app_template::config)
@@ -108,6 +109,7 @@ void contract_13d031beae10b58f8645(type_b316c9f76cf77e1b& self, type_b270afeb7e7
 //@ ensures app_template_runtime_consistent(cfg, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b270afeb7e7dd10d contract_1c0a7976cc7097db5cb5(type_82cc18d98f6a3136 cfg);
 
 //@ target seastar::app_template::run::(lambda at src/core/app-template.cc:172:24)::operator()() const
@@ -121,6 +123,7 @@ type_b270afeb7e7dd10d contract_1c0a7976cc7097db5cb5(type_82cc18d98f6a3136 cfg);
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_af48a341bb8d7aa6 contract_1e70174dd1d758376185(const type_e1b316aa916d7f49& self);
 
 //@ target seastar::app_template::run::(lambda at src/core/app-template.cc:157:35)::operator()::(lambda at src/core/app-template.cc:159:27)::operator()() const
@@ -134,6 +137,7 @@ type_af48a341bb8d7aa6 contract_1e70174dd1d758376185(const type_e1b316aa916d7f49&
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_06ac888f7d20997f contract_1f105d5ce6f2af6ac8b5(const type_7e88f23d5b68bdbc& self);
 
 //@ target seastar::app_template::set_configuration_reader(std::function<void (boost::program_options::variables_map &)>)
@@ -145,6 +149,7 @@ type_06ac888f7d20997f contract_1f105d5ce6f2af6ac8b5(const type_7e88f23d5b68bdbc&
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._conf_reader == conf_reader
 void contract_335fe25e8cb2fc061e08(type_b316c9f76cf77e1b& self, type_283d2c49e62d8725 conf_reader);
 
 //@ target seastar::app_template::configuration()
@@ -157,6 +162,7 @@ void contract_335fe25e8cb2fc061e08(type_b316c9f76cf77e1b& self, type_283d2c49e62
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_6c29cf7df205d8b3 contract_3fb52f6fb3c1c7c7612e(type_b316c9f76cf77e1b& self);
 
 //@ target seastar::app_template::run(int, char **, std::function<seastar::future<> ()> &&) noexcept
@@ -173,6 +179,7 @@ type_6c29cf7df205d8b3 contract_3fb52f6fb3c1c7c7612e(type_b316c9f76cf77e1b& self)
 //@ modifies self
 //@ modifies av
 //@ modifies func
+//@ ensures &result != nullptr
 int contract_46f7f708c3a4c9ee3162(type_b316c9f76cf77e1b& self, int ac, type_6a3e342ee8725b10 av, type_547fa1ce8f9610d1 func) noexcept;
 
 //@ target seastar::app_template::run::(lambda at src/core/app-template.cc:157:35)::operator()::(lambda at src/core/app-template.cc:164:17)::operator()(int) const
@@ -185,6 +192,7 @@ int contract_46f7f708c3a4c9ee3162(type_b316c9f76cf77e1b& self, int ac, type_6a3e
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_4e0d9974a1ab993bacb9(const type_cdc45d3f8995950b& self, int exit_code);
 
 //@ target seastar::app_template::get_default_configuration_reader()
@@ -197,6 +205,7 @@ void contract_4e0d9974a1ab993bacb9(const type_cdc45d3f8995950b& self, int exit_c
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._opts_conf_file != nullptr
 type_7c823abe4b4d0f33 contract_51fe1ae180c30fddfa18(type_b316c9f76cf77e1b& self);
 
 //@ target seastar::app_template::run::(lambda at src/core/app-template.cc:157:35)::operator()::(lambda at src/core/app-template.cc:162:45)::operator()() const
@@ -209,6 +218,7 @@ type_7c823abe4b4d0f33 contract_51fe1ae180c30fddfa18(type_b316c9f76cf77e1b& self)
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_5b3a165676f710d87a3f(const type_d264519daf5c3ee3& self);
 
 //@ target seastar::app_template::app_template(seastar::app_template::config)
@@ -221,6 +231,7 @@ void contract_5b3a165676f710d87a3f(const type_d264519daf5c3ee3& self);
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == cfg
 void contract_5cc3728de7f2999814eb(type_b316c9f76cf77e1b& self, type_82cc18d98f6a3136 cfg);
 
 //@ target seastar::app_template::seastar_options::seastar_options()
@@ -231,6 +242,7 @@ void contract_5cc3728de7f2999814eb(type_b316c9f76cf77e1b& self, type_82cc18d98f6
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_65e0bae7afa203995417(type_a2415c123f6afe0a& self);
 
 //@ target seastar::app_template::get_options_description()
@@ -241,6 +253,7 @@ void contract_65e0bae7afa203995417(type_a2415c123f6afe0a& self);
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == self._app_opts
 //@ throws false
 //@ modifies self
 type_95fbb71d63d19128 contract_731d488d1cc40a94a10a(type_b316c9f76cf77e1b& self);
@@ -259,6 +272,7 @@ type_95fbb71d63d19128 contract_731d488d1cc40a94a10a(type_b316c9f76cf77e1b& self)
 //@ modifies self
 //@ modifies av
 //@ modifies func
+//@ ensures &result != nullptr && &self._app_opts != nullptr
 int contract_8708a357792d93e9dcd7(type_b316c9f76cf77e1b& self, int ac, type_6a3e342ee8725b10 av, type_f9f88cfd34c0b5e6 func) noexcept;
 
 //@ target seastar::app_template::run::(lambda at src/core/app-template.cc:157:35)::operator()()
@@ -271,6 +285,7 @@ int contract_8708a357792d93e9dcd7(type_b316c9f76cf77e1b& self, int ac, type_6a3e
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8c6d7be804f92b0ce945(type_6e71bd5d3461eb5b& self);
 
 //@ target seastar::app_template::options() const
@@ -281,6 +296,7 @@ void contract_8c6d7be804f92b0ce945(type_6e71bd5d3461eb5b& self);
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == self._opts
 //@ throws false
 //@ modifies nothing
 type_d810781f0a3fa464 contract_8e293e8d7822be9e7483(const type_b316c9f76cf77e1b& self);
@@ -293,6 +309,7 @@ type_d810781f0a3fa464 contract_8e293e8d7822be9e7483(const type_b316c9f76cf77e1b&
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == self._opts_conf_file
 //@ throws false
 //@ modifies self
 type_95fbb71d63d19128 contract_90fb70e091770ad9c1c3(type_b316c9f76cf77e1b& self);
@@ -311,6 +328,7 @@ type_95fbb71d63d19128 contract_90fb70e091770ad9c1c3(type_b316c9f76cf77e1b& self)
 //@ modifies self
 //@ modifies av
 //@ modifies func
+//@ ensures &result != nullptr
 int contract_9729ce83e4b30bef7008(type_b316c9f76cf77e1b& self, int ac, type_6a3e342ee8725b10 av, type_726967cdf9f911f9 func) noexcept;
 
 //@ target seastar::app_template::run_deprecated::(lambda at src/core/app-template.cc:279:20)::operator()(type-parameter-0-0 &&) const
@@ -324,6 +342,7 @@ int contract_9729ce83e4b30bef7008(type_b316c9f76cf77e1b& self, int ac, type_6a3e
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a113f17cc739e9decea7(const type_e87f9d62b3944ad6& self, type_7ca62bf08eed9b77 f);
 
 //@ target seastar::app_template::~app_template() noexcept
@@ -334,6 +353,7 @@ type_929260ad9b9ea9fe contract_a113f17cc739e9decea7(const type_e87f9d62b3944ad6&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_b610d461fbaa3990fec2(type_b316c9f76cf77e1b& self) noexcept;
 
 //@ target seastar::app_template::add_options()
@@ -346,6 +366,7 @@ void contract_b610d461fbaa3990fec2(type_b316c9f76cf77e1b& self) noexcept;
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._app_opts.add_options())
 type_5749cc807e4d4976 contract_b861df1a95f6990e702b(type_b316c9f76cf77e1b& self);
 
 //@ target seastar::app_template::add_positional_options(std::initializer_list<seastar::app_template::positional_option>)
@@ -357,6 +378,7 @@ type_5749cc807e4d4976 contract_b861df1a95f6990e702b(type_b316c9f76cf77e1b& self)
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._app_opts == &old(self._app_opts)
 void contract_d9d3a394c5eec51c95a9(type_b316c9f76cf77e1b& self, type_30e9db182d400753 options);
 
 //@ target seastar::app_template::run::(lambda at src/core/app-template.cc:172:24)::operator()::(lambda at src/core/app-template.cc:173:28)::operator()() const
@@ -368,6 +390,7 @@ void contract_d9d3a394c5eec51c95a9(type_b316c9f76cf77e1b& self, type_30e9db182d4
 //@ requires app_template_options_valid(self)
 //@ requires boost_program_options_ffi_219()
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
+//@ ensures result == 0
 //@ throws false
 //@ modifies nothing
 int contract_dd8f51ae18cb0a5d2ead(const type_801aa0777a0c96ef& self);
@@ -383,6 +406,7 @@ int contract_dd8f51ae18cb0a5d2ead(const type_801aa0777a0c96ef& self);
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._opts != nullptr
 type_985ccee9f848aaa0 contract_e13ba307ba14a5e26b31(const type_03511617d37431ac& self);
 
 //@ target seastar::app_template::get_default_configuration_reader::(lambda at src/core/app-template.cc:109:12)::operator()(boost::program_options::variables_map &) const
@@ -395,5 +419,6 @@ type_985ccee9f848aaa0 contract_e13ba307ba14a5e26b31(const type_03511617d37431ac&
 //@ ensures app_template_options_valid(self)
 //@ throws true
 //@ modifies configuration
+//@ ensures &self._opts_conf_file == &old(self._opts_conf_file)
 void contract_ed34f362c1f27587a58a(const type_fdfd14895c86d1bb& self, type_6c29cf7df205d8b3 configuration);
 }

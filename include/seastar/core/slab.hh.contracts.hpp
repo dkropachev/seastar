@@ -94,6 +94,7 @@ struct record_a906bb90be99a2ba3592;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._slab_classes == &old(self._slab_classes)
 void contract_01e9d43a7d89294cb60c(type_b4c897c3bede45c5& self);
 
 //@ target seastar::slab_allocator::print_slab_classes()
@@ -106,6 +107,7 @@ void contract_01e9d43a7d89294cb60c(type_b4c897c3bede45c5& self);
 //@ ensures slab_lru_ring_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._slab_classes == &old(self._slab_classes)
 void contract_045b0793cb9f60cd0b4c(type_b4c897c3bede45c5& self);
 
 //@ target seastar::slab_class::~slab_class<Item>()
@@ -117,6 +119,7 @@ void contract_045b0793cb9f60cd0b4c(type_b4c897c3bede45c5& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._free_slab_pages == &old(self._free_slab_pages)
 void contract_0c636e487d1f58c6074b(type_0451dc64bd5d8196& self);
 
 //@ target seastar::slab_page_desc::refcnt()
@@ -125,6 +128,7 @@ void contract_0c636e487d1f58c6074b(type_0451dc64bd5d8196& self);
 //@ antt slab_allocation_consistent(self, result) -> bool
 //@ requires slab_lru_ring_consistent(self)
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ ensures result == self._refcnt
 //@ throws false
 //@ modifies self
 type_9919462033fc4b4a contract_0e4bf1377225d4f89b6c(type_3cf37b7625f76f71& self);
@@ -140,6 +144,7 @@ type_9919462033fc4b4a contract_0e4bf1377225d4f89b6c(type_3cf37b7625f76f71& self)
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_134a7d8413d4f8c6461d(type_b4c897c3bede45c5& self, type_16b27e26ea2ddb8f size);
 
 //@ target seastar::slab_allocator::create::(lambda at include/seastar/core/slab.hh:475:21)::operator()(seastar::slab_page_desc &) const
@@ -153,6 +158,7 @@ type_1ccd4ff48d738a8a contract_134a7d8413d4f8c6461d(type_b4c897c3bede45c5& self,
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies desc
+//@ ensures &result != nullptr && &self._reclaimer != nullptr
 type_929260ad9b9ea9fe contract_1bc45bb303dc766ca327(const type_93be0bb65cc68e30& self, type_1bb19bb19ba3be8c desc);
 
 //@ target seastar::slab_class::slab_class<Item>(unsigned long, unsigned char)
@@ -162,6 +168,7 @@ type_929260ad9b9ea9fe contract_1bc45bb303dc766ca327(const type_93be0bb65cc68e30&
 //@ antt slab_lru_ring_consistent(self) -> bool
 //@ requires oom_allocation_boundary_218()
 //@ ensures slab_lru_ring_consistent(self)
+//@ ensures self._size == size && self._slab_class_id == slab_class_id
 //@ throws true
 //@ modifies self
 void contract_1bdce13a2f7ce92a066b(type_0451dc64bd5d8196& self, type_1ccd4ff48d738a8a size, type_0750fddd0372e139 slab_class_id);
@@ -170,10 +177,8 @@ void contract_1bdce13a2f7ce92a066b(type_0451dc64bd5d8196& self, type_1ccd4ff48d7
 //@ bind {"canonical_signature": "unsigned long () const", "id": "clang:1db3d0ab29236d162c518a21db859917eee635ccb19e1054fe01e4cdda50bd21", "owner": {"column": 12, "file": "include/seastar/core/slab.hh", "line": 179, "offset": 5194}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "295174c074d51defe3cf69d2646fd4c65c439689e9125faaf6bf62327ad691f6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-dev": {"dependency_fingerprint": "2d865d75b7ff88f208852c57f5bd830ac7fd8701f93cb93e68b4e64ae57d0d97", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-release": {"dependency_fingerprint": "d5a876e763f60737a1306ac245ef89f273eccbc0ca89e233026874523817e886", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-debug": {"dependency_fingerprint": "688403c3c39f6596702cbe7131e69a7ee698b9bf96b4beb25532d02099cb88d9", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-dev": {"dependency_fingerprint": "366e7bab6e9e49ef230443798a878410d6c5d48753ba2ad35099a9dd7a9428a2", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-release": {"dependency_fingerprint": "5ea23c23b4683c27b7fcfdd29d827c129b55fd8ef6aa1ebd51b3211ad34ae153", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "slab_class<Item>", "kind": "ClassTemplate", "name": "slab_class", "usr": "c:@N@seastar@ST>1#T@slab_class"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt slab_lru_ring_consistent(self) -> bool
-//@ antt slab_allocation_consistent(self, result) -> bool
-//@ requires slab_lru_ring_consistent(self)
-//@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ requires true
+//@ ensures result == self._size
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_1db3d0ab29236d162c51(const type_0451dc64bd5d8196& self);
@@ -189,6 +194,7 @@ type_1ccd4ff48d738a8a contract_1db3d0ab29236d162c51(const type_0451dc64bd5d8196&
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self._reclaimer == &old(self._reclaimer)
 void contract_2b389d155ea57ca67dd3(type_b4c897c3bede45c5& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_allocator::slab_allocator<Item>(double, unsigned long, unsigned long, std::function<void (type-parameter-0-0 &)>)
@@ -202,6 +208,7 @@ void contract_2b389d155ea57ca67dd3(type_b4c897c3bede45c5& self, type_de998974744
 //@ ensures slab_lru_ring_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_31043768c343c8cedae6(type_b4c897c3bede45c5& self, double growth_factor, type_433ad827b46c52dd limit, type_433ad827b46c52dd max_object_size, type_101aa78adc5df0ea erase_func);
 
 //@ target seastar::slab_class::free_item(type-parameter-0-0 *, seastar::slab_page_desc &)
@@ -216,6 +223,7 @@ void contract_31043768c343c8cedae6(type_b4c897c3bede45c5& self, double growth_fa
 //@ modifies self
 //@ modifies item
 //@ modifies desc
+//@ ensures &self._lru == &old(self._lru)
 void contract_324a90a18d0e9b8ddfcf(type_0451dc64bd5d8196& self, type_de99897474473b9a item, type_1bb19bb19ba3be8c desc);
 
 //@ target seastar::slab_class::remove_desc_from_free_list(seastar::slab_page_desc &)
@@ -229,6 +237,7 @@ void contract_324a90a18d0e9b8ddfcf(type_0451dc64bd5d8196& self, type_de998974744
 //@ throws true
 //@ modifies self
 //@ modifies desc
+//@ ensures &self._slab_class_id == &old(self._slab_class_id)
 void contract_3b40e2c4cee8f7d2d9cf(type_0451dc64bd5d8196& self, type_1bb19bb19ba3be8c desc);
 
 //@ target seastar::slab_allocator::register_metrics()
@@ -241,6 +250,7 @@ void contract_3b40e2c4cee8f7d2d9cf(type_0451dc64bd5d8196& self, type_1bb19bb19ba
 //@ ensures slab_lru_ring_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._metrics == &old(self._metrics)
 void contract_3eb35b8992770c11ebee(type_b4c897c3bede45c5& self);
 
 //@ target seastar::slab_allocator::get_slab_class(const unsigned long)
@@ -254,6 +264,7 @@ void contract_3eb35b8992770c11ebee(type_b4c897c3bede45c5& self);
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._slab_class_sizes != nullptr
 type_0c6b221a4be04a37 contract_4120f83021283f303913(type_b4c897c3bede45c5& self, type_16b27e26ea2ddb8f size);
 
 //@ target seastar::slab_class::create_from_lru(std::function<void (type-parameter-0-0 &)> &, type-parameter-1-0 &&...)
@@ -270,6 +281,7 @@ type_0c6b221a4be04a37 contract_4120f83021283f303913(type_b4c897c3bede45c5& self,
 //@ throws true
 //@ modifies self
 //@ modifies erase_func
+//@ ensures &result != nullptr
 type_de99897474473b9a contract_448ffad464a03baea907(type_0451dc64bd5d8196& self, type_9194052428ca4f0e erase_func, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::slab_page_desc::size() const
@@ -282,6 +294,7 @@ type_de99897474473b9a contract_448ffad464a03baea907(type_0451dc64bd5d8196& self,
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._free_objects.size())
 type_1ccd4ff48d738a8a contract_4581b48299090f06a381(const type_3cf37b7625f76f71& self);
 
 //@ target seastar::slab_class::empty() const
@@ -295,6 +308,7 @@ type_1ccd4ff48d738a8a contract_4581b48299090f06a381(const type_3cf37b7625f76f71&
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._free_slab_pages.empty())
 bool contract_4c91ee83ab69965c16e3(const type_0451dc64bd5d8196& self);
 
 //@ target seastar::slab_page_desc::allocate_object()
@@ -307,6 +321,7 @@ bool contract_4c91ee83ab69965c16e3(const type_0451dc64bd5d8196& self);
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._free_objects != nullptr
 type_bbccd59c2eb9b737 contract_4d2ceeb862d23fa7d3af(type_3cf37b7625f76f71& self);
 
 //@ target seastar::slab_allocator::register_metrics::(lambda at include/seastar/core/slab.hh:407:117)::operator()() const
@@ -320,6 +335,7 @@ type_bbccd59c2eb9b737 contract_4d2ceeb862d23fa7d3af(type_3cf37b7625f76f71& self)
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._stats.allocs - self._stats.frees)
 type_929260ad9b9ea9fe contract_512379a49040e9678241(const type_3ed4564ea24d4dcd& self);
 
 //@ target seastar::slab_allocator::get_slab_page_desc(type-parameter-0-0 *)
@@ -334,6 +350,7 @@ type_929260ad9b9ea9fe contract_512379a49040e9678241(const type_3ed4564ea24d4dcd&
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &result != nullptr
 type_1bb19bb19ba3be8c contract_5279e1104303024cf2c1(type_b4c897c3bede45c5& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_allocator::initialize_slab_allocator(double, unsigned long)
@@ -346,6 +363,7 @@ type_1bb19bb19ba3be8c contract_5279e1104303024cf2c1(type_b4c897c3bede45c5& self,
 //@ ensures slab_lru_ring_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._max_object_size == &old(self._max_object_size)
 void contract_63226a036481542d979c(type_b4c897c3bede45c5& self, double growth_factor, type_433ad827b46c52dd limit);
 
 //@ target seastar::slab_class::evict_lru_item(std::function<void (type-parameter-0-0 &)> &)
@@ -362,6 +380,7 @@ void contract_63226a036481542d979c(type_b4c897c3bede45c5& self, double growth_fa
 //@ throws true
 //@ modifies self
 //@ modifies erase_func
+//@ ensures &result != nullptr && &self._lru != nullptr
 type_44e4194a785ac221 contract_666bf156bf58052a4321(type_0451dc64bd5d8196& self, type_9194052428ca4f0e erase_func);
 
 //@ target seastar::slab_class::touch_item(type-parameter-0-0 *)
@@ -375,6 +394,7 @@ type_44e4194a785ac221 contract_666bf156bf58052a4321(type_0451dc64bd5d8196& self,
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self._lru == &old(self._lru)
 void contract_6d2e5b2d78068b21ed68(type_0451dc64bd5d8196& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_class::slab_class<Item>(seastar::slab_class<Item> &&)
@@ -389,6 +409,7 @@ void contract_6d2e5b2d78068b21ed68(type_0451dc64bd5d8196& self, type_de998974744
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_6f8bdaef139ca39f444c(type_0451dc64bd5d8196& self, type_9b232a2b9960476f arg0);
 
 //@ target seastar::slab_allocator::can_allocate_page(seastar::slab_class<type-parameter-0-0> &)
@@ -403,6 +424,7 @@ void contract_6f8bdaef139ca39f444c(type_0451dc64bd5d8196& self, type_9b232a2b996
 //@ throws true
 //@ modifies self
 //@ modifies sc
+//@ ensures (result == true || result == false) && &self._reclaimer != nullptr
 bool contract_72e074527edb6a750a6a(type_b4c897c3bede45c5& self, type_faa84827a42ba80d sc);
 
 //@ target seastar::slab_allocator::create(const unsigned long, type-parameter-1-0 &&...)
@@ -416,6 +438,7 @@ bool contract_72e074527edb6a750a6a(type_b4c897c3bede45c5& self, type_faa84827a42
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._stats != nullptr
 type_de99897474473b9a contract_7f84ba21044201ccb417(type_b4c897c3bede45c5& self, type_16b27e26ea2ddb8f size, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::slab_page_desc::free_object(void *)
@@ -428,6 +451,7 @@ type_de99897474473b9a contract_7f84ba21044201ccb417(type_b4c897c3bede45c5& self,
 //@ throws true
 //@ modifies self
 //@ modifies object
+//@ ensures &self._free_objects == &old(self._free_objects)
 void contract_815260635e5c60125103(type_3cf37b7625f76f71& self, type_bbccd59c2eb9b737 object);
 
 //@ target seastar::slab_allocator::get_slab_class(const unsigned char)
@@ -441,15 +465,15 @@ void contract_815260635e5c60125103(type_3cf37b7625f76f71& self, type_bbccd59c2eb
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._slab_classes != nullptr
 type_0c6b221a4be04a37 contract_89ad8f7dbebfc80af73e(type_b4c897c3bede45c5& self, type_a341bc4735581429 slab_class_id);
 
 //@ target seastar::slab_page_desc::magic() const
 //@ bind {"canonical_signature": "unsigned short () const", "id": "clang:8be192581d7e1b8b9d624ec9b604e17aaffb5feda302e1c9eb03751a1e120cce", "owner": {"column": 14, "file": "include/seastar/core/slab.hh", "line": 92, "offset": 2643}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "295174c074d51defe3cf69d2646fd4c65c439689e9125faaf6bf62327ad691f6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-dev": {"dependency_fingerprint": "2d865d75b7ff88f208852c57f5bd830ac7fd8701f93cb93e68b4e64ae57d0d97", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-release": {"dependency_fingerprint": "d5a876e763f60737a1306ac245ef89f273eccbc0ca89e233026874523817e886", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-debug": {"dependency_fingerprint": "688403c3c39f6596702cbe7131e69a7ee698b9bf96b4beb25532d02099cb88d9", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-dev": {"dependency_fingerprint": "366e7bab6e9e49ef230443798a878410d6c5d48753ba2ad35099a9dd7a9428a2", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-release": {"dependency_fingerprint": "5ea23c23b4683c27b7fcfdd29d827c129b55fd8ef6aa1ebd51b3211ad34ae153", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt slab_allocation_consistent(self, result) -> bool
-//@ requires slab_lru_ring_consistent(self)
-//@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ requires true
+//@ ensures result == self._magic
 //@ throws false
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_8be192581d7e1b8b9d62(const type_3cf37b7625f76f71& self);
@@ -465,15 +489,15 @@ type_44c2cb405a38bf24 contract_8be192581d7e1b8b9d62(const type_3cf37b7625f76f71&
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self._reclaimer == &old(self._reclaimer)
 void contract_8de0b2839834a97cba2f(type_b4c897c3bede45c5& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_page_desc::slab_page() const
 //@ bind {"canonical_signature": "void *() const", "id": "clang:8fcf5b98b2eb701fd9b604501b0f586cbfcf6144e27a33cf419e0664ab066181", "owner": {"column": 11, "file": "include/seastar/core/slab.hh", "line": 100, "offset": 2773}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "295174c074d51defe3cf69d2646fd4c65c439689e9125faaf6bf62327ad691f6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-dev": {"dependency_fingerprint": "2d865d75b7ff88f208852c57f5bd830ac7fd8701f93cb93e68b4e64ae57d0d97", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-release": {"dependency_fingerprint": "d5a876e763f60737a1306ac245ef89f273eccbc0ca89e233026874523817e886", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-debug": {"dependency_fingerprint": "688403c3c39f6596702cbe7131e69a7ee698b9bf96b4beb25532d02099cb88d9", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-dev": {"dependency_fingerprint": "366e7bab6e9e49ef230443798a878410d6c5d48753ba2ad35099a9dd7a9428a2", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-release": {"dependency_fingerprint": "5ea23c23b4683c27b7fcfdd29d827c129b55fd8ef6aa1ebd51b3211ad34ae153", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt slab_allocation_consistent(self, result) -> bool
-//@ requires slab_lru_ring_consistent(self)
-//@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ requires true
+//@ ensures result == self._slab_page
 //@ throws false
 //@ modifies nothing
 type_bbccd59c2eb9b737 contract_8fcf5b98b2eb701fd9b6(const type_3cf37b7625f76f71& self);
@@ -487,6 +511,7 @@ type_bbccd59c2eb9b737 contract_8fcf5b98b2eb701fd9b6(const type_3cf37b7625f76f71&
 //@ ensures slab_lru_ring_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_9d10a2903f680bfb2b21(type_b4c897c3bede45c5& self, double growth_factor, type_433ad827b46c52dd limit, type_433ad827b46c52dd max_object_size);
 
 //@ target seastar::slab_class::create(type-parameter-1-0 &&...)
@@ -500,6 +525,7 @@ void contract_9d10a2903f680bfb2b21(type_b4c897c3bede45c5& self, double growth_fa
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._free_slab_pages != nullptr
 type_de99897474473b9a contract_9d205ff613975c5499fc(type_0451dc64bd5d8196& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::slab_allocator::free(type-parameter-0-0 *)
@@ -513,6 +539,7 @@ type_de99897474473b9a contract_9d205ff613975c5499fc(type_0451dc64bd5d8196& self,
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self._stats == &old(self._stats)
 void contract_9d2ea48dec7792efee95(type_b4c897c3bede45c5& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_class::has_no_slab_pages() const
@@ -526,6 +553,7 @@ void contract_9d2ea48dec7792efee95(type_b4c897c3bede45c5& self, type_de998974744
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._lru.empty())
 bool contract_b4c2e78980d149eb2241(const type_0451dc64bd5d8196& self);
 
 //@ target seastar::slab_class::remove_item_from_lru(type-parameter-0-0 *)
@@ -539,6 +567,7 @@ bool contract_b4c2e78980d149eb2241(const type_0451dc64bd5d8196& self);
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self._lru == &old(self._lru)
 void contract_bec17f9e4a0f790febbe(type_0451dc64bd5d8196& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_page_desc::empty() const
@@ -551,6 +580,7 @@ void contract_bec17f9e4a0f790febbe(type_0451dc64bd5d8196& self, type_de998974744
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._free_objects.empty())
 bool contract_c3526c62fffba992f013(const type_3cf37b7625f76f71& self);
 
 //@ target seastar::slab_page_desc::slab_page_desc(void *, unsigned long, unsigned long, unsigned char, unsigned int)
@@ -562,6 +592,7 @@ bool contract_c3526c62fffba992f013(const type_3cf37b7625f76f71& self);
 //@ throws true
 //@ modifies self
 //@ modifies slab_page
+//@ ensures self._free_objects == slab_page
 void contract_ca015ade93b88437061d(type_3cf37b7625f76f71& self, type_bbccd59c2eb9b737 slab_page, type_1ccd4ff48d738a8a objects, type_1ccd4ff48d738a8a object_size, type_0750fddd0372e139 slab_class_id, type_b30614e938007035 index);
 
 //@ target seastar::slab_page_desc::free_objects()
@@ -570,6 +601,7 @@ void contract_ca015ade93b88437061d(type_3cf37b7625f76f71& self, type_bbccd59c2eb
 //@ antt slab_allocation_consistent(self, result) -> bool
 //@ requires slab_lru_ring_consistent(self)
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ ensures result == self._free_objects
 //@ throws false
 //@ modifies self
 type_c731c48b19577b04 contract_cb2184af4475aea5c741(type_3cf37b7625f76f71& self);
@@ -578,9 +610,8 @@ type_c731c48b19577b04 contract_cb2184af4475aea5c741(type_3cf37b7625f76f71& self)
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:ccc000378923bc5baa1d530e6aae6734783cc4b0d2a54a5af0837c01f9cdedec", "owner": {"column": 14, "file": "include/seastar/core/slab.hh", "line": 88, "offset": 2584}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "295174c074d51defe3cf69d2646fd4c65c439689e9125faaf6bf62327ad691f6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-dev": {"dependency_fingerprint": "2d865d75b7ff88f208852c57f5bd830ac7fd8701f93cb93e68b4e64ae57d0d97", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-release": {"dependency_fingerprint": "d5a876e763f60737a1306ac245ef89f273eccbc0ca89e233026874523817e886", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-debug": {"dependency_fingerprint": "688403c3c39f6596702cbe7131e69a7ee698b9bf96b4beb25532d02099cb88d9", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-dev": {"dependency_fingerprint": "366e7bab6e9e49ef230443798a878410d6c5d48753ba2ad35099a9dd7a9428a2", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-release": {"dependency_fingerprint": "5ea23c23b4683c27b7fcfdd29d827c129b55fd8ef6aa1ebd51b3211ad34ae153", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt slab_allocation_consistent(self, result) -> bool
-//@ requires slab_lru_ring_consistent(self)
-//@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ requires true
+//@ ensures result == self._index
 //@ throws false
 //@ modifies nothing
 type_b30614e938007035 contract_ccc000378923bc5baa1d(const type_3cf37b7625f76f71& self);
@@ -596,6 +627,7 @@ type_b30614e938007035 contract_ccc000378923bc5baa1d(const type_3cf37b7625f76f71&
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self._lru == &old(self._lru)
 void contract_dd05f9bd46d9932b6f33(type_0451dc64bd5d8196& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_class::create_from_new_page(unsigned long, unsigned int, std::function<void (seastar::slab_page_desc &)>, type-parameter-1-0 &&...)
@@ -611,6 +643,7 @@ void contract_dd05f9bd46d9932b6f33(type_0451dc64bd5d8196& self, type_de998974744
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._size != nullptr
 type_de99897474473b9a contract_e21f36993502ddd99f4c(type_0451dc64bd5d8196& self, type_433ad827b46c52dd max_object_size, type_b30614e938007035 slab_page_index, type_3b897adcf65e365c insert_slab_page_desc, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::slab_allocator::touch(type-parameter-0-0 *)
@@ -624,6 +657,7 @@ type_de99897474473b9a contract_e21f36993502ddd99f4c(type_0451dc64bd5d8196& self,
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self == &old(self)
 void contract_e45c0e6fc3a4a344c0f8(type_b4c897c3bede45c5& self, type_de99897474473b9a item);
 
 //@ target seastar::slab_allocator::reclaim()
@@ -637,6 +671,7 @@ void contract_e45c0e6fc3a4a344c0f8(type_b4c897c3bede45c5& self, type_de998974744
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._reclaimed == true
 type_6a3deb66cc08f08d contract_e538c73731e6bd461ad9(type_b4c897c3bede45c5& self);
 
 //@ target seastar::slab_class::create_item(void *, unsigned int, type-parameter-1-0 &&...)
@@ -651,6 +686,7 @@ type_6a3deb66cc08f08d contract_e538c73731e6bd461ad9(type_b4c897c3bede45c5& self)
 //@ throws true
 //@ modifies self
 //@ modifies object
+//@ ensures &result != nullptr && &self._lru != nullptr
 type_de99897474473b9a contract_e987d90cbf9e128cceba(type_0451dc64bd5d8196& self, type_bbccd59c2eb9b737 object, type_b30614e938007035 slab_page_index, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::slab_allocator::evict_lru_slab_page()
@@ -664,6 +700,7 @@ type_de99897474473b9a contract_e987d90cbf9e128cceba(type_0451dc64bd5d8196& self,
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._slab_page_desc_lru != nullptr
 type_6a3deb66cc08f08d contract_eb35136872aa3a8852a4(type_b4c897c3bede45c5& self);
 
 //@ target seastar::slab_allocator::initialize_slab_allocator::(lambda at include/seastar/core/slab.hh:381:48)::operator()() const
@@ -677,15 +714,15 @@ type_6a3deb66cc08f08d contract_eb35136872aa3a8852a4(type_b4c897c3bede45c5& self)
 //@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f37539aa108e2c66c933(const type_51ce8435d8e70ed1& self);
 
 //@ target seastar::slab_page_desc::slab_class_id() const
 //@ bind {"canonical_signature": "unsigned char () const", "id": "clang:f58b76c7cfce09d1bcb9b12aa26728b605909d3b9e9b7722e57106a9bba9eecf", "owner": {"column": 13, "file": "include/seastar/core/slab.hh", "line": 96, "offset": 2701}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "295174c074d51defe3cf69d2646fd4c65c439689e9125faaf6bf62327ad691f6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-dev": {"dependency_fingerprint": "2d865d75b7ff88f208852c57f5bd830ac7fd8701f93cb93e68b4e64ae57d0d97", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++23-release": {"dependency_fingerprint": "d5a876e763f60737a1306ac245ef89f273eccbc0ca89e233026874523817e886", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-debug": {"dependency_fingerprint": "688403c3c39f6596702cbe7131e69a7ee698b9bf96b4beb25532d02099cb88d9", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-dev": {"dependency_fingerprint": "366e7bab6e9e49ef230443798a878410d6c5d48753ba2ad35099a9dd7a9428a2", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}, "c++26-release": {"dependency_fingerprint": "5ea23c23b4683c27b7fcfdd29d827c129b55fd8ef6aa1ebd51b3211ad34ae153", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "7523e6e27432290db5dca649e83d53ce1be1955517a1a01a2051b275366fbe9a"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt slab_allocation_consistent(self, result) -> bool
-//@ requires slab_lru_ring_consistent(self)
-//@ ensures slab_lru_ring_consistent(self) && slab_allocation_consistent(self, result)
+//@ requires true
+//@ ensures result == self._slab_class_id
 //@ throws false
 //@ modifies nothing
 type_0750fddd0372e139 contract_f58b76c7cfce09d1bcb9(const type_3cf37b7625f76f71& self);

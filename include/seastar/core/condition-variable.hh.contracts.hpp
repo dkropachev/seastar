@@ -90,6 +90,7 @@ struct record_4f0189ff9893c298dc0b;
 //@ ensures delegates_to_cv_wait(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0761ae237e06ad520233(const type_546f44e824624419& self);
 
 //@ target seastar::condition_variable::predicate_awaiter::predicate_awaiter<Func, Base>(type-parameter-0-0, type-parameter-1-0 &&...)
@@ -101,6 +102,7 @@ type_929260ad9b9ea9fe contract_0761ae237e06ad520233(const type_546f44e824624419&
 //@ ensures predicate_awaiter_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_0cc6ca785cc34faa2205(type_331df51882f04a7f& self, type_ebf8a72359821bd9 func, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::condition_variable::waiter::signal() noexcept
@@ -114,6 +116,7 @@ void contract_0cc6ca785cc34faa2205(type_331df51882f04a7f& self, type_ebf8a723598
 //@ ensures waiter_notified(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1318ebf93e69124fde5b(type_fc917da2c7c122b3& self) noexcept;
 
 //@ target seastar::condition_variable::waiter::waiter()
@@ -124,6 +127,7 @@ void contract_1318ebf93e69124fde5b(type_fc917da2c7c122b3& self) noexcept;
 //@ ensures waiter_unlinked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_1834f23f66f40269e4ff(type_fc917da2c7c122b3& self);
 
 //@ target seastar::condition_variable::wait(std::chrono::time_point<type-parameter-0-0, type-parameter-0-1>, type-parameter-0-2 &&) noexcept
@@ -138,6 +142,7 @@ void contract_1834f23f66f40269e4ff(type_fc917da2c7c122b3& self);
 //@ throws false
 //@ modifies self._waiters
 //@ modifies self._signalled
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1bb10351306f411444ae(type_d9c648deaca26dff& self, type_cd13dd5bf1c5066d timeout, type_e84ee6254b99bbf1 pred) noexcept;
 
 //@ target seastar::condition_variable::timeout_awaiter::timeout_awaiter<Clock, Duration>(seastar::condition_variable *, std::chrono::time_point<type-parameter-0-0, type-parameter-0-1>)
@@ -149,6 +154,7 @@ type_985ccee9f848aaa0 contract_1bb10351306f411444ae(type_d9c648deaca26dff& self,
 //@ ensures timeout_awaiter_initialized(self, cv, timeout)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_2039e9abfbcb4f122736(type_430c641af105b892& self, type_b8222b8eb05f9522 cv, type_e073c602c13dfb19 timeout);
 
 //@ target seastar::condition_variable::when(type-parameter-0-0 &&) noexcept
@@ -162,6 +168,7 @@ void contract_2039e9abfbcb4f122736(type_430c641af105b892& self, type_b8222b8eb05
 //@ ensures predicate_awaiter_bound_to_cv(result, self, pred)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_206a54de6ac46a0a3465(type_d9c648deaca26dff& self, type_e84ee6254b99bbf1 pred) noexcept;
 
 //@ target seastar::condition_variable::wait::(lambda at include/seastar/core/condition-variable.hh:284:51)::operator()() const
@@ -172,6 +179,7 @@ type_929260ad9b9ea9fe contract_206a54de6ac46a0a3465(type_d9c648deaca26dff& self,
 //@ ensures delegates_to_cv_wait_timeout(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_23d3a6ce01c8b6ad5036(const type_4071390565781b39& self);
 
 //@ target seastar::condition_variable::wait(std::chrono::duration<type-parameter-0-0, type-parameter-0-1>) noexcept
@@ -243,6 +251,7 @@ type_985ccee9f848aaa0 contract_304e6038caef97059c2f(type_d9c648deaca26dff& self,
 //@ ensures promise_failed_with(self, ep)
 //@ throws false
 //@ modifies self._p
+//@ ensures &self._p == &old(self._p)
 void contract_33771cff670f2a541586(type_497d85b2141548b4& self, type_57beb24ed10e6c79 ep) noexcept;
 
 //@ target seastar::condition_variable::waiter::waiter(const seastar::condition_variable::waiter &)
@@ -263,6 +272,7 @@ void contract_381a65928bab963b1a97(type_fc917da2c7c122b3& self, type_55e6d869ee7
 //@ ensures promise_fulfilled(self)
 //@ throws false
 //@ modifies self._p
+//@ ensures &self._p == &old(self._p)
 void contract_4163bf08d4c945d890ae(type_497d85b2141548b4& self) noexcept;
 
 //@ target seastar::condition_variable::waiter::~waiter()
@@ -273,6 +283,7 @@ void contract_4163bf08d4c945d890ae(type_497d85b2141548b4& self) noexcept;
 //@ ensures waiter_unlinked(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4cca9b59e949f527942e(type_fc917da2c7c122b3& self);
 
 //@ target seastar::condition_variable::waiter::operator=(const seastar::condition_variable::waiter &)
@@ -307,6 +318,7 @@ void contract_7fa2d845e49c74e27af3(type_d9c648deaca26dff& self);
 //@ ensures timer_cancelled_and_failed_with(self, ep)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_808680bcd7593def662f(type_430c641af105b892& self, type_57beb24ed10e6c79 ep) noexcept;
 
 //@ target seastar::condition_variable::awaiter::operator co_await()
@@ -324,6 +336,7 @@ void contract_808680bcd7593def662f(type_430c641af105b892& self, type_57beb24ed10
 //@ modifies self
 //@ modifies self._cv->_waiters
 //@ modifies self._cv->_signalled
+//@ ensures &result != nullptr && &self._cv != nullptr
 type_6fb0fb10d8f0952f contract_91456e694abcb0b2e081(type_497d85b2141548b4& self);
 
 //@ target seastar::condition_variable::waiter::waiter(seastar::condition_variable::waiter &&)
@@ -335,6 +348,7 @@ type_6fb0fb10d8f0952f contract_91456e694abcb0b2e081(type_497d85b2141548b4& self)
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_9825e121586363833d48(type_fc917da2c7c122b3& self, type_ee89527417b8838e arg0);
 
 //@ target seastar::condition_variable::predicate_awaiter::signal() noexcept
@@ -348,6 +362,7 @@ void contract_9825e121586363833d48(type_fc917da2c7c122b3& self, type_ee89527417b
 //@ ensures predicate_checked_signalled_requeued_or_failed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_9fdf9b7b4cc6b6de97a7(type_331df51882f04a7f& self) noexcept;
 
 //@ target seastar::condition_variable::when(std::chrono::duration<type-parameter-0-0, type-parameter-0-1>) noexcept
@@ -359,6 +374,7 @@ void contract_9fdf9b7b4cc6b6de97a7(type_331df51882f04a7f& self) noexcept;
 //@ ensures timeout_awaiter_bound_to_cv(result, self, timeout)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a71f780a7041c9d0abbe(type_d9c648deaca26dff& self, type_ae7a9f48a0116de6 timeout) noexcept;
 
 //@ target seastar::condition_variable::promise_waiter::signal() noexcept
@@ -372,6 +388,7 @@ type_929260ad9b9ea9fe contract_a71f780a7041c9d0abbe(type_d9c648deaca26dff& self,
 //@ ensures promise_fulfilled_and_deleted(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a7e71ed2fab782d7c45d(type_ef62fa0d6fb5e96b& self) noexcept;
 
 //@ target seastar::condition_variable::wait(std::chrono::duration<type-parameter-0-0, type-parameter-0-1>, type-parameter-0-2 &&) noexcept
@@ -386,6 +403,7 @@ void contract_a7e71ed2fab782d7c45d(type_ef62fa0d6fb5e96b& self) noexcept;
 //@ throws false
 //@ modifies self._waiters
 //@ modifies self._signalled
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_b0e1c5870fa48aa50ce0(type_d9c648deaca26dff& self, type_ae7a9f48a0116de6 timeout, type_e84ee6254b99bbf1 pred) noexcept;
 
 //@ target seastar::condition_variable::awaiter::awaiter(seastar::condition_variable *)
@@ -445,6 +463,7 @@ type_985ccee9f848aaa0 contract_cfaf5c1eb7082b426444(type_d9c648deaca26dff& self)
 //@ throws false
 //@ modifies self._waiters
 //@ modifies arg0
+//@ ensures &self == &old(self)
 void contract_d735fc681090dea4354e(type_d9c648deaca26dff& self, type_a830b533d2b8e0be arg0) noexcept;
 
 //@ target seastar::condition_variable::when(std::chrono::duration<type-parameter-0-0, type-parameter-0-1>, type-parameter-0-2 &&) noexcept
@@ -458,6 +477,7 @@ void contract_d735fc681090dea4354e(type_d9c648deaca26dff& self, type_a830b533d2b
 //@ ensures predicate_timeout_awaiter_bound_to_cv(result, self, timeout, pred)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_da23b111e2b6d6856855(type_d9c648deaca26dff& self, type_ae7a9f48a0116de6 timeout, type_e84ee6254b99bbf1 pred) noexcept;
 
 //@ target seastar::condition_variable::predicate_awaiter::operator co_await()
@@ -473,6 +493,7 @@ type_929260ad9b9ea9fe contract_da23b111e2b6d6856855(type_d9c648deaca26dff& self,
 //@ ensures progress_conditional_on_predicate_signal_or_broken_and_fairness(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_dd66f8dd43cbacfa4cc9(type_331df51882f04a7f& self);
 
 //@ target seastar::condition_variable::promise_waiter::set_exception(std::__exception_ptr::exception_ptr) noexcept
@@ -486,6 +507,7 @@ type_929260ad9b9ea9fe contract_dd66f8dd43cbacfa4cc9(type_331df51882f04a7f& self)
 //@ ensures promise_failed_and_deleted(self, ep)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_ded68739f9e529579ae0(type_ef62fa0d6fb5e96b& self, type_57beb24ed10e6c79 ep) noexcept;
 
 //@ target seastar::condition_variable::when(std::chrono::time_point<type-parameter-0-0, type-parameter-0-1>, type-parameter-0-2 &&) noexcept
@@ -499,6 +521,7 @@ void contract_ded68739f9e529579ae0(type_ef62fa0d6fb5e96b& self, type_57beb24ed10
 //@ ensures predicate_timeout_awaiter_bound_to_cv(result, self, timeout, pred)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e2c4c13889a8be45e8c9(type_d9c648deaca26dff& self, type_cd13dd5bf1c5066d timeout, type_e84ee6254b99bbf1 pred) noexcept;
 
 //@ target seastar::condition_variable::wait(type-parameter-0-0 &&) noexcept
@@ -513,6 +536,7 @@ type_929260ad9b9ea9fe contract_e2c4c13889a8be45e8c9(type_d9c648deaca26dff& self,
 //@ throws false
 //@ modifies self._waiters
 //@ modifies self._signalled
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_e3d25f846e810f136752(type_d9c648deaca26dff& self, type_e84ee6254b99bbf1 pred) noexcept;
 
 //@ target seastar::condition_variable::when(std::chrono::time_point<type-parameter-0-0, type-parameter-0-1>) noexcept
@@ -524,6 +548,7 @@ type_985ccee9f848aaa0 contract_e3d25f846e810f136752(type_d9c648deaca26dff& self,
 //@ ensures timeout_awaiter_bound_to_cv(result, self, timeout)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_fb9a9d6c39448f98 contract_e7ec235ec09f44df514a(type_d9c648deaca26dff& self, type_cd13dd5bf1c5066d timeout) noexcept;
 
 //@ target seastar::condition_variable::waiter::set_exception(std::__exception_ptr::exception_ptr) noexcept
@@ -537,6 +562,7 @@ type_fb9a9d6c39448f98 contract_e7ec235ec09f44df514a(type_d9c648deaca26dff& self,
 //@ ensures waiter_failed_with(self, arg0)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e9b8e0bda4d3ba90ba6f(type_fc917da2c7c122b3& self, type_57beb24ed10e6c79 arg0) noexcept;
 
 //@ target seastar::condition_variable::when() noexcept
@@ -548,6 +574,7 @@ void contract_e9b8e0bda4d3ba90ba6f(type_fc917da2c7c122b3& self, type_57beb24ed10
 //@ ensures awaiter_bound_to_cv(result, self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_765e666014356378 contract_f8ace987eadb9d76382f(type_d9c648deaca26dff& self) noexcept;
 
 //@ target seastar::condition_variable::condition_variable() noexcept
@@ -578,6 +605,7 @@ void contract_fc5761de114643a3fe3b(type_d9c648deaca26dff& self) noexcept;
 //@ ensures progress_conditional_on_signal_timeout_or_broken_and_fairness(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._cv != nullptr
 type_929260ad9b9ea9fe contract_fc7c45d2c4c397758b9c(type_430c641af105b892& self);
 
 //@ target seastar::condition_variable::timeout_awaiter::signal() noexcept
@@ -589,5 +617,6 @@ type_929260ad9b9ea9fe contract_fc7c45d2c4c397758b9c(type_430c641af105b892& self)
 //@ ensures timer_cancelled_and_signalled(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_ffe626b459d2ece6355f(type_430c641af105b892& self) noexcept;
 }

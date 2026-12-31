@@ -217,6 +217,7 @@ struct record_561ed4654e24ce55bc14;
 //@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._next
 //@ throws true
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_0350dca26bfc894da236(type_c5592f51cb845951& self);
@@ -230,6 +231,7 @@ type_44c2cb405a38bf24 contract_0350dca26bfc894da236(type_c5592f51cb845951& self)
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies x
+//@ ensures result >= 0
 type_acd88a2345108354 contract_079775e4825c20b6fc6c(const type_3ff4d1be624f0671& self, type_95b6dac1fe486b61 x);
 
 //@ target seastar::virtio::qp::rxq::set_notifier(std::unique_ptr<seastar::virtio::notifier>)
@@ -241,6 +243,7 @@ type_acd88a2345108354 contract_079775e4825c20b6fc6c(const type_3ff4d1be624f0671&
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._ring == &old(self._ring)
 void contract_0adbfb4cfe604c6270c0(type_06f3c89b82072fea& self, type_4721ebd9bb0c428e notifier);
 
 //@ target seastar::virtio::vring::notifications_disabled()
@@ -252,6 +255,7 @@ void contract_0adbfb4cfe604c6270c0(type_06f3c89b82072fea& self, type_4721ebd9bb0
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures (result == true || result == false) && &self._used != nullptr
 bool contract_111456191a42e007802c(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::vring::available()
@@ -263,6 +267,7 @@ bool contract_111456191a42e007802c(type_db2dca7d62edf867& self);
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_1673b5f51f36bb80b3ea(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::config_ring_size(const seastar::net::virtio_options &)
@@ -274,6 +279,7 @@ type_1ccd4ff48d738a8a contract_1673b5f51f36bb80b3ea(type_db2dca7d62edf867& self)
 //@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_17b2b6e40973352fad89(type_dc8368f60e8df9f5 opts);
 
 //@ target seastar::virtio::vring::set_notifier(std::unique_ptr<seastar::virtio::notifier>)
@@ -285,6 +291,7 @@ type_1ccd4ff48d738a8a contract_17b2b6e40973352fad89(type_dc8368f60e8df9f5 opts);
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._notifier == notifier
 void contract_187b055e4ecf818e09e0(type_db2dca7d62edf867& self, type_4721ebd9bb0c428e notifier);
 
 //@ target seastar::virtio::notifier::wake_wait()
@@ -296,6 +303,7 @@ void contract_187b055e4ecf818e09e0(type_db2dca7d62edf867& self, type_4721ebd9bb0
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1924ba857b9363d0c010(type_0e7ae21b5579e127& self);
 
 //@ target seastar::virtio::vring::kick()
@@ -307,6 +315,7 @@ void contract_1924ba857b9363d0c010(type_0e7ae21b5579e127& self);
 //@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._config == &old(self._config)
 void contract_19df4cfaa937636cf1db(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::vring::available_descriptors()
@@ -318,6 +327,7 @@ void contract_19df4cfaa937636cf1db(type_db2dca7d62edf867& self);
 //@ requires virtio_dma_ring_219(self)
 //@ requires network_queue_fairness_216(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._available_descriptors
 //@ throws true
 //@ modifies nothing
 type_e764e252abfa72b0 contract_1b71fb8eb05bc8527c56(type_db2dca7d62edf867& self);
@@ -329,6 +339,7 @@ type_e764e252abfa72b0 contract_1b71fb8eb05bc8527c56(type_db2dca7d62edf867& self)
 //@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_queue_io_consistent(self, result)
+//@ ensures result == self._features
 //@ throws true
 //@ modifies nothing
 type_433ad827b46c52dd contract_1c9c3672d1a574e107bb(type_71477868deb55ce1& self);
@@ -342,6 +353,7 @@ type_433ad827b46c52dd contract_1c9c3672d1a574e107bb(type_71477868deb55ce1& self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1ff2151e8d7cfee50b1f(const type_f8a707b5feb9d882& self);
 
 //@ target seastar::virtio::qp::send(seastar::circular_buffer<seastar::net::packet> &)
@@ -354,6 +366,7 @@ type_929260ad9b9ea9fe contract_1ff2151e8d7cfee50b1f(const type_f8a707b5feb9d882&
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures result >= 0
 type_b30614e938007035 contract_2a66dc380aa2e5a54ac3(type_240f4fec13ba3ce6& self, type_201aed4c292ff90e p);
 
 //@ target seastar::virtio::qp::txq::complete::operator()(seastar::virtio::qp::txq::packet_as_buffer_chain &&, unsigned long)
@@ -366,6 +379,7 @@ type_b30614e938007035 contract_2a66dc380aa2e5a54ac3(type_240f4fec13ba3ce6& self,
 //@ throws true
 //@ modifies self
 //@ modifies bc
+//@ ensures &self == &old(self)
 void contract_2bc609e04baa7aed4ee6(type_299a61c214c60283& self, type_ff536df4e9d71986 bc, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::virtio::notifier_vhost::notifier_vhost(seastar::writeable_eventfd &&)
@@ -378,6 +392,7 @@ void contract_2bc609e04baa7aed4ee6(type_299a61c214c60283& self, type_ff536df4e9d
 //@ throws true
 //@ modifies self
 //@ modifies kick
+//@ ensures self == old(kick)
 void contract_3294eb77a86aede3eed4(type_b16c295dff2ae319& self, type_473a63b3118a6ae4 kick);
 
 //@ target seastar::virtio::vring::desc::get_len()
@@ -387,6 +402,7 @@ void contract_3294eb77a86aede3eed4(type_b16c295dff2ae319& self, type_473a63b3118
 //@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._len
 //@ throws true
 //@ modifies nothing
 type_b30614e938007035 contract_32b352ac3b05fe747098(type_c5592f51cb845951& self);
@@ -401,6 +417,7 @@ type_b30614e938007035 contract_32b352ac3b05fe747098(type_c5592f51cb845951& self)
 //@ throws true
 //@ modifies self
 //@ modifies dev
+//@ ensures self._vhost_fd == dev
 void contract_3a64e7b5ecc4980f1b31(type_27de87cfad550e7d& self, type_ec11e1a91149439c dev, type_5a97e0d28bfa6b19 opts);
 
 //@ target seastar::virtio::vring::run()
@@ -412,6 +429,7 @@ void contract_3a64e7b5ecc4980f1b31(type_27de87cfad550e7d& self, type_ec11e1a9114
 //@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3b29ad26cbfd95d28fd9(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::device::hw_features()
@@ -421,6 +439,7 @@ void contract_3b29ad26cbfd95d28fd9(type_db2dca7d62edf867& self);
 //@ antt virtio_queue_io_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_queue_io_consistent(self, result)
+//@ ensures result == self._hw_features
 //@ throws true
 //@ modifies self
 type_e1ba9b7d080403a6 contract_3bb20f0fd7fc498d56cd(type_71477868deb55ce1& self);
@@ -434,6 +453,7 @@ type_e1ba9b7d080403a6 contract_3bb20f0fd7fc498d56cd(type_71477868deb55ce1& self)
 //@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3c0caa2f54b7f5f3f178(type_0fc4fb5eadce46fd& self, type_433ad827b46c52dd c);
 
 //@ target seastar::virtio::qp::rxq::run()
@@ -445,6 +465,7 @@ void contract_3c0caa2f54b7f5f3f178(type_0fc4fb5eadce46fd& self, type_433ad827b46
 //@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3e6ed2640c5363e1c912(type_06f3c89b82072fea& self);
 
 //@ target seastar::virtio::qp::txq::packet_as_buffer_chain::begin()
@@ -456,6 +477,7 @@ void contract_3e6ed2640c5363e1c912(type_06f3c89b82072fea& self);
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_07e93bd45f5852ef contract_3f332ff4ddef7240deae(type_1339762004ec4968& self);
 
 //@ target seastar::virtio::virt_to_phys(void *)
@@ -467,6 +489,7 @@ type_07e93bd45f5852ef contract_3f332ff4ddef7240deae(type_1339762004ec4968& self)
 //@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies p
+//@ ensures result >= 0
 type_6327fbb39c6b1e9b contract_3fb909015db814a1e9fc(type_bbccd59c2eb9b737 p);
 
 //@ target seastar::virtio::qp::txq::packet_as_buffer_chain::end()
@@ -478,6 +501,7 @@ type_6327fbb39c6b1e9b contract_3fb909015db814a1e9fc(type_bbccd59c2eb9b737 p);
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_07e93bd45f5852ef contract_3fde82f88c622c85bf93(type_1339762004ec4968& self);
 
 //@ target seastar::virtio::qp::txq::complete::bunch(unsigned long)
@@ -487,6 +511,7 @@ type_07e93bd45f5852ef contract_3fde82f88c622c85bf93(type_1339762004ec4968& self)
 //@ antt virtio_queue_io_consistent(self) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_queue_io_consistent(self)
+//@ ensures self.q == old(self.q)
 //@ throws true
 //@ modifies nothing
 void contract_4761933a0362997c9eda(type_299a61c214c60283& self, type_433ad827b46c52dd c);
@@ -500,6 +525,7 @@ void contract_4761933a0362997c9eda(type_299a61c214c60283& self, type_433ad827b46
 //@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_71ba3d138b5ed6d0 contract_478851dbf53244cbffba(type_1ccd4ff48d738a8a size);
 
 //@ target seastar::virtio::vring::do_complete()
@@ -511,6 +537,8 @@ type_71ba3d138b5ed6d0 contract_478851dbf53244cbffba(type_1ccd4ff48d738a8a size);
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures (result == true || result == false) && &self._used != nullptr
+//@ decreases id
 bool contract_4b06d787611247ef56b5(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::vring::setup()
@@ -522,6 +550,7 @@ bool contract_4b06d787611247ef56b5(type_db2dca7d62edf867& self);
 //@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._config == &old(self._config)
 void contract_5283a824845d542e1d4d(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::device::init_local_queue(const seastar::program_options::option_group &, unsigned short)
@@ -533,6 +562,7 @@ void contract_5283a824845d542e1d4d(type_db2dca7d62edf867& self);
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_0b978227da77a0f6 contract_568805b65a341c556e43(type_71477868deb55ce1& self, type_689ef7b728e75496 opts, type_44c2cb405a38bf24 qid);
 
 //@ target seastar::net::virtio_options::virtio_options(seastar::program_options::option_group *)
@@ -545,6 +575,7 @@ type_0b978227da77a0f6 contract_568805b65a341c556e43(type_71477868deb55ce1& self,
 //@ throws true
 //@ modifies self
 //@ modifies parent_group
+//@ ensures self == parent_group
 void contract_56d14a6e8399580160e4(type_1e37e6f5450e4b9a& self, type_6e6af13624f410bb parent_group);
 
 //@ target seastar::virtio::qp::txq::txq(seastar::virtio::qp &, seastar::virtio::ring_config)
@@ -557,6 +588,7 @@ void contract_56d14a6e8399580160e4(type_1e37e6f5450e4b9a& self, type_6e6af13624f
 //@ throws true
 //@ modifies self
 //@ modifies dev
+//@ ensures &self != nullptr
 void contract_572e7818e4c5a4753b60(type_bafb9cd6f74d9846& self, type_80d86492a76e3e9a dev, type_e50e7e0eeaf09dfd config);
 
 //@ target seastar::virtio::qp::rxq::prepare_buffers()
@@ -570,6 +602,7 @@ void contract_572e7818e4c5a4753b60(type_bafb9cd6f74d9846& self, type_80d86492a76
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._ring != nullptr
 type_985ccee9f848aaa0 contract_57a46b715c0a729a0bf5(type_06f3c89b82072fea& self);
 
 //@ target seastar::virtio::qp::rxq::complete_buffer(std::array<seastar::virtio::qp::rxq::buffer_and_virt, 1> &&, unsigned long)
@@ -582,6 +615,7 @@ type_985ccee9f848aaa0 contract_57a46b715c0a729a0bf5(type_06f3c89b82072fea& self)
 //@ throws true
 //@ modifies self
 //@ modifies bc
+//@ ensures self._remaining_buffers == old(self._remaining_buffers) - 1
 void contract_5e6f91276f3ff4e7bd1a(type_06f3c89b82072fea& self, type_77f5e1d09da2fc7c bc, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::virtio::qp::vring_storage_size(unsigned long)
@@ -593,6 +627,7 @@ void contract_5e6f91276f3ff4e7bd1a(type_06f3c89b82072fea& self, type_77f5e1d09da
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_5eb3ed076c741a336ae6(type_240f4fec13ba3ce6& self, type_1ccd4ff48d738a8a ring_size);
 
 //@ target seastar::virtio::qp::rxq::getconfig()
@@ -604,6 +639,7 @@ type_1ccd4ff48d738a8a contract_5eb3ed076c741a336ae6(type_240f4fec13ba3ce6& self,
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._ring.getconfig())
 type_1579da35b84a0b81 contract_628ebd028b88e38ec0ff(type_06f3c89b82072fea& self);
 
 //@ target seastar::virtio::vring::vring<BufferChain, Completion>(seastar::virtio::ring_config, type-parameter-0-1)
@@ -615,6 +651,7 @@ type_1579da35b84a0b81 contract_628ebd028b88e38ec0ff(type_06f3c89b82072fea& self)
 //@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._config == conf
 void contract_6fc14e8eb65c2538604a(type_db2dca7d62edf867& self, type_e50e7e0eeaf09dfd conf, type_557fe004f344e1cc complete);
 
 //@ target seastar::virtio::vring::used::used(seastar::virtio::ring_config)
@@ -626,6 +663,7 @@ void contract_6fc14e8eb65c2538604a(type_db2dca7d62edf867& self, type_e50e7e0eeaf
 //@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == conf
 void contract_700296112031256443dd(type_6d5a3e92b0a938d2& self, type_e50e7e0eeaf09dfd conf);
 
 //@ target seastar::virtio::qp::txq::post(seastar::circular_buffer<seastar::net::packet> &)
@@ -638,6 +676,7 @@ void contract_700296112031256443dd(type_6d5a3e92b0a938d2& self, type_e50e7e0eeaf
 //@ throws true
 //@ modifies self
 //@ modifies pb
+//@ ensures result == (self._packets.size())
 type_b30614e938007035 contract_706c4be63856ab870d2a(type_bafb9cd6f74d9846& self, type_201aed4c292ff90e pb);
 
 //@ target seastar::virtio::qp::txq::wake_notifier_wait()
@@ -649,6 +688,7 @@ type_b30614e938007035 contract_706c4be63856ab870d2a(type_bafb9cd6f74d9846& self,
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._ring == &old(self._ring)
 void contract_7219b687bb41fa724991(type_bafb9cd6f74d9846& self);
 
 //@ target seastar::virtio::qp::rxq::prepare_buffers::(lambda at src/net/virtio.cc:643:35)::operator()::(lambda at src/net/virtio.cc:649:34)::operator()() const
@@ -660,6 +700,7 @@ void contract_7219b687bb41fa724991(type_bafb9cd6f74d9846& self);
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ca9af13f80fb491e contract_72253188eb664167c54d(const type_28c30619c436d1b2& self);
 
 //@ target seastar::virtio::qp::rxq::update_rx_count(unsigned long)
@@ -671,6 +712,7 @@ type_ca9af13f80fb491e contract_72253188eb664167c54d(const type_28c30619c436d1b2&
 //@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._dev == &old(self._dev)
 void contract_751bb6fbba61a954ffa3(type_06f3c89b82072fea& self, type_433ad827b46c52dd c);
 
 //@ target seastar::virtio::vring::wake_notifier_wait()
@@ -682,6 +724,7 @@ void contract_751bb6fbba61a954ffa3(type_06f3c89b82072fea& self, type_433ad827b46
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._notifier == &old(self._notifier)
 void contract_78aa70e26e631397aa9c(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::vring::getconfig()
@@ -691,6 +734,7 @@ void contract_78aa70e26e631397aa9c(type_db2dca7d62edf867& self);
 //@ antt virtio_vring_descriptors_consistent(self, result) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
+//@ ensures result == self._config
 //@ throws true
 //@ modifies nothing
 type_1579da35b84a0b81 contract_7aa2b660ac8657a0e99e(type_db2dca7d62edf867& self);
@@ -704,6 +748,7 @@ type_1579da35b84a0b81 contract_7aa2b660ac8657a0e99e(type_db2dca7d62edf867& self)
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._txq_storage != nullptr
 type_e50e7e0eeaf09dfd contract_7d5b6504e4c1b8b4c0ae(type_240f4fec13ba3ce6& self, type_1ccd4ff48d738a8a tx_ring_size);
 
 //@ target seastar::virtio::notifier_vhost::notify()
@@ -715,6 +760,7 @@ type_e50e7e0eeaf09dfd contract_7d5b6504e4c1b8b4c0ae(type_240f4fec13ba3ce6& self,
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._kick == &old(self._kick)
 void contract_84f608d912c07652b0bf(type_b16c295dff2ae319& self);
 
 //@ target seastar::virtio::qp::rxq::wake_notifier_wait()
@@ -726,6 +772,7 @@ void contract_84f608d912c07652b0bf(type_b16c295dff2ae319& self);
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._ring == &old(self._ring)
 void contract_8d795f2737694763ab48(type_06f3c89b82072fea& self);
 
 //@ target seastar::virtio::qp::txq::fragment_to_buffer(seastar::net::fragment)
@@ -737,6 +784,7 @@ void contract_8d795f2737694763ab48(type_06f3c89b82072fea& self);
 //@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d0ca8c2ac0dab879 contract_9083e6487d25a0b4ba9c(type_7587669ca42e19e8 f);
 
 //@ target seastar::virtio::qp::send(seastar::net::packet)
@@ -752,6 +800,7 @@ type_d0ca8c2ac0dab879 contract_9083e6487d25a0b4ba9c(type_7587669ca42e19e8 f);
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_94cf34723598a9d6c081(type_240f4fec13ba3ce6& self, type_7426afc489d0eef9 p);
 
 //@ target seastar::virtio::qp::rxq::run::(lambda at src/net/virtio.cc:532:30)::operator()() const
@@ -765,6 +814,7 @@ type_985ccee9f848aaa0 contract_94cf34723598a9d6c081(type_240f4fec13ba3ce6& self,
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_96aae09dc5bf7640bd97(const type_791f6347916e8c8f& self);
 
 //@ target seastar::virtio::qp::rxq::prepare_buffers::(lambda at src/net/virtio.cc:643:35)::operator()() const
@@ -776,6 +826,7 @@ type_985ccee9f848aaa0 contract_96aae09dc5bf7640bd97(const type_791f6347916e8c8f&
 //@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self._ring == &old(self._ring)
 void contract_9c38a795b2cc6b9c9b81(const type_e5e5c01b39d52763& self);
 
 //@ target seastar::virtio::notifier::~notifier() noexcept
@@ -783,12 +834,14 @@ void contract_9c38a795b2cc6b9c9b81(const type_e5e5c01b39d52763& self);
 //@ status ready
 //@ antt virtio_dma_ring_219(self) -> bool
 //@ antt virtio_notifier_state_consistent(self) -> bool
+//@ antt resources_released(self) -> bool
 //@ requires virtio_dma_ring_219(self)
 //@ ensures virtio_notifier_state_consistent(self)
+//@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a0db49031a6ccb5f0b37(type_0e7ae21b5579e127& self) noexcept;
-
 //@ target seastar::virtio::vring::avail::avail(seastar::virtio::ring_config)
 //@ bind {"canonical_signature": "void (seastar::virtio::ring_config)", "id": "clang:bb96e6d7a66b1a03f2a927023e66d463065ba9db93222970cc6b19c50f4b0afd", "owner": {"column": 40, "file": "src/net/virtio.cc", "line": 340, "offset": 10687}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "56202bd006a8aaac954f27b1fa08932451e5082956f12dcab98ec2ceb6bbb02e", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}, "c++23-dev": {"dependency_fingerprint": "73d1be212dd6d70237ffa136df29e0eada709a67c7880a33750d699a79e3456e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}, "c++23-release": {"dependency_fingerprint": "29579172e1673207d6c56ebdb9bc3b6e9ed63c3842db62548f3f32c8e1227d02", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}, "c++26-debug": {"dependency_fingerprint": "6e69b191410c28e6c135e633899eb6a459dc0be660344b090e600f0a5f7ea549", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}, "c++26-dev": {"dependency_fingerprint": "0de3cb1f01fe724fcf54553f09ab42d546b6012e783bb934926d0770309218fb", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}, "c++26-release": {"dependency_fingerprint": "ba2e22f560a957d74cb87a6a14c19825d333d626c001f92d8152a3978218fc65", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "91288a54bc19442f138add3ed181a18f873e39e414f19bee28342e1ccaf1862f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "vring<BufferChain, Completion>", "kind": "ClassTemplate", "name": "vring", "usr": "c:@N@seastar@N@virtio@ST>2#T#T@vring"}], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "src/net/virtio.cc", "line": 339, "offset": 10605}, "end": {"column": 31, "file": "src/net/virtio.cc", "line": 339, "offset": 10625}}, "kind": "TemplateTypeParameter", "name": "BufferChain"}, {"extent": {"begin": {"column": 33, "file": "src/net/virtio.cc", "line": 339, "offset": 10627}, "end": {"column": 52, "file": "src/net/virtio.cc", "line": 339, "offset": 10646}}, "kind": "TemplateTypeParameter", "name": "Completion"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -798,6 +851,7 @@ void contract_a0db49031a6ccb5f0b37(type_0e7ae21b5579e127& self) noexcept;
 //@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == conf
 void contract_bb96e6d7a66b1a03f2a9(type_5adec14efdbd26aa& self, type_e50e7e0eeaf09dfd conf);
 
 //@ target seastar::virtio::qp::qp(seastar::virtio::device *, unsigned long, unsigned long)
@@ -810,6 +864,7 @@ void contract_bb96e6d7a66b1a03f2a9(type_5adec14efdbd26aa& self, type_e50e7e0eeaf
 //@ throws true
 //@ modifies self
 //@ modifies dev
+//@ ensures &self != nullptr
 void contract_bf90179ec33d164ed98f(type_240f4fec13ba3ce6& self, type_ec11e1a91149439c dev, type_1ccd4ff48d738a8a rx_ring_size, type_1ccd4ff48d738a8a tx_ring_size);
 
 //@ target seastar::create_virtio_net_device(const seastar::net::virtio_options &, const seastar::program_options::value<std::basic_string<char>> &)
@@ -821,6 +876,7 @@ void contract_bf90179ec33d164ed98f(type_240f4fec13ba3ce6& self, type_ec11e1a9114
 //@ ensures virtio_queue_io_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_05c27772513e584f contract_c06bacb8afd5cedaa162(type_dc8368f60e8df9f5 opts, type_4f688b26bee769f8 lro);
 
 //@ target seastar::virtio::vring::post(type-parameter-1-0, type-parameter-1-0)
@@ -832,6 +888,7 @@ type_05c27772513e584f contract_c06bacb8afd5cedaa162(type_dc8368f60e8df9f5 opts, 
 //@ ensures virtio_vring_descriptors_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._descs == &old(self._descs)
 void contract_c43a57ec5b12a68b8065(type_db2dca7d62edf867& self, type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end);
 
 //@ target seastar::virtio::qp::rxq::complete::operator()(std::array<seastar::virtio::qp::rxq::buffer_and_virt, 1> &&, unsigned long)
@@ -844,6 +901,7 @@ void contract_c43a57ec5b12a68b8065(type_db2dca7d62edf867& self, type_b0b0485265e
 //@ throws true
 //@ modifies self
 //@ modifies bc
+//@ ensures &self == &old(self)
 void contract_c5f47460a0ca2e20d87f(type_0fc4fb5eadce46fd& self, type_77f5e1d09da2fc7c bc, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::virtio::device::hw_address()
@@ -855,6 +913,7 @@ void contract_c5f47460a0ca2e20d87f(type_0fc4fb5eadce46fd& self, type_77f5e1d09da
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_34361a0304b4535c contract_c6cb521f9c073fcf6a41(type_71477868deb55ce1& self);
 
 //@ target seastar::virtio::qp::rxq::debug_mode_adjust_fragments()
@@ -866,6 +925,7 @@ type_34361a0304b4535c contract_c6cb521f9c073fcf6a41(type_71477868deb55ce1& self)
 //@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._fragments == &old(self._fragments)
 void contract_cfb06a8668cbebf267b9(type_06f3c89b82072fea& self);
 
 //@ target seastar::virtio::qp::rx_start()
@@ -877,6 +937,7 @@ void contract_cfb06a8668cbebf267b9(type_06f3c89b82072fea& self);
 //@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._rxq == &old(self._rxq)
 void contract_d0e7bf80948eee707594(type_240f4fec13ba3ce6& self);
 
 //@ target seastar::virtio::device::setup_features(const seastar::net::virtio_options &, const seastar::program_options::value<std::basic_string<char>> &)
@@ -888,6 +949,7 @@ void contract_d0e7bf80948eee707594(type_240f4fec13ba3ce6& self);
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_d124d91361a38a376cad(type_71477868deb55ce1& self, type_aec2d407b672dc07 opts, type_4f688b26bee769f8 lro);
 
 //@ target seastar::virtio::qp::txq::set_notifier(std::unique_ptr<seastar::virtio::notifier>)
@@ -899,6 +961,7 @@ type_433ad827b46c52dd contract_d124d91361a38a376cad(type_71477868deb55ce1& self,
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._ring == &old(self._ring)
 void contract_d45cf77b3467a346cfb2(type_bafb9cd6f74d9846& self, type_4721ebd9bb0c428e notifier);
 
 //@ target seastar::virtio::qp::rxq::rxq(seastar::virtio::qp &, seastar::virtio::ring_config)
@@ -911,6 +974,7 @@ void contract_d45cf77b3467a346cfb2(type_bafb9cd6f74d9846& self, type_4721ebd9bb0
 //@ throws true
 //@ modifies self
 //@ modifies dev
+//@ ensures &self != nullptr
 void contract_d9fd6e74a40b923f3335(type_06f3c89b82072fea& self, type_80d86492a76e3e9a dev, type_e50e7e0eeaf09dfd config);
 
 //@ target seastar::virtio::notifier::notify()
@@ -922,6 +986,7 @@ void contract_d9fd6e74a40b923f3335(type_06f3c89b82072fea& self, type_80d86492a76
 //@ ensures virtio_notifier_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_daa9a3bdba363bdc6961(type_0e7ae21b5579e127& self);
 
 //@ target seastar::virtio::qp::common_config(seastar::virtio::ring_config &)
@@ -934,6 +999,7 @@ void contract_daa9a3bdba363bdc6961(type_0e7ae21b5579e127& self);
 //@ throws true
 //@ modifies self
 //@ modifies r
+//@ ensures &self._dev == &old(self._dev)
 void contract_e48f1355d64983a1bcd0(type_240f4fec13ba3ce6& self, type_d3d347ed4eb6dd92 r);
 
 //@ target seastar::virtio::vring::on_used(unsigned long)
@@ -947,6 +1013,7 @@ void contract_e48f1355d64983a1bcd0(type_240f4fec13ba3ce6& self, type_d3d347ed4eb
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_e5394ef84352037f35bc(type_db2dca7d62edf867& self, type_1ccd4ff48d738a8a nr);
 
 //@ target seastar::virtio::vring::mask()
@@ -958,6 +1025,7 @@ type_985ccee9f848aaa0 contract_e5394ef84352037f35bc(type_db2dca7d62edf867& self,
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_e70ec41f458977a2ef73(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::qp::rxq_config(unsigned long)
@@ -969,6 +1037,7 @@ type_1ccd4ff48d738a8a contract_e70ec41f458977a2ef73(type_db2dca7d62edf867& self)
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._rxq_storage != nullptr
 type_e50e7e0eeaf09dfd contract_eb58a76b74ffbb2aa5fa(type_240f4fec13ba3ce6& self, type_1ccd4ff48d738a8a rx_ring_size);
 
 //@ target seastar::virtio::vring::desc::get_paddr()
@@ -980,6 +1049,7 @@ type_e50e7e0eeaf09dfd contract_eb58a76b74ffbb2aa5fa(type_240f4fec13ba3ce6& self,
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_6327fbb39c6b1e9b contract_ec0401c97c14c89b7648(type_c5592f51cb845951& self);
 
 //@ target seastar::virtio::vring::size()
@@ -991,6 +1061,7 @@ type_6327fbb39c6b1e9b contract_ec0401c97c14c89b7648(type_c5592f51cb845951& self)
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._config.size)
 int contract_edfb0fae627a765d199c(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::vring::allocate_desc()
@@ -1002,6 +1073,7 @@ int contract_edfb0fae627a765d199c(type_db2dca7d62edf867& self);
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 unsigned int contract_ef6bc570406bffb9985f(type_db2dca7d62edf867& self);
 
 //@ target seastar::virtio::vring::masked(unsigned long)
@@ -1013,6 +1085,7 @@ unsigned int contract_ef6bc570406bffb9985f(type_db2dca7d62edf867& self);
 //@ ensures virtio_vring_descriptors_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_f5c463c3a126eb1a0592(type_db2dca7d62edf867& self, type_1ccd4ff48d738a8a idx);
 
 //@ target seastar::virtio::qp::txq::getconfig()
@@ -1024,6 +1097,7 @@ type_1ccd4ff48d738a8a contract_f5c463c3a126eb1a0592(type_db2dca7d62edf867& self,
 //@ ensures virtio_queue_io_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._ring.getconfig())
 type_1579da35b84a0b81 contract_fb3ca457767f0398bbf6(type_bafb9cd6f74d9846& self);
 
 //@ target seastar::virtio::device::device(const seastar::net::virtio_options &, const seastar::program_options::value<std::basic_string<char>> &)
@@ -1035,5 +1109,6 @@ type_1579da35b84a0b81 contract_fb3ca457767f0398bbf6(type_bafb9cd6f74d9846& self)
 //@ ensures virtio_queue_io_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_fbb92512c08a9db37a05(type_71477868deb55ce1& self, type_dc8368f60e8df9f5 opts, type_4f688b26bee769f8 lro);
 }

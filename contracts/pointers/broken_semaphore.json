@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:411c68195f4e33ef37e004c16071f2071ace719c3f431bd43efd49fea0632eb4",
+  "pointer_return": {
+    "literal": "Semaphore broken"
+  }
+}

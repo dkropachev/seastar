@@ -267,6 +267,7 @@ struct record_598ea018c3a10a433207;
 //@ modifies self
 //@ modifies b
 //@ modifies p
+//@ ensures self._b == b
 void contract_02a721a2e606dc9d89bc(type_d26a5b4518e36d4d& self, type_20691ab84ae3f622 b, type_20a548915dd456af p) noexcept;
 
 //@ target seastar::make_shared(type-parameter-1-0 &&)
@@ -278,6 +279,7 @@ void contract_02a721a2e606dc9d89bc(type_d26a5b4518e36d4d& self, type_20691ab84ae
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies a
+//@ ensures &result != nullptr
 type_09e80283071daace contract_07f10a759d460180fcfe(type_2060574fa62e1bd1 a);
 
 //@ target seastar::shared_ptr::operator=(const seastar::shared_ptr<type-parameter-1-0> &) noexcept
@@ -289,6 +291,7 @@ type_09e80283071daace contract_07f10a759d460180fcfe(type_2060574fa62e1bd1 a);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == x
 type_d2485ba9333fc9ad contract_087bb07cc36306f8205d(type_d26a5b4518e36d4d& self, type_17c0f36a7a08033b x) noexcept;
 
 //@ target seastar::operator!=(const seastar::shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -300,6 +303,7 @@ type_d2485ba9333fc9ad contract_087bb07cc36306f8205d(type_d26a5b4518e36d4d& self,
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() != nullptr)
 bool contract_0b1ae4f7c79146dc9a1a(type_f72a371a11e73dff x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::const_pointer_cast(const seastar::shared_ptr<type-parameter-1-1> &)
@@ -311,6 +315,7 @@ bool contract_0b1ae4f7c79146dc9a1a(type_f72a371a11e73dff x, type_8dac8f174340550
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f3abb468b9714fd1 contract_0daff637a2fcdd83fb4e(type_17c0f36a7a08033b p);
 
 //@ target seastar::shared_ptr::operator bool() const noexcept
@@ -321,6 +326,7 @@ type_f3abb468b9714fd1 contract_0daff637a2fcdd83fb4e(type_17c0f36a7a08033b p);
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == (self._p != nullptr)
 //@ throws false
 //@ modifies nothing
 bool contract_0f405bd2b0539737b833(const type_d26a5b4518e36d4d& self) noexcept;
@@ -329,11 +335,10 @@ bool contract_0f405bd2b0539737b833(const type_d26a5b4518e36d4d& self) noexcept;
 //@ bind {"canonical_signature": "seastar::enable_lw_shared_from_this<T> &(const seastar::enable_lw_shared_from_this<T> &) noexcept", "id": "clang:106793589b15c77b565f96b41f14f8389fc067186520aed4f7d57597824a63e5", "owner": {"column": 33, "file": "include/seastar/core/shared_ptr.hh", "line": 149, "offset": 4503}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "5efa86d63003b416914f14a8c8867a60ed64e8b26dab0c199f230b8ad533a514", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-dev": {"dependency_fingerprint": "ec1e0e2b9f7efe9ce9e1937706d87ff203e3f9965bd1aed80db65a875ffc7baf", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-release": {"dependency_fingerprint": "30f039b97a9b7fcc91e4138b9f71fa14e910d65eed76613e3265269b077a7b4c", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-debug": {"dependency_fingerprint": "5fee53f4782caf72d0c1636c6b37ccec812885b2c2c772296212056c29f0dd03", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-dev": {"dependency_fingerprint": "3896e735cca2f427e94832ed6180494009edf096abbbc475f74fcc14bea8b591", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-release": {"dependency_fingerprint": "26290463bbb1da85b0bd6c2facf5c2dc969efb70f599b9e5cf0dfd9526e8b7a5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "enable_lw_shared_from_this<T>", "kind": "ClassTemplate", "name": "enable_lw_shared_from_this", "usr": "c:@N@seastar@ST>1#T@enable_lw_shared_from_this"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_7b7a7e05fbc31690 contract_106793589b15c77b565f(type_e68f7a1e88738b7e& self, type_06601c85b76f97a4 arg0) noexcept;
 
 //@ target seastar::operator<=(const seastar::shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -345,6 +350,7 @@ type_7b7a7e05fbc31690 contract_106793589b15c77b565f(type_e68f7a1e88738b7e& self,
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() <= nullptr)
 bool contract_1469df7bfd0a397d5068(type_f72a371a11e73dff x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::lw_shared_ptr::operator=(seastar::lw_shared_ptr<T> &&) noexcept
@@ -357,6 +363,7 @@ bool contract_1469df7bfd0a397d5068(type_f72a371a11e73dff x, type_8dac8f174340550
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_987f6052ba11d375 contract_14f1f31cfcbb5689f373(type_f85fbb6b2be45d00& self, type_29e38fc95cfd6627 x) noexcept;
 
 //@ target seastar::enable_lw_shared_from_this::use_count() const noexcept
@@ -364,9 +371,8 @@ type_987f6052ba11d375 contract_14f1f31cfcbb5689f373(type_f85fbb6b2be45d00& self,
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self._count
 //@ throws false
 //@ modifies nothing
 long contract_17054211ab143a7bb68e(const type_e68f7a1e88738b7e& self) noexcept;
@@ -377,10 +383,10 @@ long contract_17054211ab143a7bb68e(const type_e68f7a1e88738b7e& self) noexcept;
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ antt shared_ptr_non_null(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ requires shared_ptr_non_null(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ requires self._p != nullptr
+//@ ensures result == *self._p
 //@ throws false
 //@ modifies nothing
 type_f6921085750cc129 contract_1811b97ec197c4ab139f(const type_d26a5b4518e36d4d& self) noexcept;
@@ -392,6 +398,7 @@ type_f6921085750cc129 contract_1811b97ec197c4ab139f(const type_d26a5b4518e36d4d&
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies p
+//@ ensures self == old(self)
 void contract_183b0a38be82b38647fa(const type_fbd64c7fc242522b& self, type_20a548915dd456af p) noexcept;
 
 //@ target seastar::make_lw_shared(type-parameter-0-0 &&)
@@ -403,16 +410,15 @@ void contract_183b0a38be82b38647fa(const type_fbd64c7fc242522b& self, type_20a54
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies a
+//@ ensures &result != nullptr
 type_21490cbabc0fbdde contract_1ab059de56724de55a51(type_dc1ed78c45d9add3 a);
 
 //@ target seastar::lw_shared_ptr::operator bool() const noexcept
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:1c41f7dea109a2a45a35d2cf0c16bc0f314f1661dc167884a95b8c9f90299e2a", "owner": {"column": 14, "file": "include/seastar/core/shared_ptr.hh", "line": 381, "offset": 12326}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "5efa86d63003b416914f14a8c8867a60ed64e8b26dab0c199f230b8ad533a514", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-dev": {"dependency_fingerprint": "ec1e0e2b9f7efe9ce9e1937706d87ff203e3f9965bd1aed80db65a875ffc7baf", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-release": {"dependency_fingerprint": "30f039b97a9b7fcc91e4138b9f71fa14e910d65eed76613e3265269b077a7b4c", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-debug": {"dependency_fingerprint": "5fee53f4782caf72d0c1636c6b37ccec812885b2c2c772296212056c29f0dd03", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-dev": {"dependency_fingerprint": "3896e735cca2f427e94832ed6180494009edf096abbbc475f74fcc14bea8b591", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-release": {"dependency_fingerprint": "26290463bbb1da85b0bd6c2facf5c2dc969efb70f599b9e5cf0dfd9526e8b7a5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "lw_shared_ptr<T>", "kind": "ClassTemplate", "name": "lw_shared_ptr", "usr": "c:@N@seastar@ST>1#T@lw_shared_ptr"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
-//@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ requires true
+//@ ensures result == (self._p != nullptr)
 //@ throws false
 //@ modifies nothing
 bool contract_1c41f7dea109a2a45a35(const type_f85fbb6b2be45d00& self) noexcept;
@@ -425,6 +431,7 @@ bool contract_1c41f7dea109a2a45a35(const type_f85fbb6b2be45d00& self) noexcept;
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_1ddc1c02ff5d3bff830c(type_f85fbb6b2be45d00& self, type_8dac8f174340550b arg0) noexcept;
 
 //@ target seastar::shared_ptr::shared_ptr<T>(seastar::shared_ptr<type-parameter-1-0> &&) noexcept
@@ -434,6 +441,7 @@ void contract_1ddc1c02ff5d3bff830c(type_f85fbb6b2be45d00& self, type_8dac8f17434
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires source_shared_ptr_refcount_consistent(x)
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._b == old(x._b) && x._b == nullptr && self._p == old(x._p) && x._p == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -447,6 +455,7 @@ void contract_202c501c872126a891e4(type_d26a5b4518e36d4d& self, type_98fe1f312d0
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == (self._p != nullptr ? self._p->_count : 0)
 //@ throws false
 //@ modifies nothing
 long contract_24a3bf4bf943f2954c6a(const type_f85fbb6b2be45d00& self) noexcept;
@@ -460,6 +469,7 @@ long contract_24a3bf4bf943f2954c6a(const type_f85fbb6b2be45d00& self) noexcept;
 //@ ensures shared_ptr_ownership_consistent(counter, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_24f418d6b79a515655a8(type_63e12a01f98fb627 counter);
 
 //@ target seastar::operator<=(const seastar::shared_ptr<type-parameter-0-0> &, const seastar::shared_ptr<type-parameter-0-1> &) noexcept
@@ -471,6 +481,7 @@ type_20a548915dd456af contract_24f418d6b79a515655a8(type_63e12a01f98fb627 counte
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() <= y.get())
 bool contract_26df923f9b0103c3f00e(type_f72a371a11e73dff x, type_17c0f36a7a08033b y) noexcept;
 
 //@ target seastar::operator>(const seastar::shared_ptr<type-parameter-0-0> &, const seastar::shared_ptr<type-parameter-0-1> &) noexcept
@@ -482,6 +493,7 @@ bool contract_26df923f9b0103c3f00e(type_f72a371a11e73dff x, type_17c0f36a7a08033
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() > y.get())
 bool contract_277cdf0d8d627bafdba2(type_f72a371a11e73dff x, type_17c0f36a7a08033b y) noexcept;
 
 //@ target seastar::operator>=(std::nullptr_t, const seastar::shared_ptr<type-parameter-0-0> &) noexcept
@@ -493,6 +505,7 @@ bool contract_277cdf0d8d627bafdba2(type_f72a371a11e73dff x, type_17c0f36a7a08033
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr >= y.get())
 bool contract_2bbd610812d20edfc513(type_8dac8f174340550b arg0, type_f72a371a11e73dff y) noexcept;
 
 //@ target seastar::operator==(const seastar::shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -504,6 +517,7 @@ bool contract_2bbd610812d20edfc513(type_8dac8f174340550b arg0, type_f72a371a11e7
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() == nullptr)
 bool contract_2cbed1a09a21c066eb99(type_f72a371a11e73dff x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::static_pointer_cast(const seastar::shared_ptr<type-parameter-1-1> &)
@@ -515,6 +529,7 @@ bool contract_2cbed1a09a21c066eb99(type_f72a371a11e73dff x, type_8dac8f174340550
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f3abb468b9714fd1 contract_2cc5431afd81ccdfd2ed(type_17c0f36a7a08033b p);
 
 //@ target std::hash::operator()(const seastar::lw_shared_ptr<type-parameter-0-0> &) const
@@ -528,6 +543,7 @@ type_f3abb468b9714fd1 contract_2cc5431afd81ccdfd2ed(type_17c0f36a7a08033b p);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_2e63115ec43b809b7b88(const type_25cec0653d875df9& self, type_47b44bc62c0e51d3 p);
 
 //@ target seastar::enable_lw_shared_from_this::enable_lw_shared_from_this<T>(const seastar::enable_lw_shared_from_this<T> &) noexcept
@@ -539,6 +555,7 @@ type_1ccd4ff48d738a8a contract_2e63115ec43b809b7b88(const type_25cec0653d875df9&
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_2e88a4342553449c96df(type_e68f7a1e88738b7e& self, type_06601c85b76f97a4 arg0) noexcept;
 
 //@ target fmt::v11::formatter::format(const seastar::shared_ptr<type-parameter-0-0> &, fmt::context &) const
@@ -552,6 +569,7 @@ void contract_2e88a4342553449c96df(type_e68f7a1e88738b7e& self, type_06601c85b76
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_312e8bb7e86a8d32f549(const type_73c30fccbea012cf& self, type_9634368db32aa91a p, type_987e725911ee1aa0 ctx);
 
 //@ target seastar::shared_ptr::make(type-parameter-1-1 &&...)
@@ -563,6 +581,7 @@ type_929260ad9b9ea9fe contract_312e8bb7e86a8d32f549(const type_73c30fccbea012cf&
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_33059e017b954402d1a5(type_162f3ecd93d9336a a);
 
 //@ target seastar::enable_lw_shared_from_this::shared_from_this() const noexcept
@@ -574,6 +593,7 @@ type_5807c3a5baa3038a contract_33059e017b954402d1a5(type_162f3ecd93d9336a a);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_e352088ad98baab2 contract_3a72e28ae00e62e6a194(const type_e68f7a1e88738b7e& self) noexcept;
 
 //@ target seastar::enable_lw_shared_from_this::enable_lw_shared_from_this<T>() noexcept
@@ -584,6 +604,7 @@ type_e352088ad98baab2 contract_3a72e28ae00e62e6a194(const type_e68f7a1e88738b7e&
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_3dd2016d897d6f2b9de6(type_e68f7a1e88738b7e& self) noexcept;
 
 //@ target seastar::make_lw_shared(type-parameter-1-0 &)
@@ -595,6 +616,7 @@ void contract_3dd2016d897d6f2b9de6(type_e68f7a1e88738b7e& self) noexcept;
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws true
 //@ modifies arg0
+//@ ensures &result != nullptr
 type_db8481a4eff1b059 contract_43c0806a36d61256ad21(type_5bca46048808151b arg0);
 
 //@ target seastar::shared_ptr::operator=(const seastar::shared_ptr<T> &) noexcept
@@ -606,6 +628,7 @@ type_db8481a4eff1b059 contract_43c0806a36d61256ad21(type_5bca46048808151b arg0);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == x
 type_d2485ba9333fc9ad contract_462d8d57f53c22ba31ad(type_d26a5b4518e36d4d& self, type_f72a371a11e73dff x) noexcept;
 
 //@ target seastar::lw_shared_ptr::operator*() const noexcept
@@ -620,6 +643,7 @@ type_d2485ba9333fc9ad contract_462d8d57f53c22ba31ad(type_d26a5b4518e36d4d& self,
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_4b7f67f9988319ba5657(const type_f85fbb6b2be45d00& self) noexcept;
 
 //@ target std::hash::operator()(const seastar::shared_ptr<type-parameter-0-0> &) const
@@ -633,6 +657,7 @@ type_f6921085750cc129 contract_4b7f67f9988319ba5657(const type_f85fbb6b2be45d00&
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_4dc62e4b639c4db1b507(const type_001845f2c8f3bcf0& self, type_9634368db32aa91a p);
 
 //@ target seastar::shared_ptr::shared_ptr<T>(const seastar::shared_ptr<type-parameter-1-0> &) noexcept
@@ -644,6 +669,7 @@ type_1ccd4ff48d738a8a contract_4dc62e4b639c4db1b507(const type_001845f2c8f3bcf0&
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == x
 void contract_4ea7ed577704e6f59f44(type_d26a5b4518e36d4d& self, type_17c0f36a7a08033b x) noexcept;
 
 //@ target seastar::make_lw_shared(type-parameter-1-0 &&)
@@ -655,6 +681,7 @@ void contract_4ea7ed577704e6f59f44(type_d26a5b4518e36d4d& self, type_17c0f36a7a0
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws true
 //@ modifies arg0
+//@ ensures &result != nullptr
 type_db8481a4eff1b059 contract_4f0ae15ddf3558af0926(type_2060574fa62e1bd1 arg0);
 
 //@ target seastar::lw_shared_ptr::dispose(type-parameter-0-0 *) noexcept
@@ -665,6 +692,7 @@ type_db8481a4eff1b059 contract_4f0ae15ddf3558af0926(type_2060574fa62e1bd1 arg0);
 //@ ensures shared_ptr_ownership_consistent(p)
 //@ throws false
 //@ modifies p
+//@ ensures &p == &old(p)
 void contract_50d04e97cc0c604b93e2(type_20a548915dd456af p) noexcept;
 
 //@ target seastar::enable_shared_from_this::shared_from_this() const noexcept
@@ -676,6 +704,7 @@ void contract_50d04e97cc0c604b93e2(type_20a548915dd456af p) noexcept;
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2676bcc7250867fe contract_513099b89f7a86a1aad3(const type_9de959cea450989a& self) noexcept;
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, const seastar::shared_ptr<type-parameter-0-0> &)
@@ -687,6 +716,7 @@ type_2676bcc7250867fe contract_513099b89f7a86a1aad3(const type_9de959cea450989a&
 //@ ensures shared_ptr_ownership_consistent(out, result)
 //@ throws true
 //@ modifies out
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_5398752b208da9d88afb(type_62ef9f4c47e26107 out, type_f72a371a11e73dff p);
 
 //@ target seastar::internal::lw_shared_ptr_accessors_no_esft::dispose(seastar::lw_shared_ptr_counter_base *)
@@ -698,6 +728,7 @@ type_62ef9f4c47e26107 contract_5398752b208da9d88afb(type_62ef9f4c47e26107 out, t
 //@ ensures shared_ptr_ownership_consistent(counter)
 //@ throws true
 //@ modifies counter
+//@ ensures &counter == &old(counter)
 void contract_53d860c594aea1e35fc0(type_63e12a01f98fb627 counter);
 
 //@ target seastar::dynamic_pointer_cast(const seastar::shared_ptr<type-parameter-1-1> &)
@@ -709,6 +740,7 @@ void contract_53d860c594aea1e35fc0(type_63e12a01f98fb627 counter);
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f3abb468b9714fd1 contract_564ec20d796fe3cbea7f(type_17c0f36a7a08033b p);
 
 //@ target seastar::lw_shared_ptr::operator<(const seastar::lw_shared_ptr<std::remove_const<type-parameter-0-0>::type> &) const noexcept
@@ -721,6 +753,7 @@ type_f3abb468b9714fd1 contract_564ec20d796fe3cbea7f(type_17c0f36a7a08033b p);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._p < x._p)
 bool contract_5759d0adf839acdb3d5b(const type_f85fbb6b2be45d00& self, type_4ae1d296c6673912 x) noexcept;
 
 //@ target seastar::shared_ptr::~shared_ptr<T>()
@@ -732,6 +765,7 @@ bool contract_5759d0adf839acdb3d5b(const type_f85fbb6b2be45d00& self, type_4ae1d
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._b == &old(self._b)
 void contract_59b74dbe313dbb4cf48e(type_d26a5b4518e36d4d& self);
 
 //@ target seastar::lw_shared_ptr::operator!=(const seastar::lw_shared_ptr<const type-parameter-0-0> &) const noexcept
@@ -744,6 +778,7 @@ void contract_59b74dbe313dbb4cf48e(type_d26a5b4518e36d4d& self);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_5c4423652a00bb8d48b7(const type_f85fbb6b2be45d00& self, type_a3dd16c658d8e658 x) noexcept;
 
 //@ target seastar::shared_ptr::shared_ptr<T>(seastar::enable_shared_from_this<std::remove_const<type-parameter-0-0>::type> *) noexcept
@@ -755,6 +790,7 @@ bool contract_5c4423652a00bb8d48b7(const type_f85fbb6b2be45d00& self, type_a3dd1
 //@ throws false
 //@ modifies self
 //@ modifies p
+//@ ensures self == p
 void contract_5da7ddcc9bf0296d6728(type_d26a5b4518e36d4d& self, type_11ce0cbc3cbfaeb8 p) noexcept;
 
 //@ target seastar::dynamic_pointer_cast(const seastar::shared_ptr<type-parameter-0-1> &)
@@ -766,6 +802,7 @@ void contract_5da7ddcc9bf0296d6728(type_d26a5b4518e36d4d& self, type_11ce0cbc3cb
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_5f1af0492251491da4fe(type_17c0f36a7a08033b p);
 
 //@ target seastar::shared_ptr::operator->() const noexcept
@@ -778,6 +815,7 @@ type_5807c3a5baa3038a contract_5f1af0492251491da4fe(type_17c0f36a7a08033b p);
 //@ requires shared_ptr_refcount_consistent(self)
 //@ requires shared_ptr_non_null(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self._p
 //@ throws false
 //@ modifies nothing
 type_20a548915dd456af contract_6196065de767f772e415(const type_d26a5b4518e36d4d& self) noexcept;
@@ -791,6 +829,7 @@ type_20a548915dd456af contract_6196065de767f772e415(const type_d26a5b4518e36d4d&
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_66497a26e45d7abc7d0b(type_9de959cea450989a& self) noexcept;
 
 //@ target seastar::operator<(const seastar::shared_ptr<type-parameter-0-0> &, const seastar::shared_ptr<type-parameter-0-1> &) noexcept
@@ -802,6 +841,7 @@ type_5807c3a5baa3038a contract_66497a26e45d7abc7d0b(type_9de959cea450989a& self)
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() < y.get())
 bool contract_687a2962a006fb4a37b1(type_f72a371a11e73dff x, type_17c0f36a7a08033b y) noexcept;
 
 //@ target seastar::lw_shared_ptr::release() noexcept
@@ -813,6 +853,7 @@ bool contract_687a2962a006fb4a37b1(type_f72a371a11e73dff x, type_17c0f36a7a08033
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._p != nullptr
 type_476b720308a0a804 contract_6921bcb495095d06da52(type_f85fbb6b2be45d00& self) noexcept;
 
 //@ target seastar::enable_lw_shared_from_this::shared_from_this() noexcept
@@ -824,6 +865,7 @@ type_476b720308a0a804 contract_6921bcb495095d06da52(type_f85fbb6b2be45d00& self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_21490cbabc0fbdde contract_6ca91af14a5b57ceeda1(type_e68f7a1e88738b7e& self) noexcept;
 
 //@ target seastar::enable_shared_from_this::use_count() const noexcept
@@ -831,9 +873,8 @@ type_21490cbabc0fbdde contract_6ca91af14a5b57ceeda1(type_e68f7a1e88738b7e& self)
 //@ status ready
 //@ pure
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self.count
 //@ throws false
 //@ modifies nothing
 long contract_6ee511ba87f850300a0f(const type_9de959cea450989a& self) noexcept;
@@ -848,6 +889,7 @@ long contract_6ee511ba87f850300a0f(const type_9de959cea450989a& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_d2485ba9333fc9ad contract_70c816ead5ebc3969c1a(type_d26a5b4518e36d4d& self, type_98fe1f312d0b4cda x) noexcept;
 
 //@ target seastar::operator==(const seastar::shared_ptr<type-parameter-0-0> &, const seastar::shared_ptr<type-parameter-0-1> &) noexcept
@@ -859,6 +901,7 @@ type_d2485ba9333fc9ad contract_70c816ead5ebc3969c1a(type_d26a5b4518e36d4d& self,
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() == y.get())
 bool contract_728b91f19f6ee1fdaf5e(type_f72a371a11e73dff x, type_17c0f36a7a08033b y) noexcept;
 
 //@ target seastar::operator!=(std::nullptr_t, const seastar::lw_shared_ptr<type-parameter-0-0> &) noexcept
@@ -870,6 +913,7 @@ bool contract_728b91f19f6ee1fdaf5e(type_f72a371a11e73dff x, type_17c0f36a7a08033
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr != y.get())
 bool contract_734c337996dac64b6fa1(type_8dac8f174340550b arg0, type_af4949e55e74039e y) noexcept;
 
 //@ target seastar::operator<=(std::nullptr_t, const seastar::shared_ptr<type-parameter-0-0> &) noexcept
@@ -881,6 +925,7 @@ bool contract_734c337996dac64b6fa1(type_8dac8f174340550b arg0, type_af4949e55e74
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr <= y.get())
 bool contract_749752ec902fefbbf3d6(type_8dac8f174340550b arg0, type_f72a371a11e73dff y) noexcept;
 
 //@ target seastar::lw_shared_ptr::lw_shared_ptr<T>() noexcept
@@ -889,6 +934,7 @@ bool contract_749752ec902fefbbf3d6(type_8dac8f174340550b arg0, type_f72a371a11e7
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires true
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._p == nullptr
 //@ throws false
 //@ modifies self
 void contract_76a75449aed2a386e2ed(type_f85fbb6b2be45d00& self) noexcept;
@@ -905,6 +951,7 @@ void contract_76a75449aed2a386e2ed(type_f85fbb6b2be45d00& self) noexcept;
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._p == old(self._p) && &result != nullptr
 type_20a548915dd456af contract_79f4de6a7a6dc86d0785(const type_f85fbb6b2be45d00& self) noexcept;
 
 //@ target seastar::operator==(const seastar::lw_shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -916,6 +963,7 @@ type_20a548915dd456af contract_79f4de6a7a6dc86d0785(const type_f85fbb6b2be45d00&
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() == nullptr)
 bool contract_7d27c9e5431216e4e239(type_af4949e55e74039e x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::shared_ptr::shared_ptr<T>(seastar::shared_ptr_count_for<type-parameter-0-0> *) noexcept
@@ -928,6 +976,7 @@ bool contract_7d27c9e5431216e4e239(type_af4949e55e74039e x, type_8dac8f174340550
 //@ throws false
 //@ modifies self
 //@ modifies b
+//@ ensures self == b
 void contract_7ed6b278440311be3de1(type_d26a5b4518e36d4d& self, type_9eae3c7903bf8058 b) noexcept;
 
 //@ target seastar::internal::lw_shared_ptr_accessors_no_esft::dispose(type-parameter-0-0 *)
@@ -939,6 +988,7 @@ void contract_7ed6b278440311be3de1(type_d26a5b4518e36d4d& self, type_9eae3c7903b
 //@ ensures shared_ptr_ownership_consistent(value_ptr)
 //@ throws true
 //@ modifies value_ptr
+//@ ensures &value_ptr == &old(value_ptr)
 void contract_7ee0e1ec568cb7673136(type_20a548915dd456af value_ptr);
 
 //@ target seastar::make_shared(type-parameter-0-0 &&)
@@ -950,6 +1000,7 @@ void contract_7ee0e1ec568cb7673136(type_20a548915dd456af value_ptr);
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies a
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_7f159da83b0ca03bc22c(type_dc1ed78c45d9add3 a);
 
 //@ target seastar::lw_shared_ptr_no_esft::lw_shared_ptr_no_esft<T>(type-parameter-1-0 &&...)
@@ -961,6 +1012,7 @@ type_5807c3a5baa3038a contract_7f159da83b0ca03bc22c(type_dc1ed78c45d9add3 a);
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == old(a)
 void contract_860f5ad29e51d700e0dc(type_2a4daa3cf27de6cf& self, type_162f3ecd93d9336a a);
 
 //@ target seastar::shared_ptr::shared_ptr<T>(seastar::shared_ptr<T> &&) noexcept
@@ -970,6 +1022,7 @@ void contract_860f5ad29e51d700e0dc(type_2a4daa3cf27de6cf& self, type_162f3ecd93d
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires source_shared_ptr_refcount_consistent(x)
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._b == old(x._b) && x._b == nullptr && self._p == old(x._p) && x._p == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -984,6 +1037,7 @@ void contract_8716c6395c330c28ce29(type_d26a5b4518e36d4d& self, type_9fe27bac420
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (p.get())
 type_f7f87915e479fb97 contract_87bde4c2b93a41092695(type_47b44bc62c0e51d3 p);
 
 //@ target seastar::operator<(const seastar::shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -995,6 +1049,7 @@ type_f7f87915e479fb97 contract_87bde4c2b93a41092695(type_47b44bc62c0e51d3 p);
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() < nullptr)
 bool contract_89f3dccb74b1f4122dff(type_f72a371a11e73dff x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::internal::lw_shared_ptr_accessors::instantiate_to_value(seastar::lw_shared_ptr_counter_base *)
@@ -1006,6 +1061,7 @@ bool contract_89f3dccb74b1f4122dff(type_f72a371a11e73dff x, type_8dac8f174340550
 //@ ensures shared_ptr_ownership_consistent(p)
 //@ throws true
 //@ modifies nothing
+//@ ensures &p == &old(p)
 void contract_8b8407f64e7652f35a55(type_63e12a01f98fb627 p);
 
 //@ target seastar::lw_shared_ptr::operator!=(const seastar::lw_shared_ptr<std::remove_const<type-parameter-0-0>::type> &) const noexcept
@@ -1018,6 +1074,7 @@ void contract_8b8407f64e7652f35a55(type_63e12a01f98fb627 p);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_8c94930753aaf54c0996(const type_f85fbb6b2be45d00& self, type_4ae1d296c6673912 x) noexcept;
 
 //@ target seastar::lw_shared_ptr_no_esft::lw_shared_ptr_no_esft<T>(const type-parameter-0-0 &)
@@ -1029,6 +1086,7 @@ bool contract_8c94930753aaf54c0996(const type_f85fbb6b2be45d00& self, type_4ae1d
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == x
 void contract_8ec36315cdf2e56c7b64(type_2a4daa3cf27de6cf& self, type_1f48c1a6649c43dd x);
 
 //@ target seastar::operator>=(const seastar::shared_ptr<type-parameter-0-0> &, const seastar::shared_ptr<type-parameter-0-1> &) noexcept
@@ -1040,6 +1098,7 @@ void contract_8ec36315cdf2e56c7b64(type_2a4daa3cf27de6cf& self, type_1f48c1a6649
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() >= y.get())
 bool contract_91e4419533cdbd8ac527(type_f72a371a11e73dff x, type_17c0f36a7a08033b y) noexcept;
 
 //@ target seastar::lw_shared_ptr::operator<(const seastar::lw_shared_ptr<const type-parameter-0-0> &) const noexcept
@@ -1052,6 +1111,7 @@ bool contract_91e4419533cdbd8ac527(type_f72a371a11e73dff x, type_17c0f36a7a08033
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._p < x._p)
 bool contract_92b4632360014fb4ae60(const type_f85fbb6b2be45d00& self, type_a3dd16c658d8e658 x) noexcept;
 
 //@ target seastar::make_shared(type-parameter-1-1 &&...)
@@ -1063,6 +1123,7 @@ bool contract_92b4632360014fb4ae60(const type_f85fbb6b2be45d00& self, type_a3dd1
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_09e80283071daace contract_92c3ceabce3251e2ddbc(type_162f3ecd93d9336a a);
 
 //@ target fmt::v11::formatter::parse(fmt::parse_context<char> &)
@@ -1075,6 +1136,7 @@ type_09e80283071daace contract_92c3ceabce3251e2ddbc(type_162f3ecd93d9336a a);
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_929260ad9b9ea9fe contract_9339c1a9fd1bf3a783eb(type_73c30fccbea012cf& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::operator==(std::nullptr_t, const seastar::shared_ptr<type-parameter-0-0> &) noexcept
@@ -1086,6 +1148,7 @@ type_929260ad9b9ea9fe contract_9339c1a9fd1bf3a783eb(type_73c30fccbea012cf& self,
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr == y.get())
 bool contract_93d37f8e76c4467b7d52(type_8dac8f174340550b arg0, type_f72a371a11e73dff y) noexcept;
 
 //@ target seastar::enable_lw_shared_from_this::enable_lw_shared_from_this<T>(seastar::enable_lw_shared_from_this<T> &&) noexcept
@@ -1098,6 +1161,7 @@ bool contract_93d37f8e76c4467b7d52(type_8dac8f174340550b arg0, type_f72a371a11e7
 //@ throws false
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_99d6727dce8d93681712(type_e68f7a1e88738b7e& self, type_04204988d7b53423 arg0) noexcept;
 
 //@ target seastar::shared_ptr_count_base::~shared_ptr_count_base() noexcept
@@ -1108,6 +1172,7 @@ void contract_99d6727dce8d93681712(type_e68f7a1e88738b7e& self, type_04204988d7b
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_9bae4f9e317b91ad0797(type_b38f2f60306b8b7b& self) noexcept;
 
 //@ target seastar::shared_ptr::operator=(std::nullptr_t) noexcept
@@ -1119,6 +1184,7 @@ void contract_9bae4f9e317b91ad0797(type_b38f2f60306b8b7b& self) noexcept;
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_d2485ba9333fc9ad contract_9de080a2a5a53b294882(type_d26a5b4518e36d4d& self, type_8dac8f174340550b arg0) noexcept;
 
 //@ target seastar::const_pointer_cast(const seastar::shared_ptr<type-parameter-0-1> &)
@@ -1130,6 +1196,7 @@ type_d2485ba9333fc9ad contract_9de080a2a5a53b294882(type_d26a5b4518e36d4d& self,
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_9f14d5e9d5a7775cccfc(type_17c0f36a7a08033b p);
 
 //@ target seastar::shared_ptr::use_count() const noexcept
@@ -1140,6 +1207,7 @@ type_5807c3a5baa3038a contract_9f14d5e9d5a7775cccfc(type_17c0f36a7a08033b p);
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == (self._b != nullptr ? self._b->count : 0)
 //@ throws false
 //@ modifies nothing
 long contract_a16952586ed9e535ac0e(const type_d26a5b4518e36d4d& self) noexcept;
@@ -1153,6 +1221,7 @@ long contract_a16952586ed9e535ac0e(const type_d26a5b4518e36d4d& self) noexcept;
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f8c985d30ca77d1 contract_a19af0f87064649e00ae(type_162f3ecd93d9336a arg0);
 
 //@ target seastar::lw_shared_ptr::~lw_shared_ptr<T>()
@@ -1164,6 +1233,7 @@ type_1f8c985d30ca77d1 contract_a19af0f87064649e00ae(type_162f3ecd93d9336a arg0);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_a704478ba1bdc612979e(type_f85fbb6b2be45d00& self);
 
 //@ target seastar::shared_ptr_make_helper::make(type-parameter-1-0 &&...)
@@ -1175,6 +1245,7 @@ void contract_a704478ba1bdc612979e(type_f85fbb6b2be45d00& self);
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_a84e4f190e4da9ed94a8(type_162f3ecd93d9336a a);
 
 //@ target seastar::lw_shared_ptr::lw_shared_ptr<T>(const seastar::lw_shared_ptr<T> &) noexcept
@@ -1186,6 +1257,7 @@ type_5807c3a5baa3038a contract_a84e4f190e4da9ed94a8(type_162f3ecd93d9336a a);
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == x
 void contract_ab19515823b55cdb3459(type_f85fbb6b2be45d00& self, type_af4949e55e74039e x) noexcept;
 
 //@ target seastar::lw_shared_ptr::owned() const noexcept
@@ -1195,7 +1267,9 @@ void contract_ab19515823b55cdb3459(type_f85fbb6b2be45d00& self, type_af4949e55e7
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
+//@ requires self._p != nullptr
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == (self._p->_count == 1)
 //@ throws false
 //@ modifies nothing
 bool contract_b374694402e886432412(const type_f85fbb6b2be45d00& self) noexcept;
@@ -1211,6 +1285,7 @@ bool contract_b374694402e886432412(const type_f85fbb6b2be45d00& self) noexcept;
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_b6187a866ff9db73fa01(const type_f251e426246ddf6f& self, type_47b44bc62c0e51d3 p, type_987e725911ee1aa0 ctx);
 
 //@ target seastar::internal::lw_shared_ptr_accessors_esft::instantiate_to_value(seastar::lw_shared_ptr_counter_base *)
@@ -1222,6 +1297,7 @@ type_929260ad9b9ea9fe contract_b6187a866ff9db73fa01(const type_f251e426246ddf6f&
 //@ ensures shared_ptr_ownership_consistent(arg0)
 //@ throws false
 //@ modifies nothing
+//@ ensures &arg0 == &old(arg0)
 void contract_b7a088090de091395acb(type_63e12a01f98fb627 arg0);
 
 //@ target seastar::internal::lw_shared_ptr_accessors_esft::dispose(seastar::lw_shared_ptr_counter_base *)
@@ -1233,6 +1309,7 @@ void contract_b7a088090de091395acb(type_63e12a01f98fb627 arg0);
 //@ ensures shared_ptr_ownership_consistent(counter)
 //@ throws true
 //@ modifies counter
+//@ ensures &counter == &old(counter)
 void contract_bbdd2e0a0df0d9764317(type_63e12a01f98fb627 counter);
 
 //@ target seastar::static_pointer_cast(const seastar::shared_ptr<type-parameter-0-1> &)
@@ -1244,6 +1321,7 @@ void contract_bbdd2e0a0df0d9764317(type_63e12a01f98fb627 counter);
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_bc1c8b29c20647b9bc90(type_17c0f36a7a08033b p);
 
 //@ target seastar::lw_shared_ptr_no_esft::lw_shared_ptr_no_esft<T>(type-parameter-0-0 &&)
@@ -1256,6 +1334,7 @@ type_5807c3a5baa3038a contract_bc1c8b29c20647b9bc90(type_17c0f36a7a08033b p);
 //@ throws true
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_bdfd7bce361039d69473(type_2a4daa3cf27de6cf& self, type_dc1ed78c45d9add3 x);
 
 //@ target seastar::lw_shared_ptr::lw_shared_ptr<T>(seastar::lw_shared_ptr_counter_base *) noexcept
@@ -1268,6 +1347,7 @@ void contract_bdfd7bce361039d69473(type_2a4daa3cf27de6cf& self, type_dc1ed78c45d
 //@ throws false
 //@ modifies self
 //@ modifies p
+//@ ensures self == p
 void contract_bf4587d681c818ff0462(type_f85fbb6b2be45d00& self, type_63e12a01f98fb627 p) noexcept;
 
 //@ target seastar::internal::lw_shared_ptr_accessors_no_esft::instantiate_to_value(seastar::lw_shared_ptr_counter_base *)
@@ -1279,18 +1359,17 @@ void contract_bf4587d681c818ff0462(type_f85fbb6b2be45d00& self, type_63e12a01f98
 //@ ensures shared_ptr_ownership_consistent(arg0)
 //@ throws false
 //@ modifies nothing
+//@ ensures &arg0 == &old(arg0)
 void contract_c43dbd9020ad26adc23c(type_63e12a01f98fb627 arg0);
 
 //@ target seastar::enable_lw_shared_from_this::operator=(seastar::enable_lw_shared_from_this<T> &&) noexcept
 //@ bind {"canonical_signature": "seastar::enable_lw_shared_from_this<T> &(seastar::enable_lw_shared_from_this<T> &&) noexcept", "id": "clang:c5b2b428817870b3fee52b9f14228dc2c803a80f3147d976078e75cb97a0518a", "owner": {"column": 33, "file": "include/seastar/core/shared_ptr.hh", "line": 150, "offset": 4607}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "5efa86d63003b416914f14a8c8867a60ed64e8b26dab0c199f230b8ad533a514", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-dev": {"dependency_fingerprint": "ec1e0e2b9f7efe9ce9e1937706d87ff203e3f9965bd1aed80db65a875ffc7baf", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++23-release": {"dependency_fingerprint": "30f039b97a9b7fcc91e4138b9f71fa14e910d65eed76613e3265269b077a7b4c", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-debug": {"dependency_fingerprint": "5fee53f4782caf72d0c1636c6b37ccec812885b2c2c772296212056c29f0dd03", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-dev": {"dependency_fingerprint": "3896e735cca2f427e94832ed6180494009edf096abbbc475f74fcc14bea8b591", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}, "c++26-release": {"dependency_fingerprint": "26290463bbb1da85b0bd6c2facf5c2dc969efb70f599b9e5cf0dfd9526e8b7a5", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "a2d518b7d230deab42a5a92f4ddb5f68c9512be872e25eaac03892ea08e7d6a8"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "enable_lw_shared_from_this<T>", "kind": "ClassTemplate", "name": "enable_lw_shared_from_this", "usr": "c:@N@seastar@ST>1#T@enable_lw_shared_from_this"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt shared_ptr_refcount_consistent(self) -> bool
-//@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
-//@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self
 //@ throws false
-//@ modifies self
-//@ modifies arg0
+//@ modifies nothing
 type_7b7a7e05fbc31690 contract_c5b2b428817870b3fee5(type_e68f7a1e88738b7e& self, type_04204988d7b53423 arg0) noexcept;
 
 //@ target seastar::operator!=(const seastar::lw_shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -1302,6 +1381,7 @@ type_7b7a7e05fbc31690 contract_c5b2b428817870b3fee5(type_e68f7a1e88738b7e& self,
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() != nullptr)
 bool contract_c67b1c8ec32384959e96(type_af4949e55e74039e x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::lw_shared_ptr::operator=(std::nullptr_t) noexcept
@@ -1313,6 +1393,7 @@ bool contract_c67b1c8ec32384959e96(type_af4949e55e74039e x, type_8dac8f174340550
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_987f6052ba11d375 contract_c6d10f15b65f55338c12(type_f85fbb6b2be45d00& self, type_8dac8f174340550b arg0) noexcept;
 
 //@ target seastar::internal::lw_shared_ptr_accessors_esft::dispose(type-parameter-0-0 *)
@@ -1324,6 +1405,7 @@ type_987f6052ba11d375 contract_c6d10f15b65f55338c12(type_f85fbb6b2be45d00& self,
 //@ ensures shared_ptr_ownership_consistent(value_ptr)
 //@ throws true
 //@ modifies value_ptr
+//@ ensures &value_ptr == &old(value_ptr)
 void contract_c8e3964e1a0ce4bf6e7e(type_20a548915dd456af value_ptr);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, const seastar::lw_shared_ptr<type-parameter-0-0> &)
@@ -1335,6 +1417,7 @@ void contract_c8e3964e1a0ce4bf6e7e(type_20a548915dd456af value_ptr);
 //@ ensures shared_ptr_ownership_consistent(out, result)
 //@ throws true
 //@ modifies out
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_cce7be5a0f53b07b469a(type_62ef9f4c47e26107 out, type_af4949e55e74039e p);
 
 //@ target seastar::shared_ptr::get() const noexcept
@@ -1345,6 +1428,7 @@ type_62ef9f4c47e26107 contract_cce7be5a0f53b07b469a(type_62ef9f4c47e26107 out, t
 //@ antt shared_ptr_ownership_consistent(self, result) -> bool
 //@ requires shared_ptr_refcount_consistent(self)
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
+//@ ensures result == self._p
 //@ throws false
 //@ modifies nothing
 type_20a548915dd456af contract_cd6f803e841b4d81ae5a(const type_d26a5b4518e36d4d& self) noexcept;
@@ -1358,6 +1442,7 @@ type_20a548915dd456af contract_cd6f803e841b4d81ae5a(const type_d26a5b4518e36d4d&
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_ce306163231cbebe36ab(type_162f3ecd93d9336a a);
 
 //@ target seastar::shared_ptr::operator=(seastar::shared_ptr<T> &&) noexcept
@@ -1370,6 +1455,7 @@ type_5807c3a5baa3038a contract_ce306163231cbebe36ab(type_162f3ecd93d9336a a);
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_d2485ba9333fc9ad contract_ce4c173c72edf71bb2d8(type_d26a5b4518e36d4d& self, type_9fe27bac420a4f13 x) noexcept;
 
 //@ target seastar::make_lw_shared(type-parameter-0-0 &)
@@ -1381,6 +1467,7 @@ type_d2485ba9333fc9ad contract_ce4c173c72edf71bb2d8(type_d26a5b4518e36d4d& self,
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies a
+//@ ensures &result != nullptr
 type_21490cbabc0fbdde contract_d2ca4c99ebf526887178(type_f6921085750cc129 a);
 
 //@ target seastar::shared_ptr::shared_ptr<T>() noexcept
@@ -1389,6 +1476,7 @@ type_21490cbabc0fbdde contract_d2ca4c99ebf526887178(type_f6921085750cc129 a);
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires true
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._b == nullptr && self._p == nullptr
 //@ throws false
 //@ modifies self
 void contract_d82b52643440dc2ca572(type_d26a5b4518e36d4d& self) noexcept;
@@ -1402,6 +1490,7 @@ void contract_d82b52643440dc2ca572(type_d26a5b4518e36d4d& self) noexcept;
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self && self == x
 type_987f6052ba11d375 contract_d837ae44528b0a56559e(type_f85fbb6b2be45d00& self, type_af4949e55e74039e x) noexcept;
 
 //@ target seastar::make_lw_shared(type-parameter-0-1 &&...)
@@ -1413,6 +1502,7 @@ type_987f6052ba11d375 contract_d837ae44528b0a56559e(type_f85fbb6b2be45d00& self,
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_21490cbabc0fbdde contract_db3545e98f0ab0008a9a(type_162f3ecd93d9336a a);
 
 //@ target seastar::lw_shared_ptr::get() const noexcept
@@ -1425,6 +1515,7 @@ type_21490cbabc0fbdde contract_db3545e98f0ab0008a9a(type_162f3ecd93d9336a a);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._p == old(self._p) && &result != nullptr
 type_20a548915dd456af contract_dbb206ec306857490906(const type_f85fbb6b2be45d00& self) noexcept;
 
 //@ target seastar::operator!=(std::nullptr_t, const seastar::shared_ptr<type-parameter-0-0> &) noexcept
@@ -1436,6 +1527,7 @@ type_20a548915dd456af contract_dbb206ec306857490906(const type_f85fbb6b2be45d00&
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr != y.get())
 bool contract_dbb926935e6411fb68f9(type_8dac8f174340550b arg0, type_f72a371a11e73dff y) noexcept;
 
 //@ target seastar::internal::lw_shared_ptr_accessors_no_esft::to_value(seastar::lw_shared_ptr_counter_base *)
@@ -1447,6 +1539,7 @@ bool contract_dbb926935e6411fb68f9(type_8dac8f174340550b arg0, type_f72a371a11e7
 //@ ensures shared_ptr_ownership_consistent(counter, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_20a548915dd456af contract_ddbeb4b3930bbb7b0659(type_63e12a01f98fb627 counter);
 
 //@ target fmt::ptr(const seastar::shared_ptr<type-parameter-0-0> &)
@@ -1458,6 +1551,7 @@ type_20a548915dd456af contract_ddbeb4b3930bbb7b0659(type_63e12a01f98fb627 counte
 //@ ensures shared_ptr_ownership_consistent(p, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (p.get())
 type_f7f87915e479fb97 contract_e089bb220e81d6506bba(type_9634368db32aa91a p);
 
 //@ target seastar::shared_ptr::shared_ptr<T>(const seastar::shared_ptr<T> &) noexcept
@@ -1469,6 +1563,7 @@ type_f7f87915e479fb97 contract_e089bb220e81d6506bba(type_9634368db32aa91a p);
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == x
 void contract_e0ba532b36c9c1f1b2c4(type_d26a5b4518e36d4d& self, type_f72a371a11e73dff x) noexcept;
 
 //@ target seastar::operator!=(const seastar::shared_ptr<type-parameter-0-0> &, const seastar::shared_ptr<type-parameter-0-1> &) noexcept
@@ -1480,6 +1575,7 @@ void contract_e0ba532b36c9c1f1b2c4(type_d26a5b4518e36d4d& self, type_f72a371a11e
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() != y.get())
 bool contract_e221e2ebf6dd007c1a83(type_f72a371a11e73dff x, type_17c0f36a7a08033b y) noexcept;
 
 //@ target seastar::operator>(const seastar::shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -1491,6 +1587,7 @@ bool contract_e221e2ebf6dd007c1a83(type_f72a371a11e73dff x, type_17c0f36a7a08033
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() > nullptr)
 bool contract_e55b907cef20ba4a232f(type_f72a371a11e73dff x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::operator>=(const seastar::shared_ptr<type-parameter-0-0> &, std::nullptr_t) noexcept
@@ -1502,6 +1599,7 @@ bool contract_e55b907cef20ba4a232f(type_f72a371a11e73dff x, type_8dac8f174340550
 //@ ensures shared_ptr_ownership_consistent(x, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (x.get() >= nullptr)
 bool contract_e5e97718c8fc6f5b9e05(type_f72a371a11e73dff x, type_8dac8f174340550b arg1) noexcept;
 
 //@ target seastar::lw_shared_ptr::operator==(const seastar::lw_shared_ptr<std::remove_const<type-parameter-0-0>::type> &) const noexcept
@@ -1514,6 +1612,7 @@ bool contract_e5e97718c8fc6f5b9e05(type_f72a371a11e73dff x, type_8dac8f174340550
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._p == x._p)
 bool contract_e660274dd4bfb592282e(const type_f85fbb6b2be45d00& self, type_4ae1d296c6673912 x) noexcept;
 
 //@ target seastar::operator>(std::nullptr_t, const seastar::shared_ptr<type-parameter-0-0> &) noexcept
@@ -1525,6 +1624,7 @@ bool contract_e660274dd4bfb592282e(const type_f85fbb6b2be45d00& self, type_4ae1d
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr > y.get())
 bool contract_e67efa422e59cb7aafcf(type_8dac8f174340550b arg0, type_f72a371a11e73dff y) noexcept;
 
 //@ target seastar::shared_ptr::shared_ptr<T>(std::nullptr_t) noexcept
@@ -1535,6 +1635,7 @@ bool contract_e67efa422e59cb7aafcf(type_8dac8f174340550b arg0, type_f72a371a11e7
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_e76a6e99ff715a9c04b7(type_d26a5b4518e36d4d& self, type_8dac8f174340550b arg0) noexcept;
 
 //@ target seastar::lw_shared_ptr::lw_shared_ptr<T>(seastar::lw_shared_ptr<T> &&) noexcept
@@ -1544,6 +1645,7 @@ void contract_e76a6e99ff715a9c04b7(type_d26a5b4518e36d4d& self, type_8dac8f17434
 //@ antt shared_ptr_refcount_consistent(self) -> bool
 //@ requires source_shared_ptr_refcount_consistent(x)
 //@ ensures shared_ptr_refcount_consistent(self)
+//@ ensures self._p == old(x._p) && x._p == nullptr
 //@ throws false
 //@ modifies self
 //@ modifies x
@@ -1558,6 +1660,7 @@ void contract_e93debbf37c04943b739(type_f85fbb6b2be45d00& self, type_29e38fc95cf
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_5807c3a5baa3038a contract_ed153ab7155123ff0eba(type_162f3ecd93d9336a a);
 
 //@ target seastar::operator==(std::nullptr_t, const seastar::lw_shared_ptr<type-parameter-0-0> &) noexcept
@@ -1569,6 +1672,7 @@ type_5807c3a5baa3038a contract_ed153ab7155123ff0eba(type_162f3ecd93d9336a a);
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr == y.get())
 bool contract_ef06a577c305bc5259c1(type_8dac8f174340550b arg0, type_af4949e55e74039e y) noexcept;
 
 //@ target fmt::v11::formatter::parse(fmt::parse_context<char> &)
@@ -1581,6 +1685,7 @@ bool contract_ef06a577c305bc5259c1(type_8dac8f174340550b arg0, type_af4949e55e74
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_929260ad9b9ea9fe contract_f16104a6de36f8d43432(type_f251e426246ddf6f& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::lw_shared_ptr::operator seastar::lw_shared_ptr<const type-parameter-0-0>() const noexcept
@@ -1593,6 +1698,7 @@ type_929260ad9b9ea9fe contract_f16104a6de36f8d43432(type_f251e426246ddf6f& self,
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._p == old(self._p) && &result != nullptr
 type_e352088ad98baab2 contract_f1eecb738a5527500217(const type_f85fbb6b2be45d00& self) noexcept;
 
 //@ target seastar::shared_ptr_count_for::shared_ptr_count_for<T>(type-parameter-1-0 &&...)
@@ -1604,6 +1710,7 @@ type_e352088ad98baab2 contract_f1eecb738a5527500217(const type_f85fbb6b2be45d00&
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == old(a)
 void contract_f2c7a3431d10ce68d2a0(type_c7e41039cfe489ab& self, type_162f3ecd93d9336a a);
 
 //@ target seastar::lw_shared_ptr::make(type-parameter-1-0 &&...)
@@ -1615,6 +1722,7 @@ void contract_f2c7a3431d10ce68d2a0(type_c7e41039cfe489ab& self, type_162f3ecd93d
 //@ ensures shared_ptr_ownership_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_21490cbabc0fbdde contract_fa5f9ef010198812d41d(type_162f3ecd93d9336a a);
 
 //@ target seastar::lw_shared_ptr_no_esft::lw_shared_ptr_no_esft<T>()
@@ -1626,6 +1734,7 @@ type_21490cbabc0fbdde contract_fa5f9ef010198812d41d(type_162f3ecd93d9336a a);
 //@ ensures shared_ptr_refcount_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_fbfec589730e85ad06a6(type_2a4daa3cf27de6cf& self);
 
 //@ target seastar::lw_shared_ptr::operator==(const seastar::lw_shared_ptr<const type-parameter-0-0> &) const noexcept
@@ -1638,6 +1747,7 @@ void contract_fbfec589730e85ad06a6(type_2a4daa3cf27de6cf& self);
 //@ ensures shared_ptr_refcount_consistent(self) && shared_ptr_ownership_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._p == x._p)
 bool contract_fcb58ba9bd10253a77dc(const type_f85fbb6b2be45d00& self, type_a3dd16c658d8e658 x) noexcept;
 
 //@ target seastar::operator<(std::nullptr_t, const seastar::shared_ptr<type-parameter-0-0> &) noexcept
@@ -1649,6 +1759,7 @@ bool contract_fcb58ba9bd10253a77dc(const type_f85fbb6b2be45d00& self, type_a3dd1
 //@ ensures shared_ptr_ownership_consistent(arg0, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (nullptr < y.get())
 bool contract_feae8d48b4be6c949bb7(type_8dac8f174340550b arg0, type_f72a371a11e73dff y) noexcept;
 
 //@ target seastar::internal::lw_shared_ptr_accessors::dispose(seastar::lw_shared_ptr_counter_base *)
@@ -1660,5 +1771,6 @@ bool contract_feae8d48b4be6c949bb7(type_8dac8f174340550b arg0, type_f72a371a11e7
 //@ ensures shared_ptr_ownership_consistent(counter)
 //@ throws true
 //@ modifies counter
+//@ ensures &counter == &old(counter)
 void contract_ff8e868776d8fadc8258(type_63e12a01f98fb627 counter);
 }

@@ -36,6 +36,7 @@ struct type_e5046f8a53b56c08;
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_0859724d3b2348a027bd(type_aeb74d266c0468e2& self, type_e5046f8a53b56c08 s);
 
 //@ target seastar::scattered_message::append(seastar::temporary_buffer<type-parameter-0-0>)
@@ -46,6 +47,7 @@ void contract_0859724d3b2348a027bd(type_aeb74d266c0468e2& self, type_e5046f8a53b
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_48e11638dbf901153fc2(type_aeb74d266c0468e2& self, type_3ce8dd1774901e0a buff);
 
 //@ target seastar::scattered_message::operator bool() const
@@ -57,17 +59,16 @@ void contract_48e11638dbf901153fc2(type_aeb74d266c0468e2& self, type_3ce8dd17749
 //@ ensures scattered_packet_length_valid(self) && scattered_message_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._p.len())
 bool contract_4e8b79786ff101cc2956(const type_aeb74d266c0468e2& self);
 
 //@ target seastar::scattered_message::scattered_message<CharType>(const seastar::scattered_message<CharType> &)
 //@ bind {"canonical_signature": "void (const seastar::scattered_message<CharType> &)", "id": "clang:52cb129dd88ea0cc64585bb6b2059e1d066e2be9f8ff23480e1c81eac2630e27", "owner": {"column": 5, "file": "include/seastar/core/scattered_message.hh", "line": 44, "offset": 1350}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "21d0d5937d77373d563be008eb8b3149f0c58331074124511744832aadc2b3aa", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9326feb1d567f4ebb0db767f9062ee4c0e42228c3003c8c9ae9a60858756996a"}, "c++23-dev": {"dependency_fingerprint": "a9c96bc8a53e7f28d5e860f9ab46a77ef8571301f8a431d004204cf90b9dc78e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9326feb1d567f4ebb0db767f9062ee4c0e42228c3003c8c9ae9a60858756996a"}, "c++23-release": {"dependency_fingerprint": "b836b0756777e7a2c88517f67f488bbd16eafcc32c851af97e058418d0b66362", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9326feb1d567f4ebb0db767f9062ee4c0e42228c3003c8c9ae9a60858756996a"}, "c++26-debug": {"dependency_fingerprint": "f6860a46db1d5ae6fd5ab925c8d23776013083afef36f2dd112b81993f722d80", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9326feb1d567f4ebb0db767f9062ee4c0e42228c3003c8c9ae9a60858756996a"}, "c++26-dev": {"dependency_fingerprint": "268f180f977867b6e9367c3868176a706385378412b345bcf2b827804761e083", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9326feb1d567f4ebb0db767f9062ee4c0e42228c3003c8c9ae9a60858756996a"}, "c++26-release": {"dependency_fingerprint": "32e4e92bb4fcfefaa1d181a930eee9dccabf8bfc4e12431b82e1e7ae739c5762", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9326feb1d567f4ebb0db767f9062ee4c0e42228c3003c8c9ae9a60858756996a"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "scattered_message<CharType>", "kind": "ClassTemplate", "name": "scattered_message", "usr": "c:@N@seastar@ST>1#T@scattered_message"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_scattered_packet_length_valid(arg0) -> bool
-//@ antt scattered_packet_length_valid(self) -> bool
-//@ requires source_scattered_packet_length_valid(arg0)
-//@ ensures scattered_packet_length_valid(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_52cb129dd88ea0cc6458(type_aeb74d266c0468e2& self, type_aae97a2394dc28fe arg0);
 
 //@ target seastar::scattered_message::append_static(const seastar::basic_sstring<type-parameter-0-0, type-parameter-1-0, value-parameter-1-1, true> &)
@@ -78,6 +79,7 @@ void contract_52cb129dd88ea0cc6458(type_aeb74d266c0468e2& self, type_aae97a2394d
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_56bfe56d1768e1529d78(type_aeb74d266c0468e2& self, type_5459d089bcffce9c s);
 
 //@ target seastar::scattered_message::append_static(const type-parameter-0-0 (&)[N])
@@ -88,6 +90,7 @@ void contract_56bfe56d1768e1529d78(type_aeb74d266c0468e2& self, type_5459d089bcf
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_5dfc708622f36914afce(type_aeb74d266c0468e2& self, type_52730e590a7afb31 s);
 
 //@ target seastar::scattered_message::append_static(const std::basic_string_view<char> &)
@@ -98,6 +101,7 @@ void contract_5dfc708622f36914afce(type_aeb74d266c0468e2& self, type_52730e590a7
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_72e3ae0676115229a5de(type_aeb74d266c0468e2& self, type_181cd2cea60575ca s);
 
 //@ target seastar::scattered_message::reserve(int)
@@ -110,6 +114,7 @@ void contract_72e3ae0676115229a5de(type_aeb74d266c0468e2& self, type_181cd2cea60
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_7365c6278519294ab1ee(type_aeb74d266c0468e2& self, int n_frags);
 
 //@ target seastar::scattered_message::append(std::basic_string_view<char>)
@@ -120,6 +125,7 @@ void contract_7365c6278519294ab1ee(type_aeb74d266c0468e2& self, int n_frags);
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_7f52ab58a9b409f3e84c(type_aeb74d266c0468e2& self, type_944a8c1d9b091ec2 v);
 
 //@ target seastar::scattered_message::append_static(const type-parameter-0-0 (&)[size])
@@ -130,6 +136,7 @@ void contract_7f52ab58a9b409f3e84c(type_aeb74d266c0468e2& self, type_944a8c1d9b0
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a5fa86d27c8139cbaa52(type_aeb74d266c0468e2& self, type_52730e590a7afb31 s);
 
 //@ target seastar::scattered_message::release() &&
@@ -141,6 +148,7 @@ void contract_a5fa86d27c8139cbaa52(type_aeb74d266c0468e2& self, type_52730e590a7
 //@ ensures scattered_packet_length_valid(self) && scattered_message_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._p)
 type_7426afc489d0eef9 contract_b452567dc588ab75b3bf(type_aeb74d266c0468e2& self);
 
 //@ target seastar::scattered_message::scattered_message<CharType>()
@@ -151,6 +159,7 @@ type_7426afc489d0eef9 contract_b452567dc588ab75b3bf(type_aeb74d266c0468e2& self)
 //@ ensures scattered_packet_length_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_b7439edac7261d0dea5c(type_aeb74d266c0468e2& self);
 
 //@ target seastar::scattered_message::scattered_message<CharType>(seastar::scattered_message<CharType> &&)
@@ -163,6 +172,7 @@ void contract_b7439edac7261d0dea5c(type_aeb74d266c0468e2& self);
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_c5e25755e9f213f0f91a(type_aeb74d266c0468e2& self, type_3f571cb2168d077e arg0);
 
 //@ target seastar::scattered_message::append(const seastar::basic_sstring<type-parameter-0-0, type-parameter-1-0, value-parameter-1-1, true> &, type-parameter-1-2)
@@ -175,6 +185,7 @@ void contract_c5e25755e9f213f0f91a(type_aeb74d266c0468e2& self, type_3f571cb2168
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_d174e869c42b906c4c07(type_aeb74d266c0468e2& self, type_5459d089bcffce9c s, type_32e8d276eeb97960 callback);
 
 //@ target seastar::scattered_message::append_static(const type-parameter-0-0 *, unsigned long)
@@ -185,6 +196,7 @@ void contract_d174e869c42b906c4c07(type_aeb74d266c0468e2& self, type_5459d089bcf
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_d29cf0cf8387ba1ce119(type_aeb74d266c0468e2& self, type_6435c7636c9889c4 buf, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::scattered_message::append_static(const type-parameter-0-0 *)
@@ -195,6 +207,7 @@ void contract_d29cf0cf8387ba1ce119(type_aeb74d266c0468e2& self, type_6435c7636c9
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_d5d36518f589b29d66b5(type_aeb74d266c0468e2& self, type_6435c7636c9889c4 s);
 
 //@ target seastar::scattered_message::on_delete(type-parameter-1-0)
@@ -207,6 +220,7 @@ void contract_d5d36518f589b29d66b5(type_aeb74d266c0468e2& self, type_6435c7636c9
 //@ ensures scattered_packet_length_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_f2b5c20da08d1f02f736(type_aeb74d266c0468e2& self, type_32e8d276eeb97960 callback);
 
 //@ target seastar::scattered_message::size()
@@ -218,5 +232,6 @@ void contract_f2b5c20da08d1f02f736(type_aeb74d266c0468e2& self, type_32e8d276eeb
 //@ ensures scattered_packet_length_valid(self) && scattered_message_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._p.len())
 type_1ccd4ff48d738a8a contract_f49c2e61d2039f2b30fd(type_aeb74d266c0468e2& self);
 }

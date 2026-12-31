@@ -11,5 +11,6 @@ struct type_387c7058f6e8c669;
 //@ ensures false
 //@ throws false
 //@ modifies nothing
+//@ ensures &msg == &old(msg)
 void contract_c702ca3313d86e311b41(type_387c7058f6e8c669 msg, type_387c7058f6e8c669 file, int line, type_387c7058f6e8c669 func);
 }

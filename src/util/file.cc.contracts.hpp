@@ -140,6 +140,7 @@ struct record_098edbc4ae3a82df84fb;
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7ad5c68e91509fd4 contract_082e461193f7901c8952(const type_26be492556c0cfae& self, type_3b9c358f36f0a31b f);
 
 //@ target seastar::recursive_remove_directory::(lambda at src/util/file.cc:200:51)::operator()::(lambda at src/util/file.cc:201:43)::operator()(seastar::file &)
@@ -152,6 +153,7 @@ type_7ad5c68e91509fd4 contract_082e461193f7901c8952(const type_26be492556c0cfae&
 //@ throws true
 //@ modifies self
 //@ modifies parent
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_1059756a015d8f5d3c41(type_27c18275514c3c22& self, type_ecd4f8bc83f1a27c parent);
 
 //@ target seastar::recursive_remove_directory(std::filesystem::path) noexcept
@@ -163,6 +165,7 @@ type_359703216daf0222 contract_1059756a015d8f5d3c41(type_27c18275514c3c22& self,
 //@ ensures directory_tree_removed_future(path, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_16bc974e1e7a2d8b5a66(type_fbf3814759ad43c1 path) noexcept;
 
 //@ target seastar::chown(std::basic_string_view<char>, unsigned int, unsigned int)
@@ -174,6 +177,7 @@ type_985ccee9f848aaa0 contract_16bc974e1e7a2d8b5a66(type_fbf3814759ad43c1 path) 
 //@ ensures file_ownership_updated_future(filepath, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1997b899f4fa8866ddb7(type_944a8c1d9b091ec2 filepath, type_369b0816e8d4454a owner, type_3fc61cfc4838bee1 group);
 
 //@ target seastar::file_stat(std::basic_string_view<char>, seastar::bool_class<seastar::follow_symlink_tag>) noexcept
@@ -185,6 +189,7 @@ type_985ccee9f848aaa0 contract_1997b899f4fa8866ddb7(type_944a8c1d9b091ec2 filepa
 //@ ensures file_stat_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_c112e1129f541c0b contract_1c5b0cb212f32740ec25(type_944a8c1d9b091ec2 name, type_d683ff5ea5befd12 follow) noexcept;
 
 //@ target seastar::fs_free::(lambda at src/util/file.cc:120:40)::operator()(statvfs) const
@@ -196,6 +201,7 @@ type_c112e1129f541c0b contract_1c5b0cb212f32740ec25(type_944a8c1d9b091ec2 name, 
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cadb80c1d30df727 contract_1da50bd6531ae06706cb(const type_b0a555c0743fb4eb& self, type_05a5639c9615cf68 st);
 
 //@ target seastar::chmod(std::basic_string_view<char>, seastar::file_permissions) noexcept
@@ -207,6 +213,7 @@ type_cadb80c1d30df727 contract_1da50bd6531ae06706cb(const type_b0a555c0743fb4eb&
 //@ ensures file_permissions_updated_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_295bdc84b8a18ae03eda(type_944a8c1d9b091ec2 name, type_0745599af0ba85b2 permissions) noexcept;
 
 //@ target seastar::file_system_space(std::basic_string_view<char>) noexcept
@@ -218,6 +225,7 @@ type_985ccee9f848aaa0 contract_295bdc84b8a18ae03eda(type_944a8c1d9b091ec2 name, 
 //@ ensures fs_space_info_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_01268e0043863f14 contract_2d17377d265f6f1ca35e(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::do_recursive_remove_directory(const std::filesystem::path) noexcept
@@ -229,6 +237,7 @@ type_01268e0043863f14 contract_2d17377d265f6f1ca35e(type_944a8c1d9b091ec2 name) 
 //@ ensures directory_tree_removed_future(path, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_3191bc7fdd5e54140248(type_b97078aedc34c266 path) noexcept;
 
 //@ target seastar::sync_directory::(lambda at src/util/file.cc:50:38)::operator()::(lambda at src/util/file.cc:51:38)::operator()(seastar::file &) const
@@ -240,6 +249,7 @@ type_985ccee9f848aaa0 contract_3191bc7fdd5e54140248(type_b97078aedc34c266 path) 
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_32b10679a83c55e874e1(const type_036d0adeb678b8c9& self, type_ecd4f8bc83f1a27c f);
 
 //@ target seastar::do_recursive_touch_directory::(lambda at src/util/file.cc:76:19)::operator()() const
@@ -251,6 +261,7 @@ type_359703216daf0222 contract_32b10679a83c55e874e1(const type_036d0adeb678b8c9&
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_3b272774467c16e010eb(const type_699ce51513f60133& self);
 
 //@ target seastar::sync_directory::(lambda at src/util/file.cc:50:38)::operator()::(lambda at src/util/file.cc:51:38)::operator()::(lambda at src/util/file.cc:52:35)::operator()()
@@ -262,6 +273,7 @@ type_985ccee9f848aaa0 contract_3b272774467c16e010eb(const type_699ce51513f60133&
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_3e3b6a09ee4dad992a0c(type_91c4e692c6938a2d& self);
 
 //@ target seastar::remove_file(std::basic_string_view<char>) noexcept
@@ -273,6 +285,7 @@ type_985ccee9f848aaa0 contract_3e3b6a09ee4dad992a0c(type_91c4e692c6938a2d& self)
 //@ ensures file_removed_future(pathname, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_44a7b5a259e8781d1819(type_944a8c1d9b091ec2 pathname) noexcept;
 
 //@ target seastar::file_size(std::basic_string_view<char>) noexcept
@@ -284,6 +297,7 @@ type_985ccee9f848aaa0 contract_44a7b5a259e8781d1819(type_944a8c1d9b091ec2 pathna
 //@ ensures file_size_bytes_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_98144aca63b49392 contract_45e0e23e0e5302897434(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::getgrnam(std::basic_string_view<char>)
@@ -295,6 +309,7 @@ type_98144aca63b49392 contract_45e0e23e0e5302897434(type_944a8c1d9b091ec2 name) 
 //@ ensures group_details_future(name, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_33223fbe20f291cb contract_4c823d32c2acb07b8bd3(type_944a8c1d9b091ec2 name);
 
 //@ target seastar::file_exists(std::basic_string_view<char>) noexcept
@@ -306,6 +321,7 @@ type_33223fbe20f291cb contract_4c823d32c2acb07b8bd3(type_944a8c1d9b091ec2 name);
 //@ ensures file_existence_checked_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_dcd3d31da154d878 contract_4dcc536d92890feaca02(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::recursive_remove_directory::(lambda at src/util/file.cc:200:51)::operator()::(lambda at src/util/file.cc:201:43)::operator()::(lambda at src/util/file.cc:202:72)::operator()::(lambda at src/util/file.cc:203:44)::operator()()
@@ -317,6 +333,7 @@ type_dcd3d31da154d878 contract_4dcc536d92890feaca02(type_944a8c1d9b091ec2 name) 
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_55240887c3cf63c9706b(type_853ee2b096f71864& self);
 
 //@ target seastar::sync_directory(std::basic_string_view<char>) noexcept
@@ -328,6 +345,7 @@ type_985ccee9f848aaa0 contract_55240887c3cf63c9706b(type_853ee2b096f71864& self)
 //@ ensures directory_synced_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_55fc8c9393d084e4086a(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::rename_file(std::basic_string_view<char>, std::basic_string_view<char>, seastar::rename_flags) noexcept
@@ -339,6 +357,7 @@ type_985ccee9f848aaa0 contract_55fc8c9393d084e4086a(type_944a8c1d9b091ec2 name) 
 //@ ensures file_renamed_future(old_pathname, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_5e5918e3b8072b3d72dc(type_944a8c1d9b091ec2 old_pathname, type_944a8c1d9b091ec2 new_pathname, type_0b6822bc8eeda367 flags) noexcept;
 
 //@ target seastar::fs_free(std::basic_string_view<char>) noexcept
@@ -350,6 +369,7 @@ type_985ccee9f848aaa0 contract_5e5918e3b8072b3d72dc(type_944a8c1d9b091ec2 old_pa
 //@ ensures fs_free_bytes_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_98144aca63b49392 contract_68b1fc4df72292a9c9ab(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::recursive_remove_directory::(lambda at src/util/file.cc:200:51)::operator()(seastar::file)
@@ -361,6 +381,7 @@ type_98144aca63b49392 contract_68b1fc4df72292a9c9ab(type_944a8c1d9b091ec2 name) 
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_dd7ace27c3590c29 contract_6cbee5c049f35916ff26(type_df217b687a24e1c4& self, type_3b9c358f36f0a31b parent);
 
 //@ target seastar::do_recursive_touch_directory::(lambda at src/util/file.cc:78:13)::operator()() const
@@ -372,6 +393,7 @@ type_dd7ace27c3590c29 contract_6cbee5c049f35916ff26(type_df217b687a24e1c4& self,
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_6dfab0eb43868ce5be1a(const type_e16d7e936b806163& self);
 
 //@ target seastar::recursive_remove_directory::(lambda at src/util/file.cc:200:51)::operator()::(lambda at src/util/file.cc:201:43)::operator()::(lambda at src/util/file.cc:202:72)::operator()() const
@@ -383,6 +405,7 @@ type_359703216daf0222 contract_6dfab0eb43868ce5be1a(const type_e16d7e936b806163&
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_359703216daf0222 contract_808501bbb7328ec1e579(const type_fd70096de6bc77f7& self);
 
 //@ target seastar::file_accessible(std::basic_string_view<char>, seastar::access_flags) noexcept
@@ -394,6 +417,7 @@ type_359703216daf0222 contract_808501bbb7328ec1e579(const type_fd70096de6bc77f7&
 //@ ensures file_access_checked_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_dcd3d31da154d878 contract_93071fc47185ca7b74e3(type_944a8c1d9b091ec2 name, type_07571237690dbb73 flags) noexcept;
 
 //@ target seastar::make_directory(std::basic_string_view<char>, seastar::file_permissions) noexcept
@@ -405,6 +429,7 @@ type_dcd3d31da154d878 contract_93071fc47185ca7b74e3(type_944a8c1d9b091ec2 name, 
 //@ ensures directory_created_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_9328cfa37af49d5ab7ce(type_944a8c1d9b091ec2 name, type_0745599af0ba85b2 permissions) noexcept;
 
 //@ target seastar::file_stat(seastar::file &, std::basic_string_view<char>, seastar::bool_class<seastar::follow_symlink_tag>) noexcept
@@ -416,6 +441,7 @@ type_985ccee9f848aaa0 contract_9328cfa37af49d5ab7ce(type_944a8c1d9b091ec2 name, 
 //@ ensures file_stat_future(directory, result)
 //@ throws false
 //@ modifies directory
+//@ ensures &result != nullptr
 type_c112e1129f541c0b contract_a2eea5de0e7564c62580(type_ecd4f8bc83f1a27c directory, type_944a8c1d9b091ec2 name, type_d683ff5ea5befd12 follow) noexcept;
 
 //@ target seastar::file_system_at(std::basic_string_view<char>) noexcept
@@ -427,6 +453,7 @@ type_c112e1129f541c0b contract_a2eea5de0e7564c62580(type_ecd4f8bc83f1a27c direct
 //@ ensures fs_type_queried_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_076f9cbc6611c1ad contract_a91c62cada9915b69a05(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::fs_avail::(lambda at src/util/file.cc:114:40)::operator()(statvfs) const
@@ -438,6 +465,7 @@ type_076f9cbc6611c1ad contract_a91c62cada9915b69a05(type_944a8c1d9b091ec2 name) 
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cadb80c1d30df727 contract_b73d7a3697cb5c753fd9(const type_88a664c57e945c20& self, type_05a5639c9615cf68 st);
 
 //@ target seastar::util::read_entire_file(std::filesystem::path)
@@ -449,6 +477,7 @@ type_cadb80c1d30df727 contract_b73d7a3697cb5c753fd9(const type_88a664c57e945c20&
 //@ ensures file_buffers_read_future(path, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_22054176a0af9dec contract_c278b4a6ff5fb57f2bf0(type_4a3d975f48aa5d24 path);
 
 //@ target seastar::recursive_touch_directory(std::basic_string_view<char>, seastar::file_permissions) noexcept
@@ -460,6 +489,7 @@ type_22054176a0af9dec contract_c278b4a6ff5fb57f2bf0(type_4a3d975f48aa5d24 path);
 //@ ensures recursive_directory_ensured_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_c3756a0c6eb91582fcc2(type_944a8c1d9b091ec2 name, type_0745599af0ba85b2 permissions) noexcept;
 
 //@ target seastar::do_recursive_remove_directory::(lambda at src/util/file.cc:182:41)::operator()(seastar::directory_entry) const
@@ -471,6 +501,7 @@ type_985ccee9f848aaa0 contract_c3756a0c6eb91582fcc2(type_944a8c1d9b091ec2 name, 
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_ca9046ad17e79e5531ac(const type_3f310a5fdc89a18c& self, type_c7e088616c7f9ab9 de);
 
 //@ target seastar::touch_directory(std::basic_string_view<char>, seastar::file_permissions) noexcept
@@ -482,6 +513,7 @@ type_985ccee9f848aaa0 contract_ca9046ad17e79e5531ac(const type_3f310a5fdc89a18c&
 //@ ensures directory_ensured_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_cb85e082141edd5ee796(type_944a8c1d9b091ec2 name, type_0745599af0ba85b2 permissions) noexcept;
 
 //@ target seastar::link_file(std::basic_string_view<char>, std::basic_string_view<char>) noexcept
@@ -493,6 +525,7 @@ type_985ccee9f848aaa0 contract_cb85e082141edd5ee796(type_944a8c1d9b091ec2 name, 
 //@ ensures hard_link_created_future(oldpath, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_d6594158f263ff07bb05(type_944a8c1d9b091ec2 oldpath, type_944a8c1d9b091ec2 newpath) noexcept;
 
 //@ target seastar::util::read_entire_file_contiguous(std::filesystem::path)
@@ -504,6 +537,7 @@ type_985ccee9f848aaa0 contract_d6594158f263ff07bb05(type_944a8c1d9b091ec2 oldpat
 //@ ensures file_contents_read_future(path, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_8926c7518452d94b contract_de214d637bdc680682d0(type_4a3d975f48aa5d24 path);
 
 //@ target seastar::do_recursive_touch_directory(std::basic_string_view<char>, std::basic_string_view<char>, seastar::file_permissions)
@@ -515,6 +549,7 @@ type_8926c7518452d94b contract_de214d637bdc680682d0(type_4a3d975f48aa5d24 path);
 //@ ensures recursive_directory_ensured_future(base_view, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_e52fda1b63d4410e48d6(type_944a8c1d9b091ec2 base_view, type_944a8c1d9b091ec2 name, type_0745599af0ba85b2 permissions);
 
 //@ target seastar::util::read_entire_file_contiguous::(lambda at src/util/file.cc:220:41)::operator()(seastar::input_stream<char> &) const
@@ -526,6 +561,7 @@ type_985ccee9f848aaa0 contract_e52fda1b63d4410e48d6(type_944a8c1d9b091ec2 base_v
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies in
+//@ ensures &result != nullptr
 type_8926c7518452d94b contract_e758a5df09d274f8db5a(const type_ae95cbdb4f63291a& self, type_bc67a0e5974f87f0 in);
 
 //@ target seastar::fs_avail(std::basic_string_view<char>) noexcept
@@ -537,6 +573,7 @@ type_8926c7518452d94b contract_e758a5df09d274f8db5a(const type_ae95cbdb4f63291a&
 //@ ensures fs_avail_bytes_future(name, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_98144aca63b49392 contract_f1f05b7fe090c05fccc0(type_944a8c1d9b091ec2 name) noexcept;
 
 //@ target seastar::util::read_entire_file::(lambda at src/util/file.cc:214:41)::operator()(seastar::input_stream<char> &) const
@@ -548,5 +585,6 @@ type_98144aca63b49392 contract_f1f05b7fe090c05fccc0(type_944a8c1d9b091ec2 name) 
 //@ ensures async_file_continuation_scheduled(self, result)
 //@ throws true
 //@ modifies in
+//@ ensures &result != nullptr
 type_22054176a0af9dec contract_f83dafec39760794629c(const type_3059a104a5b8ab55& self, type_bc67a0e5974f87f0 in);
 }

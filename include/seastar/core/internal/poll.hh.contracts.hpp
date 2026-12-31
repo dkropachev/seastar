@@ -30,11 +30,10 @@ struct record_4da171242997fd4f174d;
 //@ target seastar::simple_pollfn::exit_interrupt_mode()
 //@ bind {"canonical_signature": "void ()", "id": "clang:13586f0cd3ba1580e93a3995043be37dc2f5967e79005071058abfe88434f1dd", "owner": {"column": 18, "file": "include/seastar/core/internal/poll.hh", "line": 55, "offset": 1889}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b7151ad466d99220c37a7d0b39dfa55ea1fde1ab8d4f5b7f51e70a44aeac8250", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++23-dev": {"dependency_fingerprint": "b0efc7a01de1fa7ae250cd8c048aec93177504f52a4eb122f238c451f534f873", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++23-release": {"dependency_fingerprint": "9b5c63933427654838b02a888fdce71481ab88256619f957e70269ffce78270e", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-debug": {"dependency_fingerprint": "99849d8340dacb7b8c6885edfbf2be3b8367de007b9f7502f229d6dabf3361fb", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-dev": {"dependency_fingerprint": "df072fe53e90977f8ccec230456c732416f8633f584f91476300dae214f50929", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-release": {"dependency_fingerprint": "fc1f9e6677e71d0283ce23f56cc24107be066c211ddd56b09bbb36a060ba74d8", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "simple_pollfn<Passive>", "kind": "ClassTemplate", "name": "simple_pollfn", "usr": "c:@N@seastar@ST>1#Nb@simple_pollfn"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt pollable_fd_state_invariant(self) -> bool
 //@ requires true
-//@ ensures pollable_fd_state_invariant(self)
+//@ ensures self == old(self)
 //@ throws true
-//@ modifies self
+//@ modifies nothing
 void contract_13586f0cd3ba1580e93a(type_7e309d039daaf4f9& self);
 
 //@ target seastar::internal::make_pollfn::the_pollfn::poll()
@@ -55,6 +54,7 @@ bool contract_30411afce1924b12433c(type_4d7d628d8d920b61& self);
 //@ ensures pollable_fd_state_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_36550dc64974ab66fa56(type_3cca4e168a1830b8& self);
 
 //@ target seastar::pollfn::poll()
@@ -76,6 +76,7 @@ bool contract_52b77d1a7e928bfce507(type_3cca4e168a1830b8& self);
 //@ throws true
 //@ modifies self
 //@ modifies fn
+//@ ensures self == fn
 void contract_74e1d3c0ccd6df91ed1c(type_9872e21945f4c2d6& self, type_d94b5f657316bd02 fn);
 
 //@ target seastar::internal::poller::simple(type-parameter-0-0 &&)
@@ -87,6 +88,7 @@ void contract_74e1d3c0ccd6df91ed1c(type_9872e21945f4c2d6& self, type_d94b5f65731
 //@ ensures pollable_fd_result_consistent(result)
 //@ throws true
 //@ modifies poll
+//@ ensures &result != nullptr
 type_798c5ec4c7e25dd4 contract_871b05c987b14604309e(type_4201cba68c0c3f34 poll);
 
 //@ target seastar::internal::poller::~poller()
@@ -97,6 +99,7 @@ type_798c5ec4c7e25dd4 contract_871b05c987b14604309e(type_4201cba68c0c3f34 poll);
 //@ ensures pollable_fd_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_985264823a8814a06f09(type_9872e21945f4c2d6& self);
 
 //@ target seastar::pollfn::try_enter_interrupt_mode()
@@ -129,6 +132,7 @@ bool contract_a1c2b7f6c4b157f2f7dc(type_3cca4e168a1830b8& self);
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures self == old(func)
 void contract_becd001a0e01028e0a44(type_4d7d628d8d920b61& self, type_4201cba68c0c3f34 func);
 
 //@ target seastar::simple_pollfn::pure_poll()
@@ -145,12 +149,14 @@ bool contract_c1d9d8db2262f2588176(type_7e309d039daaf4f9& self);
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:ceeaee8f61c31689bc475918d4b7965825a53b74d89c5087d3ffd660c9eda07c", "owner": {"column": 13, "file": "include/seastar/core/internal/poll.hh", "line": 27, "offset": 833}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b7151ad466d99220c37a7d0b39dfa55ea1fde1ab8d4f5b7f51e70a44aeac8250", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++23-dev": {"dependency_fingerprint": "b0efc7a01de1fa7ae250cd8c048aec93177504f52a4eb122f238c451f534f873", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++23-release": {"dependency_fingerprint": "9b5c63933427654838b02a888fdce71481ab88256619f957e70269ffce78270e", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-debug": {"dependency_fingerprint": "99849d8340dacb7b8c6885edfbf2be3b8367de007b9f7502f229d6dabf3361fb", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-dev": {"dependency_fingerprint": "df072fe53e90977f8ccec230456c732416f8633f584f91476300dae214f50929", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-release": {"dependency_fingerprint": "fc1f9e6677e71d0283ce23f56cc24107be066c211ddd56b09bbb36a060ba74d8", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt pollable_fd_released(self) -> bool
+//@ antt resources_released(self) -> bool
 //@ requires true
 //@ ensures pollable_fd_released(self)
+//@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_ceeaee8f61c31689bc47(type_3cca4e168a1830b8& self) noexcept;
-
 //@ target seastar::internal::make_pollfn(type-parameter-0-0 &&)
 //@ bind {"canonical_signature": "std::unique_ptr<seastar::pollfn> (type-parameter-0-0 &&)", "id": "clang:eae0783d70f84f091fdf3cee72cc61cf6efa75123b8d790d3f324200470c3932", "owner": {"column": 34, "file": "include/seastar/core/internal/poll.hh", "line": 64, "offset": 2068}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "b7151ad466d99220c37a7d0b39dfa55ea1fde1ab8d4f5b7f51e70a44aeac8250", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++23-dev": {"dependency_fingerprint": "b0efc7a01de1fa7ae250cd8c048aec93177504f52a4eb122f238c451f534f873", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++23-release": {"dependency_fingerprint": "9b5c63933427654838b02a888fdce71481ab88256619f957e70269ffce78270e", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-debug": {"dependency_fingerprint": "99849d8340dacb7b8c6885edfbf2be3b8367de007b9f7502f229d6dabf3361fb", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-dev": {"dependency_fingerprint": "df072fe53e90977f8ccec230456c732416f8633f584f91476300dae214f50929", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}, "c++26-release": {"dependency_fingerprint": "fc1f9e6677e71d0283ce23f56cc24107be066c211ddd56b09bbb36a060ba74d8", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "20bb6f058eeb37b1accf1839fce9a962370c3b1ed2e342c7c139b14e97e4b4a9"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [{"extent": {"begin": {"column": 11, "file": "include/seastar/core/internal/poll.hh", "line": 61, "offset": 1970}, "end": {"column": 24, "file": "include/seastar/core/internal/poll.hh", "line": 61, "offset": 1983}}, "kind": "TemplateTypeParameter", "name": "Func"}], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -160,6 +166,7 @@ void contract_ceeaee8f61c31689bc47(type_3cca4e168a1830b8& self) noexcept;
 //@ ensures pollable_fd_result_consistent(result)
 //@ throws true
 //@ modifies func
+//@ ensures &result != nullptr
 type_757a7e4a6db6d5dd contract_eae0783d70f84f091fdf(type_4201cba68c0c3f34 func);
 
 //@ target seastar::simple_pollfn::try_enter_interrupt_mode()

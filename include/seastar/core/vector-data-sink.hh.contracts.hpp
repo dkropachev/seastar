@@ -26,6 +26,7 @@ struct record_0f458f6726e90e0dca77;
 //@ ensures vector_sink_buffer_valid(self) && vector_sink_append_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_109ed4142ac6ce76fe45(type_2e772ba0e6bd6dc5& self);
 
 //@ target seastar::vector_data_sink::put(std::span<seastar::temporary_buffer<char>>)
@@ -38,6 +39,7 @@ type_985ccee9f848aaa0 contract_109ed4142ac6ce76fe45(type_2e772ba0e6bd6dc5& self)
 //@ ensures vector_sink_buffer_valid(self) && vector_sink_append_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._v != nullptr
 type_985ccee9f848aaa0 contract_57ef1f8ea9d7184e20f6(type_2e772ba0e6bd6dc5& self, type_7733aff5b35b3512 bufs);
 
 //@ target seastar::vector_data_sink::vector_data_sink(std::vector<seastar::net::packet> &)
@@ -46,6 +48,7 @@ type_985ccee9f848aaa0 contract_57ef1f8ea9d7184e20f6(type_2e772ba0e6bd6dc5& self,
 //@ antt oom_allocation_boundary_218() -> bool
 //@ requires oom_allocation_boundary_218()
 //@ ensures vector_sink_buffer_valid(self)
+//@ ensures self._v == v
 //@ throws true
 //@ modifies self
 //@ modifies v

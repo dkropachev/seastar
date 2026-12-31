@@ -58,6 +58,7 @@ struct record_c54c7e869829fd773358;
 //@ requires cpu_resource_layout_valid(self)
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self) && cpu_resource_allocation_consistent(self, result)
+//@ ensures result == (self._topology != nullptr)
 //@ throws false
 //@ modifies nothing
 bool contract_0aeaf40e287b8eaf3a4f(const type_05e1d7a3773dcf04& self) noexcept;
@@ -70,6 +71,7 @@ bool contract_0aeaf40e287b8eaf3a4f(const type_05e1d7a3773dcf04& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_0ef6d09067e742d627e5(type_05e1d7a3773dcf04& self);
 
 //@ target seastar::resource::io_queue_topology::~io_queue_topology()
@@ -80,18 +82,16 @@ void contract_0ef6d09067e742d627e5(type_05e1d7a3773dcf04& self);
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8248e458a6e695f76490(type_8e6ef12561f5e14b& self);
 
 //@ target seastar::resource::io_queue_topology::io_queue_topology(const seastar::resource::io_queue_topology &)
 //@ bind {"canonical_signature": "void (const seastar::resource::io_queue_topology &)", "id": "clang:9a677c16fc5f88870a443e7d4f1502b66ab733f2963669fcfa5662e965e4e2a9", "owner": {"column": 5, "file": "include/seastar/core/resource.hh", "line": 116, "offset": 2778}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "1da6ca94e8171a04c372ad48005a073ed4ecdc98384df89687cfbfd5a3217c85", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "d7e7a4562e56238b9fb266e56fc4a936bc53c1bf0ab76257f85e15ac3a10220f"}, "c++23-dev": {"dependency_fingerprint": "249f956f229c6b486b747189474010fc63dde51234ca4708bf121bab31d4ec6c", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "d7e7a4562e56238b9fb266e56fc4a936bc53c1bf0ab76257f85e15ac3a10220f"}, "c++23-release": {"dependency_fingerprint": "59bd8ec223fd756dc691dd08f9724d9e685174e47eb43a8b8e2c24f0c94b6135", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "d7e7a4562e56238b9fb266e56fc4a936bc53c1bf0ab76257f85e15ac3a10220f"}, "c++26-debug": {"dependency_fingerprint": "485fcd34c897f9881f7139022d75ca9d70995f66daa9323cba4d231de1b233d4", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "d7e7a4562e56238b9fb266e56fc4a936bc53c1bf0ab76257f85e15ac3a10220f"}, "c++26-dev": {"dependency_fingerprint": "d5eb1a22cd88f96b5b2ead28e78823f81b9eae742613832edb725ef4fe32cae1", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "d7e7a4562e56238b9fb266e56fc4a936bc53c1bf0ab76257f85e15ac3a10220f"}, "c++26-release": {"dependency_fingerprint": "784e409819a02ef5b01c478a400bc5824fe5940c76d0099cc695fbf85b9e2985", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "d7e7a4562e56238b9fb266e56fc4a936bc53c1bf0ab76257f85e15ac3a10220f"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_cpu_resource_layout_valid(arg0) -> bool
-//@ antt hwloc_ffi_219() -> bool
-//@ requires source_cpu_resource_layout_valid(arg0)
-//@ requires hwloc_ffi_219()
-//@ ensures cpu_resource_layout_valid(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_9a677c16fc5f88870a44(type_8e6ef12561f5e14b& self, type_60d31395cfd4904f arg0);
 
 //@ target seastar::resource::hwloc::internal::topology_holder::topology_holder() noexcept
@@ -100,6 +100,7 @@ void contract_9a677c16fc5f88870a44(type_8e6ef12561f5e14b& self, type_60d31395cfd
 //@ antt hwloc_ffi_219() -> bool
 //@ requires hwloc_ffi_219()
 //@ ensures cpu_resource_layout_valid(self)
+//@ ensures self._topology == 0
 //@ throws false
 //@ modifies self
 void contract_bcd937d1020c5616d6a8(type_05e1d7a3773dcf04& self) noexcept;

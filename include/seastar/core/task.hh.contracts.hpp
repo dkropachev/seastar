@@ -22,6 +22,7 @@ struct record_af7ad299e77cb261a508;
 //@ antt task_scheduling_invariant(self) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures task_scheduling_invariant(self)
+//@ ensures self._sg == old(self._sg)
 //@ throws false
 //@ modifies self
 void contract_0a3311b23db739515f89(type_ced7918b8278458d& self) noexcept;
@@ -33,6 +34,7 @@ void contract_0a3311b23db739515f89(type_ced7918b8278458d& self) noexcept;
 //@ antt task_context_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures task_context_consistent(self, result)
+//@ ensures result == self._resume_point
 //@ throws true
 //@ modifies nothing
 type_60ce8a633809b33c contract_0f951d0f03c292d61bee(const type_ced7918b8278458d& self);
@@ -48,6 +50,7 @@ type_60ce8a633809b33c contract_0f951d0f03c292d61bee(const type_ced7918b8278458d&
 //@ ensures task_disposed_after_run(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_348ed9802199d554c637(type_ced7918b8278458d& self) noexcept;
 
 //@ target seastar::task::get_backtrace() const
@@ -59,6 +62,7 @@ void contract_348ed9802199d554c637(type_ced7918b8278458d& self) noexcept;
 //@ ensures task_context_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_3e3e95fa51130c8c contract_394beb9d14c0616567be(const type_ced7918b8278458d& self);
 
 //@ target seastar::task::task(seastar::scheduling_group) noexcept
@@ -67,6 +71,7 @@ type_3e3e95fa51130c8c contract_394beb9d14c0616567be(const type_ced7918b8278458d&
 //@ antt task_sg_bound(self) -> bool
 //@ requires true
 //@ ensures task_sg_bound(self)
+//@ ensures self._sg == sg
 //@ throws false
 //@ modifies self
 void contract_4108d9577c32850a51e1(type_ced7918b8278458d& self, type_d4ff23ae7cf91a39 sg) noexcept;
@@ -80,6 +85,7 @@ void contract_4108d9577c32850a51e1(type_ced7918b8278458d& self, type_d4ff23ae7cf
 //@ ensures task_handle_bound(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_554dd0f36047a30b contract_4baad8314746471a7b16(type_ced7918b8278458d& self) noexcept;
 
 //@ target seastar::task::set_scheduling_group(seastar::scheduling_group) noexcept
@@ -91,6 +97,7 @@ type_554dd0f36047a30b contract_4baad8314746471a7b16(type_ced7918b8278458d& self)
 //@ ensures task_context_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._sg != nullptr
 type_d4ff23ae7cf91a39 contract_56841590ff224c1fc4e7(type_ced7918b8278458d& self, type_d4ff23ae7cf91a39 new_sg) noexcept;
 
 //@ target seastar::task::~task()
@@ -101,6 +108,7 @@ type_d4ff23ae7cf91a39 contract_56841590ff224c1fc4e7(type_ced7918b8278458d& self,
 //@ ensures task_storage_reclaimed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7944d800b167ff5119fd(type_ced7918b8278458d& self);
 
 //@ target seastar::task::group() const
@@ -110,6 +118,7 @@ void contract_7944d800b167ff5119fd(type_ced7918b8278458d& self);
 //@ antt task_context_consistent(self, result) -> bool
 //@ requires on_owner_shard(self)
 //@ ensures task_context_consistent(self, result)
+//@ ensures result == self._sg
 //@ throws true
 //@ modifies nothing
 type_d4ff23ae7cf91a39 contract_a3008ca55ed0e4b75021(const type_ced7918b8278458d& self);
@@ -123,5 +132,6 @@ type_d4ff23ae7cf91a39 contract_a3008ca55ed0e4b75021(const type_ced7918b8278458d&
 //@ ensures task_scheduling_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._resume_point == sl
 void contract_e49583556061955c17c0(type_ced7918b8278458d& self, type_60ce8a633809b33c sl);
 }

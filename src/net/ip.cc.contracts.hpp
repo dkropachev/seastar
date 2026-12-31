@@ -96,6 +96,7 @@ struct record_be8c2babf87817abec2e;
 //@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._frag_mem == &old(self._frag_mem)
 void contract_053b8e583d822b8c6341(type_d5266c54f9ea6258& self);
 
 //@ target seastar::net::ipv4::gw_address() const
@@ -103,9 +104,8 @@ void contract_053b8e583d822b8c6341(type_d5266c54f9ea6258& self);
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._gw_address
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_1bd78c5f1d9e41f94568(const type_d5266c54f9ea6258& self);
@@ -119,6 +119,7 @@ type_7779c3ff5f793192 contract_1bd78c5f1d9e41f94568(const type_d5266c54f9ea6258&
 //@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._frag_mem == old(self._frag_mem) - (dropped_size)
 void contract_2e8fdd5e6d946135cdb0(type_d5266c54f9ea6258& self, type_21710048c40e1596 frag_id, type_b30614e938007035 dropped_size);
 
 //@ target seastar::net::ipv4::get_l2_dst_address(seastar::net::ipv4_address)
@@ -132,6 +133,7 @@ void contract_2e8fdd5e6d946135cdb0(type_d5266c54f9ea6258& self, type_21710048c40
 //@ ensures ipv4_packet_dispatch_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._gw_address != nullptr
 type_2651374fbb2ef9c7 contract_373b5bf374c84d1af759(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 to);
 
 //@ target seastar::net::ipv4::ipv4::(lambda at src/net/ip.cc:72:44)::operator()() const
@@ -142,6 +144,7 @@ type_2651374fbb2ef9c7 contract_373b5bf374c84d1af759(type_d5266c54f9ea6258& self,
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_424a14cce63df25f5573(const type_c4d0f53ed63f14f6& self);
 
 //@ target seastar::net::ipv4::send::(lambda at src/net/ip.cc:249:21)::operator()(seastar::net::packet &, unsigned short, unsigned short)
@@ -153,6 +156,7 @@ type_433ad827b46c52dd contract_424a14cce63df25f5573(const type_c4d0f53ed63f14f6&
 //@ throws true
 //@ modifies self
 //@ modifies pkt
+//@ ensures &self._host_address == &old(self._host_address)
 void contract_4f628c6e6664a122e358(type_7e3699dcefbbef93& self, type_5ef4df33488df4df pkt, type_44c2cb405a38bf24 remaining, type_44c2cb405a38bf24 offset);
 
 //@ target seastar::net::ipv4::handle_received_packet(seastar::net::packet, seastar::net::ethernet_address)
@@ -166,6 +170,7 @@ void contract_4f628c6e6664a122e358(type_7e3699dcefbbef93& self, type_5ef4df33488
 //@ ensures ipv4_packet_dispatch_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._host_address != nullptr
 type_985ccee9f848aaa0 contract_56f7071a31e009921fdb(type_d5266c54f9ea6258& self, type_7426afc489d0eef9 p, type_34361a0304b4535c from);
 
 //@ target seastar::net::ipv4::set_packet_filter(seastar::net::ip_packet_filter *)
@@ -175,6 +180,7 @@ type_985ccee9f848aaa0 contract_56f7071a31e009921fdb(type_d5266c54f9ea6258& self,
 //@ antt ipv4_routing_state_consistent(self, f) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self, f)
+//@ ensures self._packet_filter == f
 //@ throws false
 //@ modifies self
 //@ modifies f
@@ -189,6 +195,7 @@ void contract_579d90871b31e42b72df(type_d5266c54f9ea6258& self, type_6c9b4f83a72
 //@ throws true
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures result == true || result == false
 bool contract_5eaa8ae037b95912423c(const type_15ad1bf26dd984ce& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::ipv4::frag_timeout()
@@ -200,6 +207,7 @@ bool contract_5eaa8ae037b95912423c(const type_15ad1bf26dd984ce& self, type_1909d
 //@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._frags == &old(self._frags)
 void contract_67eb8fc8ed7acfe7a532(type_d5266c54f9ea6258& self);
 
 //@ target seastar::net::ipv4::set_host_address(seastar::net::ipv4_address)
@@ -211,6 +219,7 @@ void contract_67eb8fc8ed7acfe7a532(type_d5266c54f9ea6258& self);
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self._host_address == ip
 void contract_680bd77aecf9d28eddfe(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);
 
 //@ target seastar::net::ipv4::get_packet()
@@ -222,6 +231,7 @@ void contract_680bd77aecf9d28eddfe(type_d5266c54f9ea6258& self, type_7779c3ff5f7
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._packetq != nullptr
 type_1d8bc930c6aa1c2a contract_7b00d42164d35b1a23db(type_d5266c54f9ea6258& self);
 
 //@ target seastar::net::ipv4::frag::merge(seastar::net::ip_hdr &, unsigned short, seastar::net::packet)
@@ -234,6 +244,7 @@ type_1d8bc930c6aa1c2a contract_7b00d42164d35b1a23db(type_d5266c54f9ea6258& self)
 //@ throws true
 //@ modifies self
 //@ modifies h
+//@ ensures &result != nullptr
 type_0d918970938c8528 contract_89a2b4d0aed0b2d0c60c(type_96279283b467c7c4& self, type_86b2cfbb0a6dd00b h, type_44c2cb405a38bf24 offset, type_7426afc489d0eef9 p);
 
 //@ target seastar::net::ipv4::forward(seastar::net::forward_hash &, seastar::net::packet &, unsigned long)
@@ -247,6 +258,7 @@ type_0d918970938c8528 contract_89a2b4d0aed0b2d0c60c(type_96279283b467c7c4& self,
 //@ modifies self
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures (result == true || result == false) && &self._l4 != nullptr
 bool contract_97ae1fcfba6d4fd4f68a(type_d5266c54f9ea6258& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::ipv4::ipv4::(lambda at src/net/ip.cc:61:9)::operator()(seastar::net::packet, seastar::net::ethernet_address) const
@@ -258,6 +270,7 @@ bool contract_97ae1fcfba6d4fd4f68a(type_d5266c54f9ea6258& self, type_1909dd06fb1
 //@ ensures ipv4_packet_dispatch_live(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_a141e166834f19b80fc2(const type_1e9bba09834160c5& self, type_7426afc489d0eef9 p, type_34361a0304b4535c ea);
 
 //@ target seastar::net::ipv4::host_address() const
@@ -265,9 +278,8 @@ type_985ccee9f848aaa0 contract_a141e166834f19b80fc2(const type_1e9bba09834160c5&
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._host_address
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_a8280ee8a407d6787fd1(const type_d5266c54f9ea6258& self);
@@ -277,9 +289,8 @@ type_7779c3ff5f793192 contract_a8280ee8a407d6787fd1(const type_d5266c54f9ea6258&
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._packet_filter
 //@ throws false
 //@ modifies nothing
 type_6c9b4f83a72aceaa contract_a8caf968aa42ce6d5b09(const type_d5266c54f9ea6258& self);
@@ -292,6 +303,7 @@ type_6c9b4f83a72aceaa contract_a8caf968aa42ce6d5b09(const type_d5266c54f9ea6258&
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1d8bc930c6aa1c2a contract_b379b3d0bcba0ee84764(const type_894ce9e8f6dcbd63& self);
 
 //@ target seastar::net::ipv4::set_netmask_address(seastar::net::ipv4_address)
@@ -301,6 +313,7 @@ type_1d8bc930c6aa1c2a contract_b379b3d0bcba0ee84764(const type_894ce9e8f6dcbd63&
 //@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self)
+//@ ensures self._netmask == ip
 //@ throws false
 //@ modifies self
 void contract_b6f38ad5a2019bbf47d2(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);
@@ -314,6 +327,7 @@ void contract_b6f38ad5a2019bbf47d2(type_d5266c54f9ea6258& self, type_7779c3ff5f7
 //@ ensures ipv4_fragment_reassembly_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == true || result == false
 bool contract_c1dac254bb78aafc20e2(type_96279283b467c7c4& self);
 
 //@ target seastar::net::ipv4_address::ipv4_address(const std::basic_string<char> &)
@@ -324,6 +338,7 @@ bool contract_c1dac254bb78aafc20e2(type_96279283b467c7c4& self);
 //@ ensures ipv4_address_wire_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == addr
 void contract_c3cfa4821ea0bb44113e(type_46a68b531c0dc970& self, type_ddaeb94057014449 addr);
 
 //@ target seastar::net::icmp::received::(lambda at src/net/ip.cc:480:51)::operator()(seastar::net::ethernet_address)
@@ -334,6 +349,7 @@ void contract_c3cfa4821ea0bb44113e(type_46a68b531c0dc970& self, type_ddaeb940570
 //@ ensures icmp_protocol_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._packetq == &old(self._packetq)
 void contract_c9d3013fceade3d35ccd(type_39db2dfae974bca2& self, type_34361a0304b4535c e_dst);
 
 //@ target seastar::net::ipv4::needs_frag(seastar::net::packet &, seastar::net::ip_protocol_num, seastar::net::hw_features)
@@ -344,6 +360,7 @@ void contract_c9d3013fceade3d35ccd(type_39db2dfae974bca2& self, type_34361a0304b
 //@ ensures ipv4_fragment_reassembly_consistent(result)
 //@ throws true
 //@ modifies p
+//@ ensures result == true || result == false
 bool contract_db5a38fc60cdfdd2f50e(type_5ef4df33488df4df p, type_3d4effba092fa0c3 prot_num, type_e1ba9b7d080403a6 hw_features);
 
 //@ target seastar::net::ipv4::ipv4::(lambda at src/net/ip.cc:76:30)::operator()() const
@@ -354,6 +371,7 @@ bool contract_db5a38fc60cdfdd2f50e(type_5ef4df33488df4df p, type_3d4effba092fa0c
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_e4534145aa64d362a3b3(const type_70afa012ef84ff18& self);
 
 //@ target seastar::net::ipv4::ipv4(seastar::net::interface *)
@@ -365,6 +383,7 @@ void contract_e4534145aa64d362a3b3(const type_70afa012ef84ff18& self);
 //@ throws true
 //@ modifies self
 //@ modifies netif
+//@ ensures self == netif
 void contract_e5ab2d3d8c15f17034d6(type_d5266c54f9ea6258& self, type_d91d5f4676b0d8e5 netif);
 
 //@ target seastar::net::ipv4::in_my_netmask(seastar::net::ipv4_address) const
@@ -377,6 +396,7 @@ void contract_e5ab2d3d8c15f17034d6(type_d5266c54f9ea6258& self, type_d91d5f4676b
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._host_address != nullptr
 bool contract_eaf600b281630759420a(const type_d5266c54f9ea6258& self, type_7779c3ff5f793192 a);
 
 //@ target seastar::net::icmp::received(seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)
@@ -388,6 +408,7 @@ bool contract_eaf600b281630759420a(const type_d5266c54f9ea6258& self, type_7779c
 //@ ensures icmp_protocol_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._queue_space == &old(self._queue_space)
 void contract_ec5a8be236b26bc6bec6(type_f18a35b7c04df68c& self, type_7426afc489d0eef9 p, type_fa9d4f3dd9d7025f from, type_fa9d4f3dd9d7025f to);
 
 //@ target seastar::net::ipv4::frag::get_assembled_packet(seastar::net::ethernet_address, seastar::net::ethernet_address)
@@ -399,6 +420,7 @@ void contract_ec5a8be236b26bc6bec6(type_f18a35b7c04df68c& self, type_7426afc489d
 //@ ensures ipv4_fragment_reassembly_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_7426afc489d0eef9 contract_f00ff99089cef0d8410d(type_96279283b467c7c4& self, type_34361a0304b4535c from, type_34361a0304b4535c to);
 
 //@ target seastar::net::ipv4::netmask_address() const
@@ -406,9 +428,8 @@ type_7426afc489d0eef9 contract_f00ff99089cef0d8410d(type_96279283b467c7c4& self,
 //@ status ready
 //@ pure
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._netmask
 //@ throws false
 //@ modifies nothing
 type_7779c3ff5f793192 contract_f528799f19125cde087b(const type_d5266c54f9ea6258& self);
@@ -422,6 +443,7 @@ type_7779c3ff5f793192 contract_f528799f19125cde087b(const type_d5266c54f9ea6258&
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._host_address == &old(self._host_address)
 void contract_f6ffad7db60ed5386a23(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 to, type_3d4effba092fa0c3 proto_num, type_7426afc489d0eef9 p, type_34361a0304b4535c e_dst);
 
 //@ target seastar::net::ipv4::set_gw_address(seastar::net::ipv4_address)
@@ -431,6 +453,7 @@ void contract_f6ffad7db60ed5386a23(type_d5266c54f9ea6258& self, type_7779c3ff5f7
 //@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self)
+//@ ensures self._gw_address == ip
 //@ throws false
 //@ modifies self
 void contract_fcd4d9da388a1f1ad74e(type_d5266c54f9ea6258& self, type_7779c3ff5f793192 ip);

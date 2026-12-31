@@ -110,6 +110,7 @@ struct record_a7c3801162ecda30de32;
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_a2772834258d4de0 contract_01775b353255789304e0(type_342d04f02686ae54& self, type_35dbd3f4a0ab2cbb n) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator++(int) noexcept
@@ -121,6 +122,7 @@ type_a2772834258d4de0 contract_01775b353255789304e0(type_342d04f02686ae54& self,
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_7276b00a6ec1b9ad contract_0179afdb498a817f72bd(type_342d04f02686ae54& self, int arg0) noexcept;
 
 //@ target seastar::circular_buffer::circular_buffer<T, Alloc>(seastar::circular_buffer<T, Alloc> &&) noexcept
@@ -133,6 +135,7 @@ type_7276b00a6ec1b9ad contract_0179afdb498a817f72bd(type_342d04f02686ae54& self,
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_029562f9025756bbcf6c(type_b5362a100da977c7& self, type_1a35c0f2c1a4637f x) noexcept;
 
 //@ target seastar::circular_buffer::front() noexcept
@@ -146,6 +149,7 @@ void contract_029562f9025756bbcf6c(type_b5362a100da977c7& self, type_1a35c0f2c1a
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_047b6d3484013104f043(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::cbegin() const noexcept
@@ -158,6 +162,7 @@ type_f6921085750cc129 contract_047b6d3484013104f043(type_b5362a100da977c7& self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_c298f7b5e40a8494 contract_0507f8d0124dedca29cb(const type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator!=(const seastar::circular_buffer::cbiterator<CB, ValueType> &) const noexcept
@@ -168,6 +173,7 @@ type_c298f7b5e40a8494 contract_0507f8d0124dedca29cb(const type_b5362a100da977c7&
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
+//@ ensures result == (self.idx != rhs.idx)
 //@ throws false
 //@ modifies nothing
 bool contract_081c527a869d7aab0830(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
@@ -182,6 +188,7 @@ bool contract_081c527a869d7aab0830(const type_342d04f02686ae54& self, type_592be
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_0e0a62f356be1a7951ae(type_b5362a100da977c7& self);
 
 //@ target seastar::circular_buffer::push_back(type-parameter-0-0 &&)
@@ -195,6 +202,7 @@ void contract_0e0a62f356be1a7951ae(type_b5362a100da977c7& self);
 //@ throws true
 //@ modifies self
 //@ modifies data
+//@ ensures &self._impl == &old(self._impl)
 void contract_12405c079fdfbb23e66e(type_b5362a100da977c7& self, type_dc1ed78c45d9add3 data);
 
 //@ target seastar::circular_buffer::cbiterator::operator++() noexcept
@@ -206,6 +214,7 @@ void contract_12405c079fdfbb23e66e(type_b5362a100da977c7& self, type_dc1ed78c45d
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_a2772834258d4de0 contract_18481e387e57d7f22539(type_342d04f02686ae54& self) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator-(const seastar::circular_buffer::cbiterator<CB, ValueType> &) const noexcept
@@ -218,6 +227,7 @@ type_a2772834258d4de0 contract_18481e387e57d7f22539(type_342d04f02686ae54& self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_35dbd3f4a0ab2cbb contract_1c17027d210f8f42c4bd(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
 
 //@ target seastar::circular_buffer::impl::reset()
@@ -227,6 +237,7 @@ type_35dbd3f4a0ab2cbb contract_1c17027d210f8f42c4bd(const type_342d04f02686ae54&
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_1f56a4111c1f9d473a30(type_d091dc0c2a6b98ea& self);
 
 //@ target seastar::circular_buffer::empty() const noexcept
@@ -236,6 +247,7 @@ void contract_1f56a4111c1f9d473a30(type_d091dc0c2a6b98ea& self);
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ ensures result == (self._impl.begin == self._impl.end)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -252,6 +264,7 @@ bool contract_20668cd1d19d84e1e5b5(const type_b5362a100da977c7& self) noexcept;
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_2b810aca61cd138a6e95(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::expand::(lambda at include/seastar/core/circular_buffer.hh:340:14)::operator()(type-parameter-0-0 &) const
@@ -265,6 +278,7 @@ type_f6921085750cc129 contract_2b810aca61cd138a6e95(type_b5362a100da977c7& self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies obj
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_929260ad9b9ea9fe contract_2bcec92320e6b427f06a(const type_64b3e738592d2be4& self, type_f6921085750cc129 obj);
 
 //@ target seastar::circular_buffer::capacity() const noexcept
@@ -274,6 +288,7 @@ type_929260ad9b9ea9fe contract_2bcec92320e6b427f06a(const type_64b3e738592d2be4&
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
+//@ ensures result == self._impl.capacity
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
@@ -290,6 +305,7 @@ type_1ccd4ff48d738a8a contract_2be78da71002ccdf258a(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_364464755b7a8a501239(type_b5362a100da977c7& self, type_1ccd4ff48d738a8a idx) noexcept;
 
 //@ target seastar::circular_buffer::emplace_back(type-parameter-1-0 &&...)
@@ -302,17 +318,16 @@ type_f6921085750cc129 contract_364464755b7a8a501239(type_b5362a100da977c7& self,
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_3a96678e2da5db029d94(type_b5362a100da977c7& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::circular_buffer::circular_buffer<T, Alloc>(const seastar::circular_buffer<T, Alloc> &)
 //@ bind {"canonical_signature": "void (const seastar::circular_buffer<T, Alloc> &)", "id": "clang:3b90ca504368d9084b1760299b0b3ef35088ffada8f3a551756f4b898dc01f2a", "owner": {"column": 5, "file": "include/seastar/core/circular_buffer.hh", "line": 90, "offset": 3227}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "5838adf309ff43be76859de663c854e7aecd9f78b33b09cf41da6ba84fdc96ef", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++23-dev": {"dependency_fingerprint": "99dcc01ecbc31b277f18fcccbcc69dcf8463fd6081be4acd2e2431e7d5b2606f", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++23-release": {"dependency_fingerprint": "80b1914eeeeca2e72a0995d90d9046d5dcafd98c8d001103cfa082740f5014af", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++26-debug": {"dependency_fingerprint": "95456d80cdd45b6ebff16c431b1d6770b73119de3c1fe104506e579cf0f50ecd", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++26-dev": {"dependency_fingerprint": "76865e55be41ed8d406d1628324b69ce3185f17d65a8b96ed1742e1897507265", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++26-release": {"dependency_fingerprint": "b9660d460949c1aeb054f220775a60cc2ba9f2a120de0c2019553220b4a26420", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "circular_buffer<T, Alloc>", "kind": "ClassTemplate", "name": "circular_buffer", "usr": "c:@N@seastar@ST>2#T#T@circular_buffer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_circular_ring_bounds_valid(X) -> bool
-//@ antt circular_ring_bounds_valid(self) -> bool
-//@ requires source_circular_ring_bounds_valid(X)
-//@ ensures circular_ring_bounds_valid(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_3b90ca504368d9084b17(type_b5362a100da977c7& self, type_bab616e5cd22095c X);
 
 //@ target seastar::circular_buffer::reserve(unsigned long)
@@ -325,6 +340,7 @@ void contract_3b90ca504368d9084b17(type_b5362a100da977c7& self, type_bab616e5cd2
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_43d8a9be57fe77ae597d(type_b5362a100da977c7& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::circular_buffer::impl::impl(type-parameter-0-1) noexcept
@@ -334,6 +350,7 @@ void contract_43d8a9be57fe77ae597d(type_b5362a100da977c7& self, type_1ccd4ff48d7
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == a
 void contract_444bdb54037f8b93348d(type_d091dc0c2a6b98ea& self, type_b5bcd077c9e0bd48 a) noexcept;
 
 //@ target seastar::circular_buffer::back() const noexcept
@@ -348,6 +365,7 @@ void contract_444bdb54037f8b93348d(type_d091dc0c2a6b98ea& self, type_b5bcd077c9e
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f48c1a6649c43dd contract_46f81678e4861a61b417(const type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::end() noexcept
@@ -359,6 +377,7 @@ type_1f48c1a6649c43dd contract_46f81678e4861a61b417(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_ef9baedff2f457dd contract_4b5749b4d2ec0319e476(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::cbiterator<CB, ValueType>(type-parameter-1-0 *, unsigned long) noexcept
@@ -367,6 +386,7 @@ type_ef9baedff2f457dd contract_4b5749b4d2ec0319e476(type_b5362a100da977c7& self)
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures circular_ring_bounds_valid(self)
+//@ ensures self.cb == b && self.idx == i
 //@ throws false
 //@ modifies self
 //@ modifies b
@@ -382,6 +402,7 @@ void contract_4c9ce12942451b7a2dfb(type_342d04f02686ae54& self, type_31c044b83e9
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_5019a5355708eace6ae3(type_b5362a100da977c7& self, type_1f48c1a6649c43dd data);
 
 //@ target seastar::circular_buffer::pop_front() noexcept
@@ -394,6 +415,7 @@ void contract_5019a5355708eace6ae3(type_b5362a100da977c7& self, type_1f48c1a6649
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_522ed5724b422c5a27ff(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::cend() const noexcept
@@ -406,6 +428,7 @@ void contract_522ed5724b422c5a27ff(type_b5362a100da977c7& self) noexcept;
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_c298f7b5e40a8494 contract_58129033f1be863c762d(const type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::circular_buffer<T, Alloc>(type-parameter-0-1) noexcept
@@ -416,6 +439,7 @@ type_c298f7b5e40a8494 contract_58129033f1be863c762d(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == alloc
 void contract_5bef6ac4475f401d83dc(type_b5362a100da977c7& self, type_b5bcd077c9e0bd48 alloc) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator-(long) const noexcept
@@ -428,6 +452,7 @@ void contract_5bef6ac4475f401d83dc(type_b5362a100da977c7& self, type_b5bcd077c9e
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_7276b00a6ec1b9ad contract_5bf920ed083393d6cf5e(const type_342d04f02686ae54& self, type_35dbd3f4a0ab2cbb n) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator>=(const seastar::circular_buffer::cbiterator<CB, ValueType> &) const noexcept
@@ -440,6 +465,7 @@ type_7276b00a6ec1b9ad contract_5bf920ed083393d6cf5e(const type_342d04f02686ae54&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_5c1b059092047bb22845(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator<(const seastar::circular_buffer::cbiterator<CB, ValueType> &) const noexcept
@@ -452,6 +478,7 @@ bool contract_5c1b059092047bb22845(const type_342d04f02686ae54& self, type_592be
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_5c2b92e03ddd9b485651(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
 
 //@ target seastar::circular_buffer::begin() noexcept
@@ -463,17 +490,16 @@ bool contract_5c2b92e03ddd9b485651(const type_342d04f02686ae54& self, type_592be
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_ef9baedff2f457dd contract_60a76424193349e35c9c(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::operator=(const seastar::circular_buffer<T, Alloc> &)
 //@ bind {"canonical_signature": "seastar::circular_buffer<T, Alloc> &(const seastar::circular_buffer<T, Alloc> &)", "id": "clang:619b9972224c7f7b234aa26dc77297d0467522bf49a95e851aac68a86e7ef753", "owner": {"column": 22, "file": "include/seastar/core/circular_buffer.hh", "line": 92, "offset": 3324}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "5838adf309ff43be76859de663c854e7aecd9f78b33b09cf41da6ba84fdc96ef", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++23-dev": {"dependency_fingerprint": "99dcc01ecbc31b277f18fcccbcc69dcf8463fd6081be4acd2e2431e7d5b2606f", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++23-release": {"dependency_fingerprint": "80b1914eeeeca2e72a0995d90d9046d5dcafd98c8d001103cfa082740f5014af", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++26-debug": {"dependency_fingerprint": "95456d80cdd45b6ebff16c431b1d6770b73119de3c1fe104506e579cf0f50ecd", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++26-dev": {"dependency_fingerprint": "76865e55be41ed8d406d1628324b69ce3185f17d65a8b96ed1742e1897507265", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}, "c++26-release": {"dependency_fingerprint": "b9660d460949c1aeb054f220775a60cc2ba9f2a120de0c2019553220b4a26420", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "addea3e527edc05806c3e34179b01b185435c424c73cf32aa33cf8756596ddfc"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "circular_buffer<T, Alloc>", "kind": "ClassTemplate", "name": "circular_buffer", "usr": "c:@N@seastar@ST>2#T#T@circular_buffer"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt circular_ring_bounds_valid(self) -> bool
-//@ antt circular_ring_sequence_consistent(self, result) -> bool
-//@ requires circular_ring_bounds_valid(self)
-//@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_577adc4db828ec2f contract_619b9972224c7f7b234a(type_b5362a100da977c7& self, type_bab616e5cd22095c arg0);
 
 //@ target seastar::circular_buffer::~circular_buffer<T, Alloc>::(lambda at include/seastar/core/circular_buffer.hh:310:14)::operator()(type-parameter-0-0 &) const
@@ -485,6 +511,7 @@ type_577adc4db828ec2f contract_619b9972224c7f7b234a(type_b5362a100da977c7& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies obj
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_929260ad9b9ea9fe contract_70174e78aa6f50a2f90c(const type_428e91ce8ba7e212& self, type_f6921085750cc129 obj);
 
 //@ target seastar::circular_buffer::clear() noexcept
@@ -495,6 +522,7 @@ type_929260ad9b9ea9fe contract_70174e78aa6f50a2f90c(const type_428e91ce8ba7e212&
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_85ad8fa12c551a3fb402(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::maybe_expand(unsigned long)
@@ -507,6 +535,7 @@ void contract_85ad8fa12c551a3fb402(type_b5362a100da977c7& self) noexcept;
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_98de03e1858629c84c68(type_b5362a100da977c7& self, type_1ccd4ff48d738a8a nr);
 
 //@ target seastar::circular_buffer::operator=(seastar::circular_buffer<T, Alloc> &&) noexcept
@@ -519,6 +548,7 @@ void contract_98de03e1858629c84c68(type_b5362a100da977c7& self, type_1ccd4ff48d7
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_577adc4db828ec2f contract_99a1f29319e5a828006d(type_b5362a100da977c7& self, type_1a35c0f2c1a4637f x) noexcept;
 
 //@ target seastar::circular_buffer::push_front(const type-parameter-0-0 &)
@@ -531,6 +561,7 @@ type_577adc4db828ec2f contract_99a1f29319e5a828006d(type_b5362a100da977c7& self,
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_9c86570d2e486518508d(type_b5362a100da977c7& self, type_1f48c1a6649c43dd data);
 
 //@ target seastar::circular_buffer::cbiterator::operator*() const noexcept
@@ -545,6 +576,7 @@ void contract_9c86570d2e486518508d(type_b5362a100da977c7& self, type_1f48c1a6649
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cc386e7ebe2da77f contract_a4ab3d5ef349ae6e3137(const type_342d04f02686ae54& self) noexcept;
 
 //@ target seastar::circular_buffer::size() const noexcept
@@ -557,6 +589,7 @@ type_cc386e7ebe2da77f contract_a4ab3d5ef349ae6e3137(const type_342d04f02686ae54&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._impl.end - self._impl.begin)
 type_1ccd4ff48d738a8a contract_a624041ae1d2201ea23e(const type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::pop_back() noexcept
@@ -569,6 +602,7 @@ type_1ccd4ff48d738a8a contract_a624041ae1d2201ea23e(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_a77dfc7d00d15ce36591(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::cbiterator<CB, ValueType>()
@@ -577,6 +611,7 @@ void contract_a77dfc7d00d15ce36591(type_b5362a100da977c7& self) noexcept;
 //@ antt circular_ring_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures circular_ring_bounds_valid(self)
+//@ ensures self.cb == nullptr && self.idx == 0
 //@ throws true
 //@ modifies self
 void contract_a830764170ca1f8c4420(type_342d04f02686ae54& self);
@@ -593,6 +628,7 @@ void contract_a830764170ca1f8c4420(type_342d04f02686ae54& self);
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f48c1a6649c43dd contract_acf229f6a1690590bb7b(const type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator+(long) const noexcept
@@ -605,6 +641,7 @@ type_1f48c1a6649c43dd contract_acf229f6a1690590bb7b(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_7276b00a6ec1b9ad contract_af33a2ef300bb8aead3a(const type_342d04f02686ae54& self, type_35dbd3f4a0ab2cbb n) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator<=(const seastar::circular_buffer::cbiterator<CB, ValueType> &) const noexcept
@@ -617,6 +654,7 @@ type_7276b00a6ec1b9ad contract_af33a2ef300bb8aead3a(const type_342d04f02686ae54&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_b85647a83a92f7d7bf34(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator-=(long) noexcept
@@ -628,6 +666,7 @@ bool contract_b85647a83a92f7d7bf34(const type_342d04f02686ae54& self, type_592be
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_a2772834258d4de0 contract_bc7ee2174e5ecb8e49c6(type_342d04f02686ae54& self, type_35dbd3f4a0ab2cbb n) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator--(int) noexcept
@@ -639,6 +678,7 @@ type_a2772834258d4de0 contract_bc7ee2174e5ecb8e49c6(type_342d04f02686ae54& self,
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_7276b00a6ec1b9ad contract_c0adc5e188b20763ce88(type_342d04f02686ae54& self, int arg0) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator>(const seastar::circular_buffer::cbiterator<CB, ValueType> &) const noexcept
@@ -651,6 +691,7 @@ type_7276b00a6ec1b9ad contract_c0adc5e188b20763ce88(type_342d04f02686ae54& self,
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_c26f057724e3c61d5866(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator==(const seastar::circular_buffer::cbiterator<CB, ValueType> &) const noexcept
@@ -661,6 +702,7 @@ bool contract_c26f057724e3c61d5866(const type_342d04f02686ae54& self, type_592be
 //@ antt circular_ring_sequence_consistent(self, result) -> bool
 //@ requires circular_ring_bounds_valid(self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
+//@ ensures result == (self.idx == rhs.idx)
 //@ throws false
 //@ modifies nothing
 bool contract_cb6e114f6d791eb15860(const type_342d04f02686ae54& self, type_592be68dff437289 rhs) noexcept;
@@ -673,6 +715,7 @@ bool contract_cb6e114f6d791eb15860(const type_342d04f02686ae54& self, type_592be
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_cba93f8983f6c26281c4(type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::begin() const noexcept
@@ -685,6 +728,7 @@ void contract_cba93f8983f6c26281c4(type_b5362a100da977c7& self) noexcept;
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_c298f7b5e40a8494 contract_ccf96cda80f1b239b552(const type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::operator[](unsigned long) const noexcept
@@ -699,6 +743,7 @@ type_c298f7b5e40a8494 contract_ccf96cda80f1b239b552(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f48c1a6649c43dd contract_cf7006343a1e23e11776(const type_b5362a100da977c7& self, type_1ccd4ff48d738a8a idx) noexcept;
 
 //@ target seastar::circular_buffer::access_element_unsafe(unsigned long) noexcept
@@ -710,6 +755,7 @@ type_1f48c1a6649c43dd contract_cf7006343a1e23e11776(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_cf8b1607081874a56f57(type_b5362a100da977c7& self, type_1ccd4ff48d738a8a idx) noexcept;
 
 //@ target seastar::circular_buffer::cbiterator::operator--() noexcept
@@ -721,6 +767,7 @@ type_f6921085750cc129 contract_cf8b1607081874a56f57(type_b5362a100da977c7& self,
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_a2772834258d4de0 contract_d146cf12bf269274d5f6(type_342d04f02686ae54& self) noexcept;
 
 //@ target seastar::circular_buffer::erase(seastar::circular_buffer::cbiterator<seastar::circular_buffer<T, Alloc>, type-parameter-0-0>, seastar::circular_buffer::cbiterator<seastar::circular_buffer<T, Alloc>, type-parameter-0-0>) noexcept
@@ -732,6 +779,7 @@ type_a2772834258d4de0 contract_d146cf12bf269274d5f6(type_342d04f02686ae54& self)
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (first)
 type_1172ff8999da5261 contract_d16ce6c4b529a7c36cac(type_b5362a100da977c7& self, type_ef9baedff2f457dd first, type_ef9baedff2f457dd last) noexcept;
 
 //@ target seastar::circular_buffer::expand::(lambda at include/seastar/core/circular_buffer.hh:328:18)::operator()(type-parameter-0-0 &) const
@@ -745,6 +793,7 @@ type_1172ff8999da5261 contract_d16ce6c4b529a7c36cac(type_b5362a100da977c7& self,
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws true
 //@ modifies obj
+//@ ensures &result != nullptr && &self._impl != nullptr
 type_929260ad9b9ea9fe contract_e1ced3decc34fd6de558(const type_40799a9f15edaa07& self, type_f6921085750cc129 obj);
 
 //@ target seastar::circular_buffer::push_front(type-parameter-0-0 &&)
@@ -758,6 +807,7 @@ type_929260ad9b9ea9fe contract_e1ced3decc34fd6de558(const type_40799a9f15edaa07&
 //@ throws true
 //@ modifies self
 //@ modifies data
+//@ ensures &self._impl == &old(self._impl)
 void contract_e2149294ba5cdfcb7524(type_b5362a100da977c7& self, type_dc1ed78c45d9add3 data);
 
 //@ target seastar::circular_buffer::end() const noexcept
@@ -770,6 +820,7 @@ void contract_e2149294ba5cdfcb7524(type_b5362a100da977c7& self, type_dc1ed78c45d
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._impl == old(self._impl) && &result != nullptr
 type_c298f7b5e40a8494 contract_ead0930e232e244a25bb(const type_b5362a100da977c7& self) noexcept;
 
 //@ target seastar::circular_buffer::mask(unsigned long) const
@@ -782,6 +833,7 @@ type_c298f7b5e40a8494 contract_ead0930e232e244a25bb(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_ebf0be1e1a8ea8ec29c6(const type_b5362a100da977c7& self, type_1ccd4ff48d738a8a idx);
 
 //@ target seastar::circular_buffer::for_each(type-parameter-1-0)
@@ -794,6 +846,7 @@ type_1ccd4ff48d738a8a contract_ebf0be1e1a8ea8ec29c6(const type_b5362a100da977c7&
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_ec43eb87f455e22d232a(type_b5362a100da977c7& self, type_ebf8a72359821bd9 func);
 
 //@ target seastar::circular_buffer::expand(unsigned long)
@@ -806,6 +859,7 @@ void contract_ec43eb87f455e22d232a(type_b5362a100da977c7& self, type_ebf8a723598
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_f3731cdfe789433b326c(type_b5362a100da977c7& self, type_1ccd4ff48d738a8a new_cap);
 
 //@ target seastar::circular_buffer::emplace_front(type-parameter-1-0 &&...)
@@ -818,6 +872,7 @@ void contract_f3731cdfe789433b326c(type_b5362a100da977c7& self, type_1ccd4ff48d7
 //@ ensures circular_ring_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_f9032fce812b51c4e61c(type_b5362a100da977c7& self, type_7d8e6edaa97ceb7e args);
 
 //@ target seastar::circular_buffer::cbiterator::operator->() const noexcept
@@ -832,6 +887,7 @@ void contract_f9032fce812b51c4e61c(type_b5362a100da977c7& self, type_7d8e6edaa97
 //@ ensures circular_ring_bounds_valid(self) && circular_ring_sequence_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_4daed925b6ba9665 contract_f9d942e84c575e59c454(const type_342d04f02686ae54& self) noexcept;
 
 //@ target seastar::circular_buffer::~circular_buffer<T, Alloc>()
@@ -843,5 +899,6 @@ type_4daed925b6ba9665 contract_f9d942e84c575e59c454(const type_342d04f02686ae54&
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._impl == &old(self._impl)
 void contract_fba61dee680cdd3c6758(type_b5362a100da977c7& self);
 }

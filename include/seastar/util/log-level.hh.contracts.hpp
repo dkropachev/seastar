@@ -21,5 +21,6 @@ struct record_a425bcb3d10ea965d731;
 //@ throws true
 //@ modifies self
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_ef9baedff2f457dd contract_517a2ef3846e3b4e4ac9(type_263ea9ef1cb63291& self, type_41b8b69c2e343099 ctx);
 }

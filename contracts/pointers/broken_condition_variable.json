@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:5111f29b8e48fdec62ddc63054114421456565ec381d669801f2f4ada78e8628",
+  "pointer_return": {
+    "literal": "Condition variable is broken"
+  }
+}

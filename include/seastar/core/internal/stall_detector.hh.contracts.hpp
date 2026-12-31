@@ -48,6 +48,7 @@ bool contract_2262fc70bb657150a767(type_ecd911f1102670e9& self);
 //@ ensures stall_detector_disarmed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_2580d790f4f64b1e8f73(type_ecd911f1102670e9& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::skip_all()
@@ -57,6 +58,7 @@ void contract_2580d790f4f64b1e8f73(type_ecd911f1102670e9& self);
 //@ antt stall_detector_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ ensures stall_detector_invariant(self)
+//@ ensures self._tail == old(self._head)
 //@ throws true
 //@ modifies self
 void contract_2778d7ad63c7a0da8681(type_d15d7567b0145ade& self);
@@ -72,6 +74,7 @@ void contract_2778d7ad63c7a0da8681(type_d15d7567b0145ade& self);
 //@ ensures stall_detector_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_299687bd39b372dee2b3(type_ecd911f1102670e9& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::~data_area_reader() noexcept
@@ -83,6 +86,7 @@ void contract_299687bd39b372dee2b3(type_ecd911f1102670e9& self);
 //@ ensures stall_detector_disarmed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._p == &old(self._p)
 void contract_3cb642a8ea6d65c5ba74(type_d15d7567b0145ade& self) noexcept;
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::skip(unsigned long)
@@ -92,6 +96,7 @@ void contract_3cb642a8ea6d65c5ba74(type_d15d7567b0145ade& self) noexcept;
 //@ antt stall_detector_invariant(self) -> bool
 //@ requires cooperative_reactor_deadline_212()
 //@ ensures stall_detector_invariant(self)
+//@ ensures self._tail == old(self._tail) + bytes_to_skip
 //@ throws true
 //@ modifies self
 void contract_5eefa70ebedfa9924fd1(type_d15d7567b0145ade& self, type_433ad827b46c52dd bytes_to_skip);
@@ -99,10 +104,10 @@ void contract_5eefa70ebedfa9924fd1(type_d15d7567b0145ade& self, type_433ad827b46
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::have_data() const
 //@ bind {"canonical_signature": "bool () const", "id": "clang:64185ea9b069c61f798c3183b77c117d0a00f495806f13067a6af4b10e0e297a", "owner": {"column": 14, "file": "include/seastar/core/internal/stall_detector.hh", "line": 162, "offset": 5707}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "1e51b0cdd5c0bb6d17eadfb4f6145e62276dd1424b70e0b5fe4f201027860dc2", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "fcc3fb582aa7d141e7266f5af5475561af37548588bd5bf08ebe553818d6cce0"}, "c++23-dev": {"dependency_fingerprint": "c49ab771c2d6ee47a33abe5897729d6d1b784b80d4ad6b3d8ccf290e76cd72ba", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "fcc3fb582aa7d141e7266f5af5475561af37548588bd5bf08ebe553818d6cce0"}, "c++23-release": {"dependency_fingerprint": "c3d5de48a11b79bcfd41fddbf54a140f7088c665fa81df43fe68063a5a847b53", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "fcc3fb582aa7d141e7266f5af5475561af37548588bd5bf08ebe553818d6cce0"}, "c++26-debug": {"dependency_fingerprint": "62d0ed75d0e6471df4ca7291f30bc96c19fd5560c1fdca06f056eb2792da6896", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "fcc3fb582aa7d141e7266f5af5475561af37548588bd5bf08ebe553818d6cce0"}, "c++26-dev": {"dependency_fingerprint": "0fd8e2a427c90f52cea213559d22272b9ce885625c2f3e55bb4bfe1aade20639", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "fcc3fb582aa7d141e7266f5af5475561af37548588bd5bf08ebe553818d6cce0"}, "c++26-release": {"dependency_fingerprint": "f3ace20ad4fc8b99fe40009b97210dce33fc966e7220bfa1e404c3f780cd74a1", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "fcc3fb582aa7d141e7266f5af5475561af37548588bd5bf08ebe553818d6cce0"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt stall_detected(self) -> bool
+//@ pure
 //@ requires true
-//@ ensures result == stall_detected(self)
-//@ throws true
+//@ ensures result == (self._head != self._tail)
+//@ throws false
 //@ modifies nothing
 bool contract_64185ea9b069c61f798c(const type_d15d7567b0145ade& self);
 
@@ -115,6 +120,7 @@ bool contract_64185ea9b069c61f798c(const type_d15d7567b0145ade& self);
 //@ requires cooperative_reactor_deadline_212()
 //@ requires on_owner_shard(self)
 //@ ensures stall_detector_invariant(self)
+//@ ensures self._reported == old(self._reported)
 //@ throws true
 //@ modifies self
 //@ modifies buf
@@ -153,6 +159,7 @@ type_433ad827b46c52dd contract_7a7eca14da514462b04b(type_d15d7567b0145ade& self)
 //@ ensures stall_detector_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_903380ff2612122a687b(type_ecd911f1102670e9& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::read_struct()
@@ -164,6 +171,7 @@ void contract_903380ff2612122a687b(type_ecd911f1102670e9& self);
 //@ ensures stall_config_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_8de0b3c47f112c59 contract_9e15fe4c06ee27f97991(type_d15d7567b0145ade& self);
 
 //@ target seastar::internal::cpu_stall_detector_linux_perf_event::data_area_reader::data_area_reader(seastar::internal::cpu_stall_detector_linux_perf_event &)
@@ -176,5 +184,6 @@ type_8de0b3c47f112c59 contract_9e15fe4c06ee27f97991(type_d15d7567b0145ade& self)
 //@ throws true
 //@ modifies self
 //@ modifies p
+//@ ensures self == p
 void contract_f9b3db30067bdd4e01a4(type_d15d7567b0145ade& self, type_563af2af1ef43788 p);
 }

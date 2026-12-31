@@ -3,26 +3,101 @@
 Seastar's full 6-profile incremental verification, two-phase replay bundle
 export/verification, clean-vs-incremental equivalence, and measured CI budget
 enforcement are implemented natively in Rust via `contracts-incremental` and
-`contracts-seastar` (`contracts seastar verify`, pinned by
+`contracts-cpp` (`contracts cpp verify`, pinned by
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
-### Measured Native Rust 6-Profile Whole-Library Results (53,736 entries)
-- **Scope:** All 323 adjacent sidecars (`310` with target blocks), `9,069` ready
-  targets × `6` declared Linux x86-64 profiles = **`53,736`** profile-target
-  entries (`0` pending, `0` lint errors, `27` `#219` boundaries enforced).
-- **Cold / clean pass:** `29.9s` (`53,736` misses, budget `600s`)
-- **Warm / incremental pass:** `26.7s` (`53,736` hits / `0` misses, `100.0%`
-  warm cache hit rate vs `85%` minimum, budget `60s`)
-- **Peak memory:** `< 4.0 GiB` (within `4,194,304 KiB` budget)
-- **Phase 1 & Phase 2 replay equivalence:** `equivalent == true`, `0` mismatches,
-  `contracts gate` `exit_code == 0`, `whole_project_complete == true`,
-  `overall_verdict == "conditional"`, `unconditional_proved == false`,
-  `progress.discharged_by_safety == false`.
+## Toolchain setup and project memory
+
+The workflow proves the pinned Rattle standard library in its own offline
+container before it builds any project proofs. The toolchain build receives
+the checked-in module lock and the job's Bazel root. It has no access to the
+Seastar checkout, build products or proof reports. The build uses
+`--define=checked=off` and checks the library from source. Its log is
+`toolchain.log` and includes the cgroup peak when the runner exposes it.
+
+Plan for more than 4 GiB during toolchain setup. A fresh local build inside
+the verifier produced a child peak of 9,030,804 KiB. A warm Bazel cache
+can hide that cost. The 4 GiB project limit covers the verifier and its
+waited children with the toolchain installed. The first project pass must
+still miss all 53,952 project cache entries and verify the projects in
+[the production plan](projection-plan.jq). Neither library actions nor scoped checks count as project hits.
+
+## Six-profile replay
+
+The clean and warm passes evaluate the same 53,952 profile targets. Profile
+scopes vary, so the 9,105 ready blocks do not each appear six times. The
+previous cache numbers reflected reuse of domain examples. Those examples
+cannot establish behavior of a production function.
+
+With the generated headers and production plan, each profile target
+appears once in `scoped_obligations.evidence_coverage`. CI replays the
+clean and incremental bundles in separate processes against the checkout.
+It compares each breakdown with the live report and checks the sums
+across all profiles and subsystems.
+
+Read the current counts from the output of `contracts cpp verify`.
+Use the revision in that report to identify the checkout. The thresholds
+in [the CI check](check-coverage.jq) are lower bounds.
 
 ```sh
-contracts --root . seastar verify --output build/seastar-verify --workers 4 --json
+jq '{source_revision, whole_project_complete, warm_cache_hits,
+     evidence: .scoped_obligations.evidence_coverage,
+     profiles: [.gate_report.profiles[] | {profile_id, verdict_counts}]}' \
+  cpp-full-verification-report.json
 ```
+
+The following measurements are from [Seastar 7083f9f](https://github.com/dkropachev/seastar/commit/7083f9fc1767914d7c0024f3e599df7b37cbf0c1)
+with [verifier df8729e](https://github.com/dkropachev/cpp-contracts/commit/df8729efcfb6173e35aeef669e58328c59af0ca4)
+and the production plan. Later revisions can change each count.
+
+| Evidence | Profile targets | Remaining work |
+| --- | ---: | --- |
+| No scoped receipt | 50,174 | Check the source and bind the result to the target. |
+| Declaration only | 1,056 | Keep the compiler restriction visible without an executable verdict. |
+| Partial checks | 1,522 | Check the remaining contract clauses. |
+| Complete source contract only | 924 | Establish executable preservation. |
+| Preservation only | 0 | Bind the corresponding source proof. |
+| Source and preservation | 60 | Retain the assumptions of each conditional proof. |
+
+The 3,502 targets with scoped evidence alone gave no full cache credit.
+Individual claims overlapped. They included 2,316 member equations, 84 ownership
+checks, 42 finalizer checks, 30 gate methods, 12 callback and caller safety
+checks, 18 finite decisions and 24 progress claims. The run checked
+984 complete source contracts. Each optimized build had linked evidence
+for 13 HTTP methods, the WebSocket opcode and the reactor task counter.
+These results cover the selected symbols in eight test executables.
+
+The timer includes fresh preprocessing and dependency discovery. The
+initial AST and kernel work appears separately in `scoped_preparation_ms`.
+
+A separate verifier process can pass `--reuse-scoped-sha256` with the
+`scoped_snapshot_sha256` retained from a trusted run using the same output
+directory. Keep that digest independent of the cache. The verifier checks
+the live inputs before reuse. The report distinguishes
+`restored_scoped_targets` from full-proof hits.
+
+At 7083f9f the warm pass recorded 60 full hits and 53,676 misses.
+Both runs agreed on 60 conditional verdicts. The gate failed.
+The warm pass must meet the 85% minimum configured
+in `contracts.toml`. The 25% cap on reverified targets applies to a separate
+changed-input experiment. Inspect `.gate_report.budget.checks` for measured
+elapsed time, memory, hit rate and limits. The overall result remains
+`unproved` and the command exits 1.
+
+```sh
+# Use the same container paths as the CMake builds and a primed Bazel root.
+jq -n --arg backend /out-verify/backend --arg build /build \
+  -f /source/contracts/ci/projection-plan.jq > /out-verify/plan.json
+contracts --root /source --container never cpp verify --output /out-verify \
+  --cmake-build-dir /build --projection-plan /out-verify/plan.json --workers 4 --json
+```
+
+To skip rebuilding the four Rattle projects in a later process, also pass
+`--reuse-projections-sha256` with the independently retained
+`projection_snapshot_sha256`. Keep the build paths, tools and artifacts
+unchanged. A changed plan, file or digest fails verification. Without a
+plan, the source checks alone still yield zero full hits.
 
 ---
 

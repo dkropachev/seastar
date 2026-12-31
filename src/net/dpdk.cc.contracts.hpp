@@ -16,5 +16,6 @@ struct type_cce87773c4039af8;
 //@ throws true
 //@ modifies self
 //@ modifies parent_group
+//@ ensures self == parent_group
 void contract_b187da2ebcbaf0e8ba6f(type_cce87773c4039af8& self, type_6e6af13624f410bb parent_group);
 }

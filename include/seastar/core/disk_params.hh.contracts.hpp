@@ -38,6 +38,7 @@ struct record_30af5e2b1cc96c6e3ea8;
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 double contract_0a9aed92564d095f0990(const type_1730cecf000bfc6b& self, type_9f1cdfe96f4126af opts);
 
 //@ target seastar::internal::disk_config_params::latency_goal() const
@@ -48,6 +49,7 @@ double contract_0a9aed92564d095f0990(const type_1730cecf000bfc6b& self, type_9f1
 //@ requires disk_params_positive(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
+//@ ensures result == self._latency_goal
 //@ throws true
 //@ modifies nothing
 type_ee4b0443cc17cd54 contract_1bb6974cef52b5139514(const type_1730cecf000bfc6b& self);
@@ -58,6 +60,7 @@ type_ee4b0443cc17cd54 contract_1bb6974cef52b5139514(const type_1730cecf000bfc6b&
 //@ antt yaml_cpp_ffi_219() -> bool
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self)
+//@ ensures self._max_queues == max_queues
 //@ throws false
 //@ modifies self
 void contract_1ddfd8553d6c555b3836(type_1730cecf000bfc6b& self, unsigned int max_queues) noexcept;
@@ -70,6 +73,7 @@ void contract_1ddfd8553d6c555b3836(type_1730cecf000bfc6b& self, unsigned int max
 //@ requires disk_params_positive(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
+//@ ensures result == self._stall_threshold
 //@ throws true
 //@ modifies nothing
 type_d8562f91ac663e8e contract_496cca3dc3b8d027cd70(const type_1730cecf000bfc6b& self);
@@ -82,6 +86,7 @@ type_d8562f91ac663e8e contract_496cca3dc3b8d027cd70(const type_1730cecf000bfc6b&
 //@ requires disk_params_positive(self)
 //@ requires yaml_cpp_ffi_219()
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
+//@ ensures result == self._num_io_groups
 //@ throws false
 //@ modifies nothing
 unsigned int contract_a3b8ca07ba7ca3535dab(const type_1730cecf000bfc6b& self) noexcept;
@@ -96,6 +101,7 @@ unsigned int contract_a3b8ca07ba7ca3535dab(const type_1730cecf000bfc6b& self) no
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._disks != nullptr
 type_b424ac8aefdfef11 contract_cb5fa24b1bc917117e8b(type_1730cecf000bfc6b& self);
 
 //@ target seastar::internal::disk_config_params::queue_devices(unsigned int) const
@@ -108,6 +114,7 @@ type_b424ac8aefdfef11 contract_cb5fa24b1bc917117e8b(type_1730cecf000bfc6b& self)
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d4d87df31dfdf8b8 contract_e588c9a83a93bb818dcc(const type_1730cecf000bfc6b& self, unsigned int q);
 
 //@ target seastar::internal::disk_config_params::per_io_group(unsigned long, unsigned int) const noexcept
@@ -120,5 +127,6 @@ type_d4d87df31dfdf8b8 contract_e588c9a83a93bb818dcc(const type_1730cecf000bfc6b&
 //@ ensures disk_params_positive(self) && disk_params_config_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_433ad827b46c52dd contract_f1fe024ec69829a1fa16(const type_1730cecf000bfc6b& self, type_433ad827b46c52dd qty, unsigned int nr_groups) noexcept;
 }

@@ -73,6 +73,7 @@ void contract_118622cf8d0681f012ac(type_30c010676a672743& self, type_5930b840863
 //@ ensures is_stopped_future_started(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_12799277141846b6eb5c(const type_64ff9d9df70420c8& self);
 
 //@ target seastar::with_closeable::(lambda at include/seastar/util/closeable.hh:98:36)::operator()::(lambda at include/seastar/util/closeable.hh:99:51)::operator()() const
@@ -83,6 +84,7 @@ type_929260ad9b9ea9fe contract_12799277141846b6eb5c(const type_64ff9d9df70420c8&
 //@ ensures is_closed_future_started(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_1cb421e4fc0ada1a7e7f(const type_dff746338764661b& self);
 
 //@ target seastar::deferred_stop::operator=(seastar::deferred_stop<Object> &&) noexcept
@@ -121,6 +123,7 @@ type_2455c9b3736e10f8 contract_4e8f824ffbad7d565b83(type_30c010676a672743& self,
 //@ ensures !is_closed(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == obj
 void contract_4fb37d2d0098406d605b(type_30c010676a672743& self, type_81d1ac81780d84ce obj) noexcept;
 
 //@ target seastar::deferred_stop::do_stop() noexcept
@@ -132,6 +135,7 @@ void contract_4fb37d2d0098406d605b(type_30c010676a672743& self, type_81d1ac81780
 //@ ensures is_stopped(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._stopped == &old(self._stopped)
 void contract_5c6d940fee3a61544d8e(type_5b75699ed4314a95& self) noexcept;
 
 //@ target seastar::deferred_close::close_now() noexcept
@@ -144,6 +148,7 @@ void contract_5c6d940fee3a61544d8e(type_5b75699ed4314a95& self) noexcept;
 //@ ensures is_closed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._closed == &old(self._closed)
 void contract_6da0417b95da05089f8c(type_30c010676a672743& self) noexcept;
 
 //@ target seastar::deferred_stop::deferred_stop<Object>(type-parameter-0-0 &) noexcept
@@ -154,6 +159,7 @@ void contract_6da0417b95da05089f8c(type_30c010676a672743& self) noexcept;
 //@ ensures !is_stopped(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == obj
 void contract_71181705b37104707327(type_5b75699ed4314a95& self, type_81d1ac81780d84ce obj) noexcept;
 
 //@ target seastar::deferred_close::~deferred_close<Object>()
@@ -165,6 +171,7 @@ void contract_71181705b37104707327(type_5b75699ed4314a95& self, type_81d1ac81780
 //@ ensures is_closed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_711edad432ea5de65263(type_30c010676a672743& self);
 
 //@ target seastar::deferred_stop::deferred_stop<Object>(const seastar::deferred_stop<Object> &)
@@ -186,6 +193,7 @@ void contract_84e331f346d611610f7c(type_5b75699ed4314a95& self, type_41df4eb0806
 //@ ensures is_stopped(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._stopped == &old(self._stopped)
 void contract_91745a9275845d9ac35f(type_5b75699ed4314a95& self) noexcept;
 
 //@ target seastar::with_closeable(type-parameter-0-0 &&, type-parameter-0-1) noexcept
@@ -198,6 +206,7 @@ void contract_91745a9275845d9ac35f(type_5b75699ed4314a95& self) noexcept;
 //@ throws false
 //@ modifies obj
 //@ modifies func
+//@ ensures &result != nullptr
 type_f18583bd2dfe78a1 contract_91e1216b50bc4e436778(type_a6f51f69d4a9df99 obj, type_ebf8a72359821bd9 func) noexcept;
 
 //@ target seastar::deferred_close::do_close() noexcept
@@ -209,6 +218,7 @@ type_f18583bd2dfe78a1 contract_91e1216b50bc4e436778(type_a6f51f69d4a9df99 obj, t
 //@ ensures is_closed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._closed == &old(self._closed)
 void contract_a2818b3fbeb1cf478aa7(type_30c010676a672743& self) noexcept;
 
 //@ target seastar::deferred_stop::deferred_stop<Object>(seastar::deferred_stop<Object> &&) noexcept
@@ -234,6 +244,7 @@ void contract_a2949de28663ba8c8bb7(type_5b75699ed4314a95& self, type_36ffe55187b
 //@ throws false
 //@ modifies obj
 //@ modifies func
+//@ ensures &result != nullptr
 type_7cbd0a35c636d4aa contract_c8d8a06b3d1230256513(type_8638faaef1c55369 obj, type_ebf8a72359821bd9 func) noexcept;
 
 //@ target seastar::deferred_close::cancel() noexcept
@@ -242,6 +253,7 @@ type_7cbd0a35c636d4aa contract_c8d8a06b3d1230256513(type_8638faaef1c55369 obj, t
 //@ antt is_closed(self) -> bool
 //@ requires true
 //@ ensures is_closed(self)
+//@ ensures self._closed == true
 //@ throws false
 //@ modifies self
 void contract_ccd492594b7df1947cf1(type_30c010676a672743& self) noexcept;
@@ -268,6 +280,7 @@ void contract_d03e4b3d7effc04dc6ea(type_30c010676a672743& self, type_77b1075df89
 //@ ensures is_stopped(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_d9014c64233a274496a0(type_5b75699ed4314a95& self);
 
 //@ target seastar::with_stoppable::(lambda at include/seastar/util/closeable.hh:167:36)::operator()(type-parameter-0-0 &)
@@ -280,6 +293,7 @@ void contract_d9014c64233a274496a0(type_5b75699ed4314a95& self);
 //@ throws true
 //@ modifies self
 //@ modifies obj
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e60cece0423d202bfc0a(type_1f7b54921cf1c27b& self, type_d3474e417c311686 obj);
 
 //@ target seastar::with_closeable::(lambda at include/seastar/util/closeable.hh:98:36)::operator()(type-parameter-0-0 &)
@@ -292,6 +306,7 @@ type_929260ad9b9ea9fe contract_e60cece0423d202bfc0a(type_1f7b54921cf1c27b& self,
 //@ throws true
 //@ modifies self
 //@ modifies obj
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f33bbf45f3cf4bb6fa96(type_af55e15e384187c2& self, type_2498029e88b2bbb4 obj);
 
 //@ target seastar::deferred_stop::cancel() noexcept
@@ -300,6 +315,7 @@ type_929260ad9b9ea9fe contract_f33bbf45f3cf4bb6fa96(type_af55e15e384187c2& self,
 //@ antt is_stopped(self) -> bool
 //@ requires true
 //@ ensures is_stopped(self)
+//@ ensures self._stopped == true
 //@ throws false
 //@ modifies self
 void contract_f944133694344a9b6506(type_5b75699ed4314a95& self) noexcept;

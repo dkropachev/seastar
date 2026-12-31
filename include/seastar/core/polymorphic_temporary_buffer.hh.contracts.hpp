@@ -24,6 +24,7 @@ struct record_169a346afdf07bd3811e;
 //@ ensures temporary_buffer_view_consistent(allocator, result)
 //@ throws true
 //@ modifies allocator
+//@ ensures &result != nullptr
 type_3ce8dd1774901e0a contract_747cd77e072d6d1206d5(type_a4a5588beccc0f9d allocator, type_8744d54be68a82f1 size);
 
 //@ target seastar::make_temporary_buffer::(lambda at include/seastar/core/polymorphic_temporary_buffer.hh:41:33)::operator()()
@@ -37,5 +38,6 @@ type_3ce8dd1774901e0a contract_747cd77e072d6d1206d5(type_a4a5588beccc0f9d alloca
 //@ ensures temporary_buffer_bounds_valid(self) && temporary_buffer_view_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e73ee3bf2bceee9be2ab(type_8f0f4146b838d3a3& self);
 }

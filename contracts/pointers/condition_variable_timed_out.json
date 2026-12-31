@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:76af85c89f6423a2204a2f3bf5c290ad757b1e4382afdfcdaf7d337478ad8fb0",
+  "pointer_return": {
+    "literal": "Condition variable timed out"
+  }
+}

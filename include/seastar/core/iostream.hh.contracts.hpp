@@ -165,6 +165,7 @@ struct record_2064b8cc27302890a6bf;
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._dsi != nullptr
 type_5d82556cecb7d450 contract_00a4e2e6841cd97c7f56(type_7eeeb57b9d4cd9c8& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::output_stream::output_stream<CharType>(seastar::data_sink) noexcept
@@ -175,6 +176,7 @@ type_5d82556cecb7d450 contract_00a4e2e6841cd97c7f56(type_7eeeb57b9d4cd9c8& self,
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == fd
 void contract_02c54ca42493b471c416(type_224128c0247a7422& self, type_fbf96404fc73b572 fd) noexcept;
 
 //@ target seastar::data_sink::can_batch_flushes() const noexcept
@@ -187,6 +189,7 @@ void contract_02c54ca42493b471c416(type_224128c0247a7422& self, type_fbf96404fc7
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._dsi != nullptr
 bool contract_19d68db3f9583852d235(const type_7eeeb57b9d4cd9c8& self) noexcept;
 
 //@ target seastar::data_sink_impl::close()
@@ -199,6 +202,7 @@ bool contract_19d68db3f9583852d235(const type_7eeeb57b9d4cd9c8& self) noexcept;
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1bc5ca472ff254f3c066(type_be09c91728a4db56& self);
 
 //@ target seastar::data_sink::put(seastar::temporary_buffer<char>) noexcept
@@ -211,6 +215,7 @@ type_985ccee9f848aaa0 contract_1bc5ca472ff254f3c066(type_be09c91728a4db56& self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_1c8e4fb70953fe2cbfed(type_7eeeb57b9d4cd9c8& self, type_5d82556cecb7d450 data) noexcept;
 
 //@ target seastar::consumption_result::consumption_result<CharType>(std::optional<seastar::stop_consuming<type-parameter-0-0>::tmp_buf>)
@@ -221,6 +226,7 @@ type_985ccee9f848aaa0 contract_1c8e4fb70953fe2cbfed(type_7eeeb57b9d4cd9c8& self,
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == opt_buf
 void contract_1d0222c7d7c89a53d5c1(type_1f39b6bfc89ebbb6& self, type_c17f2a6bc96cd2c0 opt_buf);
 
 //@ target seastar::data_source::impl() const
@@ -231,6 +237,7 @@ void contract_1d0222c7d7c89a53d5c1(type_1f39b6bfc89ebbb6& self, type_c17f2a6bc96
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._dsi.get())
 type_62452cafa26e7b24 contract_20423de6d35ce9928e64(const type_1777448641170987& self);
 
 //@ target seastar::data_sink_impl::allocate_buffer(unsigned long)
@@ -243,6 +250,7 @@ type_62452cafa26e7b24 contract_20423de6d35ce9928e64(const type_1777448641170987&
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_5d82556cecb7d450 contract_20593024edc3b7be8985(type_be09c91728a4db56& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::data_sink::put(std::vector<seastar::temporary_buffer<char>>) noexcept
@@ -255,6 +263,7 @@ type_5d82556cecb7d450 contract_20593024edc3b7be8985(type_be09c91728a4db56& self,
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_2219eb5e23804876ee8f(type_7eeeb57b9d4cd9c8& self, type_8aca86d60f5eabfb data) noexcept;
 
 //@ target seastar::data_source_impl::~data_source_impl() noexcept
@@ -265,6 +274,7 @@ type_985ccee9f848aaa0 contract_2219eb5e23804876ee8f(type_7eeeb57b9d4cd9c8& self,
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_24a7b62f73bc87147cf4(type_6fe7141732e22cbf& self) noexcept;
 
 //@ target seastar::input_stream::operator=(seastar::input_stream<CharType> &&)
@@ -277,6 +287,7 @@ void contract_24a7b62f73bc87147cf4(type_6fe7141732e22cbf& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_5855a34e1c9cd38d contract_330f2d0198798bd93d14(type_6f833795566c4811& self, type_57e8192bfe921392 arg0);
 
 //@ target seastar::data_source::data_source() noexcept
@@ -286,6 +297,7 @@ type_5855a34e1c9cd38d contract_330f2d0198798bd93d14(type_6f833795566c4811& self,
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_3954fea8055bb82262ec(type_1777448641170987& self) noexcept;
 
 //@ target seastar::data_sink_impl::buffer_size() const noexcept
@@ -296,15 +308,15 @@ void contract_3954fea8055bb82262ec(type_1777448641170987& self) noexcept;
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (0)
 type_1ccd4ff48d738a8a contract_430e97b81b8f28a3289b(const type_be09c91728a4db56& self) noexcept;
 
 //@ target seastar::input_stream::eof() const noexcept
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:431cfd8274a08af39b531b9cd405c40fbd405620d34fe5b34f399ad3354c668d", "owner": {"column": 10, "file": "include/seastar/core/iostream.hh", "line": 427, "offset": 16140}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "input_stream<CharType>", "kind": "ClassTemplate", "name": "input_stream", "usr": "c:@N@seastar@ST>1#T@input_stream"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt iostream_buffer_bounds_valid(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
-//@ requires iostream_buffer_bounds_valid(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ pure
+//@ requires true
+//@ ensures result == self._eof
 //@ throws false
 //@ modifies nothing
 bool contract_431cfd8274a08af39b53(const type_6f833795566c4811& self) noexcept;
@@ -315,6 +327,7 @@ bool contract_431cfd8274a08af39b53(const type_6f833795566c4811& self) noexcept;
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._buffer_size == 0 && self._end == 0 && self._zc_len == 0 && self._trim_to_size == false && self._batch_flushes == false && self._flush == false && self._flushing == false
 //@ throws false
 //@ modifies self
 void contract_49383873509522792a80(type_224128c0247a7422& self) noexcept;
@@ -328,6 +341,7 @@ void contract_49383873509522792a80(type_224128c0247a7422& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._batch_flushes == &old(self._batch_flushes)
 void contract_4b4be358ef9f2616a7e8(type_224128c0247a7422& self);
 
 //@ target seastar::consumption_result::consumption_result<CharType>(const seastar::continue_consuming &)
@@ -338,6 +352,7 @@ void contract_4b4be358ef9f2616a7e8(type_224128c0247a7422& self);
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == arg0
 void contract_4ca142e1a085d444daf3(type_1f39b6bfc89ebbb6& self, type_01275d21326e5cb0 arg0);
 
 //@ target seastar::output_stream::output_stream<CharType>(seastar::data_sink, unsigned long, seastar::output_stream_options) noexcept
@@ -348,6 +363,7 @@ void contract_4ca142e1a085d444daf3(type_1f39b6bfc89ebbb6& self, type_01275d21326
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_537c6e3c085817170a5d(type_224128c0247a7422& self, type_fbf96404fc73b572 fd, type_1ccd4ff48d738a8a size, type_e499dae4c637f5f8 opts) noexcept;
 
 //@ target seastar::data_source::operator=(seastar::data_source &&) noexcept
@@ -359,6 +375,7 @@ void contract_537c6e3c085817170a5d(type_224128c0247a7422& self, type_fbf96404fc7
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_b1cee8492819248a contract_57a92799e63f6eb729f7(type_1777448641170987& self, type_29878a115ddde093 x) noexcept;
 
 //@ target seastar::input_stream::available() const noexcept
@@ -370,6 +387,7 @@ type_b1cee8492819248a contract_57a92799e63f6eb729f7(type_1777448641170987& self,
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._buf.size())
 type_1ccd4ff48d738a8a contract_5a26459f6fce60d86cdb(const type_6f833795566c4811& self) noexcept;
 
 //@ target seastar::consumption_result::consumption_result<CharType>(seastar::stop_consuming<type-parameter-0-0> &&)
@@ -381,6 +399,7 @@ type_1ccd4ff48d738a8a contract_5a26459f6fce60d86cdb(const type_6f833795566c4811&
 //@ throws true
 //@ modifies self
 //@ modifies stop
+//@ ensures self == old(stop)
 void contract_5f0aa56ce0b3c8af63b0(type_1f39b6bfc89ebbb6& self, type_e1f84ca4a4d8b69f stop);
 
 //@ target seastar::data_sink::data_sink() noexcept
@@ -390,6 +409,7 @@ void contract_5f0aa56ce0b3c8af63b0(type_1f39b6bfc89ebbb6& self, type_e1f84ca4a4d
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_667a0f42937b508361e7(type_7eeeb57b9d4cd9c8& self) noexcept;
 
 //@ target seastar::data_sink::on_batch_flush_error() noexcept
@@ -401,6 +421,7 @@ void contract_667a0f42937b508361e7(type_7eeeb57b9d4cd9c8& self) noexcept;
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._dsi == &old(self._dsi)
 void contract_67e29ef2ef4fdbf5fd0e(type_7eeeb57b9d4cd9c8& self) noexcept;
 
 //@ target seastar::input_stream::reset() noexcept
@@ -411,6 +432,7 @@ void contract_67e29ef2ef4fdbf5fd0e(type_7eeeb57b9d4cd9c8& self) noexcept;
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._buf == &old(self._buf)
 void contract_6eda25583e255a779e69(type_6f833795566c4811& self) noexcept;
 
 //@ target seastar::consumption_result::get() const
@@ -418,10 +440,9 @@ void contract_6eda25583e255a779e69(type_6f833795566c4811& self) noexcept;
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ antt stream_io_progress_216(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._result
 //@ throws false
 //@ modifies nothing
 type_82244a573051e64b contract_6f0f0f6aa858381457d6(const type_1f39b6bfc89ebbb6& self);
@@ -435,6 +456,7 @@ type_82244a573051e64b contract_6f0f0f6aa858381457d6(const type_1f39b6bfc89ebbb6&
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_772e562f830fea231e55(type_1777448641170987& self, type_29878a115ddde093 x) noexcept;
 
 //@ target seastar::input_stream::input_stream<CharType>(seastar::input_stream<CharType> &&)
@@ -447,15 +469,15 @@ void contract_772e562f830fea231e55(type_1777448641170987& self, type_29878a115dd
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_77519f07f4f20484fce3(type_6f833795566c4811& self, type_57e8192bfe921392 arg0);
 
 //@ target seastar::input_stream::fd() noexcept
 //@ bind {"canonical_signature": "seastar::data_source *() noexcept", "id": "clang:800a4cb5c9f23179b053dfce3e718c96192431309d4f5907f82ddd8a87ad0127", "owner": {"column": 18, "file": "include/seastar/core/iostream.hh", "line": 393, "offset": 13969}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "input_stream<CharType>", "kind": "ClassTemplate", "name": "input_stream", "usr": "c:@N@seastar@ST>1#T@input_stream"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == &self._fd
 //@ throws false
 //@ modifies nothing
 type_8fbee4873277a475 contract_800a4cb5c9f23179b053(type_6f833795566c4811& self) noexcept;
@@ -468,6 +490,7 @@ type_8fbee4873277a475 contract_800a4cb5c9f23179b053(type_6f833795566c4811& self)
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._put_in_flight == &old(self._put_in_flight)
 void contract_820227c075ae2dae9e1b(type_be09c91728a4db56& self) noexcept;
 
 //@ target seastar::output_stream::output_stream<CharType>(seastar::output_stream<CharType> &&) noexcept
@@ -477,6 +500,7 @@ void contract_820227c075ae2dae9e1b(type_be09c91728a4db56& self) noexcept;
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires source_iostream_buffer_bounds_valid(o)
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._buffer_size == old(o._buffer_size) && o._buffer_size == 0 && self._end == old(o._end) && o._end == 0 && self._zc_len == old(o._zc_len) && o._zc_len == 0 && self._trim_to_size == old(o._trim_to_size) && o._trim_to_size == false && self._batch_flushes == old(o._batch_flushes) && o._batch_flushes == false && self._flush == old(o._flush) && o._flush == false && self._flushing == old(o._flushing) && o._flushing == false
 //@ throws false
 //@ modifies self
 //@ modifies o
@@ -492,6 +516,7 @@ void contract_8fcfb2c765f042f82acc(type_224128c0247a7422& self, type_0ebe999be33
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &result == &self && self == old(o)
 type_1087ee1cfa69e6cd contract_90f7f038839338eb2e6a(type_224128c0247a7422& self, type_0ebe999be33b9328 o) noexcept;
 
 //@ target seastar::data_sink_impl::put(std::span<seastar::temporary_buffer<char>>)
@@ -504,6 +529,7 @@ type_1087ee1cfa69e6cd contract_90f7f038839338eb2e6a(type_224128c0247a7422& self,
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_93cb796435c39d33f5fa(type_be09c91728a4db56& self, type_7733aff5b35b3512 data);
 
 //@ target seastar::data_sink::operator=(seastar::data_sink &&) noexcept
@@ -515,16 +541,16 @@ type_985ccee9f848aaa0 contract_93cb796435c39d33f5fa(type_be09c91728a4db56& self,
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures &result == &self && self == old(x)
 type_10e31c98b6400372 contract_95a5e72dad1d636d3114(type_7eeeb57b9d4cd9c8& self, type_a06287c5742a609b x) noexcept;
 
 //@ target seastar::data_sink_impl::can_batch_flushes() const noexcept
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:98e31c3d4a9089cfcd4447519db09a294040ee619afbd1e9706325aacd65e145", "owner": {"column": 18, "file": "include/seastar/core/iostream.hh", "line": 173, "offset": 6027}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt stream_io_progress_216(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == false
 //@ throws false
 //@ modifies nothing
 bool contract_98e31c3d4a9089cfcd44(const type_be09c91728a4db56& self) noexcept;
@@ -540,6 +566,7 @@ bool contract_98e31c3d4a9089cfcd44(const type_be09c91728a4db56& self) noexcept;
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._fd.close())
 type_985ccee9f848aaa0 contract_9d6eae686435c0425a86(type_6f833795566c4811& self) noexcept;
 
 //@ target seastar::data_source::close() noexcept
@@ -552,6 +579,7 @@ type_985ccee9f848aaa0 contract_9d6eae686435c0425a86(type_6f833795566c4811& self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._dsi != nullptr
 type_985ccee9f848aaa0 contract_a4061b30a724837fa6d5(type_1777448641170987& self) noexcept;
 
 //@ target seastar::skip_bytes::skip_bytes(unsigned long)
@@ -559,6 +587,7 @@ type_985ccee9f848aaa0 contract_a4061b30a724837fa6d5(type_1777448641170987& self)
 //@ status ready
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._value == v
 //@ throws true
 //@ modifies self
 void contract_a4d22e0dfcd70953e7a0(type_15549c2ed5fdcbb2& self, type_433ad827b46c52dd v);
@@ -572,17 +601,17 @@ void contract_a4d22e0dfcd70953e7a0(type_15549c2ed5fdcbb2& self, type_433ad827b46
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_ab22e19b38cb9d0f15af(type_bf6329401ff89b5a& self);
 
 //@ target seastar::stop_consuming::get_buffer()
 //@ bind {"canonical_signature": "seastar::temporary_buffer<type-parameter-0-0> &()", "id": "clang:b4e7a1d995c4da1911a2a28b9d815fd029a5cba8b4ab8bd404e4d8b1fc2b9a53", "owner": {"column": 14, "file": "include/seastar/core/iostream.hh", "line": 309, "offset": 10765}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "stop_consuming<CharType>", "kind": "ClassTemplate", "name": "stop_consuming", "usr": "c:@N@seastar@ST>1#T@stop_consuming"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._buf
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 type_35dff54d67d74fd6 contract_b4e7a1d995c4da1911a2(type_1c647d21dc4bfd12& self);
 
 //@ target seastar::stop_consuming::stop_consuming<CharType>(seastar::temporary_buffer<type-parameter-0-0>)
@@ -593,6 +622,7 @@ type_35dff54d67d74fd6 contract_b4e7a1d995c4da1911a2(type_1c647d21dc4bfd12& self)
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == buf
 void contract_b64b3bd21b30e4d493f9(type_1c647d21dc4bfd12& self, type_f25f027cc91c55f2 buf);
 
 //@ target seastar::data_source::get() noexcept
@@ -605,6 +635,7 @@ void contract_b64b3bd21b30e4d493f9(type_1c647d21dc4bfd12& self, type_f25f027cc91
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._dsi != nullptr
 type_d3f73c9024e21f00 contract_b7f3cce65e6098f89cf3(type_1777448641170987& self) noexcept;
 
 //@ target seastar::data_source_impl::close()
@@ -617,6 +648,7 @@ type_d3f73c9024e21f00 contract_b7f3cce65e6098f89cf3(type_1777448641170987& self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_b802f2b63f49fcaae2a9(type_6fe7141732e22cbf& self);
 
 //@ target seastar::data_sink_impl::flush()
@@ -629,6 +661,7 @@ type_985ccee9f848aaa0 contract_b802f2b63f49fcaae2a9(type_6fe7141732e22cbf& self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_b9a2ca52ed436ac23a91(type_be09c91728a4db56& self);
 
 //@ target seastar::consumption_result::get()
@@ -636,10 +669,9 @@ type_985ccee9f848aaa0 contract_b9a2ca52ed436ac23a91(type_be09c91728a4db56& self)
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ antt stream_io_progress_216(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._result
 //@ throws false
 //@ modifies nothing
 type_0b6e492cbcb071b5 contract_bb42f691328f458d7537(type_1f39b6bfc89ebbb6& self);
@@ -652,6 +684,7 @@ type_0b6e492cbcb071b5 contract_bb42f691328f458d7537(type_1f39b6bfc89ebbb6& self)
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == dsi
 void contract_bc0dc04a4fda7bf40651(type_1777448641170987& self, type_6e674130bd3c7de1 dsi) noexcept;
 
 //@ target seastar::data_sink_impl::fallback_put(std::span<seastar::temporary_buffer<char>>, type-parameter-0-0)
@@ -665,6 +698,7 @@ void contract_bc0dc04a4fda7bf40651(type_1777448641170987& self, type_6e674130bd3
 //@ ensures iostream_transfer_consistent(bufs, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_c0cc7d156975b81437fa(type_7733aff5b35b3512 bufs, type_35d4dcc4fbc55113 fn);
 
 //@ target seastar::data_sink::data_sink(seastar::data_sink &&) noexcept
@@ -676,6 +710,7 @@ type_985ccee9f848aaa0 contract_c0cc7d156975b81437fa(type_7733aff5b35b3512 bufs, 
 //@ throws false
 //@ modifies self
 //@ modifies x
+//@ ensures self == old(x)
 void contract_c4f246565ab068b89b5a(type_7eeeb57b9d4cd9c8& self, type_a06287c5742a609b x) noexcept;
 
 //@ target seastar::data_source::skip(unsigned long) noexcept
@@ -688,6 +723,7 @@ void contract_c4f246565ab068b89b5a(type_7eeeb57b9d4cd9c8& self, type_a06287c5742
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._dsi != nullptr
 type_d3f73c9024e21f00 contract_c811a157647d2dd58244(type_1777448641170987& self, type_433ad827b46c52dd n) noexcept;
 
 //@ target seastar::consumption_result::consumption_result<CharType>(seastar::skip_bytes &&)
@@ -699,6 +735,7 @@ type_d3f73c9024e21f00 contract_c811a157647d2dd58244(type_1777448641170987& self,
 //@ throws true
 //@ modifies self
 //@ modifies skip
+//@ ensures self == old(skip)
 void contract_c852f80d57910799d44e(type_1f39b6bfc89ebbb6& self, type_36e3a195843c4cc1 skip);
 
 //@ target seastar::input_stream::input_stream<CharType>(seastar::data_source) noexcept
@@ -707,6 +744,7 @@ void contract_c852f80d57910799d44e(type_1f39b6bfc89ebbb6& self, type_36e3a195843
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._eof == false
 //@ throws false
 //@ modifies self
 void contract_caea4ce24066ab9545e3(type_6f833795566c4811& self, type_a39482eb72bd939a fd) noexcept;
@@ -717,6 +755,7 @@ void contract_caea4ce24066ab9545e3(type_6f833795566c4811& self, type_a39482eb72b
 //@ antt iostream_buffer_bounds_valid(self) -> bool
 //@ requires true
 //@ ensures iostream_buffer_bounds_valid(self)
+//@ ensures self._eof == false
 //@ throws false
 //@ modifies self
 void contract_d4efcd2d1e0b0b57b6e8(type_6f833795566c4811& self) noexcept;
@@ -731,6 +770,7 @@ void contract_d4efcd2d1e0b0b57b6e8(type_6f833795566c4811& self) noexcept;
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_c768435079fda568 contract_db05a60ee457882187d7(type_6fe7141732e22cbf& self);
 
 //@ target seastar::data_sink::flush() noexcept
@@ -743,6 +783,7 @@ type_c768435079fda568 contract_db05a60ee457882187d7(type_6fe7141732e22cbf& self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._dsi != nullptr
 type_985ccee9f848aaa0 contract_e01e633f5c696f02b0a4(type_7eeeb57b9d4cd9c8& self) noexcept;
 
 //@ target seastar::data_sink::put(std::span<seastar::temporary_buffer<char>>) noexcept
@@ -755,6 +796,7 @@ type_985ccee9f848aaa0 contract_e01e633f5c696f02b0a4(type_7eeeb57b9d4cd9c8& self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._dsi != nullptr
 type_985ccee9f848aaa0 contract_e1fff417efc43b60da14(type_7eeeb57b9d4cd9c8& self, type_7733aff5b35b3512 data) noexcept;
 
 //@ target seastar::skip_bytes::get_value() const
@@ -765,6 +807,7 @@ type_985ccee9f848aaa0 contract_e1fff417efc43b60da14(type_7eeeb57b9d4cd9c8& self,
 //@ requires iostream_buffer_bounds_valid(self)
 //@ requires stream_io_progress_216(self)
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._value
 //@ throws false
 //@ modifies nothing
 type_433ad827b46c52dd contract_e2b0e34d355c741bf148(const type_15549c2ed5fdcbb2& self);
@@ -779,6 +822,7 @@ type_433ad827b46c52dd contract_e2b0e34d355c741bf148(const type_15549c2ed5fdcbb2&
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._dsi != nullptr
 type_985ccee9f848aaa0 contract_f53795032d2142893903(type_7eeeb57b9d4cd9c8& self) noexcept;
 
 //@ target seastar::data_sink_impl::on_batch_flush_error() noexcept
@@ -790,15 +834,15 @@ type_985ccee9f848aaa0 contract_f53795032d2142893903(type_7eeeb57b9d4cd9c8& self)
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_f72885319f68af89cc93(type_be09c91728a4db56& self) noexcept;
 
 //@ target seastar::stop_consuming::get_buffer() const
 //@ bind {"canonical_signature": "const seastar::temporary_buffer<type-parameter-0-0> &() const", "id": "clang:f8ac47c7af766635f0d271996a587b90c1a026c4e689a4b6cab72c8e1337ba2d", "owner": {"column": 20, "file": "include/seastar/core/iostream.hh", "line": 310, "offset": 10814}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-dev": {"dependency_fingerprint": "ea038916d2877e8462f076ea8da0ce4cb0b494c67e9943919fbc243b253f7a06", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++23-release": {"dependency_fingerprint": "38414ea3f2faf7e38ed5c38e65e79758fe7785148db8161ac3f08f30226de857", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-dev": {"dependency_fingerprint": "d265b217ff374e9db44cec6e08121543485b40176b8186a60586ffc864b135b8", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-release": {"dependency_fingerprint": "2dfa7bc01ca4a9b08deedee1c9f093058ab247c5667038cf4eeb5a24caaf1cb0", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "stop_consuming<CharType>", "kind": "ClassTemplate", "name": "stop_consuming", "usr": "c:@N@seastar@ST>1#T@stop_consuming"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt iostream_buffer_bounds_valid(self) -> bool
-//@ antt iostream_transfer_consistent(self, result) -> bool
 //@ requires iostream_buffer_bounds_valid(self)
-//@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
+//@ ensures result == self._buf
 //@ throws false
 //@ modifies nothing
 type_0ca4e481c67f61d5 contract_f8ac47c7af766635f0d2(const type_1c647d21dc4bfd12& self);
@@ -811,6 +855,7 @@ type_0ca4e481c67f61d5 contract_f8ac47c7af766635f0d2(const type_1c647d21dc4bfd12&
 //@ ensures iostream_buffer_bounds_valid(self) && iostream_transfer_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_fdb09caa20d510ff8759(const type_7eeeb57b9d4cd9c8& self) noexcept;
 
 //@ target seastar::data_sink::data_sink(std::unique_ptr<seastar::data_sink_impl>) noexcept
@@ -821,18 +866,17 @@ type_1ccd4ff48d738a8a contract_fdb09caa20d510ff8759(const type_7eeeb57b9d4cd9c8&
 //@ ensures iostream_buffer_bounds_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == dsi
 void contract_fde492b8d995d28663f2(type_7eeeb57b9d4cd9c8& self, type_e46771a2993e78b9 dsi) noexcept;
 
 //@ target seastar::data_sink::put::(lambda at include/seastar/core/iostream.hh:244:43)::operator()() const
 //@ bind {"canonical_signature": "void () const", "id": "clang:443d3ef59cfce865558c9cdb79bccd7a68667cf47d72b1d679e672a06ca55281", "owner": {"column": 43, "file": "include/seastar/core/iostream.hh", "line": 244, "offset": 8958}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt sink_put_guard_released(self) -> bool
 //@ requires true
-//@ ensures sink_put_guard_released(self)
+//@ ensures self == old(self)
 //@ throws false
 //@ modifies nothing
 void contract_443d3ef59cfce865558c(const type_09d3c3ed8187a2ed& self);
-
 //@ target seastar::data_sink::put::(lambda at include/seastar/core/iostream.hh:243:32)::operator()() const noexcept
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:b70ff9cbdf8dce0647ae9b61880ea2fef6c5124a335a08fee452d0f548ee13fd", "owner": {"column": 32, "file": "include/seastar/core/iostream.hh", "line": 243, "offset": 8863}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "c861307b79d11e3034291f7c5a90087821b89d70c08d471bead61953e09a8267", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}, "c++26-debug": {"dependency_fingerprint": "2e07a1567595e5a13674bfc93880bdacc408147a2eefca8e47d71925be477f7a", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c9d1a3abc80415846a08275d152f290696df183bfe83056262226c993faf5eed"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -841,5 +885,6 @@ void contract_443d3ef59cfce865558c(const type_09d3c3ed8187a2ed& self);
 //@ ensures sink_put_in_flight_cleared(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_b70ff9cbdf8dce0647ae(const type_92dd0180c6473717& self) noexcept;
 }

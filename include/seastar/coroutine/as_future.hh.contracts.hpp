@@ -33,6 +33,7 @@ struct type_b348fb3658d3e1a8;
 //@ ensures progress_conditional_on_producer_and_fair_scheduler(self, hndl)
 //@ throws false
 //@ modifies self
+//@ ensures &self._future == &old(self._future)
 void contract_2722b0c90f661094bc5f(type_60e19b566f1a5f5e& self, type_b14640abceeef68b hndl, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::internal::as_future_awaiter::as_future_awaiter<CheckPreempt, T>(seastar::internal::as_future_awaiter<CheckPreempt, T> &&)
@@ -54,6 +55,7 @@ void contract_521ed473fc21532760b0(type_60e19b566f1a5f5e& self, type_7ebfa247d20
 //@ throws false
 //@ modifies self
 //@ modifies f
+//@ ensures self == old(f)
 void contract_61590af0a28714201657(type_60e19b566f1a5f5e& self, type_b348fb3658d3e1a8 f) noexcept;
 
 //@ target seastar::coroutine::as_future(seastar::future<type-parameter-0-0> &&) noexcept
@@ -65,6 +67,7 @@ void contract_61590af0a28714201657(type_60e19b566f1a5f5e& self, type_b348fb3658d
 //@ ensures as_future_awaiter_wraps_future(result, f)
 //@ throws false
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_7e43ff1227b3c263e573(type_b348fb3658d3e1a8 f) noexcept;
 
 //@ target seastar::internal::as_future_awaiter::await_resume()
@@ -78,6 +81,7 @@ type_929260ad9b9ea9fe contract_7e43ff1227b3c263e573(type_b348fb3658d3e1a8 f) noe
 //@ ensures result_moved_from_awaiter(result, self)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._future)
 type_9bb6f669438c3cd5 contract_9e8f953f4946eb49c683(type_60e19b566f1a5f5e& self);
 
 //@ target seastar::internal::as_future_awaiter::as_future_awaiter<CheckPreempt, T>(const seastar::internal::as_future_awaiter<CheckPreempt, T> &)
@@ -98,6 +102,7 @@ void contract_b12c85cc60634fac5e5c(type_60e19b566f1a5f5e& self, type_7793b7fb3ee
 //@ ensures as_future_no_preempt_awaiter_wraps_future(result, f)
 //@ throws false
 //@ modifies f
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_cbdb57ef45808c018b87(type_b348fb3658d3e1a8 f) noexcept;
 
 //@ target seastar::internal::as_future_awaiter::await_ready() const noexcept

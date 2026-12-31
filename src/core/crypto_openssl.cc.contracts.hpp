@@ -82,6 +82,7 @@ struct record_07e74f53a0c1d3664a7e;
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_851894555eeaf60d contract_091d51f34bf139708ae5(type_76d062fa0ff794d2& self, type_673a4ab525fc0b4a lvl);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::base64_encode(std::basic_string_view<char>)
@@ -94,6 +95,7 @@ type_851894555eeaf60d contract_091d51f34bf139708ae5(type_76d062fa0ff794d2& self,
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_136fd825318583d3b2ca(type_2a8bc21b848452ea& self, type_944a8c1d9b091ec2 input);
 
 //@ target seastar::internal::crypto::(anonymous)::openssl_md5_update(unsigned char *, const void *, unsigned long)
@@ -105,6 +107,7 @@ type_4f168b953a30da5c contract_136fd825318583d3b2ca(type_2a8bc21b848452ea& self,
 //@ ensures openssl_crypto_consistent(ctx)
 //@ throws true
 //@ modifies ctx
+//@ ensures &ctx == &old(ctx)
 void contract_2dd2d6be51f617344227(type_5f45110fdc3bfd6c ctx, type_f7f87915e479fb97 data, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::generate_session_ticket_key()
@@ -117,6 +120,7 @@ void contract_2dd2d6be51f617344227(type_5f45110fdc3bfd6c ctx, type_f7f87915e479f
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_ba164e54fc50c7f6 contract_2fd53c1361f6a61da65a(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::(anonymous)::openssl_md5_destroy(unsigned char *)
@@ -128,6 +132,7 @@ type_ba164e54fc50c7f6 contract_2fd53c1361f6a61da65a(type_76d062fa0ff794d2& self)
 //@ ensures openssl_crypto_consistent(ctx)
 //@ throws true
 //@ modifies ctx
+//@ ensures &ctx == &old(ctx)
 void contract_3eb1298566bf4fd8c864(type_5f45110fdc3bfd6c ctx);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::error_category()
@@ -140,6 +145,7 @@ void contract_3eb1298566bf4fd8c864(type_5f45110fdc3bfd6c ctx);
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_2bfab4b64deb2dda contract_46cb025eacb512a3a067(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::make_session(seastar::tls::session_type, seastar::shared_ptr<seastar::tls::certificate_credentials>, std::unique_ptr<seastar::net::connected_socket_impl>, const seastar::tls::tls_options &)
@@ -152,6 +158,7 @@ type_2bfab4b64deb2dda contract_46cb025eacb512a3a067(type_76d062fa0ff794d2& self)
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_b53f6d2e3345f23c contract_5854f23721882ff194cb(type_76d062fa0ff794d2& self, type_4480348a7fea0a3c type, type_304aad0170910911 creds, type_f46ea04e7aad3113 sock, type_b7ad62328bdebf01 options);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::make_credentials_impl()
@@ -164,6 +171,7 @@ type_b53f6d2e3345f23c contract_5854f23721882ff194cb(type_76d062fa0ff794d2& self,
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_7240cadab332512a contract_6dd99d177b26654053e1(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::get_tls_backend()
@@ -176,6 +184,7 @@ type_7240cadab332512a contract_6dd99d177b26654053e1(type_76d062fa0ff794d2& self)
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == (self._tls_backend)
 type_ad5f4f8c7cc4a698 contract_805f1c440d9c4756f257(type_2a8bc21b848452ea& self);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::make_dh_params(const std::basic_string_view<char> &, seastar::tls::x509_crt_format)
@@ -188,6 +197,7 @@ type_ad5f4f8c7cc4a698 contract_805f1c440d9c4756f257(type_2a8bc21b848452ea& self)
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_851894555eeaf60d contract_8437175db7b6f9faa588(type_76d062fa0ff794d2& self, type_891df10b5a3c62b6 b, type_a85475eabb25bc3a fmt);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::sha1_hash(std::basic_string_view<char>)
@@ -200,6 +210,7 @@ type_851894555eeaf60d contract_8437175db7b6f9faa588(type_76d062fa0ff794d2& self,
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_4f168b953a30da5c contract_85888211baf8c9bfec45(type_2a8bc21b848452ea& self, type_944a8c1d9b091ec2 input);
 
 //@ target seastar::internal::crypto::create_openssl_provider()
@@ -211,6 +222,7 @@ type_4f168b953a30da5c contract_85888211baf8c9bfec45(type_2a8bc21b848452ea& self,
 //@ ensures openssl_crypto_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b924d86cbe3e26d0 contract_ac518e06361b9fc07701();
 
 //@ target seastar::internal::crypto::openssl_tls_backend::name() const
@@ -221,10 +233,10 @@ type_b924d86cbe3e26d0 contract_ac518e06361b9fc07701();
 //@ requires openssl_provider_state_valid(self)
 //@ requires openssl_ffi_219()
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
+//@ ensures result != nullptr
 //@ throws true
 //@ modifies nothing
 type_387c7058f6e8c669 contract_d2c63c20f1bd64c6b030(const type_76d062fa0ff794d2& self);
-
 //@ target seastar::internal::crypto::openssl_crypto_provider::sha1_hash::(lambda at src/core/crypto_openssl.cc:67:34)::operator()() const noexcept
 //@ bind {"canonical_signature": "void () const noexcept", "id": "clang:dd5b29df9d6ee952f380b58d72f609ded1a5124d10645155c8a72ee97b57482d", "owner": {"column": 34, "file": "src/core/crypto_openssl.cc", "line": 67, "offset": 2520}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "0f3e0ed65abbb2e8bf2e2749e97dda6c2349d3dd1d8cdbe7eab41153908a9c88", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}, "c++23-dev": {"dependency_fingerprint": "cac96fc3ec0c29d0c9cfc61a1008347343c0648cf816533fb67a4c55c13a1a20", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}, "c++23-release": {"dependency_fingerprint": "d19a0709eb814703a9faa523915acad7f65e346b4f7a220c3318a9b1172ab6a4", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}, "c++26-debug": {"dependency_fingerprint": "ac4f983732e570203f8b14e0362b06114f023e39c7a90ddbdb0ac160f058735b", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}, "c++26-dev": {"dependency_fingerprint": "d63a1b5155da17382562d6e20b1399c3934e11c6fa06e39390b2e3be6d807a4b", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}, "c++26-release": {"dependency_fingerprint": "b60af719c053a6da623a68f54d6e57a2dafd61b8a9c9794fafabe736fb170621", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "b3814875f21472cc12b3a3c4bd58ea524423d8cfd52fb6f5d9abe6116c795a61"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -235,6 +247,7 @@ type_387c7058f6e8c669 contract_d2c63c20f1bd64c6b030(const type_76d062fa0ff794d2&
 //@ ensures openssl_provider_state_valid(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &self == &old(self)
 void contract_dd5b29df9d6ee952f380(const type_29b05014180d6216& self) noexcept;
 
 //@ target seastar::internal::crypto::(anonymous)::openssl_md5_finalize(unsigned char *)
@@ -246,6 +259,7 @@ void contract_dd5b29df9d6ee952f380(const type_29b05014180d6216& self) noexcept;
 //@ ensures openssl_crypto_consistent(ctx, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures &result != nullptr
 type_3a304044a074f303 contract_dd698c1e4eab03fa90ea(type_5f45110fdc3bfd6c ctx);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::make_md5_hasher()
@@ -258,6 +272,7 @@ type_3a304044a074f303 contract_dd698c1e4eab03fa90ea(type_5f45110fdc3bfd6c ctx);
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_2741dc601ba60ee3 contract_ea0ec16f075ca9901e72(type_2a8bc21b848452ea& self);
 
 //@ target seastar::internal::crypto::openssl_tls_backend::init_error_codes()
@@ -269,6 +284,7 @@ type_2741dc601ba60ee3 contract_ea0ec16f075ca9901e72(type_2a8bc21b848452ea& self)
 //@ ensures openssl_provider_state_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_eb6cf08da5d282b39166(type_76d062fa0ff794d2& self);
 
 //@ target seastar::internal::crypto::openssl_crypto_provider::base64_encode::(lambda at src/core/crypto_openssl.cc:81:34)::operator()(unsigned long) const
@@ -282,5 +298,6 @@ void contract_eb6cf08da5d282b39166(type_76d062fa0ff794d2& self);
 //@ ensures openssl_provider_state_valid(self) && openssl_crypto_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_f694d6b8e7efe3637121(const type_c9456950d1d31450& self, type_1ccd4ff48d738a8a input_size);
 }

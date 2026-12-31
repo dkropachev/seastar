@@ -129,6 +129,7 @@ struct record_f9a3e15d24e56b3919d5;
 //@ antt smp_channel_initialized(self) -> bool
 //@ requires true
 //@ ensures smp_channel_initialized(self)
+//@ ensures self._queue == queue
 //@ throws true
 //@ modifies self
 //@ modifies queue
@@ -142,6 +143,7 @@ void contract_09b72c110389012d07f9(type_ee80c5d0f3d8d958& self, type_088fb7b972b
 //@ ensures smp_channel_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_0fe1121c83947a470710(type_faef92ce56d19c96& self);
 
 //@ target seastar::internal::keep_until_resolved::(lambda at include/seastar/core/smp.hh:198:35)::operator()() const
@@ -152,6 +154,7 @@ void contract_0fe1121c83947a470710(type_faef92ce56d19c96& self);
 //@ ensures smp_channel_result_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_13f841099e5e71b68c06(const type_68f290f1cdd7e03d& self);
 
 //@ target seastar::smp::invoke_on_others(unsigned int, type-parameter-0-0) noexcept
@@ -190,6 +193,7 @@ type_985ccee9f848aaa0 contract_2285801af5e6e685f968(unsigned int cpu_id, type_db
 //@ antt smp_channel_initialized(self) -> bool
 //@ requires true
 //@ ensures smp_channel_initialized(self)
+//@ ensures self.ssg == ssg
 //@ throws true
 //@ modifies self
 void contract_24142a36031e82315b0a(type_b20e4e2e7028103d& self, type_9000053b6352bef3 ssg);
@@ -203,6 +207,7 @@ void contract_24142a36031e82315b0a(type_b20e4e2e7028103d& self, type_9000053b635
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_2c7ce71b5c31788a53a7(type_b20e4e2e7028103d& self, type_57beb24ed10e6c79 arg0);
 
 //@ target seastar::smp::submit_to(unsigned int, seastar::smp_submit_to_options, type-parameter-0-0 &&) noexcept
@@ -230,6 +235,7 @@ type_ffae53cce9faeb4a contract_3264b39b76f5a59a8c68(unsigned int t, type_db3dff7
 //@ throws true
 //@ modifies self
 //@ modifies remote
+//@ ensures self == remote
 void contract_33465538bc4f8eebcee7(type_f4a984ee0836b3c0& self, type_0402da0d5edd1dbe remote);
 
 //@ target seastar::smp::this_smp() noexcept
@@ -240,6 +246,7 @@ void contract_33465538bc4f8eebcee7(type_f4a984ee0836b3c0& self, type_0402da0d5ed
 //@ ensures smp_queue_slot_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_df90ff8293ae937c contract_344f1a83a9e52df3958a() noexcept;
 
 //@ target seastar::smp_message_queue::~smp_message_queue()
@@ -250,6 +257,7 @@ type_df90ff8293ae937c contract_344f1a83a9e52df3958a() noexcept;
 //@ ensures smp_channel_drained(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_3a3523f4bd3c5c543dfb(type_eb6881953a24cbe9& self);
 
 //@ target seastar::this_smp_shard_count() noexcept
@@ -294,6 +302,7 @@ type_ffae53cce9faeb4a contract_40f1e19a6505239562f6(type_eb6881953a24cbe9& self,
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4a44214b7dd67506b649(type_eb6881953a24cbe9& self);
 
 //@ target seastar::smp::invoke_on_others::(lambda at include/seastar/core/smp.hh:533:59)::operator()(unsigned int) const
@@ -318,6 +327,7 @@ type_929260ad9b9ea9fe contract_4c414fa494be02c15e66(const type_a8004527c49ff15d&
 //@ throws true
 //@ modifies self
 //@ modifies v
+//@ ensures self == old(v)
 void contract_4f1f9f3b53b65087f94b(type_8a199981a019661d& self, type_dc1ed78c45d9add3 v);
 
 //@ target seastar::smp_message_queue::tx_side::init()
@@ -329,6 +339,7 @@ void contract_4f1f9f3b53b65087f94b(type_8a199981a019661d& self, type_dc1ed78c45d
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4fd8b46d32fc7d74668e(type_faef92ce56d19c96& self);
 
 //@ target seastar::this_smp_all_shards() noexcept
@@ -339,6 +350,7 @@ void contract_4fd8b46d32fc7d74668e(type_faef92ce56d19c96& self);
 //@ ensures smp_channel_result_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_33c70acdc12a134c contract_5062fc9f1082dcbf5132() noexcept;
 
 //@ target seastar::smp_message_queue::async_work_item_base::respond_with::(lambda at include/seastar/core/smp.hh:268:47)::operator()(type-parameter-0-0) const
@@ -352,6 +364,7 @@ type_33c70acdc12a134c contract_5062fc9f1082dcbf5132() noexcept;
 //@ ensures smp_channel_result_consistent(self, result)
 //@ throws true
 //@ modifies f
+//@ ensures &result != nullptr && &self._ex != nullptr
 type_929260ad9b9ea9fe contract_50ad6e6dee01c1e68979(const type_bfd049d6a4350d6a& self, type_9ce4312a882582c8 f);
 
 //@ target seastar::smp_message_queue::tx_side::~tx_side() noexcept
@@ -362,6 +375,7 @@ type_929260ad9b9ea9fe contract_50ad6e6dee01c1e68979(const type_bfd049d6a4350d6a&
 //@ ensures smp_channel_drained(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_52d2d052e04b77154ebe(type_faef92ce56d19c96& self) noexcept;
 
 //@ target seastar::smp::invoke_on_all(seastar::smp_submit_to_options, type-parameter-0-0 &&) noexcept
@@ -376,6 +390,7 @@ void contract_52d2d052e04b77154ebe(type_faef92ce56d19c96& self) noexcept;
 //@ ensures smp_invoked_on_all_shards(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_5535ab0c779abdfb1eed(type_db3dff7e9dea604c options, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::smp::copy_and_submit_to(unsigned int, seastar::smp_submit_to_options, const type-parameter-0-0 &) noexcept
@@ -402,6 +417,7 @@ type_ffae53cce9faeb4a contract_6a6343b054205852692f(unsigned int t, type_db3dff7
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_7ac31af8f4780d798df1(type_b20e4e2e7028103d& self);
 
 //@ target seastar::smp_message_queue::async_work_item_base::fail_with(std::__exception_ptr::exception_ptr)
@@ -413,6 +429,7 @@ void contract_7ac31af8f4780d798df1(type_b20e4e2e7028103d& self);
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._promise == &old(self._promise)
 void contract_7cbcfc5e14f1de9cde07(type_ee80c5d0f3d8d958& self, type_57beb24ed10e6c79 ex);
 
 //@ target seastar::smp::invoke_on_others(type-parameter-0-0) noexcept
@@ -427,6 +444,7 @@ void contract_7cbcfc5e14f1de9cde07(type_ee80c5d0f3d8d958& self, type_57beb24ed10
 //@ ensures smp_invoked_on_peer_shards(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_844f3fd1dcd19751b8ba(type_ebf8a72359821bd9 func) noexcept;
 
 //@ target seastar::smp_message_queue::async_work_item::run_and_dispose() noexcept
@@ -438,6 +456,7 @@ type_985ccee9f848aaa0 contract_844f3fd1dcd19751b8ba(type_ebf8a72359821bd9 func) 
 //@ ensures smp_channel_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._func == &old(self._func)
 void contract_846fcae4fbbeb2feaeae(type_825cecbe8a197fa6& self) noexcept;
 
 //@ target seastar::smp_message_queue::async_work_item_base::respond_with(type-parameter-0-0) noexcept
@@ -450,6 +469,7 @@ void contract_846fcae4fbbeb2feaeae(type_825cecbe8a197fa6& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies fut
+//@ ensures &self._ex == &old(self._ex)
 void contract_861b7fa9a3be76e2b2b4(type_ee80c5d0f3d8d958& self, type_9ce4312a882582c8 fut) noexcept;
 
 //@ target seastar::smp::invoke_on_all::(lambda at include/seastar/core/smp.hh:502:59)::operator()(unsigned int) const
@@ -480,9 +500,8 @@ type_33c70acdc12a134c contract_87e96e47ab13be1ecc50(const type_677529163747b38a&
 //@ bind {"canonical_signature": "void (unsigned int) noexcept", "id": "clang:8842157709e1dae7d151c6b3cd0be6e28f84218d13719574bd28b2246d2fac62", "owner": {"column": 14, "file": "include/seastar/core/smp.hh", "line": 113, "offset": 3299}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "582d52bd7be708f730a0fd4f5334153e5bcfad651d40fed6ef588a24ecc51f83", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-dev": {"dependency_fingerprint": "03830116b7d837cda8b390c672921348b48a18d6fff20f2b820199ac1f9e1699", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-release": {"dependency_fingerprint": "213e2e8f4e878903b72af528953dca96011b2dbcbeee3dc363c5b15ac5df168a", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-debug": {"dependency_fingerprint": "0bc4686f3f450bffdf809229de1c6fb21489f11aac1306e5eff3c9dd766c84bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-dev": {"dependency_fingerprint": "4e727478d688e285191f6d8172c410addda0901650e7f0fd1e360d4b10219d92", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-release": {"dependency_fingerprint": "6565fb85e95394c313f1397cbe714950c244b50d4435e886de452916047b6880", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt active_shard_count() -> integer
-//@ antt smp_channel_initialized(self) -> bool
 //@ requires id < active_shard_count()
-//@ ensures smp_channel_initialized(self)
+//@ ensures self._id == id
 //@ throws false
 //@ modifies self
 void contract_8842157709e1dae7d151(type_5d476ecebc7bc9b7& self, unsigned int id) noexcept;
@@ -495,14 +514,14 @@ void contract_8842157709e1dae7d151(type_5d476ecebc7bc9b7& self, unsigned int id)
 //@ ensures smp_channel_result_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_61636cdef5472283 contract_9436384f33d728b90133(type_61636cdef5472283 fut, type_80402929600188d4 obj) noexcept;
 
 //@ target seastar::smp_message_queue::async_work_item_base::waiting_task() noexcept
 //@ bind {"canonical_signature": "seastar::task *() noexcept", "id": "clang:a10723aba33306d20bd1525bba369cb83114642f66f8c1e7d3a065f52baea260", "owner": {"column": 23, "file": "include/seastar/core/smp.hh", "line": 259, "offset": 9168}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "582d52bd7be708f730a0fd4f5334153e5bcfad651d40fed6ef588a24ecc51f83", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-dev": {"dependency_fingerprint": "03830116b7d837cda8b390c672921348b48a18d6fff20f2b820199ac1f9e1699", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-release": {"dependency_fingerprint": "213e2e8f4e878903b72af528953dca96011b2dbcbeee3dc363c5b15ac5df168a", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-debug": {"dependency_fingerprint": "0bc4686f3f450bffdf809229de1c6fb21489f11aac1306e5eff3c9dd766c84bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-dev": {"dependency_fingerprint": "4e727478d688e285191f6d8172c410addda0901650e7f0fd1e360d4b10219d92", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-release": {"dependency_fingerprint": "6565fb85e95394c313f1397cbe714950c244b50d4435e886de452916047b6880", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "async_work_item_base<FutureType>", "kind": "ClassTemplate", "name": "async_work_item_base", "usr": "c:@N@seastar@S@smp_message_queue@ST>1#T@async_work_item_base"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt smp_queue_slot_bound(self, result) -> bool
 //@ requires true
-//@ ensures smp_queue_slot_bound(self, result)
+//@ ensures result == nullptr
 //@ throws false
 //@ modifies nothing
 type_554dd0f36047a30b contract_a10723aba33306d20bd1(type_ee80c5d0f3d8d958& self) noexcept;
@@ -531,6 +550,7 @@ type_ffae53cce9faeb4a contract_a718a6ae307196ee92e4(unsigned int t, type_db3dff7
 //@ ensures smp_channel_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._result == &old(self._result)
 void contract_aa0da9a58ffed6ca5924(type_ee80c5d0f3d8d958& self);
 
 //@ target seastar::smp_message_queue::lf_queue::~lf_queue()
@@ -542,6 +562,7 @@ void contract_aa0da9a58ffed6ca5924(type_ee80c5d0f3d8d958& self);
 //@ ensures smp_channel_drained(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_ac63ea567e563938e94a(type_f4a984ee0836b3c0& self);
 
 //@ target seastar::smp::pinned_cpu_id() noexcept
@@ -589,6 +610,7 @@ type_ffae53cce9faeb4a contract_be369427d6de1cb214e7(unsigned int t, type_4201cba
 //@ ensures smp_channel_result_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result == (self._promise.get_future())
 type_9ce4312a882582c8 contract_bfbf6e86ca7d66827cb4(type_ee80c5d0f3d8d958& self);
 
 //@ target seastar::smp::~smp()
@@ -599,6 +621,7 @@ type_9ce4312a882582c8 contract_bfbf6e86ca7d66827cb4(type_ee80c5d0f3d8d958& self)
 //@ ensures smp_channel_drained(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c022fbd99f5071c57f63(type_677529163747b38a& self);
 
 //@ target seastar::smp_message_queue::work_item::~work_item() noexcept
@@ -609,6 +632,7 @@ void contract_c022fbd99f5071c57f63(type_677529163747b38a& self);
 //@ ensures smp_channel_drained(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_c065f3c6cd149a7fe43c(type_b20e4e2e7028103d& self) noexcept;
 
 //@ target seastar::this_smp() noexcept
@@ -619,6 +643,7 @@ void contract_c065f3c6cd149a7fe43c(type_b20e4e2e7028103d& self) noexcept;
 //@ ensures smp_queue_slot_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_df90ff8293ae937c contract_c145a32d9e71641a2744() noexcept;
 
 //@ target seastar::smp::all_cpus() noexcept
@@ -629,6 +654,7 @@ type_df90ff8293ae937c contract_c145a32d9e71641a2744() noexcept;
 //@ ensures smp_channel_result_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_33c70acdc12a134c contract_cdd822db7bc0868ae843() noexcept;
 
 //@ target seastar::default_smp_service_group() noexcept
@@ -639,15 +665,15 @@ type_33c70acdc12a134c contract_cdd822db7bc0868ae843() noexcept;
 //@ ensures smp_channel_result_consistent(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_9000053b6352bef3 contract_cef45289bc9bce020310() noexcept;
 
 //@ target seastar::smp::shard_count() const
 //@ bind {"canonical_signature": "unsigned int () const", "id": "clang:d35997e681697a5a7d6921d20633e4e4efe05063b1c436912e88178443f44ee6", "owner": {"column": 14, "file": "include/seastar/core/smp.hh", "line": 383, "offset": 14209}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "582d52bd7be708f730a0fd4f5334153e5bcfad651d40fed6ef588a24ecc51f83", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-dev": {"dependency_fingerprint": "03830116b7d837cda8b390c672921348b48a18d6fff20f2b820199ac1f9e1699", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-release": {"dependency_fingerprint": "213e2e8f4e878903b72af528953dca96011b2dbcbeee3dc363c5b15ac5df168a", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-debug": {"dependency_fingerprint": "0bc4686f3f450bffdf809229de1c6fb21489f11aac1306e5eff3c9dd766c84bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-dev": {"dependency_fingerprint": "4e727478d688e285191f6d8172c410addda0901650e7f0fd1e360d4b10219d92", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-release": {"dependency_fingerprint": "6565fb85e95394c313f1397cbe714950c244b50d4435e886de452916047b6880", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt active_shard_count() -> integer
-//@ requires active_shard_count() > 0
-//@ ensures result == active_shard_count()
-//@ ensures result > 0
+//@ pure
+//@ requires true
+//@ ensures result == self._shard_count
 //@ throws false
 //@ modifies nothing
 unsigned int contract_d35997e681697a5a7d69(const type_677529163747b38a& self);
@@ -663,6 +689,7 @@ unsigned int contract_d35997e681697a5a7d69(const type_677529163747b38a& self);
 //@ modifies self
 //@ modifies queue
 //@ modifies func
+//@ ensures &self != nullptr
 void contract_db3d436a9fab1e1e0dea(type_825cecbe8a197fa6& self, type_088fb7b972b73bc5 queue, type_9000053b6352bef3 ssg, type_4201cba68c0c3f34 func);
 
 //@ target seastar::smp_submit_to_options::smp_submit_to_options(seastar::smp_service_group, std::chrono::time_point<seastar::lowres_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>>) noexcept
@@ -671,6 +698,7 @@ void contract_db3d436a9fab1e1e0dea(type_825cecbe8a197fa6& self, type_088fb7b972b
 //@ antt smp_channel_initialized(self) -> bool
 //@ requires true
 //@ ensures smp_channel_initialized(self)
+//@ ensures self.service_group == service_group && self.timeout == timeout
 //@ throws false
 //@ modifies self
 void contract_e62884109e50c2192cb8(type_5dc6db6b1611daeb& self, type_9000053b6352bef3 service_group, type_42594f5a0d51d032 timeout) noexcept;
@@ -688,11 +716,14 @@ bool contract_ed7d9e745b32f945e1e3();
 //@ target seastar::internal::kept_alive_base::~kept_alive_base()
 //@ bind {"canonical_signature": "void ()", "id": "clang:f1921b1a37ca8d3f49a9831c73424a456b3bfc147be713063109723ee4e96f6a", "owner": {"column": 13, "file": "include/seastar/core/smp.hh", "line": 184, "offset": 6199}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "582d52bd7be708f730a0fd4f5334153e5bcfad651d40fed6ef588a24ecc51f83", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-dev": {"dependency_fingerprint": "03830116b7d837cda8b390c672921348b48a18d6fff20f2b820199ac1f9e1699", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++23-release": {"dependency_fingerprint": "213e2e8f4e878903b72af528953dca96011b2dbcbeee3dc363c5b15ac5df168a", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-debug": {"dependency_fingerprint": "0bc4686f3f450bffdf809229de1c6fb21489f11aac1306e5eff3c9dd766c84bf", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-dev": {"dependency_fingerprint": "4e727478d688e285191f6d8172c410addda0901650e7f0fd1e360d4b10219d92", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}, "c++26-release": {"dependency_fingerprint": "6565fb85e95394c313f1397cbe714950c244b50d4435e886de452916047b6880", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "c4c061b6bd9c813c5f7e57d6cad6eddef8dcacf9b7e57e2c32ea210e87e7fa9b"}}, "qualifiers": {"const": false, "exception_specification": 6, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
+//@ antt resources_released(self) -> bool
 //@ antt smp_channel_drained(self) -> bool
 //@ requires true
 //@ ensures smp_channel_drained(self)
+//@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_f1921b1a37ca8d3f49a9(type_ad4ec8aa37105302& self);
 
 //@ target seastar::smp::invoke_on_all(type-parameter-0-0 &&) noexcept
@@ -707,5 +738,6 @@ void contract_f1921b1a37ca8d3f49a9(type_ad4ec8aa37105302& self);
 //@ ensures smp_invoked_on_all_shards(result)
 //@ throws false
 //@ modifies func
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_fe5b89aee43ad256c7e4(type_4201cba68c0c3f34 func) noexcept;
 }

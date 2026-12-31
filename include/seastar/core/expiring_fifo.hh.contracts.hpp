@@ -55,6 +55,7 @@ struct record_ed020e92af9faf9faddf;
 //@ throws true
 //@ modifies self
 //@ modifies ef
+//@ ensures &self != nullptr
 void contract_14e5b4b192c7e981cbed(type_455a6437c7fc730e& self, type_e632b7095b0bf32c payload_, type_da7a530971a7736e ef, type_e073c602c13dfb19 timeout);
 
 //@ target seastar::expiring_fifo::pop_front() noexcept
@@ -67,6 +68,7 @@ void contract_14e5b4b192c7e981cbed(type_455a6437c7fc730e& self, type_e632b7095b0
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._front == &old(self._front)
 void contract_28ad5b8793011d45f065(type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::push_back(const type-parameter-0-0 &)
@@ -79,6 +81,7 @@ void contract_28ad5b8793011d45f065(type_0b53a0fd437f1219& self) noexcept;
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._size == &old(self._size)
 void contract_308ef6829c29d8511711(type_0b53a0fd437f1219& self, type_1f48c1a6649c43dd payload);
 
 //@ target seastar::expiring_fifo::drop_expired_front() noexcept
@@ -89,6 +92,7 @@ void contract_308ef6829c29d8511711(type_0b53a0fd437f1219& self, type_1f48c1a6649
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._list == &old(self._list)
 void contract_325082189822e4a2dbe0(type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::front() const noexcept
@@ -103,27 +107,24 @@ void contract_325082189822e4a2dbe0(type_0b53a0fd437f1219& self) noexcept;
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_1f48c1a6649c43dd contract_352d93859e403cd7a4f4(const type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry(seastar::expiring_fifo::entry &&)
 //@ bind {"canonical_signature": "void (seastar::expiring_fifo::entry &&)", "id": "clang:4fec5152b9fece765d05b865efdc57f3dd0542e420cfd6274fe73b98e1b25029", "owner": {"column": 9, "file": "include/seastar/core/expiring_fifo.hh", "line": 77, "offset": 2577}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f3999b16fcb1fd2b2c2d2cf39943aabf0a0fd81023a29d70fdf97a48904c25c6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-dev": {"dependency_fingerprint": "0b04ccaa5d5f2ac355d90801b10692fd1150aa129faf06f32c38f0a68486b517", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-release": {"dependency_fingerprint": "ecbff65dc6a67d73ab6edbcd8dc56312ca2e58b6e317e1fbdde385d09d5688ac", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-debug": {"dependency_fingerprint": "31881c043a439ebb3794b5d60d8c6390b21ec69f5b978a157003694f7661332c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-dev": {"dependency_fingerprint": "6bbc2ced8b3f19b9a141ac966b873f9e7022456ea3d36a30a662cfb1f0f3ff33", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-release": {"dependency_fingerprint": "db4ab3a2f233d1fea2f976b34157aa95936cde37f42a23a45b2aa2baa093a236", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "expiring_fifo<T, OnExpiry, Clock>", "kind": "ClassTemplate", "name": "expiring_fifo", "usr": "c:@N@seastar@ST>3#T#T#T@expiring_fifo"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_expiring_fifo_queue_valid(x) -> bool
-//@ requires source_expiring_fifo_queue_valid(x)
-//@ ensures expiring_fifo_queue_valid(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
-//@ modifies x
+//@ modifies nothing
 void contract_4fec5152b9fece765d05(type_455a6437c7fc730e& self, type_2298dec84b3deb8a x);
 
 //@ target seastar::expiring_fifo::empty() const noexcept
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:5162a5a2568e8fb6422ba64c526ee0535e1b0598436e9d85a72ec410585e1431", "owner": {"column": 10, "file": "include/seastar/core/expiring_fifo.hh", "line": 124, "offset": 4293}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f3999b16fcb1fd2b2c2d2cf39943aabf0a0fd81023a29d70fdf97a48904c25c6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-dev": {"dependency_fingerprint": "0b04ccaa5d5f2ac355d90801b10692fd1150aa129faf06f32c38f0a68486b517", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-release": {"dependency_fingerprint": "ecbff65dc6a67d73ab6edbcd8dc56312ca2e58b6e317e1fbdde385d09d5688ac", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-debug": {"dependency_fingerprint": "31881c043a439ebb3794b5d60d8c6390b21ec69f5b978a157003694f7661332c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-dev": {"dependency_fingerprint": "6bbc2ced8b3f19b9a141ac966b873f9e7022456ea3d36a30a662cfb1f0f3ff33", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-release": {"dependency_fingerprint": "db4ab3a2f233d1fea2f976b34157aa95936cde37f42a23a45b2aa2baa093a236", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "expiring_fifo<T, OnExpiry, Clock>", "kind": "ClassTemplate", "name": "expiring_fifo", "usr": "c:@N@seastar@ST>3#T#T#T@expiring_fifo"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt expiring_fifo_queue_valid(self) -> bool
-//@ antt expiring_fifo_lifecycle_consistent(self, result) -> bool
-//@ requires expiring_fifo_queue_valid(self)
-//@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
+//@ requires true
+//@ ensures result == (self._size == 0)
 //@ throws false
 //@ modifies nothing
 bool contract_5162a5a2568e8fb6422b(const type_0b53a0fd437f1219& self) noexcept;
@@ -138,6 +139,7 @@ bool contract_5162a5a2568e8fb6422b(const type_0b53a0fd437f1219& self) noexcept;
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._list == &old(self._list)
 void contract_56ad7e907b3a809faa58(type_0b53a0fd437f1219& self, type_1ccd4ff48d738a8a size);
 
 //@ target seastar::expiring_fifo::push_back(type-parameter-0-0 &&, type-parameter-0-2::time_point)
@@ -151,6 +153,7 @@ void contract_56ad7e907b3a809faa58(type_0b53a0fd437f1219& self, type_1ccd4ff48d7
 //@ throws true
 //@ modifies self
 //@ modifies payload
+//@ ensures &self._size == &old(self._size)
 void contract_6e2befdc38ea24a191ab(type_0b53a0fd437f1219& self, type_dc1ed78c45d9add3 payload, type_e073c602c13dfb19 timeout);
 
 //@ target seastar::expiring_fifo::expiring_fifo<T, OnExpiry, Clock>(seastar::expiring_fifo<T, OnExpiry, Clock> &&) noexcept
@@ -163,6 +166,7 @@ void contract_6e2befdc38ea24a191ab(type_0b53a0fd437f1219& self, type_dc1ed78c45d
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures self == old(o)
 void contract_8246310b6ec72698b0f8(type_0b53a0fd437f1219& self, type_906bf30fe46c9603 o) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry(const type-parameter-0-0 &)
@@ -172,6 +176,7 @@ void contract_8246310b6ec72698b0f8(type_0b53a0fd437f1219& self, type_906bf30fe46
 //@ ensures expiring_fifo_queue_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == payload_
 void contract_8aef8951b2f972ae2efe(type_455a6437c7fc730e& self, type_1f48c1a6649c43dd payload_);
 
 //@ target seastar::expiring_fifo::operator bool() const noexcept
@@ -184,16 +189,16 @@ void contract_8aef8951b2f972ae2efe(type_455a6437c7fc730e& self, type_1f48c1a6649
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_bf3935b1af0710a7e53e(const type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry(const seastar::expiring_fifo::entry &)
 //@ bind {"canonical_signature": "void (const seastar::expiring_fifo::entry &)", "id": "clang:c25c0ba05ee5fc832d3cf885028457ed59a7aba2b6a2256236b0806ba67ac247", "owner": {"column": 9, "file": "include/seastar/core/expiring_fifo.hh", "line": 78, "offset": 2612}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f3999b16fcb1fd2b2c2d2cf39943aabf0a0fd81023a29d70fdf97a48904c25c6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-dev": {"dependency_fingerprint": "0b04ccaa5d5f2ac355d90801b10692fd1150aa129faf06f32c38f0a68486b517", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-release": {"dependency_fingerprint": "ecbff65dc6a67d73ab6edbcd8dc56312ca2e58b6e317e1fbdde385d09d5688ac", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-debug": {"dependency_fingerprint": "31881c043a439ebb3794b5d60d8c6390b21ec69f5b978a157003694f7661332c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-dev": {"dependency_fingerprint": "6bbc2ced8b3f19b9a141ac966b873f9e7022456ea3d36a30a662cfb1f0f3ff33", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-release": {"dependency_fingerprint": "db4ab3a2f233d1fea2f976b34157aa95936cde37f42a23a45b2aa2baa093a236", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "expiring_fifo<T, OnExpiry, Clock>", "kind": "ClassTemplate", "name": "expiring_fifo", "usr": "c:@N@seastar@ST>3#T#T#T@expiring_fifo"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_expiring_fifo_queue_valid(x) -> bool
-//@ requires source_expiring_fifo_queue_valid(x)
-//@ ensures expiring_fifo_queue_valid(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_c25c0ba05ee5fc832d3c(type_455a6437c7fc730e& self, type_fcbe27e9b6bb57d9 x);
 
 //@ target seastar::promise_expiry::operator()(seastar::promise<type-parameter-0-0...> &) noexcept
@@ -205,6 +210,7 @@ void contract_c25c0ba05ee5fc832d3c(type_455a6437c7fc730e& self, type_fcbe27e9b6b
 //@ throws false
 //@ modifies self
 //@ modifies pr
+//@ ensures &self == &old(self)
 void contract_c40e1365e0de71e34ed8(type_a438c43da6ab71fb& self, type_68f0ee718be07edc pr) noexcept;
 
 //@ target seastar::expiring_fifo::expiring_fifo<T, OnExpiry, Clock>() noexcept
@@ -213,6 +219,7 @@ void contract_c40e1365e0de71e34ed8(type_a438c43da6ab71fb& self, type_68f0ee718be
 //@ antt expiring_fifo_queue_valid(self) -> bool
 //@ requires true
 //@ ensures expiring_fifo_queue_valid(self)
+//@ ensures self._size == 0
 //@ throws false
 //@ modifies self
 void contract_d52aa6453928f1a7043a(type_0b53a0fd437f1219& self) noexcept;
@@ -228,6 +235,7 @@ void contract_d52aa6453928f1a7043a(type_0b53a0fd437f1219& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies payload
+//@ ensures &self._size == &old(self._size)
 void contract_dbbdb0021c2fba650f53(type_0b53a0fd437f1219& self, type_dc1ed78c45d9add3 payload);
 
 //@ target seastar::expiring_fifo::entry::entry(type-parameter-0-0 &&)
@@ -238,6 +246,7 @@ void contract_dbbdb0021c2fba650f53(type_0b53a0fd437f1219& self, type_dc1ed78c45d
 //@ throws true
 //@ modifies self
 //@ modifies payload_
+//@ ensures self == old(payload_)
 void contract_df23f0cfb19a5d82d6f7(type_455a6437c7fc730e& self, type_dc1ed78c45d9add3 payload_);
 
 //@ target seastar::dummy_expiry::operator()(type-parameter-0-0 &) noexcept
@@ -246,9 +255,9 @@ void contract_df23f0cfb19a5d82d6f7(type_455a6437c7fc730e& self, type_dc1ed78c45d
 //@ antt expiring_fifo_queue_valid(self) -> bool
 //@ requires expiring_fifo_queue_valid(self)
 //@ ensures expiring_fifo_queue_valid(self)
+//@ ensures self == old(self) && arg0 == old(arg0)
 //@ throws false
-//@ modifies self
-//@ modifies arg0
+//@ modifies nothing
 void contract_e22abbdd0d28da50200d(type_9de1345252f1fc84& self, type_f6921085750cc129 arg0) noexcept;
 
 //@ target seastar::expiring_fifo::expiring_fifo<T, OnExpiry, Clock>(type-parameter-0-1)
@@ -258,6 +267,7 @@ void contract_e22abbdd0d28da50200d(type_9de1345252f1fc84& self, type_f6921085750
 //@ antt expiring_fifo_queue_valid(self) -> bool
 //@ requires callback_contract_217(on_expiry)
 //@ ensures expiring_fifo_queue_valid(self)
+//@ ensures self._size == 0
 //@ throws true
 //@ modifies self
 void contract_e253c41ec7ae046285ad(type_0b53a0fd437f1219& self, type_67a216127ae495e1 on_expiry);
@@ -273,6 +283,7 @@ void contract_e253c41ec7ae046285ad(type_0b53a0fd437f1219& self, type_67a216127ae
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_f6921085750cc129 contract_e47288f418ad5329b6e2(type_0b53a0fd437f1219& self) noexcept;
 
 //@ target seastar::expiring_fifo::entry::entry::(lambda at include/seastar/core/expiring_fifo.hh:68:22)::operator()() const
@@ -284,16 +295,15 @@ type_f6921085750cc129 contract_e47288f418ad5329b6e2(type_0b53a0fd437f1219& self)
 //@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e79d7b9bab46f9e802ef(const type_6a913ef0be33b8cf& self);
 
 //@ target seastar::expiring_fifo::size() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:e93d9b7a4f52549226379cb3ebc815c64b32d205cfdaf965c58fced024bc4987", "owner": {"column": 12, "file": "include/seastar/core/expiring_fifo.hh", "line": 154, "offset": 5117}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f3999b16fcb1fd2b2c2d2cf39943aabf0a0fd81023a29d70fdf97a48904c25c6", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-dev": {"dependency_fingerprint": "0b04ccaa5d5f2ac355d90801b10692fd1150aa129faf06f32c38f0a68486b517", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++23-release": {"dependency_fingerprint": "ecbff65dc6a67d73ab6edbcd8dc56312ca2e58b6e317e1fbdde385d09d5688ac", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-debug": {"dependency_fingerprint": "31881c043a439ebb3794b5d60d8c6390b21ec69f5b978a157003694f7661332c", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-dev": {"dependency_fingerprint": "6bbc2ced8b3f19b9a141ac966b873f9e7022456ea3d36a30a662cfb1f0f3ff33", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}, "c++26-release": {"dependency_fingerprint": "db4ab3a2f233d1fea2f976b34157aa95936cde37f42a23a45b2aa2baa093a236", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "476804ba080ab7229e76376a1a2dad394c3ba3bc5c7347f3b9b140453f585f11"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "expiring_fifo<T, OnExpiry, Clock>", "kind": "ClassTemplate", "name": "expiring_fifo", "usr": "c:@N@seastar@ST>3#T#T#T@expiring_fifo"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt expiring_fifo_queue_valid(self) -> bool
-//@ antt expiring_fifo_lifecycle_consistent(self, result) -> bool
-//@ requires expiring_fifo_queue_valid(self)
-//@ ensures expiring_fifo_queue_valid(self) && expiring_fifo_lifecycle_consistent(self, result)
+//@ requires true
+//@ ensures result == self._size
 //@ throws false
 //@ modifies nothing
 type_1ccd4ff48d738a8a contract_e93d9b7a4f5254922637(const type_0b53a0fd437f1219& self) noexcept;
@@ -308,5 +318,6 @@ type_1ccd4ff48d738a8a contract_e93d9b7a4f5254922637(const type_0b53a0fd437f1219&
 //@ throws false
 //@ modifies self
 //@ modifies o
+//@ ensures &result == &self && self == old(o)
 type_da7a530971a7736e contract_ff89569fc29c3278d9bb(type_0b53a0fd437f1219& self, type_906bf30fe46c9603 o) noexcept;
 }

@@ -1,0 +1,77 @@
+schema_version = 1
+kind = "boundary-registry"
+repository = "lz4/lz4"
+
+[scope]
+declared_profiles = ["c11-release"]
+policy_statement = "Unmodified upstream lz4 v1.10.0 (commit ebb370ca83af193212df4dcbadcc5d87bc0de2f0) verified out-of-tree; residual compiler lowering and C standard library heap/memory routines are explicitly cataloged."
+
+[[categories]]
+id = "compiler_and_toolchain"
+title = "Compiler & Toolchain"
+description = "Optimizing C11 compiler lowering outside source-level verification."
+
+[[categories]]
+id = "ffi"
+title = "C Standard Library Runtime"
+description = "C runtime heap allocator and memory primitives (malloc/calloc/free/memset)."
+
+[[entries]]
+id = "compiler/unchecked-codegen"
+category = "compiler_and_toolchain"
+title = "Optimizing Clang 22.1.8 C11 codegen boundary for liblz4"
+boundary_kind = "unverified-toolchain"
+boundary_class = "unverified-tcb"
+target_patterns = ["LZ4_*"]
+rationale = "LLVM/Clang optimizing C11 lowering for lib/lz4.c is outside the verified source proof kernel."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "lib/lz4.c"
+scope = "whole-file"
+
+[[entries.required_assumptions]]
+id = "clang_preserves_lz4_c11_semantics"
+category = "compiler_translation"
+description = "Pinned Clang 22.1.8 preserves C11 scalar, pointer, and bounds semantics for lib/lz4.c"
+discharge_path = "M2 LLVM IR / ELF64 preservation check"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = false
+note = "Buffer safety never implies worst-case compression latency bounds."
+
+[[entries]]
+id = "stdlib/libc-allocator-and-memops"
+category = "ffi"
+title = "C standard library heap allocation and memory primitives used by LZ4 streaming helpers"
+boundary_kind = "external-trusted-component"
+boundary_class = "unverified-tcb"
+target_patterns = [
+    "LZ4_createStream",
+    "LZ4_freeStream",
+    "LZ4_resetStream",
+    "LZ4_createStreamDecode",
+    "LZ4_freeStreamDecode",
+]
+rationale = "LZ4 streaming context allocation, zeroing, and deallocation delegate to glibc malloc/calloc/free/memset."
+strongest_achievable_guarantee = "conditional"
+allowed_verdicts = ["conditional", "unsupported"]
+forbidden_verdicts = ["proved"]
+
+[[entries.sources]]
+path = "lib/lz4.c"
+scope = "symbol-scoped"
+
+[[entries.required_assumptions]]
+id = "glibc_heap_and_memset_contract"
+category = "external_ffi_abi"
+description = "Pinned glibc malloc/calloc/free/memset obey C11 allocation and non-overlapping zeroing contracts"
+discharge_path = "Verify allocator or pin audited glibc runtime ABI"
+
+[entries.progress_policy]
+discharged_by_safety = false
+requires_separate_progress_premises = false
+note = "Memory safety of stream context wrappers never discharges allocator latency or OOM recovery."

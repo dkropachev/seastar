@@ -67,6 +67,7 @@ struct record_0c361ca6f3cd354ec189;
 //@ ensures reply_headers_terminator_written(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_022d3fe78405c007df4c(const type_f4288751df3adce2& self);
 
 //@ target seastar::http::reply::write_reply_headers::(lambda at src/http/reply.cc:155:13)::operator()::(lambda at src/http/reply.cc:156:38)::operator()(type-parameter-0-0 &) const
@@ -77,6 +78,7 @@ type_985ccee9f848aaa0 contract_022d3fe78405c007df4c(const type_f4288751df3adce2&
 //@ ensures reply_cookie_line_written(self, c, result)
 //@ throws true
 //@ modifies c
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_099051a1e02b178391ce(const type_a4ef7f8179522498& self, type_a4c6b434b99d02a7 c);
 
 //@ target seastar::http::reply::write_body(std::optional<std::basic_string_view<char>>, seastar::basic_sstring<char, unsigned int, 15>)
@@ -87,6 +89,7 @@ type_929260ad9b9ea9fe contract_099051a1e02b178391ce(const type_a4ef7f8179522498&
 //@ ensures reply_string_body_set(self, content_type)
 //@ throws true
 //@ modifies self
+//@ ensures self._content == content
 void contract_292ca3d5e2d5bb8c48f8(type_b6c64d94729a14ed& self, type_873cb1a7bba28469 content_type, type_4f168b953a30da5c content);
 
 //@ target seastar::http::reply::response_line() const
@@ -97,6 +100,7 @@ void contract_292ca3d5e2d5bb8c48f8(type_b6c64d94729a14ed& self, type_873cb1a7bba
 //@ ensures http_status_line_crlf_terminated(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._status != nullptr
 type_4f168b953a30da5c contract_45ffc13a08727a86cbed(const type_b6c64d94729a14ed& self);
 
 //@ target seastar::http::operator<<(std::basic_ostream<char> &, seastar::http::reply::status_type)
@@ -107,6 +111,7 @@ type_4f168b953a30da5c contract_45ffc13a08727a86cbed(const type_b6c64d94729a14ed&
 //@ ensures status_streamed_to_ostream(os, st, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_48be0748b2f799c84305(type_62ef9f4c47e26107 os, type_a9836f0bffe08bf4 st);
 
 //@ target seastar::http::reply::write_reply::(lambda at src/http/reply.cc:128:44)::operator()::(lambda at src/http/reply.cc:137:17)::operator()() const
@@ -117,6 +122,7 @@ type_62ef9f4c47e26107 contract_48be0748b2f799c84305(type_62ef9f4c47e26107 os, ty
 //@ ensures reply_body_skipped_or_written(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._skip_body != nullptr
 type_359703216daf0222 contract_62c3ac18f3ef391ca36e(const type_5477678ea7ba62a0& self);
 
 //@ target seastar::http::reply::write_body(std::optional<std::basic_string_view<char>>, seastar::noncopyable_function<seastar::future<> (seastar::output_stream<char> &&)> &&)
@@ -129,6 +135,7 @@ type_359703216daf0222 contract_62c3ac18f3ef391ca36e(const type_5477678ea7ba62a0&
 //@ throws true
 //@ modifies self
 //@ modifies body_writer
+//@ ensures self._body_writer == body_writer
 void contract_6a467de1d0a09bec7a20(type_b6c64d94729a14ed& self, type_873cb1a7bba28469 content_type, type_7675fbf50f2fe805 body_writer);
 
 //@ target seastar::http::status_strings::find(seastar::http::reply::status_type)
@@ -139,6 +146,7 @@ void contract_6a467de1d0a09bec7a20(type_b6c64d94729a14ed& self, type_873cb1a7bba
 //@ ensures rfc9110_reason_phrase_lookup(status, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_873cb1a7bba28469 contract_9714328f6cf6622ef7fe(type_a9836f0bffe08bf4 status);
 
 //@ target seastar::http::reply::write_reply_headers::(lambda at src/http/reply.cc:155:13)::operator()() const
@@ -149,6 +157,7 @@ type_873cb1a7bba28469 contract_9714328f6cf6622ef7fe(type_a9836f0bffe08bf4 status
 //@ ensures reply_cookies_written(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._cookies != nullptr
 type_985ccee9f848aaa0 contract_985dd3ded70b62643fb1(const type_a254cd3f7f153723& self);
 
 //@ target seastar::http::reply::write_reply_headers(seastar::output_stream<char> &)
@@ -161,6 +170,7 @@ type_985ccee9f848aaa0 contract_985dd3ded70b62643fb1(const type_a254cd3f7f153723&
 //@ throws true
 //@ modifies self
 //@ modifies out
+//@ ensures &result != nullptr && &self._headers != nullptr
 type_985ccee9f848aaa0 contract_9cb8e414882da34c9360(type_b6c64d94729a14ed& self, type_9920d12308d4f88d out);
 
 //@ target seastar::http::reply::write_reply(seastar::output_stream<char> &)
@@ -174,6 +184,7 @@ type_985ccee9f848aaa0 contract_9cb8e414882da34c9360(type_b6c64d94729a14ed& self,
 //@ throws true
 //@ modifies self
 //@ modifies out
+//@ ensures &result != nullptr && &self._body_writer != nullptr
 type_985ccee9f848aaa0 contract_a44b814bafde786b87f4(type_b6c64d94729a14ed& self, type_9920d12308d4f88d out);
 
 //@ target seastar::http::reply::write_reply_headers::(lambda at src/http/reply.cc:153:34)::operator()(type-parameter-0-0 &) const
@@ -184,6 +195,7 @@ type_985ccee9f848aaa0 contract_a44b814bafde786b87f4(type_b6c64d94729a14ed& self,
 //@ ensures reply_header_line_written(self, h, result)
 //@ throws true
 //@ modifies h
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_b20903556b641ba5c7ee(const type_dbb068425396e10d& self, type_a4c6b434b99d02a7 h);
 
 //@ target seastar::http::reply::write_reply::(lambda at src/http/reply.cc:128:44)::operator()() const
@@ -194,6 +206,7 @@ type_929260ad9b9ea9fe contract_b20903556b641ba5c7ee(const type_dbb068425396e10d&
 //@ ensures reply_framing_headers_and_body_scheduled(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._body_writer != nullptr
 type_359703216daf0222 contract_c960ea447205a6b57eba(const type_edd6c3fdd05a0e4e& self);
 
 //@ target seastar::http::reply::write_reply::(lambda at src/http/reply.cc:128:44)::operator()::(lambda at src/http/reply.cc:137:17)::operator()::(lambda at src/http/reply.cc:142:96)::operator()() const
@@ -204,5 +217,6 @@ type_359703216daf0222 contract_c960ea447205a6b57eba(const type_edd6c3fdd05a0e4e&
 //@ ensures reply_final_zero_chunk_written(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_fc19623c7c49ad4f23da(const type_10dd6ed7d90ebd3d& self);
 }

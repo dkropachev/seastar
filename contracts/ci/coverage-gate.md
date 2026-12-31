@@ -1,7 +1,7 @@
 # Seastar Complete-Coverage CI Gate Integration (`dkropachev/cpp-contracts#189`)
 
 This document describes Seastar's complete-coverage CI gate integration via the
-native Rust `contracts` CLI (`contracts-gate`, `contracts-seastar`, pinned by
+native Rust `contracts` CLI (`contracts-gate`, `contracts-cpp`, pinned by
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
@@ -13,15 +13,15 @@ The gate enforces four strict verification-integrity invariants:
    - Live sidecar readiness (`ready` / `pending`) is scanned directly from all
      `*.contracts.hpp` files under `include/` and `src/` (excluding
      `include/seastar/testing/` and `src/testing/`).
-   - On `experiments/cpp-contracts`, Seastar currently holds **9,069 `ready` /
+   - On `experiments/cpp-contracts`, Seastar currently holds **9,105 `ready` /
      0 `pending`** target contracts across **323** sidecar files (**310** with
-     target blocks, **2,571** type blocks) spanning 8 subsystems (`core`: 5,018,
-     `net`: 1,923, `util`: 696, `http`: 595, `rpc`: 473, `coroutine`: 144,
+     target blocks, **2,571** type blocks) spanning 8 subsystems (`core`: 5,037,
+     `net`: 1,940, `util`: 696, `http`: 595, `rpc`: 473, `coroutine`: 144,
      `json`: 118, `websocket`: 102), covering all 6 declared Linux x86-64
-     profiles via disjoint profile-scoped sidecar blocks (`53,736` total
-     profile-function entries across `9,025` unique canonical IDs).
+     profiles via disjoint profile-scoped sidecar blocks (`53,952` total
+     profile-function entries across `9,061` unique canonical IDs).
    - Annotation readiness NEVER equals proof (`proved == 0`,
-     `proof_status == "unproved"`). Having 9,069 `ready` sidecars with unproved
+     `proof_status == "unproved"`). Having 9,105 `ready` sidecars with unproved
      proof status fails closed (`status="incomplete"`,
      `overall_verdict="unproved"`, `exit_code=1`) and NEVER claims whole-library
      `proved`.
@@ -123,27 +123,101 @@ contracts --root . --container never lint --format json
 contracts --root . --container never gate --format json
 ```
 
-### Run Complete 6-Profile Dual-Kernel Verification, Replay Bundles & Gate (`exit 0`)
+### Check source verification and replay across six profiles
 
 Inside the pinned dual-kernel AnTT toolchain container (`contracts.toml [toolchain].image`):
 
 ```sh
-contracts --root . --container never seastar verify \
-  --output build/seastar-verify --workers 4 --json
+contracts --root . --container never cpp verify \
+  --output build/cpp-verify --workers 4 --json
 ```
 
-This runs zero-error hygiene lint (323 sidecars / 9,069 targets), 7-area core
-suite + 8 verification domains via real dual-kernel AnTT (`antt check` +
-`antt-core --kernel both`, zero axioms/holes), clean and warm incremental replay
-bundles across all 6 profiles (`53,736` entries, 100% warm hit rate, 0
-equivalence mismatches), and `contracts gate` (`exit_code == 0`,
-`status == "passed"`, `whole_project_complete == true`,
-`overall_verdict == "conditional"`, `unconditional_proved == false`,
-`progress.discharged_by_safety == false`).
+The command above runs without a production plan. It records zero lint
+errors and matching clean and warm results, with 53,736 unproved targets.
+[The CI build at 7083f9f](incremental-budgets.md#six-profile-replay)
+included the generated headers and eight linked executables. It checked
+60 conditional results and left 53,676 profile targets unproved. The gate
+also reported 10,942 boundary verdicts outside the allowed set and a warm
+cache hit rate below the required minimum. Inspect `.gate_report.blockers`
+for the current run. Run the matrix separately even when verification
+exits 1 with `whole_project_complete == false`.
 
-### Run Complete 6-Profile 5-Stage M2 Executable Matrix (`align` + `gate` × 6 Profiles)
+### Check retained Boolean implementations
+
+The production plan selects three additional implementations in the
+C++23 and C++26 dev and release HTTP test images. The I/O dispatch root
+returns false. The POSIX data sink permits batched flushes. The POSIX
+network stack reads its per-core namespace setting from `_reuseport`.
+The last two definitions live in a header. The verifier compiles
+`src/net/posix-stack.cc` and checks that the header belongs to that build.
+
+The plan also checks `json_base_element::is_verify()` in each HTTP test
+image. Only a mandatory element that has not been set fails validation.
+Both fields must be initialized and stable. The optimized method reads
+both bytes even when C++ can short-circuit the second read. The verifier
+checks all four input pairs in the source and the executable.
+
+Each result assumes entry to that specific implementation. A caller must
+still establish which override runs. The CI checks compare the independent
+rebuild against each report and reject changed literals, translation units,
+field offsets and return instructions. Use the current report for totals.
+
+### Check the six-profile executable pilots
 
 ```sh
-contracts --root . --container never seastar matrix \
-  --output build/seastar-matrix --json
+contracts --root . --container never cpp matrix \
+  --output build/cpp-matrix --json
+```
+
+The matrix exits 1 with `overall_verdict == "incomplete"`. Inspect each
+alignment cell's `align_return_bits` field for its conditional arithmetic
+claim and assumptions. Each `gate_observation` covers the returned fields
+and the final gate count and flag. The second pass must check all 12
+receipts against the live inputs and match the clean matrix digest.
+The pilot checks leave the whole executable unproved.
+
+## Five-Axis Verification Coverage Scorecard
+
+Following `dkropachev/cpp-contracts/docs/verification-metrics.md`, Seastar
+tracks verification coverage along five orthogonal axes rather than a single
+headline percentage. Baseline measured offline against `contracts/verifier.rev`
+`96f60233628d3f6af69312567f553ad881a77775` (all 6 profiles: `c++23`/`c++26` ×
+`debug`/`dev`/`release`):
+
+| Axis | Metric | Current Seastar Value | Notes |
+| --- | --- | --- | --- |
+| **1. Breadth** | Definition / Inventory Coverage | **93.4%** source-only (`50,206 / 53,736`) / **~98.5%** w/ `--cmake-build-dir` (`~52,936 / 53,736`) | All 6 profiles examined (`unexamined-profile` = 0); remaining ~1.5% are bodyless declarations |
+| **2. Depth (L0)** | Declaration & Hygiene (`Kind::Declaration`) | **`2,568 / 53,736`** (`4.8%`) | 323 sidecars, 9,069 ready targets, 0 lint errors, 0 pending |
+| **2. Depth (L1)** | Exit / Cleanup / Boundary (`Kind::Exit`) | **`42,666 / 53,736`** (`79.4%`) | Dual-kernel `Cleanup.antt` + `External.antt` across all 6 profiles |
+| **2. Depth (L2)** | Concrete Spec Ratio *(anti-vanity)* | **`~737 / 9,069`** (`~8.1%`) | ~92% of sidecars still use opaque `//@ antt` placeholders |
+| **2. Depth (L3)** | Functional Source Contract (`Kind::SourceContract`) | **`1,644–1,746+ / 53,736`** (`3.1%`) | `4,804+` `member-equation` + `42` `finite-decision` |
+| **2. Depth (L4)** | Executable Preservation (`Kind::Preservation` / M2) | **`<1%`** (`production_projections` + pilots/bitfields/bitops) | 12 `align`/`gate` pilots + 12 replays, 6-profile `frame_header` bitfields, 6-profile `bitops.hh`/`byteorder.hh` PIE ELF64 envelopes |
+| **3. Progress** | Tier 0 + Tier 1 (`Kind::Progress`) | **`21,906 / 53,736`** (`40.8%`) | `3,528–3,593` Tier 0 acyclic + `76` Tier 1 C++20 coroutines per profile; `discharged_by_safety == false` |
+| **3. Progress** | Tier 2 Protocol Fair Progress & Omission Refutation | **`5/5`** protocols (**`9/9`** Büchi lassos, **`10/10`** `Temporal.antt` theorems) | `gate`, `semaphore`, `condition_variable`, `rpc`, `http`; 100% non-vacuous |
+| **4. Trust** | Dual-Kernel Axioms / Holes | **`0 / 0`** | `antt` + `antt-core --kernel both` |
+| **4. Trust** | Interprocedural Closure Ratio | **`~18.6%`** of exits (`1,321–1,329 / 7,007–7,155` per profile) | Tarjan SCC acyclic closure; remainder retain delegated-callee premises |
+| **4. Trust** | `#219` Boundaries & Verdict Cap | **`27`** canonical entries, max verdict `Conditional` | `unconditional_proved == false` |
+| **5. Integrity** | Replay Equivalence & CI Budgets | **`equivalence == true`**, cold `9.6s` / `3.87 GiB`, warm `25.3s` / `3.90 GiB` | Within `4 GiB` / `60s` budgets; warm cache hit rate stays ~0% until L3+L4 rise |
+
+Extract the current scorecard directly from a run's `verify-summary.json` and
+`matrix-summary.json`:
+
+```sh
+jq '{
+  checked_targets: .scoped_obligations.checked_targets,
+  total_targets: (.scoped_obligations.checked_targets + .scoped_obligations.missing_targets),
+  evidence_coverage: .scoped_obligations.evidence_coverage,
+  by_kind: .scoped_obligations.by_kind,
+  protocol_progress: {
+    protocols: .protocol_progress.protocol_count,
+    omission_lassos: .protocol_progress.omission_counterexample_total,
+    axioms_none: .protocol_progress.antt_receipt.dual_kernel.axioms_none_count,
+    discharged_by_safety: .protocol_progress.progress_discharged_by_safety
+  },
+  closure_c23_dev: .exit_reports["c++23-dev"].evidence.closure_summary,
+  equivalence: .equivalence.equivalent,
+  cold_elapsed_ms: .clean_elapsed_ms,
+  warm_elapsed_ms: .warm_elapsed_ms,
+  budget_checks: .gate_report.budget.checks
+}' build/cpp-verify/verify-summary.json
 ```

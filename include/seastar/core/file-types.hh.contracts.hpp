@@ -30,6 +30,7 @@ struct record_89da43cb0d59c38b30a9;
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7c58b2f811625ce3 contract_0b098905938484085fd5(type_7c58b2f811625ce3 a, type_7c58b2f811625ce3 b);
 
 //@ target seastar::operator&(seastar::file_permissions, seastar::file_permissions)
@@ -40,6 +41,7 @@ type_7c58b2f811625ce3 contract_0b098905938484085fd5(type_7c58b2f811625ce3 a, typ
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0745599af0ba85b2 contract_17ee5874158cc0b63059(type_0745599af0ba85b2 a, type_0745599af0ba85b2 b);
 
 //@ target seastar::operator&(seastar::rename_flags, seastar::rename_flags)
@@ -50,6 +52,7 @@ type_0745599af0ba85b2 contract_17ee5874158cc0b63059(type_0745599af0ba85b2 a, typ
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0b6822bc8eeda367 contract_1bf35258a1f495820a08(type_0b6822bc8eeda367 a, type_0b6822bc8eeda367 b);
 
 //@ target seastar::operator&=(seastar::mmap_prot &, seastar::mmap_prot)
@@ -60,6 +63,7 @@ type_0b6822bc8eeda367 contract_1bf35258a1f495820a08(type_0b6822bc8eeda367 a, typ
 //@ ensures file_metadata_consistent(a)
 //@ throws true
 //@ modifies a
+//@ ensures &a == &old(a)
 void contract_332ca2a154c9acc6529c(type_85877d1b959459b1 a, type_4173c9c6deb03aa5 b);
 
 //@ target seastar::operator|=(seastar::open_flags &, seastar::open_flags)
@@ -70,6 +74,7 @@ void contract_332ca2a154c9acc6529c(type_85877d1b959459b1 a, type_4173c9c6deb03aa
 //@ ensures file_metadata_consistent(a)
 //@ throws true
 //@ modifies a
+//@ ensures &a == &old(a)
 void contract_49b9e0333ede9606edcf(type_86f5c3a69f1a9552 a, type_7c58b2f811625ce3 b);
 
 //@ target seastar::operator|(seastar::access_flags, seastar::access_flags)
@@ -80,6 +85,7 @@ void contract_49b9e0333ede9606edcf(type_86f5c3a69f1a9552 a, type_7c58b2f811625ce
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_07571237690dbb73 contract_4d61c4252d8c168c33cd(type_07571237690dbb73 a, type_07571237690dbb73 b);
 
 //@ target seastar::operator|(seastar::file_permissions, seastar::file_permissions)
@@ -90,6 +96,7 @@ type_07571237690dbb73 contract_4d61c4252d8c168c33cd(type_07571237690dbb73 a, typ
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0745599af0ba85b2 contract_52367d573880fa25e3f7(type_0745599af0ba85b2 a, type_0745599af0ba85b2 b);
 
 //@ target seastar::operator|(seastar::rename_flags, seastar::rename_flags)
@@ -100,6 +107,7 @@ type_0745599af0ba85b2 contract_52367d573880fa25e3f7(type_0745599af0ba85b2 a, typ
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0b6822bc8eeda367 contract_67c7a1e25fdc027057e7(type_0b6822bc8eeda367 a, type_0b6822bc8eeda367 b);
 
 //@ target seastar::operator|=(seastar::mmap_prot &, seastar::mmap_prot)
@@ -110,6 +118,7 @@ type_0b6822bc8eeda367 contract_67c7a1e25fdc027057e7(type_0b6822bc8eeda367 a, typ
 //@ ensures file_metadata_consistent(a)
 //@ throws true
 //@ modifies a
+//@ ensures &a == &old(a)
 void contract_88f2fdc7ba8ddaacea9c(type_85877d1b959459b1 a, type_4173c9c6deb03aa5 b);
 
 //@ target seastar::operator|(seastar::mmap_prot, seastar::mmap_prot)
@@ -120,6 +129,7 @@ void contract_88f2fdc7ba8ddaacea9c(type_85877d1b959459b1 a, type_4173c9c6deb03aa
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4173c9c6deb03aa5 contract_a44f93add2668b3cd276(type_4173c9c6deb03aa5 a, type_4173c9c6deb03aa5 b);
 
 //@ target seastar::operator&(seastar::mmap_prot, seastar::mmap_prot)
@@ -130,6 +140,7 @@ type_4173c9c6deb03aa5 contract_a44f93add2668b3cd276(type_4173c9c6deb03aa5 a, typ
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_4173c9c6deb03aa5 contract_ad9f6f6b3e240a415e54(type_4173c9c6deb03aa5 a, type_4173c9c6deb03aa5 b);
 
 //@ target seastar::operator&=(seastar::open_flags &, seastar::open_flags)
@@ -140,6 +151,7 @@ type_4173c9c6deb03aa5 contract_ad9f6f6b3e240a415e54(type_4173c9c6deb03aa5 a, typ
 //@ ensures file_metadata_consistent(a)
 //@ throws true
 //@ modifies a
+//@ ensures &a == &old(a)
 void contract_d67dacd7b73a78879105(type_86f5c3a69f1a9552 a, type_7c58b2f811625ce3 b);
 
 //@ target seastar::operator&(seastar::open_flags, seastar::open_flags)
@@ -150,6 +162,7 @@ void contract_d67dacd7b73a78879105(type_86f5c3a69f1a9552 a, type_7c58b2f811625ce
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7c58b2f811625ce3 contract_e6bad101ddb363c31d04(type_7c58b2f811625ce3 a, type_7c58b2f811625ce3 b);
 
 //@ target seastar::operator&(seastar::access_flags, seastar::access_flags)
@@ -160,5 +173,6 @@ type_7c58b2f811625ce3 contract_e6bad101ddb363c31d04(type_7c58b2f811625ce3 a, typ
 //@ ensures file_metadata_consistent(a, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_07571237690dbb73 contract_fabcb7b23a690ad6bd19(type_07571237690dbb73 a, type_07571237690dbb73 b);
 }

@@ -31,6 +31,7 @@ struct type_ef9baedff2f457dd;
 //@ antt dereferenceable(self) -> bool
 //@ requires dereferenceable(self)
 //@ ensures 0 <= result && result < 64
+//@ ensures result == self._index
 //@ throws false
 //@ modifies nothing
 int contract_03c5c0267a3f18f44f01(const type_ceed627574007c62& self) noexcept;
@@ -43,6 +44,7 @@ int contract_03c5c0267a3f18f44f01(const type_ceed627574007c62& self) noexcept;
 //@ requires true
 //@ ensures valid_iter_state(self)
 //@ ensures index_is_zero(self)
+//@ ensures self._index == 0
 //@ throws false
 //@ modifies self
 void contract_062639ebb41c62a6ecb7(type_ceed627574007c62& self) noexcept;
@@ -64,6 +66,7 @@ type_15ef5d1001f7a5d8 contract_168968ec2d375c25b699(type_debdc8a7bd0b2fb7 bitset
 //@ antt same_position(self, other) -> bool
 //@ requires true
 //@ ensures result == same_position(self, other)
+//@ ensures result == (self._index == other._index)
 //@ throws false
 //@ modifies nothing
 bool contract_1dff9f8a97cc802fec79(const type_ceed627574007c62& self, type_8b903e1aadf7e76b other) noexcept;
@@ -78,6 +81,7 @@ bool contract_1dff9f8a97cc802fec79(const type_ceed627574007c62& self, type_8b903
 //@ ensures valid_iter(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_ef9baedff2f457dd contract_21355c6d48848251adf1(const type_9b91603d00598ca0& self) noexcept;
 
 //@ target seastar::bitsets::count_trailing_zeros(long long) noexcept
@@ -111,6 +115,7 @@ type_1ccd4ff48d738a8a contract_5e15b3aee065743b89f3(type_e632b7095b0bf32c value)
 //@ ensures valid_iter(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._bitset == old(self._bitset) && &result != nullptr
 type_ef9baedff2f457dd contract_6c18ba538b2428e0f3b4(const type_9b91603d00598ca0& self) noexcept;
 
 //@ target seastar::bitsets::set_iterator::operator!=(const seastar::bitsets::set_iterator<N> &) const noexcept
@@ -132,6 +137,7 @@ bool contract_717178e1a4614b7c48fe(const type_ceed627574007c62& self, type_8b903
 //@ ensures valid_iter_state(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._bitset == &old(self._bitset)
 void contract_722a5ac1ea19a877535e(type_ceed627574007c62& self) noexcept;
 
 //@ target seastar::bitsets::count_trailing_zeros(unsigned long) noexcept
@@ -198,6 +204,7 @@ type_1ccd4ff48d738a8a contract_a6bb33c88d3ec8601958(type_29ae06f38fe72bc9 bitset
 //@ ensures valid_iter_state(self)
 //@ throws false
 //@ modifies self
+//@ ensures &result == &self
 type_56daa0234cf1d6df contract_a83ae1564caaf4501b60(type_ceed627574007c62& self) noexcept;
 
 //@ target seastar::bitsets::count_trailing_zeros(unsigned long long) noexcept
@@ -251,6 +258,7 @@ type_1ccd4ff48d738a8a contract_c410e9dac9f9b7dd5ac3(long value) noexcept;
 //@ ensures valid_iter_state(self)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_e9c5cc3778204261 contract_d5d9585511ea19e7740e(type_ceed627574007c62& self, int arg0) noexcept;
 
 //@ target seastar::bitsets::set_range::set_range<N>(std::bitset<value-parameter-0-0>, int) noexcept
@@ -261,6 +269,7 @@ type_e9c5cc3778204261 contract_d5d9585511ea19e7740e(type_ceed627574007c62& self,
 //@ requires 0 <= offset && offset <= 64
 //@ ensures valid_range(self)
 //@ ensures range_bounds(self, bitset, offset)
+//@ ensures self._offset == offset
 //@ throws false
 //@ modifies self
 void contract_e67502ebddba5e40e006(type_9b91603d00598ca0& self, type_debdc8a7bd0b2fb7 bitset, int offset) noexcept;

@@ -1,0 +1,15 @@
+schema_version = 1
+
+[boundaries]
+compiler_boundary_id = "compiler/gnu-c-codegen"
+codegen_representation = "clang-gnu11-kbuild-m2"
+require_canonical_registry = false
+
+[coverage]
+declared_profiles = ["gnu11-kbuild"]
+unlisted_headers = []
+scope_exclude_prefixes = []
+
+[[subsystems]]
+prefix = "io_uring/"
+subsystem = "io_uring"

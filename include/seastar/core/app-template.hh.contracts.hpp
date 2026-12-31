@@ -40,6 +40,7 @@ struct record_50b46a4273da4a6fc372;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_6e329fa664b8d4cc7027(type_b316c9f76cf77e1b& self);
 
 //@ target seastar::app_template::config::config()
@@ -50,6 +51,7 @@ void contract_6e329fa664b8d4cc7027(type_b316c9f76cf77e1b& self);
 //@ ensures app_template_options_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_af1bd3675511d5f24ff0(type_bd57048fde35bbb9& self);
 
 //@ target seastar::app_template::alien()
@@ -62,5 +64,6 @@ void contract_af1bd3675511d5f24ff0(type_bd57048fde35bbb9& self);
 //@ ensures app_template_options_valid(self) && app_template_runtime_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr
 type_f2e474fff92e1168 contract_b8c1f1e73a97fbb72cd1(type_b316c9f76cf77e1b& self);
 }

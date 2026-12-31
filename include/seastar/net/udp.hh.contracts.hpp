@@ -31,6 +31,7 @@ struct record_755c1c17d870551aaabc;
 //@ ensures udp_datagram_io_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._user_queue_space != nullptr
 type_985ccee9f848aaa0 contract_73bc77f874d8a2650ae5(type_3b98b67b89196563& self, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::net::udp_channel_state::udp_channel_state(unsigned long)
@@ -41,6 +42,7 @@ type_985ccee9f848aaa0 contract_73bc77f874d8a2650ae5(type_3b98b67b89196563& self,
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == queue_size
 void contract_c210427a82b7ae4d123c(type_3b98b67b89196563& self, type_1ccd4ff48d738a8a queue_size);
 
 //@ target seastar::net::udp_channel_state::complete_send(unsigned long)
@@ -52,6 +54,7 @@ void contract_c210427a82b7ae4d123c(type_3b98b67b89196563& self, type_1ccd4ff48d7
 //@ ensures udp_channel_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._user_queue_space == &old(self._user_queue_space)
 void contract_d5088ad189c4a26185b9(type_3b98b67b89196563& self, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::net::udp_hdr::adjust_endianness(type-parameter-0-0)
@@ -63,5 +66,6 @@ void contract_d5088ad189c4a26185b9(type_3b98b67b89196563& self, type_1ccd4ff48d7
 //@ ensures udp_header_wire_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f5d3b9b0dd0f47006924(type_4c72750b1e7a9f7b& self, type_61af756b2b85ecf5 a);
 }

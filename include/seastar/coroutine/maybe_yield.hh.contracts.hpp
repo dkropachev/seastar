@@ -31,15 +31,15 @@ struct record_ad8f19f39f2270a4a346;
 //@ ensures coroutine_scheduled_for_yield(h)
 //@ throws false
 //@ modifies h
+//@ ensures &self == &old(self)
 void contract_01b5a9c89c7f60826f2e(type_e5f652ceb08b956c& self, type_316ad1ecfa884f63 h, type_60ce8a633809b33c sl) noexcept;
 
 //@ target seastar::coroutine::internal::maybe_yield_awaiter::await_resume()
 //@ bind {"canonical_signature": "void ()", "id": "clang:6cb14351020b693e4cf06009580915c451d34b76f93d57391cb2b0657d3cddfc", "owner": {"column": 10, "file": "include/seastar/coroutine/maybe_yield.hh", "line": 42, "offset": 1227}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "fc710f179eb2922696bf6960b8f3dd2cd9944dd0f87b82c09c8ad64ad501e605", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "08b05d515a70bb9ab557ddff9f64e7a689dc66c0b73b1d0f11003d271892c873"}, "c++23-dev": {"dependency_fingerprint": "cf9de8f229bcb061895773593742874a0da39e580267b1f60b1ccc6caf122c1a", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "08b05d515a70bb9ab557ddff9f64e7a689dc66c0b73b1d0f11003d271892c873"}, "c++23-release": {"dependency_fingerprint": "3bf0f07a55138bd6dfa03fe62afde90e6f7e79341f5a98a079b5eb3234fa16b7", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "08b05d515a70bb9ab557ddff9f64e7a689dc66c0b73b1d0f11003d271892c873"}, "c++26-debug": {"dependency_fingerprint": "dca77b3ef6de85b49ce322072e5a3aa3ccbf91a962baaf4af7919b12466cd357", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "08b05d515a70bb9ab557ddff9f64e7a689dc66c0b73b1d0f11003d271892c873"}, "c++26-dev": {"dependency_fingerprint": "f9ab84a5240d4405c7b04f6b305651958417185cb08aed61c37ece33c73471d1", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "08b05d515a70bb9ab557ddff9f64e7a689dc66c0b73b1d0f11003d271892c873"}, "c++26-release": {"dependency_fingerprint": "e4a600ff3e5f146ce0eb040919850cdbd808a7027ae3216368b8fa955a1d7549", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "08b05d515a70bb9ab557ddff9f64e7a689dc66c0b73b1d0f11003d271892c873"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard() -> bool
-//@ antt yield_resumed_on_shard(self) -> bool
 //@ requires on_reactor_shard()
-//@ ensures yield_resumed_on_shard(self)
+//@ ensures self == old(self)
 //@ throws false
 //@ modifies nothing
 void contract_6cb14351020b693e4cf0(type_e5f652ceb08b956c& self);
@@ -64,5 +64,6 @@ bool contract_93d024098dfe5174487b(const type_e5f652ceb08b956c& self);
 //@ ensures yield_awaiter_created(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_cbedcb9971504dae contract_f7a9a2015c9bdf003dfb(type_55032c3633db31b7& self);
 }

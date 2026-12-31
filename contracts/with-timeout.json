@@ -1,0 +1,41 @@
+{
+  "name": "with_timeout wrapping one operation that may commit before replying",
+  "states": [
+    "call", "pending", "committed", "timeout", "timeout with commit",
+    "forwarded success", "forwarded failure", "ignored late success", "ignored late failure", "commit after timeout"
+  ],
+  "initial": 0,
+  "terminal": [5,6,7,8],
+  "transitions": [
+    {"from":0,"event":"already-ready","to":5,"cost":0},
+    {"from":0,"event":"already-failed","to":6,"cost":0},
+    {"from":0,"event":"arm","to":1,"cost":0},
+    {"from":1,"event":"wait","to":1,"cost":1},
+    {"from":1,"event":"commit","to":2,"cost":0},
+    {"from":1,"event":"timer","to":3,"cost":1},
+    {"from":1,"event":"error","to":6,"cost":1},
+    {"from":2,"event":"wait","to":2,"cost":1},
+    {"from":2,"event":"timer","to":4,"cost":1},
+    {"from":2,"event":"success","to":5,"cost":1},
+    {"from":2,"event":"error","to":6,"cost":1},
+    {"from":3,"event":"wait","to":3,"cost":1},
+    {"from":3,"event":"commit","to":9,"cost":0},
+    {"from":3,"event":"late-error","to":8,"cost":1},
+    {"from":4,"event":"wait","to":4,"cost":1},
+    {"from":4,"event":"late-success","to":7,"cost":1},
+    {"from":4,"event":"late-error","to":8,"cost":1},
+    {"from":9,"event":"wait","to":9,"cost":1},
+    {"from":9,"event":"late-success","to":7,"cost":1},
+    {"from":9,"event":"late-error","to":8,"cost":1}
+  ],
+  "services": [
+    {"name":"timer-service","events":["timer"],"provider":{"kind":"environment","assumption":"The clock reaches the deadline and an armed one-shot timer is eventually serviced unless cancelled."}},
+    {"name":"late-settlement","events":["late-success","late-error"],"provider":{"kind":"environment","assumption":"After timeout the operation eventually settles and its continuation runs."}}
+  ],
+  "claims": [
+    {"kind":"response","name":"local","trigger":[0],"target":[3,4,5,6],"services":["timer-service"]},
+    {"kind":"resource","name":"continuation","acquire":["arm"],"release":["error","success","late-success","late-error"],"held":[1,2,3,4,9],"empty":[0,5,6,7,8]},
+    {"kind":"response","name":"cleanup","trigger":[3,4],"target":[7,8],"forbidden":[5,6],"services":["late-settlement"]},
+    {"kind":"fault","name":"expiry","event":"timer","at":[1,2],"recovery":"cleanup"}
+  ]
+}

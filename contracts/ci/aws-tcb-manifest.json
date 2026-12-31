@@ -1,0 +1,102 @@
+{
+  "build_profile": "c++23-release",
+  "composed_verified": [],
+  "counts": {
+    "composed_verified_count": 0,
+    "external_attested_count": 0,
+    "pinned_tcb_count": 4,
+    "residual_tcb_count": 4,
+    "total_linked_binaries": 4
+  },
+  "deployment_manifest_sha256": "7ab292b6253338ec09526816bd167f3da55af8f189938c3a796a842a4bc9703b",
+  "external_attested": [],
+  "kind": "audited-runtime-tcb-manifest",
+  "manifest_fingerprint": "c56e1689452c8d55846c6bb3618cadd9ec97e2ab358ef432ab880780b02247bc",
+  "pinned_tcb": [
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Linux kernel syscall ABI conformance pinned by contracts/kernel-abi.toml (WS-2)",
+        "Non-overlapping buffer preconditions for memcpy and page-aligned bounds for mmap/mprotect/munmap",
+        "System V AMD64 x86-64 ELF startup/teardown (__libc_start_main, __cxa_finalize) verified against live probe binary"
+      ],
+      "elf_sha256": "a5c5ad9d59d3c69eda93aa8f82930ba06cc4e893a113e66c85ad6e96243d53c8",
+      "live_elf_verified": true,
+      "name": "libc.so.6",
+      "path": "/lib64/libc.so.6",
+      "pinned_symbols": [
+        "__cxa_finalize",
+        "__libc_start_main",
+        "memcpy",
+        "memmove",
+        "mmap",
+        "mprotect",
+        "munmap",
+        "posix_memalign",
+        "pthread_create",
+        "pthread_join"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Itanium C++ ABI zero-cost DWARF stack unwinding contract (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)"
+      ],
+      "elf_sha256": "c71a62b5ef442ab8cf4470874dee6f2383d73a744f0006b6d287412f131c2e09",
+      "live_elf_verified": true,
+      "name": "libgcc_s.so.1",
+      "path": "/lib64/libgcc_s.so.1",
+      "pinned_symbols": [
+        "_Unwind_RaiseException",
+        "_Unwind_Resume"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "ISO C / IEEE-754 floating-point math calling convention on x86-64 SSE2/AVX"
+      ],
+      "elf_sha256": "16a03ce6d24c8a46742206d4a9c1d35bb6577ae2384f153dc6ef4a4b62b5357f",
+      "live_elf_verified": true,
+      "name": "libm.so.6",
+      "path": "/lib64/libm.so.6",
+      "pinned_symbols": [
+        "ceil",
+        "floor",
+        "log2",
+        "pow"
+      ]
+    },
+    {
+      "artifact_kind": "shared-library",
+      "caller_abi_contracts": [
+        "Itanium C++ ABI exception_ptr reference-counting and unwinding invariants (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+        "System V AMD64 x86-64 register-preservation and 16-byte stack alignment across C++ runtime calls"
+      ],
+      "elf_sha256": "fc224ee3cc56b9b3e58453bfb9a0cac3a696e60fd33ba48b6a30eb22b76cc867",
+      "live_elf_verified": true,
+      "name": "libstdc++.so.6",
+      "path": "/lib64/libstdc++.so.6",
+      "pinned_symbols": [
+        "_ZSt17current_exceptionv",
+        "_ZSt17rethrow_exceptionNSt15__exception_ptr13exception_ptrE",
+        "__cxa_allocate_exception",
+        "__cxa_begin_catch",
+        "__cxa_end_catch",
+        "__cxa_throw"
+      ]
+    }
+  ],
+  "platform": {
+    "kernel_release": "7.0.0-48-generic",
+    "os_name": "Fedora Linux 44 (Container Image)"
+  },
+  "repository": "dkropachev/seastar",
+  "residual_platform_tcb": [
+    "kernel/linux-abi:7.0.0-48-generic",
+    "os/image:Fedora Linux 44 (Container Image)"
+  ],
+  "schema_version": 1,
+  "target_arch": "x86_64",
+  "unconditional_proved": false
+}

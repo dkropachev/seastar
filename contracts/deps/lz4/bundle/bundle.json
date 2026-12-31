@@ -1,0 +1,2043 @@
+{
+  "schema_version": 1,
+  "kind": "contracts-replay-bundle",
+  "created_at": "2026-12-31T00:55:02.242333602+00:00",
+  "source_revision": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+  "source_dirty": false,
+  "project_manifest_path": "contracts.toml",
+  "project_manifest_sha256": "41083c47acf310a26ebfd330258f917816f3478eac9a1b5644f106a79fa1c4d8",
+  "proof_scope": "full",
+  "strategy": "modular",
+  "toolchain": {
+    "image": "ghcr.io/dkropachev/cpp-contracts-toolchain:pinned",
+    "lock_file": "contracts/toolchain.lock",
+    "lock_sha256": "eb6ce0b78166e60a8c05535e090dd7e5c6eb58e96c58e338b7c953d6894f6a32",
+    "antt_kernel": "both",
+    "allow_axioms": false,
+    "allow_holes": false,
+    "toolkit_digest": "bf83c095a71318c940c8b97c6590c0408cf5b9a83052f1d646680d691838def5"
+  },
+  "boundary_registry_path": "contracts/boundaries.toml",
+  "boundary_registry_sha256": "a05e21ba76e5675fd99324d154de7dc72e563695bcaca687a66222de73fb39be",
+  "boundary_entry_count": 2,
+  "profiles": {
+    "c11-release": {
+      "profile_id": "c11-release",
+      "std": "c11",
+      "mode": "release",
+      "configuration": {
+        "compile_commands_sha256": "7750033e5b2350d56bdfcbfe243e6367fa534fa638c33aa303e5ae214c9b871c",
+        "mode": "release",
+        "profile_id": "c11-release",
+        "std": "c11",
+        "target_triple": "x86_64-unknown-linux-gnu"
+      },
+      "configuration_fingerprint": "b2fa3cf764f2ba80fd5a28b9778473da34b0dc8163a76f689c0875bad367f70f",
+      "status": "checked",
+      "checked_targets": 11
+    }
+  },
+  "files": {
+    "contracts.toml": {
+      "relpath": "contracts.toml",
+      "bundle_relpath": "files/contracts.toml",
+      "role": "project-manifest",
+      "sha256": "41083c47acf310a26ebfd330258f917816f3478eac9a1b5644f106a79fa1c4d8",
+      "size_bytes": 680
+    },
+    "contracts/boundaries.toml": {
+      "relpath": "contracts/boundaries.toml",
+      "bundle_relpath": "files/contracts/boundaries.toml",
+      "role": "boundary-registry",
+      "sha256": "0a715132e3df810b886dd13e3d45bd54e3efd6471d022479edd733e2200479e4",
+      "size_bytes": 2838
+    },
+    "lib/lz4.c": {
+      "relpath": "lib/lz4.c",
+      "bundle_relpath": "files/lib/lz4.c",
+      "role": "source",
+      "sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "size_bytes": 118145
+    },
+    "lib/lz4.c.contracts.hpp": {
+      "relpath": "lib/lz4.c.contracts.hpp",
+      "bundle_relpath": "files/lib/lz4.c.contracts.hpp",
+      "role": "sidecar",
+      "sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "size_bytes": 5847
+    },
+    "lib/lz4.h": {
+      "relpath": "lib/lz4.h",
+      "bundle_relpath": "files/lib/lz4.h",
+      "role": "transitive-header",
+      "sha256": "26b82efc53d1570f3b54eef02e9c4764c1ad374ff03cac04e2ced5ea4d4c552f",
+      "size_bytes": 46014
+    }
+  },
+  "targets": [
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:0b982746471a836973f50b8588ee1cf6d4e639a039944cf0a6b84988cfce8d9f",
+      "qualified_name": "LZ4_decompress_safe",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:860f51d888b33983efbdfe9aa5b11bbc06a8a0d268203ba8fea06dac8b81986c",
+      "theorem_digest": "7b958f006a2b94a23fc5a02bba16ba5bda37d8a2cb382986597c5104a4aa97f5",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "e95f1b10f75e9195b839109491a126d91e7a060aa0d4549e6431eb43f7da1079",
+            "checked-artifacts/checked.theorem": "17e12e37c90d3bfd1368322d926bac839937f84f7b96eeb65e36c3a935887471",
+            "checked-artifacts/checked.verdict": "e95f1b10f75e9195b839109491a126d91e7a060aa0d4549e6431eb43f7da1079",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "582818842c96a499a58655862ea45a44b2216e2a94f48c6c45534578cf179d2d",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "adf8492b8949a380bcad9ec58e922a1168cb607125be8b09a9f143fd2cb62adb"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "e95f1b10f75e9195b839109491a126d91e7a060aa0d4549e6431eb43f7da1079",
+            "checked-artifacts/checked.theorem": "17e12e37c90d3bfd1368322d926bac839937f84f7b96eeb65e36c3a935887471",
+            "checked-artifacts/checked.verdict": "e95f1b10f75e9195b839109491a126d91e7a060aa0d4549e6431eb43f7da1079",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "582818842c96a499a58655862ea45a44b2216e2a94f48c6c45534578cf179d2d",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "adf8492b8949a380bcad9ec58e922a1168cb607125be8b09a9f143fd2cb62adb"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "4769183e7d34b3ecd03dab306e47185d677f8816f1e38e7538be9a628964097a"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "ba622bb428eb54961600f0de11b919a3b5097a40eb75d5f571fe0f6380e4dc54"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "adf8492b8949a380bcad9ec58e922a1168cb607125be8b09a9f143fd2cb62adb"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_decompress_safe",
+        "elf_symbol_sha256": "582818842c96a499a58655862ea45a44b2216e2a94f48c6c45534578cf179d2d",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "4769183e7d34b3ecd03dab306e47185d677f8816f1e38e7538be9a628964097a",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:ba622bb428eb54961600f0de11b919a3b5097a40eb75d5f571fe0f6380e4dc54",
+                "cpp_exits_c0.exit_0",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "external-ffi-boundary:#219",
+                "raw-pointer-and-alloc-invariants",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:582818842c96a499a58655862ea45a44b2216e2a94f48c6c45534578cf179d2d",
+                "elf64-symbol:LZ4_decompress_safe",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_0",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:ba622bb428eb54961600f0de11b919a3b5097a40eb75d5f571fe0f6380e4dc54",
+                "cpp_func_c0.func_0",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "external-ffi-boundary:#219",
+                "shared-ir:contracts-ir-ensures-lowered",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_decompress_safe",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:0b982746471a836973f50b8588ee1cf6d4e639a039944cf0a6b84988cfce8d9f"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "144c2fc12b94d15eaf7ca228a00a5953213c7293231a88a9939657a43e5f3779"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:2264b51bfba50f44afa95c29ac2c87f47848cefdd4dc0a1b16c9b5772976f435",
+      "qualified_name": "LZ4_createStream",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:b3d5d1b401fdd6d0bcd017cc73aa45e2dd46cde1ddc7b18a5a6ae6d0be2833e4",
+      "theorem_digest": "b3dc10424d39ac172c12a18b2a4e57b07be0904ad0f906be7a29880d942653ad",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics",
+        "glibc_heap_and_memset_contract"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "1680e24694a8e02f6ca5ab62a25aaba8411d26c546ffdd05ecb4b818e507ea96",
+            "checked-artifacts/checked.theorem": "7dca6285fd7ac00c237468ff522cf3cd09ee8afedfef5049406f53bba1b90b12",
+            "checked-artifacts/checked.verdict": "1680e24694a8e02f6ca5ab62a25aaba8411d26c546ffdd05ecb4b818e507ea96",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "552e14a8be4d24c28281a54caf4dcd8fb032af4faa614029c973391ce436fe50",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "26c0540da83cecbeee8963928f4554e0668b25568d78e028c828c390cb52e66b"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "1680e24694a8e02f6ca5ab62a25aaba8411d26c546ffdd05ecb4b818e507ea96",
+            "checked-artifacts/checked.theorem": "7dca6285fd7ac00c237468ff522cf3cd09ee8afedfef5049406f53bba1b90b12",
+            "checked-artifacts/checked.verdict": "1680e24694a8e02f6ca5ab62a25aaba8411d26c546ffdd05ecb4b818e507ea96",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "552e14a8be4d24c28281a54caf4dcd8fb032af4faa614029c973391ce436fe50",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "26c0540da83cecbeee8963928f4554e0668b25568d78e028c828c390cb52e66b"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "50764c0b79bf444602b4229920d0bf398596db6b7b38ee546a207a1603cae37e"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "b03b0013d40fb0354fc1e6db2a837976e3172655a75c6598efb9422b38a2c3ae"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "26c0540da83cecbeee8963928f4554e0668b25568d78e028c828c390cb52e66b"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_createStream",
+        "elf_symbol_sha256": "552e14a8be4d24c28281a54caf4dcd8fb032af4faa614029c973391ce436fe50",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "50764c0b79bf444602b4229920d0bf398596db6b7b38ee546a207a1603cae37e",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:b03b0013d40fb0354fc1e6db2a837976e3172655a75c6598efb9422b38a2c3ae",
+                "cpp_exits_c0.exit_1",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "raw-pointer-and-alloc-invariants",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:552e14a8be4d24c28281a54caf4dcd8fb032af4faa614029c973391ce436fe50",
+                "elf64-symbol:LZ4_createStream",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_1",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:b03b0013d40fb0354fc1e6db2a837976e3172655a75c6598efb9422b38a2c3ae",
+                "cpp_func_c0.func_1",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "shared-ir:contracts-ir-ensures-lowered",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_createStream",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:2264b51bfba50f44afa95c29ac2c87f47848cefdd4dc0a1b16c9b5772976f435"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "c8333d58ed157fcdda203e7ee4b7cc5b16c01b958ee060004f684c9a8f32fc83"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:2a39cafe6c2552a9630074e2f4625d728988a1fc592a0d491fd972a2251d0704",
+      "qualified_name": "LZ4_compressBound",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:a5925a12be843c96167f00f5006415cfcbcaee27b328e56b3d1aa2873f774743",
+      "theorem_digest": "cc4369d9ce2f54b1b9b7204c8a8619f89a952274b806a484901976a8e0726157",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "cd6f4bc6f4fdff020db4374972fa0c7fc5890dc1c00f4970202f1ef19c605d45",
+            "checked-artifacts/checked.theorem": "2250fbed13cf4bf3cd2aa9e18a10b1cb771dbbd6a1af9e9438b1a4dad3474c1c",
+            "checked-artifacts/checked.verdict": "cd6f4bc6f4fdff020db4374972fa0c7fc5890dc1c00f4970202f1ef19c605d45",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "438009ce3158d0424c3a1c237c95d73ab669bb8e0c7c279c67a2fc638b641559",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "fad58f5c064040800dc23ed358fac4dc506184d6ec85b3c8a6650e706acd1f3b"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "cd6f4bc6f4fdff020db4374972fa0c7fc5890dc1c00f4970202f1ef19c605d45",
+            "checked-artifacts/checked.theorem": "2250fbed13cf4bf3cd2aa9e18a10b1cb771dbbd6a1af9e9438b1a4dad3474c1c",
+            "checked-artifacts/checked.verdict": "cd6f4bc6f4fdff020db4374972fa0c7fc5890dc1c00f4970202f1ef19c605d45",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "438009ce3158d0424c3a1c237c95d73ab669bb8e0c7c279c67a2fc638b641559",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "fad58f5c064040800dc23ed358fac4dc506184d6ec85b3c8a6650e706acd1f3b"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "962f25140b057c410fdb361bfdae327a5272f404ae7e27e6e55701ede1daedde"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "90503bfbdbb4ca6946ced7a0e643428e723fa6022c3c77bbdb6543794955379f"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "fad58f5c064040800dc23ed358fac4dc506184d6ec85b3c8a6650e706acd1f3b"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_compressBound",
+        "elf_symbol_sha256": "438009ce3158d0424c3a1c237c95d73ab669bb8e0c7c279c67a2fc638b641559",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "962f25140b057c410fdb361bfdae327a5272f404ae7e27e6e55701ede1daedde",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:90503bfbdbb4ca6946ced7a0e643428e723fa6022c3c77bbdb6543794955379f",
+                "cpp_exits_c0.exit_2",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:438009ce3158d0424c3a1c237c95d73ab669bb8e0c7c279c67a2fc638b641559",
+                "elf64-symbol:LZ4_compressBound",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_2",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:90503bfbdbb4ca6946ced7a0e643428e723fa6022c3c77bbdb6543794955379f",
+                "cpp_func_c0.func_2",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_compressBound",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:2a39cafe6c2552a9630074e2f4625d728988a1fc592a0d491fd972a2251d0704"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "a5ad61120acbf042ef46bf7873e7e3fb7ec8a56ed0621776fd554b9d165cfefc"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:36e1cb92b73979893fbde7b4bfe216171de9b6b786bb9ec19c65db4f68bf2530",
+      "qualified_name": "LZ4_compress_fast_continue",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:89cb1f0301971eed2f7a73c4a3b7aa54e7a226f2a470f38a33b3ced606129289",
+      "theorem_digest": "9a29bcb306803628640a8a2df1d50a5087387040508f55fc4d2ead2726bf0d2e",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "ad0c8feb2b5d722b3f197931ceb39b273d0432c8d560084028a03cb266c834cc",
+            "checked-artifacts/checked.theorem": "f9ee573f118e9a87d67c82db590e649c898b5473b9fc7d2db59c5e7a53fdd185",
+            "checked-artifacts/checked.verdict": "ad0c8feb2b5d722b3f197931ceb39b273d0432c8d560084028a03cb266c834cc",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "5ebff380cb44ab0cf1406cb2346e7dec3ad817e4c80d2054b23856e54e8195c8",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "4289e9f443cb912c32c0be0670b4cde9ddb99bfb1e99c6b6269ef396ab39815f"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "ad0c8feb2b5d722b3f197931ceb39b273d0432c8d560084028a03cb266c834cc",
+            "checked-artifacts/checked.theorem": "f9ee573f118e9a87d67c82db590e649c898b5473b9fc7d2db59c5e7a53fdd185",
+            "checked-artifacts/checked.verdict": "ad0c8feb2b5d722b3f197931ceb39b273d0432c8d560084028a03cb266c834cc",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "5ebff380cb44ab0cf1406cb2346e7dec3ad817e4c80d2054b23856e54e8195c8",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "4289e9f443cb912c32c0be0670b4cde9ddb99bfb1e99c6b6269ef396ab39815f"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "74caabac4ad7d0eecf708dfd3f4860d1121907a0d8522efdd76ecf0b4e129a7f"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "4334082ea2f7f9cb9dab4ec22ea2edc5e507ab74cbd0e0f9c7904e5b3e5a13f9"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "4289e9f443cb912c32c0be0670b4cde9ddb99bfb1e99c6b6269ef396ab39815f"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_compress_fast_continue",
+        "elf_symbol_sha256": "5ebff380cb44ab0cf1406cb2346e7dec3ad817e4c80d2054b23856e54e8195c8",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "74caabac4ad7d0eecf708dfd3f4860d1121907a0d8522efdd76ecf0b4e129a7f",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:4334082ea2f7f9cb9dab4ec22ea2edc5e507ab74cbd0e0f9c7904e5b3e5a13f9",
+                "cpp_exits_c0.exit_3",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "delegated-callees-unclosed",
+                "external-ffi-boundary:#219",
+                "raw-pointer-and-alloc-invariants",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:5ebff380cb44ab0cf1406cb2346e7dec3ad817e4c80d2054b23856e54e8195c8",
+                "elf64-symbol:LZ4_compress_fast_continue",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_3",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:4334082ea2f7f9cb9dab4ec22ea2edc5e507ab74cbd0e0f9c7904e5b3e5a13f9",
+                "cpp_func_c0.func_3",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "external-ffi-boundary:#219",
+                "shared-ir:contracts-ir-ensures-lowered",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_compress_fast_continue",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:36e1cb92b73979893fbde7b4bfe216171de9b6b786bb9ec19c65db4f68bf2530"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "a72e204a5e66c57cdf009e9796da4854782788ac216ca9f7188cc2ac982e9cc0"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:3d0d1fd882637bcef89fc54c89ddb8ebe38d4762b4ac4f854a8a76f99cc58ffd",
+      "qualified_name": "LZ4_createStreamDecode",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:805b2ab02529f3ef76abfed9fa9cc7f62c0caae668ecf818647d77d32c813894",
+      "theorem_digest": "b1e667ba7c067f707f51fb8b527506840a0d787311b35c4b9d5e7384e0a23fbf",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics",
+        "glibc_heap_and_memset_contract"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "044705b67e2a31f1c9ff657dd72e2dc582bc20b3414a7c06949cb8d454a707bc",
+            "checked-artifacts/checked.theorem": "549267ee2116442ac3714e114b21f921fac8dc786a48d524b31705643bab5a9e",
+            "checked-artifacts/checked.verdict": "044705b67e2a31f1c9ff657dd72e2dc582bc20b3414a7c06949cb8d454a707bc",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "39a8b3d68e2483616749e10596414bb3c8589b24ce688276971f201ed6e0a8e6",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "ab42428e08a8cf389043d5a43403df57a4ef5614b7dd54b86b2bb1762fa26c14"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "044705b67e2a31f1c9ff657dd72e2dc582bc20b3414a7c06949cb8d454a707bc",
+            "checked-artifacts/checked.theorem": "549267ee2116442ac3714e114b21f921fac8dc786a48d524b31705643bab5a9e",
+            "checked-artifacts/checked.verdict": "044705b67e2a31f1c9ff657dd72e2dc582bc20b3414a7c06949cb8d454a707bc",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "39a8b3d68e2483616749e10596414bb3c8589b24ce688276971f201ed6e0a8e6",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "ab42428e08a8cf389043d5a43403df57a4ef5614b7dd54b86b2bb1762fa26c14"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "b197aaa88d89a92b2c334dc97a06175c76ad170802da09a8d3435dd92cf85190"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "31935dab16c8fb0acf45d3ab96bdb33c426ec01e48eefc1c0d1d97defb34044e"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "ab42428e08a8cf389043d5a43403df57a4ef5614b7dd54b86b2bb1762fa26c14"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_createStreamDecode",
+        "elf_symbol_sha256": "39a8b3d68e2483616749e10596414bb3c8589b24ce688276971f201ed6e0a8e6",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "b197aaa88d89a92b2c334dc97a06175c76ad170802da09a8d3435dd92cf85190",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:31935dab16c8fb0acf45d3ab96bdb33c426ec01e48eefc1c0d1d97defb34044e",
+                "cpp_exits_c0.exit_4",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "raw-pointer-and-alloc-invariants",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:39a8b3d68e2483616749e10596414bb3c8589b24ce688276971f201ed6e0a8e6",
+                "elf64-symbol:LZ4_createStreamDecode",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_4",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:31935dab16c8fb0acf45d3ab96bdb33c426ec01e48eefc1c0d1d97defb34044e",
+                "cpp_func_c0.func_4",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "shared-ir:contracts-ir-ensures-lowered",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_createStreamDecode",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:3d0d1fd882637bcef89fc54c89ddb8ebe38d4762b4ac4f854a8a76f99cc58ffd"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "43f45cbf2b432c474a4f71f0dd4b71aa10ee0639fb8744ca3260e546fcd04d50"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:3f9c05873c0d9ae25e490be317258bf723d2fdee590b0b47ad5c906edc4b7cb4",
+      "qualified_name": "LZ4_setStreamDecode",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:1f21b8456ed8a74fe175f435201895464d9cc8dce11709f0b8bc59ea7a082241",
+      "theorem_digest": "1fe2b3b98309c41888d006ef73c5aeb0c39c507986c470385f1d6115375876d7",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "89b6c94edbcb62e79cb4c5b27aacf568dbd3f54e823da19728ad8daaed0abef1",
+            "checked-artifacts/checked.theorem": "b22b18c7eb55b5c25663472c4921a9b8ba3e5d4e0774cff3b5f95606c47e1d36",
+            "checked-artifacts/checked.verdict": "89b6c94edbcb62e79cb4c5b27aacf568dbd3f54e823da19728ad8daaed0abef1",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "23d9debdca53cd3b28c237920562911e794862b66e593406245b97f12e2fec2f",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "f8f64775323b3b967cef356f00c552595f35fecf58c68a369434077254d2a5e3"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "89b6c94edbcb62e79cb4c5b27aacf568dbd3f54e823da19728ad8daaed0abef1",
+            "checked-artifacts/checked.theorem": "b22b18c7eb55b5c25663472c4921a9b8ba3e5d4e0774cff3b5f95606c47e1d36",
+            "checked-artifacts/checked.verdict": "89b6c94edbcb62e79cb4c5b27aacf568dbd3f54e823da19728ad8daaed0abef1",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "23d9debdca53cd3b28c237920562911e794862b66e593406245b97f12e2fec2f",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "f8f64775323b3b967cef356f00c552595f35fecf58c68a369434077254d2a5e3"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "e4026b847785e2d1a8747f7050677fe6295ea5f5f72d614dd5ca629b3e496e48"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "c6de50b0368f094f36ab8c83814e6ad022c696cd37a45fdd0177fed7b9f7a8dd"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "f8f64775323b3b967cef356f00c552595f35fecf58c68a369434077254d2a5e3"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_setStreamDecode",
+        "elf_symbol_sha256": "23d9debdca53cd3b28c237920562911e794862b66e593406245b97f12e2fec2f",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "e4026b847785e2d1a8747f7050677fe6295ea5f5f72d614dd5ca629b3e496e48",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:c6de50b0368f094f36ab8c83814e6ad022c696cd37a45fdd0177fed7b9f7a8dd",
+                "cpp_exits_c0.exit_5",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "raw-pointer-and-alloc-invariants",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:23d9debdca53cd3b28c237920562911e794862b66e593406245b97f12e2fec2f",
+                "elf64-symbol:LZ4_setStreamDecode",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_5",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:c6de50b0368f094f36ab8c83814e6ad022c696cd37a45fdd0177fed7b9f7a8dd",
+                "cpp_func_c0.func_5",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_setStreamDecode",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:3f9c05873c0d9ae25e490be317258bf723d2fdee590b0b47ad5c906edc4b7cb4"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "e881020488b04124118363d93ac31f4f780e32af1d1aab7225f4f416baa2e008"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:4a4ecce930bb11aa8c73cfbdd4d7388ff5c591bd3c796ad2300eb65ecbc49ecd",
+      "qualified_name": "LZ4_freeStreamDecode",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:87f20bebf198a34d961919f73ce4ef7d59c222d1e0c9ba6aa8c365a1f155e074",
+      "theorem_digest": "45f8f2777338f414430208649373d5bde52400173445017d407d7a616d1bdce3",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics",
+        "glibc_heap_and_memset_contract"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "2e2783867332538dffbc60ed0a5d0ddbb7997bff83589181bf65cfd968cd1388",
+            "checked-artifacts/checked.theorem": "0cc2ebeed2305e314c382fbdb3ac02913b479c54e58ed7bcf1cdf7f2e79a501f",
+            "checked-artifacts/checked.verdict": "2e2783867332538dffbc60ed0a5d0ddbb7997bff83589181bf65cfd968cd1388",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "22d6a43d9b37e89fe1286de9c4facbf66f2df40f1e5866157f84ad85f36e4365"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "2e2783867332538dffbc60ed0a5d0ddbb7997bff83589181bf65cfd968cd1388",
+            "checked-artifacts/checked.theorem": "0cc2ebeed2305e314c382fbdb3ac02913b479c54e58ed7bcf1cdf7f2e79a501f",
+            "checked-artifacts/checked.verdict": "2e2783867332538dffbc60ed0a5d0ddbb7997bff83589181bf65cfd968cd1388",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "22d6a43d9b37e89fe1286de9c4facbf66f2df40f1e5866157f84ad85f36e4365"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "85d7084fde070352f6bbfc294b6b2c29397659d56abbbcaf28f2c06d0fa5ca3f"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "56050c7f31f174e61b33e28dc04a7bfb4a0109aa24bebf07cacee188ec274a63"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "22d6a43d9b37e89fe1286de9c4facbf66f2df40f1e5866157f84ad85f36e4365"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_freeStreamDecode",
+        "elf_symbol_sha256": "bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "85d7084fde070352f6bbfc294b6b2c29397659d56abbbcaf28f2c06d0fa5ca3f",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:56050c7f31f174e61b33e28dc04a7bfb4a0109aa24bebf07cacee188ec274a63",
+                "cpp_exits_c0.exit_6",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "raw-pointer-and-alloc-invariants",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+                "elf64-symbol:LZ4_freeStreamDecode",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_6",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:56050c7f31f174e61b33e28dc04a7bfb4a0109aa24bebf07cacee188ec274a63",
+                "cpp_func_c0.func_6",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_freeStreamDecode",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:4a4ecce930bb11aa8c73cfbdd4d7388ff5c591bd3c796ad2300eb65ecbc49ecd"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "876bb0e62219e9201de9bf11da5fe418d541e401c09507b4cfb2cf56daa4cf02"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:4a5421b073e4d8444d6cd527e280b440946742608be27ecc73e8dcfe9fc663b5",
+      "qualified_name": "LZ4_compress_default",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:afaa8469dca51ea99a751df86070d7298692233f0b3fcf66ca73e9a631d72849",
+      "theorem_digest": "efed4daa425e89c6562a3472e36a21835c3948e9e4645032415995835ddc7e50",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "c2f7c54eddce69901986256c47ffcb6bfbf09ace9a38d6f32f0be414b7ccd0f4",
+            "checked-artifacts/checked.theorem": "ddff5cd6bd649b5a2dfc2ad2340a19f5c189c58cb965a6a3060a0e0d3b9e4b93",
+            "checked-artifacts/checked.verdict": "c2f7c54eddce69901986256c47ffcb6bfbf09ace9a38d6f32f0be414b7ccd0f4",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "c89775db63304e00fe7b59b105d557360fbe83539f7e474e9232a8ddbdecdebe",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "d03f646ccc841ec6cd0f2c400c98cd12a950303acf57d61ff5087a999b4d913d"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "c2f7c54eddce69901986256c47ffcb6bfbf09ace9a38d6f32f0be414b7ccd0f4",
+            "checked-artifacts/checked.theorem": "ddff5cd6bd649b5a2dfc2ad2340a19f5c189c58cb965a6a3060a0e0d3b9e4b93",
+            "checked-artifacts/checked.verdict": "c2f7c54eddce69901986256c47ffcb6bfbf09ace9a38d6f32f0be414b7ccd0f4",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "c89775db63304e00fe7b59b105d557360fbe83539f7e474e9232a8ddbdecdebe",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "d03f646ccc841ec6cd0f2c400c98cd12a950303acf57d61ff5087a999b4d913d"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "92fea95839e998c30948cad802951600bc678906161788500e31f852f82268ec"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "e830513e09805bba94d065835a84884b4fd75c2e1590b6f166f1e23a21b1ebb1"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "d03f646ccc841ec6cd0f2c400c98cd12a950303acf57d61ff5087a999b4d913d"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_compress_default",
+        "elf_symbol_sha256": "c89775db63304e00fe7b59b105d557360fbe83539f7e474e9232a8ddbdecdebe",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "92fea95839e998c30948cad802951600bc678906161788500e31f852f82268ec",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:e830513e09805bba94d065835a84884b4fd75c2e1590b6f166f1e23a21b1ebb1",
+                "cpp_exits_c0.exit_7",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "external-ffi-boundary:#219",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:c89775db63304e00fe7b59b105d557360fbe83539f7e474e9232a8ddbdecdebe",
+                "elf64-symbol:LZ4_compress_default",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_7",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:e830513e09805bba94d065835a84884b4fd75c2e1590b6f166f1e23a21b1ebb1",
+                "cpp_func_c0.func_7",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "external-ffi-boundary:#219",
+                "shared-ir:contracts-ir-ensures-lowered",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_compress_default",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:4a5421b073e4d8444d6cd527e280b440946742608be27ecc73e8dcfe9fc663b5"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "0a84d46fc87f792f3081ebddff8af76e2473070a6a4915ce9c11754954fc87b4"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:b31d0a78f370df5a2331d1182ce02e4f851232264800b4544642abe4e2328260",
+      "qualified_name": "LZ4_freeStream",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:edc2420f5bbd4ae15349883b9ea1974d7ea7eb9a59e27f75dd5988045ab3ebaf",
+      "theorem_digest": "b1878fd239a28f31831171fd29e0c5ee19edf968ff2c49bae92959c5253b9412",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics",
+        "glibc_heap_and_memset_contract"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "ba0fd73754acd8febbc64c36b781b147587e6cd38b353eab2835246dcca150ed",
+            "checked-artifacts/checked.theorem": "b6d35aa1490573cca8140de631c030ef05216a81042c391b8a8d60f3950f052d",
+            "checked-artifacts/checked.verdict": "ba0fd73754acd8febbc64c36b781b147587e6cd38b353eab2835246dcca150ed",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "4d6941e29aecb065f7a08d341cb1825b497492fea6917b4bbf7f5a6a27b4d617"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "ba0fd73754acd8febbc64c36b781b147587e6cd38b353eab2835246dcca150ed",
+            "checked-artifacts/checked.theorem": "b6d35aa1490573cca8140de631c030ef05216a81042c391b8a8d60f3950f052d",
+            "checked-artifacts/checked.verdict": "ba0fd73754acd8febbc64c36b781b147587e6cd38b353eab2835246dcca150ed",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "4d6941e29aecb065f7a08d341cb1825b497492fea6917b4bbf7f5a6a27b4d617"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "2320e1647dcfecdb745b0d5686fe4f3167551ef54ff0ddb6d2f51bab65f1137e"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "aa27391d40688b75ae50dad178960d47ee48688d83cd67bdc6482e71f9a12c74"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "4d6941e29aecb065f7a08d341cb1825b497492fea6917b4bbf7f5a6a27b4d617"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_freeStream",
+        "elf_symbol_sha256": "bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "2320e1647dcfecdb745b0d5686fe4f3167551ef54ff0ddb6d2f51bab65f1137e",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:aa27391d40688b75ae50dad178960d47ee48688d83cd67bdc6482e71f9a12c74",
+                "cpp_exits_c0.exit_8",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:bd059048d1f356d9137cc728c52842015f69ab7c8d552a26e596c0204406a9b9",
+                "elf64-symbol:LZ4_freeStream",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_8",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:aa27391d40688b75ae50dad178960d47ee48688d83cd67bdc6482e71f9a12c74",
+                "cpp_func_c0.func_8",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "external-ffi-boundary:#219",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_freeStream",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:b31d0a78f370df5a2331d1182ce02e4f851232264800b4544642abe4e2328260"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "0df2793a0b92ce05f1fdcb836152bf0ac6191316e3edcf99bc7768f8273561ef"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:dabc4ba1715ec82a2e08a44affa1e6690b2b569d919bf0e4bede67f5831d08e3",
+      "qualified_name": "LZ4_decompress_safe_continue",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:37b33bce9f80104cd86433597a795449c9db7e053e516e8ed2d55bf5d41a7bee",
+      "theorem_digest": "3443834946900be8cd1d132e83b4d8e39d0f394dcf5dd31b7c91b8eeb5a7f289",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "76aa54e889b273b606936ca08711614cc70b70a27b471ea60845ffbc8b60a85e",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "361f0186b6446f844f2f95a14255e48fc450c2fefc4601a9fe949ce984e80f12",
+            "checked-artifacts/checked.theorem": "9a7e29e30161c08465336be58192df540dc9009b93e0baebc465ad649c74c2b2",
+            "checked-artifacts/checked.verdict": "361f0186b6446f844f2f95a14255e48fc450c2fefc4601a9fe949ce984e80f12",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "57ad03f3bac6f89f3b836d5b97c310bdb7e237865246a5a3bdf97da58e1043cc",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "5c61cac6323e7de314f50f4d02e3e73cfdcb07cfd21eafca787ec94cc26e0534"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "361f0186b6446f844f2f95a14255e48fc450c2fefc4601a9fe949ce984e80f12",
+            "checked-artifacts/checked.theorem": "9a7e29e30161c08465336be58192df540dc9009b93e0baebc465ad649c74c2b2",
+            "checked-artifacts/checked.verdict": "361f0186b6446f844f2f95a14255e48fc450c2fefc4601a9fe949ce984e80f12",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "57ad03f3bac6f89f3b836d5b97c310bdb7e237865246a5a3bdf97da58e1043cc",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "5c61cac6323e7de314f50f4d02e3e73cfdcb07cfd21eafca787ec94cc26e0534"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "9ab50abd388344fcfa3d51127bc08890b6ff0059ee0020e1976ef3ac8e93800b"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "21b4bf6ca318d85048ab2ea50e2fd1556fe6670ae48a70ea224e48e9d9862dd4"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "5c61cac6323e7de314f50f4d02e3e73cfdcb07cfd21eafca787ec94cc26e0534"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_decompress_safe_continue",
+        "elf_symbol_sha256": "57ad03f3bac6f89f3b836d5b97c310bdb7e237865246a5a3bdf97da58e1043cc",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "9ab50abd388344fcfa3d51127bc08890b6ff0059ee0020e1976ef3ac8e93800b",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:21b4bf6ca318d85048ab2ea50e2fd1556fe6670ae48a70ea224e48e9d9862dd4",
+                "cpp_exits_c0.exit_9",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "external-ffi-boundary:#219",
+                "raw-pointer-and-alloc-invariants",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:57ad03f3bac6f89f3b836d5b97c310bdb7e237865246a5a3bdf97da58e1043cc",
+                "elf64-symbol:LZ4_decompress_safe_continue",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_9",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:21b4bf6ca318d85048ab2ea50e2fd1556fe6670ae48a70ea224e48e9d9862dd4",
+                "cpp_func_c0.func_9",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "external-ffi-boundary:#219",
+                "shared-ir:contracts-ir-ensures-lowered",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_decompress_safe_continue",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:dabc4ba1715ec82a2e08a44affa1e6690b2b569d919bf0e4bede67f5831d08e3"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "b7b296fce395056acd297947e2d214dd9eb2e956c799dc96c1da7323e59cc3c0"
+    },
+    {
+      "profile_id": "c11-release",
+      "target_id": "clang:df827c93335b0300487cf45aab336a9bda764a4cb8d228de4655eb3c0a24b197",
+      "qualified_name": "LZ4_resetStream",
+      "source_file": "lib/lz4.c",
+      "sidecar_file": "lib/lz4.c.contracts.hpp",
+      "annotation_status": "ready",
+      "outcome": "conditional",
+      "proof_input_key": "pik:v1:ccb738b0ee32975f6cfb343ea008999bece8211591e6131e0c5df4239d781ef7",
+      "theorem_digest": "75adf3792cdbec484a6c6939dd4cad2cf41d99b1ba77990ad092f59b7666e88b",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+      "transitive_headers_sha256": "30c8bb06185fd3728f9b9b234997d780db9650a06ad4cf475c3ee70d43c8fa86",
+      "dependency_fingerprint": "afacf334187a33ebacdb093b328e3e981ceb285a96eb575a3bf3fefb8de07a4a",
+      "assumptions": [
+        "clang_preserves_lz4_c11_semantics",
+        "glibc_heap_and_memset_contract"
+      ],
+      "matched_boundaries": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ],
+      "progress": {
+        "outcome": "unproved",
+        "discharged_by_safety": false,
+        "premises": [
+          "io:entry:kernel-completion-queue-liveness",
+          "memory:entry:bounded-allocation-without-oom-abort",
+          "scheduler:entry:cooperative-reactor-poll-fairness",
+          "timer:entry:monotonic-clock-advancement",
+          "wakeup:entry:ready-continuation-dispatch-bounded"
+        ]
+      },
+      "checks": {
+        "backend_action_graph": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "1d879e90a0a16b23b80cc475a603383d8f034d4380e0ae0a343a211981270be3",
+            "checked-artifacts/checked.theorem": "bbf8c82cd5a006eae61717dab5e81da16146eecca4d3f5ad6c51d6da2fa0e9ac",
+            "checked-artifacts/checked.verdict": "1d879e90a0a16b23b80cc475a603383d8f034d4380e0ae0a343a211981270be3",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "6e294f1a17ce511b364716f19890dea90d94132f3f8fb750c0174f46cc8001a6",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "c5f6093b04d705dc93bb3a515211d87f5f01b858295c584a5e588ae92314cb20"
+          }
+        },
+        "ir_to_rattle_mir": {
+          "status": "checked",
+          "log_sha256": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+          "selected_verdict": "conditional",
+          "retained_artifacts": {
+            "checked-artifacts/checked": "1d879e90a0a16b23b80cc475a603383d8f034d4380e0ae0a343a211981270be3",
+            "checked-artifacts/checked.theorem": "bbf8c82cd5a006eae61717dab5e81da16146eecca4d3f5ad6c51d6da2fa0e9ac",
+            "checked-artifacts/checked.verdict": "1d879e90a0a16b23b80cc475a603383d8f034d4380e0ae0a343a211981270be3",
+            "checked-artifacts/elf64_object": "efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+            "checked-artifacts/elf64_symbol_text": "6e294f1a17ce511b364716f19890dea90d94132f3f8fb750c0174f46cc8001a6",
+            "checked-artifacts/llvm_ir": "737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+            "target_obligations": "c5f6093b04d705dc93bb3a515211d87f5f01b858295c584a5e588ae92314cb20"
+          }
+        },
+        "source_contract": {
+          "status": "checked",
+          "log_sha256": "2e93d5dad041794da8d1b7ede9ebfd313b1ea2d9e0302fc8958cbb2c66165429"
+        },
+        "source_contract_kernel": {
+          "status": "checked",
+          "log_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+        },
+        "source_to_model": {
+          "status": "checked",
+          "log_sha256": "f5528fe10931b0f37e31fc0907641ca5b1628e3eb1127b896a3f53a9b0302488"
+        },
+        "target_obligations": {
+          "status": "checked",
+          "log_sha256": "c5f6093b04d705dc93bb3a515211d87f5f01b858295c584a5e588ae92314cb20"
+        }
+      },
+      "generated_inputs": {
+        "antt_lib_sha256": "845747dc006a54b9f9329f439fa96e2d43247bd44916678fd268758dcab01ebd",
+        "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+        "elf_symbol_name": "LZ4_resetStream",
+        "elf_symbol_sha256": "6e294f1a17ce511b364716f19890dea90d94132f3f8fb750c0174f46cc8001a6",
+        "symbol_binding_kind": "direct-elf-symbol",
+        "target_obligations": {
+          "block_sha256": "2e93d5dad041794da8d1b7ede9ebfd313b1ea2d9e0302fc8958cbb2c66165429",
+          "facts": {
+            "exit": {
+              "claims": [
+                "ast-sha256:f5528fe10931b0f37e31fc0907641ca5b1628e3eb1127b896a3f53a9b0302488",
+                "cpp_exits_c0.exit_10",
+                "exit-class:external-boundary",
+                "interprocedural-closure-verified"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "source-ast-exit-only:executable-preservation-unproved",
+                "unwind-raii:exception-freedom remains unproved"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "preservation": {
+              "claims": [
+                "elf64-object-sha256:efb70e1afb0e499151d171c09a0a5c9373a459f92ecca67d512bd0c56a249110",
+                "elf64-symbol-sha256:6e294f1a17ce511b364716f19890dea90d94132f3f8fb750c0174f46cc8001a6",
+                "elf64-symbol:LZ4_resetStream",
+                "llvm-ir-sha256:737610f8304dda25568bf600b30cdfd263ab54ceb4ef2c9641b3fa180b06e76d",
+                "preservation.pres_10",
+                "symbol-binding:direct-elf-symbol"
+              ],
+              "premises": [
+                "Authentic pinned Clang LLVM IR (737610f8304dda25) and x86-64 ELF64 object (efb70e1afb0e4991) verified via dual-kernel Preservation.antt::refines [symbol-binding=direct-elf-symbol].",
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "compiler/unchecked-codegen"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "progress": {
+              "claims": [
+                "cpp_progress.tier0_acyclic_descends",
+                "interprocedural-closure-verified",
+                "progress-tier:tier0-acyclic-sync-termination"
+              ],
+              "premises": [
+                "closure-verified:bounded-call-depth",
+                "progress.discharged_by_safety == false; tier0-acyclic-descend"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            },
+            "source-contract": {
+              "claims": [
+                "ast-sha256:f5528fe10931b0f37e31fc0907641ca5b1628e3eb1127b896a3f53a9b0302488",
+                "cpp_func_c0.func_10",
+                "functional-family:boundary-wrapped-contract"
+              ],
+              "premises": [
+                "boundary:compiler/unchecked-codegen",
+                "boundary:stdlib/libc-allocator-and-memops",
+                "shared-ir:contracts-ir-ensures-lowered",
+                "source-ast-functional:executable-preservation-required-for-full"
+              ],
+              "receipt_sha256": "869d0f68b3294e0617966fbee910f8d7701e5c4891354646194fe33434d23e9e"
+            }
+          },
+          "profile_id": "c11-release",
+          "qualified_name": "LZ4_resetStream",
+          "sidecar_sha256": "06478839179b8d7047c00926c00b55535d933cd14423e37a52733186aed0c760",
+          "source_file": "lib/lz4.c",
+          "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+          "target_id": "clang:df827c93335b0300487cf45aab336a9bda764a4cb8d228de4655eb3c0a24b197"
+        }
+      },
+      "cache_hit": false,
+      "target_sha256": "0c86865df6dddb9e8e2366d85034dd09c11363ab83512b7369127ef3c6c63bbf"
+    }
+  ],
+  "overall_verdict": "conditional",
+  "progress": {
+    "outcome": "unproved",
+    "discharged_by_safety": false,
+    "premises": [
+      "io:entry:kernel-completion-queue-liveness",
+      "memory:entry:bounded-allocation-without-oom-abort",
+      "scheduler:entry:cooperative-reactor-poll-fairness",
+      "timer:entry:monotonic-clock-advancement",
+      "wakeup:entry:ready-continuation-dispatch-bounded"
+    ]
+  },
+  "telemetry": {
+    "elapsed_ms": 140.611,
+    "peak_memory_kib": 76168,
+    "cache_hits": 0,
+    "cache_misses": 11,
+    "reverified_targets": 11,
+    "hit_rate": 0.0,
+    "reverified_ratio": 1.0,
+    "broadened_to_full": false
+  },
+  "abi_exports": [
+    {
+      "symbol_name": "LZ4_compressBound",
+      "linkage": "C",
+      "signature": "int (int)",
+      "verdict": "conditional",
+      "requires": [
+        "isize >= 0"
+      ],
+      "ensures": [
+        "result >= 0"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_compress_default",
+      "linkage": "C",
+      "signature": "int (const char *, char *, int, int)",
+      "verdict": "conditional",
+      "requires": [
+        "src != nullptr && dst != nullptr && srcSize >= 0 && dstCapacity >= 0"
+      ],
+      "ensures": [
+        "calls_at_least_once(LZ4_compress_fast) && calls_at_most_once(LZ4_compress_fast)"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_compress_fast_continue",
+      "linkage": "C",
+      "signature": "int (LZ4_stream_t *, const char *, char *, int, int, int)",
+      "verdict": "conditional",
+      "requires": [
+        "LZ4_stream != nullptr && source != nullptr && dest != nullptr && inputSize >= 0 && maxOutputSize >= 0"
+      ],
+      "ensures": [
+        "calls_at_least_once(LZ4_renormDictT) && calls_at_most_once(LZ4_renormDictT)"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_createStream",
+      "linkage": "C",
+      "signature": "LZ4_stream_t *()",
+      "verdict": "conditional",
+      "requires": [
+        "true"
+      ],
+      "ensures": [
+        "calls_at_most_once(LZ4_initStream)"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_createStreamDecode",
+      "linkage": "C",
+      "signature": "LZ4_streamDecode_t *()",
+      "verdict": "conditional",
+      "requires": [
+        "true"
+      ],
+      "ensures": [
+        "calls_at_least_once(calloc) && calls_at_most_once(calloc)"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_decompress_safe",
+      "linkage": "C",
+      "signature": "int (const char *, char *, int, int)",
+      "verdict": "conditional",
+      "requires": [
+        "source != nullptr && dest != nullptr && compressedSize >= 0 && maxDecompressedSize >= 0"
+      ],
+      "ensures": [
+        "calls_at_least_once(LZ4_decompress_generic) && calls_at_most_once(LZ4_decompress_generic)"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_decompress_safe_continue",
+      "linkage": "C",
+      "signature": "int (LZ4_streamDecode_t *, const char *, char *, int, int)",
+      "verdict": "conditional",
+      "requires": [
+        "LZ4_streamDecode != nullptr && source != nullptr && dest != nullptr && compressedSize >= 0 && maxOutputSize >= 0"
+      ],
+      "ensures": [
+        "calls_at_most_once(LZ4_decompress_safe)"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_freeStream",
+      "linkage": "C",
+      "signature": "int (LZ4_stream_t *)",
+      "verdict": "conditional",
+      "requires": [
+        "true"
+      ],
+      "ensures": [
+        "result == 0"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_freeStreamDecode",
+      "linkage": "C",
+      "signature": "int (LZ4_streamDecode_t *)",
+      "verdict": "conditional",
+      "requires": [
+        "true"
+      ],
+      "ensures": [
+        "result == 0"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_resetStream",
+      "linkage": "C",
+      "signature": "void (LZ4_stream_t *)",
+      "verdict": "conditional",
+      "requires": [
+        "LZ4_stream != nullptr"
+      ],
+      "ensures": [
+        "calls_at_least_once(memset) && calls_at_most_once(memset)"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen",
+        "stdlib/libc-allocator-and-memops"
+      ]
+    },
+    {
+      "symbol_name": "LZ4_setStreamDecode",
+      "linkage": "C",
+      "signature": "int (LZ4_streamDecode_t *, const char *, int)",
+      "verdict": "conditional",
+      "requires": [
+        "LZ4_streamDecode != nullptr && dictSize >= 0"
+      ],
+      "ensures": [
+        "result == 1"
+      ],
+      "source_file": "lib/lz4.c",
+      "source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "antt_receipt_sha256": "2e12cba55cc6248cae7fc0b22e3e40bbb2a1c766dc562f49ddcbc5aaa67524a8",
+      "residual_boundary_ids": [
+        "compiler/unchecked-codegen"
+      ]
+    }
+  ],
+  "library_artifacts": [
+    {
+      "name": "liblz4.a",
+      "path": "liblz4.a",
+      "elf_sha256": "16e81c91d5e4cfa21c5f5e06014b089c8a62024a8f8037579a3f4e8367e34268",
+      "arch": "x86_64"
+    }
+  ],
+  "bundle_sha256": "e9be358cfdde49a05bc5df3c9b99f92027544671c838642e977d0618bd1d421e"
+}

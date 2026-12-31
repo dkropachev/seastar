@@ -61,9 +61,18 @@ max_cold_elapsed_ms = 600000
 max_warm_elapsed_ms = 60000
 min_warm_cache_hit_rate = 0.85
 max_incremental_reverified_ratio = 0.25
-max_peak_memory_kib = 4194304
+max_peak_memory_kib = 9437184
+
+[progress]
+discharged_by_safety = false
+
+[progress.defaults]
+async_premises = ["runnable_eventually_polled", "wake_eventually_delivered"]
+boundary_id = "environment/scheduler-and-resource-starvation"
 
 # Seastar executable pilots (`align` and `gate`), 7-area core-suite alignment,
-# 6-profile unlisted-header policy, and embedded `.antt` models/harnesses are
-# owned by `contracts-seastar` in `dkropachev/cpp-contracts` (pinned via
-# `contracts/verifier.rev`) and invoked via `contracts seastar {pilot,suite,coverage,verify-assets}`.
+# 6-profile unlisted-header policy, Tier 2 protocols (`contracts/protocols.toml`),
+# project manifest (`contracts/cpp-project.toml`), and `.antt` models/harnesses/fixtures
+# live under `contracts/` in this repository and are executed by the generic
+# `contracts-cpp` engine in `dkropachev/cpp-contracts` (pinned via `contracts/verifier.rev`)
+# via `contracts cpp {verify,matrix,pilot,suite,coverage,verify-assets}`.

@@ -1,0 +1,5 @@
+{
+  "target_id": "clang:43bb56a4a6c2de250fe2f6186c1a66165dd2b01c1c478f87864ee5dc270e9ec4",
+  "unsigned_constant": 1,
+  "translation_unit": "src/net/ip.cc"
+}

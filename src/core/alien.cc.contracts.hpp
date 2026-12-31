@@ -49,6 +49,7 @@ struct record_29b8360f413f90960edb;
 //@ throws true
 //@ modifies self
 //@ modifies to
+//@ ensures self == to
 void contract_16d603ee7b875190b7ce(type_bfab6d0f70a11728& self, type_0402da0d5edd1dbe to);
 
 //@ target seastar::alien::message_queue::process_queue(seastar::alien::message_queue::lf_queue &, type-parameter-0-0)
@@ -90,6 +91,7 @@ bool contract_3d68fc9e720d08952fbb(const type_bfab6d0f70a11728& self);
 //@ ensures alien_instance_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_0f2e8f5fa4bbd253 contract_50a2fa500a9c3c8a3fea(type_3e9329eaf71568af reactors);
 
 //@ target seastar::alien::message_queue::process_incoming()
@@ -120,6 +122,7 @@ type_1ccd4ff48d738a8a contract_59196e3e1d0e95ba5124(type_bfab6d0f70a11728& self)
 //@ throws true
 //@ modifies self
 //@ modifies item
+//@ ensures &self._pending == &old(self._pending)
 void contract_67e7a4e21ae2e19cfc50(type_bfab6d0f70a11728& self, type_3fec3ad5dd73abb3 item);
 
 //@ target seastar::alien::instance::pure_poll_queues()
@@ -142,6 +145,7 @@ bool contract_788aac6a96147258411b(type_21ae8fc219550397& self);
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies qs
+//@ ensures &self == &old(self)
 void contract_9b19f7a0fe6dd2a1780d(const type_ae9e188369e736a4& self, type_e1bdcd3ed2f211cf qs);
 
 //@ target seastar::alien::message_queue::start::(lambda at src/core/alien.cc:115:49)::operator()() const
@@ -153,6 +157,7 @@ void contract_9b19f7a0fe6dd2a1780d(const type_ae9e188369e736a4& self, type_e1bdc
 //@ ensures alien_instance_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_d905254de8fab63e contract_9b6d5a8ee1fa21a84f19(const type_ea4ef69c02b3940f& self);
 
 //@ target seastar::alien::instance::poll_queues()
@@ -175,6 +180,7 @@ bool contract_a371bda0d8f183498ff0(type_21ae8fc219550397& self);
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies wi
+//@ ensures &self == &old(self)
 void contract_a460f1906c2248a5cc20(const type_4744364cff86a225& self, type_b4ff98db07f34c4d wi);
 
 //@ target seastar::alien::message_queue::stop()
@@ -186,6 +192,7 @@ void contract_a460f1906c2248a5cc20(const type_4744364cff86a225& self, type_b4ff9
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._metrics == &old(self._metrics)
 void contract_bd56ad448e214abee7e8(type_bfab6d0f70a11728& self);
 
 //@ target seastar::alien::message_queue::lf_queue::maybe_wakeup()
@@ -201,6 +208,7 @@ void contract_bd56ad448e214abee7e8(type_bfab6d0f70a11728& self);
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e04f95d213aaee15304b(type_639de694a8d24b7b& self);
 
 //@ target seastar::alien::message_queue::start()
@@ -212,5 +220,6 @@ void contract_e04f95d213aaee15304b(type_639de694a8d24b7b& self);
 //@ ensures alien_mpsc_queue_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._metrics == &old(self._metrics)
 void contract_f0440d019e96505e86af(type_bfab6d0f70a11728& self);
 }

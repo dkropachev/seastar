@@ -70,9 +70,9 @@ struct record_25df53868fd19f10c7b6;
 //@ target seastar::fair_queue_entry::capacity() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:123a1c24dd8dc4902196b001a48bf08102a66aeabdb80c78c298e19e22665e8a", "owner": {"column": 16, "file": "include/seastar/core/fair_queue.hh", "line": 127, "offset": 5321}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f4067cfa914fd76e2267a8928d4a6afc33fc404ddc5c00211ca460a18121c7cc", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++23-dev": {"dependency_fingerprint": "310eac3461bb852cac1e219380fff22179a98c070aeeb7a48909c73a3b44674e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++23-release": {"dependency_fingerprint": "119e687590227031befe727e10921f9a2f13e5f405be015a905905ef10f0a6bf", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-debug": {"dependency_fingerprint": "a85d5ee66677c5c8526b52f5082fd129f878d6c502fbaf62ad01e6fa584d49ea", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-dev": {"dependency_fingerprint": "ac671afa1799c9840200b2cd828ea710dc2bffc094a1fda40df0a4b938a0c382", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-release": {"dependency_fingerprint": "aa691c0b278af4a9a1db307e3ea40554d79287c4731b06a74791824584baf3fc", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt entry_capacity_ticket(self, result) -> bool
+//@ pure
 //@ requires true
-//@ ensures entry_capacity_ticket(self, result)
+//@ ensures result == self._capacity
 //@ throws false
 //@ modifies nothing
 type_823d8a5e633d1df6 contract_123a1c24dd8dc4902196(const type_9478e01fa18bef70& self) noexcept;
@@ -88,6 +88,7 @@ type_823d8a5e633d1df6 contract_123a1c24dd8dc4902196(const type_9478e01fa18bef70&
 //@ ensures fq_ticket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_ff050b6f349637e5 contract_130d0a82287daadf047d(const type_1da6bcddc1cd87f6& self);
 
 //@ target seastar::fair_queue::plug_priority_class(seastar::fair_queue::priority_class_data &) noexcept
@@ -102,6 +103,7 @@ type_ff050b6f349637e5 contract_130d0a82287daadf047d(const type_1da6bcddc1cd87f6&
 //@ throws false
 //@ modifies self
 //@ modifies pc
+//@ ensures &self == &old(self)
 void contract_1fd590a64f7e507b820e(type_1da6bcddc1cd87f6& self, type_0c7bcbd837b5201a pc) noexcept;
 
 //@ target seastar::fair_queue::priority_entry::priority_entry(unsigned int, seastar::fair_queue::priority_class_group_data *) noexcept
@@ -110,6 +112,7 @@ void contract_1fd590a64f7e507b820e(type_1da6bcddc1cd87f6& self, type_0c7bcbd837b
 //@ antt fq_capacity_initialized(self) -> bool
 //@ requires true
 //@ ensures fq_capacity_initialized(self)
+//@ ensures self._parent == p
 //@ throws false
 //@ modifies self
 //@ modifies p
@@ -126,6 +129,7 @@ void contract_3843a4ee3f1bbad11638(type_ade671a39c22fe02& self, type_b30614e9380
 //@ ensures fq_ticket_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_ff050b6f349637e5 contract_4b0b05e92def870088ef(const type_1da6bcddc1cd87f6& self);
 
 //@ target seastar::fair_queue::plug_priority_group(seastar::fair_queue::priority_class_group_data &) noexcept
@@ -140,6 +144,7 @@ type_ff050b6f349637e5 contract_4b0b05e92def870088ef(const type_1da6bcddc1cd87f6&
 //@ throws false
 //@ modifies self
 //@ modifies pg
+//@ ensures &self == &old(self)
 void contract_4fc90c985ead28c03105(type_1da6bcddc1cd87f6& self, type_dd2440ebb39b8efa pg) noexcept;
 
 //@ target seastar::fair_queue::priority_entry::top()
@@ -151,14 +156,14 @@ void contract_4fc90c985ead28c03105(type_1da6bcddc1cd87f6& self, type_dd2440ebb39
 //@ ensures fq_class_entry_bound(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_003e31761f6cee1e contract_64fc73fce9e58a3aea77(type_ade671a39c22fe02& self);
 
 //@ target seastar::fair_queue_entry::fair_queue_entry(unsigned long) noexcept
 //@ bind {"canonical_signature": "void (unsigned long) noexcept", "id": "clang:6a4291374f059c72784f6918f58217003fea01b37e0ee471c254cbcee64943f9", "owner": {"column": 14, "file": "include/seastar/core/fair_queue.hh", "line": 120, "offset": 5006}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f4067cfa914fd76e2267a8928d4a6afc33fc404ddc5c00211ca460a18121c7cc", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++23-dev": {"dependency_fingerprint": "310eac3461bb852cac1e219380fff22179a98c070aeeb7a48909c73a3b44674e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++23-release": {"dependency_fingerprint": "119e687590227031befe727e10921f9a2f13e5f405be015a905905ef10f0a6bf", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-debug": {"dependency_fingerprint": "a85d5ee66677c5c8526b52f5082fd129f878d6c502fbaf62ad01e6fa584d49ea", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-dev": {"dependency_fingerprint": "ac671afa1799c9840200b2cd828ea710dc2bffc094a1fda40df0a4b938a0c382", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-release": {"dependency_fingerprint": "aa691c0b278af4a9a1db307e3ea40554d79287c4731b06a74791824584baf3fc", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt fq_capacity_initialized(self) -> bool
 //@ requires true
-//@ ensures fq_capacity_initialized(self)
+//@ ensures self._capacity == c
 //@ throws false
 //@ modifies self
 void contract_6a4291374f059c72784f(type_9478e01fa18bef70& self, type_823d8a5e633d1df6 c) noexcept;
@@ -172,6 +177,7 @@ void contract_6a4291374f059c72784f(type_9478e01fa18bef70& self, type_823d8a5e633
 //@ ensures fq_ticket_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_ac3a23e3d4ffd20c contract_7bd20cc828aeff9641a0(type_ade671a39c22fe02& self);
 
 //@ target seastar::fair_queue::priority_class_group_data::priority_class_group_data(const seastar::fair_queue::priority_class_group_data &)
@@ -186,10 +192,9 @@ void contract_7c5f448b242cf7e4f0d8(type_b1726e097e7d2a1e& self, type_98bcfa191ec
 //@ target seastar::fair_queue::queued_capacity() const noexcept
 //@ bind {"canonical_signature": "unsigned long () const noexcept", "id": "clang:88eae0c167ad89bca90575f340bf0efdc08b7d3d13e52bff67de12a32d8d4b14", "owner": {"column": 16, "file": "include/seastar/core/fair_queue.hh", "line": 307, "offset": 11929}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "f4067cfa914fd76e2267a8928d4a6afc33fc404ddc5c00211ca460a18121c7cc", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++23-dev": {"dependency_fingerprint": "310eac3461bb852cac1e219380fff22179a98c070aeeb7a48909c73a3b44674e", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++23-release": {"dependency_fingerprint": "119e687590227031befe727e10921f9a2f13e5f405be015a905905ef10f0a6bf", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-debug": {"dependency_fingerprint": "a85d5ee66677c5c8526b52f5082fd129f878d6c502fbaf62ad01e6fa584d49ea", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-dev": {"dependency_fingerprint": "ac671afa1799c9840200b2cd828ea710dc2bffc094a1fda40df0a4b938a0c382", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}, "c++26-release": {"dependency_fingerprint": "aa691c0b278af4a9a1db307e3ea40554d79287c4731b06a74791824584baf3fc", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "8f35541085fbab32da729f41b0ff16ec062ced1de0c31c5ccdb4125f1aad64b7"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_owner_shard(self) -> bool
-//@ antt fq_queued_capacity_matches(self, result) -> bool
-//@ requires on_owner_shard(self)
-//@ ensures fq_queued_capacity_matches(self, result)
+//@ pure
+//@ requires true
+//@ ensures result == self._queued_capacity
 //@ throws false
 //@ modifies nothing
 type_823d8a5e633d1df6 contract_88eae0c167ad89bca905(const type_1da6bcddc1cd87f6& self) noexcept;
@@ -203,6 +208,7 @@ type_823d8a5e633d1df6 contract_88eae0c167ad89bca905(const type_1da6bcddc1cd87f6&
 //@ ensures fq_capacity_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_8aaab20db452b19edc7e(type_45c1e2470bf57edd& self, type_1ccd4ff48d738a8a len);
 
 //@ target seastar::fair_queue::unplug_priority_class(seastar::fair_queue::priority_class_data &) noexcept
@@ -217,6 +223,7 @@ void contract_8aaab20db452b19edc7e(type_45c1e2470bf57edd& self, type_1ccd4ff48d7
 //@ throws false
 //@ modifies self
 //@ modifies pc
+//@ ensures &self == &old(self)
 void contract_a16f7240b0441fdc2774(type_1da6bcddc1cd87f6& self, type_0c7bcbd837b5201a pc) noexcept;
 
 //@ target seastar::fair_queue::~fair_queue()
@@ -227,6 +234,7 @@ void contract_a16f7240b0441fdc2774(type_1da6bcddc1cd87f6& self, type_0c7bcbd837b
 //@ ensures fq_entries_reclaimed(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_a28db4056231f68c895c(type_1da6bcddc1cd87f6& self);
 
 //@ target seastar::fair_queue::priority_queue::assert_enough_capacity() const noexcept
@@ -238,6 +246,7 @@ void contract_a28db4056231f68c895c(type_1da6bcddc1cd87f6& self);
 //@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_af0a05f51709820b7bbb(const type_45c1e2470bf57edd& self) noexcept;
 
 //@ target seastar::fair_queue::unplug_priority_group(seastar::fair_queue::priority_class_group_data &) noexcept
@@ -252,6 +261,7 @@ void contract_af0a05f51709820b7bbb(const type_45c1e2470bf57edd& self) noexcept;
 //@ throws false
 //@ modifies self
 //@ modifies pg
+//@ ensures &self == &old(self)
 void contract_b144f230d380086fa5a3(type_1da6bcddc1cd87f6& self, type_dd2440ebb39b8efa pg) noexcept;
 
 //@ target seastar::fair_queue::fair_queue(seastar::fair_queue &&)
@@ -271,6 +281,7 @@ void contract_c06664f53a6b20200041(type_1da6bcddc1cd87f6& self, type_0cfe32974fb
 //@ requires true
 //@ ensures ticket_weight(self) == 0
 //@ ensures ticket_size(self) == 0
+//@ ensures self._weight == 0 && self._size == 0
 //@ throws false
 //@ modifies self
 void contract_d489041810c333db82d5(type_f755ab4dd52b13b1& self) noexcept;
@@ -286,6 +297,7 @@ void contract_d489041810c333db82d5(type_f755ab4dd52b13b1& self) noexcept;
 //@ ensures fq_capacity_invariant(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._children == &old(self._children)
 void contract_de1bf74fe8c92e5e86dc(type_b1726e097e7d2a1e& self);
 
 //@ target seastar::fair_queue::priority_class_group_data::priority_class_group_data(unsigned int, seastar::fair_queue::priority_class_group_data *) noexcept
@@ -297,6 +309,7 @@ void contract_de1bf74fe8c92e5e86dc(type_b1726e097e7d2a1e& self);
 //@ throws false
 //@ modifies self
 //@ modifies p
+//@ ensures self._nr_children == 0
 void contract_e110802a90bee0335559(type_b1726e097e7d2a1e& self, type_b30614e938007035 shares, type_f6dc2619302a05c8 p) noexcept;
 
 //@ target seastar::fair_queue::priority_entry::update_shares(unsigned int) noexcept
@@ -308,6 +321,7 @@ void contract_e110802a90bee0335559(type_b1726e097e7d2a1e& self, type_b30614e9380
 //@ ensures fq_capacity_invariant(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._shares == &old(self._shares)
 void contract_e79e009fe0211fe93071(type_ade671a39c22fe02& self, type_b30614e938007035 shares) noexcept;
 
 //@ target seastar::fair_queue::priority_class_group_data::priority_class_group_data(seastar::fair_queue::priority_class_group_data &&)
@@ -328,5 +342,6 @@ void contract_f0ebd1c1552eb6165f7c(type_b1726e097e7d2a1e& self, type_0b9ce6bd947
 //@ ensures fq_ticket_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._config.label)
 type_4f168b953a30da5c contract_f2b785284a60e9bcbd93(const type_1da6bcddc1cd87f6& self) noexcept;
 }

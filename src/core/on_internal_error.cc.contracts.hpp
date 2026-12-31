@@ -21,6 +21,7 @@ struct type_944a8c1d9b091ec2;
 //@ ensures internal_error_handling_consistent(logger)
 //@ throws false
 //@ modifies logger
+//@ ensures &logger == &old(logger)
 void contract_304e71802a6b113f6647(type_148286d944283e77 logger, type_944a8c1d9b091ec2 msg) noexcept;
 
 //@ target seastar::internal::increase_internal_errors_counter() noexcept
@@ -32,6 +33,7 @@ void contract_304e71802a6b113f6647(type_148286d944283e77 logger, type_944a8c1d9b
 //@ ensures internal_error_handling_consistent()
 //@ throws false
 //@ modifies nothing
+//@ ensures internal_error_handling_consistent() && 1 > 0
 void contract_4af1facbb60057aa30af() noexcept;
 
 //@ target seastar::set_abort_on_internal_error(bool) noexcept
@@ -43,6 +45,7 @@ void contract_4af1facbb60057aa30af() noexcept;
 //@ ensures internal_error_handling_consistent(do_abort, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_7e1b1cdf02fcb24262a0(bool do_abort) noexcept;
 
 //@ target seastar::on_internal_error(seastar::logger &, std::__exception_ptr::exception_ptr)
@@ -56,6 +59,7 @@ bool contract_7e1b1cdf02fcb24262a0(bool do_abort) noexcept;
 //@ ensures internal_error_handling_consistent(logger)
 //@ throws true
 //@ modifies logger
+//@ ensures &logger == &old(logger)
 void contract_80750a56c63f31639120(type_148286d944283e77 logger, type_57beb24ed10e6c79 ex);
 
 //@ target log_error_and_backtrace(seastar::logger &, const type-parameter-0-0 &) noexcept
@@ -67,6 +71,7 @@ void contract_80750a56c63f31639120(type_148286d944283e77 logger, type_57beb24ed1
 //@ ensures internal_error_handling_consistent(logger)
 //@ throws false
 //@ modifies logger
+//@ ensures &logger == &old(logger)
 void contract_87477439ad1c89bd108f(type_148286d944283e77 logger, type_5530b3fe3eb12889 msg) noexcept;
 
 //@ target seastar::on_fatal_internal_error(seastar::logger &, std::basic_string_view<char>) noexcept
@@ -80,6 +85,7 @@ void contract_87477439ad1c89bd108f(type_148286d944283e77 logger, type_5530b3fe3e
 //@ ensures internal_error_handling_consistent(logger)
 //@ throws false
 //@ modifies logger
+//@ ensures &logger == &old(logger)
 void contract_b3d25f32236e891407f1(type_148286d944283e77 logger, type_944a8c1d9b091ec2 msg) noexcept;
 
 //@ target seastar::on_internal_error(seastar::logger &, std::basic_string_view<char>)
@@ -93,5 +99,6 @@ void contract_b3d25f32236e891407f1(type_148286d944283e77 logger, type_944a8c1d9b
 //@ ensures internal_error_handling_consistent(logger)
 //@ throws true
 //@ modifies logger
+//@ ensures &logger == &old(logger)
 void contract_b73d2cfa5d7a967c7ca6(type_148286d944283e77 logger, type_944a8c1d9b091ec2 msg);
 }

@@ -79,6 +79,7 @@ struct record_008571327470ce507687;
 //@ ensures syscall_result_checked(arg0_result, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_82f5fd817dde303b contract_0b109f49945b5660bc63(int arg0_result, type_3de1e7bb9e490b5b extra);
 
 //@ target seastar::wrap_syscall(type-parameter-0-0)
@@ -90,6 +91,7 @@ type_82f5fd817dde303b contract_0b109f49945b5660bc63(int arg0_result, type_3de1e7
 //@ ensures syscall_result_checked(arg0_result, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_7aadae042b00122f contract_0f4c46215931c73d506b(type_e632b7095b0bf32c arg0_result);
 
 //@ target seastar::syscall_result::make_fs_exception_ptr(const seastar::basic_sstring<char, unsigned int, 15> &, const std::filesystem::path &, const std::filesystem::path &) const
@@ -103,6 +105,7 @@ type_7aadae042b00122f contract_0f4c46215931c73d506b(type_e632b7095b0bf32c arg0_r
 //@ ensures syscall_result_errno_valid(self) && syscall_result_checked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_57beb24ed10e6c79 contract_3f33bcd30a33f40eaaec(const type_3a8e77647fb21a50& self, type_ab24cb8636b93760 reason, type_2ea73dd0f1c798ca path1, type_2ea73dd0f1c798ca path2);
 
 //@ target seastar::syscall_result::syscall_result<T>(type-parameter-0-0, int)
@@ -112,6 +115,7 @@ type_57beb24ed10e6c79 contract_3f33bcd30a33f40eaaec(const type_3a8e77647fb21a50&
 //@ antt syscall_result_errno_valid(self) -> bool
 //@ requires os_posix_syscall_219()
 //@ ensures syscall_result_errno_valid(self)
+//@ ensures self.error == error
 //@ throws true
 //@ modifies self
 void contract_40189dffc761c4880a7d(type_3a8e77647fb21a50& self, type_e632b7095b0bf32c arg0_result, int error);
@@ -127,6 +131,7 @@ void contract_40189dffc761c4880a7d(type_3a8e77647fb21a50& self, type_e632b7095b0
 //@ ensures syscall_result_errno_valid(self) && syscall_result_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_6eda9389977d51d04901(const type_3a8e77647fb21a50& self) noexcept;
 
 //@ target seastar::syscall_result_extra::syscall_result_extra<Extra>(int, int, type-parameter-0-0)
@@ -138,6 +143,7 @@ bool contract_6eda9389977d51d04901(const type_3a8e77647fb21a50& self) noexcept;
 //@ ensures syscall_result_errno_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_97b3de42b386f351fe2a(type_2457d25646caec39& self, int arg0_result, int error, type_2e4aaf05df1cbfb3 e);
 
 //@ target seastar::syscall_result::ec() const
@@ -151,6 +157,7 @@ void contract_97b3de42b386f351fe2a(type_2457d25646caec39& self, int arg0_result,
 //@ ensures syscall_result_errno_valid(self) && syscall_result_checked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_46213064b71d2686 contract_c7095f3957507570f30f(const type_3a8e77647fb21a50& self);
 
 //@ target seastar::syscall_result::throw_if_error() const
@@ -163,6 +170,7 @@ type_46213064b71d2686 contract_c7095f3957507570f30f(const type_3a8e77647fb21a50&
 //@ ensures syscall_result_errno_valid(self)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_d5b153f9727c9f0ba2a6(const type_3a8e77647fb21a50& self);
 
 //@ target seastar::syscall_result::make_system_error_ptr() const noexcept
@@ -176,6 +184,7 @@ void contract_d5b153f9727c9f0ba2a6(const type_3a8e77647fb21a50& self);
 //@ ensures syscall_result_errno_valid(self) && syscall_result_checked(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_57beb24ed10e6c79 contract_dee06058b407ed17eb29(const type_3a8e77647fb21a50& self) noexcept;
 
 //@ target seastar::syscall_result::make_fs_exception_ptr(const seastar::basic_sstring<char, unsigned int, 15> &, const std::filesystem::path &) const
@@ -189,5 +198,6 @@ type_57beb24ed10e6c79 contract_dee06058b407ed17eb29(const type_3a8e77647fb21a50&
 //@ ensures syscall_result_errno_valid(self) && syscall_result_checked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_57beb24ed10e6c79 contract_ead6cebf38f1448056d9(const type_3a8e77647fb21a50& self, type_ab24cb8636b93760 reason, type_2ea73dd0f1c798ca path);
 }

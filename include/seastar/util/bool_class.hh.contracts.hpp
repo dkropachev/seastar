@@ -78,6 +78,7 @@ bool contract_2e03357cbe5f3b46ceb9(type_da4da6e7a22c2376 x, type_da4da6e7a22c237
 //@ ensures format_spec_parsed(ctx, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures result == (ctx.begin())
 type_929260ad9b9ea9fe contract_3a84b5a9d38f35f888f3(type_091a848b8a7fbb1c& self, type_41b8b69c2e343099 ctx);
 
 //@ target seastar::operator<<(std::basic_ostream<char> &, seastar::bool_class<Tag>)
@@ -88,6 +89,7 @@ type_929260ad9b9ea9fe contract_3a84b5a9d38f35f888f3(type_091a848b8a7fbb1c& self,
 //@ ensures streamed_bool_text(os, v, result)
 //@ throws true
 //@ modifies os
+//@ ensures &result != nullptr
 type_62ef9f4c47e26107 contract_441190641e444c5a9561(type_62ef9f4c47e26107 os, type_da4da6e7a22c2376 v);
 
 //@ target seastar::operator!(seastar::bool_class<Tag>) noexcept
@@ -120,6 +122,7 @@ type_da4da6e7a22c2376 contract_6cd4e9fb4f88bcccac69(type_da4da6e7a22c2376 x, typ
 //@ ensures formatted_bool_value(v, ctx, result)
 //@ throws true
 //@ modifies ctx
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_875bbc26326d7941bd45(const type_091a848b8a7fbb1c& self, type_a46b7ac6a962d797 v, type_ce1f65fed5e4ddd1 ctx);
 
 //@ target seastar::bool_class::operator<=>(const seastar::bool_class<Tag> &) const noexcept
@@ -131,6 +134,7 @@ type_929260ad9b9ea9fe contract_875bbc26326d7941bd45(const type_091a848b8a7fbb1c&
 //@ ensures three_way_ordered(self, other, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_bd322bceddef7f6193eb(const type_a46b7ac6a962d797& self, type_bda0a2efd073a221 other) noexcept;
 
 //@ target seastar::bool_class::bool_class<Tag>(bool) noexcept
@@ -139,6 +143,7 @@ type_929260ad9b9ea9fe contract_bd322bceddef7f6193eb(const type_a46b7ac6a962d797&
 //@ antt bool_value(self) -> bool
 //@ requires true
 //@ ensures bool_value(self) == v
+//@ ensures self._value == v
 //@ throws false
 //@ modifies self
 void contract_c372af06336f88f8e800(type_a46b7ac6a962d797& self, bool v) noexcept;
@@ -149,6 +154,7 @@ void contract_c372af06336f88f8e800(type_a46b7ac6a962d797& self, bool v) noexcept
 //@ antt bool_value(self) -> bool
 //@ requires true
 //@ ensures bool_value(self) == false
+//@ ensures self._value == false
 //@ throws false
 //@ modifies self
 void contract_c3b900f6e0c8af9d57ae(type_a46b7ac6a962d797& self) noexcept;
@@ -157,9 +163,8 @@ void contract_c3b900f6e0c8af9d57ae(type_a46b7ac6a962d797& self) noexcept;
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:d0e756d7323b76eef8c2b114db8830cbf35cebb24fe38661eb8755160c4a3251", "owner": {"column": 24, "file": "include/seastar/util/bool_class.hh", "line": 71, "offset": 2158}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "e16bf74b8f19da343afc253bce01e78fe28e25a9221c177c51398efe8e95e676", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "4c8dfcb2185be7086a59a701be6e5e9fc9f08798ce31d25d0c81012014b6abef"}, "c++23-dev": {"dependency_fingerprint": "de90daf916336c0b02420ad50937ad2a262ac3335290a8c314e35a01248992a9", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "4c8dfcb2185be7086a59a701be6e5e9fc9f08798ce31d25d0c81012014b6abef"}, "c++23-release": {"dependency_fingerprint": "ef572f5b1b4dee8c6376ed4360e7c9be8ca927380d37c619c25d152bff37912c", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "4c8dfcb2185be7086a59a701be6e5e9fc9f08798ce31d25d0c81012014b6abef"}, "c++26-debug": {"dependency_fingerprint": "5c44ff428533c66af8cb2eca5b280a14ceb18f6475a835ca6f2b4023d06c0f3e", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "4c8dfcb2185be7086a59a701be6e5e9fc9f08798ce31d25d0c81012014b6abef"}, "c++26-dev": {"dependency_fingerprint": "5c4e66bc395ec7d9dc98973c11936f6abbc9b0b4d41f2a25fa840f054b4ee5aa", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "4c8dfcb2185be7086a59a701be6e5e9fc9f08798ce31d25d0c81012014b6abef"}, "c++26-release": {"dependency_fingerprint": "0b00af366837d56da5acf6bdc5689060acd495853d301b99e4b4f8d1ef7d67ef", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "4c8dfcb2185be7086a59a701be6e5e9fc9f08798ce31d25d0c81012014b6abef"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "bool_class<Tag>", "kind": "ClassTemplate", "name": "bool_class", "usr": "c:@N@seastar@ST>1#T@bool_class"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt bool_value(self) -> bool
 //@ requires true
-//@ ensures result == bool_value(self)
+//@ ensures result == self._value
 //@ throws false
 //@ modifies nothing
 bool contract_d0e756d7323b76eef8c2(const type_a46b7ac6a962d797& self) noexcept;

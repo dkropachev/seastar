@@ -17,5 +17,6 @@ struct type_8cb26e357c5e725d;
 //@ ensures enum_domain_valid(self) && enum_hash_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_8744d54be68a82f1 contract_b073be74204fdb279d92(const type_8cb26e357c5e725d& self, type_1f48c1a6649c43dd e);
 }

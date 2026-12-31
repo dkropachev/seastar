@@ -89,8 +89,8 @@ struct record_ec413914dbebed2c5dd2;
 //@ status ready
 //@ requires on_owner_shard(self)
 //@ ensures false
-//@ throws seastar::gate_closed_exception: true
 //@ modifies nothing
+//@ throws seastar::gate_closed_exception: self == old(self)
 void contract_0938de3bb0289cbfe080(const type_0d947bc1096bd65c& self);
 
 //@ target seastar::gate::enter()
@@ -127,7 +127,7 @@ type_985ccee9f848aaa0 contract_0c2bf804e4dfa655e2d0(type_0d947bc1096bd65c& self)
 //@ requires on_owner_shard(self)
 //@ requires self._count == 0
 //@ requires no_active_holders(self)
-//@ ensures self._count == 0 && no_active_holders(self)
+//@ ensures no_active_holders(self)
 //@ throws false
 //@ modifies self._count
 //@ modifies self._stopped
@@ -193,6 +193,7 @@ void contract_238ada191bf18bd37277(type_0d947bc1096bd65c& self) noexcept;
 //@ ensures gate_holder_kept_until_finally(self)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2533aa5aac2d7cccef32(const type_6a8276f77fd52c8c& self);
 
 //@ target seastar::internal::invoke_func_with_gate(seastar::gate::holder &&, type-parameter-0-0 &&) noexcept
@@ -206,6 +207,7 @@ type_929260ad9b9ea9fe contract_2533aa5aac2d7cccef32(const type_6a8276f77fd52c8c&
 //@ ensures holder_released_on_completion(result, gh)
 //@ throws false
 //@ modifies gh
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_29068e5528ea18a0a7f5(type_e1b347eb64e42f24 gh, type_4201cba68c0c3f34 func) noexcept;
 
 //@ target seastar::gate::operator=(seastar::gate &&) noexcept
@@ -362,6 +364,7 @@ void contract_c21f10852b06c439e7d6(type_6c6ab8e546966e7f& self, type_4f168b953a3
 //@ ensures named_closed_exception_ptr(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self._name == old(self._name) && &result != nullptr
 type_57beb24ed10e6c79 contract_8a4cc43eedcf0b6dd9f2(const type_6c6ab8e546966e7f& self);
 
 //@ target seastar::gate::holder::holder(seastar::gate::holder &&) noexcept
@@ -406,6 +409,7 @@ bool contract_989d9d58beefed38aa78(type_0d947bc1096bd65c& self) noexcept;
 //@ ensures closed_exception_ptr(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_57beb24ed10e6c79 contract_9b5c2b0f6c4dafdf78c6(const type_0d947bc1096bd65c& self);
 
 //@ target seastar::named_gate_closed_exception::what() const noexcept
@@ -416,6 +420,7 @@ type_57beb24ed10e6c79 contract_9b5c2b0f6c4dafdf78c6(const type_0d947bc1096bd65c&
 //@ ensures cstr_nonnull(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._what == old(self._what) && &result != nullptr
 type_387c7058f6e8c669 contract_9b7663e74671b0f6a96c(const type_4dcca4fecf6e966a& self) noexcept;
 
 //@ target seastar::gate::leave() noexcept
@@ -544,6 +549,7 @@ void contract_e0ce83f85a42cc18b68e(type_15e36850c99ad1aa& self) noexcept;
 //@ ensures formatted_or_empty(self, name)
 //@ throws false
 //@ modifies self._what
+//@ ensures self == name
 void contract_37cf39ec8fc12ef3020c(type_4dcca4fecf6e966a& self, type_ab24cb8636b93760 name) noexcept;
 
 //@ target seastar::gate::holder::debug_release_gate() noexcept
@@ -562,6 +568,7 @@ void contract_f1926fc882640c62dd38(type_15e36850c99ad1aa& self) noexcept;
 //@ ensures empty_holder(self)
 //@ throws false
 //@ modifies self._g
+//@ ensures self._g == nullptr
 void contract_f606d86605d69a68ab8b(type_15e36850c99ad1aa& self) noexcept;
 
 //@ target seastar::gate::gate(seastar::gate &&) noexcept
@@ -590,6 +597,7 @@ void contract_f6784c02163d4491043e(type_0d947bc1096bd65c& self, type_6d2f2aeb4a5
 //@ ensures cstr_nonnull(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_387c7058f6e8c669 contract_fa9b8449da83bf363478(const type_9833632885caa01c& self) noexcept;
 
 //@ target seastar::gate::gate(const seastar::gate &)

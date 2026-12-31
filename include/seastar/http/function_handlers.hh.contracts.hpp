@@ -79,6 +79,7 @@ struct record_9498f6a08af9809e1ba7;
 //@ ensures wrapped_user_handler_invoked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_bd1ce9afb70e79c6 contract_03f204b8d9d0abb39f30(const type_a8d8e9928b746947& self, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::function_handler::function_handler(const std::function<seastar::future<seastar::json::json_return_type> (std::unique_ptr<seastar::http::request>)> &)
@@ -90,6 +91,7 @@ type_bd1ce9afb70e79c6 contract_03f204b8d9d0abb39f30(const type_a8d8e9928b746947&
 //@ ensures function_handler_bound(self, _handle)
 //@ throws true
 //@ modifies self
+//@ ensures self == _handle
 void contract_1566430efd335351dcb6(type_27526461023687f7& self, type_e862388a5a7e5239 _handle);
 
 //@ target seastar::httpd::function_handler::handle::(lambda at include/seastar/http/function_handlers.hh:112:17)::operator()(std::unique_ptr<seastar::http::reply>) const
@@ -101,6 +103,7 @@ void contract_1566430efd335351dcb6(type_27526461023687f7& self, type_e862388a5a7
 //@ ensures reply_content_type_applied(self, rep, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._type != nullptr
 type_bd1ce9afb70e79c6 contract_1598b1fed1ce51739f6d(const type_b905e7fb48de3a82& self, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::function_handler::handle(const seastar::basic_sstring<char, unsigned int, 15> &, std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)
@@ -114,6 +117,7 @@ type_bd1ce9afb70e79c6 contract_1598b1fed1ce51739f6d(const type_b905e7fb48de3a82&
 //@ ensures function_handler_reply_with_type(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._type != nullptr
 type_30aded75bbbb1a38 contract_16b98818bf87bdda8309(type_27526461023687f7& self, type_ab24cb8636b93760 path, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::function_handler::function_handler(const std::function<seastar::basic_sstring<char, unsigned int, 15> (const seastar::http::request &)> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -125,6 +129,7 @@ type_30aded75bbbb1a38 contract_16b98818bf87bdda8309(type_27526461023687f7& self,
 //@ ensures function_handler_bound(self, _handle)
 //@ throws true
 //@ modifies self
+//@ ensures self._type == type
 void contract_1a18b1c321c42c02c8fc(type_27526461023687f7& self, type_790cd7f847854c4e _handle, type_ab24cb8636b93760 type);
 
 //@ target seastar::httpd::function_handler::function_handler(const std::function<seastar::future<std::unique_ptr<seastar::http::reply>> (std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>)> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -136,6 +141,7 @@ void contract_1a18b1c321c42c02c8fc(type_27526461023687f7& self, type_790cd7f8478
 //@ ensures function_handler_bound(self, f_handle)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_42e4af488ba3f277d3a8(type_27526461023687f7& self, type_7d55fdffde385424 f_handle, type_ab24cb8636b93760 type);
 
 //@ target seastar::httpd::function_handler::write_json_reply(std::unique_ptr<seastar::http::reply> &&, type-parameter-0-0 &&)
@@ -148,6 +154,7 @@ void contract_42e4af488ba3f277d3a8(type_27526461023687f7& self, type_7d55fdffde3
 //@ throws true
 //@ modifies reply
 //@ modifies arg1_result
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_4cf48a1bfccd31a6674b(type_0284a385190ce80e reply, type_ed4b3d52bad49d62 arg1_result);
 
 //@ target seastar::httpd::function_handler::function_handler::(lambda at include/seastar/http/function_handlers.hh:100:21)::operator()(std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>) const
@@ -161,6 +168,7 @@ type_30aded75bbbb1a38 contract_4cf48a1bfccd31a6674b(type_0284a385190ce80e reply,
 //@ ensures wrapped_user_handler_invoked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_ce1357e374b8167c contract_584f3e87d4b0f7b2171b(const type_872839bd0a3088dd& self, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::function_handler::function_handler(const seastar::httpd::function_handler &)
@@ -172,6 +180,7 @@ type_ce1357e374b8167c contract_584f3e87d4b0f7b2171b(const type_872839bd0a3088dd&
 //@ ensures function_handler_copied(self, arg0)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_8b555f55a21a30eea99f(type_27526461023687f7& self, type_4a018b3498186532 arg0);
 
 //@ target seastar::httpd::function_handler::function_handler::(lambda at include/seastar/http/function_handlers.hh:93:21)::operator()(std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>) const
@@ -185,6 +194,7 @@ void contract_8b555f55a21a30eea99f(type_27526461023687f7& self, type_4a018b34981
 //@ ensures wrapped_user_handler_invoked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_8cc7da657c89ab5b5ccd(const type_af2ee42bd812ef72& self, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::function_handler::function_handler(const std::function<seastar::json::json_return_type (const seastar::http::request &)> &)
@@ -196,6 +206,7 @@ type_30aded75bbbb1a38 contract_8cc7da657c89ab5b5ccd(const type_af2ee42bd812ef72&
 //@ ensures function_handler_bound(self, _handle)
 //@ throws true
 //@ modifies self
+//@ ensures self == _handle
 void contract_ae0521817a8916236f2a(type_27526461023687f7& self, type_d9518d88ebf2372a _handle);
 
 //@ target seastar::httpd::function_handler::function_handler(const std::function<seastar::basic_sstring<char, unsigned int, 15> (const seastar::http::request &, seastar::http::reply &)> &, const seastar::basic_sstring<char, unsigned int, 15> &)
@@ -207,6 +218,7 @@ void contract_ae0521817a8916236f2a(type_27526461023687f7& self, type_d9518d88ebf
 //@ ensures function_handler_bound(self, f_handle)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_c3dcc3e9b4cc87e81032(type_27526461023687f7& self, type_3e852c293ba19d5d f_handle, type_ab24cb8636b93760 type);
 
 //@ target seastar::httpd::function_handler::function_handler::(lambda at include/seastar/http/function_handlers.hh:85:21)::operator()(std::unique_ptr<seastar::http::request>, std::unique_ptr<seastar::http::reply>) const
@@ -220,6 +232,7 @@ void contract_c3dcc3e9b4cc87e81032(type_27526461023687f7& self, type_3e852c293ba
 //@ ensures wrapped_user_handler_invoked(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_bd1ce9afb70e79c6 contract_f36b501eab5e00c11e80(const type_166d9188c17a3331& self, type_c67d62215151c4ac req, type_6db90a3dbed9829e rep);
 
 //@ target seastar::httpd::function_handler::function_handler::(lambda at include/seastar/http/function_handlers.hh:100:21)::operator()::(lambda at include/seastar/http/function_handlers.hh:101:61)::operator()(seastar::json::json_return_type &&)
@@ -231,5 +244,6 @@ type_bd1ce9afb70e79c6 contract_f36b501eab5e00c11e80(const type_166d9188c17a3331&
 //@ throws true
 //@ modifies self
 //@ modifies res
+//@ ensures &result != nullptr
 type_30aded75bbbb1a38 contract_f9ad214eb4213ed9f0fb(type_6434521facc5f30c& self, type_f51fbbbdc7768779 res);
 }

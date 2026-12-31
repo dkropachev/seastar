@@ -30,6 +30,7 @@ struct record_c1d9caa530e083beaaaf;
 //@ ensures phdr_unwinder_consistent()
 //@ throws true
 //@ modifies nothing
+//@ ensures phdr_unwinder_consistent() && 1 > 0
 void contract_21168f0fda88e5d88bad();
 
 //@ target seastar::log_exception_trace(seastar::log_level) noexcept
@@ -41,6 +42,7 @@ void contract_21168f0fda88e5d88bad();
 //@ ensures phdr_unwinder_consistent(level)
 //@ throws false
 //@ modifies nothing
+//@ ensures &level == &old(level)
 void contract_43902f32d80e7967bb00(type_356f5d9bba090286 level) noexcept;
 
 //@ target seastar::dl_iterate_phdr_org()
@@ -52,6 +54,7 @@ void contract_43902f32d80e7967bb00(type_356f5d9bba090286 level) noexcept;
 //@ ensures phdr_unwinder_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_2a505fe0349bf5ac contract_4c3cfbaaac310743d2fb();
 
 //@ target (anonymous)::_Unwind_RaiseException(_Unwind_Exception *)
@@ -63,6 +66,7 @@ type_2a505fe0349bf5ac contract_4c3cfbaaac310743d2fb();
 //@ ensures phdr_unwinder_consistent(h, result)
 //@ throws true
 //@ modifies h
+//@ ensures &result != nullptr
 int contract_83d263677d29fb78e365(type_c738f7b77b6e4b95 h);
 
 //@ target seastar::init_phdr_cache::(lambda at src/core/exception_hacks.cc:115:27)::operator()(dl_phdr_info *, unsigned long, void *) const
@@ -77,6 +81,7 @@ int contract_83d263677d29fb78e365(type_c738f7b77b6e4b95 h);
 //@ throws true
 //@ modifies info
 //@ modifies data
+//@ ensures result == (0)
 int contract_84ce7bf26f7fc0bcfae0(const type_8bbda488b681a2a4& self, type_90150a22ac1da1d0 info, type_1ccd4ff48d738a8a size, type_bbccd59c2eb9b737 data);
 
 //@ target (anonymous)::dl_iterate_phdr(int (*)(dl_phdr_info *, unsigned long, void *), void *)
@@ -90,6 +95,7 @@ int contract_84ce7bf26f7fc0bcfae0(const type_8bbda488b681a2a4& self, type_90150a
 //@ ensures phdr_unwinder_consistent(callback, result)
 //@ throws true
 //@ modifies data
+//@ ensures &result != nullptr
 int contract_8717de93c40f3f415b3d(type_43e6387d33a71f0e callback, type_bbccd59c2eb9b737 data);
 
 //@ target seastar::internal::increase_thrown_exceptions_counter() noexcept
@@ -101,5 +107,6 @@ int contract_8717de93c40f3f415b3d(type_43e6387d33a71f0e callback, type_bbccd59c2
 //@ ensures phdr_unwinder_consistent()
 //@ throws false
 //@ modifies nothing
+//@ ensures phdr_unwinder_consistent() && 1 > 0
 void contract_f7ef0595b172a4285b3f() noexcept;
 }

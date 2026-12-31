@@ -69,6 +69,7 @@ struct record_5bf9bed233fe3e9a7e01;
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_0e08d8b088983b04e15a(const type_fdd8dd865ad6868e& self, type_8cb86b3e750ae26a arg0);
 
 //@ target seastar::prefetchw_n(type-parameter-0-2 **)
@@ -79,6 +80,7 @@ type_929260ad9b9ea9fe contract_0e08d8b088983b04e15a(const type_fdd8dd865ad6868e&
 //@ ensures prefetch_hint_consistent(pptr)
 //@ throws true
 //@ modifies pptr
+//@ ensures &pptr == &old(pptr)
 void contract_10edafdb46a9881ef03a(type_af8ff520f5c0a78c pptr);
 
 //@ target seastar::prefetchw_n::(lambda at include/seastar/core/prefetch.hh:115:30)::operator()(type-parameter-1-0) const
@@ -90,6 +92,7 @@ void contract_10edafdb46a9881ef03a(type_af8ff520f5c0a78c pptr);
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_2714c999aac9e505f2ce(const type_bdf57c0353e30f80& self, type_929260ad9b9ea9fe v);
 
 //@ target seastar::prefetchw(void *)
@@ -100,6 +103,7 @@ type_929260ad9b9ea9fe contract_2714c999aac9e505f2ce(const type_bdf57c0353e30f80&
 //@ ensures prefetch_hint_consistent(ptr)
 //@ throws true
 //@ modifies ptr
+//@ ensures &ptr == &old(ptr)
 void contract_3e3922df1f2266595686(type_bbccd59c2eb9b737 ptr);
 
 //@ target seastar::prefetch_n(type-parameter-0-1, type-parameter-0-1)
@@ -110,6 +114,7 @@ void contract_3e3922df1f2266595686(type_bbccd59c2eb9b737 ptr);
 //@ ensures prefetch_hint_consistent(begin)
 //@ throws true
 //@ modifies nothing
+//@ ensures &begin == &old(begin)
 void contract_429c502e65ef247a6b40(type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end);
 
 //@ target seastar::prefetchw(type-parameter-0-0 *)
@@ -120,6 +125,7 @@ void contract_429c502e65ef247a6b40(type_b0b0485265ee5e78 begin, type_b0b0485265e
 //@ ensures prefetch_hint_consistent(ptr)
 //@ throws true
 //@ modifies ptr
+//@ ensures &ptr == &old(ptr)
 void contract_59139762fb62d3fa5efe(type_20a548915dd456af ptr);
 
 //@ target seastar::prefetch_n(type-parameter-0-2 **)
@@ -130,6 +136,7 @@ void contract_59139762fb62d3fa5efe(type_20a548915dd456af ptr);
 //@ ensures prefetch_hint_consistent(pptr)
 //@ throws true
 //@ modifies pptr
+//@ ensures &pptr == &old(pptr)
 void contract_749804a6c196d9710eb6(type_af8ff520f5c0a78c pptr);
 
 //@ target seastar::prefetcher::prefetcher<N, RW, LOC>(unsigned long)
@@ -140,6 +147,7 @@ void contract_749804a6c196d9710eb6(type_af8ff520f5c0a78c pptr);
 //@ ensures prefetch_range_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == ptr
 void contract_8529415d0e624e209561(type_b4232597fe027208& self, type_acd88a2345108354 ptr);
 
 //@ target seastar::prefetch(type-parameter-0-0 *)
@@ -150,6 +158,7 @@ void contract_8529415d0e624e209561(type_b4232597fe027208& self, type_acd88a23451
 //@ ensures prefetch_hint_consistent(ptr)
 //@ throws true
 //@ modifies ptr
+//@ ensures &ptr == &old(ptr)
 void contract_85f51100709126940599(type_20a548915dd456af ptr);
 
 //@ target seastar::prefetchw_n::(lambda at include/seastar/core/prefetch.hh:103:17)::operator()(std::integer_sequence<unsigned long, value-parameter-1-0...>) const
@@ -161,6 +170,7 @@ void contract_85f51100709126940599(type_20a548915dd456af ptr);
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_9a18936cc4d530ed56c0(const type_f1ca89870d474dd5& self, type_8cb86b3e750ae26a arg0);
 
 //@ target seastar::prefetcher::prefetcher<0, RW, LOC>(unsigned long)
@@ -171,6 +181,7 @@ type_929260ad9b9ea9fe contract_9a18936cc4d530ed56c0(const type_f1ca89870d474dd5&
 //@ ensures prefetch_range_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == ptr
 void contract_ac99a69cfe4b11813fea(type_0b6e38fa13a42787& self, type_acd88a2345108354 ptr);
 
 //@ target seastar::prefetch::(lambda at include/seastar/core/prefetch.hh:64:31)::operator()(type-parameter-1-0) const
@@ -182,6 +193,7 @@ void contract_ac99a69cfe4b11813fea(type_0b6e38fa13a42787& self, type_acd88a23451
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_adabdda31466e1f77483(const type_e18b15b4fbf8a7b9& self, type_929260ad9b9ea9fe v);
 
 //@ target seastar::prefetchw_n(type-parameter-0-1, type-parameter-0-1)
@@ -192,6 +204,7 @@ type_929260ad9b9ea9fe contract_adabdda31466e1f77483(const type_e18b15b4fbf8a7b9&
 //@ ensures prefetch_hint_consistent(begin)
 //@ throws true
 //@ modifies nothing
+//@ ensures &begin == &old(begin)
 void contract_b1ddec07bd5d3fe739a7(type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end);
 
 //@ target seastar::prefetch_n::(lambda at include/seastar/core/prefetch.hh:81:31)::operator()(type-parameter-1-0) const
@@ -203,6 +216,7 @@ void contract_b1ddec07bd5d3fe739a7(type_b0b0485265ee5e78 begin, type_b0b0485265e
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c7def67db5ef4605eab3(const type_80187bd506393d55& self, type_929260ad9b9ea9fe v);
 
 //@ target seastar::prefetch(void *)
@@ -213,6 +227,7 @@ type_929260ad9b9ea9fe contract_c7def67db5ef4605eab3(const type_80187bd506393d55&
 //@ ensures prefetch_hint_consistent(ptr)
 //@ throws true
 //@ modifies ptr
+//@ ensures &ptr == &old(ptr)
 void contract_cceae1c36271f6178e06(type_bbccd59c2eb9b737 ptr);
 
 //@ target seastar::prefetchw_n::(lambda at include/seastar/core/prefetch.hh:98:31)::operator()(type-parameter-1-0) const
@@ -224,6 +239,7 @@ void contract_cceae1c36271f6178e06(type_bbccd59c2eb9b737 ptr);
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_d5664bc097ae69537d55(const type_ea5025982b84cbd2& self, type_929260ad9b9ea9fe v);
 
 //@ target seastar::prefetchw_n(type-parameter-0-1 **)
@@ -234,6 +250,7 @@ type_929260ad9b9ea9fe contract_d5664bc097ae69537d55(const type_ea5025982b84cbd2&
 //@ ensures prefetch_hint_consistent(pptr)
 //@ throws true
 //@ modifies pptr
+//@ ensures &pptr == &old(pptr)
 void contract_dae5dfb3c755485f7923(type_af8ff520f5c0a78c pptr);
 
 //@ target seastar::prefetchw_n(type-parameter-0-0, type-parameter-0-0)
@@ -244,6 +261,7 @@ void contract_dae5dfb3c755485f7923(type_af8ff520f5c0a78c pptr);
 //@ ensures prefetch_hint_consistent(begin)
 //@ throws true
 //@ modifies nothing
+//@ ensures &begin == &old(begin)
 void contract_de1100f7444d8b6b20cd(type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end);
 
 //@ target seastar::prefetch(type-parameter-0-0, type-parameter-0-0)
@@ -254,6 +272,7 @@ void contract_de1100f7444d8b6b20cd(type_b0b0485265ee5e78 begin, type_b0b0485265e
 //@ ensures prefetch_hint_consistent(begin)
 //@ throws true
 //@ modifies nothing
+//@ ensures &begin == &old(begin)
 void contract_e0f296ed297ae63c3766(type_b0b0485265ee5e78 begin, type_b0b0485265ee5e78 end);
 
 //@ target seastar::prefetch_n::(lambda at include/seastar/core/prefetch.hh:69:17)::operator()(std::integer_sequence<unsigned long, value-parameter-1-0...>) const
@@ -265,6 +284,7 @@ void contract_e0f296ed297ae63c3766(type_b0b0485265ee5e78 begin, type_b0b0485265e
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_e9902cd8b9b90c6e849d(const type_6548b22628d7935a& self, type_8cb86b3e750ae26a arg0);
 
 //@ target seastar::prefetch_n(type-parameter-0-1 **)
@@ -275,6 +295,7 @@ type_929260ad9b9ea9fe contract_e9902cd8b9b90c6e849d(const type_6548b22628d7935a&
 //@ ensures prefetch_hint_consistent(pptr)
 //@ throws true
 //@ modifies pptr
+//@ ensures &pptr == &old(pptr)
 void contract_ece4a5385ae01245560e(type_af8ff520f5c0a78c pptr);
 
 //@ target seastar::prefetchw_n::(lambda at include/seastar/core/prefetch.hh:120:17)::operator()(std::integer_sequence<unsigned long, value-parameter-1-0...>) const
@@ -286,5 +307,6 @@ void contract_ece4a5385ae01245560e(type_af8ff520f5c0a78c pptr);
 //@ ensures prefetch_range_valid(self) && prefetch_hint_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_fa887ea0f4960025c705(const type_d1b2c3684fea1d39& self, type_8cb86b3e750ae26a arg0);
 }

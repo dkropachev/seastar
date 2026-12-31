@@ -1,0 +1,1101 @@
+schema_version = 1
+project_module = "seastar_protocol_progress"
+
+# 1. seastar::gate::close
+[[protocols]]
+id = "seastar::gate::close"
+name = "seastar_gate_close"
+header = "include/seastar/core/gate.hh"
+sidecar = "include/seastar/core/gate.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [2]
+terminal_states = [2]
+required_fairness_premises = ["gate_holders_eventually_leave"]
+
+[[protocols.states]]
+id = 0
+label = "open"
+
+[[protocols.states]]
+id = 1
+label = "closing"
+
+[[protocols.states]]
+id = 2
+label = "closed"
+
+[[protocols.transitions]]
+from = 0
+event = "enter_or_idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "begin_close"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "holder_busy"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "last_holder_leaves"
+to = 2
+
+[[protocols.fairness]]
+name = "gate_holders_eventually_leave"
+description = "Every admitted gate holder eventually executes leave() so close() drains to closed."
+events = ["last_holder_leaves"]
+
+# 2. seastar::semaphore::wait
+[[protocols]]
+id = "seastar::semaphore::wait"
+name = "seastar_semaphore_wait"
+header = "include/seastar/core/semaphore.hh"
+sidecar = "include/seastar/core/semaphore.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["units_eventually_signaled", "runnable_eventually_polled"]
+
+[[protocols.states]]
+id = 0
+label = "idle"
+
+[[protocols.states]]
+id = 1
+label = "waiting"
+
+[[protocols.states]]
+id = 2
+label = "signaled"
+
+[[protocols.states]]
+id = 3
+label = "acquired"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "enqueue_waiter"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "waiter_blocked"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "signal_units"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "reactor_busy"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "poll_runnable"
+to = 3
+
+[[protocols.fairness]]
+name = "units_eventually_signaled"
+description = "Semaphore units are eventually signaled or broken so queued waiters unblock."
+events = ["signal_units"]
+
+[[protocols.fairness]]
+name = "runnable_eventually_polled"
+description = "Cooperative shard reactor eventually polls runnable continuations."
+events = ["poll_runnable"]
+
+# 3. seastar::condition_variable::wait
+[[protocols]]
+id = "seastar::condition_variable::wait"
+name = "seastar_condition_variable_wait"
+header = "include/seastar/core/condition-variable.hh"
+sidecar = "include/seastar/core/condition-variable.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["cv_eventually_signaled_or_broken", "runnable_eventually_polled"]
+
+[[protocols.states]]
+id = 0
+label = "idle"
+
+[[protocols.states]]
+id = 1
+label = "waiting"
+
+[[protocols.states]]
+id = 2
+label = "notified"
+
+[[protocols.states]]
+id = 3
+label = "resumed"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "cv_wait"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "cv_blocked"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "cv_signal_or_break"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "reactor_busy"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "poll_runnable"
+to = 3
+
+[[protocols.fairness]]
+name = "cv_eventually_signaled_or_broken"
+description = "Condition variable is eventually signaled, broadcast, or broken."
+events = ["cv_signal_or_break"]
+
+[[protocols.fairness]]
+name = "runnable_eventually_polled"
+description = "Cooperative shard reactor eventually polls runnable continuations."
+events = ["poll_runnable"]
+
+# 4. seastar::rpc::client_call
+[[protocols]]
+id = "seastar::rpc::client_call"
+name = "seastar_rpc_client_call"
+header = "include/seastar/rpc/rpc.hh"
+sidecar = "include/seastar/rpc/rpc.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["transport_delivers_or_timer_fires", "runnable_eventually_polled"]
+
+[[protocols.states]]
+id = 0
+label = "ready"
+
+[[protocols.states]]
+id = 1
+label = "inflight"
+
+[[protocols.states]]
+id = 2
+label = "response_ready"
+
+[[protocols.states]]
+id = 3
+label = "completed"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "send_request"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "awaiting_wire"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "reply_or_timeout"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "reactor_busy"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "poll_runnable"
+to = 3
+
+[[protocols.fairness]]
+name = "transport_delivers_or_timer_fires"
+description = "RPC transport eventually delivers a reply/abort or the call timeout timer fires."
+events = ["reply_or_timeout"]
+
+[[protocols.fairness]]
+name = "runnable_eventually_polled"
+description = "Cooperative shard reactor eventually polls runnable continuations."
+events = ["poll_runnable"]
+
+# 5. seastar::http::reply_flush
+[[protocols]]
+id = "seastar::http::reply_flush"
+name = "seastar_http_reply_flush"
+header = "include/seastar/http/httpd.hh"
+sidecar = "include/seastar/http/httpd.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["handler_eventually_resolves", "socket_eventually_drains"]
+
+[[protocols.states]]
+id = 0
+label = "parsing"
+
+[[protocols.states]]
+id = 1
+label = "dispatching"
+
+[[protocols.states]]
+id = 2
+label = "flushing"
+
+[[protocols.states]]
+id = 3
+label = "done"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "route_request"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "handler_running"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "handler_resolves"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "socket_backpressure"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "socket_drains"
+to = 3
+
+[[protocols.fairness]]
+name = "handler_eventually_resolves"
+description = "Dispatched HTTP handler future eventually resolves or fails."
+events = ["handler_resolves"]
+
+[[protocols.fairness]]
+name = "socket_eventually_drains"
+description = "Output stream socket eventually drains or closes with I/O error."
+events = ["socket_drains"]
+
+# 6. seastar::abort_source::request_abort
+[[protocols]]
+id = "seastar::abort_source::request_abort"
+name = "seastar_abort_source_dispatch"
+header = "include/seastar/core/abort_source.hh"
+sidecar = "include/seastar/core/abort_source.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [2]
+terminal_states = [2]
+required_fairness_premises = ["subscribers_eventually_dispatched"]
+
+[[protocols.states]]
+id = 0
+label = "armed"
+
+[[protocols.states]]
+id = 1
+label = "aborted_pending"
+
+[[protocols.states]]
+id = 2
+label = "notified"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "request_abort"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "dispatch_blocked"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "invoke_subscribers"
+to = 2
+
+[[protocols.fairness]]
+name = "subscribers_eventually_dispatched"
+description = "Abort subscribers run to completion without reentrant deadlock."
+events = ["invoke_subscribers"]
+
+# 7. seastar::sharded::stop
+[[protocols]]
+id = "seastar::sharded::stop"
+name = "seastar_sharded_stop"
+header = "include/seastar/core/sharded.hh"
+sidecar = "include/seastar/core/sharded.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["shard_stop_eventually_resolves", "smp_replies_eventually_delivered"]
+
+[[protocols.states]]
+id = 0
+label = "running"
+
+[[protocols.states]]
+id = 1
+label = "stopping_shards"
+
+[[protocols.states]]
+id = 2
+label = "joining_remote"
+
+[[protocols.states]]
+id = 3
+label = "stopped"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "begin_stop"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "shard_stopping"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "all_shards_stopped"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "await_smp_reply"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "smp_replies_delivered"
+to = 3
+
+[[protocols.fairness]]
+name = "shard_stop_eventually_resolves"
+description = "Each shard service's stop() future eventually resolves."
+events = ["all_shards_stopped"]
+
+[[protocols.fairness]]
+name = "smp_replies_eventually_delivered"
+description = "Cross-shard SMP reply queues are eventually drained by the owner shard."
+events = ["smp_replies_delivered"]
+
+# 8. seastar::smp::submit_to
+[[protocols]]
+id = "seastar::smp::submit_to"
+name = "seastar_smp_submit_to"
+header = "include/seastar/core/smp.hh"
+sidecar = "include/seastar/core/smp.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["remote_shard_eventually_polls", "caller_shard_eventually_polls_reply"]
+
+[[protocols.states]]
+id = 0
+label = "idle"
+
+[[protocols.states]]
+id = 1
+label = "enqueued_tx"
+
+[[protocols.states]]
+id = 2
+label = "executed_rx"
+
+[[protocols.states]]
+id = 3
+label = "completed"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "enqueue_work_item"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "rx_queue_busy"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "remote_shard_polls"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "tx_reply_busy"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "caller_shard_polls_reply"
+to = 3
+
+[[protocols.fairness]]
+name = "remote_shard_eventually_polls"
+description = "Target shard reactor eventually polls incoming SMP work items."
+events = ["remote_shard_polls"]
+
+[[protocols.fairness]]
+name = "caller_shard_eventually_polls_reply"
+description = "Originating shard reactor eventually polls SMP completion replies."
+events = ["caller_shard_polls_reply"]
+
+# 9. seastar::io_queue::queue_request
+[[protocols]]
+id = "seastar::io_queue::queue_request"
+name = "seastar_io_queue_request"
+header = "include/seastar/core/io_queue.hh"
+sidecar = "include/seastar/core/io_queue.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["fair_queue_eventually_dispatches", "kernel_io_eventually_completes"]
+
+[[protocols.states]]
+id = 0
+label = "idle"
+
+[[protocols.states]]
+id = 1
+label = "queued"
+
+[[protocols.states]]
+id = 2
+label = "dispatched"
+
+[[protocols.states]]
+id = 3
+label = "completed"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "submit_io"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "fair_queue_waiting"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "dispatch_to_kernel"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "kernel_inflight"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "kernel_cqe_completes"
+to = 3
+
+[[protocols.fairness]]
+name = "fair_queue_eventually_dispatches"
+description = "IO fair queue eventually grants capacity to queued requests."
+events = ["dispatch_to_kernel"]
+
+[[protocols.fairness]]
+name = "kernel_io_eventually_completes"
+description = "Kernel AIO / io_uring eventually posts a completion event or error."
+events = ["kernel_cqe_completes"]
+
+# 10. seastar::tls::session_handshake
+[[protocols]]
+id = "seastar::tls::session_handshake"
+name = "seastar_tls_session_handshake"
+header = "include/seastar/net/tls.hh"
+sidecar = "include/seastar/net/tls.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [2]
+terminal_states = [2]
+required_fairness_premises = ["tls_peer_eventually_progresses_or_closes"]
+
+[[protocols.states]]
+id = 0
+label = "init"
+
+[[protocols.states]]
+id = 1
+label = "handshaking"
+
+[[protocols.states]]
+id = 2
+label = "established_or_closed"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "start_handshake"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "awaiting_peer_record"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "peer_completes_or_closes"
+to = 2
+
+[[protocols.fairness]]
+name = "tls_peer_eventually_progresses_or_closes"
+description = "Remote TLS peer eventually completes handshake records or closes/times out."
+events = ["peer_completes_or_closes"]
+
+# 11. seastar::websocket::connection_frame
+[[protocols]]
+id = "seastar::websocket::connection_frame"
+name = "seastar_websocket_connection_frame"
+header = "include/seastar/websocket/server.hh"
+sidecar = "include/seastar/websocket/server.hh.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["ws_peer_sends_or_closes", "ws_handler_eventually_completes"]
+
+[[protocols.states]]
+id = 0
+label = "open"
+
+[[protocols.states]]
+id = 1
+label = "reading_frame"
+
+[[protocols.states]]
+id = 2
+label = "handling_frame"
+
+[[protocols.states]]
+id = 3
+label = "frame_done"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "begin_read"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "socket_waiting"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "frame_or_eof_arrives"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "handler_busy"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "handler_completes"
+to = 3
+
+[[protocols.fairness]]
+name = "ws_peer_sends_or_closes"
+description = "WebSocket peer eventually delivers a frame or closes the stream."
+events = ["frame_or_eof_arrives"]
+
+[[protocols.fairness]]
+name = "ws_handler_eventually_completes"
+description = "Registered WebSocket frame handler eventually completes or fails."
+events = ["handler_completes"]
+
+# 12. seastar::rpc::connection_drain
+[[protocols]]
+id = "seastar::rpc::connection_drain"
+name = "seastar_rpc_connection_drain"
+header = "src/rpc/rpc.cc"
+sidecar = "src/rpc/rpc.cc.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["rpc_inflight_eventually_complete_or_abort", "rpc_stream_eventually_closes"]
+
+[[protocols.states]]
+id = 0
+label = "open"
+
+[[protocols.states]]
+id = 1
+label = "draining_inflight"
+
+[[protocols.states]]
+id = 2
+label = "closing_stream"
+
+[[protocols.states]]
+id = 3
+label = "drained"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "stop_connection"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "inflight_busy"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "inflight_complete_or_abort"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "stream_flushing"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "stream_closed"
+to = 3
+
+[[protocols.fairness]]
+name = "rpc_inflight_eventually_complete_or_abort"
+description = "Inflight RPC handlers and send queue entries eventually resolve or abort on shutdown."
+events = ["inflight_complete_or_abort"]
+
+[[protocols.fairness]]
+name = "rpc_stream_eventually_closes"
+description = "Underlying RPC socket output/input streams eventually flush or close with error."
+events = ["stream_closed"]
+
+# 13. seastar::http::pipeline_response_flush
+[[protocols]]
+id = "seastar::http::pipeline_response_flush"
+name = "seastar_http_pipeline_response_flush"
+header = "src/http/httpd.cc"
+sidecar = "src/http/httpd.cc.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["http_pipeline_head_eventually_advances", "http_response_socket_eventually_flushes"]
+
+[[protocols.states]]
+id = 0
+label = "keepalive_idle"
+
+[[protocols.states]]
+id = 1
+label = "request_queued"
+
+[[protocols.states]]
+id = 2
+label = "response_streaming"
+
+[[protocols.states]]
+id = 3
+label = "response_flushed"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "enqueue_pipeline_req"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "pipeline_head_busy"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "begin_response_write"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "socket_write_pending"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "flush_completes_or_eof"
+to = 3
+
+[[protocols.fairness]]
+name = "http_pipeline_head_eventually_advances"
+description = "Preceding pipelined HTTP request handler eventually finishes and releases the response stream."
+events = ["begin_response_write"]
+
+[[protocols.fairness]]
+name = "http_response_socket_eventually_flushes"
+description = "HTTP connection output stream eventually drains response bytes or closes."
+events = ["flush_completes_or_eof"]
+
+# 14. seastar::smp::cross_shard_submit_drain
+[[protocols]]
+id = "seastar::smp::cross_shard_submit_drain"
+name = "seastar_smp_cross_shard_submit_drain"
+header = "src/core/reactor.cc"
+sidecar = "src/core/reactor.cc.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["smp_remote_shard_drains_rx", "smp_owner_reaps_completions"]
+
+[[protocols.states]]
+id = 0
+label = "idle"
+
+[[protocols.states]]
+id = 1
+label = "tx_ring_pending"
+
+[[protocols.states]]
+id = 2
+label = "rx_drained_awaiting_ack"
+
+[[protocols.states]]
+id = 3
+label = "drained"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "submit_batch"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "tx_ring_full"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "remote_consumes_rx"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "ack_ring_pending"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "owner_reaps_ack"
+to = 3
+
+[[protocols.fairness]]
+name = "smp_remote_shard_drains_rx"
+description = "Target shard SMP poller eventually consumes queued cross-shard work items."
+events = ["remote_consumes_rx"]
+
+[[protocols.fairness]]
+name = "smp_owner_reaps_completions"
+description = "Submitting shard SMP poller eventually reaps completed work-item acknowledgements."
+events = ["owner_reaps_ack"]
+
+# 15. seastar::reactor::io_completion_quiescence
+[[protocols]]
+id = "seastar::reactor::io_completion_quiescence"
+name = "seastar_reactor_io_completion_quiescence"
+header = "src/core/reactor_backend.cc"
+sidecar = "src/core/reactor_backend.cc.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["reactor_tasks_eventually_drain", "reactor_backend_cqes_eventually_arrive"]
+
+[[protocols.states]]
+id = 0
+label = "running"
+
+[[protocols.states]]
+id = 1
+label = "stopping_pollers"
+
+[[protocols.states]]
+id = 2
+label = "reaping_cqes"
+
+[[protocols.states]]
+id = 3
+label = "quiescent"
+
+[[protocols.transitions]]
+from = 0
+event = "poll_cycle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "request_stop"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "tasks_draining"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "tasks_quiesced"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "kernel_io_pending"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "all_cqes_reaped"
+to = 3
+
+[[protocols.fairness]]
+name = "reactor_tasks_eventually_drain"
+description = "Shard task queues eventually run runnable continuations to quiescence on shutdown."
+events = ["tasks_quiesced"]
+
+[[protocols.fairness]]
+name = "reactor_backend_cqes_eventually_arrive"
+description = "Kernel io_uring / epoll backend eventually delivers completions for submitted I/O."
+events = ["all_cqes_reaped"]
+
+# 16. seastar::io_queue::ticket_dispatch
+[[protocols]]
+id = "seastar::io_queue::ticket_dispatch"
+name = "seastar_io_queue_ticket_dispatch"
+header = "src/core/io_queue.cc"
+sidecar = "src/core/io_queue.cc.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["io_token_bucket_eventually_replenishes", "io_queue_eventually_dispatches_or_cancels"]
+
+[[protocols.states]]
+id = 0
+label = "idle"
+
+[[protocols.states]]
+id = 1
+label = "awaiting_ticket"
+
+[[protocols.states]]
+id = 2
+label = "ticket_granted"
+
+[[protocols.states]]
+id = 3
+label = "dispatched_or_cancelled"
+
+[[protocols.transitions]]
+from = 0
+event = "idle"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "enqueue_ticket_req"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "bandwidth_throttled"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "token_bucket_replenishes"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "queue_plug_held"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "dispatch_or_cancel"
+to = 3
+
+[[protocols.fairness]]
+name = "io_token_bucket_eventually_replenishes"
+description = "IO group fair-queue token bucket eventually replenishes capacity for active classes."
+events = ["token_bucket_replenishes"]
+
+[[protocols.fairness]]
+name = "io_queue_eventually_dispatches_or_cancels"
+description = "Priority class queue eventually dispatches granted tickets or cancels on abort."
+events = ["dispatch_or_cancel"]
+
+# 17. seastar::thread::barrier_and_join_handshake
+[[protocols]]
+id = "seastar::thread::barrier_and_join_handshake"
+name = "seastar_thread_barrier_and_join_handshake"
+header = "src/core/thread.cc"
+sidecar = "src/core/thread.cc.contracts.hpp"
+initial_state = 0
+trigger_states = [1]
+target_states = [3]
+terminal_states = [3]
+required_fairness_premises = ["peer_shards_eventually_arrive_at_barrier", "peer_thread_eventually_exits_for_join"]
+
+[[protocols.states]]
+id = 0
+label = "active"
+
+[[protocols.states]]
+id = 1
+label = "arrived_at_barrier"
+
+[[protocols.states]]
+id = 2
+label = "joining_worker"
+
+[[protocols.states]]
+id = 3
+label = "joined"
+
+[[protocols.transitions]]
+from = 0
+event = "working"
+to = 0
+
+[[protocols.transitions]]
+from = 0
+event = "enter_barrier"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "waiting_for_peers"
+to = 1
+
+[[protocols.transitions]]
+from = 1
+event = "all_peers_arrive"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "worker_exiting"
+to = 2
+
+[[protocols.transitions]]
+from = 2
+event = "worker_thread_joined"
+to = 3
+
+[[protocols.fairness]]
+name = "peer_shards_eventually_arrive_at_barrier"
+description = "All participating shard threads eventually arrive at the std::barrier rendezvous."
+events = ["all_peers_arrive"]
+
+[[protocols.fairness]]
+name = "peer_thread_eventually_exits_for_join"
+description = "Signaled worker/timer OS thread eventually exits so std::thread::join() returns."
+events = ["worker_thread_joined"]

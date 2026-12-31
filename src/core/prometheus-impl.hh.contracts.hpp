@@ -70,6 +70,7 @@ struct record_5d85f59cce1c569e85f1;
 //@ ensures prometheus_aggregation_valid(self) && prometheus_label_map_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._values.empty())
 bool contract_245ca444135a05bbe8b7(const type_f020009810305e8d& self) noexcept;
 
 //@ target seastar::prometheus::label_key::construct(const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const std::vector<std::basic_string<char>> &)
@@ -81,6 +82,7 @@ bool contract_245ca444135a05bbe8b7(const type_f020009810305e8d& self) noexcept;
 //@ ensures prometheus_aggregation_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_270c4cd78f4dc0801680(type_e759458c2197132b& self, type_193ffb392206484f labels, type_dc9d213787b5d7fe aggr_labels);
 
 //@ target seastar::prometheus::label_key::label_key(const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &, const std::vector<std::basic_string<char>> &)
@@ -91,6 +93,7 @@ void contract_270c4cd78f4dc0801680(type_e759458c2197132b& self, type_193ffb39220
 //@ ensures prometheus_aggregation_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_2c72413b80d095218a99(type_e759458c2197132b& self, type_193ffb392206484f labels, type_dc9d213787b5d7fe aggr_labels);
 
 //@ target std::hash::operator()(const seastar::prometheus::label_key &) const noexcept
@@ -102,6 +105,7 @@ void contract_2c72413b80d095218a99(type_e759458c2197132b& self, type_193ffb39220
 //@ ensures prometheus_aggregation_valid(self) && prometheus_label_map_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (lk.hash)
 type_1ccd4ff48d738a8a contract_381234febc373b9100f2(const type_13ff1b962cee5f47& self, type_5f9e84ffe36c2551 lk) noexcept;
 
 //@ target seastar::prometheus::metric_aggregate_by_labels::get_values() const noexcept
@@ -111,6 +115,7 @@ type_1ccd4ff48d738a8a contract_381234febc373b9100f2(const type_13ff1b962cee5f47&
 //@ antt prometheus_label_map_consistent(self, result) -> bool
 //@ requires prometheus_aggregation_valid(self)
 //@ ensures prometheus_aggregation_valid(self) && prometheus_label_map_consistent(self, result)
+//@ ensures result == self._values
 //@ throws false
 //@ modifies nothing
 type_6a0682db21276bdd contract_5f9504fc5855dd69494d(const type_f020009810305e8d& self) noexcept;
@@ -123,6 +128,7 @@ type_6a0682db21276bdd contract_5f9504fc5855dd69494d(const type_f020009810305e8d&
 //@ ensures prometheus_aggregation_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == labels
 void contract_a1bbc4cea77a24050297(type_f020009810305e8d& self, type_c7aa01ccf7e167f5 labels);
 
 //@ target seastar::prometheus::internal::is_aggregated(const std::vector<std::basic_string<char>> &, std::basic_string_view<char>)
@@ -134,6 +140,7 @@ void contract_a1bbc4cea77a24050297(type_f020009810305e8d& self, type_c7aa01ccf7e
 //@ ensures prometheus_label_map_consistent(aggr_labels, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_af930aff86ffc0783183(type_3a69ee37a3f9745a aggr_labels, type_944a8c1d9b091ec2 label_name);
 
 //@ target seastar::prometheus::label_key::label_key()
@@ -144,6 +151,7 @@ bool contract_af930aff86ffc0783183(type_3a69ee37a3f9745a aggr_labels, type_944a8
 //@ ensures prometheus_aggregation_valid(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_bacc320ff9039971a66e(type_e759458c2197132b& self);
 
 //@ target seastar::prometheus::internal::is_aggregated::(lambda at src/core/prometheus-impl.hh:36:65)::operator()(const std::basic_string_view<char> &) const
@@ -157,6 +165,7 @@ void contract_bacc320ff9039971a66e(type_e759458c2197132b& self);
 //@ ensures prometheus_aggregation_valid(self) && prometheus_label_map_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == true || result == false
 bool contract_c927e468d15a241d6fcc(const type_b0ea32ec151a0e2b& self, type_181cd2cea60575ca lhs);
 
 //@ target seastar::prometheus::metric_aggregate_by_labels::add(const seastar::metrics::impl::metric_value &, const std::map<seastar::basic_sstring<char, unsigned int, 15>, seastar::metrics::impl::escaped_string> &) noexcept
@@ -166,6 +175,7 @@ bool contract_c927e468d15a241d6fcc(const type_b0ea32ec151a0e2b& self, type_181cd
 //@ ensures prometheus_aggregation_valid(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._labels_to_aggregate_by == &old(self._labels_to_aggregate_by)
 void contract_cb15b500188012faefb2(type_f020009810305e8d& self, type_302fb82dc2232d03 m, type_ad73f92b6b0b1986 input_labels) noexcept;
 
 //@ target seastar::prometheus::label_key::operator==(const seastar::prometheus::label_key &) const noexcept
@@ -177,5 +187,6 @@ void contract_cb15b500188012faefb2(type_f020009810305e8d& self, type_302fb82dc22
 //@ ensures prometheus_aggregation_valid(self) && prometheus_label_map_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_f48754ff68a4aa9c01a9(const type_e759458c2197132b& self, type_0bfdcd1a100b2910 o) noexcept;
 }

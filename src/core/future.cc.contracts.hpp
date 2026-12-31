@@ -56,13 +56,12 @@ struct record_0e85f89fcd97689d227c;
 //@ target seastar::nested_exception::what() const noexcept
 //@ bind {"canonical_signature": "const char *() const noexcept", "id": "clang:051609199ec7393cb540745fd2256a57e46d6609fc021467bd3b1c11c5ac4901", "owner": {"column": 31, "file": "src/core/future.cc", "line": 161, "offset": 5320}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "2275b5d06a81aabb44d1039924bf92226fd09112f7b404b2d54ae3a4b731878b", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++23-dev": {"dependency_fingerprint": "0b15f1a8735c7af798bceeafe20898ce57c5e57d2074be49d1c01c9eeb88c8e9", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++23-release": {"dependency_fingerprint": "6bfa4b50fdeaf31ad950a9f82363baceb1e473354fde299fcada1705044dd4a4", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++26-debug": {"dependency_fingerprint": "e85b351851d270863078eb4cd7e3c57d78e1a300b464e881e7b946f1e97386f2", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++26-dev": {"dependency_fingerprint": "2c9e5e2018b15ed082e3c0a59e0346d289f4faf816b08ccd29ebb1879bf9eb59", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++26-release": {"dependency_fingerprint": "4d42a7feafe0bf1f9e8b9e1e2d41d2b157cf01afc04b2b3647995b31746da26a", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt non_null_c_string(result) -> bool
+//@ pure
 //@ requires true
-//@ ensures non_null_c_string(result)
+//@ ensures result != nullptr
 //@ throws false
 //@ modifies nothing
 type_387c7058f6e8c669 contract_051609199ec7393cb540(const type_f278c8c838ba8d72& self) noexcept;
-
 //@ target seastar::future_state_base::ignore() noexcept
 //@ bind {"canonical_signature": "void () noexcept", "id": "clang:06bc30a776f9a63557510258dc7bdb9e64f317001aa7195f2146bbe27b1919c6", "owner": {"column": 25, "file": "src/core/future.cc", "line": 139, "offset": 4630}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "2275b5d06a81aabb44d1039924bf92226fd09112f7b404b2d54ae3a4b731878b", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++23-dev": {"dependency_fingerprint": "0b15f1a8735c7af798bceeafe20898ce57c5e57d2074be49d1c01c9eeb88c8e9", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++23-release": {"dependency_fingerprint": "6bfa4b50fdeaf31ad950a9f82363baceb1e473354fde299fcada1705044dd4a4", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++26-debug": {"dependency_fingerprint": "e85b351851d270863078eb4cd7e3c57d78e1a300b464e881e7b946f1e97386f2", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++26-dev": {"dependency_fingerprint": "2c9e5e2018b15ed082e3c0a59e0346d289f4faf816b08ccd29ebb1879bf9eb59", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}, "c++26-release": {"dependency_fingerprint": "4d42a7feafe0bf1f9e8b9e1e2d41d2b157cf01afc04b2b3647995b31746da26a", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "9e4f44552343f78a908d0b28ef9d510c5aa63326fe944350bfe5bc45fda3ddc3"}}, "qualifiers": {"const": false, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -72,6 +71,7 @@ type_387c7058f6e8c669 contract_051609199ec7393cb540(const type_f278c8c838ba8d72&
 //@ ensures state_result_unavailable_or_invalid(self)
 //@ throws false
 //@ modifies self._u
+//@ ensures &self._u == &old(self._u)
 void contract_06bc30a776f9a6355751(type_d54c9d4c4b9106c8& self) noexcept;
 
 //@ target seastar::broken_promise::broken_promise()
@@ -82,6 +82,7 @@ void contract_06bc30a776f9a6355751(type_d54c9d4c4b9106c8& self) noexcept;
 //@ ensures broken_promise_message_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_1c3e1ed829beab6d28d9(type_fec7b7ce31af0115& self);
 
 //@ target seastar::(anonymous)::thread_wake_task::waiting_task() noexcept
@@ -93,6 +94,7 @@ void contract_1c3e1ed829beab6d28d9(type_fec7b7ce31af0115& self);
 //@ ensures returns_thread_waiting_task(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._thread != nullptr
 type_554dd0f36047a30b contract_1d7e3e63c27aaf7a2810(type_4140368358ff8e95& self) noexcept;
 
 //@ target seastar::internal::set_to_broken_promise(seastar::future_state_base &) noexcept
@@ -104,6 +106,7 @@ type_554dd0f36047a30b contract_1d7e3e63c27aaf7a2810(type_4140368358ff8e95& self)
 //@ ensures state_failed_with_broken_promise_or_alloc_error(state)
 //@ throws false
 //@ modifies state._u
+//@ ensures &state == &old(state)
 void contract_26acbc968a53fb624d26(type_8ceb850164f244e0 state) noexcept;
 
 //@ target seastar::engine_exit(std::__exception_ptr::exception_ptr)
@@ -114,6 +117,7 @@ void contract_26acbc968a53fb624d26(type_8ceb850164f244e0 state) noexcept;
 //@ ensures reactor_exit_requested(eptr)
 //@ throws true
 //@ modifies nothing
+//@ ensures &eptr == &old(eptr)
 void contract_2f943f954f6fb01d3460(type_57beb24ed10e6c79 eptr);
 
 //@ target seastar::reactor::test::with_allow_abandoned_failed_futures(unsigned int, seastar::noncopyable_function<void ()>)
@@ -125,6 +129,7 @@ void contract_2f943f954f6fb01d3460(type_57beb24ed10e6c79 eptr);
 //@ ensures abandoned_failed_futures_matched_and_restored(count)
 //@ throws true
 //@ modifies func
+//@ ensures &count == &old(count)
 void contract_38caa105b6cd590dc111(unsigned int count, type_835175d8e5ed1dc0 func);
 
 //@ target seastar::internal::promise_base::set_to_current_exception() noexcept
@@ -141,6 +146,7 @@ void contract_38caa105b6cd590dc111(unsigned int count, type_835175d8e5ed1dc0 fun
 //@ throws false
 //@ modifies self._state
 //@ modifies self._task
+//@ ensures &self == &old(self)
 void contract_39feee96fd16cd1f5b8a(type_b2f2514559d5e8cd& self) noexcept;
 
 //@ target seastar::internal::future_base::do_wait() noexcept
@@ -158,6 +164,7 @@ void contract_39feee96fd16cd1f5b8a(type_b2f2514559d5e8cd& self) noexcept;
 //@ ensures progress_conditional_on_producer_and_fair_scheduler(self)
 //@ throws false
 //@ modifies self._promise
+//@ ensures &self._promise == &old(self._promise)
 void contract_4693797dc9ea5bedbf0f(type_be153b7bc5aa5618& self) noexcept;
 
 //@ target seastar::internal::promise_base::move_it(seastar::internal::promise_base &&) noexcept
@@ -174,6 +181,7 @@ void contract_4693797dc9ea5bedbf0f(type_be153b7bc5aa5618& self) noexcept;
 //@ modifies x._task
 //@ modifies x._state
 //@ modifies x._future
+//@ ensures self._task == x._task && self._future == x._future
 void contract_4736ec6a0034d2fcb3ca(type_b2f2514559d5e8cd& self, type_481697073c25c2ae x) noexcept;
 
 //@ target seastar::make_nested(std::__exception_ptr::exception_ptr &&, seastar::future_state_base &&) noexcept
@@ -186,6 +194,7 @@ void contract_4736ec6a0034d2fcb3ca(type_b2f2514559d5e8cd& self, type_481697073c2
 //@ throws false
 //@ modifies inner
 //@ modifies old._u
+//@ ensures &result != nullptr
 type_57beb24ed10e6c79 contract_4d185d79efbb0f8a2189(type_016c9a098ab4a75d inner, type_3476de36117c63f9 old) noexcept;
 
 //@ target seastar::nested_exception::rethrow_nested() const
@@ -196,6 +205,7 @@ type_57beb24ed10e6c79 contract_4d185d79efbb0f8a2189(type_016c9a098ab4a75d inner,
 //@ ensures false
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self)
 void contract_590776948bd4011e0e83(const type_f278c8c838ba8d72& self);
 
 //@ target seastar::future_state_base::future_state_base(seastar::future_state_base::current_exception_future_marker) noexcept
@@ -207,6 +217,7 @@ void contract_590776948bd4011e0e83(const type_f278c8c838ba8d72& self);
 //@ ensures state_holds_current_exception(self)
 //@ throws false
 //@ modifies self._u
+//@ ensures self == arg0
 void contract_5e82426c14cd798f83f1(type_d54c9d4c4b9106c8& self, type_ec09e9f9bacfc117 arg0) noexcept;
 
 //@ target seastar::internal::report_failed_future(const seastar::future_state_base &) noexcept
@@ -218,6 +229,7 @@ void contract_5e82426c14cd798f83f1(type_d54c9d4c4b9106c8& self, type_ec09e9f9bac
 //@ ensures abandoned_failed_future_logged(state)
 //@ throws false
 //@ modifies nothing
+//@ ensures &state == &old(state)
 void contract_6e1ba180c0f2d6d57ce2(type_d0e08af658407854 state) noexcept;
 
 //@ target seastar::internal::promise_base::operator=(seastar::internal::promise_base &&) noexcept
@@ -234,6 +246,7 @@ void contract_6e1ba180c0f2d6d57ce2(type_d0e08af658407854 state) noexcept;
 //@ modifies x._task
 //@ modifies x._state
 //@ modifies x._future
+//@ ensures &result == &self && self == old(x)
 type_32424ca359f4dd9a contract_6e8764d812183eb89774(type_b2f2514559d5e8cd& self, type_481697073c25c2ae x) noexcept;
 
 //@ target seastar::nested_exception::nested_exception(std::__exception_ptr::exception_ptr, std::__exception_ptr::exception_ptr) noexcept
@@ -247,6 +260,7 @@ type_32424ca359f4dd9a contract_6e8764d812183eb89774(type_b2f2514559d5e8cd& self,
 //@ modifies self.outer
 //@ modifies inner
 //@ modifies outer
+//@ ensures &self != nullptr
 void contract_76ab2be7a22f8d75b22c(type_f278c8c838ba8d72& self, type_57beb24ed10e6c79 inner, type_57beb24ed10e6c79 outer) noexcept;
 
 //@ target seastar::future_state_base::future_state_base(seastar::future_state_base::nested_exception_marker, seastar::future_state_base &&) noexcept
@@ -259,6 +273,7 @@ void contract_76ab2be7a22f8d75b22c(type_f278c8c838ba8d72& self, type_57beb24ed10
 //@ throws false
 //@ modifies self._u
 //@ modifies old._u
+//@ ensures &self != nullptr
 void contract_7c0b8c3932cf4f2be267(type_d54c9d4c4b9106c8& self, type_eb2a7c80acacc66f arg0, type_3476de36117c63f9 old) noexcept;
 
 //@ target seastar::internal::future_base::set_coroutine(seastar::task &) noexcept
@@ -272,6 +287,7 @@ void contract_7c0b8c3932cf4f2be267(type_d54c9d4c4b9106c8& self, type_eb2a7c80aca
 //@ ensures coroutine_task_bound_to_promise(self, coroutine)
 //@ throws false
 //@ modifies self._promise
+//@ ensures &self._promise == &old(self._promise)
 void contract_92608a693b7b10d2cf55(type_be153b7bc5aa5618& self, type_427211365a34bddb coroutine) noexcept;
 
 //@ target seastar::internal::promise_base::clear_on_broken() noexcept
@@ -287,6 +303,7 @@ void contract_92608a693b7b10d2cf55(type_be153b7bc5aa5618& self, type_427211365a3
 //@ modifies self._task
 //@ modifies self._future
 //@ modifies self._state
+//@ ensures &self._state == &old(self._state)
 void contract_983d051c352c36dd48ae(type_b2f2514559d5e8cd& self) noexcept;
 
 //@ target seastar::future_state_base::future_state_base(seastar::future_state_base::nested_exception_marker, seastar::future_state_base &&, seastar::future_state_base &&) noexcept
@@ -300,6 +317,7 @@ void contract_983d051c352c36dd48ae(type_b2f2514559d5e8cd& self) noexcept;
 //@ modifies self._u
 //@ modifies n._u
 //@ modifies old._u
+//@ ensures &self != nullptr
 void contract_9bdfd75999c22bd50831(type_d54c9d4c4b9106c8& self, type_eb2a7c80acacc66f arg0, type_3476de36117c63f9 n, type_3476de36117c63f9 old) noexcept;
 
 //@ target seastar::(anonymous)::thread_wake_task::thread_wake_task(seastar::thread_context *) noexcept
@@ -322,6 +340,7 @@ void contract_b114eb567e09933ed820(type_4140368358ff8e95& self, type_dc967756aca
 //@ modifies self.outer
 //@ modifies arg0.inner
 //@ modifies arg0.outer
+//@ ensures self == old(arg0)
 void contract_b67b719bb7026e4066ae(type_f278c8c838ba8d72& self, type_09fa4cb26db6db42 arg0) noexcept;
 
 //@ target seastar::internal::report_failed_future(seastar::future_state_base::any &&) noexcept
@@ -333,6 +352,7 @@ void contract_b67b719bb7026e4066ae(type_f278c8c838ba8d72& self, type_09fa4cb26db
 //@ ensures abandoned_failed_future_taken_and_logged(state)
 //@ throws false
 //@ modifies state
+//@ ensures &state == &old(state)
 void contract_be8764a83585d99f7cf7(type_daf513646e03455c state) noexcept;
 
 //@ target seastar::(anonymous)::thread_wake_task::run_and_dispose() noexcept
@@ -347,6 +367,7 @@ void contract_be8764a83585d99f7cf7(type_daf513646e03455c state) noexcept;
 //@ throws false
 //@ modifies self._thread
 //@ modifies self
+//@ ensures &self._thread == &old(self._thread)
 void contract_d1f115646456e81c27ff(type_4140368358ff8e95& self) noexcept;
 
 //@ target seastar::internal::report_failed_future(const std::__exception_ptr::exception_ptr &) noexcept
@@ -357,6 +378,7 @@ void contract_d1f115646456e81c27ff(type_4140368358ff8e95& self) noexcept;
 //@ ensures abandoned_failed_future_counter_incremented_and_logged(eptr)
 //@ throws false
 //@ modifies nothing
+//@ ensures &eptr == &old(eptr)
 void contract_ef67680c995e0687c940(type_d685256372b2927f eptr) noexcept;
 
 //@ target seastar::nested_exception::nested_exception(const seastar::nested_exception &) noexcept
@@ -368,6 +390,7 @@ void contract_ef67680c995e0687c940(type_d685256372b2927f eptr) noexcept;
 //@ throws false
 //@ modifies self.inner
 //@ modifies self.outer
+//@ ensures self == arg0
 void contract_f83c339b45eecfec0f44(type_f278c8c838ba8d72& self, type_bf4948c9c3d30455 arg0) noexcept;
 
 //@ target seastar::internal::promise_base::promise_base(seastar::internal::promise_base &&) noexcept
@@ -384,6 +407,7 @@ void contract_f83c339b45eecfec0f44(type_f278c8c838ba8d72& self, type_bf4948c9c3d
 //@ modifies x._task
 //@ modifies x._state
 //@ modifies x._future
+//@ ensures self == old(x)
 void contract_fc724d47d2dd9abd35c2(type_b2f2514559d5e8cd& self, type_481697073c25c2ae x) noexcept;
 
 //@ target seastar::internal::promise_base::assert_task_shard() const noexcept

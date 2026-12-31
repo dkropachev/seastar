@@ -28,6 +28,7 @@ struct type_c803710302d5769d;
 //@ ensures iterators_unequal(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_1177365cffb54d124640(const type_3247d63291ce7dcf& self, type_af0c92d3a03d3d5a x);
 
 //@ target seastar::function_input_iterator::operator=(const seastar::function_input_iterator<Function, State> &)
@@ -38,6 +39,7 @@ bool contract_1177365cffb54d124640(const type_3247d63291ce7dcf& self, type_af0c9
 //@ ensures iterator_assigned(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_18fb85c78c86e20b contract_138d251447dd843c9928(type_3247d63291ce7dcf& self, type_af0c92d3a03d3d5a arg0);
 
 //@ target seastar::function_input_iterator::function_input_iterator<Function, State>(const seastar::function_input_iterator<Function, State> &)
@@ -49,6 +51,7 @@ type_18fb85c78c86e20b contract_138d251447dd843c9928(type_3247d63291ce7dcf& self,
 //@ ensures input_iterator_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_28be84faba850417fd83(type_3247d63291ce7dcf& self, type_af0c92d3a03d3d5a arg0);
 
 //@ target seastar::function_input_iterator::operator=(seastar::function_input_iterator<Function, State> &&)
@@ -60,6 +63,7 @@ void contract_28be84faba850417fd83(type_3247d63291ce7dcf& self, type_af0c92d3a03
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_18fb85c78c86e20b contract_2b760fbf1e398d8c0154(type_3247d63291ce7dcf& self, type_c486465d0b4003c4 arg0);
 
 //@ target seastar::make_function_input_iterator(type-parameter-0-0, type-parameter-0-1)
@@ -71,6 +75,7 @@ type_18fb85c78c86e20b contract_2b760fbf1e398d8c0154(type_3247d63291ce7dcf& self,
 //@ ensures function_input_iterator_created(func, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_b871da916244a131 contract_3b8a2c2cdea49c752699(type_c803710302d5769d func, type_a3b50c476732c740 state);
 
 //@ target seastar::function_input_iterator::operator++()
@@ -82,6 +87,7 @@ type_b871da916244a131 contract_3b8a2c2cdea49c752699(type_c803710302d5769d func, 
 //@ ensures iterator_advanced(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self
 type_18fb85c78c86e20b contract_42ebde81a2133e063978(type_3247d63291ce7dcf& self);
 
 //@ target seastar::function_input_iterator::operator==(const seastar::function_input_iterator<Function, State> &) const
@@ -92,6 +98,7 @@ type_18fb85c78c86e20b contract_42ebde81a2133e063978(type_3247d63291ce7dcf& self)
 //@ ensures iterators_equal(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result == (self._state == x._state)
 bool contract_49c2f7c84b8cb426c68a(const type_3247d63291ce7dcf& self, type_af0c92d3a03d3d5a x);
 
 //@ target seastar::function_input_iterator::operator++(int)
@@ -103,6 +110,7 @@ bool contract_49c2f7c84b8cb426c68a(const type_3247d63291ce7dcf& self, type_af0c9
 //@ ensures iterator_advanced(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures self._state == old(self._state) + 1
 type_b871da916244a131 contract_84c95d0a4a3c5cbf0b8e(type_3247d63291ce7dcf& self, int arg0);
 
 //@ target seastar::make_function_input_iterator(type-parameter-0-0 &&)
@@ -114,6 +122,7 @@ type_b871da916244a131 contract_84c95d0a4a3c5cbf0b8e(type_3247d63291ce7dcf& self,
 //@ ensures function_input_iterator_created(func, result)
 //@ throws true
 //@ modifies func
+//@ ensures &result != nullptr
 type_b871da916244a131 contract_cdc26818e6c4c5ccd20c(type_1e8ae285ff735659 func);
 
 //@ target seastar::function_input_iterator::function_input_iterator<Function, State>(seastar::function_input_iterator<Function, State> &&)
@@ -126,6 +135,7 @@ type_b871da916244a131 contract_cdc26818e6c4c5ccd20c(type_1e8ae285ff735659 func);
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_d0dbc7403cb957d5d47f(type_3247d63291ce7dcf& self, type_c486465d0b4003c4 arg0);
 
 //@ target seastar::function_input_iterator::function_input_iterator<Function, State>(type-parameter-0-0, type-parameter-0-1)
@@ -137,6 +147,7 @@ void contract_d0dbc7403cb957d5d47f(type_3247d63291ce7dcf& self, type_c486465d0b4
 //@ ensures input_iterator_initialized(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_e8629f5f1d54c748480a(type_3247d63291ce7dcf& self, type_c803710302d5769d func, type_a3b50c476732c740 state);
 
 //@ target seastar::function_input_iterator::operator*() const
@@ -148,5 +159,6 @@ void contract_e8629f5f1d54c748480a(type_3247d63291ce7dcf& self, type_c803710302d
 //@ ensures iterator_element_produced(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_929260ad9b9ea9fe contract_f32abd925934b1c1f745(const type_3247d63291ce7dcf& self);
 }

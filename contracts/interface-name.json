@@ -1,0 +1,6 @@
+{
+  "target_id": "clang:e47fe89847511dcc89a02134419626e57bf44a754f95c970bb98457fa4ee0d60",
+  "reference": "_name",
+  "function_local": true,
+  "guard": "posix_socket_syscall_219"
+}

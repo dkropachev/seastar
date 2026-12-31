@@ -1,0 +1,7 @@
+{
+  "target_id": "clang:ca572c70433083d5b316891b95d9b2d0f7c8a9d0351a27f0d2a247104e44b543",
+  "pointer_return": {
+    "literal": "Sleep is aborted"
+  },
+  "translation_unit": "src/core/future-util.cc"
+}

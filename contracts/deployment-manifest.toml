@@ -1,0 +1,113 @@
+# Audited Seastar pinned x86_64 Clang deployment environment manifest (WS-6, dkropachev/cpp-contracts#599).
+#
+# Pins the Seastar template-instantiation binary (`contracts/harnesses/seastar_instantiation_probe.cc`)
+# to a single concrete architecture (`x86_64`), compiler (`clang++` 22.1.8), build profile (`c++23-release`),
+# compiler flag set, and exact SHA-256 digests of every `DT_NEEDED` dynamic library in the pinned
+# toolchain image (`ghcr.io/dkropachev/cpp-contracts-toolchain` / `7702c5d1fda9`).
+#
+# To bind an AWS EC2 deployment target on a live AMI host:
+#   1. Run `contracts --container never kernel-abi check --contract contracts/kernel-abi.toml \
+#        --output kernel-conformance-receipt.json` on the target EC2 instance.
+#   2. Set `platform.aws_ami_id`, `platform.kernel_release`, `platform.kernel_build_id`,
+#      `platform.kernel_conformance_receipt`, and `platform.kernel_conformance_receipt_sha256`
+#      to the exact target AMI values (and update `linked_libraries[].elf_sha256` for that AMI).
+#   3. Run `contracts cpp verify-binary --binary <ELF> --manifest contracts/deployment-manifest.toml \
+#        --kernel-receipt kernel-conformance-receipt.json --output binary-deployment-certificate.json --json`.
+
+schema_version = 1
+kind = "deployment-manifest"
+repository = "dkropachev/seastar"
+target_arch = "x86_64"
+build_profile = "c++23-release"
+build_flags = [
+    "--target=x86_64-unknown-linux-gnu",
+    "-std=gnu++23",
+    "-march=x86-64-v3",
+    "-O2",
+    "-g",
+    "-grecord-command-line",
+    "-DNDEBUG",
+    "-fPIE",
+    "-pie",
+]
+eliminated_unexamined_boundaries = [
+    "unexamined/architectures-and-compilers",
+    "unexamined/optional-build-modes-and-features",
+]
+
+[compiler]
+name = "clang++"
+version = "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)"
+
+[platform]
+os_name = "Fedora Linux 44 (Container Image)"
+kernel_release = "7.0.0-48-generic"
+
+[[linked_libraries]]
+soname = "libstdc++.so.6"
+path = "/lib64/libstdc++.so.6"
+elf_sha256 = "fc224ee3cc56b9b3e58453bfb9a0cac3a696e60fd33ba48b6a30eb22b76cc867"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "__cxa_allocate_exception",
+    "__cxa_begin_catch",
+    "__cxa_end_catch",
+    "__cxa_throw",
+    "_ZSt17current_exceptionv",
+    "_ZSt17rethrow_exceptionNSt15__exception_ptr13exception_ptrE",
+]
+caller_abi_contracts = [
+    "Itanium C++ ABI exception_ptr reference-counting and unwinding invariants (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+    "System V AMD64 x86-64 register-preservation and 16-byte stack alignment across C++ runtime calls",
+]
+
+[[linked_libraries]]
+soname = "libm.so.6"
+path = "/lib64/libm.so.6"
+elf_sha256 = "16a03ce6d24c8a46742206d4a9c1d35bb6577ae2384f153dc6ef4a4b62b5357f"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "ceil",
+    "floor",
+    "log2",
+    "pow",
+]
+caller_abi_contracts = [
+    "ISO C / IEEE-754 floating-point math calling convention on x86-64 SSE2/AVX",
+]
+
+[[linked_libraries]]
+soname = "libgcc_s.so.1"
+path = "/lib64/libgcc_s.so.1"
+elf_sha256 = "c71a62b5ef442ab8cf4470874dee6f2383d73a744f0006b6d287412f131c2e09"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "_Unwind_RaiseException",
+    "_Unwind_Resume",
+]
+caller_abi_contracts = [
+    "Itanium C++ ABI zero-cost DWARF stack unwinding contract (contracts/boundaries.toml: ffi/glibc-libstdcxx-runtime)",
+]
+
+[[linked_libraries]]
+soname = "libc.so.6"
+path = "/lib64/libc.so.6"
+elf_sha256 = "a5c5ad9d59d3c69eda93aa8f82930ba06cc4e893a113e66c85ad6e96243d53c8"
+trust_status = "pinned-tcb"
+pinned_symbols = [
+    "__cxa_finalize",
+    "__libc_start_main",
+    "memcpy",
+    "memmove",
+    "mmap",
+    "mprotect",
+    "munmap",
+    "posix_memalign",
+    "pthread_create",
+    "pthread_join",
+]
+caller_abi_contracts = [
+    "System V AMD64 x86-64 ELF startup/teardown (__libc_start_main, __cxa_finalize) verified against live probe binary",
+    "Non-overlapping buffer preconditions for memcpy and page-aligned bounds for mmap/mprotect/munmap",
+    "Linux kernel syscall ABI conformance pinned by contracts/kernel-abi.toml (WS-2)",
+]

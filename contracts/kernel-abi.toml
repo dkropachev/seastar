@@ -1,0 +1,739 @@
+# Formal Linux Kernel ABI Contract for Seastar (`dkropachev/cpp-contracts#595`).
+#
+# Documents Seastar's verified Linux syscall surface across reactor event loops,
+# io_uring / linux-aio async I/O rings, POSIX networking, virtual memory, file
+# I/O, and synchronization. Used to:
+#   1. Validate ABI invariants fail-closed (`contracts kernel-abi validate`)
+#   2. Export canonical Docker/OCI seccomp allowlists (`contracts kernel-abi export-seccomp`)
+#   3. Run standalone live host / AWS AMI kernel conformance gates (`contracts --container never kernel-abi check`)
+#   4. Audit caller-side async-ring buffer lifetime & alignment invariants (`contracts kernel-abi audit`)
+
+schema_version = 1
+kind = "kernel-abi-contract"
+repository = "dkropachev/seastar"
+target_os = "linux"
+target_arch = "x86_64"
+supported_arches = ["x86_64", "aarch64"]
+seccomp_default_action = "SCMP_ACT_ERRNO"
+seccomp_errno_ret = 1
+
+# --- Core File & Descriptor I/O ---
+
+[[syscalls]]
+name = "read"
+nr_x86_64 = 0
+nr_aarch64 = 63
+preconditions = ["fd is an open readable file descriptor", "buf points to at least count writable bytes"]
+postconditions = ["returns bytes read in [0, count] or -1 with errno in allowed_errnos"]
+allowed_errnos = ["EAGAIN", "EBADF", "EFAULT", "EINTR", "EINVAL", "EIO", "EISDIR"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "src/core/posix.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "write"
+nr_x86_64 = 1
+nr_aarch64 = 64
+preconditions = ["fd is an open writable file descriptor", "buf points to at least count readable bytes"]
+postconditions = ["returns bytes written in [0, count] or -1 with errno in allowed_errnos"]
+allowed_errnos = ["EAGAIN", "EBADF", "EDQUOT", "EFAULT", "EFBIG", "EINTR", "EINVAL", "EIO", "ENOSPC", "EPERM", "EPIPE"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "src/core/posix.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "openat"
+nr_x86_64 = 257
+nr_aarch64 = 56
+preconditions = ["pathname is a valid NUL-terminated path", "dirfd is AT_FDCWD or open directory fd"]
+postconditions = ["returns new non-negative file descriptor or -1 with errno in allowed_errnos"]
+allowed_errnos = ["EACCES", "EBADF", "EBUSY", "EDQUOT", "EEXIST", "EFAULT", "EFBIG", "EINTR", "EINVAL", "EISDIR", "ELOOP", "EMFILE", "ENAMETOOLONG", "ENFILE", "ENODEV", "ENOENT", "ENOMEM", "ENOSPC", "ENOTDIR", "ENXIO", "EOPNOTSUPP", "EOVERFLOW", "EPERM", "EROFS", "ETXTBSY"]
+source_refs = ["src/core/reactor.cc", "src/core/file.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "close"
+nr_x86_64 = 3
+nr_aarch64 = 57
+preconditions = ["fd is an open file descriptor owned by caller"]
+postconditions = ["releases fd from process descriptor table"]
+allowed_errnos = ["EBADF", "EINTR", "EIO", "ENOSPC", "EDQUOT"]
+source_refs = ["src/core/reactor.cc", "src/core/file.cc", "src/net/posix-stack.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "pread64"
+nr_x86_64 = 17
+nr_aarch64 = 67
+preconditions = ["fd refers to a seekable file", "offset >= 0", "buf points to count writable bytes"]
+postconditions = ["reads at offset without mutating fd cursor; returns 0 at EOF"]
+allowed_errnos = ["EAGAIN", "EBADF", "EFAULT", "EINTR", "EINVAL", "EIO", "EISDIR", "ENXIO", "EOVERFLOW", "ESPIPE"]
+probe = "pread_pwrite"
+source_refs = ["include/seastar/core/posix.hh", "src/core/file.cc"]
+
+[[syscalls]]
+name = "pwrite64"
+nr_x86_64 = 18
+nr_aarch64 = 68
+preconditions = ["fd refers to a seekable file", "offset >= 0", "buf points to count readable bytes"]
+postconditions = ["writes at offset without mutating fd cursor"]
+allowed_errnos = ["EAGAIN", "EBADF", "EDQUOT", "EFAULT", "EFBIG", "EINTR", "EINVAL", "EIO", "ENOSPC", "EPERM", "ESPIPE"]
+source_refs = ["include/seastar/core/posix.hh", "src/core/file.cc"]
+
+[[syscalls]]
+name = "fsync"
+nr_x86_64 = 74
+nr_aarch64 = 82
+preconditions = ["fd is an open descriptor referring to a syncable file or directory"]
+postconditions = ["flushes modified file data and metadata to durable storage"]
+allowed_errnos = ["EBADF", "EDQUOT", "EINTR", "EINVAL", "EIO", "ENOSPC", "EROFS"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "src/core/file.cc"]
+
+[[syscalls]]
+name = "fdatasync"
+nr_x86_64 = 75
+nr_aarch64 = 83
+preconditions = ["fd is an open file descriptor"]
+postconditions = ["flushes modified file data and retrieval metadata to durable storage"]
+allowed_errnos = ["EBADF", "EDQUOT", "EINTR", "EINVAL", "EIO", "ENOSPC", "EROFS"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "src/core/file.cc"]
+
+[[syscalls]]
+name = "fallocate"
+nr_x86_64 = 285
+nr_aarch64 = 47
+preconditions = ["fd is an open regular file descriptor", "offset >= 0", "len > 0"]
+postconditions = ["allocates or manipulates backing disk blocks in [offset, offset + len)"]
+allowed_errnos = ["EBADF", "EFBIG", "EINTR", "EINVAL", "EIO", "ENODEV", "ENOSPC", "ENOSYS", "EOPNOTSUPP", "EPERM", "ESPIPE", "ETXTBSY"]
+source_refs = ["src/core/file.cc"]
+
+[[syscalls]]
+name = "ftruncate"
+nr_x86_64 = 77
+nr_aarch64 = 46
+preconditions = ["fd is an open writable regular file descriptor", "length >= 0"]
+postconditions = ["sets file size to exact length bytes"]
+allowed_errnos = ["EACCES", "EBADF", "EFBIG", "EINTR", "EINVAL", "EIO", "EPERM", "EROFS"]
+source_refs = ["src/core/file.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "fstat"
+nr_x86_64 = 5
+nr_aarch64 = 80
+preconditions = ["fd is an open file descriptor", "statbuf points to writable struct stat"]
+postconditions = ["populates statbuf with descriptor metadata"]
+allowed_errnos = ["EACCES", "EBADF", "EFAULT", "ENOMEM", "EOVERFLOW"]
+source_refs = ["src/core/reactor.cc", "src/core/file.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "statx"
+nr_x86_64 = 332
+nr_aarch64 = 291
+preconditions = ["pathname and statxbuf pointers are valid", "flags contain valid AT_* bits"]
+postconditions = ["populates requested extended file attributes in statxbuf"]
+allowed_errnos = ["EACCES", "EBADF", "EFAULT", "EINVAL", "ELOOP", "ENAMETOOLONG", "ENOENT", "ENOMEM", "ENOSYS", "ENOTDIR"]
+source_refs = ["src/core/file.cc"]
+
+[[syscalls]]
+name = "ioctl"
+nr_x86_64 = 16
+nr_aarch64 = 29
+preconditions = ["fd is an open descriptor supporting request code", "argp matches request ABI"]
+postconditions = ["executes device/filesystem control operation and returns status"]
+allowed_errnos = ["EBADF", "EFAULT", "EINVAL", "ENOTTY", "EOPNOTSUPP", "EPERM"]
+source_refs = ["src/core/reactor.cc", "src/core/file.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "fcntl"
+nr_x86_64 = 72
+nr_aarch64 = 25
+preconditions = ["fd is an open file descriptor", "cmd is a supported F_* command"]
+postconditions = ["reads or updates descriptor flags/locks"]
+allowed_errnos = ["EACCES", "EAGAIN", "EBADF", "EBUSY", "EFAULT", "EINTR", "EINVAL", "EMFILE", "ENOLCK", "EPERM"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "src/core/file.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "pipe2"
+nr_x86_64 = 293
+nr_aarch64 = 59
+preconditions = ["pipefd points to int[2]", "flags are subset of O_CLOEXEC|O_DIRECT|O_NONBLOCK"]
+postconditions = ["creates unidirectional pipe descriptor pair"]
+allowed_errnos = ["EFAULT", "EINVAL", "EMFILE", "ENFILE"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "renameat2"
+nr_x86_64 = 316
+nr_aarch64 = 276
+preconditions = ["oldpath and newpath are valid NUL-terminated paths"]
+postconditions = ["atomically renames directory entry according to flags"]
+allowed_errnos = ["EACCES", "EBADF", "EBUSY", "EDQUOT", "EEXIST", "EFAULT", "EINVAL", "EISDIR", "ELOOP", "EMLINK", "ENAMETOOLONG", "ENOENT", "ENOMEM", "ENOSPC", "ENOSYS", "ENOTDIR", "ENOTEMPTY", "EPERM", "EROFS", "EXDEV"]
+source_refs = ["src/core/reactor.cc"]
+
+# --- Virtual Memory & Memory Barriers ---
+
+[[syscalls]]
+name = "mmap"
+nr_x86_64 = 9
+nr_aarch64 = 222
+preconditions = ["length > 0", "offset is a multiple of system page size"]
+postconditions = ["returns page-aligned virtual address mapping or MAP_FAILED"]
+allowed_errnos = ["EACCES", "EAGAIN", "EBADF", "EEXIST", "EINVAL", "ENFILE", "ENODEV", "ENOMEM", "EOVERFLOW", "EPERM", "ETXTBSY"]
+probe = "mmap_lifecycle"
+source_refs = ["src/core/memory.cc", "src/core/posix.cc", "src/core/reactor.cc", "src/core/systemwide_memory_barrier.cc"]
+
+[[syscalls]]
+name = "munmap"
+nr_x86_64 = 11
+nr_aarch64 = 215
+preconditions = ["addr is page-aligned", "length > 0"]
+postconditions = ["unmaps [addr, addr + length) from process address space"]
+allowed_errnos = ["EINVAL"]
+source_refs = ["src/core/memory.cc", "src/core/posix.cc", "src/core/reactor.cc"]
+
+[[syscalls]]
+name = "mprotect"
+nr_x86_64 = 10
+nr_aarch64 = 226
+preconditions = ["addr is page-aligned", "range is mapped in process address space"]
+postconditions = ["updates memory protections atomically across [addr, addr + len)"]
+allowed_errnos = ["EACCES", "EFAULT", "EINVAL", "ENOMEM"]
+source_refs = ["src/core/reactor.cc", "src/core/systemwide_memory_barrier.cc", "src/core/thread.cc"]
+
+[[syscalls]]
+name = "madvise"
+nr_x86_64 = 28
+nr_aarch64 = 233
+preconditions = ["addr is page-aligned"]
+postconditions = ["applies kernel VM advice; MADV_DONTNEED zero-fills private anonymous pages"]
+allowed_errnos = ["EACCES", "EAGAIN", "EBADF", "EINVAL", "EIO", "ENOMEM", "EPERM"]
+source_refs = ["src/core/memory.cc", "src/core/posix.cc", "src/core/systemwide_memory_barrier.cc"]
+
+[[syscalls]]
+name = "mlock"
+nr_x86_64 = 149
+nr_aarch64 = 228
+preconditions = ["[addr, addr + len) is mapped"]
+postconditions = ["locks virtual memory pages in RAM against swapping"]
+allowed_errnos = ["EAGAIN", "EINVAL", "ENOMEM", "EPERM"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "mbind"
+nr_x86_64 = 237
+nr_aarch64 = 235
+preconditions = ["addr is page-aligned", "mode and nodemask specify valid NUMA policy"]
+postconditions = ["binds NUMA memory policy for mapped range"]
+allowed_errnos = ["EFAULT", "EINVAL", "EIO", "ENOMEM", "EPERM"]
+source_refs = ["src/core/memory.cc", "src/core/reactor.cc"]
+
+[[syscalls]]
+name = "membarrier"
+nr_x86_64 = 324
+nr_aarch64 = 283
+preconditions = ["cmd is supported MEMBARRIER_CMD_*", "flags == 0"]
+postconditions = ["issues systemwide memory barrier establishing cross-shard happens-before ordering"]
+allowed_errnos = ["EINVAL", "ENOSYS", "EPERM"]
+source_refs = ["src/core/systemwide_memory_barrier.cc"]
+
+[[syscalls]]
+name = "futex"
+nr_x86_64 = 202
+nr_aarch64 = 98
+preconditions = ["uaddr is 4-byte aligned atomic word"]
+postconditions = ["FUTEX_WAIT blocks iff *uaddr == val; FUTEX_WAKE wakes up to val waiters"]
+allowed_errnos = ["EACCES", "EAGAIN", "EDEADLK", "EFAULT", "EINTR", "EINVAL", "ENOSYS", "EPERM", "ETIMEDOUT"]
+probe = "futex"
+source_refs = ["src/core/reactor.cc", "src/core/smp.cc"]
+
+# --- Reactor Event Loop, Timers & Notifications ---
+
+[[syscalls]]
+name = "epoll_create1"
+nr_x86_64 = 291
+nr_aarch64 = 20
+preconditions = ["flags is 0 or EPOLL_CLOEXEC"]
+postconditions = ["returns non-negative epoll instance fd"]
+allowed_errnos = ["EINVAL", "EMFILE", "ENFILE", "ENOMEM"]
+probe = "epoll"
+source_refs = ["include/seastar/core/posix.hh", "src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "epoll_ctl"
+nr_x86_64 = 233
+nr_aarch64 = 21
+preconditions = ["epfd is an epoll fd", "op is EPOLL_CTL_ADD|MOD|DEL"]
+postconditions = ["atomically updates epoll interest list; duplicate ADD returns EEXIST"]
+allowed_errnos = ["EBADF", "EEXIST", "EINVAL", "ELOOP", "ENOENT", "ENOMEM", "ENOSPC", "EPERM"]
+source_refs = ["src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "epoll_wait"
+nr_x86_64 = 232
+preconditions = ["epfd is an epoll fd", "maxevents > 0", "events points to maxevents entries"]
+postconditions = ["returns count in [0, maxevents] of ready descriptors or -1 with errno"]
+allowed_errnos = ["EBADF", "EFAULT", "EINTR", "EINVAL"]
+source_refs = ["src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "epoll_pwait"
+nr_x86_64 = 281
+nr_aarch64 = 22
+preconditions = ["epfd is an epoll fd", "maxevents > 0", "sigmask is null or valid sigset_t"]
+postconditions = ["atomically swaps signal mask and waits for ready events"]
+allowed_errnos = ["EBADF", "EFAULT", "EINTR", "EINVAL"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "eventfd2"
+nr_x86_64 = 290
+nr_aarch64 = 19
+preconditions = ["flags are subset of EFD_CLOEXEC|EFD_NONBLOCK|EFD_SEMAPHORE"]
+postconditions = ["returns eventfd descriptor with 64-bit wakeup counter; nonblocking empty read returns EAGAIN"]
+allowed_errnos = ["EAGAIN", "EINVAL", "EMFILE", "ENFILE", "ENODEV", "ENOMEM"]
+probe = "eventfd2"
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "timerfd_create"
+nr_x86_64 = 283
+nr_aarch64 = 85
+preconditions = ["clockid is CLOCK_MONOTONIC or CLOCK_REALTIME", "flags are valid TFD_* bits"]
+postconditions = ["returns timerfd descriptor; disarmed nonblocking read returns EAGAIN"]
+allowed_errnos = ["EINVAL", "EMFILE", "ENFILE", "ENODEV", "ENOMEM", "EPERM"]
+probe = "timerfd"
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "timerfd_settime"
+nr_x86_64 = 286
+nr_aarch64 = 86
+preconditions = ["fd is a timerfd", "new_value tv_nsec in [0, 999999999]"]
+postconditions = ["arms or disarms timerfd expiration delivery"]
+allowed_errnos = ["EBADF", "ECANCELED", "EFAULT", "EINVAL"]
+source_refs = ["src/core/reactor.cc", "src/core/reactor_backend.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "timer_create"
+nr_x86_64 = 222
+nr_aarch64 = 107
+preconditions = ["clockid is valid POSIX clock", "timerid points to writable timer_t"]
+postconditions = ["allocates per-process POSIX interval timer"]
+allowed_errnos = ["EAGAIN", "EINVAL", "ENOMEM", "ENOTSUP"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "timer_settime"
+nr_x86_64 = 223
+nr_aarch64 = 110
+preconditions = ["timerid was created by timer_create", "new_value is valid itimerspec"]
+postconditions = ["arms or disarms POSIX interval timer"]
+allowed_errnos = ["EFAULT", "EINVAL"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "timer_delete"
+nr_x86_64 = 226
+nr_aarch64 = 111
+preconditions = ["timerid was created by timer_create"]
+postconditions = ["disarms and deletes POSIX interval timer"]
+allowed_errnos = ["EINVAL"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "clock_gettime"
+nr_x86_64 = 228
+nr_aarch64 = 113
+preconditions = ["tp points to writable struct timespec"]
+postconditions = ["CLOCK_MONOTONIC values are non-decreasing across calls"]
+allowed_errnos = ["EACCES", "EFAULT", "EINVAL", "ENODEV", "EPERM"]
+probe = "clock_gettime"
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "inotify_init1"
+nr_x86_64 = 294
+nr_aarch64 = 26
+preconditions = ["flags are subset of IN_NONBLOCK|IN_CLOEXEC"]
+postconditions = ["returns inotify descriptor for filesystem notifications"]
+allowed_errnos = ["EINVAL", "EMFILE", "ENFILE", "ENOMEM"]
+source_refs = ["src/core/fsnotify.cc", "src/core/posix.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "inotify_add_watch"
+nr_x86_64 = 254
+nr_aarch64 = 27
+preconditions = ["fd is an inotify descriptor", "pathname is valid NUL-terminated path", "mask != 0"]
+postconditions = ["registers watch descriptor for requested filesystem events"]
+allowed_errnos = ["EACCES", "EBADF", "EEXIST", "EFAULT", "EINVAL", "ENAMETOOLONG", "ENOENT", "ENOMEM", "ENOSPC", "ENOTDIR"]
+source_refs = ["src/core/fsnotify.cc"]
+
+[[syscalls]]
+name = "inotify_rm_watch"
+nr_x86_64 = 255
+nr_aarch64 = 28
+preconditions = ["fd is an inotify descriptor", "wd is an active watch descriptor"]
+postconditions = ["removes watch and queues IN_IGNORED event"]
+allowed_errnos = ["EBADF", "EINVAL"]
+source_refs = ["src/core/fsnotify.cc"]
+
+# --- Asynchronous Kernel I/O Rings (`io_uring` and `linux_aio`) ---
+
+[[syscalls]]
+name = "io_uring_setup"
+nr_x86_64 = 425
+nr_aarch64 = 425
+preconditions = ["entries > 0", "params zero-initialized except requested flags"]
+postconditions = ["creates io_uring fd and returns validated SQ/CQ ring offsets"]
+allowed_errnos = ["EFAULT", "EINVAL", "EMFILE", "ENFILE", "ENOMEM", "ENOSYS", "EPERM"]
+probe = "io_uring"
+source_refs = ["src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "io_uring_enter"
+nr_x86_64 = 426
+nr_aarch64 = 426
+preconditions = ["fd is a live io_uring fd", "all submitted SQE buffers remain pinned and unaliased until CQE reap"]
+postconditions = ["submits up to to_submit SQEs and optionally waits for min_complete CQEs"]
+allowed_errnos = ["EAGAIN", "EBADF", "EBADFD", "EBUSY", "EFAULT", "EINTR", "EINVAL", "ENXIO", "EOPNOTSUPP", "EOWNERDEAD"]
+source_refs = ["src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "io_uring_register"
+nr_x86_64 = 427
+nr_aarch64 = 427
+preconditions = ["fd is a live io_uring fd", "opcode and arg match Linux io_uring_register ABI"]
+postconditions = ["registers/unregisters fixed files, buffers, or eventfds with ring"]
+allowed_errnos = ["EBADF", "EBUSY", "EFAULT", "EINVAL", "EMFILE", "ENOMEM", "ENXIO", "EOPNOTSUPP", "EPERM"]
+source_refs = ["src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "io_setup"
+nr_x86_64 = 206
+nr_aarch64 = 0
+preconditions = ["nr_events > 0", "*ctx_idp == 0"]
+postconditions = ["creates linux_aio context handle in *ctx_idp"]
+allowed_errnos = ["EAGAIN", "EFAULT", "EINVAL", "ENOMEM", "ENOSYS", "EPERM"]
+probe = "linux_aio"
+source_refs = ["src/core/linux-aio.cc", "src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "io_submit"
+nr_x86_64 = 209
+nr_aarch64 = 2
+preconditions = ["ctx_id is live", "all submitted iocb buffers remain pinned and aligned until io_getevents reap"]
+postconditions = ["queues up to nr iocbs and returns submitted count"]
+allowed_errnos = ["EAGAIN", "EBADF", "EFAULT", "EINVAL", "ENOMEM", "ENOSYS", "EPERM"]
+source_refs = ["src/core/linux-aio.cc", "src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "io_getevents"
+nr_x86_64 = 208
+nr_aarch64 = 4
+preconditions = ["ctx_id is live", "events points to writable io_event[nr]"]
+postconditions = ["reaps completed linux_aio events without silently dropping completions"]
+allowed_errnos = ["EFAULT", "EINTR", "EINVAL", "ENOSYS"]
+source_refs = ["src/core/linux-aio.cc", "src/core/reactor_backend.cc", "src/core/reactor.cc"]
+
+[[syscalls]]
+name = "io_destroy"
+nr_x86_64 = 207
+nr_aarch64 = 1
+preconditions = ["ctx_id is live", "no in-flight buffers freed prior to cancellation completion"]
+postconditions = ["cancels pending iocbs and destroys linux_aio context"]
+allowed_errnos = ["EFAULT", "EINVAL", "ENOSYS"]
+source_refs = ["src/core/linux-aio.cc", "src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "io_cancel"
+nr_x86_64 = 210
+nr_aarch64 = 3
+preconditions = ["ctx_id is live", "iocb points to a previously submitted request"]
+postconditions = ["attempts cancellation and writes result io_event when canceled"]
+allowed_errnos = ["EAGAIN", "EFAULT", "EINVAL", "ENOSYS"]
+source_refs = ["src/core/linux-aio.cc"]
+
+# --- POSIX Socket & Network Stack ---
+
+[[syscalls]]
+name = "socket"
+nr_x86_64 = 41
+nr_aarch64 = 198
+preconditions = ["domain, type, and protocol specify a supported Linux socket"]
+postconditions = ["returns non-negative socket descriptor"]
+allowed_errnos = ["EACCES", "EAFNOSUPPORT", "EINVAL", "EMFILE", "ENFILE", "ENOBUFS", "ENOMEM", "EPROTONOSUPPORT"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "socketpair"
+nr_x86_64 = 53
+nr_aarch64 = 199
+preconditions = ["sv points to int[2]", "domain is AF_UNIX"]
+postconditions = ["returns connected pair of nonblocking descriptors"]
+allowed_errnos = ["EAFNOSUPPORT", "EFAULT", "EMFILE", "ENFILE", "EOPNOTSUPP", "EPROTONOSUPPORT"]
+probe = "socketpair_nonblock"
+source_refs = ["include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "bind"
+nr_x86_64 = 49
+nr_aarch64 = 200
+preconditions = ["sockfd is a socket descriptor", "addr points to addrlen readable bytes"]
+postconditions = ["binds local address to socket"]
+allowed_errnos = ["EACCES", "EADDRINUSE", "EADDRNOTAVAIL", "EBADF", "EFAULT", "EINVAL", "ELOOP", "ENAMETOOLONG", "ENOENT", "ENOMEM", "ENOTDIR", "ENOTSOCK", "EROFS"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "listen"
+nr_x86_64 = 50
+nr_aarch64 = 201
+preconditions = ["sockfd is a bound stream/seqpacket socket"]
+postconditions = ["marks socket as passive listener with bounded accept backlog"]
+allowed_errnos = ["EADDRINUSE", "EBADF", "ENOTSOCK", "EOPNOTSUPP"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "accept4"
+nr_x86_64 = 288
+nr_aarch64 = 242
+preconditions = ["sockfd is a listening socket", "flags are subset of SOCK_NONBLOCK|SOCK_CLOEXEC"]
+postconditions = ["dequeues pending connection or returns EAGAIN when nonblocking"]
+allowed_errnos = ["EAGAIN", "EBADF", "ECONNABORTED", "EFAULT", "EINTR", "EINVAL", "EMFILE", "ENFILE", "ENOBUFS", "ENOMEM", "ENOTSOCK", "EOPNOTSUPP", "EPERM", "EPROTO"]
+source_refs = ["include/seastar/core/posix.hh", "src/net/posix-stack.cc"]
+
+[[syscalls]]
+name = "connect"
+nr_x86_64 = 42
+nr_aarch64 = 203
+preconditions = ["sockfd is a socket descriptor", "addr points to addrlen readable bytes"]
+postconditions = ["initiates connection; nonblocking sockets may return EINPROGRESS"]
+allowed_errnos = ["EACCES", "EADDRINUSE", "EADDRNOTAVAIL", "EAFNOSUPPORT", "EAGAIN", "EALREADY", "EBADF", "ECONNREFUSED", "EFAULT", "EINPROGRESS", "EINTR", "EISCONN", "ENETUNREACH", "ENOTSOCK", "EPERM", "EPROTOTYPE", "ETIMEDOUT"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "src/core/reactor_backend.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "sendmsg"
+nr_x86_64 = 46
+nr_aarch64 = 211
+preconditions = ["sockfd is a socket descriptor", "msghdr iovecs remain valid across call"]
+postconditions = ["returns bytes accepted (may be short) or -1 with errno in allowed_errnos"]
+allowed_errnos = ["EACCES", "EAGAIN", "EALREADY", "EBADF", "ECONNRESET", "EDESTADDRREQ", "EFAULT", "EINTR", "EINVAL", "EISCONN", "EMSGSIZE", "ENOBUFS", "ENOMEM", "ENOTCONN", "ENOTSOCK", "EOPNOTSUPP", "EPIPE"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "src/core/reactor_backend.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "recvmsg"
+nr_x86_64 = 47
+nr_aarch64 = 212
+preconditions = ["sockfd is a socket descriptor", "msghdr iovecs remain writable across call"]
+postconditions = ["returns bytes read (0 on stream EOF, may be short) or -1 with errno in allowed_errnos"]
+allowed_errnos = ["EAGAIN", "EBADF", "ECONNREFUSED", "ECONNRESET", "EFAULT", "EINTR", "EINVAL", "ENOMEM", "ENOTCONN", "ENOTSOCK"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "src/core/reactor_backend.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "sendto"
+nr_x86_64 = 44
+nr_aarch64 = 206
+preconditions = ["sockfd is a socket descriptor", "buf points to len readable bytes"]
+postconditions = ["transmits datagram or stream bytes (may be short)"]
+allowed_errnos = ["EACCES", "EAGAIN", "EALREADY", "EBADF", "ECONNRESET", "EDESTADDRREQ", "EFAULT", "EINTR", "EINVAL", "EISCONN", "EMSGSIZE", "ENOBUFS", "ENOMEM", "ENOTCONN", "ENOTSOCK", "EOPNOTSUPP", "EPIPE"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "recvfrom"
+nr_x86_64 = 45
+nr_aarch64 = 207
+preconditions = ["sockfd is a socket descriptor", "buf points to len writable bytes"]
+postconditions = ["receives datagram or stream bytes (may be short)"]
+allowed_errnos = ["EAGAIN", "EBADF", "ECONNREFUSED", "ECONNRESET", "EFAULT", "EINTR", "EINVAL", "ENOMEM", "ENOTCONN", "ENOTSOCK"]
+source_refs = ["src/net/posix-stack.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "setsockopt"
+nr_x86_64 = 54
+nr_aarch64 = 208
+preconditions = ["sockfd is a socket descriptor", "optval points to optlen readable bytes"]
+postconditions = ["configures requested socket option"]
+allowed_errnos = ["EBADF", "EFAULT", "EINVAL", "ENOPROTOOPT", "ENOTSOCK", "EPERM"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "getsockopt"
+nr_x86_64 = 55
+nr_aarch64 = 209
+preconditions = ["sockfd is a socket descriptor", "optval and optlen point to writable memory"]
+postconditions = ["retrieves current socket option value"]
+allowed_errnos = ["EBADF", "EFAULT", "EINVAL", "ENOPROTOOPT", "ENOTSOCK"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "include/seastar/core/posix.hh"]
+
+[[syscalls]]
+name = "shutdown"
+nr_x86_64 = 48
+nr_aarch64 = 210
+preconditions = ["sockfd is a socket descriptor", "how is SHUT_RD|SHUT_WR|SHUT_RDWR"]
+postconditions = ["disables further receptions and/or transmissions on socket"]
+allowed_errnos = ["EBADF", "EINVAL", "ENOTCONN", "ENOTSOCK"]
+source_refs = ["src/net/posix-stack.cc", "src/core/reactor.cc", "src/core/reactor_backend.cc", "include/seastar/core/posix.hh"]
+
+# --- Signals, Threads, Scheduling & Process Lifecycle ---
+
+[[syscalls]]
+name = "rt_sigaction"
+nr_x86_64 = 13
+nr_aarch64 = 134
+preconditions = ["signum is valid signal other than SIGKILL/SIGSTOP"]
+postconditions = ["installs or queries signal disposition"]
+allowed_errnos = ["EFAULT", "EINVAL"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "rt_sigprocmask"
+nr_x86_64 = 14
+nr_aarch64 = 135
+preconditions = ["how is SIG_BLOCK|SIG_UNBLOCK|SIG_SETMASK"]
+postconditions = ["updates calling thread signal mask"]
+allowed_errnos = ["EFAULT", "EINVAL"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "rt_sigreturn"
+nr_x86_64 = 15
+nr_aarch64 = 139
+preconditions = ["invoked solely by kernel signal trampoline upon handler return"]
+postconditions = ["restores interrupted thread context and signal mask"]
+allowed_errnos = ["EFAULT"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "kill"
+nr_x86_64 = 62
+nr_aarch64 = 129
+preconditions = ["sig is 0 or a valid signal number"]
+postconditions = ["delivers signal to target process/group"]
+allowed_errnos = ["EINVAL", "EPERM", "ESRCH"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "wait4"
+nr_x86_64 = 61
+nr_aarch64 = 260
+preconditions = ["options contain valid W* flags"]
+postconditions = ["reaps child process status when available"]
+allowed_errnos = ["ECHILD", "EFAULT", "EINTR", "EINVAL"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "gettid"
+nr_x86_64 = 186
+nr_aarch64 = 178
+preconditions = ["invoked from a live Linux thread"]
+postconditions = ["returns positive kernel thread ID"]
+allowed_errnos = []
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "getrlimit"
+nr_x86_64 = 97
+nr_aarch64 = 163
+preconditions = ["resource is a valid RLIMIT_* constant", "rlim points to writable struct rlimit"]
+postconditions = ["populates current soft and hard resource limits"]
+allowed_errnos = ["EFAULT", "EINVAL"]
+source_refs = ["src/core/reactor_backend.cc"]
+
+[[syscalls]]
+name = "sched_setaffinity"
+nr_x86_64 = 203
+nr_aarch64 = 122
+preconditions = ["mask points to cpusetsize readable bytes"]
+postconditions = ["pins shard reactor thread to specified CPU mask"]
+allowed_errnos = ["EFAULT", "EINVAL", "EPERM", "ESRCH"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "sched_getaffinity"
+nr_x86_64 = 204
+nr_aarch64 = 123
+preconditions = ["mask points to cpusetsize writable bytes"]
+postconditions = ["retrieves thread CPU affinity mask"]
+allowed_errnos = ["EFAULT", "EINVAL", "ESRCH"]
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "exit"
+nr_x86_64 = 60
+nr_aarch64 = 93
+preconditions = ["calling thread has completed shard teardown"]
+postconditions = ["terminates calling thread cleanly"]
+allowed_errnos = []
+source_refs = ["src/core/reactor.cc"]
+
+[[syscalls]]
+name = "exit_group"
+nr_x86_64 = 231
+nr_aarch64 = 94
+preconditions = ["all Seastar shards have finished graceful shutdown"]
+postconditions = ["terminates process with exit status"]
+allowed_errnos = []
+source_refs = ["src/core/reactor.cc"]
+
+# --- Formal Async I/O Ring Contracts ---
+
+[[async_rings]]
+kind = "io_uring"
+opcodes = [
+    "IORING_OP_NOP",
+    "IORING_OP_READ",
+    "IORING_OP_READV",
+    "IORING_OP_WRITE",
+    "IORING_OP_WRITEV",
+    "IORING_OP_FSYNC",
+    "IORING_OP_POLL_ADD",
+    "IORING_OP_ASYNC_CANCEL",
+    "IORING_OP_ACCEPT",
+    "IORING_OP_CONNECT",
+    "IORING_OP_RECV",
+    "IORING_OP_RECVMSG",
+    "IORING_OP_SEND",
+    "IORING_OP_SENDMSG",
+]
+requires_buffer_pinned_until_completion = true
+requires_o_direct_alignment = 512
+allowed_completion_errnos = [
+    "EAGAIN",
+    "EBADF",
+    "ECANCELED",
+    "ECONNABORTED",
+    "ECONNREFUSED",
+    "ECONNRESET",
+    "EINTR",
+    "EINVAL",
+    "EIO",
+    "ENOMEM",
+    "ENOSPC",
+    "EPIPE",
+    "ETIMEDOUT",
+]
+cq_overflow_no_silent_drop = true
+cancel_posts_deterministic_cqe = true
+required_syscalls = ["io_uring_setup", "io_uring_enter", "io_uring_register"]
+source_refs = ["src/core/reactor_backend.cc", "src/core/file.cc"]
+
+[[async_rings]]
+kind = "linux_aio"
+opcodes = [
+    "IOCB_CMD_PREAD",
+    "IOCB_CMD_PWRITE",
+    "IOCB_CMD_PREADV",
+    "IOCB_CMD_PWRITEV",
+    "IOCB_CMD_FSYNC",
+    "IOCB_CMD_FDSYNC",
+    "IOCB_CMD_POLL",
+]
+requires_buffer_pinned_until_completion = true
+requires_o_direct_alignment = 512
+allowed_completion_errnos = [
+    "EAGAIN",
+    "EBADF",
+    "ECANCELED",
+    "EINTR",
+    "EINVAL",
+    "EIO",
+    "ENOMEM",
+    "ENOSPC",
+]
+cq_overflow_no_silent_drop = true
+cancel_posts_deterministic_cqe = true
+required_syscalls = ["io_setup", "io_submit", "io_getevents", "io_destroy", "io_cancel"]
+source_refs = ["src/core/linux-aio.cc", "src/core/reactor_backend.cc", "src/core/file.cc"]

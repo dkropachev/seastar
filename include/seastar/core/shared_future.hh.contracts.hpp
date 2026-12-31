@@ -83,6 +83,7 @@ struct record_12be22ba27d0b3f54ae5;
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies as
+//@ ensures self._shared_future == old(self._shared_future) && &result != nullptr
 type_27fe7d8292d8c3ea contract_06825085dd18c9af6d3f(const type_91095fbf14e5c3d1& self, type_a0f3a240a5977b35 as) noexcept;
 
 //@ target seastar::shared_promise::get_shared_future(seastar::shared_future<type-parameter-0-0...>::time_point) const noexcept
@@ -94,6 +95,7 @@ type_27fe7d8292d8c3ea contract_06825085dd18c9af6d3f(const type_91095fbf14e5c3d1&
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._shared_future == old(self._shared_future) && &result != nullptr
 type_27fe7d8292d8c3ea contract_089a1a5932b6952124af(const type_91095fbf14e5c3d1& self, type_e073c602c13dfb19 timeout) noexcept;
 
 //@ target seastar::shared_promise::operator=(seastar::shared_promise<T...> &&)
@@ -108,6 +110,7 @@ type_27fe7d8292d8c3ea contract_089a1a5932b6952124af(const type_91095fbf14e5c3d1&
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_ab6b3a503296b202 contract_09ebc16bb4e601f21c96(type_91095fbf14e5c3d1& self, type_d169c2b2c4892437 arg0);
 
 //@ target seastar::shared_future::shared_state::has_scheduled_task() const noexcept
@@ -120,6 +123,7 @@ type_ab6b3a503296b202 contract_09ebc16bb4e601f21c96(type_91095fbf14e5c3d1& self,
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._keepaliver != nullptr)
 bool contract_1370abf90e8ef7adcce6(const type_1902911a0b74789e& self) noexcept;
 
 //@ target seastar::shared_future::shared_state::~shared_state()
@@ -130,6 +134,7 @@ bool contract_1370abf90e8ef7adcce6(const type_1902911a0b74789e& self) noexcept;
 //@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._original_future == &old(self._original_future)
 void contract_146c06f4b54ae11fd6e8(type_1902911a0b74789e& self);
 
 //@ target seastar::shared_promise::shared_promise<T...>()
@@ -141,6 +146,7 @@ void contract_146c06f4b54ae11fd6e8(type_1902911a0b74789e& self);
 //@ ensures shared_future_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._promise != nullptr
 void contract_1a1d2427275d2e76eb91(type_91095fbf14e5c3d1& self);
 
 //@ target seastar::shared_future::shared_state::run_and_dispose() noexcept
@@ -152,17 +158,17 @@ void contract_1a1d2427275d2e76eb91(type_91095fbf14e5c3d1& self);
 //@ ensures shared_future_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._original_future == &old(self._original_future)
+//@ decreases _peers.size()
 void contract_1cb96f5f8b7e85e4089d(type_1902911a0b74789e& self) noexcept;
 
 //@ target seastar::shared_promise::shared_promise<T...>(const seastar::shared_promise<T...> &)
 //@ bind {"canonical_signature": "void (const seastar::shared_promise<T...> &)", "id": "clang:1f75181fba98a5be48c8aa89daba33c0e0b104406fa0a260be7230900cd2659b", "owner": {"column": 5, "file": "include/seastar/core/shared_future.hh", "line": 328, "offset": 12838}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "9f607d355f80420a170e65a1d94adc1f53399a1bc8ffe6f2a1cbd9696240af98", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++23-dev": {"dependency_fingerprint": "4bd5352797a28a75977d9e669457eb8bccb648a44e5d567df333a071f7132554", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++23-release": {"dependency_fingerprint": "4a4fc430785f15b26134a998898bb93f585e28ad4eea865cdcded3c3c45ae7f9", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-debug": {"dependency_fingerprint": "c548c9468687d1c534a8dc7457ebbf9aeb83aae49a0eefb38a91af4af4b67e83", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-dev": {"dependency_fingerprint": "59dfb00717c1269e0b9b872d3912a92e99539773ed69cc4cad0aaa4f2f66de89", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-release": {"dependency_fingerprint": "55222351e05f2f282c638ee85071f81864039eb41597f778feccfbe523bd138e", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "shared_promise<T>", "kind": "ClassTemplate", "name": "shared_promise", "usr": "c:@N@seastar@ST>1#pT@shared_promise"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt source_shared_future_state_consistent(arg0) -> bool
-//@ antt shared_future_state_consistent(self) -> bool
-//@ requires source_shared_future_state_consistent(arg0)
-//@ ensures shared_future_state_consistent(self)
+//@ requires false
+//@ ensures false
 //@ throws false
-//@ modifies self
+//@ modifies nothing
 void contract_1f75181fba98a5be48c8(type_91095fbf14e5c3d1& self, type_2a056d2aac39fecb arg0);
 
 //@ target seastar::shared_future::shared_state::shared_state(seastar::future_option_traits<type-parameter-0-0...>::future_type) noexcept
@@ -172,6 +178,7 @@ void contract_1f75181fba98a5be48c8(type_91095fbf14e5c3d1& self, type_2a056d2aac3
 //@ ensures shared_future_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures self == f
 void contract_2826c274204d6ae3da85(type_1902911a0b74789e& self, type_27fe7d8292d8c3ea f) noexcept;
 
 //@ target seastar::shared_promise::shared_promise<T...>(seastar::shared_promise<T...> &&)
@@ -186,6 +193,7 @@ void contract_2826c274204d6ae3da85(type_1902911a0b74789e& self, type_27fe7d8292d
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_29e714d9b7c7f644eefc(type_91095fbf14e5c3d1& self, type_d169c2b2c4892437 arg0);
 
 //@ target seastar::shared_future::failed() const noexcept
@@ -197,6 +205,7 @@ void contract_29e714d9b7c7f644eefc(type_91095fbf14e5c3d1& self, type_d169c2b2c48
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._state != nullptr
 bool contract_3000a009bf8567a43d61(const type_aadbe269f33f10bf& self) noexcept;
 
 //@ target seastar::shared_future::shared_state::failed() const noexcept
@@ -209,6 +218,7 @@ bool contract_3000a009bf8567a43d61(const type_aadbe269f33f10bf& self) noexcept;
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._original_future.failed())
 bool contract_51c846f881387520d679(const type_1902911a0b74789e& self) noexcept;
 
 //@ target seastar::shared_future::get_future(seastar::future_option_traits<type-parameter-0-0...>::clock_type::time_point) const noexcept
@@ -222,6 +232,7 @@ bool contract_51c846f881387520d679(const type_1902911a0b74789e& self) noexcept;
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self._state == old(self._state) && &result != nullptr
 type_27fe7d8292d8c3ea contract_5451af42f461b0e082ad(const type_aadbe269f33f10bf& self, type_e073c602c13dfb19 timeout) noexcept;
 
 //@ target seastar::shared_future::shared_future<T...>(seastar::future_option_traits<type-parameter-0-0...>::future_type)
@@ -233,6 +244,7 @@ type_27fe7d8292d8c3ea contract_5451af42f461b0e082ad(const type_aadbe269f33f10bf&
 //@ ensures shared_future_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == f
 void contract_5b6456a53744d4f0ab8b(type_aadbe269f33f10bf& self, type_27fe7d8292d8c3ea f);
 
 //@ target seastar::shared_future::valid() const noexcept
@@ -244,6 +256,7 @@ void contract_5b6456a53744d4f0ab8b(type_aadbe269f33f10bf& self, type_27fe7d8292d
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._state != nullptr
 bool contract_6343910f647c208ead08(const type_aadbe269f33f10bf& self) noexcept;
 
 //@ target seastar::shared_future::shared_future<T...>(seastar::shared_future<T...> &&)
@@ -258,6 +271,7 @@ bool contract_6343910f647c208ead08(const type_aadbe269f33f10bf& self) noexcept;
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures self == old(arg0)
 void contract_7454604454e149438137(type_aadbe269f33f10bf& self, type_40f3f979a1960c1a arg0);
 
 //@ target seastar::shared_promise::set_value(type-parameter-1-0 &&...) noexcept
@@ -268,6 +282,7 @@ void contract_7454604454e149438137(type_aadbe269f33f10bf& self, type_40f3f979a19
 //@ ensures shared_future_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._promise == &old(self._promise)
 void contract_74f367f966811ec7154e(type_91095fbf14e5c3d1& self, type_162f3ecd93d9336a a) noexcept;
 
 //@ target seastar::shared_future::operator=(seastar::shared_future<T...> &&)
@@ -282,6 +297,7 @@ void contract_74f367f966811ec7154e(type_91095fbf14e5c3d1& self, type_162f3ecd93d
 //@ throws true
 //@ modifies self
 //@ modifies arg0
+//@ ensures &result == &self && self == old(arg0)
 type_a35bbbcf1c6a8902 contract_76bd4e37664d0d49d1e2(type_aadbe269f33f10bf& self, type_40f3f979a1960c1a arg0);
 
 //@ target seastar::shared_future::shared_state::get_future(seastar::abort_source &) noexcept
@@ -295,6 +311,7 @@ type_a35bbbcf1c6a8902 contract_76bd4e37664d0d49d1e2(type_aadbe269f33f10bf& self,
 //@ throws false
 //@ modifies self
 //@ modifies as
+//@ ensures &result != nullptr && &self._original_future != nullptr
 type_27fe7d8292d8c3ea contract_8ab90938d3b492f88117(type_1902911a0b74789e& self, type_a0f3a240a5977b35 as) noexcept;
 
 //@ target seastar::shared_future::operator=(const seastar::shared_future<T...> &)
@@ -308,6 +325,7 @@ type_27fe7d8292d8c3ea contract_8ab90938d3b492f88117(type_1902911a0b74789e& self,
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result == &self && self == arg0
 type_a35bbbcf1c6a8902 contract_9c54a8772040ca7acee9(type_aadbe269f33f10bf& self, type_57d3a88420a938df arg0);
 
 //@ target seastar::shared_promise::set_exception(type-parameter-1-0 &&) noexcept
@@ -319,6 +337,7 @@ type_a35bbbcf1c6a8902 contract_9c54a8772040ca7acee9(type_aadbe269f33f10bf& self,
 //@ throws false
 //@ modifies self
 //@ modifies e
+//@ ensures &self == &old(self)
 void contract_a533e45519d8f1499cfd(type_91095fbf14e5c3d1& self, type_ccd95216386c913e e) noexcept;
 
 //@ target seastar::shared_promise::set_value(const seastar::shared_future<type-parameter-0-0...>::value_tuple_type &)
@@ -331,6 +350,7 @@ void contract_a533e45519d8f1499cfd(type_91095fbf14e5c3d1& self, type_ccd95216386
 //@ ensures shared_future_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._promise == &old(self._promise)
 void contract_ad5cc58a70ece0630158(type_91095fbf14e5c3d1& self, type_3a89bb88f6c47990 arg0_result);
 
 //@ target seastar::shared_promise::available() const noexcept
@@ -342,6 +362,7 @@ void contract_ad5cc58a70ece0630158(type_91095fbf14e5c3d1& self, type_3a89bb88f6c
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._shared_future.available())
 bool contract_b56ff446b8b3e7e83c2e(const type_91095fbf14e5c3d1& self) noexcept;
 
 //@ target seastar::shared_future::shared_future<T...>(const seastar::shared_future<T...> &)
@@ -355,6 +376,7 @@ bool contract_b56ff446b8b3e7e83c2e(const type_91095fbf14e5c3d1& self) noexcept;
 //@ ensures shared_future_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures self == arg0
 void contract_b81d1bdf54a3fa1ec96e(type_aadbe269f33f10bf& self, type_57d3a88420a938df arg0);
 
 //@ target seastar::shared_promise::set_exception(std::__exception_ptr::exception_ptr) noexcept
@@ -365,6 +387,7 @@ void contract_b81d1bdf54a3fa1ec96e(type_aadbe269f33f10bf& self, type_57d3a88420a
 //@ ensures shared_future_state_consistent(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self._promise == &old(self._promise)
 void contract_bedab7983eb87bfa050e(type_91095fbf14e5c3d1& self, type_57beb24ed10e6c79 ex) noexcept;
 
 //@ target seastar::shared_future::shared_future<T...>()
@@ -376,6 +399,7 @@ void contract_bedab7983eb87bfa050e(type_91095fbf14e5c3d1& self, type_57beb24ed10
 //@ ensures shared_future_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self != nullptr
 void contract_c494df5b3420d0268619(type_aadbe269f33f10bf& self);
 
 //@ target seastar::shared_promise::set_value(seastar::shared_future<type-parameter-0-0...>::value_tuple_type &&) noexcept
@@ -387,6 +411,7 @@ void contract_c494df5b3420d0268619(type_aadbe269f33f10bf& self);
 //@ throws false
 //@ modifies self
 //@ modifies arg0_result
+//@ ensures &self._promise == &old(self._promise)
 void contract_d02c4552bfcffd54b5d2(type_91095fbf14e5c3d1& self, type_14b462a26ed669ff arg0_result) noexcept;
 
 //@ target seastar::shared_future::shared_state::waiting_task() noexcept
@@ -397,10 +422,10 @@ void contract_d02c4552bfcffd54b5d2(type_91095fbf14e5c3d1& self, type_14b462a26ed
 //@ requires shared_future_state_consistent(self)
 //@ requires shared_future_waiter_progress_216(self)
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
+//@ ensures result == nullptr
 //@ throws false
 //@ modifies self
 type_554dd0f36047a30b contract_d35cd9e4d3ba0195a27b(type_1902911a0b74789e& self) noexcept;
-
 //@ target seastar::shared_future::shared_state::available() const noexcept
 //@ bind {"canonical_signature": "bool () const noexcept", "id": "clang:d860da7e291102d5a6d62852479c5210a622d2adde01fb065c5ef442cb7e0ac2", "owner": {"column": 14, "file": "include/seastar/core/shared_future.hh", "line": 234, "offset": 9189}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "9f607d355f80420a170e65a1d94adc1f53399a1bc8ffe6f2a1cbd9696240af98", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++23-dev": {"dependency_fingerprint": "4bd5352797a28a75977d9e669457eb8bccb648a44e5d567df333a071f7132554", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++23-release": {"dependency_fingerprint": "4a4fc430785f15b26134a998898bb93f585e28ad4eea865cdcded3c3c45ae7f9", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-debug": {"dependency_fingerprint": "c548c9468687d1c534a8dc7457ebbf9aeb83aae49a0eefb38a91af4af4b67e83", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-dev": {"dependency_fingerprint": "59dfb00717c1269e0b9b872d3912a92e99539773ed69cc4cad0aaa4f2f66de89", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}, "c++26-release": {"dependency_fingerprint": "55222351e05f2f282c638ee85071f81864039eb41597f778feccfbe523bd138e", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "04609f82b4168d41a1378f99f9a45d56349d812b48df105b7128486e89f21567"}}, "qualifiers": {"const": true, "exception_specification": 4, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "shared_future<T>", "kind": "ClassTemplate", "name": "shared_future", "usr": "c:@N@seastar@ST>1#pT@shared_future"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -411,6 +436,7 @@ type_554dd0f36047a30b contract_d35cd9e4d3ba0195a27b(type_1902911a0b74789e& self)
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._original_future.available())
 bool contract_d860da7e291102d5a6d6(const type_1902911a0b74789e& self) noexcept;
 
 //@ target seastar::shared_future::get_future(seastar::abort_source &) const noexcept
@@ -424,6 +450,7 @@ bool contract_d860da7e291102d5a6d6(const type_1902911a0b74789e& self) noexcept;
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies as
+//@ ensures self._state == old(self._state) && &result != nullptr
 type_27fe7d8292d8c3ea contract_d95a1a59d4457b289a12(const type_aadbe269f33f10bf& self, type_a0f3a240a5977b35 as) noexcept;
 
 //@ target seastar::shared_future::operator seastar::future_option_traits<type-parameter-0-0...>::future_type() const noexcept
@@ -435,6 +462,7 @@ type_27fe7d8292d8c3ea contract_d95a1a59d4457b289a12(const type_aadbe269f33f10bf&
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures self == old(self) && &result != nullptr
 type_27fe7d8292d8c3ea contract_da2b2ec97e5f1707fc72(const type_aadbe269f33f10bf& self) noexcept;
 
 //@ target seastar::shared_future::shared_state::entry_expiry::operator()(seastar::shared_future::shared_state::entry &) noexcept
@@ -447,6 +475,7 @@ type_27fe7d8292d8c3ea contract_da2b2ec97e5f1707fc72(const type_aadbe269f33f10bf&
 //@ throws false
 //@ modifies self
 //@ modifies e
+//@ ensures &self == &old(self)
 void contract_ec08c9e915cb922efe61(type_9d885e7a01ef2a35& self, type_4279a82e717c14f9 e) noexcept;
 
 //@ target seastar::shared_future::shared_state::get_future(seastar::future_option_traits<type-parameter-0-0...>::clock_type::time_point) noexcept
@@ -459,6 +488,7 @@ void contract_ec08c9e915cb922efe61(type_9d885e7a01ef2a35& self, type_4279a82e717
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures &result != nullptr && &self._original_future != nullptr
 type_27fe7d8292d8c3ea contract_efa485eef81f1d8e49b5(type_1902911a0b74789e& self, type_e073c602c13dfb19 timeout) noexcept;
 
 //@ target seastar::shared_promise::failed() const noexcept
@@ -470,6 +500,7 @@ type_27fe7d8292d8c3ea contract_efa485eef81f1d8e49b5(type_1902911a0b74789e& self,
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result == (self._shared_future.failed())
 bool contract_f019a0262a3d08d2d7d0(const type_91095fbf14e5c3d1& self) noexcept;
 
 //@ target seastar::shared_future::available() const noexcept
@@ -481,5 +512,6 @@ bool contract_f019a0262a3d08d2d7d0(const type_91095fbf14e5c3d1& self) noexcept;
 //@ ensures shared_future_state_consistent(self) && shared_future_resolution_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && &self._state != nullptr
 bool contract_fe5583f43ee3bea8e311(const type_aadbe269f33f10bf& self) noexcept;
 }

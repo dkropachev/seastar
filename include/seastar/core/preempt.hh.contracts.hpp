@@ -40,6 +40,7 @@ bool contract_869998ce445ff0339471() noexcept;
 //@ ensures preemption_slot_bound(result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_58b35b6b43d3ab1a contract_bec8ab6b5851dcb5b991() noexcept;
 
 //@ target seastar::internal::monitor_need_preempt() noexcept

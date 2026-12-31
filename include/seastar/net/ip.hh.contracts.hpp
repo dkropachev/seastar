@@ -173,6 +173,7 @@ struct record_d8c99f8021bef7a5d4a0;
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._inet == &old(self._inet)
 void contract_02838cdfd896b79c1cd8(type_cec6a0029c79546b& self, type_6a07a909a45b1716 func);
 
 //@ target seastar::net::ipv4::hw_features() const
@@ -184,6 +185,7 @@ void contract_02838cdfd896b79c1cd8(type_cec6a0029c79546b& self, type_6a07a909a45
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_fdc9493a956ec47c contract_038c0ce0d2d40cff8a6a(const type_d5266c54f9ea6258& self);
 
 //@ target seastar::net::ipv4_l4::inet() const
@@ -193,6 +195,7 @@ type_fdc9493a956ec47c contract_038c0ce0d2d40cff8a6a(const type_d5266c54f9ea6258&
 //@ antt ipv4_routing_state_consistent(self, result) -> bool
 //@ requires on_reactor_shard(self)
 //@ ensures ipv4_routing_state_consistent(self, result)
+//@ ensures result == self._inet
 //@ throws true
 //@ modifies nothing
 type_0e16d305c70ee0b6 contract_07ef759f6b95f1ce6296(const type_cec6a0029c79546b& self);
@@ -208,6 +211,7 @@ type_0e16d305c70ee0b6 contract_07ef759f6b95f1ce6296(const type_cec6a0029c79546b&
 //@ ensures ipv4_packet_dispatch_live(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr && &self._inet != nullptr
 type_2651374fbb2ef9c7 contract_0dc21a468b45fece0746(type_cec6a0029c79546b& self, type_7779c3ff5f793192 to);
 
 //@ target seastar::net::ipv4_traits::udp_pseudo_header_checksum(seastar::net::checksummer &, seastar::net::ipv4_address, seastar::net::ipv4_address, unsigned short)
@@ -218,6 +222,7 @@ type_2651374fbb2ef9c7 contract_0dc21a468b45fece0746(type_cec6a0029c79546b& self,
 //@ ensures ipv4_routing_state_consistent(csum, src)
 //@ throws true
 //@ modifies csum
+//@ ensures &csum == &old(csum)
 void contract_28c1d2ed62444c71a041(type_01431d99e3d4e533 csum, type_7779c3ff5f793192 src, type_7779c3ff5f793192 dst, type_44c2cb405a38bf24 len);
 
 //@ target seastar::net::ipv4::get_tcp()
@@ -229,6 +234,7 @@ void contract_28c1d2ed62444c71a041(type_01431d99e3d4e533 csum, type_7779c3ff5f79
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_d2dffead283493e8 contract_32c274425ae12072e54b(type_d5266c54f9ea6258& self);
 
 //@ target seastar::net::icmp::icmp::(lambda at include/seastar/net/ip.hh:159:40)::operator()() const
@@ -239,6 +245,7 @@ type_d2dffead283493e8 contract_32c274425ae12072e54b(type_d5266c54f9ea6258& self)
 //@ ensures icmp_protocol_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr && &self._packetq != nullptr
 type_ecfd3686438a5f82 contract_36e58c1a0d511dca7ab4(const type_e4bbe0e14bc79a0f& self);
 
 //@ target seastar::net::ipv4::learn(seastar::net::ethernet_address, seastar::net::ipv4_address)
@@ -250,6 +257,7 @@ type_ecfd3686438a5f82 contract_36e58c1a0d511dca7ab4(const type_e4bbe0e14bc79a0f&
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._arp == &old(self._arp)
 void contract_4007456ad859675ec8d2(type_d5266c54f9ea6258& self, type_34361a0304b4535c l2, type_7779c3ff5f793192 l3);
 
 //@ target seastar::net::ipv4_traits::tcp_pseudo_header_checksum(seastar::net::checksummer &, seastar::net::ipv4_address, seastar::net::ipv4_address, unsigned short)
@@ -260,6 +268,7 @@ void contract_4007456ad859675ec8d2(type_d5266c54f9ea6258& self, type_34361a0304b
 //@ ensures ipv4_routing_state_consistent(csum, src)
 //@ throws true
 //@ modifies csum
+//@ ensures &csum == &old(csum)
 void contract_47125aa359f467ab002b(type_01431d99e3d4e533 csum, type_7779c3ff5f793192 src, type_7779c3ff5f793192 dst, type_44c2cb405a38bf24 len);
 
 //@ target seastar::net::ipv4_frag_id::hash::operator()(const seastar::net::ipv4_frag_id &) const noexcept
@@ -272,6 +281,7 @@ void contract_47125aa359f467ab002b(type_01431d99e3d4e533 csum, type_7779c3ff5f79
 //@ ensures ipv4_fragment_reassembly_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_48c7e58bb741f0900a7b(const type_b440c2d608e395c6& self, type_a8bf18383dffb27d id) noexcept;
 
 //@ target seastar::net::ip_packet_filter::~ip_packet_filter() noexcept
@@ -279,12 +289,14 @@ type_1ccd4ff48d738a8a contract_48c7e58bb741f0900a7b(const type_b440c2d608e395c6&
 //@ status ready
 //@ antt net_handle_valid_for_teardown(self) -> bool
 //@ antt ipv4_routing_state_consistent(self) -> bool
+//@ antt resources_released(self) -> bool
 //@ requires net_handle_valid_for_teardown(self)
 //@ ensures ipv4_routing_state_consistent(self)
+//@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_4b788595003249f66bd5(type_b712ed23629dad34& self) noexcept;
-
 //@ target seastar::net::ipv4_udp::registration::unregister()
 //@ bind {"canonical_signature": "void ()", "id": "clang:4f3fbe62b26f4694781d70ca488556f99d1ee83b8b10901130a74bfaa873ffd0", "owner": {"column": 14, "file": "include/seastar/net/ip.hh", "line": 210, "offset": 6256}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a767a6f31072803a420f412cf649248cf675efe49e9551384b2db92a49e76918", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-dev": {"dependency_fingerprint": "f2646566b89df8d3b60425ac7bec35a4cef1f3b009f8f5c98a7041da8cb580e2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-release": {"dependency_fingerprint": "d7cbdfa1f813df95ec7d1daee191fa6a487107d1e78214b37b50634f769e6c9d", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-debug": {"dependency_fingerprint": "11c9559ec6e10500bcbebef2ee149bbeaf0bee1c9d7124df830864c1aa3247ef", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-dev": {"dependency_fingerprint": "df13d624a3b268531eb6c48f62384e0202902ed26b0b6398efeb6b0bac4350ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-release": {"dependency_fingerprint": "e9b9f46b2c3f4ea5f069976c9118103fa6e8e4d24f6f32a3f7e12f3bc8ef6f26", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
@@ -294,6 +306,7 @@ void contract_4b788595003249f66bd5(type_b712ed23629dad34& self) noexcept;
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._proto == &old(self._proto)
 void contract_4f3fbe62b26f4694781d(type_b4aa8a46ce29783c& self);
 
 //@ target seastar::net::ipv4::frag_arm(std::chrono::time_point<seastar::lowres_clock, std::chrono::duration<long, std::ratio<1, 1000000000>>>)
@@ -305,6 +318,7 @@ void contract_4f3fbe62b26f4694781d(type_b4aa8a46ce29783c& self);
 //@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._frag_timeout == &old(self._frag_timeout)
 void contract_5183a4e222c2416e6f9b(type_d5266c54f9ea6258& self, type_ad6722178a8aa7eb now);
 
 //@ target seastar::net::l4connid::operator==(const seastar::net::l4connid<InetTraits> &) const
@@ -316,6 +330,7 @@ void contract_5183a4e222c2416e6f9b(type_d5266c54f9ea6258& self, type_ad6722178a8
 //@ ensures net_value_relation(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_5ab1e52cfed4c48fca59(const type_562c301a4fe9a13c& self, type_6c7a52422a7210dc x);
 
 //@ target seastar::net::ipv4_icmp::received(seastar::net::packet, seastar::net::ipv4_address, seastar::net::ipv4_address)
@@ -327,6 +342,7 @@ bool contract_5ab1e52cfed4c48fca59(const type_562c301a4fe9a13c& self, type_6c7a5
 //@ ensures icmp_protocol_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self._icmp == &old(self._icmp)
 void contract_5ea0bde87dd9ad37aa9a(type_ddd7693e8edbeb26& self, type_7426afc489d0eef9 p, type_7779c3ff5f793192 from, type_7779c3ff5f793192 to);
 
 //@ target seastar::net::ipv4::frag_arm()
@@ -338,6 +354,7 @@ void contract_5ea0bde87dd9ad37aa9a(type_ddd7693e8edbeb26& self, type_7426afc489d
 //@ ensures ipv4_fragment_reassembly_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_667fb2f45f2f229c7256(type_d5266c54f9ea6258& self);
 
 //@ target seastar::net::ipv4_udp::registration::registration(seastar::net::ipv4_udp &, unsigned short)
@@ -346,6 +363,7 @@ void contract_667fb2f45f2f229c7256(type_d5266c54f9ea6258& self);
 //@ antt ipv4_routing_state_consistent(self, proto) -> bool
 //@ requires true
 //@ ensures ipv4_routing_state_consistent(self, proto)
+//@ ensures self._port == port
 //@ throws true
 //@ modifies self
 //@ modifies proto
@@ -360,6 +378,7 @@ void contract_7265c0375d43ab059f7a(type_b4aa8a46ce29783c& self, type_a1f4b99c3cc
 //@ ensures ipv4_routing_state_consistent(self)
 //@ throws true
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_762a1313a10dec599b96(type_4609253bdcee8081& self, type_7426afc489d0eef9 p, type_7779c3ff5f793192 from, type_7779c3ff5f793192 to);
 
 //@ target seastar::net::ip_hdr::offset()
@@ -371,16 +390,15 @@ void contract_762a1313a10dec599b96(type_4609253bdcee8081& self, type_7426afc489d
 //@ ensures ipv4_header_wire_valid(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result >= 0
 type_44c2cb405a38bf24 contract_7ed2b0ca1a0cb1e20e61(type_b65abedecf13ce13& self);
 
 //@ target seastar::net::ipv4_udp::inet() const
 //@ bind {"canonical_signature": "const seastar::net::ipv4 &() const", "id": "clang:901f3e02efbb887a65b2b88639b7406ba4b5e26fd4dc0d1dd6ee56bf1fe4a4e1", "owner": {"column": 17, "file": "include/seastar/net/ip.hh", "line": 226, "offset": 6793}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a767a6f31072803a420f412cf649248cf675efe49e9551384b2db92a49e76918", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-dev": {"dependency_fingerprint": "f2646566b89df8d3b60425ac7bec35a4cef1f3b009f8f5c98a7041da8cb580e2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-release": {"dependency_fingerprint": "d7cbdfa1f813df95ec7d1daee191fa6a487107d1e78214b37b50634f769e6c9d", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-debug": {"dependency_fingerprint": "11c9559ec6e10500bcbebef2ee149bbeaf0bee1c9d7124df830864c1aa3247ef", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-dev": {"dependency_fingerprint": "df13d624a3b268531eb6c48f62384e0202902ed26b0b6398efeb6b0bac4350ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-release": {"dependency_fingerprint": "e9b9f46b2c3f4ea5f069976c9118103fa6e8e4d24f6f32a3f7e12f3bc8ef6f26", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ requires true
+//@ ensures result == self._inet
 //@ throws false
 //@ modifies nothing
 type_0e16d305c70ee0b6 contract_901f3e02efbb887a65b2(const type_a2b5708ae365379e& self);
@@ -389,21 +407,18 @@ type_0e16d305c70ee0b6 contract_901f3e02efbb887a65b2(const type_a2b5708ae365379e&
 //@ bind {"canonical_signature": "void (int)", "id": "clang:9320437358621a9b3d12da28c690385550218e68a9aa909f033a8b0dc98bd3fb", "owner": {"column": 10, "file": "include/seastar/net/ip.hh", "line": 224, "offset": 6727}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a767a6f31072803a420f412cf649248cf675efe49e9551384b2db92a49e76918", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-dev": {"dependency_fingerprint": "f2646566b89df8d3b60425ac7bec35a4cef1f3b009f8f5c98a7041da8cb580e2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-release": {"dependency_fingerprint": "d7cbdfa1f813df95ec7d1daee191fa6a487107d1e78214b37b50634f769e6c9d", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-debug": {"dependency_fingerprint": "11c9559ec6e10500bcbebef2ee149bbeaf0bee1c9d7124df830864c1aa3247ef", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-dev": {"dependency_fingerprint": "df13d624a3b268531eb6c48f62384e0202902ed26b0b6398efeb6b0bac4350ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-release": {"dependency_fingerprint": "e9b9f46b2c3f4ea5f069976c9118103fa6e8e4d24f6f32a3f7e12f3bc8ef6f26", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self) -> bool
 //@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self)
+//@ ensures self._queue_size == size
 //@ throws false
-//@ modifies self
+//@ modifies self._queue_size
 void contract_9320437358621a9b3d12(type_a2b5708ae365379e& self, int size);
 
 //@ target seastar::net::ipv4_udp::registration::port() const
 //@ bind {"canonical_signature": "unsigned short () const", "id": "clang:981b2c2032b726126eb1fd90fd4bd484a47a41acb3d926ba080f3960fb56a414", "owner": {"column": 18, "file": "include/seastar/net/ip.hh", "line": 214, "offset": 6365}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a767a6f31072803a420f412cf649248cf675efe49e9551384b2db92a49e76918", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-dev": {"dependency_fingerprint": "f2646566b89df8d3b60425ac7bec35a4cef1f3b009f8f5c98a7041da8cb580e2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-release": {"dependency_fingerprint": "d7cbdfa1f813df95ec7d1daee191fa6a487107d1e78214b37b50634f769e6c9d", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-debug": {"dependency_fingerprint": "11c9559ec6e10500bcbebef2ee149bbeaf0bee1c9d7124df830864c1aa3247ef", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-dev": {"dependency_fingerprint": "df13d624a3b268531eb6c48f62384e0202902ed26b0b6398efeb6b0bac4350ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-release": {"dependency_fingerprint": "e9b9f46b2c3f4ea5f069976c9118103fa6e8e4d24f6f32a3f7e12f3bc8ef6f26", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ requires true
+//@ ensures result == self._port
 //@ throws false
 //@ modifies nothing
 type_44c2cb405a38bf24 contract_981b2c2032b726126eb1(const type_b4aa8a46ce29783c& self);
@@ -417,6 +432,7 @@ type_44c2cb405a38bf24 contract_981b2c2032b726126eb1(const type_b4aa8a46ce29783c&
 //@ throws true
 //@ modifies self
 //@ modifies inet
+//@ ensures self == inet
 void contract_a3edd1dab19a42e41d69(type_ddd7693e8edbeb26& self, type_0ed46903abab24f4 inet);
 
 //@ target seastar::net::ip_hdr::mf()
@@ -428,6 +444,7 @@ void contract_a3edd1dab19a42e41d69(type_ddd7693e8edbeb26& self, type_0ed46903aba
 //@ ensures ipv4_header_wire_valid(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == true || result == false
 bool contract_a53ec7a9e3262b0c7dce(type_b65abedecf13ce13& self);
 
 //@ target seastar::net::ip_hdr::adjust_endianness(type-parameter-0-0)
@@ -439,6 +456,7 @@ bool contract_a53ec7a9e3262b0c7dce(type_b65abedecf13ce13& self);
 //@ ensures ipv4_header_wire_valid(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_a68aa1a9b078010bb866(type_b65abedecf13ce13& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::ipv4::broadcast_address()
@@ -449,6 +467,7 @@ type_929260ad9b9ea9fe contract_a68aa1a9b078010bb866(type_b65abedecf13ce13& self,
 //@ ensures ipv4_routing_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_749895a8c5fafb91 contract_a7e9e1eb6951397d532f();
 
 //@ target seastar::net::ipv4::arp_protocol_type()
@@ -459,6 +478,7 @@ type_749895a8c5fafb91 contract_a7e9e1eb6951397d532f();
 //@ ensures ipv4_routing_state_consistent(result)
 //@ throws true
 //@ modifies nothing
+//@ ensures result >= 0
 type_e01cd19b0c445dc5 contract_ab08d125c4af4c56a1e0();
 
 //@ target seastar::net::ipv4::register_packet_provider(std::function<std::optional<seastar::net::ipv4_traits::l4packet> ()> &&)
@@ -471,6 +491,7 @@ type_e01cd19b0c445dc5 contract_ab08d125c4af4c56a1e0();
 //@ throws true
 //@ modifies self
 //@ modifies func
+//@ ensures &self._pkt_providers == &old(self._pkt_providers)
 void contract_b5a06d1ac3824fcdda07(type_d5266c54f9ea6258& self, type_3016aa3e1e82cb96 func);
 
 //@ target seastar::net::l4connid::hash(std::span<const unsigned char>)
@@ -482,6 +503,7 @@ void contract_b5a06d1ac3824fcdda07(type_d5266c54f9ea6258& self, type_3016aa3e1e8
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures result >= 0
 type_b30614e938007035 contract_ba6fde5911c05592a3f9(type_562c301a4fe9a13c& self, type_c55e019f6ae6c1da rss_key);
 
 //@ target seastar::net::ipv4::register_l4(unsigned short, seastar::net::ip_protocol *)
@@ -494,6 +516,7 @@ type_b30614e938007035 contract_ba6fde5911c05592a3f9(type_562c301a4fe9a13c& self,
 //@ throws true
 //@ modifies self
 //@ modifies handler
+//@ ensures &self == &old(self)
 void contract_bf3e685b0d1b16db08d5(type_d5266c54f9ea6258& self, type_e01cd19b0c445dc5 id, type_bd32ccf0c57ef12e handler);
 
 //@ target seastar::net::ip_protocol::forward(seastar::net::forward_hash &, seastar::net::packet &, unsigned long)
@@ -507,6 +530,7 @@ void contract_bf3e685b0d1b16db08d5(type_d5266c54f9ea6258& self, type_e01cd19b0c4
 //@ modifies self
 //@ modifies out_hash_data
 //@ modifies p
+//@ ensures result == (true)
 bool contract_bf4ad9367532064f0b84(type_4609253bdcee8081& self, type_1909dd06fb1962f9 out_hash_data, type_5ef4df33488df4df p, type_1ccd4ff48d738a8a off);
 
 //@ target seastar::net::ipv4_l4::register_packet_provider::(lambda at include/seastar/net/ip.hh:361:36)::operator()() const
@@ -517,16 +541,15 @@ bool contract_bf4ad9367532064f0b84(type_4609253bdcee8081& self, type_1909dd06fb1
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws true
 //@ modifies nothing
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_c538fb11adf08959af83(const type_72882374b5f8318b& self);
 
 //@ target seastar::net::ipv4::netif() const
 //@ bind {"canonical_signature": "seastar::net::interface *() const", "id": "clang:cd1382f1295f0eac3700785d792c61cbaf8e96d31aec76ca2ddf9942fc3f39f9", "owner": {"column": 17, "file": "include/seastar/net/ip.hh", "line": 335, "offset": 10491}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a767a6f31072803a420f412cf649248cf675efe49e9551384b2db92a49e76918", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-dev": {"dependency_fingerprint": "f2646566b89df8d3b60425ac7bec35a4cef1f3b009f8f5c98a7041da8cb580e2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-release": {"dependency_fingerprint": "d7cbdfa1f813df95ec7d1daee191fa6a487107d1e78214b37b50634f769e6c9d", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-debug": {"dependency_fingerprint": "11c9559ec6e10500bcbebef2ee149bbeaf0bee1c9d7124df830864c1aa3247ef", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-dev": {"dependency_fingerprint": "df13d624a3b268531eb6c48f62384e0202902ed26b0b6398efeb6b0bac4350ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-release": {"dependency_fingerprint": "e9b9f46b2c3f4ea5f069976c9118103fa6e8e4d24f6f32a3f7e12f3bc8ef6f26", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}}, "qualifiers": {"const": true, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
 //@ pure
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ requires true
+//@ ensures result == self._netif
 //@ throws false
 //@ modifies nothing
 type_d91d5f4676b0d8e5 contract_cd1382f1295f0eac3700(const type_d5266c54f9ea6258& self);
@@ -534,10 +557,9 @@ type_d91d5f4676b0d8e5 contract_cd1382f1295f0eac3700(const type_d5266c54f9ea6258&
 //@ target seastar::net::ipv4::get_udp()
 //@ bind {"canonical_signature": "seastar::net::ipv4_udp &()", "id": "clang:dd9733f7eeaca1af9dcc0b8dca9f59d8aab97b457b9512d10ec719f652e77217", "owner": {"column": 15, "file": "include/seastar/net/ip.hh", "line": 345, "offset": 10960}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a767a6f31072803a420f412cf649248cf675efe49e9551384b2db92a49e76918", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-dev": {"dependency_fingerprint": "f2646566b89df8d3b60425ac7bec35a4cef1f3b009f8f5c98a7041da8cb580e2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-release": {"dependency_fingerprint": "d7cbdfa1f813df95ec7d1daee191fa6a487107d1e78214b37b50634f769e6c9d", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-debug": {"dependency_fingerprint": "11c9559ec6e10500bcbebef2ee149bbeaf0bee1c9d7124df830864c1aa3247ef", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-dev": {"dependency_fingerprint": "df13d624a3b268531eb6c48f62384e0202902ed26b0b6398efeb6b0bac4350ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-release": {"dependency_fingerprint": "e9b9f46b2c3f4ea5f069976c9118103fa6e8e4d24f6f32a3f7e12f3bc8ef6f26", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt on_reactor_shard(self) -> bool
-//@ antt ipv4_routing_state_consistent(self, result) -> bool
-//@ requires on_reactor_shard(self)
-//@ ensures ipv4_routing_state_consistent(self, result)
+//@ pure
+//@ requires true
+//@ ensures result == self._udp
 //@ throws false
 //@ modifies nothing
 type_a1f4b99c3cc16f2a contract_dd9733f7eeaca1af9dcc(type_d5266c54f9ea6258& self);
@@ -552,6 +574,7 @@ type_a1f4b99c3cc16f2a contract_dd9733f7eeaca1af9dcc(type_d5266c54f9ea6258& self)
 //@ ensures ipv4_addr_relation(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures (result == true || result == false) && self == old(self)
 bool contract_de47ba879f00ecd95b36(const type_caa369bbca7490e4& self, type_a8bf18383dffb27d x);
 
 //@ target seastar::net::ip_protocol::~ip_protocol() noexcept
@@ -559,21 +582,21 @@ bool contract_de47ba879f00ecd95b36(const type_caa369bbca7490e4& self, type_a8bf1
 //@ status ready
 //@ antt net_handle_valid_for_teardown(self) -> bool
 //@ antt ipv4_routing_state_consistent(self) -> bool
+//@ antt resources_released(self) -> bool
 //@ requires net_handle_valid_for_teardown(self)
 //@ ensures ipv4_routing_state_consistent(self)
+//@ ensures resources_released(self)
 //@ throws false
 //@ modifies self
+//@ ensures &self == &old(self)
 void contract_e67e3abec725b75535c1(type_4609253bdcee8081& self) noexcept;
-
 //@ target seastar::net::ipv4_l4::ipv4_l4<ProtoNum>(seastar::net::ipv4 &)
 //@ bind {"canonical_signature": "void (seastar::net::ipv4 &)", "id": "clang:e7a55183a8164d29ae7c2dff92de93ce79046523534b58ce0600c4887840081f", "owner": {"column": 5, "file": "include/seastar/net/ip.hh", "line": 79, "offset": 2371}, "ownership": "definition", "profiles": {"c++23-debug": {"dependency_fingerprint": "a767a6f31072803a420f412cf649248cf675efe49e9551384b2db92a49e76918", "input_fingerprint": "4b72565b9b16fbe2d897857f9124bf25747f2f690f9ba2e5da0a4f0fb152ab4d", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-dev": {"dependency_fingerprint": "f2646566b89df8d3b60425ac7bec35a4cef1f3b009f8f5c98a7041da8cb580e2", "input_fingerprint": "63edbd6e30bc80add6ac404f9e04b259d9bd4fbe10132762d12a81dce989fde6", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++23-release": {"dependency_fingerprint": "d7cbdfa1f813df95ec7d1daee191fa6a487107d1e78214b37b50634f769e6c9d", "input_fingerprint": "f6087df4386deb0faf82732c8a14cf88dc8ece011aaef852207f914bc9cd9cee", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-debug": {"dependency_fingerprint": "11c9559ec6e10500bcbebef2ee149bbeaf0bee1c9d7124df830864c1aa3247ef", "input_fingerprint": "9edaaaf92f73f136bb808bed76a98d02512e17d071e4e3e16df935f81be419bc", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-dev": {"dependency_fingerprint": "df13d624a3b268531eb6c48f62384e0202902ed26b0b6398efeb6b0bac4350ed", "input_fingerprint": "4d6c8a413cb528f0df4c43955484cf8e3b53de4ac607aecff9e7826b7f64e00f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}, "c++26-release": {"dependency_fingerprint": "e9b9f46b2c3f4ea5f069976c9118103fa6e8e4d24f6f32a3f7e12f3bc8ef6f26", "input_fingerprint": "55635c6f53b3071f661af1f72938d9e4d20d3b129288570e7581975d79ae0f2f", "source_fingerprint": "ae65bee3a4ffc443b7282e62a5505b813a63bdac4dc74be1a3885d05d769b4ff"}}, "qualifiers": {"const": false, "exception_specification": 0, "ref": "none", "static": false}, "template_context": [{"constraints": [], "display_name": "ipv4_l4<ProtoNum>", "kind": "ClassTemplate", "name": "ipv4_l4", "usr": "c:@N@seastar@N@net@ST>1#N$@N@seastar@N@net@E@ip_protocol_num@ipv4_l4"}], "template_parameters": [], "toolchain": "ff22db85363095ffcce53fe3e16075d8769967e5bac4e9bc268ce9b9c1d3430b"}
 //@ status ready
-//@ antt ipv4_routing_state_consistent(self, inet) -> bool
 //@ requires true
-//@ ensures ipv4_routing_state_consistent(self, inet)
+//@ ensures self._inet == inet
 //@ throws true
 //@ modifies self
-//@ modifies inet
 void contract_e7a55183a8164d29ae7c(type_cec6a0029c79546b& self, type_0ed46903abab24f4 inet);
 
 //@ target seastar::net::icmp::icmp(seastar::net::ipv4_l4<seastar::net::ip_protocol_num::icmp> &)
@@ -585,6 +608,7 @@ void contract_e7a55183a8164d29ae7c(type_cec6a0029c79546b& self, type_0ed46903aba
 //@ throws true
 //@ modifies self
 //@ modifies inet
+//@ ensures self == inet
 void contract_e89aee2f3fbe38b946a3(type_f18a35b7c04df68c& self, type_ce99199fd9bc9d39 inet);
 
 //@ target seastar::net::l4connid::connid_hash::operator()(const seastar::net::l4connid<InetTraits> &) const noexcept
@@ -597,6 +621,7 @@ void contract_e89aee2f3fbe38b946a3(type_f18a35b7c04df68c& self, type_ce99199fd9b
 //@ ensures ipv4_routing_state_consistent(self, result)
 //@ throws false
 //@ modifies nothing
+//@ ensures result >= 0
 type_1ccd4ff48d738a8a contract_ee542efa0925221e2b19(const type_4ae98af551bfa1a8& self, type_6c7a52422a7210dc id) noexcept;
 
 //@ target seastar::net::icmp_hdr::adjust_endianness(type-parameter-0-0)
@@ -608,6 +633,7 @@ type_1ccd4ff48d738a8a contract_ee542efa0925221e2b19(const type_4ae98af551bfa1a8&
 //@ ensures icmp_protocol_state_consistent(self, result)
 //@ throws true
 //@ modifies self
+//@ ensures &result != nullptr
 type_929260ad9b9ea9fe contract_f4b265e865e7646568a8(type_9aba268b596519f8& self, type_61af756b2b85ecf5 a);
 
 //@ target seastar::net::ip_hdr::df()
@@ -619,6 +645,7 @@ type_929260ad9b9ea9fe contract_f4b265e865e7646568a8(type_9aba268b596519f8& self,
 //@ ensures ipv4_header_wire_valid(self, result)
 //@ throws false
 //@ modifies self
+//@ ensures result == true || result == false
 bool contract_fa54859cd67134443062(type_b65abedecf13ce13& self);
 
 //@ target seastar::net::ip_packet_filter::handle(seastar::net::packet &, seastar::net::ip_hdr *, seastar::net::ethernet_address, bool &)
@@ -633,5 +660,6 @@ bool contract_fa54859cd67134443062(type_b65abedecf13ce13& self);
 //@ modifies p
 //@ modifies iph
 //@ modifies handled
+//@ ensures &result != nullptr
 type_985ccee9f848aaa0 contract_fc838dda94081b0eb582(type_b712ed23629dad34& self, type_5ef4df33488df4df p, type_17f0015e3e529157 iph, type_34361a0304b4535c from, type_862449af40b15120 handled);
 }
