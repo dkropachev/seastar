@@ -117,6 +117,11 @@ jobs:
             -e ANTT_BIN=/usr/local/bin/antt -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
             -e ANTT_ROOT=/opt/rattle/antt \
             "$CONTRACT_IMAGE" bash /source/contracts/ci/check-projections.sh /source /build /reports
+          timeout --kill-after=30s 1800s docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/source:/source:ro" -v "$work:/build:rw" \
+            -e HOME=/build -e JOBS=2 -w /build \
+            "$CONTRACT_IMAGE" bash /source/contracts/ci/check-fix-tests.sh /source /build
           timeout --kill-after=30s 3600s docker run --rm --network none \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/source:/source:ro" \
@@ -213,7 +218,19 @@ jobs:
                 contracts --root /source --container never replay "/out-verify/$pass-bundle" \
                   --verify-against-source /source --strict --format json > "/out-verify/$pass-replay.json"
               done
+              contracts --root /source --container never cpp vc-benchmark > /out-verify/benchmark.json
+              contracts --root /source --container never scorecard \
+                --verify /out-verify/cpp-full-verification-report.json \
+                --matrix /out-matrix/matrix-summary.json --vc-benchmark /out-verify/benchmark.json \
+                --format json --output /out-verify/scorecard.json
           CONTAINER_SCRIPT
+          jq -e --arg revision "$SEASTAR_REV" '
+            .source_revision == $revision and .breadth.examined_profiles == 6
+            and .progress.discharged_by_safety == false and .integrity.replay_equivalent
+            and (.integrity.vc_refutation_summary |
+              .total == 16 and .buggy_refuted == .total and .fixed_verified == .total
+              and .dual_kernel_verified_cases == .total and .vc_bug_refutation_rate == 1)
+          ' "$GATE_OUTPUT/full-verify/scorecard.json"
           jq -se --slurpfile verify "$GATE_OUTPUT/full-verify/verify-summary.json" '
             length == 2 and all(.[];
               .passed and .verified_against_source and .verified_profiles == 6
@@ -256,6 +273,8 @@ jobs:
             {
               echo '### Whole-library verification remains incomplete'
               jq -r '
+                "Unsupported profile targets: \([.gate_report.profiles[].verdict_counts.unsupported // 0] | add).",
+                "Unlowered clauses: \(.unlowered_clause_count). Semantic VC proofs: \(.semantic_vc_proved_count).",
                 "Unproved profile targets: \([.gate_report.profiles[].verdict_counts.unproved // 0] | add).",
                 (.scoped_obligations.evidence_coverage |
                   "Evidence covers \(.declaration_only) declarations, \(.partial) partial checks, " +

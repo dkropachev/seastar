@@ -86,10 +86,17 @@ def decisions:
     and (.checks[io_is_write_id] | check_decision($profile; io_is_write_id; "_read.op"; 8; [2,3,7,8]; 256)));
 def count: type == "number" and . >= 0 and . == floor;
 def verdicts($total):
-  (keys - ["conditional","proved","unproved","non-callable","interface-contract","assumed-boundary"]) == []
+  (keys - ["conditional","proved","unproved","unsupported","non-callable","interface-contract","assumed-boundary"]) == []
   and all(.[]; count) and (add == $total);
 def size:
-  if endswith("-debug") then 8852 elif endswith("-dev") then 9010 else 9006 end;
+  if endswith("-debug") then 8888 elif endswith("-dev") then 9046 else 9042 end;
+# The verifier now distinguishes untranslated clauses from other unproved
+# obligations. Both remain blockers. Freeze the maximum losses by profile.
+def limits:
+  if endswith("-debug") then {unsupported:1622,missing:8069}
+  elif endswith("-dev") then {unsupported:1632,missing:8220}
+  else {unsupported:1630,missing:8216} end;
+def missing: (.verdict_counts.unproved // 0) + (.verdict_counts.unsupported // 0);
 # Every profile target has one evidence category, independent of its verdict.
 def partition($total; $facts):
   keys == ["declaration_only","no_scoped_evidence","partial","preservation_only","source_and_preservation","source_only"]
@@ -126,8 +133,10 @@ def coverage:
     and .pending_targets == 0 and .live_expected_targets == .ready_targets
     and .ready_targets == (.profile_id | size)
     and (.verdict_counts | verdicts($cell.ready_targets))
-    and .checked_targets == .ready_targets - (.verdict_counts.unproved // 0)
-    and all("unproved","conditional","proved"; . as $v |
+    and .checked_targets == .ready_targets - missing
+    and missing <= (.profile_id | limits.missing)
+    and (.verdict_counts.unsupported // 0) <= (.profile_id | limits.unsupported)
+    and all("unproved","unsupported","conditional","proved","non-callable","interface-contract","assumed-boundary"; . as $v |
       ($cell.verdict_counts[$v] // 0) == ([$parts[].verdict_counts[$v] // 0] | add)));
 def reuse:
   .warm_cache_hits as $hits | (($hits / 53952 * 1000000 | round) / 1000000) as $rate |
@@ -149,16 +158,23 @@ def reuse:
       else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
 def blockers:
   . as $gate |
-  (.boundary_audit | .entry_count == 25 and .violation_count == (.violations | length)
-    and .violation_count <= 10942 and .passed == (.violation_count == 0)
-    and all(.violations[]; .code == "disallowed_verdict" and (.message | contains("has verdict \"unproved\""))))
+  (.boundary_audit | .entry_count == 25 and .unverified_tcb_boundaries == 20
+    and .specification_premises == 5 and .passed == true
+    and .violation_count == 0 and .violations == [])
   and ([.blockers[] | select(.code == "proof-not-passing")] |
     (map([.profile_id,.target_id]) | unique | length) == length
-    and ((group_by(.profile_id) | map({key: .[0].profile_id, value:length}) | from_entries) as $missing |
-    all($gate.profiles[]; ($missing[.profile_id] // 0) == (.verdict_counts.unproved // 0))))
+    and all(.[]; .severity == "error" and .exit_class == 1
+      and (.target_id | test("^clang:[0-9a-f]{64}$"))
+      and (. as $b | .message | contains("(" + $b.target_id + ") in profile `" + $b.profile_id + "`"))
+      and (.message | endswith("proof_status `unsupported`") or endswith("proof_status `unproved`")))
+    and ((group_by(.profile_id) | map({key: .[0].profile_id, value:{
+      unproved:map(select(.message | endswith("proof_status `unproved`"))) | length,
+      unsupported:map(select(.message | endswith("proof_status `unsupported`"))) | length
+    }}) | from_entries) as $missing |
+    all($gate.profiles[]; . as $p | all("unproved","unsupported"; . as $v |
+      ($missing[$p.profile_id][$v] // 0) == ($p.verdict_counts[$v] // 0)))))
   and (.blockers | group_by(.code) | map({key: .[0].code, value:length}) | from_entries
-    == ({"boundary/disallowed_verdict":$gate.boundary_audit.violation_count,
-         "proof-not-passing":([$gate.profiles[].verdict_counts.unproved // 0] | add),
+    == ({"proof-not-passing":([$gate.profiles[] | missing] | add),
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
 def no_calls:
   . as $run |
@@ -423,12 +439,12 @@ def bool_rules:
     {id:"clang:57ab8557424c7001bc488a9120f8a2bfabc3892c9651dccbe78e07d2b1512c61",
      symbol:"_ZNK7seastar13network_stack13supports_ipv6Ev",
      name:"seastar::network_stack::supports_ipv6", code:"31c0c3", value:false,
-     guard:"on_reactor_shard", sha:"02799ea8e5d269c90ec370f23274582c9fe7e4364399a5d4c8e70b04e946d004",
+     guard:"on_reactor_shard", sha:"b94831e140dec4c2427c3e7c20154827a3bb3779368d2312edc437d0ad90decf",
      file:"include/seastar/net/api.hh", unit:"src/net/stack.cc"},
     {id:"clang:ba90fbd542d20da5f1205d109c72e8536ae8f8b0e824a1a7382a265e7f46fda4",
      symbol:"_ZNK7seastar3tls25tls_connected_socket_impl9sink_impl17can_batch_flushesEv",
      name:"seastar::tls::tls_connected_socket_impl::sink_impl::can_batch_flushes", code:"b001c3", value:true,
-     guard:"on_reactor_shard", sha:"a475a5e2865f39e5d13da4b41189a3996297b9434b84d43edc39a6b58e20314f",
+     guard:"on_reactor_shard", sha:"a37620b6a40ae1498f9fc13da90b4a9010a4d5962764575ae1c64f55bc02d320",
      file:"src/net/tls-impl.hh", unit:"src/net/tls-impl.cc"},
     {id:"clang:ecbd292c78f3e6592eb856f62f25217b2aecb5936c11e8001375be0c8ca7fe44",
      symbol:"_ZNK7seastar8io_queue13dispatch_root15is_dispatchableEv",
@@ -464,7 +480,7 @@ def bool_implementations:
       and $b.backend.body == {symbol:$rule.symbol, code:$rule.code, calls:{}}
       and $b.backend.projection.symbol == $rule.symbol
       and ($b.backend.linked_image.locations | map(.symbol) == [$rule.symbol])
-      and $b.specification.guard == $rule.guard
+      and ($b.specification.guards // []) == (if $rule.guard then [$rule.guard] else [] end)
       and (if $rule.guard then
         $b.spec_sha256 == $rule.sha
         and any($b.premises[]; startswith("The caller must establish on_reactor_shard(self)."))
@@ -1214,6 +1230,7 @@ def dispatch:
     and ([$h[], $s[], $src.deleted_targets[],
       $run.deleted_declaration_reports[$p].evidence.targets[],
       $run.deleted_overload_checks[$p], $run.gate_method_reports[$p].evidence.deleted_copy] | length)
+      + $run.exit_reports[$p].evidence.declaration_only_count
       == ([$run.subsystem_coverage[$p][].scoped_checks.declaration // 0] | add));
 def empty_primary:
   . as $t |
@@ -1320,7 +1337,7 @@ def lock_and_conversion:
 def exits_layer:
   keys == profiles and all(to_entries[];
     .key as $p | .value |
-    .status == "conditional" and .executable_outcome == "unproved"
+    .status == "conditional" and .executable_outcome == "conditional"
     and .whole_project_complete == false
     and .evidence.profile == $p
     and (.evidence.include_tree_sha256 | sha)
@@ -1330,30 +1347,37 @@ def exits_layer:
       (.["noexcept-acyclic"] >= 1800) and (.["unwind-raii-cleanup"] >= 3300)
       and (.["coroutine-frame-cleanup"] >= 70) and (.["external-boundary"] >= 1600))
     and (.evidence.closure_summary | .closed_acyclic_count >= 1300)
+    and (.evidence.m2_summary | .compiled_units > 0 and .verified_targets >= 328)
+    and (.evidence.declaration_only_count == (if ($p | endswith("-debug")) then 56 else 61 end))
     and (.evidence.progress_summary |
       .discharged_by_safety == false and .tier0_count >= 3500 and .tier1_count >= 70
-      and .total_progress_checked == (.tier0_count + .tier1_count))
-    and (.progress_antt_receipt | kernel and .dual_kernel.axioms_none_count == 3)
+      and .tier2_count == 17 and .unproved_progress_count <= 1
+      and .total_progress_checked == (.tier0_count + .tier1_count + .tier2_count))
+    and .evidence.verified_count == (.evidence.progress_summary |
+      .total_progress_checked + .unproved_progress_count)
+    and (.progress_antt_receipt | kernel and .dual_kernel.axioms_none_count == 9)
     and ((.antt_chunk_receipts | length) >= 20)
     and all(.antt_chunk_receipts[]; kernel));
 def protocol_progress_layer:
-  .schema_version == 1 and .kind == "seastar-tier2-protocol-progress-report"
+  .schema_version == 1 and .kind == "cpp-tier2-protocol-progress-report"
   and .status == "conditional" and .unconditional_proved == false
   and .progress_discharged_by_safety == false
-  and .protocol_count == 5 and .omission_counterexample_total == 9
+  and .protocol_count == 17 and .omission_counterexample_total == 31
+  and ([.protocols[].omission_counterexample_count] | add) == .omission_counterexample_total
   and (.fingerprint | sha)
-  and (.protocols | length == 5
+  and (.protocols | length == 17 and (map(.protocol_id) | unique | length == 17)
        and all(.[]; .status == "conditional" and .discharged_by_safety == false
                and (.header_sha256 | sha) and (.sidecar_sha256 | sha)
                and (.omission_counterexample_count >= 1)
                and ((.omission_counterexamples | length) == .omission_counterexample_count)))
-  and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 10);
+  and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 34);
 def bitops_byteorder:
   keys == profiles and all(to_entries[];
     .key as $p | .value |
     .profile == $p and .status == "conditional" and .executable_outcome == "unproved"
     and .whole_project_complete == false
-    and (.bitops_header_sha256 | sha) and (.byteorder_header_sha256 | sha)
+    and (.header_sha256s | keys == ["include/seastar/core/bitops.hh","include/seastar/net/byteorder.hh"]
+      and all(.[]; sha))
     and (.object_sha256 | sha) and .symbol_count == 11
     and ((.symbols | length) == 11)
     and (.linked_envelope | .entry_in_executable_segment == true
@@ -1361,7 +1385,7 @@ def bitops_byteorder:
 def source:
   common and .schema_version == 10 and .kind == "cpp-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
-  and .overall_verdict == "unproved" and .whole_project_complete == false
+  and .overall_verdict == "unsupported" and .whole_project_complete == false
   and .lint_files_checked == 323 and .lint_targets_checked == 9105 and .lint_error_count == 0
   and .core_suite_report.passed == true and (.core_suite_report.cases | length == 14)
   and (.domain_controls | (map(.domain) | unique | length == 8)
@@ -1405,10 +1429,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 50000 and . <= 53952) and .checked_targets == .reused_targets
+       (.checked_targets == 53952) and .checked_targets == .reused_targets
        and .missing_targets == 53952 - .checked_targets
-       and (.by_kind | minimum({declaration:2610, exit:42000, "member-equation":5068, ownership:84,
-         progress:21000, "source-safety":42, "source-contract":1746,"finite-decision":42})))
+       and (.by_kind | minimum({declaration:2610, exit:42000, "member-equation":5094, ownership:84,
+         progress:21000, "source-safety":42, "source-contract":1976,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1417,7 +1441,7 @@ def source:
   and coverage and scoped_totals and reuse
   and .equivalence.equivalent == true and .equivalence.mismatches == []
   and (.gate_report | .exit_code == 1 and .status == "failed"
-       and .overall_verdict == "unproved" and .whole_project_complete == false
+       and .overall_verdict == "unsupported" and .whole_project_complete == false
        and .unexamined_profiles == [] and blockers);
 def alignment:
   . as $cell | .align_return_bits |
@@ -1439,7 +1463,7 @@ def observation:
        and (.linked_image.locations | map(.symbol)) == (.functions | map(.symbol))
        and (.functions | length == (if ($cell.profile_id | endswith("-release")) then 1 else 6 end)));
 def record_methods:
-  keys == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  keys == profiles
   and all(to_entries[];
       .key as $p | .value |
       .profile == $p and .status == "conditional" and .executable_outcome == "unproved"
@@ -1449,12 +1473,17 @@ def record_methods:
         and .header == "seastar/websocket/parser.hh"
         and all(.llvm_ir_sha256,.object_sha256,.linked_image.sha256,.layout_sha256; sha)
         and (.methods | map(.symbol) == ["check_predicate","check_length"])
-        and (.linked_image.locations | map(.symbol)) == (.methods | map(.symbol))
+        and (.linked_image.locations | map(.symbol)) == (if ($p|endswith("-debug")) then
+          ["check_predicate","_ZN7seastar12experimental9websocket12frame_header15is_opcode_knownEv",
+           "check_length","_ZN7seastar12experimental9websocket12frame_header25get_rest_of_header_lengthEv"]
+        else (.methods | map(.symbol)) end)
         and all(.methods[]; .inputs == 65536)
         and (.methods[0] |
           .fields == [{field:"opcode",offset:4,width:4}]
           and .decision.accepted == [0,1,2,8,9,10]
-          and .decision.llvm == {mask:112,limit:48,equal:false}
+          and .decision.llvm == (if ($p|endswith("-debug")) then
+            {hi1:2,hi2:10,lo2:8,mask1:15,mask2:15,mask3:15,shift1:4,shift2:4,shift3:4}
+          else {mask:112,limit:48,equal:false} end)
           and .decision.machine == .decision.llvm)
         and (.methods[1] |
           .fields == [{field:"masked",offset:8,width:1},{field:"length",offset:9,width:7}]
@@ -1482,12 +1511,15 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  (.gate_report.boundary_audit.unverified_tcb_boundaries = 19),
+  (first(.gate_report.blockers[] | select(.message | endswith("proof_status `unsupported`"))).message |= sub("unsupported`$"; "unproved`")),
+  (.gate_report.profiles[0].verdict_counts.unsupported += 1),
   ((.member_reports["c++23-dev"].evidence.targets[] | select(.primary_read.template_constraints != null))
     .primary_read.template_constraints[0].tokens = ["other"]),
   ((.member_reports["c++26-debug"].evidence.targets[] | select(.primary_read.canonicalization != null))
     .primary_read.canonicalization.libclang_sha256 = "wrong"),
   ((.production_projections[] | select(.source.binding.name == "seastar::network_stack::supports_ipv6"))
-    .source.binding.specification.guard = null),
+    .source.binding.specification.guards = null),
   ((.production_projections[] | select(.source.binding.name == "seastar::network_stack::supports_ipv6"))
     .source.binding.backend.projection.value = true),
   ((.member_reports["c++23-dev"].evidence.targets[] | select(.complete_constructor))
@@ -1582,7 +1614,7 @@ def altered_source:
   ((.production_projections[] | select(.source.binding.specification.field == "_packet_filter")
     | .source.binding.backend.access.offset) += 8),
   ((.production_projections[] | select(.source.binding.source == "src/net/tls-impl.hh")
-    | .source.binding.specification.guard) = null),
+    | .source.binding.specification.guards) = null),
   ((.production_projections[] | select(.source.kind == "empty-function-projection")
     | .source.binding.backend.projection.parameters[0].name) = "other"),
   ((.production_projections[] | select(.source.kind == "empty-function-projection")
@@ -1719,6 +1751,8 @@ def altered_source:
   (.protocol_progress.omission_counterexample_total = 8),
   (.protocol_progress.antt_receipt.dual_kernel.axioms_none_count = 9);
 def altered_matrix:
+  del(.bitops_and_byteorder_checks["c++23-dev"].header_sha256s["include/seastar/core/bitops.hh"]),
+  (.frame_header_method_checks["c++26-debug"].batch.methods[0].decision.llvm.hi2 = 9),
   (.bitops_and_byteorder_checks["c++23-dev"].linked_envelope.executable_stack = true),
   (.bitops_and_byteorder_checks["c++26-release"].symbol_count = 10),
   (.frame_header_method_checks["c++26-release"].batch.methods[0].decision.accepted |= .[:-1]),
@@ -1738,7 +1772,7 @@ def improvement:
   $cell.profile_id as $p |
   first(.subsystem_coverage[$p] | to_entries[] | select(.value.verdict_counts.unproved > 0) | .key) as $s |
   first(.gate_report.blockers | to_entries[] |
-    select(.value.profile_id == $p and .value.code == "proof-not-passing") | .key) as $index |
+    select(.value.profile_id == $p and .value.code == "proof-not-passing" and (.value.message | endswith("proof_status `unproved`"))) | .key) as $index |
   del(.gate_report.blockers[$index]) |
   (.gate_report.profiles[] | select(.profile_id == $p)).checked_targets += 1 |
   ((.gate_report.profiles[] | select(.profile_id == $p)), .subsystem_coverage[$p][$s]) |=

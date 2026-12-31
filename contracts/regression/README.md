@@ -31,6 +31,14 @@ obligation. The allocator under test is absent when Debug uses
 and carry no receipt. The WebSocket rule separately enumerates all
 16 values of the four-bit opcode.
 
+To run the C++ tests in the same image, mount the generated build
+directories writable, use `/build` as the working directory, and run
+`bash /source/contracts/ci/check-fix-tests.sh /source /build`.
+The Debug slab test injects allocation failures. The Dev tests exercise
+the Seastar allocator, the protocol and lifecycle changes, and repeated
+memcached requests on a local server. The fast memcached suite skips
+its slow cases.
+
 ## Reading the evidence
 
 Each local report identifies the source, exact type, location and hashes of
