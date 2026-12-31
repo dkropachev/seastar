@@ -31,6 +31,7 @@ CHANGES = {
                      "holder(holder&& x) noexcept : holder(x) {"),
     "early-fulfillment": ("if (!_count) {\n            _stopped->set_value();",
                           "if (_stopped) {\n            _stopped->set_value();"),
+    "no-op-leave": ("--_count;", "(void)_count;"),
     "suppress-final-fulfillment": ("if (!_count && _stopped)", "if (_count && !_stopped && false)"),
 }
 
@@ -46,6 +47,7 @@ EXPECTED = {
     "duplicate-move": "releasing the moved-from holder must preserve the count",
     "move-as-copy": "moving a holder must preserve the count",
     "early-fulfillment": "close must wait for the first holder",
+    "no-op-leave": "leave must consume one registration",
     "suppress-final-fulfillment": "the final release must fulfill close",
 }
 

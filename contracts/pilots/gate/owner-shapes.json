@@ -14,6 +14,20 @@
     "debug_release_gate"
   ],
   "throw_closed": "throw_closed_exception",
+  "provider_shapes": {
+    "attempt": [
+      "declare(local(not(call(engaged(stopped(this))))))",
+      "if(opened,block(inc(count(this))))",
+      "return(opened)"
+    ],
+    "closed": [
+      "return(call(engaged(stopped(this))))"
+    ],
+    "leave": [
+      "dec(count(this))",
+      "if(and(not(nonzero(count(this))),call(engaged(stopped(this)))),block(call(signal(op(arrow,stopped(this))))))"
+    ]
+  },
   "requirements": [
     {
       "line": 123,

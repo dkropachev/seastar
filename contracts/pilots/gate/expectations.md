@@ -24,7 +24,7 @@ python3 scripts/gate-ownership-controls.py --profile c++23-dev
 contracts --root "$PWD" expectations validate
 ```
 
-The mutation runner overlays a changed copy of the current header during compilation of the gate unit tests. The runner checks Boost’s XML log from the unmodified native test. Each of the ten header mutations must fail its designated check with the expected test failure exit code. The controls include a rejected request that incorrectly increments the count, readmission after drain, reopening on final release, and a move that acts as a copy. Crashes, timeouts and unrelated failures do not count. The runner leaves the checkout and normal build products intact. Its observations are runtime checks. The expectation gate must still require symbolic counterexamples and a separate liveness argument.
+The mutation runner overlays a changed copy of the current header during compilation of the gate unit tests. The runner checks Boost’s XML log from the unmodified native test. Each header mutation must fail its designated check with the expected test failure exit code. The controls include a rejected request that incorrectly increments the count, readmission after drain, reopening on final release, and a move that acts as a copy. Crashes, timeouts and unrelated failures do not count. The runner leaves the checkout and normal build products intact. Its observations are runtime checks. The expectation gate must still require symbolic counterexamples and a separate liveness argument.
 
 The runner also checks the finite drain model before and after removing the matching-release service. The second run must produce a trace violating the response. This result applies only to the model.
 

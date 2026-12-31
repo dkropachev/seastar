@@ -40,13 +40,15 @@ BODY_EDITS = [
 
 
 def shape(node):
+    if node == {} or node == {"id": "0x0"}:
+        return "missing"
     result = node["kind"].removeprefix("CXX").removesuffix("Expr")
     for label in [node.get("name"), node.get("opcode"), node.get("castKind"), node.get("member"),
                   node.get("referencedDecl", {}).get("name"), node.get("anyInit", {}).get("name")]:
         if label:
             result += ":" + label
             break
-    args = [shape(child) for child in node.get("inner", []) if child["kind"] != "FullComment"]
+    args = [shape(child) for child in node.get("inner", []) if child.get("kind") != "FullComment"]
     return result + ("(" + ",".join(args) + ")" if args else "")
 
 
@@ -116,6 +118,18 @@ def controls(work, command):
                 expected = f"invalid ownership rule at {detach['line']}"
         (work / POLICY).write_text(json.dumps(mutant))
         run(f"{label} detach rule", expected)
+    mutant = json.loads(policy)
+    copies = [r for r in mutant["requirements"] if r["rule"] == "copy"]
+    if not copies:
+        raise RuntimeError("Missing copy rule")
+    for requirement in copies:
+        requirement["rule"] = "empty"
+    (work / POLICY).write_text(json.dumps(mutant))
+    run("copy marked empty", "ownership rule disagrees with operation")
+    mutant = json.loads(policy)
+    mutant["provider_shapes"]["leave"] = mutant["provider_shapes"]["closed"]
+    (work / POLICY).write_text(json.dumps(mutant))
+    run("incorrect leave selector", "incorrect ownership provider for leave")
     for role, replacement, error in [
         ("counter", "_stopped", "incorrect ownership provider for _stopped"),
         ("attempt", "get_count", "incorrect ownership provider for get_count"),
@@ -134,9 +148,18 @@ def controls(work, command):
     original_hash = hashlib.sha256(header.encode()).hexdigest()
     # Change the provider name in the policy as well as the source call.
     # A by-value operand can even retain the same serialized body shape.
+    observer_shapes = json.loads(policy)["provider_shapes"]
+    observer_shapes["leave"] = ["return(count(this))"]
     substitutions = [
+        ("noexcept hold", "holder hold() {", "holder hold() noexcept {",
+         "unsupported throwing factory signature", {}, True),
+        ("noexcept constructor", "explicit holder(gate& g) :", "explicit holder(gate& g) noexcept :",
+         "unsupported throwing constructor signature", {}, True),
+        ("noexcept enter", "void enter() {", "void enter() noexcept {",
+         "unsupported acquisition signature", {}, True),
         ("observer as leave", "g->leave();", "g->get_count();",
-         "incorrect ownership provider for get_count", {"leave": "get_count"}, False),
+         "incorrect ownership provider for get_count",
+         {"leave": "get_count", "provider_shapes": observer_shapes}, False),
         ("move from value", "operator=(holder&& x)", "operator=(holder x)",
          "unsupported ownership transfer", {}, True),
     ]
