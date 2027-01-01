@@ -93,9 +93,9 @@ def size:
 # The verifier now distinguishes untranslated clauses from other unproved
 # obligations. Both remain blockers. Freeze the maximum losses by profile.
 def limits:
-  if endswith("-debug") then {unsupported:1622,missing:8069}
-  elif endswith("-dev") then {unsupported:1632,missing:8220}
-  else {unsupported:1630,missing:8216} end;
+  if endswith("-debug") then {unsupported:1622,missing:8066}
+  elif endswith("-dev") then {unsupported:1632,missing:8218}
+  else {unsupported:1630,missing:8214} end;
 def missing: (.verdict_counts.unproved // 0) + (.verdict_counts.unsupported // 0);
 # Every profile target has one evidence category, independent of its verdict.
 def partition($total; $facts):
@@ -1348,20 +1348,41 @@ def lock_and_conversion:
       and .equation.clause == "result == (old(self._readers) == 0 && !old(self._writer))")
   and any(.[]; .target_id == conversion_id and .pure_source_contract == true
       and .member.Getter.Field == "_value" and .equation.clause == "result == self._value");
+# Count only bound semantic theorems. The verifier replays the corresponding
+# modules and checks the obligations in both kernels before issuing this report.
+def semantic_rows($n):
+  map(select(.theorem_strength == "semantic-vc-proved")) |
+  length == $n and (map(.target_id) | unique | length) == $n
+  and all(.[]; all(.functional_sha256,.ast_body_sha256,.contract_sha256; sha));
+def semantic_coverage:
+  (.generated_reports | keys == profiles and all(to_entries[]; .key as $p |
+    .value | .profile == $p and .status == "conditional"
+    and (.evidence | .counterexamples == {} and .functional_refuted_count == 0
+      and .functional_semantic_vc_proved_count >= 3
+      and (.functional_semantic_vc_proved_count as $n | .targets | semantic_rows($n)))))
+  and (.semantic_vc_proved_count ==
+    (([.exit_reports[].evidence.functional_summary.semantic_vc_proved_count] | add)
+      + ([.generated_reports[].evidence.functional_semantic_vc_proved_count] | add)))
+  and .semantic_vc_proved_count >= 22
+  and .unlowered_clause_count <= 161584;
 def exits_layer:
   keys == profiles and all(to_entries[];
     .key as $p | .value |
-    .status == "conditional" and .executable_outcome == "conditional"
+    .status == "conditional" and .executable_outcome == "unproved"
     and .whole_project_complete == false
     and .evidence.profile == $p
     and (.evidence.include_tree_sha256 | sha)
     and (.evidence.header_probe_inputs | probe_inputs)
+    and (.evidence.functional_summary |
+      .refuted_count == 0 and .counterexamples == {}
+      and .semantic_vc_proved_count >= (if ($p | endswith("-debug")) then 2 else 0 end)
+      and (.semantic_vc_proved_count as $n | .targets | semantic_rows($n)))
     and (.evidence.verified_count | count and . >= 7000)
     and (.evidence.class_counts |
       (.["noexcept-acyclic"] >= 1800) and (.["unwind-raii-cleanup"] >= 3300)
       and (.["coroutine-frame-cleanup"] >= 70) and (.["external-boundary"] >= 1600))
     and (.evidence.closure_summary | .closed_acyclic_count >= 1300)
-    and (.evidence.m2_summary | .compiled_units > 0 and .verified_targets >= 328)
+    and (.evidence.m2_summary | .compiled_units > 0 and .verified_targets >= 331)
     and (.evidence.declaration_only_count == (if ($p | endswith("-debug")) then 56 else 61 end))
     and (.evidence.progress_summary |
       .discharged_by_safety == false and .tier0_count >= 3500 and .tier1_count >= 70
@@ -1435,7 +1456,7 @@ def source:
   and dispatch and no_calls and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
   and production and (.callback_reports | callbacks) and (.source_tu_reports | implementations)
-  and (.exit_reports | exits_layer)
+  and (.exit_reports | exits_layer) and semantic_coverage
   and (.protocol_progress | protocol_progress_layer)
   and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
   and (.scoped_preparation_ms | count)
@@ -1446,7 +1467,7 @@ def source:
        (.checked_targets == 53952) and .checked_targets == .reused_targets
        and .missing_targets == 53952 - .checked_targets
        and (.by_kind | minimum({declaration:2610, exit:42000, "member-equation":5094, ownership:84,
-         progress:21000, "source-safety":42, "source-contract":1976,"finite-decision":42})))
+         progress:21000, "source-safety":42, "source-contract":1990, preservation:1990,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1525,6 +1546,11 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  (.semantic_vc_proved_count += 1),
+  (.exit_reports["c++26-debug"].executable_outcome = "conditional"),
+  (.exit_reports["c++23-debug"].evidence.functional_summary.semantic_vc_proved_count = 0),
+  ((.generated_reports["c++26-release"].evidence.targets[] |
+     select(.theorem_strength == "semantic-vc-proved")).theorem_strength = "structural-ast-audit"),
   (.gate_report.expectations.adequacy.approvals = 1),
   del(.gate_report.expectations.gaps[0]),
   del(.gate_report.blockers[] | select(.code == "expectation-unsatisfied")),

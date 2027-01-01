@@ -195,7 +195,10 @@ jobs:
           jq -n --arg backend /out-verify/backend --arg build /build \
             -f source/contracts/ci/projection-plan.jq > "$GATE_OUTPUT/full-verify/plan.json"
           SEASTAR_REV=$(git -C source rev-parse HEAD)
-          timeout --kill-after=30s 7200s docker run -i --rm --network none \
+          # Bound concurrent full-TU Clang streams and release large buffers
+          # between profiles. Keep the cold and warm RSS gates unchanged.
+          timeout --kill-after=30s 10800s docker run -i --rm --network none --cpus=2 \
+            -e MALLOC_ARENA_MAX=2 -e MALLOC_TRIM_THRESHOLD_=262144 -e MALLOC_MMAP_THRESHOLD_=131072 \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/source:/source:ro" \
             -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
