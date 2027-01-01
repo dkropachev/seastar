@@ -73,4 +73,26 @@ jobs:
         # memory than expected. A fixed size does not depend on the runner.
         SEASTAR_OPTIONS: --memory 2G
       run: |
+        # Boost.Test uses musl's fixed SIGSTKSZ. On runners with larger
+        # CPU signal frames, musl rejects that stack before the first test.
+        stack=$(cc -dM -E -include signal.h - </dev/null | awk '$2 == "SIGSTKSZ" {print $3}')
+        minimum=$(python3 -c 'import os; print(os.sysconf("SC_MINSIGSTKSZ"))')
+        echo "Boost signal stack $stack bytes, runtime minimum $minimum bytes"
+        if [ "$stack" -lt "$minimum" ]; then
+          # Boost's startup monitor runs before it reads test options.
+          # Build the installed Boost.Test headers with musl's runtime size
+          # and use this library only for this job's test processes.
+          mkdir -p build/boost-test
+          lib=$(basename "$(realpath /usr/lib/libboost_unit_test_framework.so)")
+          g++ -std=c++20 -O1 -fPIC -shared -x c++ -o "build/boost-test/$lib" - <<'EOF'
+        #include <signal.h>
+        #include <unistd.h>
+        #undef SIGSTKSZ
+        #define SIGSTKSZ sysconf(_SC_SIGSTKSZ)
+        #define BOOST_TEST_ALTERNATIVE_INIT_API
+        #define BOOST_TEST_NO_MAIN
+        #include <boost/test/included/unit_test.hpp>
+        EOF
+          export LD_LIBRARY_PATH="$PWD/build/boost-test${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+        fi
         ctest --test-dir build --output-on-failure
