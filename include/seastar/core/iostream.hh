@@ -530,17 +530,9 @@ class output_stream final {
 
 private:
     future<> split_and_put(temporary_buffer<CharType> buf) noexcept;
-    // GCC 15 and 16 can miss the promise detachment in then() and report
-    // a dangling pointer. Inline the flush continuation in both put paths.
-#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 15
-    [[gnu::flatten]]
-#endif
     future<> put(temporary_buffer<CharType> buf) noexcept;
     void poll_flush() noexcept;
     future<> do_flush() noexcept;
-#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 15
-    [[gnu::flatten]]
-#endif
     future<> zero_copy_put(std::vector<temporary_buffer<CharType>> b) noexcept;
     future<> zero_copy_split_and_put(std::vector<temporary_buffer<CharType>> b, size_t len) noexcept;
     [[gnu::noinline]]

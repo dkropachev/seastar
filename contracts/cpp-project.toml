@@ -414,19 +414,19 @@ line = 698
 name = "seastar::future::available"
 canonical_id = "clang:50b7132e6cdc1fc0ff9ae7f018faa11513fceac8f86d9c95f1e8bd713c6f737d"
 file = "include/seastar/core/future.hh"
-line = 1631
+line = 1641
 
 [[core_areas.retained_anchors]]
 name = "seastar::future::failed"
 canonical_id = "clang:f5dc7fafa9008b62351041d2191edf75059769ef991848a6fbad946ecae670fb"
 file = "include/seastar/core/future.hh"
-line = 1639
+line = 1649
 
 [[core_areas.retained_anchors]]
 name = "seastar::promise::get_future"
 canonical_id = "clang:21dcfc0f9afcdf304f48efb5182f84274a7abde5a2c0bfdc373dfe2c90bf9712"
 file = "include/seastar/core/future.hh"
-line = 2191
+line = 2201
 
 [[core_areas.retained_anchors]]
 name = "seastar::internal::promise_base::clear_on_broken"
