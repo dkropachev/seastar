@@ -838,7 +838,7 @@ progress_model = "contracts/pilots/gate/progress.json"
 owner_shapes = "contracts/pilots/gate/owner-shapes.json"
 finalizer_header = "include/seastar/core/future.hh"
 finalizer_sidecar = "include/seastar/core/future.hh.contracts.hpp"
-finalizer_header_sha256 = "80642f8952f65b270e61c3c770fa6f04c9cf4e11e648b5acc847232098b0f30c"
+finalizer_header_sha256 = "399032906d8d559fe1ea941d50d28a8fcd9adfa3c654246cf3b4e6302160f728"
 finalizer_shapes = "contracts/pilots/gate/finalizer-shapes.json"
 finalizer_protocol = "contracts/pilots/gate/finally.json"
 
