@@ -321,23 +321,31 @@ jobs:
     outputs: *inputs
     steps: *profile-steps
 
-  annotation-policy:
-    name: Contract regression checks (coverage incomplete)
-    needs: [tools, policy, cpp23_debug, cpp23_dev, cpp23_release, cpp26_debug, cpp26_dev, cpp26_release]
+  projections:
+    name: Prepare production projections
+    needs: &build-jobs [tools, policy, cpp23_debug, cpp23_dev, cpp23_release, cpp26_debug, cpp26_dev, cpp26_release]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
-    steps:
+    env:
+      STAGE: projections
+    outputs: &evidence-outputs
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+      archive: ${{ steps.package.outputs.archive }}
+      snapshot: ${{ steps.package.outputs.snapshot }}
+    steps: &prepare-evidence
       - *source
       - *download-tools
       - *restore-tools
       - *resources
-      - name: Download all six CMake builds by immutable artifact ID
+      - &download-profiles
+        name: Download all six CMake builds by immutable artifact ID
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.cpp23_debug.outputs.artifact }},${{ needs.cpp23_dev.outputs.artifact }},${{ needs.cpp23_release.outputs.artifact }},${{ needs.cpp26_debug.outputs.artifact }},${{ needs.cpp26_dev.outputs.artifact }},${{ needs.cpp26_release.outputs.artifact }}
           merge-multiple: true
           path: ${{ runner.temp }}/inputs
-      - name: Verify and restore all profiles before checking cross-profile evidence
+      - &restore-profiles
+        name: Verify and restore all profiles before checking cross-profile evidence
         env:
           PROFILE_JOBS: ${{ toJSON(needs) }}
         run: |
@@ -355,6 +363,7 @@ jobs:
             --arg sidecar "$(sha256sum source/src/http/httpd.cc.contracts.hpp | cut -d' ' -f1)" \
             -f source/contracts/ci/check-http-projections.jq "$GATE_OUTPUT"/projections/http/*.json
       - name: Fetch locked Rattle dependencies in an isolated workspace
+        if: env.STAGE == 'projections'
         run: |
           set -euo pipefail
           scratch=$(mktemp -d)
@@ -376,6 +385,7 @@ jobs:
                 fetch --lockfile_mode=error --define=checked=off --repository_cache=/downloads //:checked
           CONTAINER_SCRIPT
       - name: Prove the pinned Rattle standard library offline
+        if: env.STAGE == 'projections'
         run: |
           set -euo pipefail
           lock="$PWD/toolkit/rust/crates/contracts-verify/rattle/MODULE.bazel.lock"
@@ -398,13 +408,115 @@ jobs:
                 echo "Toolchain cgroup peak bytes $(cat /sys/fs/cgroup/memory.peak)"
               fi
           CONTAINER_SCRIPT
+      - name: Prepare fresh evidence from the checked builds
+        id: package
+        run: |
+          set -euo pipefail
+          out="$PWD/$GATE_OUTPUT/full-verify"
+          mkdir -p "$out"
+          args=()
+          mounts=()
+          if [[ $STAGE == projections ]]; then
+            mkdir -p "$out/backend/scratch"
+            jq -n --arg backend /out-verify/backend --arg build /build \
+              -f source/contracts/ci/projection-plan.jq > "$out/plan.json"
+            args+=(--projection-plan /out-verify/plan.json)
+            mounts+=(-v "$BAZEL_ROOT:/out-verify/backend/scratch:rw")
+          fi
+          receipt="$out/$STAGE-receipt.json"
+          revision=$(git -C source rev-parse HEAD)
+          test "$revision" = "$GITHUB_SHA"
+          timeout --kill-after=30s 18000s docker run --rm --network none --cpus=2 \
+            -e MALLOC_ARENA_MAX=2 -e MALLOC_TRIM_THRESHOLD_=262144 -e MALLOC_MMAP_THRESHOLD_=131072 \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/source:/source:ro" \
+            -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
+            -v "$out:/out-verify:rw" -v "$PROJECTION_BUILD:/build:ro" "${mounts[@]}" \
+            -e HOME=/out-verify \
+            -e ANTT_BIN=/usr/local/bin/antt -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
+            -e ANTT_ROOT=/opt/rattle/antt \
+            --entrypoint /usr/local/bin/contracts "$CONTRACT_IMAGE" --root /source --container never \
+            cpp prepare "$STAGE" --cmake-build-dir /build "${args[@]}" \
+            --output /out-verify --workers 4 --source-revision "$revision" --json \
+            > "$receipt"
+          snapshot=$(jq -ser --arg stage "$STAGE" --arg revision "$GITHUB_SHA" '
+              def count: type == "number" and . >= 0 and . == floor;
+              select(length == 1) | .[0]
+              | select(.kind == "cpp-preparation" and .stage == $stage and .source_revision == $revision
+                  and (.elapsed_ms | count)
+                  and (.peak_memory_kib | count and . > 0 and . <= 9437184))
+              | .snapshot_sha256 | select(length == 64 and test("^[a-f0-9]{64}$"))
+          ' "$receipt") || { echo "Rejected $STAGE preparation receipt" >&2; exit 1; }
+          bash source/contracts/ci/package-evidence.sh "$STAGE" "$out" "$RUNNER_TEMP" "$snapshot" >> "$GITHUB_OUTPUT"
+      - name: Transfer the checked snapshot and retained evidence
+        id: evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-${{ env.STAGE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/${{ env.STAGE }}.tar.gz
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Retain preparation logs and any partial evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preparation-${{ env.STAGE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.GATE_OUTPUT }}/host-resources.json
+            ${{ env.GATE_OUTPUT }}/toolchain.log
+            ${{ env.GATE_OUTPUT }}/full-verify/*-receipt.json
+            ${{ steps.evidence.outcome != 'success' && env.GATE_OUTPUT || '' }}
+          retention-days: 14
+          if-no-files-found: warn
+
+  scoped:
+    name: Prepare scoped source checks
+    needs: *build-jobs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      STAGE: scoped
+    outputs: *evidence-outputs
+    steps: *prepare-evidence
+
+  annotation-policy:
+    name: Contract regression checks (coverage incomplete)
+    needs: [tools, policy, cpp23_debug, cpp23_dev, cpp23_release, cpp26_debug, cpp26_dev, cpp26_release, projections, scoped]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PROJECTION_PIN: ${{ needs.projections.outputs.snapshot }}
+      SCOPED_PIN: ${{ needs.scoped.outputs.snapshot }}
+    steps:
+      - *source
+      - *download-tools
+      - *restore-tools
+      - *resources
+      - *download-profiles
+      - *restore-profiles
+      - name: Download this run's two evidence archives
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.projections.outputs.artifact }},${{ needs.scoped.outputs.artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/evidence
+      - name: Restore both archives against the producing jobs' digests
+        env:
+          PROJECTION_ARCHIVE: ${{ needs.projections.outputs.archive }}
+          SCOPED_ARCHIVE: ${{ needs.scoped.outputs.archive }}
+        run: |
+          set -euo pipefail
+          bash source/contracts/ci/restore-evidence.sh "$RUNNER_TEMP/evidence" "$GATE_OUTPUT/full-verify"
+          bash source/contracts/ci/test-evidence-transfer.sh "$RUNNER_TEMP/evidence"
       - name: Collect source and executable verdicts independently
         run: |
           set -euo pipefail
-          mkdir -p "$GATE_OUTPUT/full-verify/backend/scratch" "$GATE_OUTPUT/m2-matrix"
+          mkdir -p "$GATE_OUTPUT/m2-matrix"
           jq -n --arg backend /out-verify/backend --arg build /build \
             -f source/contracts/ci/projection-plan.jq > "$GATE_OUTPUT/full-verify/plan.json"
           SEASTAR_REV=$(git -C source rev-parse HEAD)
+          test "$SEASTAR_REV" = "$GITHUB_SHA"
           # Bound concurrent full-TU Clang streams and release large buffers
           # between profiles. Keep the cold and warm RSS gates unchanged.
           timeout --kill-after=30s 18000s docker run -i --rm --network none --cpus=2 \
@@ -414,7 +526,7 @@ jobs:
             -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
             -v "$PWD/$GATE_OUTPUT/full-verify:/out-verify:rw" \
             -v "$PROJECTION_BUILD:/build:ro" \
-            -v "$BAZEL_ROOT:/out-verify/backend/scratch:rw" \
+            -e PROJECTION_PIN -e SCOPED_PIN \
             -v "$PWD/$GATE_OUTPUT/m2-matrix:/out-matrix:rw" \
             -e SEASTAR_REV="$SEASTAR_REV" \
             -e HOME=/out-verify \
@@ -425,6 +537,7 @@ jobs:
               verify_exit=0
               matrix_exit=0
               contracts --root /source --container never cpp verify \
+                --reuse-projections-sha256 "$PROJECTION_PIN" --reuse-scoped-sha256 "$SCOPED_PIN" \
                 --cmake-build-dir /build --projection-plan /out-verify/plan.json \
                 --output /out-verify --workers 4 --source-revision "$SEASTAR_REV" --json \
                 > /out-verify/verify-summary.json || verify_exit=$?
@@ -449,8 +562,14 @@ jobs:
               .total == 16 and .buggy_refuted == .total and .fixed_verified == .total
               and .dual_kernel_verified_cases == .total and .vc_bug_refutation_rate == 1)
           ' "$GATE_OUTPUT/full-verify/scorecard.json"
-          jq -se --slurpfile verify "$GATE_OUTPUT/full-verify/verify-summary.json" '
-            length == 2 and all(.[];
+          jq -se --slurpfile verify "$GATE_OUTPUT/full-verify/verify-summary.json" \
+            --arg projections "$PROJECTION_PIN" --arg scoped "$SCOPED_PIN" '
+            ($verify[0] |
+              .projection_snapshot_sha256 == $projections and .scoped_snapshot_sha256 == $scoped
+              and .restored_projections > 0 and .restored_projections == (.production_projections | length)
+              and .restored_scoped_targets > 0
+              and .restored_scoped_targets + .restored_projections == .scoped_obligations.checked_targets)
+            and length == 2 and all(.[];
               .passed and .verified_against_source and .verified_profiles == 6
               and .verified_targets == (.evidence_coverage | add)
               and .evidence_coverage == $verify[0].scoped_obligations.evidence_coverage)
