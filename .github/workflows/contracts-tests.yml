@@ -13,7 +13,10 @@ jobs:
   contracts-tests:
     if: github.repository == 'dkropachev/seastar'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
+    env:
+      CONTRACT_IMAGE: ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e
+      CONTRACT_IMAGE_ID: sha256:7702c5d1fda92a5c02e6f19d70c5f1f631a4b0a5e52f6f3b3fbdd5c6d4d0b04d
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,7 +45,12 @@ jobs:
       - name: Build native Rust contracts CLI
         run: |
           cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --locked
-      - name: Run native Rust doctor, boundaries, backlog, lint, gate, and generic C++ checks
+      - name: Check the pinned toolchain for the release gate
+        run: |
+          set -euo pipefail
+          timeout --kill-after=30s 1200s docker pull "$CONTRACT_IMAGE"
+          test "$(docker image inspect "$CONTRACT_IMAGE" --format '{{.Id}}')" = "$CONTRACT_IMAGE_ID"
+      - name: Run policy checks and the containerized release gate
         run: |
           set -euo pipefail
           CONTRACTS="$PWD/toolkit/rust/target/release/contracts"
@@ -90,7 +98,13 @@ jobs:
           "$CONTRACTS" --root "$PWD/source" --container never expectations validate \
             > "$OUT_DIR/expectations.json"
           gate_exit=0
-          "$CONTRACTS" --root "$PWD/source" --container never gate --format json \
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" -w /source -e HOME=/tmp \
+            -e ANTT_BIN=/usr/local/bin/antt -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
+            -e ANTT_ROOT=/opt/rattle/antt \
+            -v "$PWD/source:/source:ro" -v "$CONTRACTS:/usr/local/bin/contracts:ro" \
+            --entrypoint /usr/local/bin/contracts "$CONTRACT_IMAGE" \
+            --root /source --container never gate --format json \
             > "$OUT_DIR/gate.json" || gate_exit=$?
           test "$gate_exit" -eq 0 -o "$gate_exit" -eq 1
           jq -e --argjson exit "$gate_exit" \
@@ -100,6 +114,10 @@ jobs:
             and .expectations.adequacy.candidates == 9
             and .expectations.adequacy.satisfiable == 9
             and .expectations.adequacy.non_vacuous == 9
+            and .expectations.adequacy.source_proved == 9
+            and .expectations.adequacy.implication_proved == 9
+            and .expectations.adequacy.detected_mutations > 0
+            and .expectations.adequacy.detected_mutations < .expectations.adequacy.required_mutations
             and .expectations.adequacy.approvals == 0
             and .boundary_audit.passed == true and .boundary_audit.entry_count == 25 and .boundary_audit.unverified_tcb_boundaries == 20 and .boundary_audit.specification_premises == 5 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9105 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53952 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$OUT_DIR/gate.json" >/dev/null
