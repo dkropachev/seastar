@@ -7,6 +7,23 @@ enforcement are implemented natively in Rust via `contracts-incremental` and
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
+## Workflow timing and build inputs
+
+The preparation job has 210 minutes to build all six profiles and run
+the policy, projection and regression checks. It packages the compilation
+databases and test images named by the projection plan, generated sources,
+c-ares files and original projection reports. The verification job
+downloads the artifact by ID from that run and checks the archive SHA-256
+before extraction. Both jobs check out the same source and pinned verifier,
+build the CLI and check the pinned container image independently.
+
+The verification job has 350 minutes, with up to 300 minutes for source
+and executable verification, strict replay and scoring. On the initial
+run of the combined job, the 220 production requests took 124 minutes,
+leaving 56 minutes for all remaining work inside the old container timeout.
+The workflow time limits are separate from the cold and warm verification
+budgets in `contracts.toml`. Only fresh checks can earn proof credit.
+
 ## Toolchain setup and project memory
 
 The workflow proves the pinned Rattle standard library in its own offline

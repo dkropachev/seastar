@@ -17,9 +17,11 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     The candidate inventory still blocks release pending independent review,
     a trusted integration baseline and resolution of outstanding mutations.
 - **`.github/workflows/contract-annotations.yml`** (full dual-kernel AnTT container lane):
-  pulls the pinned immutable toolchain image
-  (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
-  runs `contracts ci`, and executes inside the container (`--network none`):
+  uses a preparation job and a separate verification job. See the
+  [build inputs and time limits](incremental-budgets.md#workflow-timing-and-build-inputs).
+  Both jobs pull the pinned immutable toolchain image
+  (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`)
+  and execute checks inside the container (`--network none`). The preparation job also runs `contracts ci`.
   - `contracts cpp verify` checks 323 sidecars and 9,105 ready blocks.
     Read `scoped_obligations.checked_targets` for the total with any scoped
     evidence, including ownership, cleanup, declaration and member checks.
