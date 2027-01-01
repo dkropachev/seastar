@@ -24,23 +24,23 @@ def reviewed:
     "clang:2bffd85f1b1e0c85bc5013bb1cdce72bd98a9a3e0d811c9cfbf5a2b0af603e11": true,
     "clang:2ecc670c7f098fbd2a5d7a5b836f074dfcaabc7a92a67f702cdb2c5b9e701055": false,
     "clang:2f2fd358ebbcb1e1054048a6554b0b9afdd9268f0883a2b42387a5e8c5ab2a70": false,
-    "clang:30ecdbd9cc6404b47a5ed03d594159ace0b3bf4614962ea6feeb083f4ea2d434": false,
+    "clang:37b7f83abfefedabb1cce30cc0aeac240a31e625ecefca89ec4baa9dd6d34d30": false,
     "clang:3253d3cad01a995bbd90b0a270e5bb8672c8ec0f036e457bc6870d0afe4ffc52": false,
     "clang:33eb8eefb79ef89f9cff52ac348581ce2e0bea9a352777f1e9cd8a566a6f2bc4": true,
-    "clang:3d6dfe8fa2f1cabefd31fc7577b00a367db2d6ac046427f45a8248b1e4d78860": true,
-    "clang:494360d745cedbce1120ae1ef9e23bb24d2e507fa8d14ddc1c3a492e35e97f95": true,
-    "clang:4e14717c8f0cc634f47f84d1860081d50fb1790bb8e70d9f0cf958c6f31b8875": true,
+    "clang:c48e755def70c0c2d17f7ec1133405520f3a58e6c6bf2aa6ba36a03e7657c03d": true,
+    "clang:200f16ce9d0ffe43a2a49e136770fe64afb7e8d33c51d29220549b7289b52655": true,
+    "clang:2ee4f18d0e715763c9cee32ff14020147ef8d793f9d5e4e27ed687732464a281": true,
     "clang:573ac238d681df3b2bbbac82aedfb95dc908561ff5162e81a2c3082f834fd032": true,
     "clang:592bb2774583f22e6f948f7fd48dc5218b25659ef985973c44c3d789dcabad28": true,
-    "clang:61ff9801365966d9297cced3e7108f65656f514e0a120ef631d378e07edf9f14": true,
+    "clang:ccc181c9aa1315e1de38c47c320d2741e1116c0bce53a79103f78f9c884e927f": true,
     "clang:6b9fd1efe4b37c2cef3d1bef8108560b07a4ba5710c77394e36d43a28dd0cb44": true,
     "clang:6cf21ebec94f4b2ed5e080679bcd184b5ce43312072f8bbe96db87d61b7eb7cf": true,
     "clang:6eb74a11856e133a19487e8f7daff78f9e8c0c951587726b742d0a73f0418fdd": false,
-    "clang:717093e3b5fbc1ad558f3fd3ebe07877794a815bb2394f424153af7be354608f": true,
+    "clang:a1d96cb659578bb01bcc7bfda8a1af19abc12a7c110483ebf6a6e16193841d17": true,
     "clang:7236b724700f136e5702280bc5e5522f56e520065c6c839517d67c22464991c1": false,
     "clang:8cbfe7eee33e5fc0746383d8b28759e5ab42f98a375b569ddc22d4a906068a17": true,
     "clang:8cccba8cf009342cb048d356f2c1fb697fc35e5ef4f8099248851018bea4b084": true,
-    "clang:8f71e778164fdafc298e82dfdafc8c67c42d34c041cadbcf8c26e4bbe6ea98d9": true,
+    "clang:17e779286b87b62e3575999a8d9fc4d699feca1e56f3610bcb32fad479ada600": true,
     "clang:90b1fbad00ab2d9f546cbe4e1cf283d0cd77f782e81250257b57ac4f0cb5c200": false,
     "clang:9520735b1ff5bdbd37e723cf6c92d20506f6cc088c80d5bbb75e13710fa9fc32": true,
     "clang:9b102ca3d9e6da8a4274fcadd00da2d352bc3fa6a0d6e6c04d5c52042b9b3465": true,
@@ -49,15 +49,15 @@ def reviewed:
     "clang:c658989b1b63bafe339bec840b1f0bce4fe3b8db1e560d6f3028320ac483bb07": true,
     "clang:c9a5d9bf72af65848465213b8a34c7c18fad7ed88f34df80d1b4793caa354458": false,
     "clang:d25989d1cb964b2f06280528d42865f6a6a69fbd89583a184eca060a818c88e9": false,
-    "clang:e2b5a58073b02bbfc49eee755042c74848bbc82aad2de66824b1c6f78014140e": true,
+    "clang:ffa6738f60ec8029710bef417aa342a71cf6031a7f0bcf533da05030b5e47a69": true,
     "clang:f8cd77c31845afc7b9e48f9fb4cbae0cf54d918d8728c4ecb1bc5c97ad4ae950": false,
     "clang:fd1b5c380675dacaed246a2b1d354fef04381a4b18675c1d483f2f8da9bbdeb9": true
   };
 def minimum($floor):
   . as $actual | all($floor | to_entries[]; ($actual[.key] | type) == "number" and $actual[.key] >= .value);
-def decision_id: "clang:f936213a782653c8c28754befd75796c990722bc3e8cb0c03a62a2b20dac33bf";
-def is_valid_id: "clang:5e59a79acece7b7c1671773373441b8e8423b90224d774f44314bae6338c9e68";
-def eof_id: "clang:9a62602c4cab78368986484b109e609ad26366038fe40b5ac0a90381a976761d";
+def decision_id: "clang:d3e71008dd7cf0a4872bc814db08aa8f76cf7ab69a6e785ad2cab494d53d8443";
+def is_valid_id: "clang:a1af67566d95149c1bd5bb53edf2d563256fda7ca3668364cef2c8c2d5069aac";
+def eof_id: "clang:abda3fe40a490d04fe867757b1da12ef4804ee13aa792fc85a2524d790ae4801";
 def is_multi_part_id: "clang:a8d29d087259a5c0c52082f404e873f0d920acb99891068d330ea0f56c99af77";
 def is_form_post_id: "clang:5d7089a36304da50f3d8d98d00ea8dda41095dc49e192de1c8c15acc8277c585";
 def io_is_read_id: "clang:8b35fbdf388ca352a8e6c88add94f5b149a55d62bb404086d9bc53aaaab88f07";
@@ -75,7 +75,7 @@ def decisions:
   keys == profiles and all(to_entries[];
     .key as $profile | .value |
     .profile == $profile and .whole_project_complete == false
-    and .rules_sha256 == "3e2645f00deea3b3a0b832a445eaa02583e92cc2592911f01de356fd5e9e4630"
+    and .rules_sha256 == "2afc22b47f593c60f7bee68dfc4d6aca6a4f74b00f047ab35513184683f79131"
     and (.checks | length == 7)
     and (.checks[decision_id] | check_decision($profile; decision_id; "opcode"; 4; [0,1,2,8,9,10]; 16))
     and (.checks[is_valid_id] | check_decision($profile; is_valid_id; "_cstate"; 8; [0]; 256))
@@ -86,10 +86,17 @@ def decisions:
     and (.checks[io_is_write_id] | check_decision($profile; io_is_write_id; "_read.op"; 8; [2,3,7,8]; 256)));
 def count: type == "number" and . >= 0 and . == floor;
 def verdicts($total):
-  (keys - ["conditional","proved","unproved","non-callable","interface-contract","assumed-boundary"]) == []
+  (keys - ["conditional","proved","unproved","unsupported","non-callable","interface-contract","assumed-boundary"]) == []
   and all(.[]; count) and (add == $total);
 def size:
-  if endswith("-debug") then 8852 elif endswith("-dev") then 9010 else 9006 end;
+  if endswith("-debug") then 8888 elif endswith("-dev") then 9046 else 9042 end;
+# The verifier now distinguishes untranslated clauses from other unproved
+# obligations. Both remain blockers. Freeze the maximum losses by profile.
+def limits:
+  if endswith("-debug") then {unsupported:1622,missing:8066}
+  elif endswith("-dev") then {unsupported:1632,missing:8218}
+  else {unsupported:1630,missing:8214} end;
+def missing: (.verdict_counts.unproved // 0) + (.verdict_counts.unsupported // 0);
 # Every profile target has one evidence category, independent of its verdict.
 def partition($total; $facts):
   keys == ["declaration_only","no_scoped_evidence","partial","preservation_only","source_and_preservation","source_only"]
@@ -126,14 +133,16 @@ def coverage:
     and .pending_targets == 0 and .live_expected_targets == .ready_targets
     and .ready_targets == (.profile_id | size)
     and (.verdict_counts | verdicts($cell.ready_targets))
-    and .checked_targets == .ready_targets - (.verdict_counts.unproved // 0)
-    and all("unproved","conditional","proved"; . as $v |
+    and .checked_targets == .ready_targets - missing
+    and missing <= (.profile_id | limits.missing)
+    and (.verdict_counts.unsupported // 0) <= (.profile_id | limits.unsupported)
+    and all("unproved","unsupported","conditional","proved","non-callable","interface-contract","assumed-boundary"; . as $v |
       ($cell.verdict_counts[$v] // 0) == ([$parts[].verdict_counts[$v] // 0] | add)));
 def reuse:
-  .warm_cache_hits as $hits | (($hits / 53736 * 1000000 | round) / 1000000) as $rate |
-  .clean_cache_misses == 53736 and ($hits | count)
+  .warm_cache_hits as $hits | (($hits / 53952 * 1000000 | round) / 1000000) as $rate |
+  .clean_cache_misses == 53952 and ($hits | count)
   and $hits <= ([.gate_report.profiles[].checked_targets] | add)
-  and .warm_cache_misses == 53736 - $hits
+  and .warm_cache_misses == 53952 - $hits
   and (.gate_report.budget |
     .thresholds.min_warm_cache_hit_rate == 0.85 and .thresholds.max_warm_elapsed_ms == 60000
     and .thresholds.max_peak_memory_kib == 9437184 and .thresholds.max_cold_elapsed_ms == 600000
@@ -145,7 +154,7 @@ def reuse:
       ["warm","cache_hit_rate","0.850000"]])
     and all(.checks[]; if .metric == "cache_hit_rate" then
         .passed == ($rate >= 0.85) and (.observed | tonumber) == $rate
-      elif .metric == "baseline_exercised" then .passed == true and .observed == "misses=53736,hits=0"
+      elif .metric == "baseline_exercised" then .passed == true and .observed == "misses=53952,hits=0"
       else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
 # Pending pilot only. Every missing approval, correspondence and mutation
 # must still block the verdict, as must the missing integration baseline.
@@ -177,17 +186,24 @@ def pending_expectations:
 def blockers:
   . as $gate |
   pending_expectations
-  and (.boundary_audit | .entry_count == 25 and .violation_count == (.violations | length)
-    and .violation_count <= 10942 and .passed == (.violation_count == 0)
-    and all(.violations[]; .code == "disallowed_verdict" and (.message | contains("has verdict \"unproved\""))))
+  and (.boundary_audit | .entry_count == 25 and .unverified_tcb_boundaries == 20
+    and .specification_premises == 5 and .passed == true
+    and .violation_count == 0 and .violations == [])
   and ([.blockers[] | select(.code == "proof-not-passing")] |
     (map([.profile_id,.target_id]) | unique | length) == length
-    and ((group_by(.profile_id) | map({key: .[0].profile_id, value:length}) | from_entries) as $missing |
-    all($gate.profiles[]; ($missing[.profile_id] // 0) == (.verdict_counts.unproved // 0))))
+    and all(.[]; .severity == "error" and .exit_class == 1
+      and (.target_id | test("^clang:[0-9a-f]{64}$"))
+      and (. as $b | .message | contains("(" + $b.target_id + ") in profile `" + $b.profile_id + "`"))
+      and (.message | endswith("proof_status `unsupported`") or endswith("proof_status `unproved`")))
+    and ((group_by(.profile_id) | map({key: .[0].profile_id, value:{
+      unproved:map(select(.message | endswith("proof_status `unproved`"))) | length,
+      unsupported:map(select(.message | endswith("proof_status `unsupported`"))) | length
+    }}) | from_entries) as $missing |
+    all($gate.profiles[]; . as $p | all("unproved","unsupported"; . as $v |
+      ($missing[$p.profile_id][$v] // 0) == ($p.verdict_counts[$v] // 0)))))
   and (.blockers | group_by(.code) | map({key: .[0].code, value:length}) | from_entries
-    == ({"boundary/disallowed_verdict":$gate.boundary_audit.violation_count,
+    == ({"proof-not-passing":([$gate.profiles[] | missing] | add),
          "expectation-unsatisfied":28,
-         "proof-not-passing":([$gate.profiles[].verdict_counts.unproved // 0] | add),
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
 def no_calls:
   . as $run |
@@ -261,14 +277,14 @@ def http_production:
           .action.mnemonic == "RattleVerdict" and .action.target == "//:checked"
           and .artifacts.checked == .artifacts["checked.verdict"]
           and all(.projection_binding,.artifacts.checked,.artifacts["checked.theorem"],.actions_sha256; sha)))));
-def interface_sha: "cd09d6b433e43ea69953dc729db845773bb770e03e1cf45e5f3239a31944e80a";
+def interface_sha: "c99d9dfd0cd393af4e7641150b82977a347555dd086107a3cfada3de5191144b";
 def interface_production:
   . as $run |
-  ["clang:6fb5442c7be386071e8add132314a5ceddd4e41d4392c3d5ef6e94bb78672f90",
-   "clang:a3526eecffdc9d37a7e1cb729206a064278ee9e937053de22b6dc2736760f7ee",
-   "clang:dc9200cf6830773a9601684ef76e8be78cf75ee13201c92bbbecd080270e7439",
-   "clang:937e2781818b8487e2ab92f12007692e691309285e0db3fca4b0dbf4f22d1c2c",
-   "clang:547a9b662c1f8565d8cf84a3df2168011343ea2db18bb9eb1c3ac42f506a9541"] as $ids |
+  ["clang:e03164e0637bc2f4b385437c897071c4f29dbf849e3b3bc71111909ade5bf9c7",
+   "clang:066433000fdf6e70a1ef8cafa6140c5ddc58f45e7fb84a360e138eca247cb403",
+   "clang:14f2dc261a347079dc6815366d589ad98ddc15b49f03454542f8409ee9b87a1c",
+   "clang:22a2e361edc502aeb478e83c5bbf57546783efa3306c630e56ec73d8b6de8f58",
+   "clang:26222919addc7d538f97c07f042e4693e113960399c064979bf8025abb6fc480"] as $ids |
   ["index","is_loopback","is_up","is_virtual","mtu"] as $methods |
   ["_index","_loopback","_up","_virtual","_mtu"] as $fields |
   [.production_projections[] | select(.source.binding.spec_sha256 == interface_sha)] |
@@ -356,8 +372,8 @@ def query_references:
 
 def interface_references:
   . as $run |
-  [{"method": "name", "offset": 16, "size": 16, "code": "488d4710c3", "id": "clang:e47fe89847511dcc89a02134419626e57bf44a754f95c970bb98457fa4ee0d60", "sha": "df46c991c4738c78f0a1149adf179cbaf1f211f84e80cb7a22fbf23b1ceaeb24"},
-   {"method": "addresses", "offset": 48, "size": 24, "code": "488d4730c3", "id": "clang:74c7534c23f87412945c95934dac90b89d165adeaf033a852c36169a1d793afd", "sha": "18db758b5b937233c31391f4da63de664be0e4f5725169a55b9252a5d98c4b5f"}] | all(.[];
+  [{"method": "name", "offset": 16, "size": 16, "code": "488d4710c3", "id": "clang:454ad14d992a6bb20822b82a1c0791123100cf0e8e109e2e3c5ca3dfecbfb2de", "sha": "b5c674bf4665a96ca87a4da4485a5ef95754eb5366e9a0c3d06e8a5abee5386c"},
+   {"method": "addresses", "offset": 48, "size": 24, "code": "488d4730c3", "id": "clang:388685030c54e8ea3f1b431932242ef4fbd1d4e9001644395eb24a7f2146cede", "sha": "144a51d6f7ddbfa3104583474c97ce497b1b018e4a7c23373f62e4c548d0f62c"}] | all(.[];
     . as $r |
     ("_ZZN7seastar3net19posix_network_stack18network_interfacesEvENK28posix_network_interface_impl"
        + ($r.method|length|tostring) + $r.method + "Ev") as $symbol |
@@ -452,12 +468,12 @@ def bool_rules:
     {id:"clang:57ab8557424c7001bc488a9120f8a2bfabc3892c9651dccbe78e07d2b1512c61",
      symbol:"_ZNK7seastar13network_stack13supports_ipv6Ev",
      name:"seastar::network_stack::supports_ipv6", code:"31c0c3", value:false,
-     guard:"on_reactor_shard", sha:"02799ea8e5d269c90ec370f23274582c9fe7e4364399a5d4c8e70b04e946d004",
+     guard:"on_reactor_shard", sha:"b94831e140dec4c2427c3e7c20154827a3bb3779368d2312edc437d0ad90decf",
      file:"include/seastar/net/api.hh", unit:"src/net/stack.cc"},
     {id:"clang:ba90fbd542d20da5f1205d109c72e8536ae8f8b0e824a1a7382a265e7f46fda4",
      symbol:"_ZNK7seastar3tls25tls_connected_socket_impl9sink_impl17can_batch_flushesEv",
      name:"seastar::tls::tls_connected_socket_impl::sink_impl::can_batch_flushes", code:"b001c3", value:true,
-     guard:"on_reactor_shard", sha:"a475a5e2865f39e5d13da4b41189a3996297b9434b84d43edc39a6b58e20314f",
+     guard:"on_reactor_shard", sha:"a37620b6a40ae1498f9fc13da90b4a9010a4d5962764575ae1c64f55bc02d320",
      file:"src/net/tls-impl.hh", unit:"src/net/tls-impl.cc"},
     {id:"clang:ecbd292c78f3e6592eb856f62f25217b2aecb5936c11e8001375be0c8ca7fe44",
      symbol:"_ZNK7seastar8io_queue13dispatch_root15is_dispatchableEv",
@@ -493,7 +509,7 @@ def bool_implementations:
       and $b.backend.body == {symbol:$rule.symbol, code:$rule.code, calls:{}}
       and $b.backend.projection.symbol == $rule.symbol
       and ($b.backend.linked_image.locations | map(.symbol) == [$rule.symbol])
-      and $b.specification.guard == $rule.guard
+      and ($b.specification.guards // []) == (if $rule.guard then [$rule.guard] else [] end)
       and (if $rule.guard then
         $b.spec_sha256 == $rule.sha
         and any($b.premises[]; startswith("The caller must establish on_reactor_shard(self)."))
@@ -819,8 +835,8 @@ def address_production:
     and (map(.scalar_index) == [0,1,2,3])
     and (map(.scalar_bindings) | unique | length == 1 and (.[0] | unique | length == 4 and all(.[]; sha)))
     and (map(.backend.evidence_sha256) | unique | length == 1)
-    and (map(.source.binding.backend.access.offset) == [280,284,288,2632])
-    and (map(.source.binding.backend.body.code) == ["8b8718010000c3","8b871c010000c3","8b8720010000c3","488b87480a0000c3"])
+    and (map(.source.binding.backend.access.offset) == [280,284,288,2600])
+    and (map(.source.binding.backend.body.code) == ["8b8718010000c3","8b871c010000c3","8b8720010000c3","488b87280a0000c3"])
     and (map(.source.binding.specification.field) == ["_host_address","_gw_address","_netmask","_packet_filter"])
     and (map(.source.binding.name) == (["host_address","gw_address","netmask_address","packet_filter"] | map("seastar::net::ipv4::" + .)))
     and (map(.source.binding.backend.body.symbol) as $symbols |
@@ -1075,7 +1091,7 @@ def production:
     | bool_implementations and pointer_production and invariant_production)
   and json_production and rpc_production and argument_production and address_production and unsigned_production
   and (.production_projections | map(select(.source.binding.specification.target_id ==
-      "clang:a13b402f11ae90c29c9c4f75d3c461074f5ad073db34dea3d04041d042b02ebf")) |
+      "clang:dbafe49072f7f8365e25a6ed9ae31ffef4137d7a4b19322c25a3a2e62b996562")) |
     (map(.source.binding.profile) | sort == ["c++23-dev","c++23-release","c++26-dev","c++26-release"])
     and all(.[];
       .source.binding.profile as $p |
@@ -1243,6 +1259,7 @@ def dispatch:
     and ([$h[], $s[], $src.deleted_targets[],
       $run.deleted_declaration_reports[$p].evidence.targets[],
       $run.deleted_overload_checks[$p], $run.gate_method_reports[$p].evidence.deleted_copy] | length)
+      + $run.exit_reports[$p].evidence.declaration_only_count
       == ([$run.subsystem_coverage[$p][].scoped_checks.declaration // 0] | add));
 def empty_primary:
   . as $t |
@@ -1346,6 +1363,23 @@ def lock_and_conversion:
       and .equation.clause == "result == (old(self._readers) == 0 && !old(self._writer))")
   and any(.[]; .target_id == conversion_id and .pure_source_contract == true
       and .member.Getter.Field == "_value" and .equation.clause == "result == self._value");
+# Count only bound semantic theorems. The verifier replays the corresponding
+# modules and checks the obligations in both kernels before issuing this report.
+def semantic_rows($n):
+  map(select(.theorem_strength == "semantic-vc-proved")) |
+  length == $n and (map(.target_id) | unique | length) == $n
+  and all(.[]; all(.functional_sha256,.ast_body_sha256,.contract_sha256; sha));
+def semantic_coverage:
+  (.generated_reports | keys == profiles and all(to_entries[]; .key as $p |
+    .value | .profile == $p and .status == "conditional"
+    and (.evidence | .counterexamples == {} and .functional_refuted_count == 0
+      and .functional_semantic_vc_proved_count >= 3
+      and (.functional_semantic_vc_proved_count as $n | .targets | semantic_rows($n)))))
+  and (.semantic_vc_proved_count ==
+    (([.exit_reports[].evidence.functional_summary.semantic_vc_proved_count] | add)
+      + ([.generated_reports[].evidence.functional_semantic_vc_proved_count] | add)))
+  and .semantic_vc_proved_count >= 22
+  and .unlowered_clause_count <= 161584;
 def exits_layer:
   keys == profiles and all(to_entries[];
     .key as $p | .value |
@@ -1354,35 +1388,46 @@ def exits_layer:
     and .evidence.profile == $p
     and (.evidence.include_tree_sha256 | sha)
     and (.evidence.header_probe_inputs | probe_inputs)
+    and (.evidence.functional_summary |
+      .refuted_count == 0 and .counterexamples == {}
+      and .semantic_vc_proved_count >= (if ($p | endswith("-debug")) then 2 else 0 end)
+      and (.semantic_vc_proved_count as $n | .targets | semantic_rows($n)))
     and (.evidence.verified_count | count and . >= 7000)
     and (.evidence.class_counts |
       (.["noexcept-acyclic"] >= 1800) and (.["unwind-raii-cleanup"] >= 3300)
       and (.["coroutine-frame-cleanup"] >= 70) and (.["external-boundary"] >= 1600))
     and (.evidence.closure_summary | .closed_acyclic_count >= 1300)
+    and (.evidence.m2_summary | .compiled_units > 0 and .verified_targets >= 331)
+    and (.evidence.declaration_only_count == (if ($p | endswith("-debug")) then 56 else 61 end))
     and (.evidence.progress_summary |
       .discharged_by_safety == false and .tier0_count >= 3500 and .tier1_count >= 70
-      and .total_progress_checked == (.tier0_count + .tier1_count))
-    and (.progress_antt_receipt | kernel and .dual_kernel.axioms_none_count == 3)
+      and .tier2_count == 17 and .unproved_progress_count <= 1
+      and .total_progress_checked == (.tier0_count + .tier1_count + .tier2_count))
+    and .evidence.verified_count == (.evidence.progress_summary |
+      .total_progress_checked + .unproved_progress_count)
+    and (.progress_antt_receipt | kernel and .dual_kernel.axioms_none_count == 9)
     and ((.antt_chunk_receipts | length) >= 20)
     and all(.antt_chunk_receipts[]; kernel));
 def protocol_progress_layer:
-  .schema_version == 1 and .kind == "seastar-tier2-protocol-progress-report"
+  .schema_version == 1 and .kind == "cpp-tier2-protocol-progress-report"
   and .status == "conditional" and .unconditional_proved == false
   and .progress_discharged_by_safety == false
-  and .protocol_count == 5 and .omission_counterexample_total == 9
+  and .protocol_count == 17 and .omission_counterexample_total == 31
+  and ([.protocols[].omission_counterexample_count] | add) == .omission_counterexample_total
   and (.fingerprint | sha)
-  and (.protocols | length == 5
+  and (.protocols | length == 17 and (map(.protocol_id) | unique | length == 17)
        and all(.[]; .status == "conditional" and .discharged_by_safety == false
                and (.header_sha256 | sha) and (.sidecar_sha256 | sha)
                and (.omission_counterexample_count >= 1)
                and ((.omission_counterexamples | length) == .omission_counterexample_count)))
-  and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 10);
+  and (.antt_receipt | kernel and .dual_kernel.axioms_none_count == 34);
 def bitops_byteorder:
   keys == profiles and all(to_entries[];
     .key as $p | .value |
     .profile == $p and .status == "conditional" and .executable_outcome == "unproved"
     and .whole_project_complete == false
-    and (.bitops_header_sha256 | sha) and (.byteorder_header_sha256 | sha)
+    and (.header_sha256s | keys == ["include/seastar/core/bitops.hh","include/seastar/net/byteorder.hh"]
+      and all(.[]; sha))
     and (.object_sha256 | sha) and .symbol_count == 11
     and ((.symbols | length) == 11)
     and (.linked_envelope | .entry_in_executable_segment == true
@@ -1390,8 +1435,8 @@ def bitops_byteorder:
 def source:
   common and .schema_version == 10 and .kind == "cpp-full-verification-report"
   and .source_revision == $revision and .source_dirty == false
-  and .overall_verdict == "unproved" and .whole_project_complete == false
-  and .lint_files_checked == 323 and .lint_targets_checked == 9069 and .lint_error_count == 0
+  and .overall_verdict == "unsupported" and .whole_project_complete == false
+  and .lint_files_checked == 323 and .lint_targets_checked == 9105 and .lint_error_count == 0
   and .core_suite_report.passed == true and (.core_suite_report.cases | length == 14)
   and (.domain_controls | (map(.domain) | unique | length == 8)
        and all(.dual_kernel_passed == true and .allow_axioms_used == false and .allow_holes_used == false))
@@ -1426,7 +1471,7 @@ def source:
   and dispatch and no_calls and (.decision_reports | decisions) and (.deleted_declaration_reports | deleted)
   and (.scoped_snapshot_sha256 | test("^[0-9a-f]{64}$"))
   and production and (.callback_reports | callbacks) and (.source_tu_reports | implementations)
-  and (.exit_reports | exits_layer)
+  and (.exit_reports | exits_layer) and semantic_coverage
   and (.protocol_progress | protocol_progress_layer)
   and (.restored_scoped_targets == 0 or .restored_scoped_targets + (.production_projections | length) == .scoped_obligations.checked_targets)
   and (.scoped_preparation_ms | count)
@@ -1434,10 +1479,10 @@ def source:
        group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries)
       == .scoped_obligations.by_kind
   and (.scoped_obligations |
-       (.checked_targets | count and . >= 50000 and . <= 53736) and .checked_targets == .reused_targets
-       and .missing_targets == 53736 - .checked_targets
-       and (.by_kind | minimum({declaration:2610, exit:42000, "member-equation":5068, ownership:84,
-         progress:21000, "source-safety":42, "source-contract":1746,"finite-decision":42})))
+       (.checked_targets == 53952) and .checked_targets == .reused_targets
+       and .missing_targets == 53952 - .checked_targets
+       and (.by_kind | minimum({declaration:2610, exit:42000, "member-equation":5094, ownership:84,
+         progress:21000, "source-safety":42, "source-contract":1990, preservation:1990,"finite-decision":42})))
   and (.deleted_overload_checks | keys == profiles and all(to_entries[];
        .key == .value.profile and .value.positive_control == "accepted"
        and (.value.positive_inputs | probe_inputs) and (.value.negative_inputs | probe_inputs)
@@ -1446,7 +1491,7 @@ def source:
   and coverage and scoped_totals and reuse
   and .equivalence.equivalent == true and .equivalence.mismatches == []
   and (.gate_report | .exit_code == 1 and .status == "failed"
-       and .overall_verdict == "unproved" and .whole_project_complete == false
+       and .overall_verdict == "unsupported" and .whole_project_complete == false
        and .unexamined_profiles == [] and blockers);
 def alignment:
   . as $cell | .align_return_bits |
@@ -1468,7 +1513,7 @@ def observation:
        and (.linked_image.locations | map(.symbol)) == (.functions | map(.symbol))
        and (.functions | length == (if ($cell.profile_id | endswith("-release")) then 1 else 6 end)));
 def record_methods:
-  keys == ["c++23-dev","c++23-release","c++26-dev","c++26-release"]
+  keys == profiles
   and all(to_entries[];
       .key as $p | .value |
       .profile == $p and .status == "conditional" and .executable_outcome == "unproved"
@@ -1478,12 +1523,17 @@ def record_methods:
         and .header == "seastar/websocket/parser.hh"
         and all(.llvm_ir_sha256,.object_sha256,.linked_image.sha256,.layout_sha256; sha)
         and (.methods | map(.symbol) == ["check_predicate","check_length"])
-        and (.linked_image.locations | map(.symbol)) == (.methods | map(.symbol))
+        and (.linked_image.locations | map(.symbol)) == (if ($p|endswith("-debug")) then
+          ["check_predicate","_ZN7seastar12experimental9websocket12frame_header15is_opcode_knownEv",
+           "check_length","_ZN7seastar12experimental9websocket12frame_header25get_rest_of_header_lengthEv"]
+        else (.methods | map(.symbol)) end)
         and all(.methods[]; .inputs == 65536)
         and (.methods[0] |
           .fields == [{field:"opcode",offset:4,width:4}]
           and .decision.accepted == [0,1,2,8,9,10]
-          and .decision.llvm == {mask:112,limit:48,equal:false}
+          and .decision.llvm == (if ($p|endswith("-debug")) then
+            {hi1:2,hi2:10,lo2:8,mask1:15,mask2:15,mask3:15,shift1:4,shift2:4,shift3:4}
+          else {mask:112,limit:48,equal:false} end)
           and .decision.machine == .decision.llvm)
         and (.methods[1] |
           .fields == [{field:"masked",offset:8,width:1},{field:"length",offset:9,width:7}]
@@ -1511,6 +1561,14 @@ def matrix:
 # Exercise the assertions against altered copies of the actual reports.
 # Each change must independently turn a passing regression check into a failure.
 def altered_source:
+  (.semantic_vc_proved_count += 1),
+  (.exit_reports["c++26-debug"].executable_outcome = "conditional"),
+  (.exit_reports["c++23-debug"].evidence.functional_summary.semantic_vc_proved_count = 0),
+  ((.generated_reports["c++26-release"].evidence.targets[] |
+     select(.theorem_strength == "semantic-vc-proved")).theorem_strength = "structural-ast-audit"),
+  (.gate_report.boundary_audit.unverified_tcb_boundaries = 19),
+  (first(.gate_report.blockers[] | select(.message | endswith("proof_status `unsupported`"))).message |= sub("unsupported`$"; "unproved`")),
+  (.gate_report.profiles[0].verdict_counts.unsupported += 1),
   del(.gate_report.expectations.results[0].profiles["c++23-dev"].mutations[0]),
   del(.gate_report.expectations.results[0].profiles["c++23-dev"].methods),
   del(.gate_report.expectations.results[0]),
@@ -1523,7 +1581,7 @@ def altered_source:
   ((.member_reports["c++26-debug"].evidence.targets[] | select(.primary_read.canonicalization != null))
     .primary_read.canonicalization.libclang_sha256 = "wrong"),
   ((.production_projections[] | select(.source.binding.name == "seastar::network_stack::supports_ipv6"))
-    .source.binding.specification.guard = null),
+    .source.binding.specification.guards = null),
   ((.production_projections[] | select(.source.binding.name == "seastar::network_stack::supports_ipv6"))
     .source.binding.backend.projection.value = true),
   ((.member_reports["c++23-dev"].evidence.targets[] | select(.complete_constructor))
@@ -1618,7 +1676,7 @@ def altered_source:
   ((.production_projections[] | select(.source.binding.specification.field == "_packet_filter")
     | .source.binding.backend.access.offset) += 8),
   ((.production_projections[] | select(.source.binding.source == "src/net/tls-impl.hh")
-    | .source.binding.specification.guard) = null),
+    | .source.binding.specification.guards) = null),
   ((.production_projections[] | select(.source.kind == "empty-function-projection")
     | .source.binding.backend.projection.parameters[0].name) = "other"),
   ((.production_projections[] | select(.source.kind == "empty-function-projection")
@@ -1755,6 +1813,8 @@ def altered_source:
   (.protocol_progress.omission_counterexample_total = 8),
   (.protocol_progress.antt_receipt.dual_kernel.axioms_none_count = 9);
 def altered_matrix:
+  del(.bitops_and_byteorder_checks["c++23-dev"].header_sha256s["include/seastar/core/bitops.hh"]),
+  (.frame_header_method_checks["c++26-debug"].batch.methods[0].decision.llvm.hi2 = 9),
   (.bitops_and_byteorder_checks["c++23-dev"].linked_envelope.executable_stack = true),
   (.bitops_and_byteorder_checks["c++26-release"].symbol_count = 10),
   (.frame_header_method_checks["c++26-release"].batch.methods[0].decision.accepted |= .[:-1]),
@@ -1774,7 +1834,7 @@ def improvement:
   $cell.profile_id as $p |
   first(.subsystem_coverage[$p] | to_entries[] | select(.value.verdict_counts.unproved > 0) | .key) as $s |
   first(.gate_report.blockers | to_entries[] |
-    select(.value.profile_id == $p and .value.code == "proof-not-passing") | .key) as $index |
+    select(.value.profile_id == $p and .value.code == "proof-not-passing" and (.value.message | endswith("proof_status `unproved`"))) | .key) as $index |
   del(.gate_report.blockers[$index]) |
   (.gate_report.profiles[] | select(.profile_id == $p)).checked_targets += 1 |
   ((.gate_report.profiles[] | select(.profile_id == $p)), .subsystem_coverage[$p][$s]) |=

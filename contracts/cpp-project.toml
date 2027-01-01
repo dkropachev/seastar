@@ -601,13 +601,13 @@ min_ready_count = 50
 name = "seastar::sharded::stop"
 canonical_id = "clang:c71e26bdb135c9293110c726c7c05d3a1d3cfa426515746542b3ee89476a04c1"
 file = "include/seastar/core/sharded.hh"
-line = 721
+line = 725
 
 [[core_areas.retained_anchors]]
 name = "seastar::sharded::local"
 canonical_id = "clang:cba193f8975cd97151bd0f0e3b58eeb5c01359cfa57e22cd08a054b37c918203"
 file = "include/seastar/core/sharded.hh"
-line = 894
+line = 898
 
 [[core_areas.retained_anchors]]
 name = "seastar::smp::submit_to"
@@ -942,4 +942,3 @@ bundle_sha256 = "e9be358cfdde49a05bc5df3c9b99f92027544671c838642e977d0618bd1d421
 name = "c-ares"
 bundle_path = "contracts/deps/c-ares/bundle"
 bundle_sha256 = "88329edd5ac195b4262234460f1c25eb2f684797145899010b64e4ac297bdf3b"
-

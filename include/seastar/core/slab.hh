@@ -66,7 +66,10 @@ public:
         , _slab_class_id(slab_class_id)
     {
         auto object = reinterpret_cast<uintptr_t>(slab_page);
-        _free_objects.reserve(objects - 1);
+        // Reserve room for every object, not just the free ones, so that
+        // free_object() never allocates (and thus never throws) when the
+        // objects are returned.
+        _free_objects.reserve(objects);
         for (auto i = 1u; i < objects; i++) {
             object += object_size;
             _free_objects.push_back(object);
@@ -471,6 +474,11 @@ public:
         } else {
             if (can_allocate_page(*slab_class)) {
                 auto index_to_insert = _slab_pages_vector.size();
+                // Grow the vector up front, so that registering the new page
+                // below cannot throw after its descriptor was already linked
+                // into the free-page and LRU lists.
+                _slab_pages_vector.push_back(nullptr);
+                _slab_pages_vector.pop_back();
                 item = slab_class->create_from_new_page(_max_object_size, index_to_insert,
                     [this](slab_page_desc& desc) {
                         if (_reclaimer) {

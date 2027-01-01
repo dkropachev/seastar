@@ -18,15 +18,17 @@ Seastar checkout, build products or proof reports. The build uses
 
 Plan for more than 4 GiB during toolchain setup. A fresh local build inside
 the verifier produced a child peak of 9,030,804 KiB. A warm Bazel cache
-can hide that cost. The 4 GiB project limit covers the verifier and its
-waited children with the toolchain installed. The first project pass must
-still miss all 53,736 project cache entries and verify the projects in
+can hide that cost. The 9 GiB project limit covers the verifier and its
+waited children with the toolchain installed. CI limits the verifier to two
+CPUs and two glibc arenas. It sets the trim and mmap thresholds to 256 KiB
+and 128 KiB to release large allocations between profiles. The first project pass must
+still miss all 53,952 project cache entries and verify the projects in
 [the production plan](projection-plan.jq). Neither library actions nor scoped checks count as project hits.
 
 ## Six-profile replay
 
-The clean and warm passes evaluate the same 53,736 profile targets. Profile
-scopes vary, so the 9,069 ready blocks do not each appear six times. The
+The clean and warm passes evaluate the same 53,952 profile targets. Profile
+scopes vary, so the 9,105 ready blocks do not each appear six times. The
 previous cache numbers reflected reuse of domain examples. Those examples
 cannot establish behavior of a production function.
 
@@ -77,13 +79,15 @@ directory. Keep that digest independent of the cache. The verifier checks
 the live inputs before reuse. The report distinguishes
 `restored_scoped_targets` from full-proof hits.
 
-At 7083f9f the warm pass recorded 60 full hits and 53,676 misses.
-Both runs agreed on 60 conditional verdicts. The gate failed.
-The warm pass must meet the 85% minimum configured
-in `contracts.toml`. The 25% cap on reverified targets applies to a separate
-changed-input experiment. Inspect `.gate_report.budget.checks` for measured
-elapsed time, memory, hit rate and limits. The overall result remains
-`unproved` and the command exits 1.
+At Seastar 3431fb7 with verifier 689c4d7e, both passes replayed all
+53,952 entries. The warm pass recorded 4,956 hits (1,990 conditional
+source and preservation results and 2,966 declarations) and 48,996
+misses. The partial entries still need proof. The peak was 7,006,220 KiB.
+The 9.19% hit rate falls short of the 85% minimum in `contracts.toml`.
+The 25% cap on reverified targets applies to a separate changed-input
+experiment. Inspect `.gate_report.budget.checks` for elapsed time, memory,
+hit rate and limits. Both `cpp verify` and `cpp matrix` exit 1. The former
+reports unsupported obligations and the executable matrix is incomplete.
 
 ```sh
 # Use the same container paths as the CMake builds and a primed Bazel root.

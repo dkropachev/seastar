@@ -1,0 +1,13 @@
+[package]
+name = "seastar-regression"
+edition = "2021"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+contracts-antt = { path = "../../../toolkit/rust/crates/contracts-antt" }
+contracts-ir = { path = "../../../toolkit/rust/crates/contracts-ir" }
+contracts-frontend-cpp = { path = "../../../toolkit/rust/crates/contracts-frontend-cpp" }
+contracts-schema = { path = "../../../toolkit/rust/crates/contracts-schema" }
+contracts-verify = { path = "../../../toolkit/rust/crates/contracts-verify" }
+serde_json = "1"

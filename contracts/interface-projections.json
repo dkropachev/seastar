@@ -2,27 +2,27 @@
   "function_local": true,
   "methods": [
     {
-      "target_id": "clang:6fb5442c7be386071e8add132314a5ceddd4e41d4392c3d5ef6e94bb78672f90",
+      "target_id": "clang:e03164e0637bc2f4b385437c897071c4f29dbf849e3b3bc71111909ade5bf9c7",
       "field": "_index",
       "guard": "posix_socket_syscall_219"
     },
     {
-      "target_id": "clang:a3526eecffdc9d37a7e1cb729206a064278ee9e937053de22b6dc2736760f7ee",
+      "target_id": "clang:066433000fdf6e70a1ef8cafa6140c5ddc58f45e7fb84a360e138eca247cb403",
       "field": "_loopback",
       "guard": "posix_socket_syscall_219"
     },
     {
-      "target_id": "clang:dc9200cf6830773a9601684ef76e8be78cf75ee13201c92bbbecd080270e7439",
+      "target_id": "clang:14f2dc261a347079dc6815366d589ad98ddc15b49f03454542f8409ee9b87a1c",
       "field": "_up",
       "guard": "posix_socket_syscall_219"
     },
     {
-      "target_id": "clang:937e2781818b8487e2ab92f12007692e691309285e0db3fca4b0dbf4f22d1c2c",
+      "target_id": "clang:22a2e361edc502aeb478e83c5bbf57546783efa3306c630e56ec73d8b6de8f58",
       "field": "_virtual",
       "guard": "posix_socket_syscall_219"
     },
     {
-      "target_id": "clang:547a9b662c1f8565d8cf84a3df2168011343ea2db18bb9eb1c3ac42f506a9541",
+      "target_id": "clang:26222919addc7d538f97c07f042e4693e113960399c064979bf8025abb6fc480",
       "field": "_mtu",
       "guard": "posix_socket_syscall_219"
     }

@@ -62,7 +62,9 @@ future<websocket_parser::consumption_result_t> websocket_parser::operator()(
                 // RSVX must be 0
                 (_header->rsv1 | _header->rsv2 | _header->rsv3) ||
                 // Opcode must be known.
-                (!_header->is_opcode_known())) {
+                (!_header->is_opcode_known()) ||
+                // RFC 6455 section 5.5: control frames MUST have payload length <= 125 and FIN == 1.
+                ((_header->opcode & 0x8) && (_header->length > 125 || !_header->fin))) {
                 _cstate = connection_state::error;
                 return websocket_parser::stop(std::move(data));
             }

@@ -10,14 +10,14 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts doctor`, `contracts boundaries validate` (`25` canonical `#219` entries: `20` `unverified-tcb`, `5` `specification-premise`)
   - `contracts cpp verify-assets` (`28` `.antt` + `1` `.rt` + `7` harnesses, constructive audit clean)
   - `contracts cpp suite` (`7` core areas aligned) and `contracts cpp coverage` (`6` profiles, `5` known unlisted headers)
-  - `contracts backlog --fail-on-pending` (`323` sidecars, `9,069` ready, `0` pending)
-  - `contracts lint` (**strict `error_count == 0`** across all `323` sidecars / `9,069` targets)
+  - `contracts backlog --fail-on-pending` (`323` sidecars, `9,105` ready, `0` pending)
+  - `contracts lint` (**strict `error_count == 0`** across all `323` sidecars / `9,105` targets)
   - `contracts gate` structural & `#219` boundary check
 - **`.github/workflows/contract-annotations.yml`** (full dual-kernel AnTT container lane):
   pulls the pinned immutable toolchain image
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
   runs `contracts ci`, and executes inside the container (`--network none`):
-  - `contracts cpp verify` checks 323 sidecars and 9,069 ready blocks.
+  - `contracts cpp verify` checks 323 sidecars and 9,105 ready blocks.
     Read `scoped_obligations.checked_targets` for the total with any scoped
     evidence, including ownership, cleanup, declaration and member checks.
     Read `gate_report.profiles[].verdict_counts` for the full verdicts.
@@ -68,6 +68,16 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     witnesses for scheduler starvation, unbounded delay, a silent peer
     and indistinguishable remote outcomes. These are model checks only.
     They grant no source or executable credit.
+  - `contracts/ci/check-pong.sh` checks opcode decisions on all six profiles.
+    It extracts the original headers from Seastar commit `ec732a9` and
+    checks them against the same RFC 6455 rule and sidecar as the checkout.
+    The original must reject opcode 10 (PONG) as its only counterexample.
+    The checkout must pass all 16 inputs with 64 conditional theorems.
+    This checks opcode recognition only. The WebSocket unit tests exercise
+    control frame limits and serialization of concurrent writes.
+  - `contracts/ci/check-regressions.sh` checks the [local contracts](../regression/README.md)
+    on the same two trees. It compares concrete observations and validates
+    both kernel receipts independently of the whole-project coverage gate.
   - `contracts/ci/check-projections.sh` generates the HTTP parser and
     Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP, RPC
     and abort source unit tests and the `*with_timeout*` futures tests

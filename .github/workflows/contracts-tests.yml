@@ -52,7 +52,7 @@ jobs:
           "$CONTRACTS" --root "$PWD/source" --container never doctor
           "$CONTRACTS" --root "$PWD/source" --container never boundaries validate --format json \
             | tee "$OUT_DIR/boundaries.json"
-          jq -e '.status == "passed" and .entry_count == 25 and .category_count == 5 and .kind == "seastar-boundary-registry"' \
+          jq -e '.status == "passed" and .entry_count == 25 and .unverified_tcb_count == 20 and .specification_premise_count == 5 and .category_count == 5 and .kind == "seastar-boundary-registry"' \
             "$OUT_DIR/boundaries.json" >/dev/null
 
           "$CONTRACTS" --root "$PWD/source" --container never cpp verify-assets --json \
@@ -79,12 +79,12 @@ jobs:
 
           "$CONTRACTS" --root "$PWD/source" --container never backlog --format json --fail-on-pending \
             > "$OUT_DIR/backlog.json"
-          jq -e '.sidecar_files == 323 and .ready == 9069 and .pending == 0 and .proved == 0 and .proof_status == "unproved"' \
+          jq -e '.sidecar_files == 323 and .ready == 9105 and .pending == 0 and .proved == 0 and .proof_status == "unproved"' \
             "$OUT_DIR/backlog.json" >/dev/null
 
           "$CONTRACTS" --root "$PWD/source" --container never lint --format json \
             > "$OUT_DIR/lint.json"
-          jq -e '.status == "passed" and .files_checked == 323 and .targets_checked == 9069 and .ready_targets == 9069 and .pending_targets == 0 and .proof_status == "unproved" and .error_count == 0' \
+          jq -e '.status == "passed" and .files_checked == 323 and .targets_checked == 9105 and .ready_targets == 9105 and .pending_targets == 0 and .proof_status == "unproved" and .error_count == 0' \
             "$OUT_DIR/lint.json" >/dev/null
 
           "$CONTRACTS" --root "$PWD/source" --container never expectations validate \
@@ -101,7 +101,7 @@ jobs:
             and .expectations.adequacy.satisfiable == 9
             and .expectations.adequacy.non_vacuous == 9
             and .expectations.adequacy.approvals == 0
-            and .boundary_audit.passed == true and .boundary_audit.entry_count == 25 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+            and .boundary_audit.passed == true and .boundary_audit.entry_count == 25 and .boundary_audit.unverified_tcb_boundaries == 20 and .boundary_audit.specification_premises == 5 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9105 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53952 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$OUT_DIR/gate.json" >/dev/null
       - name: Verify clean whitespace in contract changes
         run: |

@@ -41,6 +41,7 @@ jobs:
       - name: Build native Rust contracts and xtask binaries
         run: |
           cargo build --manifest-path toolkit/rust/Cargo.toml --release --bin contracts --bin xtask --locked
+          cargo build --manifest-path source/contracts/regression/Cargo.toml --release --locked --target-dir toolkit/rust/target
       - name: Require accepted host resources and immutable pinned toolchain image
         run: |
           set -euo pipefail
@@ -56,7 +57,7 @@ jobs:
 
           "$CONTRACTS" --root "$PWD/source" --container never boundaries validate --format json \
             > "$GATE_OUTPUT/boundaries-validate.json"
-          jq -e '.status == "passed" and .entry_count == 25' "$GATE_OUTPUT/boundaries-validate.json" >/dev/null
+          jq -e '.status == "passed" and .entry_count == 25 and .unverified_tcb_count == 20 and .specification_premise_count == 5' "$GATE_OUTPUT/boundaries-validate.json" >/dev/null
 
           "$CONTRACTS" --root "$PWD/source" --container never cpp verify-assets --json \
             > "$GATE_OUTPUT/cpp-assets.json"
@@ -95,7 +96,7 @@ jobs:
             and .expectations.adequacy.satisfiable == 9
             and .expectations.adequacy.non_vacuous == 9
             and .expectations.adequacy.approvals == 0
-            and .boundary_audit.passed == true and .boundary_audit.entry_count == 25 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9069 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53736 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
+            and .boundary_audit.passed == true and .boundary_audit.entry_count == 25 and .boundary_audit.unverified_tcb_boundaries == 20 and .boundary_audit.specification_premises == 5 and .boundary_audit.violation_count == 0 and .annotation_readiness.sidecar_files == 323 and .annotation_readiness.ready == 9105 and .annotation_readiness.pending == 0 and .annotation_readiness.proved == 0 and .annotation_readiness.duplicate_entries == 0 and .annotation_readiness.expanded_profile_target_entries == 53952 and (.declared_profiles | length) == 6 and .progress.discharged_by_safety == false' \
             "$GATE_OUTPUT/gate.json" >/dev/null
           bash source/contracts/ci/check-timeout.sh "$CONTRACTS" "$PWD/source" "$GATE_OUTPUT"
       - name: Generate all six build profiles and test dispatch and opcode handling
@@ -107,6 +108,14 @@ jobs:
           curl --fail --location --retry 3 --max-time 180 \
             https://github.com/c-ares/c-ares/releases/download/v1.32.3/c-ares-1.32.3.tar.gz \
             -o "$work/c-ares.tar.gz"
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/source:/source:ro" \
+            -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
+            -v "$PWD/$GATE_OUTPUT:/reports:rw" \
+            -e ANTT_BIN=/usr/local/bin/antt -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
+            -e ANTT_ROOT=/opt/rattle/antt \
+            "$CONTRACT_IMAGE" bash /source/contracts/ci/check-pong.sh /source /reports
           timeout --kill-after=30s 7200s docker run --rm --network none \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/source:/source:ro" \
@@ -117,6 +126,20 @@ jobs:
             -e ANTT_BIN=/usr/local/bin/antt -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
             -e ANTT_ROOT=/opt/rattle/antt \
             "$CONTRACT_IMAGE" bash /source/contracts/ci/check-projections.sh /source /build /reports
+          timeout --kill-after=30s 1800s docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/source:/source:ro" -v "$work:/build:rw" \
+            -e HOME=/build -e JOBS=2 -w /build \
+            "$CONTRACT_IMAGE" bash /source/contracts/ci/check-fix-tests.sh /source /build
+          timeout --kill-after=30s 3600s docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/source:/source:ro" \
+            -v "$PWD/toolkit/rust/target/release/seastar-regression:/usr/local/bin/seastar-regression:ro" \
+            -v "$work:/build:ro" \
+            -v "$PWD/$GATE_OUTPUT:/reports:rw" \
+            -e ANTT_BIN=/usr/local/bin/antt -e ANTT_CORE_BIN=/usr/local/bin/antt-core \
+            -e ANTT_ROOT=/opt/rattle/antt \
+            "$CONTRACT_IMAGE" bash /source/contracts/ci/check-regressions.sh /source /build /reports/regressions
           jq -se --slurpfile rule source/contracts/opcode-projection.json \
             --arg source "$(sha256sum source/src/websocket/parser.cc | cut -d' ' -f1)" \
             --arg sidecar "$(sha256sum source/src/websocket/parser.cc.contracts.hpp | cut -d' ' -f1)" \
@@ -176,7 +199,10 @@ jobs:
           jq -n --arg backend /out-verify/backend --arg build /build \
             -f source/contracts/ci/projection-plan.jq > "$GATE_OUTPUT/full-verify/plan.json"
           SEASTAR_REV=$(git -C source rev-parse HEAD)
-          timeout --kill-after=30s 7200s docker run -i --rm --network none \
+          # Bound concurrent full-TU Clang streams and release large buffers
+          # between profiles. Keep the cold and warm RSS gates unchanged.
+          timeout --kill-after=30s 10800s docker run -i --rm --network none --cpus=2 \
+            -e MALLOC_ARENA_MAX=2 -e MALLOC_TRIM_THRESHOLD_=262144 -e MALLOC_MMAP_THRESHOLD_=131072 \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/source:/source:ro" \
             -v "$PWD/toolkit/rust/target/release/contracts:/usr/local/bin/contracts:ro" \
@@ -204,7 +230,19 @@ jobs:
                 contracts --root /source --container never replay "/out-verify/$pass-bundle" \
                   --verify-against-source /source --strict --format json > "/out-verify/$pass-replay.json"
               done
+              contracts --root /source --container never cpp vc-benchmark > /out-verify/benchmark.json
+              contracts --root /source --container never scorecard \
+                --verify /out-verify/cpp-full-verification-report.json \
+                --matrix /out-matrix/matrix-summary.json --vc-benchmark /out-verify/benchmark.json \
+                --format json --output /out-verify/scorecard.json
           CONTAINER_SCRIPT
+          jq -e --arg revision "$SEASTAR_REV" '
+            .source_revision == $revision and .breadth.examined_profiles == 6
+            and .progress.discharged_by_safety == false and .integrity.replay_equivalent
+            and (.integrity.vc_refutation_summary |
+              .total == 16 and .buggy_refuted == .total and .fixed_verified == .total
+              and .dual_kernel_verified_cases == .total and .vc_bug_refutation_rate == 1)
+          ' "$GATE_OUTPUT/full-verify/scorecard.json"
           jq -se --slurpfile verify "$GATE_OUTPUT/full-verify/verify-summary.json" '
             length == 2 and all(.[];
               .passed and .verified_against_source and .verified_profiles == 6
@@ -247,6 +285,8 @@ jobs:
             {
               echo '### Whole-library verification remains incomplete'
               jq -r '
+                "Unsupported profile targets: \([.gate_report.profiles[].verdict_counts.unsupported // 0] | add).",
+                "Unlowered clauses: \(.unlowered_clause_count). Semantic VC proofs: \(.semantic_vc_proved_count).",
                 "Unproved profile targets: \([.gate_report.profiles[].verdict_counts.unproved // 0] | add).",
                 (.scoped_obligations.evidence_coverage |
                   "Evidence covers \(.declaration_only) declarations, \(.partial) partial checks, " +

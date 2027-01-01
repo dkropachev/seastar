@@ -29,7 +29,7 @@ for std in 23 26; do
             -DSeastar_CXX_FLAGS=-march=x86-64-v3 -DSeastar_DPDK=OFF \
             -Dc-ares_INCLUDE_DIR="$work/cares/include" \
             -Dc-ares_LIBRARY="$work/cares/lib/libcares.a"
-        ninja -C "$build" -j"$jobs" gen/src/proto/metrics2.pb.h \
+        ninja -C "$build" -j"$jobs" apps/memcached/ascii.hh gen/src/proto/metrics2.pb.h \
             gen/include/seastar/http/{request_parser,response_parser,chunk_parsers}.hh
         targets=(test_unit_abort_source)
         if [[ $mode != Debug ]]; then

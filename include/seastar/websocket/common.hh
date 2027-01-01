@@ -24,6 +24,7 @@
 #include <seastar/core/seastar.hh>
 #include <seastar/core/iostream.hh>
 #include <seastar/core/queue.hh>
+#include <seastar/core/semaphore.hh>
 #include <seastar/net/api.hh>
 #include <seastar/util/log.hh>
 #include <seastar/websocket/parser.hh>
@@ -129,6 +130,7 @@ protected:
     connected_socket _fd;
     input_stream<char> _read_buf;
     output_stream<char> _write_buf;
+    semaphore _write_sem{1};
     bool _done = false;
     // TODO: implement https://datatracker.ietf.org/doc/html/rfc6455#section-7.1.2
     bool _half_close = false;

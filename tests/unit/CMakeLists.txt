@@ -440,6 +440,9 @@ seastar_add_test (httpd
 seastar_add_test (websocket
   SOURCES websocket_test.cc)
 
+seastar_add_test (ip
+  SOURCES ip_test.cc)
+
 seastar_add_test (ipv6
   SOURCES ipv6_test.cc)
 
@@ -561,6 +564,9 @@ seastar_add_test (scheduling_group
 
 seastar_add_test (scheduling_group_nesting
   SOURCES scheduling_group_nesting_test.cc)
+
+seastar_add_test (tcp
+  SOURCES tcp_test.cc)
 
 seastar_add_test (timer
   SOURCES timer_test.cc)
