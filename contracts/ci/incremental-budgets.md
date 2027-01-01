@@ -9,14 +9,27 @@ remain under `contracts/`.
 
 ## Workflow timing and build inputs
 
-The preparation job has 210 minutes to build all six profiles and run
-the policy, projection and regression checks. It packages all six CMake build
-trees, the installed c-ares files and the original projection reports.
-The verifier needs the object files referenced by the compilation
-databases as well as the test images and generated sources. The verification job
-downloads the artifact by ID from that run and checks the archive SHA-256
-before extraction. Both jobs check out the same source and pinned verifier,
-build the CLI and check the pinned container image independently.
+The tools job has 60 minutes to build the pinned CLI, resource checker,
+regression harness and c-ares installation. It shares these files and
+the pinned Rattle lock with the other jobs in this run. Every runner
+checks its resources and the immutable container image.
+
+The policy job (90 minutes) runs alongside six profile jobs (120 minutes
+each). Each profile builds, tests and checks its own C++ standard and
+build mode. C++23 Debug runs the allocator failure test. C++23 Dev runs
+the remaining native regressions. All six profiles check historical and
+current implementations. Separate job outputs identify each archive
+and SHA-256, including when only a failed job is retried.
+
+The verifier requires all seven checks. It downloads the six archives
+by artifact ID and checks every digest before extracting any profile.
+Each archive contains the full CMake tree and original projection reports.
+The verifier needs the library objects listed in the compilation databases,
+as well as test images and generated sources. It rejects missing objects
+before starting the proof run. `test-profile-transfer.sh` checks rejection
+of a missing archive, a swapped profile and a correctly hashed archive
+with the compilation database alone. The aggregate opcode and HTTP
+checks run on the restored reports.
 
 The verification job has 350 minutes, with up to 300 minutes for source
 and executable verification, strict replay and scoring. On the initial
