@@ -282,6 +282,13 @@ class TestPrometheus(unittest.TestCase):
             expected_values.append(e)
         self.assertCountEqual(actual_values, expected_values)
 
+    def test_missing_label_matches_empty_string(self) -> None:
+        name = Metrics.full_name('counter_1')
+        for regex, expected in [('404', []), ('^$', [3])]:
+            with self.subTest(regex=regex):
+                metrics = self._get_metrics(name, labels={'absent': regex})
+                self.assertEqual([e.value for e in metrics.get('counter_1')], expected)
+
     def test_filtering_by_label_with_aggregation(self) -> None:
         TestCase = namedtuple('TestCase', ['label', 'regex', 'found'])
         label = 'private'
