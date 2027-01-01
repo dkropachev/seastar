@@ -1,0 +1,95 @@
+{
+  "repository": "dkropachev/seastar",
+  "until": "2025-12-31",
+  "sources": [
+    "include/seastar/core/gate.hh",
+    "include/seastar/core/semaphore.hh",
+    "include/seastar/core/condition-variable.hh"
+  ],
+  "selection": {
+    "candidate_subject_regex": "\\b(fix(?:es|ed|ing)?|bug|avoid|prevent|wrong|crash|leak|race|incorrect|broken|hang|regression|unsafe|dangling|double)\\b",
+    "control_subject_regex": "\\b(comment[s]?|documentation|docs?|typo[s]?|spelling|formatting|indentation|whitespace|rename|doxygen)\\b",
+    "order": "GitHub path history, newest first, case insensitive",
+    "limit_per_path": {
+      "candidate": 2,
+      "control": 1
+    }
+  },
+  "records": [
+    {
+      "path": "include/seastar/core/gate.hh",
+      "change": "035bba44189fd3b1e1fad42fd402a2aa9e0a587d",
+      "parents": [
+        "c481416184898bedd68e92cf4f49b92a38101029"
+      ],
+      "label": "candidate"
+    },
+    {
+      "path": "include/seastar/core/gate.hh",
+      "change": "db3c05d742332396c36eb963fe37ae8c5c189f33",
+      "parents": [
+        "9f561daa42c5cd1e8ac6640a24a060692eb77cb3"
+      ],
+      "label": "control"
+    },
+    {
+      "path": "include/seastar/core/semaphore.hh",
+      "change": "f38aa93cc986dbbb62f0b2aa0e94986ecdf48de0",
+      "parents": [
+        "79dfb83cc93f147eb34f4ca4aa5519a3a55e309d"
+      ],
+      "label": "candidate"
+    },
+    {
+      "path": "include/seastar/core/semaphore.hh",
+      "change": "d4fcfc44c099ade307abb135c9e9c133fdd8c8aa",
+      "parents": [
+        "7cb8b49aa224888a5b38094a410073f87e7a4dfc"
+      ],
+      "label": "candidate"
+    },
+    {
+      "path": "include/seastar/core/semaphore.hh",
+      "change": "5ae5c50b4e821c19a12aaa79a3bfce35e6e316df",
+      "parents": [
+        "ab34231f284396a5cd2a8ce2a275d671b2092fcb"
+      ],
+      "label": "control"
+    },
+    {
+      "path": "include/seastar/core/condition-variable.hh",
+      "change": "045c822f30524ff86d0c9404daeee36a3e2f26e6",
+      "parents": [
+        "f6be389816e0c115bb9a8edaa682dd3ac82215c9"
+      ],
+      "label": "candidate"
+    },
+    {
+      "path": "include/seastar/core/condition-variable.hh",
+      "change": "df8374789a23af39f2fcbb9f9504958b52d33723",
+      "parents": [
+        "01a566fdd80f1b02d79bde6a786adc2480789fd7"
+      ],
+      "label": "candidate"
+    },
+    {
+      "path": "include/seastar/core/condition-variable.hh",
+      "change": "65ab57f4867dc365aa83ce9642b4b29d9d4d8f26",
+      "parents": [
+        "699747a628f6c3e6f9ec7c6274c4601355b6ae56"
+      ],
+      "label": "control"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "include/seastar/core/semaphore.hh",
+      "change": "6138d0aa00f8123b4b0c4e1f9f58ad8683536e3f",
+      "parents": [
+        "df8374789a23af39f2fcbb9f9504958b52d33723"
+      ],
+      "label": "control",
+      "reason": "The parent is a selected change. Excluded before discovery and replaced by the next control in the same path history."
+    }
+  ]
+}

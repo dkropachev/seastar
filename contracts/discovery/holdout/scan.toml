@@ -1,0 +1,18 @@
+schema_version = 1
+[project]
+name = "historical"
+language = "cpp"
+source_roots = ["include", "src", "tests"]
+exclude_prefixes = ["build", "third_party"]
+[toolchain]
+image = "ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e"
+lock_file = "contracts/verifier.rev"
+antt_kernel = "both"
+allow_axioms = false
+allow_holes = false
+[boundaries]
+registry = "contracts/boundaries.toml"
+[profiles.inventory]
+std = "c++23"
+mode = "dev"
+target_triple = "x86_64-unknown-linux-gnu"
