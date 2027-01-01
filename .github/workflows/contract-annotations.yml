@@ -172,17 +172,9 @@ jobs:
         id: package
         run: |
           set -euo pipefail
-          jq -nr --arg backend /out-verify/backend --arg build /build \
-            -f source/contracts/ci/projection-plan.jq |
-            jq -r '.requests[] | .image, .database' | sort -u > "$RUNNER_TEMP/paths"
-          files=(cares)
-          for profile in c++{23,26}-{debug,dev,release}; do
-            files+=("$profile/gen" "$profile/apps/memcached/ascii.hh")
-          done
-          while read -r file; do
-            [[ "$file" == /build/* && "$file" != */../* ]]
-            files+=("${file#/build/}")
-          done < "$RUNNER_TEMP/paths"
+          # The verifier also reads object files referenced by compile_commands.json.
+          # Keep each profile tree intact, including outputs outside the projection plan.
+          files=(cares c++{23,26}-{debug,dev,release})
           archive="$RUNNER_TEMP/inputs.tar.gz"
           tar -I 'gzip -1' -cf "$archive" -C "$PROJECTION_BUILD" "${files[@]}" \
             -C "$GITHUB_WORKSPACE/$GATE_OUTPUT" projections

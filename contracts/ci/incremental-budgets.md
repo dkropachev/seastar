@@ -10,9 +10,10 @@ remain under `contracts/`.
 ## Workflow timing and build inputs
 
 The preparation job has 210 minutes to build all six profiles and run
-the policy, projection and regression checks. It packages the compilation
-databases and test images named by the projection plan, generated sources,
-c-ares files and original projection reports. The verification job
+the policy, projection and regression checks. It packages all six CMake build
+trees, the installed c-ares files and the original projection reports.
+The verifier needs the object files referenced by the compilation
+databases as well as the test images and generated sources. The verification job
 downloads the artifact by ID from that run and checks the archive SHA-256
 before extraction. Both jobs check out the same source and pinned verifier,
 build the CLI and check the pinned container image independently.
