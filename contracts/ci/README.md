@@ -17,11 +17,12 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     The candidate inventory still blocks release pending independent review,
     a trusted integration baseline and resolution of outstanding mutations.
 - **`.github/workflows/contract-annotations.yml`** (full dual-kernel AnTT container lane):
-  uses a preparation job and a separate verification job. See the
-  [build inputs and time limits](incremental-budgets.md#workflow-timing-and-build-inputs).
-  Both jobs pull the pinned immutable toolchain image
+  builds the pinned verifier and c-ares once. The policy checks and six
+  CMake profiles run in parallel. One verification job requires all seven
+  results and checks the [build inputs](incremental-budgets.md#workflow-timing-and-build-inputs).
+  Each job checks the pinned immutable toolchain image
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`)
-  and execute checks inside the container (`--network none`). The preparation job also runs `contracts ci`.
+  and runs proofs inside the container (`--network none`). The policy job also runs `contracts ci`.
   - `contracts cpp verify` checks 323 sidecars and 9,105 ready blocks.
     Read `scoped_obligations.checked_targets` for the total with any scoped
     evidence, including ownership, cleanup, declaration and member checks.
@@ -83,8 +84,8 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts/ci/check-regressions.sh` checks the [local contracts](../regression/README.md)
     on the same two trees. It compares concrete observations and validates
     both kernel receipts independently of the whole-project coverage gate.
-  - `contracts/ci/check-projections.sh` generates the HTTP parser and
-    Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP, RPC
+  - Each profile calls `contracts/ci/check-projections.sh` to generate
+    the HTTP parser and Protobuf headers with CMake. It runs the WebSocket, HTTP, RPC
     and abort source unit tests and the `*with_timeout*` futures tests
     in C++23 and C++26 Dev and Release configurations with the c-ares
     version from the cooking recipe. The manual clock tests exercise

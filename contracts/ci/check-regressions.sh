@@ -41,7 +41,10 @@ compare() {
     echo "$profile $id passed"
 }
 
+requested=$4
+[[ $requested =~ ^c[+][+](23|26)-(debug|dev|release)$ ]] || exit 1
 for profile in c++{23,26}-{debug,dev,release}; do
+    [[ $profile == "$requested" ]] || continue
     running=0
     for id in 4072 4007 4006 4005 4004 4003 4002 3918 3916 3914 3913 3912 3910 3529 3472; do
         compare "$profile" "$id" &
