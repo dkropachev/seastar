@@ -1,0 +1,157 @@
+{
+  "resource": "seastar::gate",
+  "owner": "seastar::gate::holder",
+  "pointer": "seastar::gate::holder::_g",
+  "counter": "seastar::gate::_count",
+  "status": "seastar::gate::_stopped",
+  "value_type": "seastar::promise<>",
+  "signal": "set_value",
+  "observe": "get_future",
+  "observers": {
+    "seastar::gate::holder::_link": [
+      "unlink"
+    ],
+    "seastar::gate::_holders": [
+      "push_back"
+    ]
+  },
+  "premises": [
+    "Operations run serially on the owning shard without reentrant destruction.",
+    "A live source holds one registration on this gate. The destination of a transfer is fresh.",
+    "Only matching decrements, nonoverflowing increments and a single close are allowed.",
+    "Intrusive debug bookkeeping, including construction and destruction of hooks, preserves the observed fields and never throws.",
+    "Optional engagement and dereference have standard semantics. A fresh promise is pending. Successful set_value makes its associated future ready. get_future returns that future.",
+    "The virtual exception provider returns a valid exception pointer, preserves the resource state and does not reenter the gate."
+  ],
+  "initialize": {
+    "target_id": "clang:238ada191bf18bd3727736ed112055c1d353a2ea385baf0bb8dbdadcc555fe10",
+    "symbol": "_ZN7seastar4gateC1Ev",
+    "signature": "void () noexcept"
+  },
+  "acquire": {
+    "target_id": "clang:6655f7f1c26bf9cbac82af8cc2e15b892c88d9de3d2e73c2e099629b8d79f7e9",
+    "symbol": "_ZN7seastar4gate6holderC1ERS0_",
+    "signature": "void (gate &)"
+  },
+  "seal": {
+    "target_id": "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c",
+    "symbol": "_ZN7seastar4gate5closeEv",
+    "signature": "future<> () noexcept"
+  },
+  "operations": {
+    "holder.copy": {
+      "role": "retain",
+      "method": {
+        "target_id": "clang:b30200c7cabc3ecd2ed1bcb7ebc9fcfaaa1f95d0a73737ba3d12753f1fb5f9e5",
+        "symbol": "_ZN7seastar4gate6holderC1ERKS1_",
+        "signature": "void (const holder &) noexcept"
+      },
+      "requires": "!live || count < 18446744073709551615",
+      "ensures": "next_live == live && peer_live == live && (!live || next_count == count + 1) && (live || next_count == count) && next_closed == closed && ready == (next_closed && next_count == 0) && !admitted"
+    },
+    "holder.move": {
+      "role": "transfer",
+      "method": {
+        "target_id": "clang:8b89bff8640d9dfffc1b6031eb4e9867242820a916f4c396a20f196c201c911a",
+        "symbol": "_ZN7seastar4gate6holderC1EOS1_",
+        "signature": "void (holder &&) noexcept"
+      },
+      "requires": "true",
+      "ensures": "next_live == live && !peer_live && next_count == count && next_closed == closed && ready == (next_closed && next_count == 0) && !admitted"
+    },
+    "holder.release": {
+      "role": "release",
+      "method": {
+        "target_id": "clang:5101683b1a1dc0212eb4ed4216da43686eadc46b6d5aa41cabdee41770da4e1d",
+        "symbol": "_ZN7seastar4gate6holder7releaseEv",
+        "signature": "void () noexcept"
+      },
+      "requires": "!live || count > 0",
+      "ensures": "!next_live && (!live || next_count == count - 1) && (live || next_count == count) && next_closed == closed && ready == (next_closed && next_count == 0) && !admitted"
+    },
+    "holder.destroy": {
+      "role": "release",
+      "method": {
+        "target_id": "clang:e0ce83f85a42cc18b68e15aeb526d245efe12dbf08f0d3745e1946183d6f4793",
+        "symbol": "_ZN7seastar4gate6holderD1Ev",
+        "signature": "void () noexcept"
+      },
+      "requires": "!live || count > 0",
+      "ensures": "!next_live && (!live || next_count == count - 1) && (live || next_count == count) && next_closed == closed && ready == (next_closed && next_count == 0) && !admitted"
+    },
+    "leave": {
+      "role": "decrement",
+      "method": {
+        "target_id": "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613",
+        "symbol": "_ZN7seastar4gate5leaveEv",
+        "signature": "void () noexcept"
+      },
+      "requires": "count > 0",
+      "ensures": "next_count == count - 1 && next_closed == closed && ready == (next_closed && next_count == 0) && !admitted"
+    },
+    "close": {
+      "role": "seal",
+      "method": {
+        "target_id": "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c",
+        "symbol": "_ZN7seastar4gate5closeEv",
+        "signature": "future<> () noexcept"
+      },
+      "requires": "!closed",
+      "ensures": "next_closed && next_count == count && ready == (count == 0) && !admitted"
+    },
+    "try_enter": {
+      "role": "attempt",
+      "method": {
+        "target_id": "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788",
+        "symbol": "_ZN7seastar4gate9try_enterEv",
+        "signature": "bool () noexcept"
+      },
+      "requires": "closed || count < 18446744073709551615",
+      "ensures": "admitted == !closed && (!closed || next_count == count) && (closed || next_count == count + 1) && next_closed == closed && ready == (next_closed && next_count == 0)"
+    },
+    "enter": {
+      "role": "admit",
+      "method": {
+        "target_id": "clang:0ad840b53421365b85229c4e51c03ab8aeb48be6065bef6bef0ca840899d8bb0",
+        "symbol": "_ZN7seastar4gate5enterEv",
+        "signature": "void ()"
+      },
+      "requires": "closed || count < 18446744073709551615",
+      "ensures": "admitted == !closed && (!closed || next_count == count) && (closed || next_count == count + 1) && next_closed == closed && ready == (next_closed && next_count == 0)"
+    },
+    "hold": {
+      "role": "factory",
+      "method": {
+        "target_id": "clang:3c0f6bfb04f17b4337fea7d59b362c3f413bd1535d4cf6805922b1c51ca799e0",
+        "symbol": "_ZN7seastar4gate4holdEv",
+        "signature": "holder ()"
+      },
+      "requires": "closed || count < 18446744073709551615",
+      "ensures": "admitted == !closed && (!closed || next_count == count) && (closed || next_count == count + 1) && next_closed == closed && ready == (next_closed && next_count == 0)"
+    },
+    "try_hold": {
+      "role": "optional-factory",
+      "method": {
+        "target_id": "clang:193dd4b1c18931b01df20305629722eacd621aa010704f6f7ba33a19bf8c5366",
+        "symbol": "_ZN7seastar4gate8try_holdEv",
+        "signature": "std::optional<holder> () noexcept"
+      },
+      "requires": "closed || count < 18446744073709551615",
+      "ensures": "admitted == !closed && (!closed || next_count == count) && (closed || next_count == count + 1) && next_closed == closed && ready == (next_closed && next_count == 0)"
+    }
+  },
+  "manual": {
+    "target_id": "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788",
+    "symbol": "_ZN7seastar4gate9try_enterEv",
+    "signature": "bool () noexcept"
+  },
+  "exception_factory": "_ZNK7seastar4gate21make_closed_exceptionEv",
+  "sidecar_sha256": "e3bee13a4a081dd38a31e7a3eaa5538e8c7d67321f57727060ba2ea9744089dc",
+  "response": {
+    "finite_copies": "finite_additional_copies",
+    "matching_release": "eventual_matching_release",
+    "eventual": "eventually_ready",
+    "protocol": "contracts/pilots/gate/progress.json",
+    "claim": "registration"
+  }
+}

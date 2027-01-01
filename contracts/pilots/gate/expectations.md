@@ -26,10 +26,32 @@ contracts --root "$PWD" expectations mutate --all-profiles
 The verifier discovers candidate edits from the live definitions selected by
 the reviewed operations. Check every profile for skipped sites and unresolved
 results. Only a checked violation of a proved expectation earns detection
-credit. Pending transition proofs keep the command and release gate incomplete.
+credit.
+Missing approvals, survivors, skipped sites and unresolved edits keep
+the release gate incomplete.
 
-The finite response model follows a final outstanding registration through
-the end of copying and matching release. The verifier omits each service in
-turn and records the pending trace. These results apply to the finite model.
-A proof for arbitrary counts still requires a decreasing registration count
-after the final copy and an argument linking the model to the implementation.
+## Conditional source proofs
+
+The resource projection in `resource.json` binds each operation to its
+Clang declaration and pins the adjacent sidecar. Review its preconditions,
+postconditions and premises together with the properties. The count is
+the 64-bit unsigned field of one live gate. Operations are serial, increments
+cannot overflow, decrements must match registrations, and close runs once.
+The result depends on the stated semantics of optional storage, exception
+delivery, intrusive debugging hooks and the association of the promise with
+its future. These checks cover the projected behavior of the selected
+operations. They leave the external implementations and executable
+preservation open.
+
+GATE-09 covers all operations in the projection, including admission
+attempts and moves after close. The verifier checks that every closed
+step preserves closure, that only copies can increase the count, that a
+matching release decreases it, and that zero implies readiness. The
+response proof uses these facts on a trace starting just after close.
+Once copies stop, induction on the remaining count gives a ready future
+under eventual matching release. No deadline is assumed.
+
+The finite response model follows a final outstanding registration.
+Omitting finite copies admits an infinite sequence of copies. Omitting
+eventual release admits an infinite wait. These traces test the fairness
+premises independently. They do not earn source mutation credit.
