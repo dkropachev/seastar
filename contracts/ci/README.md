@@ -18,8 +18,11 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
     a trusted integration baseline and resolution of outstanding mutations.
 - **`.github/workflows/contract-annotations.yml`** (full dual-kernel AnTT container lane):
   builds the pinned verifier and c-ares once. The policy checks and six
-  CMake profiles run in parallel. One verification job requires all seven
-  results and checks the [build inputs](incremental-budgets.md#workflow-timing-and-build-inputs).
+  CMake profiles run in parallel. Two jobs then prepare scoped source
+  checks and production projections concurrently. Both use the same six
+  [checked builds](incremental-budgets.md#workflow-timing-and-build-inputs).
+  The final job rechecks both snapshots against the live checkout and
+  compiler inputs before evaluating the release gate.
   Each job checks the pinned immutable toolchain image
   (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`)
   and runs proofs inside the container (`--network none`). The policy job also runs `contracts ci`.
