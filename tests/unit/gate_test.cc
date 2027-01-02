@@ -21,6 +21,7 @@
 
 #include <exception>
 #include <functional>
+#include <memory>
 
 #include <seastar/core/coroutine.hh>
 #include <seastar/core/gate.hh>
@@ -170,4 +171,105 @@ SEASTAR_TEST_CASE(unique_named_gate_test) {
     gh.release();
     g.reset();
     return make_ready_future();
+}
+
+// On a failed assertion the gate may have a corrupt count or an already
+// fulfilled promise. Calling leave() to repair it can loop or fulfill twice.
+// Holders and the close future unwind first. Only abandon a corrupt gate on
+// exception unwinding, so the normal destructor still checks every success.
+union gate_under_test {
+    gate value;
+
+    gate_under_test() : value() {}
+    ~gate_under_test() {
+        if (!std::uncaught_exceptions() || value.get_count() == 0) {
+            std::destroy_at(&value);
+        }
+    }
+};
+
+static void require_drained_gate(gate& g, const future<>& done) {
+    BOOST_REQUIRE_MESSAGE(g.is_closed(), "the gate must stay closed after drain");
+    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    BOOST_REQUIRE(done.available());
+    BOOST_REQUIRE_MESSAGE(!g.try_enter(), "a drained gate must reject admission");
+    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    BOOST_REQUIRE(g.is_closed());
+    BOOST_REQUIRE(done.available());
+}
+
+SEASTAR_TEST_CASE(holder_lifetime_across_close) {
+    gate_under_test fixture;
+    auto& g = fixture.value;
+    // Keep a manual registration until ownership transfer is checked. If a
+    // broken copy or move leaves two holders sharing one registration, their
+    // destructors consume the extra count while the failed check unwinds.
+    g.enter();
+    auto first = g.hold();
+    auto done = g.close();
+    BOOST_REQUIRE_MESSAGE(!done.available(), "close must wait for the first holder");
+    BOOST_REQUIRE_MESSAGE(!g.try_enter(), "a closed gate must reject admission");
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 2, "rejection must preserve the registration count");
+    BOOST_REQUIRE(!done.available());
+    auto second = first;
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "copying after close must add a registration");
+    BOOST_REQUIRE(!done.available());
+    auto last = std::move(second);
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "moving a holder must preserve the count");
+    BOOST_REQUIRE(!done.available());
+    second.release();
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 3, "releasing the moved-from holder must preserve the count");
+    BOOST_REQUIRE(!done.available());
+    g.leave();
+    BOOST_REQUIRE_MESSAGE(g.get_count() == 2, "leave must consume one registration");
+    BOOST_REQUIRE(!done.available());
+    {
+        auto scoped = last;
+        BOOST_REQUIRE_EQUAL(g.get_count(), 3);
+    }
+    BOOST_REQUIRE_EQUAL(g.get_count(), 2);
+    BOOST_REQUIRE(!done.available());
+    first.release();
+    first.release();
+    BOOST_REQUIRE_EQUAL(g.get_count(), 1);
+    BOOST_REQUIRE(!done.available());
+    last.release();
+    BOOST_REQUIRE_EQUAL(g.get_count(), 0);
+    BOOST_REQUIRE_MESSAGE(done.available(), "the final release must fulfill close");
+    require_drained_gate(g, done);
+    last.release();
+    require_drained_gate(g, done);
+    co_await std::move(done);
+}
+
+SEASTAR_TEST_CASE(close_without_registrations) {
+    gate_under_test fixture;
+    auto& g = fixture.value;
+    auto done = g.close();
+    require_drained_gate(g, done);
+    co_await std::move(done);
+}
+
+SEASTAR_TEST_CASE(gate_stays_closed_after_drain) {
+    {
+        gate_under_test fixture;
+        auto& g = fixture.value;
+        g.enter();
+        auto done = g.close();
+        BOOST_REQUIRE(!done.available());
+        g.leave();
+        require_drained_gate(g, done);
+        co_await std::move(done);
+    }
+    {
+        gate_under_test fixture;
+        auto& g = fixture.value;
+        auto holder = g.try_hold();
+        BOOST_REQUIRE(holder.has_value());
+        auto done = g.close();
+        BOOST_REQUIRE(!done.available());
+        holder.reset();
+        require_drained_gate(g, done);
+        co_await std::move(done);
+    }
 }

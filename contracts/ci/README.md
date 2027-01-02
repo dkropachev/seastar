@@ -4,7 +4,7 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
 `contracts/verifier.rev` (`dkropachev/cpp-contracts`) with **zero Python** under
 `contracts/`:
 
-- **`.github/workflows/contracts-tests.yml`** (fast host lane): builds the
+- **`.github/workflows/contracts-tests.yml`** (policy checks): builds the
   native Rust `contracts` CLI from `contracts/verifier.rev` and enforces:
   - zero Python under `contracts/` and zero duplicated `toolchain.lock.json`
   - `contracts doctor`, `contracts boundaries validate` (`25` canonical `#219` entries: `20` `unverified-tcb`, `5` `specification-premise`)
@@ -12,11 +12,20 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts cpp suite` (`7` core areas aligned) and `contracts cpp coverage` (`6` profiles, `5` known unlisted headers)
   - `contracts backlog --fail-on-pending` (`323` sidecars, `9,105` ready, `0` pending)
   - `contracts lint` (**strict `error_count == 0`** across all `323` sidecars / `9,105` targets)
-  - `contracts gate` structural & `#219` boundary check
+  - `contracts gate` in the pinned container with read-only sources and no network.
+    The gate runs Clang and both AnTT kernels for all six expectation profiles.
+    The candidate inventory still blocks release pending independent review,
+    a trusted integration baseline and resolution of outstanding mutations.
 - **`.github/workflows/contract-annotations.yml`** (full dual-kernel AnTT container lane):
-  pulls the pinned immutable toolchain image
-  (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`),
-  runs `contracts ci`, and executes inside the container (`--network none`):
+  builds the pinned verifier and c-ares once. The policy checks and six
+  CMake profiles run in parallel. Two jobs then prepare scoped source
+  checks and production projections concurrently. Both use the same six
+  [checked builds](incremental-budgets.md#workflow-timing-and-build-inputs).
+  The final job rechecks both snapshots against the live checkout and
+  compiler inputs before evaluating the release gate.
+  Each job checks the pinned immutable toolchain image
+  (`ghcr.io/dkropachev/cpp-contracts-toolchain@sha256:837b23221169fbffd84c8c29adf4ec374090e17b3dd61e51107cfe8e29ff8c9e`)
+  and runs proofs inside the container (`--network none`). The policy job also runs `contracts ci`.
   - `contracts cpp verify` checks 323 sidecars and 9,105 ready blocks.
     Read `scoped_obligations.checked_targets` for the total with any scoped
     evidence, including ownership, cleanup, declaration and member checks.
@@ -78,8 +87,8 @@ Seastar's contract CI runs natively in Rust via the `contracts` CLI pinned by
   - `contracts/ci/check-regressions.sh` checks the [local contracts](../regression/README.md)
     on the same two trees. It compares concrete observations and validates
     both kernel receipts independently of the whole-project coverage gate.
-  - `contracts/ci/check-projections.sh` generates the HTTP parser and
-    Protobuf headers for all six profiles using CMake. It runs the WebSocket, HTTP, RPC
+  - Each profile calls `contracts/ci/check-projections.sh` to generate
+    the HTTP parser and Protobuf headers with CMake. It runs the WebSocket, HTTP, RPC
     and abort source unit tests and the `*with_timeout*` futures tests
     in C++23 and C++26 Dev and Release configurations with the c-ares
     version from the cooking recipe. The manual clock tests exercise

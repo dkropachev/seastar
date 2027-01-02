@@ -7,11 +7,68 @@ enforcement are implemented natively in Rust via `contracts-incremental` and
 `contracts/verifier.rev` in `dkropachev/cpp-contracts`). Zero Python scripts
 remain under `contracts/`.
 
+## Workflow timing and build inputs
+
+The tools job has 60 minutes to build the pinned CLI, resource checker,
+regression harness and c-ares installation. It shares these files and
+the pinned Rattle lock with the other jobs in this run. Every runner
+checks its resources and the immutable container image.
+
+The policy job (90 minutes) runs alongside six profile jobs (120 minutes
+each). Each profile builds, tests and checks its own C++ standard and
+build mode. C++23 Debug runs the allocator failure test. C++23 Dev runs
+the remaining native regressions. All six profiles check historical and
+current implementations. Separate job outputs identify each archive
+and SHA-256, including when only a failed job is retried.
+
+Both evidence jobs and the final verifier require all seven checks.
+Each downloads the six archives by artifact ID and checks every digest
+before extracting any profile.
+Each archive contains the full CMake tree and original projection reports.
+The verifier needs the library objects listed in the compilation databases,
+as well as test images and generated sources. It rejects missing objects
+before starting the proof run. `test-profile-transfer.sh` checks rejection
+of a missing archive, a swapped profile and a correctly hashed archive
+with the compilation database alone. The aggregate opcode and HTTP
+checks run on the restored reports.
+
+The [sequential verification job](https://github.com/dkropachev/seastar/actions/runs/53171767415/job/164674399303)
+reached its 300-minute container timeout. CI now runs two independent
+commands in parallel after the builds. Each uses the same commit, tool
+archive, container image, `/source` checkout and read-only `/build` inputs.
+
+- `contracts cpp prepare scoped` extracts the source obligations and
+  writes `scoped-evidence.json`.
+- `contracts cpp prepare projections` runs the production plan and writes
+  `production-evidence.json`. The transfer preserves every Rattle project
+  and its checked artifacts at the original `/out-verify/backend` paths.
+  The Bazel scratch directory stays on the producing runner.
+
+Each job checks its receipt against the requested stage, commit and
+9 GiB peak RSS limit. It publishes the snapshot digest from that receipt,
+the transfer archive digest and the artifact ID as separate job outputs.
+The preparation records retain the measured elapsed time and peak RSS.
+A preparation receipt conveys no release verdict.
+
+The final job checks both archive digests before unpacking and compares
+the restored snapshot bytes with the independent job outputs. It rejects
+an omitted archive, a changed archive digest and a mismatched snapshot pin
+in `test-evidence-transfer.sh`. No evidence comes from another workflow run.
+
+The job regenerates the plan and passes both pins to `contracts cpp verify`
+for live rechecks. It confirms that the report includes both digests and
+that restored counts cover every scoped obligation. Clean and incremental
+verification, strict replay against source, the executable matrix and the
+scorecard still run in full. The two preparation jobs and the final job
+each have a 350-minute limit and a 300-minute proof container limit.
+The cold and warm budgets in `contracts.toml` apply independently.
+
 ## Toolchain setup and project memory
 
-The workflow proves the pinned Rattle standard library in its own offline
-container before it builds any project proofs. The toolchain build receives
-the checked-in module lock and the job's Bazel root. It has no access to the
+Only the projection job proves the pinned Rattle standard library in
+its own offline container before it builds the production projects. The
+toolchain build receives the checked-in module lock and the job's Bazel
+root. It has no access to the
 Seastar checkout, build products or proof reports. The build uses
 `--define=checked=off` and checks the library from source. Its log is
 `toolchain.log` and includes the cgroup peak when the runner exposes it.
@@ -70,8 +127,10 @@ checks, 18 finite decisions and 24 progress claims. The run checked
 for 13 HTTP methods, the WebSocket opcode and the reactor task counter.
 These results cover the selected symbols in eight test executables.
 
-The timer includes fresh preprocessing and dependency discovery. The
-initial AST and kernel work appears separately in `scoped_preparation_ms`.
+The timer includes fresh preprocessing and dependency discovery. In a
+single-process run, `scoped_preparation_ms` includes the initial AST and
+kernel work. In CI, read the preparation receipts for the initial work.
+The final report measures the separate restore and recheck steps.
 
 A separate verifier process can pass `--reuse-scoped-sha256` with the
 `scoped_snapshot_sha256` retained from a trusted run using the same output
@@ -97,7 +156,7 @@ contracts --root /source --container never cpp verify --output /out-verify \
   --cmake-build-dir /build --projection-plan /out-verify/plan.json --workers 4 --json
 ```
 
-To skip rebuilding the four Rattle projects in a later process, also pass
+To recheck retained Rattle projects in a later process, also pass
 `--reuse-projections-sha256` with the independently retained
 `projection_snapshot_sha256`. Keep the build paths, tools and artifacts
 unchanged. A changed plan, file or digest fails verification. Without a

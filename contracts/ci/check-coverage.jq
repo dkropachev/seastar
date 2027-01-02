@@ -156,15 +156,81 @@ def reuse:
         .passed == ($rate >= 0.85) and (.observed | tonumber) == $rate
       elif .metric == "baseline_exercised" then .passed == true and .observed == "misses=53952,hits=0"
       else .passed == true and (.observed | tonumber) >= 0 and (.observed | tonumber) <= (.limit | tonumber) end));
-# The proposed expectation inventory is under independent review on a
-# separate branch. Both missing inputs must remain explicit release gaps.
+# Regression checks for the pending inventory. Only the verifier derives
+# edits, runs changed programs and classifies the results.
+def checked_theorems($count):
+  kernel and .elaboration.declarations_with_holes == 0
+  and .elaboration.declarations_rejected == 0
+  and .dual_kernel.axioms_none_count == $count
+  and (.dual_kernel.shown_theorems | length) == $count;
+def checked_conditions:
+  (.conditions | length) as $count |
+  $count > 0 and (.kernel |
+    (.indices | length) == $count and (.batches | length) > 0
+    and all(.batches[]; .count as $n | $n > 0 and (.receipt | checked_theorems($n)))
+    and (([.batches[].count] | add) as $total |
+      (.indices | unique) == [range(0; $total)]));
+def checked_campaign:
+  .mutation_proof as $pool |
+  ($pool | checked_conditions)
+  and ($pool.observations_sha256 | test("^[0-9a-f]{64}$"))
+  and (.mutations | length) > 0
+  and all(.mutations[];
+    (.id | test("^[0-9a-f]{64}$")) and
+    (if .outcome == "invalid" then .evidence.compiled == false
+     elif .outcome == "unsupported" or .outcome == "inconclusive" then
+       (.reason | length) > 0
+     elif .outcome == "detected" or .outcome == "survived" or .outcome == "equivalent" then
+       .outcome as $outcome |
+       .evidence.compiled == true and (.evidence.result |
+         (.conditions_sha256 | test("^[0-9a-f]{64}$"))
+         and (.kernel_conditions | length) > 0
+         and (.paths | length) == (.kernel_conditions | length)
+         and all(.kernel_conditions[]; . >= 0 and . < ($pool.conditions | length))
+         and (if $outcome == "detected" then
+           .refutation.outcome.status == "refuted"
+           and .violation == 0 and (.steps[0].prefix.trace | length) > 0
+           and (.kernel_conditions[-1] as $last |
+             ($pool.conditions[$last].vc.description | endswith(" violated")))
+         else .violation == null and (.deferred | length) == 0 end))
+     else false end));
 def pending_expectations:
-  ["missing expectation inventory","missing trusted integration baseline"] as $gaps |
+  [range(1; 10) | "GATE-0\(.)"] as $ids |
+  (["missing trusted integration baseline"]
+   + [$ids[] | . + " lacks current independent approval", . + " has outstanding behavioral mutations"]
+   | sort) as $gaps |
   (.expectations |
-    .conditional == false and (.gaps | sort) == $gaps and .results == []
-    and .adequacy.candidates == 0 and .adequacy.accepted == 0
-    and .adequacy.approvals == 0 and .adequacy.source_proved == 0
-    and .adequacy.executable_proved == 0 and .adequacy.detected_mutations == 0)
+    .conditional == true and (.gaps | sort) == $gaps
+    and (.results | map(.expectation.id) | sort) == $ids
+    and all(.results[]; .approved == false and (.expectation.profiles | sort) == profiles)
+    and all(.results[];
+      . as $row | ($row.expectation.binding.operations | sort) as $operations |
+      all(profiles[];
+        $row.profiles[.] |
+        (.methods // {} | keys) == $operations
+        and (.safety | .passed == true and .conditional == true and checked_conditions)
+        and checked_campaign
+        and (if $row.expectation.id == "GATE-09" then
+          (.progress.kernel | checked_theorems(3))
+          and (.progress.steps | keys) == $operations
+          and any(.mutations[]; .outcome == "detected")
+          and all(.mutations[] | select(.outcome == "detected");
+            .evidence.result.progress_counterexample |
+              .cycle == "idle" and (.kernel | checked_theorems(1))
+              and .kernel.dual_kernel.shown_theorems == ["progress.stalled"])
+          and ([$row.profiles.protocols[].omissions[] |
+            select(.outcome == "model-counterexample" and (.finding.traces[0] | length) > 0)
+            | .omitted_service] | sort) == ($row.expectation.binding.fairness | sort)
+        else .progress == null end)))
+    and (.adequacy.unsupported == ([.results[] | select(any(.profiles[]; ((.skipped // []) | length) > 0))] | length))
+    and (([.results[].profiles | .[] | .mutations[]? | {id,outcome}]) as $sites |
+    (($sites | length) == ($sites | unique_by(.id) | length)
+    and (.adequacy | .candidates == 9 and .non_vacuous == 9 and .satisfiable == 9
+         and .implication_proved == 9 and .source_proved == 9 and .executable_proved == 0
+         and .accepted == 0 and .approvals == 0 and .conflicts == 0
+         and .required_mutations == ($sites | map(select(.outcome != "equivalent")) | length)
+         and .detected_mutations == ($sites | map(select(.outcome == "detected")) | length)
+         and .detected_mutations > 0 and .detected_mutations < .required_mutations))))
   and ([.blockers[] | select(.code == "expectation-unsatisfied")] |
        all(.[]; .severity == "incomplete" and .exit_class == 1)
        and (map(.message) | sort) == $gaps);
@@ -188,7 +254,7 @@ def blockers:
       ($missing[$p.profile_id][$v] // 0) == ($p.verdict_counts[$v] // 0)))))
   and (.blockers | group_by(.code) | map({key: .[0].code, value:length}) | from_entries
     == ({"proof-not-passing":([$gate.profiles[] | missing] | add),
-         "expectation-unsatisfied":2,
+         "expectation-unsatisfied":19,
          "budget-violation":(if $gate.budget.passed then 0 else 1 end)} | with_entries(select(.value > 0))));
 def no_calls:
   . as $run |
@@ -1551,13 +1617,22 @@ def altered_source:
   (.exit_reports["c++23-debug"].evidence.functional_summary.semantic_vc_proved_count = 0),
   ((.generated_reports["c++26-release"].evidence.targets[] |
      select(.theorem_strength == "semantic-vc-proved")).theorem_strength = "structural-ast-audit"),
-  (.gate_report.expectations.adequacy.approvals = 1),
-  del(.gate_report.expectations.gaps[0]),
-  del(.gate_report.blockers[] | select(.code == "expectation-unsatisfied")),
-  ((.gate_report.blockers[] | select(.code == "expectation-unsatisfied")).message = "other"),
   (.gate_report.boundary_audit.unverified_tcb_boundaries = 19),
   (first(.gate_report.blockers[] | select(.message | endswith("proof_status `unsupported`"))).message |= sub("unsupported`$"; "unproved`")),
   (.gate_report.profiles[0].verdict_counts.unsupported += 1),
+  del(.gate_report.expectations.results[0].profiles["c++23-dev"].mutations[0]),
+  del(.gate_report.expectations.results[0].profiles["c++23-dev"].methods),
+  del(.gate_report.expectations.results[0].profiles["c++23-dev"].mutation_proof),
+  del(.gate_report.expectations.results[0].profiles["c++23-dev"].safety.kernel.indices[0]),
+  (.gate_report.expectations.results[0].profiles["c++23-dev"].safety.kernel.batches[0].receipt.allow_axioms_used = true),
+  del(.gate_report.expectations.results[-1].profiles["c++26-release"].progress),
+  del(.gate_report.expectations.results[-1].profiles["c++26-release"].mutations[].evidence.result.progress_counterexample),
+  (.gate_report.expectations.adequacy.detected_mutations += 1),
+  del(.gate_report.expectations.results[0]),
+  (.gate_report.expectations.results[0].approved = true),
+  (.gate_report.expectations.adequacy.candidates = 8),
+  del(.gate_report.blockers[] | select(.code == "expectation-unsatisfied")),
+  ((.gate_report.blockers[] | select(.code == "expectation-unsatisfied")).message = "other"),
   ((.member_reports["c++23-dev"].evidence.targets[] | select(.primary_read.template_constraints != null))
     .primary_read.template_constraints[0].tokens = ["other"]),
   ((.member_reports["c++26-debug"].evidence.targets[] | select(.primary_read.canonicalization != null))

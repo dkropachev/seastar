@@ -3,15 +3,19 @@
 set -euo pipefail
 root=$(realpath "$1")
 build=$(realpath "$2")
-dev="$build/c++23-dev"
-debug="$build/c++23-debug"
+profile=$3
 jobs=${JOBS:-2}
 ulimit -c 0
 
 # Allocation failure injection needs the default allocator. The large
 # alignment test below needs Seastar's allocator, which is enabled in Dev.
-cmake --build "$debug" --parallel "$jobs" --target test_unit_slab
-"$debug/tests/unit/slab_test" --run_test=test_new_page_allocation_failure
+if [[ $profile == c++23-debug ]]; then
+    cmake --build "$build/$profile" --parallel "$jobs" --target test_unit_slab
+    "$build/$profile/tests/unit/slab_test" --run_test=test_new_page_allocation_failure
+    exit 0
+fi
+test "$profile" = c++23-dev
+dev="$build/$profile"
 cmake --build "$dev" --parallel "$jobs" --target \
     test_unit_{abort_source,abortable_fifo,alloc,coroutines,deleter,file_io,futures,ip} \
     test_unit_{packet,sharded,slab,socket,sstring,tcp,websocket} \

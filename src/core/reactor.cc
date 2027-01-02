@@ -910,17 +910,17 @@ static void print_with_backtrace(const char* cause, bool oneline = true, bool im
 }
 
 #ifndef SEASTAR_ASAN_ENABLED
-// Installs signal handler stack for current thread.
-// The stack remains installed as long as the returned object is kept alive.
-// When it goes out of scope the previous handler is restored.
+// Restore the previous stack on scope exit.
+// On musl, the fixed SIGSTKSZ can be too small for the CPU's
+// extended register state.
 static decltype(auto) install_signal_handler_stack() {
     size_t size = SIGSTKSZ;
+#ifdef _SC_SIGSTKSZ
+    size = std::max<long>(size, ::sysconf(_SC_SIGSTKSZ));
+#endif
     auto mem = std::make_unique<char[]>(size);
-    stack_t stack;
+    stack_t stack{.ss_sp = mem.get(), .ss_flags = 0, .ss_size = size};
     stack_t prev_stack;
-    stack.ss_sp = mem.get();
-    stack.ss_flags = 0;
-    stack.ss_size = size;
     auto r = sigaltstack(&stack, &prev_stack);
     throw_system_error_on(r == -1);
     return defer([mem = std::move(mem), prev_stack] () mutable noexcept {

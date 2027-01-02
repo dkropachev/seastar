@@ -1337,7 +1337,17 @@ protected:
     void bind_promise(promise_base* promise, future_state_base* state) noexcept {
         _promise = promise;
         _promise->_future = this;
+        // GCC can inline the bind but miss the later detach or move. The
+        // future unlinks this pointer on destruction or transfers it to
+        // the continuation. Keep the diagnostic local to the binding.
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 15
+#pragma GCC diagnostic push
+#pragma GCC diagnostic warning "-Wdangling-pointer"
+#endif
         _promise->_state = state;
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 15
+#pragma GCC diagnostic pop
+#endif
     }
 
     void move_it(future_base&& x, future_state_base* state) noexcept {

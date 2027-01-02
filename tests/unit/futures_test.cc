@@ -1805,21 +1805,22 @@ SEASTAR_THREAD_TEST_CASE(test_with_timeout_already_ready_at_deadline) {
 
 SEASTAR_THREAD_TEST_CASE(test_with_timeout_late_failure_after_local_timeout) {
     promise<> operation;
-    bool committed = false;
-    auto pending = operation.get_future().then([&committed] {
-        committed = true;
+    promise<> commit;
+    auto committed = commit.get_future();
+    auto pending = operation.get_future().then([commit = std::move(commit)] () mutable {
+        commit.set_value();
         throw std::runtime_error("late failure");
     });
     auto result = with_timeout(manual_clock::now() + 1s, std::move(pending));
     manual_clock::advance(1s);
     check_timed_out(std::move(result));
-    BOOST_REQUIRE(!committed);
+    BOOST_REQUIRE(!committed.available());
 
     // The timeout settles only the wrapper. The original operation can
     // still change state and its failure must be consumed exactly once.
     operation.set_value();
-    yield().get();
-    BOOST_REQUIRE(committed);
+    // A single yield can resume this thread before the continuation runs.
+    committed.get();
 }
 
 SEASTAR_THREAD_TEST_CASE(test_shared_future_get_future_after_timeout) {

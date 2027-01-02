@@ -1,0 +1,696 @@
+{
+  "repository": "dkropachev/seastar",
+  "expectations": [
+    {
+      "id": "GATE-01",
+      "behavior": "Successful admission creates exactly one registration.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "!closed && count < 18446744073709551615",
+      "property": "admitted && next_count == count + 1",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "admitted": "bool",
+          "closed": "bool",
+          "count": "integer",
+          "next_count": "integer"
+        },
+        "operations": [
+          "try_enter",
+          "enter",
+          "hold",
+          "try_hold"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "try_enter": {
+              "target_id": "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788",
+              "symbol": "_ZN7seastar4gate9try_enterEv",
+              "signature": "bool () noexcept"
+            },
+            "enter": {
+              "target_id": "clang:0ad840b53421365b85229c4e51c03ab8aeb48be6065bef6bef0ca840899d8bb0",
+              "symbol": "_ZN7seastar4gate5enterEv",
+              "signature": "void ()"
+            },
+            "hold": {
+              "target_id": "clang:3c0f6bfb04f17b4337fea7d59b362c3f413bd1535d4cf6805922b1c51ca799e0",
+              "symbol": "_ZN7seastar4gate4holdEv",
+              "signature": "holder ()"
+            },
+            "try_hold": {
+              "target_id": "clang:193dd4b1c18931b01df20305629722eacd621aa010704f6f7ba33a19bf8c5366",
+              "symbol": "_ZN7seastar4gate8try_holdEv",
+              "signature": "std::optional<holder> () noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-02",
+      "behavior": "Closing preserves registrations. The gate stays closed and rejects new work through and after drain.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0",
+        "!closing || !closed"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "closing || closed",
+      "property": "next_closed && !admitted && ((!closing && !attempting) || next_count == count) && (count != 0 || (next_count == 0 && ready))",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "admitted": "bool",
+          "attempting": "bool",
+          "closed": "bool",
+          "closing": "bool",
+          "count": "integer",
+          "next_closed": "bool",
+          "next_count": "integer",
+          "ready": "bool"
+        },
+        "operations": [
+          "close",
+          "try_enter",
+          "enter",
+          "hold",
+          "try_hold",
+          "leave",
+          "holder.copy",
+          "holder.move",
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "close": {
+              "target_id": "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c",
+              "symbol": "_ZN7seastar4gate5closeEv",
+              "signature": "future<> () noexcept"
+            },
+            "try_enter": {
+              "target_id": "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788",
+              "symbol": "_ZN7seastar4gate9try_enterEv",
+              "signature": "bool () noexcept"
+            },
+            "enter": {
+              "target_id": "clang:0ad840b53421365b85229c4e51c03ab8aeb48be6065bef6bef0ca840899d8bb0",
+              "symbol": "_ZN7seastar4gate5enterEv",
+              "signature": "void ()"
+            },
+            "hold": {
+              "target_id": "clang:3c0f6bfb04f17b4337fea7d59b362c3f413bd1535d4cf6805922b1c51ca799e0",
+              "symbol": "_ZN7seastar4gate4holdEv",
+              "signature": "holder ()"
+            },
+            "try_hold": {
+              "target_id": "clang:193dd4b1c18931b01df20305629722eacd621aa010704f6f7ba33a19bf8c5366",
+              "symbol": "_ZN7seastar4gate8try_holdEv",
+              "signature": "std::optional<holder> () noexcept"
+            },
+            "leave": {
+              "target_id": "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613",
+              "symbol": "_ZN7seastar4gate5leaveEv",
+              "signature": "void () noexcept"
+            },
+            "holder.copy": {
+              "target_id": "clang:b30200c7cabc3ecd2ed1bcb7ebc9fcfaaa1f95d0a73737ba3d12753f1fb5f9e5",
+              "symbol": "_ZN7seastar4gate6holderC1ERKS1_",
+              "signature": "void (const holder &) noexcept"
+            },
+            "holder.move": {
+              "target_id": "clang:8b89bff8640d9dfffc1b6031eb4e9867242820a916f4c396a20f196c201c911a",
+              "symbol": "_ZN7seastar4gate6holderC1EOS1_",
+              "signature": "void (holder &&) noexcept"
+            },
+            "holder.release": {
+              "target_id": "clang:5101683b1a1dc0212eb4ed4216da43686eadc46b6d5aa41cabdee41770da4e1d",
+              "symbol": "_ZN7seastar4gate6holder7releaseEv",
+              "signature": "void () noexcept"
+            },
+            "holder.destroy": {
+              "target_id": "clang:e0ce83f85a42cc18b68e15aeb526d245efe12dbf08f0d3745e1946183d6f4793",
+              "symbol": "_ZN7seastar4gate6holderD1Ev",
+              "signature": "void () noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-03",
+      "behavior": "Copying a live holder creates an additional registration even after close.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "live && count > 0 && count < 18446744073709551615",
+      "property": "next_live && peer_live && next_count == count + 1 && next_closed == closed",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "live": "bool",
+          "next_closed": "bool",
+          "next_count": "integer",
+          "next_live": "bool",
+          "peer_live": "bool"
+        },
+        "operations": [
+          "holder.copy"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "holder.copy": {
+              "target_id": "clang:b30200c7cabc3ecd2ed1bcb7ebc9fcfaaa1f95d0a73737ba3d12753f1fb5f9e5",
+              "symbol": "_ZN7seastar4gate6holderC1ERKS1_",
+              "signature": "void (const holder &) noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-04",
+      "behavior": "Moving transfers a registration without duplication.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "live && count > 0",
+      "property": "next_live && !peer_live && next_count == count",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "count": "integer",
+          "live": "bool",
+          "next_count": "integer",
+          "next_live": "bool",
+          "peer_live": "bool"
+        },
+        "operations": [
+          "holder.move"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "holder.move": {
+              "target_id": "clang:8b89bff8640d9dfffc1b6031eb4e9867242820a916f4c396a20f196c201c911a",
+              "symbol": "_ZN7seastar4gate6holderC1EOS1_",
+              "signature": "void (holder &&) noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-05",
+      "behavior": "Releasing a live holder consumes exactly one registration. Releasing an empty holder is inert.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "!live || count > 0",
+      "property": "!next_live && ((!live && next_count == count) || (live && next_count == count - 1))",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "count": "integer",
+          "live": "bool",
+          "next_count": "integer",
+          "next_live": "bool"
+        },
+        "operations": [
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "holder.release": {
+              "target_id": "clang:5101683b1a1dc0212eb4ed4216da43686eadc46b6d5aa41cabdee41770da4e1d",
+              "symbol": "_ZN7seastar4gate6holder7releaseEv",
+              "signature": "void () noexcept"
+            },
+            "holder.destroy": {
+              "target_id": "clang:e0ce83f85a42cc18b68e15aeb526d245efe12dbf08f0d3745e1946183d6f4793",
+              "symbol": "_ZN7seastar4gate6holderD1Ev",
+              "signature": "void () noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-06",
+      "behavior": "A close future stays pending while registrations remain.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "next_closed && next_count > 0",
+      "property": "!ready",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "count": "integer",
+          "next_closed": "bool",
+          "next_count": "integer",
+          "ready": "bool"
+        },
+        "operations": [
+          "close",
+          "try_enter",
+          "enter",
+          "hold",
+          "try_hold",
+          "leave",
+          "holder.copy",
+          "holder.move",
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "close": {
+              "target_id": "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c",
+              "symbol": "_ZN7seastar4gate5closeEv",
+              "signature": "future<> () noexcept"
+            },
+            "try_enter": {
+              "target_id": "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788",
+              "symbol": "_ZN7seastar4gate9try_enterEv",
+              "signature": "bool () noexcept"
+            },
+            "enter": {
+              "target_id": "clang:0ad840b53421365b85229c4e51c03ab8aeb48be6065bef6bef0ca840899d8bb0",
+              "symbol": "_ZN7seastar4gate5enterEv",
+              "signature": "void ()"
+            },
+            "hold": {
+              "target_id": "clang:3c0f6bfb04f17b4337fea7d59b362c3f413bd1535d4cf6805922b1c51ca799e0",
+              "symbol": "_ZN7seastar4gate4holdEv",
+              "signature": "holder ()"
+            },
+            "try_hold": {
+              "target_id": "clang:193dd4b1c18931b01df20305629722eacd621aa010704f6f7ba33a19bf8c5366",
+              "symbol": "_ZN7seastar4gate8try_holdEv",
+              "signature": "std::optional<holder> () noexcept"
+            },
+            "leave": {
+              "target_id": "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613",
+              "symbol": "_ZN7seastar4gate5leaveEv",
+              "signature": "void () noexcept"
+            },
+            "holder.copy": {
+              "target_id": "clang:b30200c7cabc3ecd2ed1bcb7ebc9fcfaaa1f95d0a73737ba3d12753f1fb5f9e5",
+              "symbol": "_ZN7seastar4gate6holderC1ERKS1_",
+              "signature": "void (const holder &) noexcept"
+            },
+            "holder.move": {
+              "target_id": "clang:8b89bff8640d9dfffc1b6031eb4e9867242820a916f4c396a20f196c201c911a",
+              "symbol": "_ZN7seastar4gate6holderC1EOS1_",
+              "signature": "void (holder &&) noexcept"
+            },
+            "holder.release": {
+              "target_id": "clang:5101683b1a1dc0212eb4ed4216da43686eadc46b6d5aa41cabdee41770da4e1d",
+              "symbol": "_ZN7seastar4gate6holder7releaseEv",
+              "signature": "void () noexcept"
+            },
+            "holder.destroy": {
+              "target_id": "clang:e0ce83f85a42cc18b68e15aeb526d245efe12dbf08f0d3745e1946183d6f4793",
+              "symbol": "_ZN7seastar4gate6holderD1Ev",
+              "signature": "void () noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-07",
+      "behavior": "Closing an empty gate immediately fulfills the close future.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "!closed && count == 0",
+      "property": "ready && next_closed && next_count == 0",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "next_closed": "bool",
+          "next_count": "integer",
+          "ready": "bool"
+        },
+        "operations": [
+          "close"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "close": {
+              "target_id": "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c",
+              "symbol": "_ZN7seastar4gate5closeEv",
+              "signature": "future<> () noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-08",
+      "behavior": "The last matching release fulfills the pending close future.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "closed && count == 1 && matching",
+      "property": "ready && next_count == 0",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "matching": "bool",
+          "next_count": "integer",
+          "ready": "bool"
+        },
+        "operations": [
+          "leave",
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": [],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "leave": {
+              "target_id": "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613",
+              "symbol": "_ZN7seastar4gate5leaveEv",
+              "signature": "void () noexcept"
+            },
+            "holder.release": {
+              "target_id": "clang:5101683b1a1dc0212eb4ed4216da43686eadc46b6d5aa41cabdee41770da4e1d",
+              "symbol": "_ZN7seastar4gate6holder7releaseEv",
+              "signature": "void () noexcept"
+            },
+            "holder.destroy": {
+              "target_id": "clang:e0ce83f85a42cc18b68e15aeb526d245efe12dbf08f0d3745e1946183d6f4793",
+              "symbol": "_ZN7seastar4gate6holderD1Ev",
+              "signature": "void () noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    },
+    {
+      "id": "GATE-09",
+      "behavior": "A closed gate eventually drains if further copies are finite and each registration is eventually released.",
+      "profiles": [
+        "c++23-dev",
+        "c++23-debug",
+        "c++23-release",
+        "c++26-dev",
+        "c++26-debug",
+        "c++26-release"
+      ],
+      "evidence": [
+        "tests/unit/gate_test.cc",
+        "contracts/pilots/gate/expectations.md",
+        "contracts/pilots/gate/owner-shapes.json",
+        "contracts/pilots/gate/progress.json",
+        "contracts/pilots/gate/resource.json"
+      ],
+      "assumptions": [
+        "count >= 0"
+      ],
+      "exclusions": [
+        "Counter overflow, unmatched leave, repeated close, cross-shard access and reentrant destruction"
+      ],
+      "trigger": "closed",
+      "property": "eventually_ready",
+      "binding": {
+        "kind": "transition",
+        "variables": {
+          "closed": "bool",
+          "count": "integer",
+          "eventual_matching_release": "bool",
+          "eventually_ready": "bool",
+          "finite_additional_copies": "bool"
+        },
+        "operations": [
+          "close",
+          "try_enter",
+          "enter",
+          "hold",
+          "try_hold",
+          "leave",
+          "holder.copy",
+          "holder.move",
+          "holder.release",
+          "holder.destroy"
+        ],
+        "fairness": [
+          "finite_additional_copies",
+          "eventual_matching_release"
+        ],
+        "implementation": {
+          "source": "include/seastar/core/gate.hh",
+          "sidecar": "include/seastar/core/gate.hh.contracts.hpp",
+          "record": "seastar::gate",
+          "methods": {
+            "close": {
+              "target_id": "clang:0c2bf804e4dfa655e2d00f3f759908a5b5bdb183b5513bc5ea6e9868770a678c",
+              "symbol": "_ZN7seastar4gate5closeEv",
+              "signature": "future<> () noexcept"
+            },
+            "try_enter": {
+              "target_id": "clang:989d9d58beefed38aa787af815a3dbcc04ce59db39ff482cc3f393deb434a788",
+              "symbol": "_ZN7seastar4gate9try_enterEv",
+              "signature": "bool () noexcept"
+            },
+            "enter": {
+              "target_id": "clang:0ad840b53421365b85229c4e51c03ab8aeb48be6065bef6bef0ca840899d8bb0",
+              "symbol": "_ZN7seastar4gate5enterEv",
+              "signature": "void ()"
+            },
+            "hold": {
+              "target_id": "clang:3c0f6bfb04f17b4337fea7d59b362c3f413bd1535d4cf6805922b1c51ca799e0",
+              "symbol": "_ZN7seastar4gate4holdEv",
+              "signature": "holder ()"
+            },
+            "try_hold": {
+              "target_id": "clang:193dd4b1c18931b01df20305629722eacd621aa010704f6f7ba33a19bf8c5366",
+              "symbol": "_ZN7seastar4gate8try_holdEv",
+              "signature": "std::optional<holder> () noexcept"
+            },
+            "leave": {
+              "target_id": "clang:ab22cffd462290eefdb2bbc5562b4332a768366e6141eef7b9cb34f73715a613",
+              "symbol": "_ZN7seastar4gate5leaveEv",
+              "signature": "void () noexcept"
+            },
+            "holder.copy": {
+              "target_id": "clang:b30200c7cabc3ecd2ed1bcb7ebc9fcfaaa1f95d0a73737ba3d12753f1fb5f9e5",
+              "symbol": "_ZN7seastar4gate6holderC1ERKS1_",
+              "signature": "void (const holder &) noexcept"
+            },
+            "holder.move": {
+              "target_id": "clang:8b89bff8640d9dfffc1b6031eb4e9867242820a916f4c396a20f196c201c911a",
+              "symbol": "_ZN7seastar4gate6holderC1EOS1_",
+              "signature": "void (holder &&) noexcept"
+            },
+            "holder.release": {
+              "target_id": "clang:5101683b1a1dc0212eb4ed4216da43686eadc46b6d5aa41cabdee41770da4e1d",
+              "symbol": "_ZN7seastar4gate6holder7releaseEv",
+              "signature": "void () noexcept"
+            },
+            "holder.destroy": {
+              "target_id": "clang:e0ce83f85a42cc18b68e15aeb526d245efe12dbf08f0d3745e1946183d6f4793",
+              "symbol": "_ZN7seastar4gate6holderD1Ev",
+              "signature": "void () noexcept"
+            }
+          },
+          "resource_model": "contracts/pilots/gate/resource.json"
+        }
+      },
+      "require_executable": false
+    }
+  ]
+}

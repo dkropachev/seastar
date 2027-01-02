@@ -8,20 +8,15 @@ jobs=${JOBS:-4}
 cd "$work"
 mkdir -p "$output/free" "$output/interfaces" "$output/receivers" "$output/unsigned" "$output/invariants" "$output/references" "$output/net" "$output/arguments" "$output/http" "$output/counter" "$output/boolean" "$output/rpc" "$output/util" "$output/inline" "$output/branches" "$output/choices" "$output/guards" "$output/pointers"
 
-# Use the release in cooking_recipe.cmake. The system version in the
-# current toolchain image is outside the project's accepted range.
-echo '5f02cc809aac3f6cc5edc1fac6c4423fd5616d7406ce47b904c24adf0ff2cd0f  c-ares.tar.gz' | sha256sum -c -
-tar --no-same-owner -xzf c-ares.tar.gz
-(
-    cd c-ares-1.32.3 || exit 1
-    ./configure --prefix="$work/cares" --disable-shared --enable-static || exit 1
-    make -j"$jobs" || exit 1
-    make install
-) > cares.log 2>&1 || { tail -n 40 cares.log; exit 1; }
-
+# Only the requested profile runs here. Its /build/cares installation
+# comes from the same pinned build as the other five jobs.
+test -s "$work/cares/lib/libcares.a"
+requested=$4
+[[ $requested =~ ^c[+][+](23|26)-(debug|dev|release)$ ]] || exit 1
 for std in 23 26; do
     for mode in Debug Dev Release; do
         profile="c++$std-${mode,,}"
+        [[ $profile == "$requested" ]] || continue
         build="$work/$profile"
         cmake -S "$source_dir" -B "$build" -G Ninja \
             -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_STANDARD="$std" \
